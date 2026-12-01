@@ -911,6 +911,7 @@
   }:null;
   const supplyRefs=[];
   const nationalSupply=s.national.marketSupplyReference2025||{};
+  const annualSupply2024=s.national.marketSupplyReference2024||{};
   const p=province?s.provinces[province]:null;
   const paddy=nationalSupply.padi;
   if(id==="padi"&&paddy){
@@ -925,7 +926,7 @@
    supplyRefs.push({commodityId:id,unit:"tonne/year",nationalAnnualSupply:Number(hort.productionTon||hort.productionTons||hort.productionKg/1000||0),provinceAnnualSupply:null,referenceYear:2025,source:nationalSupply.horticulture.source,status:nationalSupply.horticulture.status,comparability:"annual_supply_reference_only; provincial/daily capacity pending"});
   }
   // Official annual plantation output is a supply reference, not a daily harvest curve.
-  const plantationNational=nationalSupply.plantation?.nationalTotalsTon?.[id]!=null?{productionKg:Number(nationalSupply.plantation.nationalTotalsTon[id])*1000,status:nationalSupply.plantation.status}:null;
+  const plantationNational=annualSupply2024.plantation?.nationalTotalsTon?.[id]!=null?{productionKg:Number(annualSupply2024.plantation.nationalTotalsTon[id])*1000,status:annualSupply2024.plantation.status}:null;
   const plantationProvince=p?.marketSupplyReference2024?.plantation?.[id];
   if(plantationNational||plantationProvince){
    supplyRefs.push({
@@ -933,13 +934,13 @@
     nationalAnnualSupply:plantationNational?.productionKg!=null?Number(plantationNational.productionKg)/1000:null,
     provinceAnnualSupply:plantationProvince?.productionKg!=null?Number(plantationProvince.productionKg)/1000:null,
     referenceYear:2024,
-    source:nationalSupply.plantation?.source||"BPS plantation production 2024",
+    source:annualSupply2024.plantation?.source||"BPS plantation production 2024",
     status:plantationNational?.status||plantationProvince?.status||"official_provincial_annual_supply_partial",
     comparability:"annual_supply_reference_only; provincial/daily capacity pending"
    });
   }
   // KKP/BPS aquaculture output is also annual output; never convert it to daily supply here.
-  const aquaNational=nationalSupply.aquaculture?.recordsTon?.[id];
+  const aquaNational=annualSupply2024.aquaculture?.recordsTon?.[id];
   const aquaProvince=p?.aquacultureProductionReference2024Bps?.[id];
   if(aquaNational!=null||aquaProvince!=null){
    supplyRefs.push({
@@ -947,19 +948,19 @@
     nationalAnnualSupply:aquaNational!=null?Number(aquaNational):null,
     provinceAnnualSupply:aquaProvince!=null?Number(aquaProvince):null,
     referenceYear:2024,
-    source:nationalSupply.aquaculture?.source||"KKP aquaculture production 2024",
-    status:nationalSupply.aquaculture?.status||"official_annual_aquaculture_output_reference",
+    source:annualSupply2024.aquaculture?.source||"KKP aquaculture production 2024",
+    status:annualSupply2024.aquaculture?.status||"official_annual_aquaculture_output_reference",
     comparability:"annual_aquaculture_output_reference; provincial/daily capacity pending; no stock allocation"
    });
   }
-  const aquaBpsNational=nationalSupply.aquacultureBps?.nationalTotalsTon?.[id];
+  const aquaBpsNational=annualSupply2024.aquacultureBps?.nationalTotalsTon?.[id];
   if(aquaBpsNational!=null){
    supplyRefs.push({
     commodityId:id,unit:"tonne/year",
     nationalAnnualSupply:Number(aquaBpsNational),
     provinceAnnualSupply:aquaProvince!=null?Number(aquaProvince):null,
     referenceYear:2024,
-    source:nationalSupply.aquacultureBps?.source||"BPS aquaculture production 2024",
+    source:annualSupply2024.aquacultureBps?.source||"BPS aquaculture production 2024",
     status:"official_provincial_annual_aquaculture_output_reference",
     comparability:"BPS provincial annual output; do not reconcile to KKP national total; daily capacity pending"
    });
