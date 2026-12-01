@@ -2019,3 +2019,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Implementation commits: `eb85f372ce2c388f3058a67668a41746086d75a4`, `947a6708a30f5bb0b98e55afbd382a265e7d3c59`.
 - Regression commit: `425ea870bff63e06c5743b46935e6d7ede106745`.
 - New commits are not yet CI-verified; no success claim is made until Actions returns a completed run.
+
+
+## 2026-12-01 — fix annual supply scope binding
+
+- Found and corrected a runtime scope bug in `physicalDemandCapacityReference()`: plantation and aquaculture annual production references are stored under `s.national.marketSupplyReference2024`, but the API had been reading them from the 2025 object. This could expose provincial references while silently omitting national annual supply.
+- Added an explicit `annualSupply2024` scope and bound BPS plantation 2024, KKP aquaculture 2024, and BPS aquaculture 2024 national references to it.
+- Regression now verifies that the Lampung coconut reference has a positive national annual supply, uses `tonne/year`, and retains its BPS source marker.
+- Runtime commit: `9d42308e6e12e83e9b0f438d4823d791d529d171`.
+- Regression commit: `42272019d6f91128159023579d6ab221657ad607`.
+- GitHub reports no workflow run attached to the new regression commit yet; therefore this change is **not CI-verified**.
+- No map files were modified.
