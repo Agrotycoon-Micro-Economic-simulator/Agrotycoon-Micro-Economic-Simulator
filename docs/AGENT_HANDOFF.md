@@ -2041,3 +2041,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Regression commit: `6b683ecd393730bec09cde223e4a73837e8f9769`.
 - New changes are not CI-verified yet; no green claim is made.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-02 — regression fixture cleanup after aquaculture mapping
+
+- Re-checked the current branch after the aquaculture catalog-mapping hardening.
+- Found a duplicate `const patin` declaration in `tests/national-economy.test.js` introduced in the latest regression continuation. This is a test-source defect, not a runtime economic-model issue, and would prevent the Node test file from parsing.
+- Removed the duplicate declaration while preserving the aquaculture assertions for Lampung patin: provincial annual supply 22,359 tonnes, national KKP-mapped annual supply 22,359 tonnes, and `dailyCapacity === null`.
+- Test cleanup commit: `37389aa06db37497992614be92dbcaa3809b8e37`.
+- GitHub reports no workflow run attached to this commit yet. CI is therefore **not verified**; no green claim is made.
+- Runtime mapping changes remain unchanged. `peta.html` and `js/map_engine.js` remain untouched.
+- Next target: continue auditing source-to-game commodity mappings across the remaining physical production references, with explicit regression coverage for every mapping boundary before introducing any executable daily capacity.
