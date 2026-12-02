@@ -2030,3 +2030,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Regression commit: `42272019d6f91128159023579d6ab221657ad607`.
 - GitHub reports no workflow run attached to the new regression commit yet; therefore this change is **not CI-verified**.
 - No map files were modified.
+
+
+## 2026-12-02 — aquaculture catalog mapping hardening
+
+- Found and corrected a runtime boundary bug in `physicalDemandCapacityReference()`: KKP aquaculture annual records are keyed by source species IDs, while the public API is queried by game commodity IDs. The previous lookup could therefore miss national aquaculture supply even when `catalogMapping` existed.
+- Runtime now resolves KKP national aquaculture records through `catalogMapping`, and resolves the BPS aquaculture national total through the same mapping when necessary. Provincial BPS output already uses catalog commodity IDs and remains directly addressable.
+- Regression now verifies Lampung patin exposes both provincial and national annual supply references and remains non-executable for daily capacity.
+- Implementation commit: `d2e868db314a365aef4ec6f7eef9c208f1dc7671`.
+- Regression commit: `6b683ecd393730bec09cde223e4a73837e8f9769`.
+- New changes are not CI-verified yet; no green claim is made.
+- `peta.html` and `js/map_engine.js` remain untouched.
