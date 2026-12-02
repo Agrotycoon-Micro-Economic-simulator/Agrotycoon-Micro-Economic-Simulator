@@ -1035,7 +1035,6 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.match(kelapa.supplyReferences[0].comparability, /annual_supply_reference_only/);
   assert.equal(kelapa.capacity.status, 'annual_supply_reference_only_daily_capacity_pending');
   const patin = api.physicalDemandCapacityReference('patin', 'lampung');
-  const patin = api.physicalDemandCapacityReference('patin', 'lampung');
   const patinSupply = patin.supplyReferences.find(row => row.source && /aquaculture/i.test(row.comparability||''));
   assert.ok(patinSupply);
   assert.equal(patinSupply.provinceAnnualSupply, 22359);
