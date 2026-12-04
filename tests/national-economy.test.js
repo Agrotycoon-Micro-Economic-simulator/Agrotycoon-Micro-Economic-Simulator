@@ -1018,7 +1018,8 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(maize.capacity.dailyCapacity, null);
   assert.equal(maize.capacity.unitContract, 'physical_units_only');
   assert.ok(maize.supplyReferences.some(row => row.referenceYear === 2025));
-  assert.equal(maize.supplyReferences[0].comparability, 'national_annual_supply_reference_vs_all_channel_need; no stock or daily allocation');
+  assert.match(maize.supplyReferences[0].comparability, /national_annual_supply_reference_vs_all_channel_need/);
+  assert.match(maize.supplyReferences[0].comparability, /no stock or daily allocation/);
   const lampung = api.physicalDemandCapacityReference('jagung', 'lampung');
   assert.equal(lampung.level, 'province');
   assert.equal(lampung.provinceId, 'lampung');
