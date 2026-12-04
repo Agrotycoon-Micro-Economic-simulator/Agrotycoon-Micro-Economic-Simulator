@@ -1024,6 +1024,15 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(lampung.provinceId, 'lampung');
   assert.ok(lampung.population > 0);
   assert.equal(lampung.capacity.dailyCapacity, null);
+  const lampungMaize = lampung.supplyReferences.find(row => row.commodityId === 'jagung');
+  assert.ok(lampungMaize);
+  assert.equal(lampungMaize.provinceAnnualSupply, 1260000);
+  assert.match(lampungMaize.comparability, /14% moisture/);
+  const ntbMaize = api.physicalDemandCapacityReference('jagung', 'nusa-tenggara-barat').supplyReferences.find(row => row.commodityId === 'jagung');
+  assert.equal(ntbMaize.provinceAnnualSupply, 1180000);
+  const acehMaize = api.physicalDemandCapacityReference('jagung', 'aceh').supplyReferences.find(row => row.commodityId === 'jagung');
+  assert.equal(acehMaize.provinceAnnualSupply, null);
+  assert.match(acehMaize.comparability, /do not allocate national remainder/);
   const kelapa = api.physicalDemandCapacityReference('kelapa', 'lampung');
   assert.equal(kelapa.demand.unit, 'kg');
   assert.equal(kelapa.supplyReferences.length, 1);
