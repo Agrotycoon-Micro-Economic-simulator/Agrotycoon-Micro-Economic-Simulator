@@ -2127,3 +2127,10 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Updated regression coverage to assert both source series and the BPS provincial observation separately. Test commit: `45205af1ce9098bf82efcacd6fb1bc5a9f632341`.
 - Aquaculture runtime mapping fix remains commit `ee6dfe90e6e4c6c3ac576532407cf8b54dc05bd0`. Workflow run 733 failed only because the test expected the BPS Lampung number to equal the KKP national number; the correction is not yet CI-verified.
 - Keep the source-series distinction in any future comparisons; do not overwrite, average, or force equality between KKP and BPS. Daily capacity remains null.
+
+
+## 2026-12-04 — targeted regression run 734 progress
+
+- Run `47275058115` (Targeted Regression Tests, run 734) for test commit `45205af1ce9098bf82efcacd6fb1bc5a9f632341` has completed successfully through: combined Node regression suites (market/NPC/inventory), UTL oil-palm benchmark guard, UTP broiler benchmark guard, UTP cattle benchmark guard, official 2024 livestock price benchmark guard, and all standalone Node regression tests.
+- Browser/E2E phase is still running: Playwright/Chromium installation in progress at last check; browser/E2E tests have not yet run. Overall workflow is therefore **in progress**, not green yet.
+- The separate KKP/BPS patin assertions passed in the completed Node regression step, including BPS Lampung patin 22,359 tonnes/year and separate KKP/BPS national totals.
