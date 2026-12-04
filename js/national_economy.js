@@ -921,9 +921,28 @@
   if(id==="jagung"&&maize){
    supplyRefs.push({commodityId:id,unit:"tonne/year",nationalAnnualSupply:Number(maize.officialNationalProductionTon),provinceAnnualSupply:null,referenceYear:maize.referenceYear,source:maize.source,status:maize.status,comparability:"national_annual_supply_reference_vs_all_channel_need; no stock or daily allocation"});
   }
-  const hort=nationalSupply.horticulture?.records?.[id];
-  if(hort){
-   supplyRefs.push({commodityId:id,unit:"tonne/year",nationalAnnualSupply:Number(hort.productionTon||hort.productionTons||hort.productionKg/1000||0),provinceAnnualSupply:null,referenceYear:2025,source:nationalSupply.horticulture.source,status:nationalSupply.horticulture.status,comparability:"annual_supply_reference_only; provincial/daily capacity pending"});
+  const horticulture=nationalSupply.horticulture;
+  const hort=horticulture?.records?.[id];
+  const hortProvinceRaw=province&&horticulture?.provincialRecords?.[province]?.[id];
+  const hortProvince=Number.isFinite(Number(hortProvinceRaw))&&hortProvinceRaw!==null
+   ? Number(hortProvinceRaw)*Number(REAL_ECONOMIC_DATA.horticultureNationalProduction2025?.conversion?.tonnePerQuintal||0.1)
+   : null;
+  if(hort||hortProvince!==null){
+   const nationalTon=hort
+    ? Number.isFinite(Number(hort.productionKg))?Number(hort.productionKg)/1000:
+      Number.isFinite(Number(hort.productionQuintal))?Number(hort.productionQuintal)*0.1:null
+    :null;
+   supplyRefs.push({
+    commodityId:id,unit:"tonne/year",
+    nationalAnnualSupply:nationalTon,
+    provinceAnnualSupply:hortProvince,
+    referenceYear:2025,
+    source:horticulture?.source||"BPS/Kementan horticulture production 2025",
+    status:horticulture?.status||"official_annual_horticulture_output_reference",
+    comparability:horticulture?.provincialCoverage?.provinceIds?.includes(province)
+     ?"official_annual_horticulture_output; province observations converted from quintal at 100 kg/quintal; annual reference only; monthly/daily capacity pending"
+     :"national_annual_horticulture_output; no provincial allocation for this province; annual reference only; monthly/daily capacity pending"
+   });
   }
   // Official annual plantation output is a supply reference, not a daily harvest curve.
   const plantationNational=annualSupply2024.plantation?.nationalTotalsTon?.[id]!=null?{productionKg:Number(annualSupply2024.plantation.nationalTotalsTon[id])*1000,status:annualSupply2024.plantation.status}:null;
