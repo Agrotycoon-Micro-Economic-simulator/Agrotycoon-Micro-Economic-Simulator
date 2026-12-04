@@ -919,7 +919,23 @@
   }
   const maize=nationalSupply.jagung;
   if(id==="jagung"&&maize){
-   supplyRefs.push({commodityId:id,unit:"tonne/year",nationalAnnualSupply:Number(maize.officialNationalProductionTon),provinceAnnualSupply:null,referenceYear:maize.referenceYear,source:maize.source,status:maize.status,comparability:"national_annual_supply_reference_vs_all_channel_need; no stock or daily allocation"});
+   const provincialMaize=maize.provincialProduction2025Partial;
+   const provinceMaizeRow=province?provincialMaize?.records?.[province]:null;
+   const provinceMaizeTon=provinceMaizeRow&&Number.isFinite(Number(provinceMaizeRow.productionTon))
+    ?Number(provinceMaizeRow.productionTon):null;
+   supplyRefs.push({
+    commodityId:id,unit:"tonne/year",
+    nationalAnnualSupply:Number(maize.officialNationalProductionTon),
+    provinceAnnualSupply:provinceMaizeTon,
+    referenceYear:maize.referenceYear,
+    source:maize.source,
+    status:provinceMaizeTon!==null
+     ?"official_national_and_partial_provincial_annual_maize_output_reference"
+     :maize.status,
+    comparability:provinceMaizeTon!==null
+     ?"national_annual_supply_reference plus official rounded provincial fixed-figure observation at 14% moisture; partial province coverage; annual reference only; no stock or daily allocation"
+     :"national_annual_supply_reference_vs_all_channel_need; no verified provincial row for requested province; do not allocate national remainder; no stock or daily allocation"
+   });
   }
   const horticulture=nationalSupply.horticulture;
   const hort=horticulture?.records?.[id];
