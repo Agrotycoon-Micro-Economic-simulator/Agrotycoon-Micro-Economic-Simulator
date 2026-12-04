@@ -2118,3 +2118,12 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - The previous workflow run 732 failed before this runtime correction. A new targeted workflow was detected for commit `ee6dfe90e6e4c6c3ac576532407cf8b54dc05bd0` (run `47274974423`, number 733), initially queued. CI remains **not verified** until that run completes.
 - Test fixture repairs leading to this diagnosis: maize comparability semantics (`3a2b64bd7b7c43468c781302e57a187a6fc5bf96`), Lampung coconut source value (`d22443731452dfdbf6e2a60f194cebd8f89a9618`), and structured publisher assertion (`f123ec44780dc62d5834570110c42850ddb17f10`).
 - `peta.html` and `js/map_engine.js` remain untouched. Daily/monthly capacity remains null; annual output references are not injected into inventories or order books.
+
+
+## 2026-12-04 — preserve separate KKP and BPS patin annual series
+
+- Workflow run `47274974423` (run 733) confirmed the provincial aquaculture lookup now resolves Lampung patin, but exposed a stale expectation for the KKP national series: actual KKP national patin output is 383,209 tonnes/year, not 22,359. The latter is Lampung's BPS provincial observation.
+- The runtime intentionally exposes two distinct source series: KKP national patin = 383,209 tonnes/year; BPS national patin = 381,969 tonnes/year; BPS Lampung patin = 22,359 tonnes/year. Their small national difference is retained, not forcibly reconciled. The provincial BPS row is not substituted into KKP national output.
+- Updated regression coverage to assert both source series and the BPS provincial observation separately. Test commit: `45205af1ce9098bf82efcacd6fb1bc5a9f632341`.
+- Aquaculture runtime mapping fix remains commit `ee6dfe90e6e4c6c3ac576532407cf8b54dc05bd0`. Workflow run 733 failed only because the test expected the BPS Lampung number to equal the KKP national number; the correction is not yet CI-verified.
+- Keep the source-series distinction in any future comparisons; do not overwrite, average, or force equality between KKP and BPS. Daily capacity remains null.
