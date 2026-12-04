@@ -978,7 +978,7 @@
   const aquaMapping=annualSupply2024.aquaculture?.catalogMapping||{};
   const aquaSpeciesId=Object.keys(aquaMapping).find(speciesId=>aquaMapping[speciesId]===id);
   const aquaNational=aquaSpeciesId!=null?annualSupply2024.aquaculture.recordsTon?.[aquaSpeciesId]:null;
-  const aquaProvince=p?.aquacultureProductionReference2024Bps?.[id];
+  const aquaProvince=p?.aquacultureProductionReference2024Bps?.catalogProductionTon?.[id];
   if(aquaNational!=null||aquaProvince!=null){
    supplyRefs.push({
     commodityId:id,unit:"tonne/year",
