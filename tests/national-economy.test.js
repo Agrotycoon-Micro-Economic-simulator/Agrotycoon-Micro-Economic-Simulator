@@ -1041,7 +1041,7 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(kelapa.supplyReferences[0].provinceAnnualSupply, 83.76 * 1000);
   assert.ok(kelapa.supplyReferences[0].nationalAnnualSupply > 0);
   assert.equal(kelapa.supplyReferences[0].unit, 'tonne/year');
-  assert.equal(kelapa.supplyReferences[0].source.includes('BPS'), true);
+  assert.match(kelapa.supplyReferences[0].source.publisher, /Badan Pusat Statistik|BPS/);
   assert.match(kelapa.supplyReferences[0].comparability, /annual_supply_reference_only/);
   assert.equal(kelapa.capacity.status, 'annual_supply_reference_only_daily_capacity_pending');
   const patin = api.physicalDemandCapacityReference('patin', 'lampung');
