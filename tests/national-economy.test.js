@@ -1048,7 +1048,11 @@ test('physical demand and annual supply references stay separate from legacy mar
   const patinSupply = patin.supplyReferences.find(row => row.source && /aquaculture/i.test(row.comparability||''));
   assert.ok(patinSupply);
   assert.equal(patinSupply.provinceAnnualSupply, 22359);
-  assert.equal(patinSupply.nationalAnnualSupply, 22359);
+  assert.equal(patinSupply.nationalAnnualSupply, 383209);
+  const patinBpsSupply = patin.supplyReferences.find(row => row.source && /BPS provincial annual output/i.test(row.comparability||''));
+  assert.ok(patinBpsSupply);
+  assert.equal(patinBpsSupply.nationalAnnualSupply, 381969);
+  assert.equal(patinBpsSupply.provinceAnnualSupply, 22359);
   assert.equal(patin.capacity.dailyCapacity, null);
   const horticultureLampung = api.physicalDemandCapacityReference('bawang_merah', 'lampung');
   const horticultureLampungSupply = horticultureLampung.supplyReferences.find(row => /horticulture/i.test(row.comparability || ''));
