@@ -2088,3 +2088,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - The previous horticulture and maize runtime/test changes remain in place. Daily/monthly capacity remains null; source observations remain annual references only. No data is injected into order books or inventory.
 - Next: recheck the workflow for `3a2b64bd7b7c43468c781302e57a187a6fc5bf96`; if green, continue paddy GKG/rice-equivalent reconciliation and then plantation/aquaculture mappings. Do not infer meat or egg output from standing livestock/poultry populations.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-04 — second CI failure exposed stale plantation test fixture
+
+- Rechecked run `47274784592` (Targeted Regression Tests, run 730) after the maize comparability assertion repair. The previous stale-string assertion was cleared, but the same national-economy test then failed at `tests/national-economy.test.js:1041` on the Lampung coconut plantation annual reference.
+- Actual runtime value was `83,760 tonne/year`; the test expected `103.64 tonne/year`, which is not the Lampung source observation. The BPS table records Lampung coconut production as `83.76 thousand tonnes`; conversion to tonnes is `83.76 × 1,000 = 83,760`. The `103.64` value belongs to the North Sumatra row, not Lampung. This is a stale/misassigned test fixture, not a runtime conversion defect.
+- Corrected the Lampung expected value to `83.76 * 1000`. Test commit: `d22443731452dfdbf6e2a60f194cebd8f89a9618`.
+- Workflow run 730 remains failed on the pre-correction test commit; no push run had been returned yet for the correction commit at the time of this update. The correction is **not CI-verified**.
+- The maize comparability assertion repair is commit `3a2b64bd7b7c43468c781302e57a187a6fc5bf96`; handoff record for that repair: `e264040d7ec697013e8aa50ff181b3467c5474d3`.
+- Continue only after checking the next workflow run. Keep annual reference data separate from daily capacity, market inventory, and NPC order quantities. `peta.html` and `js/map_engine.js` remain untouched.
