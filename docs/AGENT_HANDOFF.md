@@ -2077,3 +2077,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - GitHub Actions runs and combined status queried for the test commit: 1 workflow runs, 0 status checks returned. CI is **not verified**; tests were not executed locally in this connector-only environment.
 - Horticulture mapping commits in this continuation: runtime `b1305f16e983c98254833cc016ba7651c2105a9a`; tests `626ffff62100d6d1a3efa107e46731ce6c4a2079`.
 - Next: continue verifying mapping semantics and source-unit conversions for paddy, plantation, aquaculture, livestock, and poultry. Standing animal counts must not be interpreted as annual meat/egg production. `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-04 — targeted regression failure analysis and assertion repair
+
+- Rechecked workflow run `47274648947` (Targeted Regression Tests, run 729) for test commit `d75ef24ac28a25d7627d5be4f258b4064ba153e9`. The `node-regression` job failed in the combined market/NPC/inventory test step.
+- Exact failure: `tests/national-economy.test.js:1021`, subtest `physical demand and annual supply references stay separate from legacy market quantities`. 130/131 assertions passed. The maize assertion expected the old exact comparability string, but the new provincial-reference behavior correctly adds `no verified provincial row for requested province; do not allocate national remainder` for the country-level reference. This was a stale test expectation, not a production-value mismatch.
+- Updated the test to assert the stable semantic fragments (`national_annual_supply_reference_vs_all_channel_need` and `no stock or daily allocation`) rather than the full mutable explanation string. Commit: `3a2b64bd7b7c43468c781302e57a187a6fc5bf96`.
+- No workflow run was returned yet for the assertion-repair commit at the time of this handoff update. The prior run remains failed; the fix is **not yet CI-verified**.
+- The previous horticulture and maize runtime/test changes remain in place. Daily/monthly capacity remains null; source observations remain annual references only. No data is injected into order books or inventory.
+- Next: recheck the workflow for `3a2b64bd7b7c43468c781302e57a187a6fc5bf96`; if green, continue paddy GKG/rice-equivalent reconciliation and then plantation/aquaculture mappings. Do not infer meat or egg output from standing livestock/poultry populations.
+- `peta.html` and `js/map_engine.js` remain untouched.
