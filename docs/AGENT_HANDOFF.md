@@ -2098,3 +2098,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Workflow run 730 remains failed on the pre-correction test commit; no push run had been returned yet for the correction commit at the time of this update. The correction is **not CI-verified**.
 - The maize comparability assertion repair is commit `3a2b64bd7b7c43468c781302e57a187a6fc5bf96`; handoff record for that repair: `e264040d7ec697013e8aa50ff181b3467c5474d3`.
 - Continue only after checking the next workflow run. Keep annual reference data separate from daily capacity, market inventory, and NPC order quantities. `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-04 — plantation source metadata assertion repair
+
+- Workflow run `47274839767` (Targeted Regression Tests, run 731) progressed past the stale Lampung production fixture after commit `d22443731452dfdbf6e2a60f194cebd8f89a9618`, then exposed a further stale test assumption at `tests/national-economy.test.js:1044`: the plantation source is a structured provenance object, not a string, so calling `.includes('BPS')` raised a TypeError.
+- Updated the assertion to inspect `source.publisher` and match the publisher name. Test commit: `f123ec44780dc62d5834570110c42850ddb17f10`.
+- The corrected Lampung coconut reference remains 83.76 thousand tonnes × 1,000 = 83,760 tonnes/year. Runtime source object and conversion are unchanged.
+- No workflow run was returned yet for commit `f123ec44780dc62d5834570110c42850ddb17f10`; the previous run 731 is failed and the latest assertion repair remains **not CI-verified**.
+- The sequence of failures has been in the same test block and has revealed outdated assertions in the old plantation fixture. Do not treat this as a runtime regression until the corrected targeted workflow finishes.
+- `peta.html` and `js/map_engine.js` remain untouched.
