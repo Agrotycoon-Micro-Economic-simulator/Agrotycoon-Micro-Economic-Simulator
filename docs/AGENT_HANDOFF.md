@@ -2052,3 +2052,16 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - GitHub reports no workflow run attached to this commit yet. CI is therefore **not verified**; no green claim is made.
 - Runtime mapping changes remain unchanged. `peta.html` and `js/map_engine.js` remain untouched.
 - Next target: continue auditing source-to-game commodity mappings across the remaining physical production references, with explicit regression coverage for every mapping boundary before introducing any executable daily capacity.
+
+
+## 2026-12-04 — horticulture provincial supply mapping
+
+- Re-checked the current `feat/production-tier-taxonomy` branch before continuing. The national economy API was exposing 2025 horticulture national annual output, but `physicalDemandCapacityReference(commodityId, provinceId)` returned `provinceAnnualSupply: null` even for the three provinces with actual BPS provincial observations.
+- Fixed `js/national_economy.js` to read `marketSupplyReference2025.horticulture.provincialRecords[provinceId][commodityId]`, then convert the source unit quintal/year to tonne/year using the dataset's declared `tonnePerQuintal` (0.1; 100 kg/quintal). It does not allocate national production to provinces outside the three observed provinces.
+- National output is exposed in tonne/year from the stored `productionKg` value (kg ÷ 1,000). The provincial value remains null when the requested province is outside the source coverage. Annual output remains a reference only; daily/monthly capacity and order-book injection remain null/disabled.
+- Regression tests added for Lampung bawang merah: national 2,186,156.844 tonne/year; provincial 1,289.78 tonne/year; also verifies Aceh has national reference but no fabricated provincial value.
+- Runtime commit: `b1305f16e983c98254833cc016ba7651c2105a9a`.
+- Test commit: `626ffff62100d6d1a3efa107e46731ce6c4a2079`.
+- GitHub Actions push runs and combined status were queried for the test commit; no runs or status checks were returned. CI is **not verified**, and the targeted Node test was not executed in this environment.
+- `peta.html` and `js/map_engine.js` remain untouched.
+- Next audit: check the remaining production-source boundaries and coverage semantics, especially whether national versus provincial data are kept distinct for maize, paddy, plantation, aquaculture, livestock, and poultry; do not infer meat/egg output from standing animal populations.
