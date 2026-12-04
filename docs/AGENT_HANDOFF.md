@@ -2065,3 +2065,15 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - GitHub Actions push runs and combined status were queried for the test commit; no runs or status checks were returned. CI is **not verified**, and the targeted Node test was not executed in this environment.
 - `peta.html` and `js/map_engine.js` remain untouched.
 - Next audit: check the remaining production-source boundaries and coverage semantics, especially whether national versus provincial data are kept distinct for maize, paddy, plantation, aquaculture, livestock, and poultry; do not infer meat/egg output from standing animal populations.
+
+
+## 2026-12-04 — partial provincial maize supply mapping
+
+- Continued the source-to-game mapping audit after horticulture. The 2025 maize runtime already retained two official provincial fixed-figure observations (Lampung and Nusa Tenggara Barat), but `physicalDemandCapacityReference('jagung', provinceId)` exposed only the national total and returned no provincial annual value.
+- Fixed the API to surface the matching provincial `productionTon` observation, preserving the source's 14% moisture basis and rounded-release quality. National production is not apportioned to provinces without source rows; other provinces return `provinceAnnualSupply: null` with an explicit no-allocation comparability note.
+- Regression coverage now asserts Lampung 1,260,000 tonnes, NTB 1,180,000 tonnes, and Aceh null; daily capacity remains null.
+- Runtime commit: `82a00988bac547452905d845049b27335cabcb9a`.
+- Test commit: `d75ef24ac28a25d7627d5be4f258b4064ba153e9`.
+- GitHub Actions runs and combined status queried for the test commit: 1 workflow runs, 0 status checks returned. CI is **not verified**; tests were not executed locally in this connector-only environment.
+- Horticulture mapping commits in this continuation: runtime `b1305f16e983c98254833cc016ba7651c2105a9a`; tests `626ffff62100d6d1a3efa107e46731ce6c4a2079`.
+- Next: continue verifying mapping semantics and source-unit conversions for paddy, plantation, aquaculture, livestock, and poultry. Standing animal counts must not be interpreted as annual meat/egg production. `peta.html` and `js/map_engine.js` remain untouched.
