@@ -2108,3 +2108,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - No workflow run was returned yet for commit `f123ec44780dc62d5834570110c42850ddb17f10`; the previous run 731 is failed and the latest assertion repair remains **not CI-verified**.
 - The sequence of failures has been in the same test block and has revealed outdated assertions in the old plantation fixture. Do not treat this as a runtime regression until the corrected targeted workflow finishes.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-04 — aquaculture provincial catalog mapping defect fixed
+
+- Workflow run `47274899474` (run 732) progressed beyond the maize and plantation fixture assertions and exposed a real runtime defect at the BPS aquaculture boundary: `physicalDemandCapacityReference` read `p.aquacultureProductionReference2024Bps[id]`, but the province object stores commodity totals under `p.aquacultureProductionReference2024Bps.catalogProductionTon[id]`.
+- Corrected the lookup to use `catalogProductionTon?.[id]`. This makes BPS provincial species output available under game commodity IDs while retaining the existing explicit species-to-catalog mapping. Runtime commit: `ee6dfe90e6e4c6c3ac576532407cf8b54dc05bd0`.
+- Existing regression assertion checks Lampung patin = 22,359 tonnes/year. The same API path also returns the BPS national total for patin (381,969 tonnes/year) through the source-species/catalog mapping; this is a BPS series and is deliberately not forced to reconcile with the separate KKP national series.
+- The previous workflow run 732 failed before this runtime correction. A new targeted workflow was detected for commit `ee6dfe90e6e4c6c3ac576532407cf8b54dc05bd0` (run `47274974423`, number 733), initially queued. CI remains **not verified** until that run completes.
+- Test fixture repairs leading to this diagnosis: maize comparability semantics (`3a2b64bd7b7c43468c781302e57a187a6fc5bf96`), Lampung coconut source value (`d22443731452dfdbf6e2a60f194cebd8f89a9618`), and structured publisher assertion (`f123ec44780dc62d5834570110c42850ddb17f10`).
+- `peta.html` and `js/map_engine.js` remain untouched. Daily/monthly capacity remains null; annual output references are not injected into inventories or order books.
