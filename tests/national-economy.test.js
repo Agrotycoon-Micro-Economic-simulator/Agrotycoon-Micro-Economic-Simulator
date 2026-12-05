@@ -1006,6 +1006,29 @@ test('official 2025 provincial consumer prices are runtime-bound and missing reg
 });
 
 
+test('BPS 2025 livestock product outputs bind separately from standing animal population across all provinces', () => {
+  const api = context.AgroNationalEconomy;
+  const national = api.snapshot().national.livestockProductionReference2025;
+  assert.ok(national);
+  assert.equal(national.referenceYear, 2025);
+  assert.equal(national.provisional, true);
+  assert.equal(Object.keys(national.records).length, 38);
+  assert.equal(national.coverage.observationCount, 152);
+  assert.equal(national.nationalTotalsTon.beef_meatyield, 499149.96);
+  assert.equal(national.provincialRowSumsTon.beef_meatyield, 499149.97);
+  assert.equal(national.provincialToNationalDifferencesTon.beef_meatyield, 0.01);
+  assert.equal(national.nationalTotalsTon.fresh_milk, 820874.80);
+  assert.equal(national.provincialRowSumsTon.fresh_milk, 820874.90);
+  assert.equal(national.provincialToNationalDifferencesTon.fresh_milk, 0.10);
+  for (const provinceId of Object.keys(national.records)) {
+    assert.equal(Object.keys(national.records[provinceId]).length, 4, provinceId);
+    for (const productId of Object.keys(national.products)) {
+      assert.ok(Number.isFinite(national.records[provinceId][productId]), provinceId + '/' + productId);
+      assert.ok(national.records[provinceId][productId] >= 0, provinceId + '/' + productId);
+    }
+  }
+});
+
 test('physical demand and annual supply references stay separate from legacy market quantities', () => {
   const api = context.AgroNationalEconomy;
   vm.runInContext("S = { name: 'physical-demand-capacity-reference-test' }", context);
@@ -1033,6 +1056,18 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(cattlePopulation.populationReferences[0].nationalPopulation, 13268492);
   assert.ok(cattlePopulation.populationReferences[0].provincePopulation > 0);
   assert.match(cattlePopulation.populationReferences[0].comparability, /not_annual_meat_or_milk_production/);
+  assert.equal(cattlePopulation.productionReferences.length, 1);
+  assert.equal(cattlePopulation.productionReferences[0].product, 'daging sapi (meatyield)');
+  assert.equal(cattlePopulation.productionReferences[0].nationalAnnualProduction, 499149.96);
+  assert.equal(cattlePopulation.productionReferences[0].provinceAnnualProduction, 18398.54);
+  assert.equal(cattlePopulation.productionReferences[0].unit, 'tonne/year');
+  assert.equal(cattlePopulation.productionReferences[0].provisional, true);
+  assert.match(cattlePopulation.productionReferences[0].comparability, /separate from standing_animal_population/);
+  const dairyPopulation = api.physicalDemandCapacityReference('sapi_perah', 'lampung');
+  assert.equal(dairyPopulation.productionReferences[0].product, 'susu sapi segar');
+  assert.equal(dairyPopulation.productionReferences[0].nationalAnnualProduction, 820874.80);
+  assert.equal(dairyPopulation.productionReferences[0].provinceAnnualProduction, 4051.88);
+
   const broilerPopulation = api.physicalDemandCapacityReference('ayam_pedaging', 'lampung');
   assert.ok(broilerPopulation);
   assert.equal(broilerPopulation.supplyReferences.length, 0);
@@ -1040,6 +1075,16 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(broilerPopulation.populationReferences[0].provincePopulation, 94814874);
   assert.equal(broilerPopulation.populationReferences[0].provisional, true);
   assert.match(broilerPopulation.populationReferences[0].comparability, /not_annual_meat_or_egg_production/);
+  assert.equal(broilerPopulation.productionReferences.length, 1);
+  assert.equal(broilerPopulation.productionReferences[0].product, 'daging ayam ras pedaging');
+  assert.equal(broilerPopulation.productionReferences[0].nationalAnnualProduction, 4061174.27);
+  assert.equal(broilerPopulation.productionReferences[0].provinceAnnualProduction, 115877.01);
+  const layerPopulation = api.physicalDemandCapacityReference('ayam_petelur', 'dki-jakarta');
+  assert.equal(layerPopulation.productionReferences[0].product, 'telur ayam ras petelur');
+  assert.equal(layerPopulation.productionReferences[0].nationalAnnualProduction, 6313544.84);
+  assert.equal(layerPopulation.productionReferences[0].provinceAnnualProduction, 0);
+  assert.equal(layerPopulation.populationReferences[0].provincePopulation, null);
+
   const unavailableLayerPopulation = api.physicalDemandCapacityReference('ayam_petelur', 'dki-jakarta');
   assert.ok(unavailableLayerPopulation);
   assert.equal(unavailableLayerPopulation.populationReferences[0].nationalPopulation, 426122209);
