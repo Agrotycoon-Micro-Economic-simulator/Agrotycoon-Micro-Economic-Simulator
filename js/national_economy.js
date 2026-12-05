@@ -498,7 +498,7 @@
     const aquacultureBpsProvincialProductionTon=p.aquacultureProductionReference2024Bps?.catalogProductionTon?.[id];
     const aquacultureBpsProvincialRecord=Number.isFinite(aquacultureBpsProvincialProductionTon)?{productionKg:aquacultureBpsProvincialProductionTon*1000,productionTon:aquacultureBpsProvincialProductionTon,referenceYear:2024,scope:"province"}:null;
     const plantationValue=REAL_ECONOMIC_DATA.plantationProduction2024Partial?.records?.[meta.id]?.[id];
-    const plantationProvincialRecord=Number.isFinite(plantationValue)?{productionKg:plantationValue*1000000,productionThousandTon:plantationValue,referenceYear:2024}:null;
+    const plantationProvincialRecord=Number.isFinite(plantationValue)?{productionKg:plantationValue*1000000,productionThousandTon:plantationValue,referenceYear:2024,productFormStatus:"source_product_form_not_resolved",catalogEquivalenceStatus:"not_verified_for_market_goods"}:null;
     const supplyRecord=id==="padi"?p.marketSupplyReference2025?.padi:(id==="jagung"?s.national.marketSupplyReference2025?.jagung?.provincialProduction2025Partial?.records?.[meta.id]:(plantationProvincialRecord||horticultureProvincialRecord||aquacultureBpsProvincialRecord||s.national.marketSupplyReference2025?.horticulture?.records?.[id]||null));
     const economics=typeof COMMODITY_ECONOMICS!=="undefined"&&COMMODITY_ECONOMICS?COMMODITY_ECONOMICS[id]:null;
     const unit=economics?.unit||(item.unitType==="ternak"?"ekor":item.unitType==="pohon"?"kg_hasil_pohon":item.unitType==="kolam"?"kg_hasil_kolam":item.unitType==="koloni"?"kg_madu":item.unitType==="rak"?"kg_hasil_rak":"kg");
@@ -983,7 +983,10 @@
     referenceYear:2024,
     source:annualSupply2024.plantation?.source||"BPS plantation production 2024",
     status:plantationNational?.status||plantationProvince?.status||"official_provincial_annual_supply_partial",
-    comparability:"annual_supply_reference_only; provincial/daily capacity pending"
+    productFormStatus:"source_product_form_not_resolved",
+    catalogEquivalenceStatus:"not_verified_for_market_goods",
+    marketExecutionStatus:"blocked_pending_product_form_and_harvest_curve",
+    comparability:"BPS_annual_estate_crop_production_reference_only; source table reports crop production in thousand tonnes but does not resolve the physical product form for direct game-market equivalence; do not treat oil-palm crop tonnes as CPO or TBS without a verified conversion; provincial/daily capacity and market execution pending"
    });
   }
   // KKP/BPS aquaculture output is also annual output; never convert it to daily supply here.
