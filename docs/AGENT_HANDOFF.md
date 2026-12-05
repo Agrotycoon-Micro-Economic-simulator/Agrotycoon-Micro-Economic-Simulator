@@ -2165,3 +2165,17 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Runtime null-preservation commits: `fe0c0ac59fc563526edc8328ba20d3fadef91a17` and `aa1c22c9676c22b7936f6a432e5fcbeb99ab3361`. Regression test commit: `3f4f461c6b2f5db6ec97800c24352a98a3212df8`.
 - Workflow run `47480718762` (run 738) for the population-reference test commit has passed all Node regression and benchmark steps, including the new standing-population assertions. At last check browser/E2E tests were running; full workflow conclusion pending.
 - The earlier paddy test workflow `47480660935` (run 736) completed successfully, including browser/E2E.
+
+
+
+## 2026-12-05 — plantation product-form and game-market equivalence guard
+
+- Audited the BPS 2024 plantation series and its runtime mapping. The source table reports seven plantation crop categories for all 38 provinces in thousand tonnes/year, but the current table metadata does not establish that each crop's recorded mass is directly equivalent to the game's raw or processed market commodity. This is material for oil palm: crop tonnes must not be silently treated as either TBS or CPO.
+- Updated `physicalDemandCapacityReference()` to expose explicit `productFormStatus`, `catalogEquivalenceStatus`, and `marketExecutionStatus`. All seven mapped plantation commodities are now marked `source_product_form_not_resolved`, `not_verified_for_market_goods`, and `blocked_pending_product_form_and_harvest_curve`. The annual source observation remains visible for reference, but it is not executable inventory or daily supply.
+- Added the same product-form boundary metadata to province-level plantation coverage records.
+- Runtime commit: `0145d8bbb410b661afd3cf9089f782c1ab072f17`.
+- Regression commit: `5959f705ea34759879953f611e00f5f5ee83c5de`; coverage asserts the boundary for kelapa sawit, kelapa, karet, kopi, kakao, teh, and tebu.
+- Workflow run `47505083721` (run 742) was triggered by the runtime commit and is in progress. The regression-test commit followed that trigger; do not claim the new assertions are CI-verified until a workflow checks a commit containing both runtime and test changes.
+- BPS source: `Produksi Tanaman Perkebunan Menurut Provinsi dan Jenis Tanaman (Ribu Ton), 2024`, 38 provinces, seven crops; source page updated 27 August 2026. Product-form conversion and crop-specific harvest curves remain **butuh riset lanjutan** before market execution.
+- Livestock/poultry standing population remains separate from meat, milk, and egg production. No output conversion or order-book injection was added.
+- `peta.html` and `js/map_engine.js` remain untouched.
