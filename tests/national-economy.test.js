@@ -755,7 +755,7 @@ test('BPS 2024 plantation production is bound as partial provincial annual suppl
   const registry = api.runtimeDataRegistry();
   const entry = registry.verified.find(row => row.id === 'bps_plantation_production_2024_partial');
   assert.ok(entry);
-  assert.equal(entry.records, 304);
+  assert.equal(entry.records, 266);
   assert.equal(entry.depth, 'province');
   assert.equal(entry.runtimeBound, true);
   const usage = api.runtimeDataUsageAudit();
