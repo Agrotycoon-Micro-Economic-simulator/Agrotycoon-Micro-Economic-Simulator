@@ -915,7 +915,19 @@
   const p=province?s.provinces[province]:null;
   const paddy=nationalSupply.padi;
   if(id==="padi"&&paddy){
-   supplyRefs.push({commodityId:id,unit:"tonne_rice_equivalent/year",nationalAnnualSupply:Number(paddy.nationalRiceEquivalentTon),provinceAnnualSupply:p?.marketSupplyReference2025?.padi?.riceEquivalentKg!=null?p.marketSupplyReference2025.padi.riceEquivalentKg/1000:null,referenceYear:paddy.referenceYear,source:paddy.source,status:paddy.status,comparability:"reference_only_household_demand_scope_must_not_be_assumed_equal_to_total_supply"});
+   const provincePaddy=p?.marketSupplyReference2025?.padi;
+   supplyRefs.push({
+    commodityId:id,product:"beras (ekuivalen dari produksi padi GKG)",unit:"tonne_rice_equivalent/year",
+    nationalAnnualSupply:Number(paddy.nationalRiceEquivalentTon),
+    provinceAnnualSupply:provincePaddy?.riceEquivalentKg!=null?Number(provincePaddy.riceEquivalentKg)/1000:null,
+    nationalAnnualPaddyGkg:Number(paddy.nationalProductionTonGkg),
+    provinceAnnualPaddyGkg:provincePaddy?.productionKgGkg!=null?Number(provincePaddy.productionKgGkg)/1000:null,
+    paddyUnit:"tonne_GKG/year",referenceYear:paddy.referenceYear,
+    nationalGkgProvincialDifferenceTon:Number(paddy.provincialToNationalDifferenceTonGkg),
+    provincialRiceEquivalentSumTon:Number(paddy.nationalRiceEquivalentTon),
+    source:paddy.source,status:paddy.status,
+    comparability:"GKG_paddy_and_rice_equivalent_are_distinct_products; national rice-equivalent supply is based on provincial BPS rice rows; 3-tonne GKG provincial-sum difference retained; household demand scope must not be assumed equal to total supply; annual reference only"
+   });
   }
   const maize=nationalSupply.jagung;
   if(id==="jagung"&&maize){
