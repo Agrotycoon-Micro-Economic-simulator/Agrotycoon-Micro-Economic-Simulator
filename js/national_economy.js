@@ -449,9 +449,9 @@
  }
  function applyLivestockProductionReference(s){
   const data=REAL_ECONOMIC_DATA.livestockProduction2025;
-  if(!s||!data||data.coverage?.verifiedProvinceCount!==38||data.coverage?.verifiedProductCount!==4)return {status:"source_not_loaded"};
+  if(!s||!data||data.coverage?.verifiedProvinceCount!==38||data.coverage?.verifiedProductCount!==7)return {status:"source_not_loaded"};
   const provinceIds=Object.keys(data.records||{}),productIds=Object.keys(data.products||{});
-  if(provinceIds.length!==38||productIds.length!==4||provinceIds.some(id=>!provinceRecords.some(p=>p.id===id)))return {status:"source_coverage_mismatch",provinceRows:provinceIds.length,productRows:productIds.length};
+  if(provinceIds.length!==38||productIds.length!==7||provinceIds.some(id=>!provinceRecords.some(p=>p.id===id)))return {status:"source_coverage_mismatch",provinceRows:provinceIds.length,productRows:productIds.length};
   const sums=Object.fromEntries(productIds.map(id=>[id,0])),records={};
   productIds.forEach(id=>{const product=data.products[id];if(!catalog().some(item=>item.id===product.catalogSpeciesId))throw new Error("Livestock output species mapping mismatch: "+id);});
   provinceIds.forEach(provinceId=>{
