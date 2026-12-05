@@ -1040,6 +1040,10 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(broilerPopulation.populationReferences[0].provincePopulation, 94814874);
   assert.equal(broilerPopulation.populationReferences[0].provisional, true);
   assert.match(broilerPopulation.populationReferences[0].comparability, /not_annual_meat_or_egg_production/);
+  const unavailableLayerPopulation = api.physicalDemandCapacityReference('ayam_petelur', 'dki-jakarta');
+  assert.ok(unavailableLayerPopulation);
+  assert.equal(unavailableLayerPopulation.populationReferences[0].nationalPopulation, 426122209);
+  assert.equal(unavailableLayerPopulation.populationReferences[0].provincePopulation, null);
   const maize = api.physicalDemandCapacityReference('jagung');
   assert.equal(maize.level, 'country');
   assert.equal(maize.demand.unit, 'kg');
