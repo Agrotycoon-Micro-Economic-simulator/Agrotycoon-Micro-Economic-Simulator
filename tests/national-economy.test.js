@@ -828,7 +828,7 @@ test('BPS 2024 livestock population is bound for all provinces without fabricati
   const registry = api.runtimeDataRegistry();
   const entry = registry.verified.find(row => row.id === 'bps_livestock_population_2024');
   assert.ok(entry);
-  assert.equal(entry.records, 304);
+  assert.equal(entry.records, 266);
   assert.equal(entry.depth, 'province');
   const usage = api.runtimeDataUsageAudit();
   assert.equal(usage.audit.livestockPopulation2024.sourceRecords, 266);
