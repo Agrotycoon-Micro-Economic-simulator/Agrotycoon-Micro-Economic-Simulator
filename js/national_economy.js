@@ -846,7 +846,7 @@
   const poultry=REAL_ECONOMIC_DATA.poultryPopulation2025;
   if(poultry?.coverage?.verifiedProvinceCount===38)add("bps_poultry_population_2025","Badan Pusat Statistik / Kementerian Pertanian Ditjen PKH","official_statistic_provisional_all_provinces_population_stock",Object.keys(poultry.records||{}).length*Object.keys(poultry.species||{}).length,"province");
   const livestockProduction=REAL_ECONOMIC_DATA.livestockProduction2025;
-  if(livestockProduction?.coverage?.verifiedProvinceCount===38)add("bps_livestock_product_output_2025","Badan Pusat Statistik / Kementerian Pertanian Ditjen PKH","official_statistic_provisional_38_province_seven_product_output",Object.keys(livestockProduction.records||{}).length*Object.keys(livestockProduction.products||{}).length,"province");
+  if(livestockProduction?.coverage?.verifiedProvinceCount===38)add("bps_livestock_product_output_2025","Badan Pusat Statistik / Kementerian Pertanian Ditjen PKH","official_statistic_provisional_38_province_eight_product_output",Object.keys(livestockProduction.records||{}).length*Object.keys(livestockProduction.products||{}).length,"province");
   const aquaculture=REAL_ECONOMIC_DATA.aquacultureNationalProduction2024;
   if(aquaculture)add("kkp_aquaculture_national_production_2024","Kementerian Kelautan dan Perikanan","official_validated_national_annual_output",Object.keys(aquaculture.recordsTon||{}).length,"country");
   const aquacultureBps=REAL_ECONOMIC_DATA.aquacultureProvincialProduction2024Bps;
