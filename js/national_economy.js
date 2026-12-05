@@ -1014,9 +1014,34 @@
     comparability:"BPS provincial annual output; do not reconcile to KKP national total; daily capacity pending"
    });
   }
-  if(!anchor&&!supplyRefs.length)return null;
+  const populationRefs=[];
+  const livestock=s.national.livestockPopulationReference2024;
+  if(livestock){
+   const speciesId=Object.keys(livestock.catalogMapping||{}).find(key=>livestock.catalogMapping[key]===id);
+   const nationalHead=speciesId!=null?livestock.nationalTotals?.[speciesId]:null;
+   const provinceHead=p?.livestockPopulationReference2024?.catalogPopulation?.[id];
+   if(nationalHead!=null||provinceHead!=null)populationRefs.push({
+    commodityId:id,unit:"head",nationalPopulation:Number(nationalHead),
+    provincePopulation:provinceHead!=null?Number(provinceHead):null,
+    referenceYear:2024,source:livestock.source,status:livestock.status,
+    comparability:"standing_livestock_population_stock_not_annual_meat_or_milk_production; do not convert to output without slaughter, age/sex, mortality, replacement, liveweight, carcass/milk yield and production-system data"
+   });
+  }
+  const poultry=s.national.poultryPopulationReference2025;
+  if(poultry){
+   const speciesId=Object.keys(poultry.catalogMapping||{}).find(key=>poultry.catalogMapping[key]===id);
+   const nationalHead=speciesId!=null?poultry.nationalTotals?.[speciesId]:null;
+   const provinceHead=p?.poultryPopulationReference2025?.catalogPopulation?.[id];
+   if(nationalHead!=null||provinceHead!=null)populationRefs.push({
+    commodityId:id,unit:"head",nationalPopulation:Number(nationalHead),
+    provincePopulation:provinceHead!=null?Number(provinceHead):null,
+    referenceYear:2025,source:poultry.source,status:poultry.status,provisional:true,
+    comparability:"standing_poultry_population_stock_not_annual_meat_or_egg_production; do not convert to output without laying rate, flock age, mortality, replacement, liveweight, carcass yield and production-system data"
+   });
+  }
+  if(!anchor&&!supplyRefs.length&&!populationRefs.length)return null;
   const capacityStatus=supplyRefs.length?"annual_supply_reference_only_daily_capacity_pending":"no_verified_annual_supply_reference";
-  return {level:province?"province":"country",provinceId:province,population,commodityId:id,demand,supplyReferences:supplyRefs,capacity:{status:capacityStatus,unitContract:"physical_units_only",dailyCapacity:null,monthlyCapacity:null,conversionStatus:"no_legacy_index_conversion",marketExecutionStatus:"reference_only_not_order_book_inventory"}};
+  return {level:province?"province":"country",provinceId:province,population,commodityId:id,demand,supplyReferences:supplyRefs,populationReferences:populationRefs,capacity:{status:capacityStatus,unitContract:"physical_units_only",dailyCapacity:null,monthlyCapacity:null,conversionStatus:"no_legacy_index_conversion",marketExecutionStatus:"reference_only_not_order_book_inventory"}};
  }
  function physicalDemandSnapshot(provinceId){const s=ensure();if(!s)return null;const population=provinceId?((s.provinces[String(provinceId)]||{}).population):POPULATION;if(!population)return null;const anchors={};Object.entries(PHYSICAL_DEMAND_ANCHORS_2025).forEach(([id,a])=>{const annualTotal=a.annualPerCapita*population;anchors[id]={unit:a.unit,annualPerCapita:a.annualPerCapita,annualTotal,monthlyTotal:annualTotal/12,sourceCommodity:a.sourceCommodity,source:a.source,status:a.status,year:a.year};});return {level:provinceId?"province":"country",provinceId:provinceId||null,population,anchors};}
  function commodityPhysicalCoverageSnapshot(provinceId){
