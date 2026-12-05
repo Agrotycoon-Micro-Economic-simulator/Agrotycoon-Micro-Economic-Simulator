@@ -2183,3 +2183,16 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 
 - CI failure analysis: run `47505083721` (run 742) checked runtime commit `0145d8bbb410b661afd3cf9089f782c1ab072f17` and failed in the national-economy regression because the existing test still expected the old comparability token `annual_supply_reference_only`. The new runtime explanation is intentionally more specific; all 130 other assertions in that Node step passed.
 - Updated the stale assertion to expect `BPS_annual_estate_crop_production_reference_only`. Assertion repair commit: `906ac52f69cf0e80df3f519fd7fa833bf6970a87`. The repair has not yet been CI-verified.
+
+## 2026-12-05 — BPS 2025 annual livestock product output integrated
+
+- Added four distinct 2025 BPS provincial product-output series for all 38 provinces: beef (meatyield), broiler chicken meat, layer eggs, and fresh cow milk. Each product keeps its own source title, source URL, product form, tonne/year unit, and provisional status.
+- Bound the 152 source observations into js/national_economy.js as livestockProductionReference2025; the runtime validates all 38 province rows, four product mappings, row sums, and published national/provincial differences.
+- physicalDemandCapacityReference() now exposes productionReferences separately from supplyReferences and populationReferences. Species lookups return their annual output product while standing animal population remains in head; no output is inferred from animal counts.
+- Lampung annual output references: beef meatyield 18,398.54 t; broiler meat 115,877.01 t; layer eggs 220,029.48 t; fresh milk 4,051.88 t. National references: beef 499,149.96 t; broiler meat 4,061,174.27 t; layer eggs 6,313,544.84 t; fresh milk 820,874.80 t.
+- Source arithmetic differences are retained: beef provincial row sum 499,149.97 t (+0.01 t); fresh milk provincial row sum 820,874.90 t (+0.10 t). These are not forced to equal the published national totals.
+- Annual output references do not create daily capacity, inventory, market stock, or NPC order quantities. Daily/monthly capacity remains null.
+- Data commit: c1878b2bfc13b49391cb920c5fded4eddc258cc3. Runtime commit: 88a36415cb993600e7f30226c16c520a6d6c3883. Initial regression commit: 345b9fa78559aa1ad2bdcc0f18c0c17d8d1bf50e.
+- Initial regression run 47505366607 failed only on strict floating-point equality for the summed beef row value (actual 499149.96999999986, expected 499149.97). Runtime data checks and separate product-reference assertions passed. Changed sum assertions to a 1e-6 tolerance; correction commit 760a6ddf4ab98a34bcec018627ad44794938e65c.
+- Workflow run 47505401056 for the tolerance-corrected test commit is in progress. Do not report the new livestock output integration as CI-verified until it completes.
+- Source datasets are BPS 2025 preliminary provincial tables; source values and definitions are recorded in js/real_economic_data.js. peta.html and js/map_engine.js remain untouched.
