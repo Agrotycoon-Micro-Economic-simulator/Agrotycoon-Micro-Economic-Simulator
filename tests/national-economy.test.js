@@ -1023,8 +1023,8 @@ test('BPS 2025 livestock product outputs bind separately from standing animal po
   assert.equal(national.nationalTotalsTon.goat_meatyield, 60986.59);
   assert.equal(national.nationalTotalsTon.sheep_meatyield, 29681.91);
   assert.equal(national.nationalTotalsTon.duck_eggs, 290002.09);
-  assert.equal(national.provincialRowSumsTon.goat_meatyield, 60986.59);
-  assert.equal(national.provincialRowSumsTon.sheep_meatyield, 29681.91);
+  assert.ok(Math.abs(national.provincialRowSumsTon.goat_meatyield - 60986.59) < 0.000001);
+  assert.ok(Math.abs(national.provincialRowSumsTon.sheep_meatyield - 29681.91) < 0.000001);
   assert.ok(Math.abs(national.provincialRowSumsTon.duck_eggs - 290002.09) < 0.000001);
 
   for (const provinceId of Object.keys(national.records)) {
