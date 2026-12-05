@@ -1034,6 +1034,15 @@ test('BPS 2025 livestock product outputs bind separately from standing animal po
       assert.ok(national.records[provinceId][productId] >= 0, provinceId + '/' + productId);
     }
   }
+  const registry = api.runtimeDataRegistry();
+  const entry = registry.verified.find(row => row.id === 'bps_livestock_product_output_2025');
+  assert.ok(entry);
+  assert.equal(entry.records, 266);
+  const usage = api.runtimeDataUsageAudit();
+  assert.equal(usage.audit.livestockProductOutput2025.sourceRecords, 266);
+  assert.equal(usage.audit.livestockProductOutput2025.provinceRows, 38);
+  assert.equal(usage.audit.livestockProductOutput2025.productRows, 7);
+  assert.equal(usage.audit.livestockProductOutput2025.runtimeApplied, true);
 });
 
 test('physical demand and annual supply references stay separate from legacy market quantities', () => {
