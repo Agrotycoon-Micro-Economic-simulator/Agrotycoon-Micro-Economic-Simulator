@@ -1077,6 +1077,17 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.equal(kelapa.supplyReferences[0].unit, 'tonne/year');
   assert.match(kelapa.supplyReferences[0].source.publisher, /Badan Pusat Statistik|BPS/);
   assert.match(kelapa.supplyReferences[0].comparability, /annual_supply_reference_only/);
+  assert.match(kelapa.supplyReferences[0].comparability, /product form for direct game-market equivalence/);
+  assert.equal(kelapa.supplyReferences[0].productFormStatus, 'source_product_form_not_resolved');
+  assert.equal(kelapa.supplyReferences[0].catalogEquivalenceStatus, 'not_verified_for_market_goods');
+  assert.equal(kelapa.supplyReferences[0].marketExecutionStatus, 'blocked_pending_product_form_and_harvest_curve');
+  for (const commodityId of ['kelapa_sawit', 'kelapa', 'karet', 'kopi', 'kakao', 'teh', 'tebu']) {
+    const reference = api.physicalDemandCapacityReference(commodityId, 'lampung').supplyReferences.find(row => row.referenceYear === 2024);
+    assert.ok(reference, commodityId + ' annual plantation reference');
+    assert.equal(reference.productFormStatus, 'source_product_form_not_resolved', commodityId);
+    assert.equal(reference.catalogEquivalenceStatus, 'not_verified_for_market_goods', commodityId);
+    assert.equal(reference.marketExecutionStatus, 'blocked_pending_product_form_and_harvest_curve', commodityId);
+  }
   assert.equal(kelapa.capacity.status, 'annual_supply_reference_only_daily_capacity_pending');
   const patin = api.physicalDemandCapacityReference('patin', 'lampung');
   const patinSupply = patin.supplyReferences.find(row => row.source && /aquaculture/i.test(row.comparability||''));
