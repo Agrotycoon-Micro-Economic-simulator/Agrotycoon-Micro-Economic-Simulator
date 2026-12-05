@@ -1076,7 +1076,7 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.ok(kelapa.supplyReferences[0].nationalAnnualSupply > 0);
   assert.equal(kelapa.supplyReferences[0].unit, 'tonne/year');
   assert.match(kelapa.supplyReferences[0].source.publisher, /Badan Pusat Statistik|BPS/);
-  assert.match(kelapa.supplyReferences[0].comparability, /annual_supply_reference_only/);
+  assert.match(kelapa.supplyReferences[0].comparability, /BPS_annual_estate_crop_production_reference_only/);
   assert.match(kelapa.supplyReferences[0].comparability, /product form for direct game-market equivalence/);
   assert.equal(kelapa.supplyReferences[0].productFormStatus, 'source_product_form_not_resolved');
   assert.equal(kelapa.supplyReferences[0].catalogEquivalenceStatus, 'not_verified_for_market_goods');
