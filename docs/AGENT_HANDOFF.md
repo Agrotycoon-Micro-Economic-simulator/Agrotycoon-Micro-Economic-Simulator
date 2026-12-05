@@ -2179,3 +2179,7 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - BPS source: `Produksi Tanaman Perkebunan Menurut Provinsi dan Jenis Tanaman (Ribu Ton), 2024`, 38 provinces, seven crops; source page updated 27 August 2026. Product-form conversion and crop-specific harvest curves remain **butuh riset lanjutan** before market execution.
 - Livestock/poultry standing population remains separate from meat, milk, and egg production. No output conversion or order-book injection was added.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+- CI failure analysis: run `47505083721` (run 742) checked runtime commit `0145d8bbb410b661afd3cf9089f782c1ab072f17` and failed in the national-economy regression because the existing test still expected the old comparability token `annual_supply_reference_only`. The new runtime explanation is intentionally more specific; all 130 other assertions in that Node step passed.
+- Updated the stale assertion to expect `BPS_annual_estate_crop_production_reference_only`. Assertion repair commit: `906ac52f69cf0e80df3f519fd7fa833bf6970a87`. The repair has not yet been CI-verified.
