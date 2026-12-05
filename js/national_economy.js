@@ -1033,7 +1033,7 @@
    const nationalHead=speciesId!=null?poultry.nationalTotals?.[speciesId]:null;
    const provinceHead=p?.poultryPopulationReference2025?.catalogPopulation?.[id];
    if(nationalHead!=null||provinceHead!=null)populationRefs.push({
-    commodityId:id,unit:"head",nationalPopulation:Number(nationalHead),
+    commodityId:id,unit:"head",nationalPopulation:nationalHead!=null?Number(nationalHead):null,
     provincePopulation:provinceHead!=null?Number(provinceHead):null,
     referenceYear:2025,source:poultry.source,status:poultry.status,provisional:true,
     comparability:"standing_poultry_population_stock_not_annual_meat_or_egg_production; do not convert to output without laying rate, flock age, mortality, replacement, liveweight, carcass yield and production-system data"
