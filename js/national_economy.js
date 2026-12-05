@@ -449,9 +449,9 @@
  }
  function applyLivestockProductionReference(s){
   const data=REAL_ECONOMIC_DATA.livestockProduction2025;
-  if(!s||!data||data.coverage?.verifiedProvinceCount!==38||data.coverage?.verifiedProductCount!==7)return {status:"source_not_loaded"};
+  if(!s||!data||data.coverage?.verifiedProvinceCount!==38||data.coverage?.verifiedProductCount!==8)return {status:"source_not_loaded"};
   const provinceIds=Object.keys(data.records||{}),productIds=Object.keys(data.products||{});
-  if(provinceIds.length!==38||productIds.length!==7||provinceIds.some(id=>!provinceRecords.some(p=>p.id===id)))return {status:"source_coverage_mismatch",provinceRows:provinceIds.length,productRows:productIds.length};
+  if(provinceIds.length!==38||productIds.length!==8||provinceIds.some(id=>!provinceRecords.some(p=>p.id===id)))return {status:"source_coverage_mismatch",provinceRows:provinceIds.length,productRows:productIds.length};
   const sums=Object.fromEntries(productIds.map(id=>[id,0])),records={};
   productIds.forEach(id=>{const product=data.products[id];if(!catalog().some(item=>item.id===product.catalogSpeciesId))throw new Error("Livestock output species mapping mismatch: "+id);});
   provinceIds.forEach(provinceId=>{
@@ -917,7 +917,7 @@
   audit.poultryPopulation2025={sourceRecords:poultryProvinceIds.length*poultrySpeciesIds.length,availableRecords:poultryProvinceIds.reduce((sum,provinceId)=>sum+poultry.records[provinceId].filter(value=>value!==null).length,0),unavailableRecords:poultryProvinceIds.reduce((sum,provinceId)=>sum+poultry.records[provinceId].filter(value=>value===null).length,0),provinceRows:poultryProvinceIds.length,speciesRows:poultrySpeciesIds.length,runtimeApplied:poultryApplied&&poultryProvinceIds.length===38&&poultrySpeciesIds.length===4,runtimeBound:true};
   const livestockProduction=REAL_ECONOMIC_DATA.livestockProduction2025,livestockOutputProvinceIds=Object.keys(livestockProduction?.records||{}),livestockOutputProductIds=Object.keys(livestockProduction?.products||{});
   const livestockOutputApplied=livestockOutputProvinceIds.every(provinceId=>livestockOutputProductIds.every(id=>s.provinces[provinceId]?.livestockProductionReference2025?.productionTonByProduct?.[id]===livestockProduction.records[provinceId][id]));
-  audit.livestockProductOutput2025={sourceRecords:livestockOutputProvinceIds.length*livestockOutputProductIds.length,provinceRows:livestockOutputProvinceIds.length,productRows:livestockOutputProductIds.length,mappedCatalogCommodities:livestockOutputProductIds.filter(id=>catalog().some(item=>item.id===livestockProduction.products[id].catalogSpeciesId)).length,runtimeApplied:livestockOutputApplied&&livestockOutputProvinceIds.length===38&&livestockOutputProductIds.length===7&&s.national.livestockProductionReference2025?.referenceYear===2025,runtimeBound:true};
+  audit.livestockProductOutput2025={sourceRecords:livestockOutputProvinceIds.length*livestockOutputProductIds.length,provinceRows:livestockOutputProvinceIds.length,productRows:livestockOutputProductIds.length,mappedCatalogCommodities:livestockOutputProductIds.filter(id=>catalog().some(item=>item.id===livestockProduction.products[id].catalogSpeciesId)).length,runtimeApplied:livestockOutputApplied&&livestockOutputProvinceIds.length===38&&livestockOutputProductIds.length===8&&s.national.livestockProductionReference2025?.referenceYear===2025,runtimeBound:true};
   const aquacultureBps=REAL_ECONOMIC_DATA.aquacultureProvincialProduction2024Bps,aquacultureProvinceIds=Object.keys(aquacultureBps?.records||{}),aquacultureSpeciesIds=Object.keys(aquacultureBps?.species||{});
   const aquacultureBpsApplied=aquacultureProvinceIds.every(provinceId=>aquacultureSpeciesIds.every((id,index)=>s.provinces[provinceId]?.aquacultureProductionReference2024Bps?.countsTon?.[id]===aquacultureBps.records[provinceId][index]));
   audit.aquacultureProvincialProduction2024Bps={sourceRecords:aquacultureProvinceIds.length*aquacultureSpeciesIds.length,provinceRows:aquacultureProvinceIds.length,speciesRows:aquacultureSpeciesIds.length,mappedCatalogCommodities:Object.keys(aquacultureBps?.catalogMapping||{}).length,runtimeApplied:aquacultureBpsApplied&&aquacultureProvinceIds.length===38&&aquacultureSpeciesIds.length===11,runtimeBound:true};
@@ -1050,19 +1050,21 @@
   const productionRefs=[];
   const livestockProduction=s.national.livestockProductionReference2025;
   if(livestockProduction){
-   const productId=Object.keys(livestockProduction.products||{}).find(key=>livestockProduction.products[key].catalogSpeciesId===id);
-   const nationalTon=productId!=null?livestockProduction.nationalTotalsTon?.[productId]:null;
-   const provinceTon=productId!=null?p?.livestockProductionReference2025?.productionTonByProduct?.[productId]:null;
-   if(nationalTon!=null||provinceTon!=null){
-    const product=livestockProduction.products[productId];
-    productionRefs.push({
-     commodityId:id,productId,product:product.product,productForm:product.productForm,unit:"tonne/year",
-     nationalAnnualProduction:nationalTon!=null?Number(nationalTon):null,
-     provinceAnnualProduction:provinceTon!=null?Number(provinceTon):null,
-     referenceYear:2025,source:product.source,status:livestockProduction.status,provisional:true,
-     comparability:"official_2025_provisional_annual_product_output; separate from standing_animal_population; annual reference only; not daily supply, inventory, or NPC orders"
-    });
-   }
+   const productIds=Object.keys(livestockProduction.products||{}).filter(key=>livestockProduction.products[key].catalogSpeciesId===id);
+   productIds.forEach(productId=>{
+    const nationalTon=livestockProduction.nationalTotalsTon?.[productId];
+    const provinceTon=p?.livestockProductionReference2025?.productionTonByProduct?.[productId];
+    if(nationalTon!=null||provinceTon!=null){
+     const product=livestockProduction.products[productId];
+     productionRefs.push({
+      commodityId:id,productId,product:product.product,productForm:product.productForm,unit:"tonne/year",
+      nationalAnnualProduction:nationalTon!=null?Number(nationalTon):null,
+      provinceAnnualProduction:provinceTon!=null?Number(provinceTon):null,
+      referenceYear:2025,source:product.source,status:livestockProduction.status,provisional:true,
+      comparability:"official_2025_provisional_annual_product_output; separate from standing_animal_population; annual reference only; not daily supply, inventory, or NPC orders"
+     });
+    }
+   });
   }
   const populationRefs=[];
   const livestock=s.national.livestockPopulationReference2024;
