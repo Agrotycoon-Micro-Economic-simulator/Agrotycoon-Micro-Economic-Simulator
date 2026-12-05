@@ -1021,7 +1021,7 @@
    const nationalHead=speciesId!=null?livestock.nationalTotals?.[speciesId]:null;
    const provinceHead=p?.livestockPopulationReference2024?.catalogPopulation?.[id];
    if(nationalHead!=null||provinceHead!=null)populationRefs.push({
-    commodityId:id,unit:"head",nationalPopulation:Number(nationalHead),
+    commodityId:id,unit:"head",nationalPopulation:nationalHead!=null?Number(nationalHead):null,
     provincePopulation:provinceHead!=null?Number(provinceHead):null,
     referenceYear:2024,source:livestock.source,status:livestock.status,
     comparability:"standing_livestock_population_stock_not_annual_meat_or_milk_production; do not convert to output without slaughter, age/sex, mortality, replacement, liveweight, carcass/milk yield and production-system data"
