@@ -605,7 +605,7 @@ window.REAL_ECONOMIC_DATA={
    duck_meat:{catalogSpeciesId:"bebek",product:"daging itik/itik manila",unit:"tonne/year",productForm:"duck_meat",source:{publisher:"Badan Pusat Statistik; source agency Kementerian Pertanian, Ditjen Peternakan dan Kesehatan Hewan",title:"Produksi Daging Itik/Itik Manila menurut Provinsi (Ton), 2025",url:"https://www.bps.go.id/assets/statistics-table/2/NDg5IzI%3D/produksi-daging-itik-itik-manila-menurut-provinsi.html",lastUpdated:"2026-02-26",qualityStatus:"official_2025_provisional"}}
   },
   nationalTotalsTon:{beef_meatyield:499149.96,broiler_meat:4061174.27,layer_eggs:6313544.84,fresh_milk:820874.80,goat_meatyield:60986.59,sheep_meatyield:29681.91,duck_eggs:290002.09,duck_meat:44562.82},
-  provincialRowSumsTon:{beef_meatyield:499149.97,broiler_meat:4061174.27,layer_eggs:6313544.84,fresh_milk:820874.90,goat_meatyield:60986.59,sheep_meatyield:29681.91,duck_eggs:290002.09},
+  provincialRowSumsTon:{beef_meatyield:499149.97,broiler_meat:4061174.27,layer_eggs:6313544.84,fresh_milk:820874.90,goat_meatyield:60986.59,sheep_meatyield:29681.91,duck_eggs:290002.09,duck_meat:44562.82},
   provincialToNationalDifferencesTon:{beef_meatyield:0.01,broiler_meat:0,layer_eggs:0,fresh_milk:0.10,goat_meatyield:0,sheep_meatyield:0,duck_eggs:0,duck_meat:0},
   records:{
    "aceh":{beef_meatyield:16681.09,broiler_meat:46275.42,layer_eggs:1562.44,fresh_milk:10.03,goat_meatyield:904.72,sheep_meatyield:361.99,duck_eggs:7069.48,duck_meat:1112.23},
