@@ -2134,3 +2134,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Run `47275058115` (Targeted Regression Tests, run 734) for test commit `45205af1ce9098bf82efcacd6fb1bc5a9f632341` has completed successfully through: combined Node regression suites (market/NPC/inventory), UTL oil-palm benchmark guard, UTP broiler benchmark guard, UTP cattle benchmark guard, official 2024 livestock price benchmark guard, and all standalone Node regression tests.
 - Browser/E2E phase is still running: Playwright/Chromium installation in progress at last check; browser/E2E tests have not yet run. Overall workflow is therefore **in progress**, not green yet.
 - The separate KKP/BPS patin assertions passed in the completed Node regression step, including BPS Lampung patin 22,359 tonnes/year and separate KKP/BPS national totals.
+
+
+## 2026-12-05 — paddy GKG and rice-equivalent API separation
+
+- Confirmed targeted workflow run `47275058115` (run 734) completed with conclusion `success`. The combined Node regression, all benchmark guards, standalone Node tests, and browser/E2E phase completed successfully for test commit `45205af1ce9098bf82efcacd6fb1bc5a9f632341`.
+- Continued the national supply audit and found that the paddy source correctly stores two product forms but the public `physicalDemandCapacityReference('padi')` only exposed rice-equivalent totals. Expanded its supply reference to expose both product forms explicitly: national rice-equivalent production (34,690,959 tonnes/year), national paddy GKG production (60,207,101 tonnes/year), and province-level rice-equivalent plus GKG production (Lampung: 1,869,782 and 3,252,627 tonnes/year respectively).
+- Preserved the source arithmetic discrepancy: provincial GKG rows sum to 60,207,098 tonnes, 3 tonnes below the published national GKG total. Rice-equivalent provincial rows sum exactly to 34,690,959 tonnes. No artificial balancing adjustment was made.
+- API also labels the rice-equivalent product separately and warns that GKG paddy and rice are distinct products, household demand scope is not automatically comparable to total supply, and the values are annual references only. Daily/monthly capacity remains null; no stock or order-book injection.
+- Runtime commit: `1e03513aac3378a281c53516b7ba8203ef6eda04`. Regression test commit: `73b2622eab138ee05dbc5374388ff1cfd8aa7519`. The new paddy assertions have not yet been confirmed by a workflow run.
+- Next: verify the new workflow; then inspect livestock/poultry references to ensure standing population is not represented as meat/egg output, and continue validating plantation product/unit mappings.
+- `peta.html` and `js/map_engine.js` remain untouched.
