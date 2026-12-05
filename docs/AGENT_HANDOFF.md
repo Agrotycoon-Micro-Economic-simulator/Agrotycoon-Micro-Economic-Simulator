@@ -2145,3 +2145,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Runtime commit: `1e03513aac3378a281c53516b7ba8203ef6eda04`. Regression test commit: `73b2622eab138ee05dbc5374388ff1cfd8aa7519`. The new paddy assertions have not yet been confirmed by a workflow run.
 - Next: verify the new workflow; then inspect livestock/poultry references to ensure standing population is not represented as meat/egg output, and continue validating plantation product/unit mappings.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-05 — livestock/poultry population exposed separately from annual output
+
+- The paddy regression run `47480660935` (run 736) has passed the combined Node regression suites, UTL oil-palm guard, UTP broiler guard, UTP cattle guard, official 2024 livestock price guard, and all standalone Node tests. At last check Playwright/Chromium installation was still in progress; browser/E2E phase and overall workflow are not yet verified.
+- Added explicit product-form fields to `physicalDemandCapacityReference('padi')`: rice-equivalent output and paddy GKG output are separate. Source arithmetic is preserved: national GKG 60,207,101 tonnes; provincial GKG sum 60,207,098 tonnes (−3 tonnes); rice-equivalent sum 34,690,959 tonnes. Lampung references: 3,252,627 tonnes GKG and 1,869,782 tonnes rice equivalent. Runtime commit `1e03513aac3378a281c53516b7ba8203ef6eda04`; test commit `73b2622eab138ee05dbc5374388ff1cfd8aa7519`.
+- Extended the same API with a separate `populationReferences` array for livestock/poultry standing population. It reports unit `head`, reference year, source, and explicit non-output comparability warning. It does not add population stock to annual supply references, market inventory, or NPC orders.
+- Regression coverage added for Lampung beef cattle population and broiler population, asserting that both have empty `supplyReferences` and distinct `populationReferences`. National totals tested: beef cattle 13,268,492 head (2024); broiler 3,323,003,798 head (2025 provisional); Lampung broiler 94,814,874 head. Runtime commit `53e0ded1052b29d9fcd94955a330aeeb6769e677`; test commit `e46a7a3088c9961c5de258aebe2e3fa1fac7b551`.
+- New livestock/poultry test commit has not yet returned a workflow run. The paddy test commit's Node and benchmark steps passed, but full workflow remains pending until browser/E2E completes.
+- Important: standing livestock/poultry counts are not annual meat, milk, or egg output. Output modelling still requires verified slaughter/laying rates, flock/herd age/sex structure, mortality, replacement, liveweight, carcass/milk yield, and production-system assumptions. These conversions remain **butuh riset lanjutan**.
+- `peta.html` and `js/map_engine.js` remain untouched.
