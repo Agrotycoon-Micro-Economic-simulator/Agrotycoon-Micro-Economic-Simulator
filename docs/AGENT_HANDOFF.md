@@ -2156,3 +2156,12 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - New livestock/poultry test commit has not yet returned a workflow run. The paddy test commit's Node and benchmark steps passed, but full workflow remains pending until browser/E2E completes.
 - Important: standing livestock/poultry counts are not annual meat, milk, or egg output. Output modelling still requires verified slaughter/laying rates, flock/herd age/sex structure, mortality, replacement, liveweight, carcass/milk yield, and production-system assumptions. These conversions remain **butuh riset lanjutan**.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+## 2026-12-05 — unavailable poultry population cells remain null
+
+- Added a fail-safe for source cells that are explicitly unavailable: population API fields now preserve null instead of coercing it to numeric zero. Applied to both livestock and poultry national population lookups.
+- Added regression coverage for DKI Jakarta layer hens: national reference 426,122,209 head, but the DKI provincial cell is unavailable and must remain `provincePopulation: null`, not zero.
+- Runtime null-preservation commits: `fe0c0ac59fc563526edc8328ba20d3fadef91a17` and `aa1c22c9676c22b7936f6a432e5fcbeb99ab3361`. Regression test commit: `3f4f461c6b2f5db6ec97800c24352a98a3212df8`.
+- Workflow run `47480718762` (run 738) for the population-reference test commit has passed all Node regression and benchmark steps, including the new standing-population assertions. At last check browser/E2E tests were running; full workflow conclusion pending.
+- The earlier paddy test workflow `47480660935` (run 736) completed successfully, including browser/E2E.
