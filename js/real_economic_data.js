@@ -649,7 +649,7 @@ window.REAL_ECONOMIC_DATA={
   },
   zeroInterpretation:"Numeric zero is retained as the published zero value; no output is inferred from animal population.",
   runtimeUse:"annual_product_output_reference_only_not_daily_supply_inventory_or_npc_order",
-  note:"All four BPS 2025 series are preliminary. Product outputs are kept separate from standing animal population and from live-animal catalog units. Beef uses the BPS meatyield definition, not carcass tonnes. Provincial rounded rows do not exactly reconcile to the published national totals for beef (+0.01 tonne) and fresh milk (+0.10 tonne); source differences are preserved. These annual observations are not divided into daily output or injected into inventory/order books."
+  note:"All eight BPS 2025 product series are preliminary. Product outputs are kept separate from standing animal population and from live-animal catalog units. Beef, goat, and sheep meat use the BPS meatyield definition, not carcass tonnes. Duck meat and duck/itik-manila eggs are separate products mapped to the duck species. Provincial rounded rows do not exactly reconcile to the published national totals for beef (+0.01 tonne) and fresh milk (+0.10 tonne); source differences are preserved. These annual observations are not divided into daily output or injected into inventory/order books."
  },
  aquacultureNationalProduction2024:{
   geography:"Indonesia",
