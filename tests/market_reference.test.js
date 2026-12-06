@@ -135,13 +135,15 @@ test("official BPJT tariff references expand to dated route records with route-s
 });
 
 test("derived per-capita demand estimates carry formulas and do not masquerade as official balance totals",()=>{
- const rice=context.REAL_ECONOMIC_DATA.riceNationalFoodDemand.nationalAnnualConsumptionEstimateTon;
+ const rice=context.REAL_ECONOMIC_DATA.riceNationalFoodDemand.derivedPerCapitaConsumptionEstimateTon;
  assert.equal(rice.value,26196813.48);
  assert.match(rice.status,/derived/);
  assert.match(rice.scope,/not comprehensive/);
- const maize=context.REAL_ECONOMIC_DATA.maizeNationalDemand.directHouseholdConsumptionTonnage;
+ const maize=context.REAL_ECONOMIC_DATA.maizeNationalDemand.derivedDirectHouseholdConsumptionEstimateTon;
  assert.equal(maize.value,426658.2);
  assert.match(maize.status,/derived/);
- assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalBalanceEstimate2025.value,null);
+ assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalDemand.directHouseholdConsumptionTonnage,null);
+ assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalBalanceEstimate2025,null);
+ assert.equal(context.REAL_ECONOMIC_DATA.riceNationalFoodDemand.nationalAnnualConsumptionEstimateTon,null);
  assert.ok(context.REAL_ECONOMIC_DATA.missingDataRegister.length>=5);
 });
