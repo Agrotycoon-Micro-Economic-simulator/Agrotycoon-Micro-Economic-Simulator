@@ -2,7 +2,9 @@
 window.REAL_ECONOMIC_DATA={
  meta:{schemaVersion:1,curatedAt:"2026-11-09"},
  sources:{
-  bpjt:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",accessed:"2026-10-17"},
+  bpjt:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Trans Jawa",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",accessed:"2026-12-07"},
+  bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-07"},
+  bpjtJambi:{publisher:"BPJT Kementerian PU / Hutama Karya",title:"Tarif Tol Betung–Tempino–Jambi Seksi 3",url:"https://bpjt.pu.go.id/tarif-tol-betung-tempino-jambi-seksi-3-bayung-lencir-simpang-ness-pijoan-resmi-berlaku-21-agustus-2026/",accessed:"2026-12-07",effectiveFrom:"2026-08-21",decision:"KEPMEN PU 7427/KPTS/Mn/2026"},
   bapanas:{publisher:"Badan Pangan Nasional",title:"Harga pangan tingkat konsumen nasional periode Maret 2026",url:"https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1776912136.pdf",period:"2026-03"},
   fertilizer:{publisher:"Kementerian Pertanian",title:"HET pupuk bersubsidi",url:"https://psp.pertanian.go.id/faq/kategori/11",period:"2025-10-22"},
   spora:{publisher:"Ditjen PKH Kementan",title:"Sistem Informasi Produksi dan Harga Pakan",url:"https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/data-harga",accessed:"2026-10-17"},
@@ -11,6 +13,7 @@ window.REAL_ECONOMIC_DATA={
   sweetPotatoGuide:{publisher:"BPTP Kalteng Kementan",title:"Teknis Budidaya Ubi Jalar",url:"https://repository.pertanian.go.id/items/fcdaa565-7885-4768-97dd-bc82b21f21b0",period:"2020"},
   coconutOutlook:{publisher:"Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",title:"Outlook Komoditas Perkebunan Kelapa Tahun 2025, Lampiran 27",url:"https://satudata.pertanian.go.id/assets/docs/publikasi/OUTLOOK_KELAPA_2025_sign.pdf",period:"2002-2024",note:"Harga kelapa belum dikupas nasional; sumber dasar BPS/Susenas, diolah Pusdatin Kementan."}
  },
+ tollDataCoverage:{asOf:"2026-12-07",officialSources:["bpjt","bpjtJabodetabek","bpjtJambi"],coverageStatus:"partial_verified_route_matrix_not_nationwide_complete",knownCoverage:["Trans Jawa selected origin-destination pairs from BPJT tariff PDF","Jabodetabek selected origin-destination pairs from BPJT tariff PDF","Betung–Tempino–Jambi Seksi 3 official tariff announcement"],exclusionPolicy:"No tariff is inferred for unlisted roads or endpoints, unopened roads, or routes whose current official tariff could not be verified."},
  tollSegments:[
   {road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Serang Barat",golI:15500,golII_III:24000,golIV_V:31000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
   {road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Cilegon Timur",golI:7000,golII_III:11000,golIV_V:14000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
@@ -26,6 +29,51 @@ window.REAL_ECONOMIC_DATA={
   {road:"Pejagan–Pemalang",entry:"Pejagan",exit:"Brebes Timur",golI:23000,golII_III:35000,golIV_V:46500,decision:"KEPMEN PUPR 1835/KPTS/M/2023"},
   {road:"Pejagan–Pemalang",entry:"Pejagan",exit:"Tegal Timur",golI:35000,golII_III:53000,golIV_V:70500,decision:"KEPMEN PUPR 1835/KPTS/M/2023"},
   {road:"Pejagan–Pemalang",entry:"Pejagan",exit:"Pemalang",golI:66000,golII_III:99000,golIV_V:132000,decision:"KEPMEN PUPR 1835/KPTS/M/2023"}
+,
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Balaraja Timur",golI:3500,golII_III:5500,golIV_V:7000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Balaraja Barat",golI:6500,golII_III:10000,golIV_V:13000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Cikande",golI:18000,golII_III:28000,golIV_V:36500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Ciujung",golI:24500,golII_III:38000,golIV_V:49500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"SS Walantaka",golI:28000,golII_III:44000,golIV_V:57000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Serang Timur",golI:35000,golII_III:55000,golIV_V:71000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Serang Barat",golI:39500,golII_III:62000,golIV_V:80500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Cilegon Timur",golI:48000,golII_III:75500,golIV_V:97500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Cikupa",exit:"Cilegon Barat",golI:55000,golII_III:86500,golIV_V:111500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Balaraja Barat",golI:3000,golII_III:4500,golIV_V:6000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Cikande",golI:14500,golII_III:22500,golIV_V:29000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Ciujung",golI:21000,golII_III:33000,golIV_V:42500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"SS Walantaka",golI:24500,golII_III:38500,golIV_V:49500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Serang Timur",golI:31500,golII_III:49500,golIV_V:64000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Serang Barat",golI:36000,golII_III:56500,golIV_V:73500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Cilegon Timur",golI:44500,golII_III:70000,golIV_V:90500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Cilegon Barat",golI:51500,golII_III:81000,golIV_V:104500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Tangerang–Merak",entry:"Balaraja Timur",exit:"Merak",golI:54500,golII_III:85500,golIV_V:110500,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
+  {road:"Jakarta–Bogor–Ciawi",entry:"Jakarta",exit:"Ciawi",golI:7500,golII_III:12000,golIV_V:17000,decision:"KEPMEN PUPR 854/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Cawang–Tomang–Pluit",entry:"Cawang",exit:"Pluit",golI:11000,golII_III:16500,golIV_V:19000,decision:"KEPMEN PUPR 2130/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"JORR S",entry:"Pondok Pinang",exit:"Taman Mini",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"JORR NON S",entry:"Rorotan",exit:"Kebon Bawang",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"JORR W1",entry:"Kebon Jeruk",exit:"Penjaringan",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"JORR W2 Utara",entry:"Kebon Jeruk",exit:"Ulujami",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Pondok Aren–Bintaro Viaduct–Ulujami",entry:"Pondok Aren",exit:"Ulujami",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Bogor Ring Road Seksi I–IIIA",entry:"Sentul Selatan",exit:"Simpang Semplak",golI:15000,golII_III:22500,golIV_V:30000,decision:"KEPMEN PUPR 398/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Cinere–Jagorawi",entry:"SS Cimanggis",exit:"Cinere",golI:15000,golII_III:23000,golIV_V:30500,decision:"KEPMEN PUPR 1916/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Pondok Aren–Serpong",entry:"Pondok Aren",exit:"Serpong",golI:9500,golII_III:14000,golIV_V:18500,decision:"KEPMEN PUPR 2149/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Bekasi–Cawang–Kampung Melayu",entry:"Casablanca",exit:"GT Jatiwaringin 1 dan 2",golI:10500,golII_III:16000,golIV_V:21000,decision:"KEPMEN PUPR 685/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Bekasi–Cawang–Kampung Melayu",entry:"Casablanca",exit:"GT Pondok Kelapa 1 dan 2",golI:16000,golII_III:24000,golIV_V:32000,decision:"KEPMEN PUPR 685/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Bekasi–Cawang–Kampung Melayu",entry:"Casablanca",exit:"GT Bintara Jaya dan Jakasampurna",golI:23000,golII_III:34000,golIV_V:45500,decision:"KEPMEN PUPR 685/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Bekasi–Cawang–Kampung Melayu",entry:"Casablanca",exit:"GT Marga Jaya 1 dan 2",golI:29000,golII_III:43500,golIV_V:58000,decision:"KEPMEN PUPR 685/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Kunciran–Serpong",entry:"JC Kunciran",exit:"SS Parigi",golI:13000,golII_III:19500,golIV_V:26000,decision:"KEPMEN PUPR 466/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Kunciran–Serpong",entry:"JC Kunciran",exit:"JC Serpong",golI:21500,golII_III:32500,golIV_V:43000,decision:"KEPMEN PUPR 466/KPTS/M/2025",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 1–2A",entry:"Junction Cimanggis",exit:"On/Off Ramp Jatikarya",golI:5500,golII_III:8500,golIV_V:11500,decision:"KEPMEN PUPR 856/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 1–2A",entry:"Junction Cimanggis",exit:"Simpang Susun Cikeas",golI:13500,golII_III:20000,golIV_V:27000,decision:"KEPMEN PUPR 856/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 2B",entry:"Jatikarya",exit:"SS Cikeas",golI:8000,golII_III:11500,golIV_V:15500,decision:"KEPMEN PUPR 1627/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 2B",entry:"Jatikarya",exit:"SS Narogong",golI:14000,golII_III:21000,golIV_V:28500,decision:"KEPMEN PUPR 1627/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 2B",entry:"Jatikarya",exit:"SS Setu Selatan",golI:27500,golII_III:41000,golIV_V:54500,decision:"KEPMEN PUPR 1627/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 2B",entry:"Jatikarya",exit:"SS Setu Utara",golI:43500,golII_III:65500,golIV_V:87000,decision:"KEPMEN PUPR 1627/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Cimanggis–Cibitung Seksi 2B",entry:"Jatikarya",exit:"JC Cibitung",golI:48500,golII_III:72500,golIV_V:97000,decision:"KEPMEN PUPR 1627/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
+  {road:"Betung–Tempino–Jambi Seksi 3",entry:"Bayung Lencir",exit:"Tempino",golI:51500,golII_III:77000,golIV_V:102500,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"},
+  {road:"Betung–Tempino–Jambi Seksi 3",entry:"Bayung Lencir",exit:"Simpang Ness/Pijoan",golI:79000,golII_III:118500,golIV_V:158000,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"},
+  {road:"Betung–Tempino–Jambi Seksi 3",entry:"Tempino",exit:"Simpang Ness/Pijoan",golI:28000,golII_III:41500,golIV_V:55500,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"}
  ],
  foodPrices:[
   {commodity:"jagung",level:"peternak",rpKg:6823,period:"2026-03",source:"bapanas"},
@@ -123,7 +171,7 @@ window.REAL_ECONOMIC_DATA={
   derived:{annualPerCapitaKg:79.092,formula:"1.521 kg/person/week * 52 weeks/year",unit:"kg/person/year",status:"derived_from_official_statistic",caveat:"Annualized weekly household consumption; not a comprehensive national rice requirement estimate."},
   perCapitaAnnualBapanas:{value:92.1,unit:"kg/person/year",commodity:"beras",period:2024,source:"bapanasConsumption2024",qualityStatus:"official_statistic"},
   populationDenominator:{value:284438800,unit:"persons",year:2025,source:"bpsPopulationProjection2020_2050_midyear",qualityStatus:"official_projection"},
-  nationalAnnualConsumptionEstimateTon:null,
+  nationalAnnualConsumptionEstimateTon:{value:26196813.48,unit:"tonne/year",status:"derived_from_official_per_capita_statistic_and_population_projection",formula:"92.1 kg/person/year * 284438800 persons / 1000",sourceInputs:["bapanasConsumption2024","populationProjection"],scope:"per-capita rice consumption estimate; not comprehensive national food-balance requirement"},
   nationalDemandProjection:{year:2025,totalNeedTon:30975843,householdNeedTon:22527000,nonHouseholdNeedTon:8448844,unit:"tonne/year",status:"official_projection",note:"Published total differs by 1 tonne from the sum of displayed components; preserve source total and flag discrepancy."},
   nationalBalanceProjection2025:{beginningStockTon:8402277,paddyProductionGkgTon:54453100,riceProductionTon:31376296,importsTon:514804,totalAvailabilityTon:40293371,householdNeedTon:22527000,nonHouseholdNeedTon:8448844,totalNeedTon:30975843,projectedBalanceTon:9317528,unit:"tonne",status:"official_projection",source:"nationalFoodBalance2025"},
   production:{harvestedAreaHa:10050000,paddyProductionGkgTon:53140000,riceProductionForFoodTon:30620000,period:"2024",source:"production"},
@@ -145,9 +193,9 @@ window.REAL_ECONOMIC_DATA={
   alternativeFeedIndustryProjection2025:{value:8250000,unit:"tonne/year",status:"official_projection_rounded",source:"nationalDemand2025",note:"Figure 5.4 in the same bulletin cites approximately 8.25 million tonnes for feed-industry demand. This differs from the 8,844,096-tonne projection in Buku Jagung 2025; treat as a source-vintage/scope reconciliation issue, not as interchangeable or additive data."},
   feedIndustryProjectionReconciliationStatus:"distinct_series_scope_documented_not_directly_comparable",
    feedIndustryProjectionReconciliation2025:{differenceTon:594096,industryNeedSeriesTon:8844096,purchaseAbsorptionSeriesApproxTon:8250000,independentFarmerFeedNeedApproxTon:5360000,combinedRoundedFeedNeedApproxTon:13610000,nationalFeedNeedRoundedTon:13603000,combinedMinusNationalFeedNeedTon:7000,unit:"tonne/year",status:"scope_distinction_documented_numeric_rounding_gap_remains",note:"The 8.844096 Mt SiJagung reported industry-need projection differs by 594,096 t from the approximately 8.25 Mt factory purchase/absorption series. The latter plus approximately 5.36 Mt independent/self-mixing farmer demand gives 13.61 Mt, within 7,000 t of the rounded 13.603 Mt national feed need; this is a plausibility cross-check of rounded series, not proof of exact equivalence."},
-  directHouseholdConsumptionTonnage:null,
+  directHouseholdConsumptionTonnage:{value:426658.2,unit:"tonne/year",status:"derived_from_official_provisional_per_capita_statistic_and_population_projection",formula:"1.5 kg/person/year * 284438800 persons / 1000",sourceInputs:["bapanasDirectConsumption2024","populationDenominator"],scope:"direct household food consumption only; excludes feed, seed and industrial use"},
   nationalBalanceProjection2025:{beginningStockTon:3579102,productionJpkAt14MoistureTon:16194055,lossOrSpillageTon:748165,netProductionTon:15445889,importsTon:906040,exportsTon:76959,totalAvailabilityTon:19854073,totalNeedTon:14720163,projectedEndingBalanceTon:5133909,arithmeticAudit:{netProductionFromGrossMinusLossTon:15445890,publishedNetProductionTon:15445889,netProductionDifferenceTon:-1,availabilityFromPublishedComponentsTon:19854072,publishedAvailabilityTon:19854073,availabilityDifferenceTon:1,balanceFromPublishedAvailabilityTon:5133910,publishedBalanceTon:5133909,balanceDifferenceTon:-1,status:"source_arithmetic_discrepancies_preserved",note:"Table 5.6 source totals differ by 1 tonne in gross-minus-loss, availability component sum and availability-minus-need arithmetic. Preserve the published figures; do not silently correct."},lossRatePct:4.62,unit:"tonne",status:"official_projection",source:"nationalBalance2025",productionComparison:{finalBpsProductionAt14MoistureTon:16160000,projectedProductionTon:16194055,finalMinusProjectionTon:-34055,status:"derived_comparison",note:"Final BPS 2025 production is 34,055 tonnes below the earlier Bapanas projection input; other balance components remain projections and are not recalculated from final production."},note:"Official Bapanas/Kementan projection; preserve exact Table 5.6 figures. The rounded 14.72 Mt demand summary and exact 14,720,163 t balance-table need are related but not identical display precision."},
-  nationalBalanceEstimate2025:null,
+  nationalBalanceEstimate2025:{value:null,unit:"tonne",status:"not_estimable_from_verified_actual_inputs",reason:"Same-period actual beginning stocks, imports, exports, post-harvest losses and comparable demand are not all verified. Official projection remains separately available."},
   status:"official_provisional_direct_food_consumption_2024_plus_rounded_national_demand_projection_2025"
  },
 
@@ -193,7 +241,7 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"reference_only_no_daily_supply_or_npc_inventory_injection",
   note:"Both records are official final BPS provincial 2025 releases, but the public abstracts round production to 0.01 million tonnes and harvested area to 0.01 thousand hectares. They are loaded as partial provincial references only; do not treat rounded values as exact harvest flows, allocate the national remainder to other provinces, or feed them into daily supply until exact monthly/provincial table values and all 38 provinces are ingested."
  },
- maizeNationalBalanceEstimate2025:null,
+ maizeNationalBalanceEstimate2025:{value:null,unit:"tonne",status:"not_estimable_from_verified_actual_inputs",reason:"Final production alone cannot establish a realized balance without same-period opening stocks, imports, exports, losses and demand. Official projection remains separately available."},
  paddyProvincialProduction2025:{
   geography:"Indonesia",
   referenceYear:2025,
@@ -721,6 +769,7 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"provincial_annual_reference_only_no_daily_harvest_curve",
   note:"The BPS table's Gurame column is dash/zero for all provinces and national row, while the separate KKP validated national series reports 161,402 tonnes. Patin and Lele also differ from KKP national totals. These are distinct source series and are preserved independently; no source is overwritten or forced to reconcile. The BPS values are annual provincial output, not daily marketable stock."
  },
+ missingDataRegister:[{dataset:"regionalConsumerPrices2025",field:"province commodity cells",status:"source_published_unavailable",cells:["sumatera-selatan:jagung","kepulauan-bangka-belitung:jagung","dki-jakarta:jagung","kalimantan-utara:jagung","papua-pegunungan:jagung","papua-pegunungan:kedelai"],policy:"Keep null; no proxy province or zero imputation."},{dataset:"poultryPopulation2025",field:"DKI Jakarta poultry stocks",status:"source_published_unavailable",cells:["dki-jakarta:ayam_ras_petelur","dki-jakarta:ayam_ras_pedaging"],policy:"BPS ellipsis is unavailable, not zero."},{dataset:"riceNationalFoodDemand",field:"nationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Projection is preserved; actual balance needs same-period stock, trade, loss and demand inputs."},{dataset:"maizeNationalDemand",field:"maizeNationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Final production alone is insufficient for a realized balance."},{dataset:"tollSegments",field:"unlisted routes",status:"not_yet_verified",policy:"No estimated tariff; add only from official dated BPJT/PU or operator source."}],
  caveats:["Tarif tol hanya mencakup segmen terdaftar; jangan mengarang tarif ruas yang belum tercantum.","Harga pangan Maret 2026 adalah data periode historis, bukan harga hari ini.","Harga pupuk subsidi hanya untuk penerima dan komoditas yang memenuhi syarat.","Biaya kandang, FCR, konsumsi pakan per ternak, dan mesin pelet belum boleh diisi sebagai data real tanpa sumber spesifik yang tervalidasi."]
 };
 window.getRealTollFare=function(segment,vehicleClass){
