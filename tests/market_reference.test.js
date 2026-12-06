@@ -1,0 +1,69 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const context=vm.createContext({console,Math,Number,String,Object,Array,Set,Map,JSON,Date});
+context.window=context;
+for(const file of ["js/commodities.js","js/market_engine.js","js/market_chain.js","js/market_prices.js","js/market_reference.js"]){
+ vm.runInContext(fs.readFileSync(path.join(__dirname,"..",file),"utf8"),context,{filename:file});
+}
+
+test("researched market-stage observations are bound to the live 60-item catalog",()=>{
+ const audit=context.AgroMarketReferences.audit();
+ assert.equal(audit.catalogCount,60);
+ assert.ok(audit.observationCount>0);
+ assert.ok(audit.mappedObservationCount>0);
+ assert.ok(audit.mappedCommodityCount>0);
+ for(const id of ["kelapa","cabai_merah","jagung"]){
+  assert.ok(context.MARKET_ENGINE.byId[id].marketReference);
+  assert.equal(context.MARKET_ENGINE.byId[id].marketReference.referenceOnly,true);
+ }
+});
+
+test("market reference bridge preserves market stages, source evidence and null gaps",()=>{
+ const coconut=context.AgroMarketReferences.getObservations("kelapa");
+ const direct=coconut.find(row=>row.stage==="direct");
+ const producer=coconut.find(row=>row.stage==="producer");
+ const processor=coconut.find(row=>row.stage==="processorPurchase");
+ assert.equal(direct.value,13000);
+ assert.equal(direct.evidenceStatus,"owner_verified_field_price");
+ assert.equal(producer.value,3400);
+ assert.equal(processor.value,null);
+ assert.equal(context.AgroMarketReferences.getStageQuote("kelapa","processorPurchase"),null);
+ assert.equal(context.AgroMarketReferences.getStageQuote("kelapa","direct"),null);
+ assert.equal(context.AgroMarketReferences.getStageQuote("kelapa","direct",{includeOwnerVerified:true}).value,13000);
+});
+
+test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
+ const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
+ assert.ok(latestCorn);
+ assert.equal(latestCorn.evidenceStatus,"official_observation");
+ const historical=context.AgroMarketReferences.getObservations("jagung","wholesale");
+ assert.ok(historical.some(row=>row.evidenceStatus==="official_historical_observation"));
+ assert.equal(context.AgroMarketReferences.getStageQuote("jagung","wholesale"),null);
+ assert.ok(context.AgroMarketReferences.getStageQuote("jagung","wholesale",{includeHistorical:true}));
+});
+
+test("binding reference datasets never overwrite endogenous market prices or convert inventory",()=>{
+ const before=Object.fromEntries(context.MARKET_ENGINE.catalog.map(item=>[item.id,item.marketPrice]));
+ const audit=context.AgroMarketReferences.audit();
+ assert.equal(audit.dynamicPricesOverwritten,false);
+ assert.equal(audit.inventoryConverted,false);
+ context.AgroMarketReferences.refresh();
+ for(const item of context.MARKET_ENGINE.catalog)assert.equal(item.marketPrice,before[item.id]);
+ assert.ok(context.MARKET_PRICE_DATA.rows.length>0);
+});
+
+test("official price snapshots retain exact source-unit normalization only when the registry unit matches",()=>{
+ const corn=context.AgroMarketReferences.getObservations("jagung","producer");
+ const source=corn.find(row=>row.source&&row.source.includes("Badan Pangan Nasional"));
+ assert.ok(source);
+ assert.equal(source.unit,"Rp/kg");
+ if(source.normalizationStatus==="exact_source_transaction_unit_conversion"){
+  assert.equal(source.normalizedUnit,"Rp/kg");
+  assert.ok(Number.isFinite(source.normalizedPricePerKg));
+ }
+});
+
+console.log("PASS: runtime market reference binding contracts.");
