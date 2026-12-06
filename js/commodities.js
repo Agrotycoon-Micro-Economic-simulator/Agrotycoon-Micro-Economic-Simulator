@@ -226,7 +226,7 @@ function getProducerUnitMassKg(commodityId){
  const ref=MARKET_UNIT_REGISTRY[String(commodityId)];
  if(!ref||typeof ref.unit!=="string")return {ok:false,reason:"market_unit_reference_missing",commodityId:String(commodityId)};
  const unit=ref.unit.trim().toLowerCase();
- const match=unit.match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);
+ const match=unit.match(/^(?:(\d+(?:\.\d+)?)\s*)?kg$/);
  if(!match)return {ok:false,reason:"non_mass_transaction_unit_requires_item_weight",commodityId:String(commodityId),unit:ref.unit,productForm:ref.productForm};
  const massKg=match[1]===undefined?1:Number(match[1]);
  if(!Number.isFinite(massKg)||massKg<=0)return {ok:false,reason:"invalid_mass_unit_reference",commodityId:String(commodityId),unit:ref.unit};
