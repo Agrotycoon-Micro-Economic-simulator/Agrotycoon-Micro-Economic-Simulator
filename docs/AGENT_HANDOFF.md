@@ -1,3 +1,20 @@
+
+---
+
+# Official tariff expansion and economic data-gap audit — 2026-12-07
+
+- Rechecked the live feature branch before editing. Work remains on `feat/production-tier-taxonomy`; `main` is untouched. Latest implementation commits: `3adcc41962474ea450d3938734724b6a9c663d93` (data), `ae4f0940d9ea878f0f0e8fe9ceeec91eb3d68da5` (source-specific toll binding), and `b9e4dbea9d6024356cea94801d937789a33312b1` (test-path correction).
+- Expanded `REAL_ECONOMIC_DATA.tollSegments` from 14 to 58 official route records by adding 44 origin/destination pairs from BPJT Trans-Jawa and Jabodetabek tariff PDFs and the 3 officially announced Betung–Tempino–Jambi Seksi 3 routes. The Jambi tariffs are effective 2026-08-21 under KEPMEN PU 7427/KPTS/Mn/2026.
+- Added separate source metadata keys for BPJT Trans-Jawa, Jabodetabek, and Jambi. `js/market_reference.js` now resolves each toll record through its own `sourceKey`, so the route source URL and publisher are not incorrectly attributed to the Trans-Jawa PDF.
+- Existing toll calculation remains bounded: exact route + vehicle class + positive trip count are required. Toll references do not automatically enter HPP, logistics, cash, or accounting.
+- Scope limitation is explicit in `tollDataCoverage`: this is **not yet a complete nationwide toll tariff matrix**. Current verified records cover selected Trans-Jawa, Jabodetabek, and Jambi routes. The BPJT index also lists Trans-Sumatera, Trans-Sulawesi, Trans-Kalimantan, Trans-Bali, and Non-Trans categories; those full route matrices still require extraction and verification. Do not describe the 58 rows as all Indonesian toll tariffs.
+- Filled two previously empty derived demand fields without changing official source observations: rice per-capita estimate = 26,196,813.48 tonnes/year (92.1 kg/person/year × 284,438,800 persons); maize direct household consumption estimate = 426,658.2 tonnes/year (1.5 kg/person/year × 284,438,800 persons). Both are explicitly marked as derived and scope-limited, not official national balance totals.
+- Replaced two opaque null national-balance fields with structured `value:null` records and explicit `not_estimable_from_verified_actual_inputs` reasons. Actual same-period opening stocks, imports, exports, losses and demand are not all reconciled. This is intentional: no false balance is calculated from production alone.
+- Added `missingDataRegister` for six unavailable Bapanas regional cells, two DKI Jakarta poultry-stock cells, non-estimable actual rice/maize balance fields, and unverified toll routes. Source ellipses/nulls remain missing, not zero; no proxy region or invented toll tariff is inserted.
+- Added regression checks for route-specific source attribution, Jambi tariff values, 58-row count, required route/source fields, derived-demand formulas, and missing-data status. CI run 800 passed the market/NPC/inventory Node regression suites and four benchmark guards; its standalone test step failed only because the new test referenced the maize balance field under the wrong object. Corrected the path in commit `b9e4dbea9d6024356cea94801d937789a33312b1`; rerun status must be checked before calling this pass.
+- Official sources reviewed: BPJT tariff-category index; BPJT Trans-Jawa and Jabodetabek tariff PDFs; BPJT announcement of the Jambi tariff effective 2026-08-21; JDIH Kementerian PU Kepmen tariff records. See code source registry for exact URLs.
+- Next work: ingest the full route matrices for all BPJT tariff categories and cross-check each PDF row against the latest Kepmen/operator notice. Then continue commodity/source gap audit and recipe-level HPP integration. `peta.html` and `js/map_engine.js` remain out of scope.
+
 ## Source-unit normalization contract coverage — 2026-12-07
 
 - Extended each source-backed quantity contract with `sourceUnitMassKg` and `sourceUnitNormalizationStatus`; `getProducerUnitMassKg()` now reads this contract metadata rather than independently re-parsing source strings.
