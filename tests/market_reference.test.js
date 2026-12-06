@@ -105,4 +105,17 @@ test("official toll tariffs are exposed as route-specific logistics references w
  assert.equal(tariffs[0].runtimeUse,"reference_only_not_applied_to_logistics_cost");
  assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
 });
+test("explicit route toll calculation applies official vehicle-class tariff and trip count",()=>{
+ const segment={road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Serang Barat"};
+ const result=context.AgroMarketReferences.calculateTollCost([segment],"I",2);
+ assert.equal(result.ok,true);
+ assert.equal(result.total,31000);
+ assert.equal(result.currency,"IDR");
+ assert.equal(result.scope,"toll_only_excludes_fuel_driver_loading_distance_and_non_toll_costs");
+ assert.equal(context.AgroMarketReferences.calculateTollCost([segment],"II",2).total,48000);
+ assert.equal(context.AgroMarketReferences.calculateTollCost([{road:"Unknown",entry:"A",exit:"B"}],"I",1).ok,false);
+ assert.equal(context.AgroMarketReferences.calculateTollCost([segment],"VI",1).reason,"unsupported_vehicle_class");
+ assert.equal(context.AgroMarketReferences.calculateTollCost([segment],"I",0).reason,"positive_integer_trip_count_required");
+});
+
 console.log("PASS: runtime market reference binding contracts.");
