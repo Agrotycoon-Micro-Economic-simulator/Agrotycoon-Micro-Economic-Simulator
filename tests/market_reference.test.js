@@ -104,6 +104,18 @@ test("official toll tariffs are exposed as route-specific logistics references w
  assert.equal(tariffs[0].decision,"KEPMEN PUPR 176/KPTS/M/2025");
  assert.equal(tariffs[0].runtimeUse,"reference_only_not_applied_to_logistics_cost");
  assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
+ assert.equal(context.AgroMarketReferences.audit().farthestTollTariffsApplied,false);
+ const farthest=context.AgroMarketReferences.getFarthestTollTariffs();
+ assert.equal(farthest.length,32);
+ const belmera=farthest.find(row=>row.road==="Belawan–Medan–Tanjung Morawa (Belmera)");
+ assert.deepEqual([belmera.classI,belmera.classII,belmera.classIII,belmera.classIV,belmera.classV],[9000,11000,16000,23000,23000]);
+ const bali=farthest.find(row=>row.road.startsWith("Bali Mandara"));
+ assert.equal(bali.classVI,5500);
+ const bogor=context.AgroMarketReferences.getTransportCostReferences({road:"Bogor Ring Road Seksi I–IIIA"});
+ assert.deepEqual([bogor[0].tariffs.classI,bogor[0].tariffs.classIIandIII,bogor[0].tariffs.classIVandV],[16000,24000,31500]);
+ assert.equal(bogor[0].sourceUrl,"https://investor.jasamarga.com/newsroom/PT_Jasa_Marga_%28Persero%29_Tbk_30_September_2026_%281%29.pdf");
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences({road:"Pondok Aren–Bintaro Viaduct–Ulujami"}).length,0);
+ assert.equal(context.REAL_ECONOMIC_DATA.tollTariffConflicts[0].status,"different_published_route_scope_or_table_conflict");
 });
 test("explicit route toll calculation applies official vehicle-class tariff and trip count",()=>{
  const segment={road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Serang Barat"};
@@ -129,7 +141,7 @@ test("official BPJT tariff references expand to dated route records with route-s
  const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
  assert.equal(jabo.length,1);
  assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,64);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,63);
  const nonTrans=context.AgroMarketReferences.getTransportCostReferences({road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo"});
  assert.equal(nonTrans.length,1);
  assert.deepEqual({...nonTrans[0].tariffs},{classI:5500,classIIandIII:9000,classIVandV:12500});
