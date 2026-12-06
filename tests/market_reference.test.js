@@ -129,7 +129,11 @@ test("official BPJT tariff references expand to dated route records with route-s
  const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
  assert.equal(jabo.length,1);
  assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,59);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,64);
+ const nonTrans=context.AgroMarketReferences.getTransportCostReferences({road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo"});
+ assert.equal(nonTrans.length,1);
+ assert.deepEqual({...nonTrans[0].tariffs},{classI:5500,classIIandIII:9000,classIVandV:12500});
+ assert.equal(nonTrans[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Non-Trans.pdf");
  const batang=context.AgroMarketReferences.getTransportCostReferences({road:"Batang–Semarang"});
  assert.equal(batang.length,1);
  assert.equal(batang[0].tariffs.classI,144500);
