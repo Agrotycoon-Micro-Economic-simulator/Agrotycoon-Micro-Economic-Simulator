@@ -208,6 +208,10 @@
   function getInputCostReferences(category){
     return clone(category?state.inputCosts.filter(row=>row.category===String(category)):state.inputCosts);
   }
+  function getTransportCostReferences(filters){
+    const f=filters||{};
+    return clone(state.transportCosts.filter(row=>(!f.road||row.road===String(f.road))&&(!f.entry||row.entry===String(f.entry))&&(!f.exit||row.exit===String(f.exit))));
+  }
   function getStageQuote(commodityId,stage,options){
     const opts=options||{};
     let rows=getObservations(commodityId,stage).filter(row=>row.value!==null);
@@ -230,7 +234,8 @@
       catalogReferenceCoverage:s.catalogCount?s.mappedCommodityCount+"/"+s.catalogCount:"catalog_unavailable",
       dynamicPricesOverwritten:false,inventoryConverted:false,hppOverwritten:false,
       unknownStagesRemainNull:true,sourceSnapshotsAreNotLive:true,
-      unmatchedSourceIds:Object.keys(state.externalById),\n      transportCostReferencesApplied:false
+      unmatchedSourceIds:Object.keys(state.externalById),
+      transportCostReferencesApplied:false
     });
   }
   const api={version:"1.1.0",stages:Object.freeze(STAGES.slice()),refresh,getObservations,getRegionalObservations,
