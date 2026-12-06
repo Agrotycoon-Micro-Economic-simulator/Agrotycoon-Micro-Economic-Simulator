@@ -8,7 +8,7 @@
   const SOURCE_STATUSES=new Set(["official_observation","official_historical_observation","official_reference","owner_verified_field_price","game_parameter","missing"]);
   const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
   const finitePrice=value=>typeof value==="number"&&Number.isFinite(value)&&value>0;
-  const normalizeGeo=value=>String(value||"").trim().toLowerCase().replace(/\\s+/g," ");
+  const normalizeGeo=value=>String(value||"").trim().toLowerCase().replace(/\s+/g," ");
   function normalizeObservation(row,stage,commodityId){
     if(!row||typeof row!=="object")return null;
     const value=row.value==null?null:Number(row.value);
@@ -25,7 +25,7 @@
     };
     const units=root.AgroCommodityUnits;
     if(!missing&&stage==="producer"&&units&&typeof units.normalizeProducerQuoteToKg==="function"&&observation.unit){
-      const match=String(observation.unit).match(/^Rp\\/(.+)$/i);
+      const match=String(observation.unit).match(/^Rp\/(.+)$/i);
       if(match){
         const normalized=units.normalizeProducerQuoteToKg(commodityId,value);
         if(normalized.ok&&String(match[1]).trim().toLowerCase()===String(normalized.inputUnit).trim().toLowerCase()){
