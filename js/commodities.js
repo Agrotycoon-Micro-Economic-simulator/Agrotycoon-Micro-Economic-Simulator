@@ -208,6 +208,8 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
   sourceUnit:ref?ref.unit:null,
   transactionUnit:ref?ref.unit:null,
   transactionProductForm:ref?ref.productForm:null,
+  sourceUnitMassKg:(()=>{const match=ref&&String(ref.unit).trim().toLowerCase().match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);return match?(match[1]===undefined?1:Number(match[1])):null;})(),
+  sourceUnitNormalizationStatus:(()=>{const match=ref&&String(ref.unit).trim().toLowerCase().match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);return match?"exact_mass_unit_normalization_only":"blocked_non_mass_unit_requires_item_weight";})(),
   inventoryBaseUnit:"legacy_simulation_index",
   physicalInventoryBaseUnit:null,
   conversionFactor:null,
@@ -223,14 +225,12 @@ function canConvertQuantity(commodityId){const c=getQuantityContract(commodityId
 // Exact producer transaction mass normalization only. This never converts legacy game inventory.
 // Non-mass units (buah, ekor, ikat, sisir) require item-specific weight evidence and remain blocked.
 function getProducerUnitMassKg(commodityId){
- const ref=MARKET_UNIT_REGISTRY[String(commodityId)];
- if(!ref||typeof ref.unit!=="string")return {ok:false,reason:"market_unit_reference_missing",commodityId:String(commodityId)};
- const unit=ref.unit.trim().toLowerCase();
- const match=unit.match(/^(?:(\d+(?:\.\d+)?)\s*)?kg$/);
- if(!match)return {ok:false,reason:"non_mass_transaction_unit_requires_item_weight",commodityId:String(commodityId),unit:ref.unit,productForm:ref.productForm};
- const massKg=match[1]===undefined?1:Number(match[1]);
- if(!Number.isFinite(massKg)||massKg<=0)return {ok:false,reason:"invalid_mass_unit_reference",commodityId:String(commodityId),unit:ref.unit};
- return {ok:true,commodityId:String(commodityId),transactionUnit:ref.unit,massKg,normalizedUnit:"kg",productForm:ref.productForm,source:ref.source,period:ref.period,status:"exact_mass_unit_normalization_only"};
+ const id=String(commodityId),ref=MARKET_UNIT_REGISTRY[id],contract=getQuantityContract(id);
+ if(!ref||!contract)return {ok:false,reason:"market_unit_reference_missing",commodityId:id};
+ if(contract.sourceUnitNormalizationStatus!=="exact_mass_unit_normalization_only")return {ok:false,reason:"non_mass_transaction_unit_requires_item_weight",commodityId:id,unit:ref.unit,productForm:ref.productForm};
+ const massKg=Number(contract.sourceUnitMassKg);
+ if(!Number.isFinite(massKg)||massKg<=0)return {ok:false,reason:"invalid_mass_unit_reference",commodityId:id,unit:ref.unit};
+ return {ok:true,commodityId:id,transactionUnit:ref.unit,massKg,normalizedUnit:"kg",productForm:ref.productForm,source:ref.source,period:ref.period,status:contract.sourceUnitNormalizationStatus};
 }
 function normalizeProducerQuantityToKg(commodityId,quantity){
  const unit=getProducerUnitMassKg(commodityId);
