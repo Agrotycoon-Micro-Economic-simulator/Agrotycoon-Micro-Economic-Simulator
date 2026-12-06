@@ -356,7 +356,7 @@ test('non-mass producer units remain blocked until item-specific weight is evide
  assert.equal(invalidQuote.ok,false);assert.equal(invalidQuote.reason,'invalid_price');
  const paddy=units.getProducerUnitMassKg('padi');
  assert.equal(paddy.ok,true);
- assert.match(paddy.productForm,/GKP\\/GKG basis unresolved/);
+ assert.ok(paddy.productForm.includes('GKP/GKG basis unresolved'));
  assert.equal(units.canConvertQuantity('padi'),false);
  assert.equal(units.getQuantityContract('padi').quantityScaleStatus,'unconverted_legacy_simulation_index');
 });
