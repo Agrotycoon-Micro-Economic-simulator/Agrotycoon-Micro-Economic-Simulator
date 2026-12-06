@@ -6,6 +6,7 @@ window.REAL_ECONOMIC_DATA={
   bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-07"},
   bpjtJambi:{publisher:"BPJT Kementerian PU / Hutama Karya",title:"Tarif Tol Betung–Tempino–Jambi Seksi 3",url:"https://bpjt.pu.go.id/tarif-tol-betung-tempino-jambi-seksi-3-bayung-lencir-simpang-ness-pijoan-resmi-berlaku-21-agustus-2026/",accessed:"2026-12-07",effectiveFrom:"2026-08-21",decision:"KEPMEN PU 7427/KPTS/Mn/2026"},
   bpjtBatang:{publisher:"PT Jasa Marga (Persero) Tbk / PT Jasamarga Semarang Batang; JDIH Kementerian PU",title:"Tarif terjauh Tol Batang–Semarang setelah Kepmen PU 18/KPTS/M/2026",url:"https://investor.jasamarga.com/newsroom/PT_Jasa_Marga_%28Persero%29_Tbk_30_September_2026_%281%29.pdf",decisionUrl:"https://jdih.pu.go.id/detail-dokumen/KepmenPU-nomor-18KPTSM2026-tahun-2026-Penetapan-Golongan-Jenis-Kendaraan-Bermotor-Dan-Penyesuaian-Tarif-Tol-Pada-Jalan-Tol-Batang-Semarang",accessed:"2026-12-07",effectiveFrom:"2026-03-07",decision:"KEPMEN PU 18/KPTS/M/2026"},
+  bpjtNonTrans:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Non-Trans",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Non-Trans.pdf",accessed:"2026-12-07"},
   bapanas:{publisher:"Badan Pangan Nasional",title:"Harga pangan tingkat konsumen nasional periode Maret 2026",url:"https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1776912136.pdf",period:"2026-03"},
   fertilizer:{publisher:"Kementerian Pertanian",title:"HET pupuk bersubsidi",url:"https://psp.pertanian.go.id/faq/kategori/11",period:"2025-10-22"},
   spora:{publisher:"Ditjen PKH Kementan",title:"Sistem Informasi Produksi dan Harga Pakan",url:"https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/data-harga",accessed:"2026-10-17"},
@@ -14,7 +15,7 @@ window.REAL_ECONOMIC_DATA={
   sweetPotatoGuide:{publisher:"BPTP Kalteng Kementan",title:"Teknis Budidaya Ubi Jalar",url:"https://repository.pertanian.go.id/items/fcdaa565-7885-4768-97dd-bc82b21f21b0",period:"2020"},
   coconutOutlook:{publisher:"Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",title:"Outlook Komoditas Perkebunan Kelapa Tahun 2025, Lampiran 27",url:"https://satudata.pertanian.go.id/assets/docs/publikasi/OUTLOOK_KELAPA_2025_sign.pdf",period:"2002-2024",note:"Harga kelapa belum dikupas nasional; sumber dasar BPS/Susenas, diolah Pusdatin Kementan."}
  },
- tollDataCoverage:{asOf:"2026-12-07",officialSources:["bpjt","bpjtJabodetabek","bpjtJambi"],coverageStatus:"partial_verified_route_matrix_not_nationwide_complete",knownCoverage:["Trans Jawa selected origin-destination pairs from BPJT tariff PDF","Jabodetabek selected origin-destination pairs from BPJT tariff PDF","Betung–Tempino–Jambi Seksi 3 official tariff announcement","Batang–Semarang farthest toll pair after 2026 tariff adjustment"],exclusionPolicy:"No tariff is inferred for unlisted roads or endpoints, unopened roads, or routes whose current official tariff could not be verified."},
+ tollDataCoverage:{asOf:"2026-12-07",officialSources:["bpjt","bpjtJabodetabek","bpjtJambi"],coverageStatus:"partial_verified_route_matrix_not_nationwide_complete",knownCoverage:["Trans Jawa selected origin-destination pairs from BPJT tariff PDF","Jabodetabek selected origin-destination pairs from BPJT tariff PDF","Betung–Tempino–Jambi Seksi 3 official tariff announcement","Batang–Semarang farthest toll pair after 2026 tariff adjustment","Padalarang–Cileunyi selected official Non-Trans pairs"],exclusionPolicy:"No tariff is inferred for unlisted roads or endpoints, unopened roads, or routes whose current official tariff could not be verified."},
  tollSegments:[
   {road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Serang Barat",golI:15500,golII_III:24000,golIV_V:31000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
   {road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Cilegon Timur",golI:7000,golII_III:11000,golIV_V:14000,decision:"KEPMEN PUPR 176/KPTS/M/2025"},
@@ -75,7 +76,12 @@ window.REAL_ECONOMIC_DATA={
   {road:"Betung–Tempino–Jambi Seksi 3",entry:"Bayung Lencir",exit:"Tempino",golI:51500,golII_III:77000,golIV_V:102500,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"},
   {road:"Betung–Tempino–Jambi Seksi 3",entry:"Bayung Lencir",exit:"Simpang Ness/Pijoan",golI:79000,golII_III:118500,golIV_V:158000,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"},
   {road:"Betung–Tempino–Jambi Seksi 3",entry:"Tempino",exit:"Simpang Ness/Pijoan",golI:28000,golII_III:41500,golIV_V:55500,decision:"KEPMEN PU 7427/KPTS/Mn/2026",sourceKey:"bpjtJambi",effectiveFrom:"2026-08-21"},
-  {road:"Batang–Semarang",entry:"Batang/Pasekaran",exit:"Kalikangkung",golI:144500,golII_III:216500,golIV_V:289000,decision:"KEPMEN PU 18/KPTS/M/2026",sourceKey:"bpjtBatang",effectiveFrom:"2026-03-07"}
+  {road:"Batang–Semarang",entry:"Batang/Pasekaran",exit:"Kalikangkung",golI:144500,golII_III:216500,golIV_V:289000,decision:"KEPMEN PU 18/KPTS/M/2026",sourceKey:"bpjtBatang",effectiveFrom:"2026-03-07"},
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Baros",golI:2500,golII_III:4500,golIV_V:6500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Padalarang",golI:4000,golII_III:7000,golIV_V:9500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"SS Padalarang",golI:3500,golII_III:6500,golIV_V:9000,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Pasir Koja",golI:4000,golII_III:7000,golIV_V:9500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo",golI:5500,golII_III:9000,golIV_V:12500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"}
  ],
  foodPrices:[
   {commodity:"jagung",level:"peternak",rpKg:6823,period:"2026-03",source:"bapanas"},
