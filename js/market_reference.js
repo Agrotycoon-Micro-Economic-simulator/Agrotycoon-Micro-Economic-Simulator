@@ -109,6 +109,7 @@
       if(opts.includeGameParameters!==true&&row.evidenceStatus==="game_parameter")return false;
       if(opts.includeHistorical!==true&&row.evidenceStatus==="official_historical_observation")return false;
       if(opts.includeOwnerVerified!==true&&row.evidenceStatus==="owner_verified_field_price")return false;
+      if(opts.includeReference!==true&&row.evidenceStatus==="official_reference")return false;
       return true;
     });
     if(!eligible.length)return null;
