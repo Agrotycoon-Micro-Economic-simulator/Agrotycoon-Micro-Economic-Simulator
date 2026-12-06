@@ -323,3 +323,40 @@ test('FIFO valuation rejects a negative explicit lot unit cost without consuming
  assert.equal(JSON.stringify(state.landSystem.storageLots),before);
  assert.equal(state.landSystem.inventory.tomat,2);
 });
+
+test('producer transaction mass units normalize exact 10, 50, and 100 kg packages without enabling inventory conversion',()=>{
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js','commodities.js'),'utf8'),context);
+ const units=context.AgroCommodityUnits;
+ assert.equal(units.version,'0.3.0');
+ const melon=units.getProducerUnitMassKg('melon');
+ assert.equal(melon.ok,true);assert.equal(melon.massKg,100);assert.equal(melon.normalizedUnit,'kg');
+ const ginger=units.getProducerUnitMassKg('jahe');
+ assert.equal(ginger.ok,true);assert.equal(ginger.massKg,50);
+ const pineapple=units.getProducerUnitMassKg('nanas');
+ assert.equal(pineapple.ok,true);assert.equal(pineapple.massKg,10);
+ const kilogram=units.getProducerUnitMassKg('tebu');
+ assert.equal(kilogram.ok,true);assert.equal(kilogram.massKg,1);
+ const quantity=units.normalizeProducerQuantityToKg('jahe',3);
+ assert.equal(quantity.ok,true);assert.equal(quantity.quantityKg,150);assert.equal(quantity.outputUnit,'kg');
+ const quote=units.normalizeProducerQuoteToKg('melon',1250000);
+ assert.equal(quote.ok,true);assert.equal(quote.pricePerKg,12500);assert.equal(quote.outputUnit,'Rp/kg');
+});
+
+test('non-mass producer units remain blocked until item-specific weight is evidenced',()=>{
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js','commodities.js'),'utf8'),context);
+ const units=context.AgroCommodityUnits;
+ for(const id of ['kelapa','serai','pisang','sapi_perah','ayam_pedaging']){
+  const result=units.getProducerUnitMassKg(id);
+  assert.equal(result.ok,false,id+' must not receive an invented per-item mass');
+  assert.equal(result.reason,'non_mass_transaction_unit_requires_item_weight');
+ }
+ const invalidQuantity=units.normalizeProducerQuantityToKg('melon',-1);
+ assert.equal(invalidQuantity.ok,false);assert.equal(invalidQuantity.reason,'invalid_quantity');
+ const invalidQuote=units.normalizeProducerQuoteToKg('melon',NaN);
+ assert.equal(invalidQuote.ok,false);assert.equal(invalidQuote.reason,'invalid_price');
+ const paddy=units.getProducerUnitMassKg('padi');
+ assert.equal(paddy.ok,true);
+ assert.match(paddy.productForm,/GKP\\/GKG basis unresolved/);
+ assert.equal(units.canConvertQuantity('padi'),false);
+ assert.equal(units.getQuantityContract('padi').quantityScaleStatus,'unconverted_legacy_simulation_index');
+});
