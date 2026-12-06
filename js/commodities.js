@@ -199,6 +199,15 @@ for(const c of COMMODITIES){
  c.marketUnitStatus=reference?reference.status:"butuh_riset_lanjutan";
  c.quantityScaleStatus="unconverted_legacy_simulation_index";
 }
+function parseExactMassUnitKg(unit){
+ if(typeof unit!=="string")return null;
+ const normalized=unit.trim().toLowerCase();
+ if(normalized==="kg")return 1;
+ const parts=normalized.split(/\\s+/);
+ if(parts.length!==2||parts[1]!=="kg")return null;
+ const mass=Number(parts[0]);
+ return Number.isFinite(mass)&&mass>0?mass:null;
+}
 // Three distinct quantity layers: source statistic, producer transaction, and game inventory.
 // No physical conversion is enabled until a commodity-specific factor and test are verified.
 const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.map(c=>{
@@ -208,8 +217,8 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
   sourceUnit:ref?ref.unit:null,
   transactionUnit:ref?ref.unit:null,
   transactionProductForm:ref?ref.productForm:null,
-  sourceUnitMassKg:(()=>{const match=ref&&String(ref.unit).trim().toLowerCase().match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);return match?(match[1]===undefined?1:Number(match[1])):null;})(),
-  sourceUnitNormalizationStatus:(()=>{const match=ref&&String(ref.unit).trim().toLowerCase().match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);return match?"exact_mass_unit_normalization_only":"blocked_non_mass_unit_requires_item_weight";})(),
+  sourceUnitMassKg:ref?parseExactMassUnitKg(ref.unit):null,
+  sourceUnitNormalizationStatus:ref&&parseExactMassUnitKg(ref.unit)!==null?"exact_mass_unit_normalization_only":"blocked_non_mass_unit_requires_item_weight",
   inventoryBaseUnit:"legacy_simulation_index",
   physicalInventoryBaseUnit:null,
   conversionFactor:null,
