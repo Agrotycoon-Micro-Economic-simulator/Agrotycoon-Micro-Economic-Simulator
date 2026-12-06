@@ -158,3 +158,16 @@ test("derived per-capita demand estimates carry formulas and do not masquerade a
  assert.equal(context.REAL_ECONOMIC_DATA.riceNationalFoodDemand.nationalAnnualConsumptionEstimateTon,null);
  assert.ok(context.REAL_ECONOMIC_DATA.missingDataRegister.length>=5);
 });
+
+test("provisional 2025 BPS maize production covers all provinces without mixing provisional and final series",()=>{
+ const d=context.REAL_ECONOMIC_DATA.maizeProvincialProduction2025Provisional;
+ const values=Object.values(d.records);
+ assert.equal(values.length,38);
+ assert.equal(values.filter(Number.isFinite).length,37);
+ assert.equal(values.reduce((sum,value)=>sum+(Number.isFinite(value)?value:0),0),16501556);
+ assert.equal(d.records["dki-jakarta"],null);
+ assert.equal(d.status,"official_provisional_not_final");
+ assert.equal(d.moisturePct,14);
+ assert.notEqual(d.nationalTotalTon,context.REAL_ECONOMIC_DATA.maizeProduction2025.productionAt14MoistureTon);
+ assert.equal(context.REAL_ECONOMIC_DATA.maizeProvincialProduction2025Partial.coverage.verifiedProvinceCount,2);
+});
