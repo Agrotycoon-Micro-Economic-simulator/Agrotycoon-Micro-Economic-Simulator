@@ -1,3 +1,15 @@
+# FIFO lot-cost integrity — 2026-12-07
+
+- Continued on `feat/production-tier-taxonomy` after rechecking the visible branches; `main` remains untouched.
+- Fixed `js/commodity_storage.js` so `null`, `undefined`, and empty-string lot costs are treated as missing values and use aggregate weighted-average inventory cost during FIFO valuation. Previously, JavaScript's `Number(null) === 0` and `Number('') === 0` caused a false zero-cost valuation.
+- `receiveLot()` now preserves a genuinely missing unit cost as `null`, while rejecting explicitly supplied negative or non-finite unit costs with `invalid_unit_cost`. FIFO preflight rejects invalid/negative explicit lot costs with `invalid_lot_unit_cost` before any lot mutation.
+- Added regression tests in `tests/commodity-storage.test.js` for null/undefined/empty fallback, missing-cost receipt, invalid receipt costs, and negative existing lot-cost rejection.
+- Implementation commit: `88d294738b50e9d1de3862dfc1161a715de030c8`; test commit: `0df158b225b476f3b72abd930c8f286f68c5f590`.
+- GitHub Actions lookup for the test commit currently returns no push workflow run. This increment is **CI pending**, not verified green. Do not claim tests pass until a completed Actions run or a local execution result is inspected.
+- No commodity prices, HPP constants, physical conversion factors, expiry horizons, or inventory quantities were changed. Legacy index quantity contract remains unchanged.
+
+---
+
 ## Library data reconciliation — commodity catalogue compatibility (2026-12-07)
 
 - Reviewed the relevant portions of Library files `harga komoditi.docx` and `data peternakan dan pertanian.docx` against the active runtime catalogue in `js/commodities.js`.
