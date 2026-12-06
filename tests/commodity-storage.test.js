@@ -358,3 +358,29 @@ test('non-mass producer units remain blocked until item-specific weight is evide
  assert.equal(units.canConvertQuantity('padi'),false);
  assert.equal(units.getQuantityContract('padi').quantityScaleStatus,'unconverted_legacy_simulation_index');
 });
+
+test('all 58 source-unit contracts expose exact mass normalization or an explicit non-mass evidence gate',()=>{
+ const units=context.AgroCommodityUnits;
+ const registry=units.registry,contracts=units.quantityContracts;
+ const ids=Object.keys(registry);
+ assert.equal(ids.length,58);
+ let massCount=0,blockedCount=0;
+ for(const id of ids){
+  const contract=contracts[id];
+  assert.ok(contract,id+' missing quantity contract');
+  const result=units.getProducerUnitMassKg(id);
+  if(result.ok){
+   massCount++;
+   assert.equal(contract.sourceUnitNormalizationStatus,'exact_mass_unit_normalization_only');
+   assert.equal(contract.sourceUnitMassKg,result.massKg);
+  }else{
+   blockedCount++;
+   assert.equal(result.reason,'non_mass_transaction_unit_requires_item_weight');
+   assert.equal(contract.sourceUnitNormalizationStatus,'blocked_non_mass_unit_requires_item_weight');
+   assert.equal(contract.sourceUnitMassKg,null);
+  }
+  assert.equal(units.canConvertQuantity(id),false,'source normalization must not enable game inventory conversion: '+id);
+ }
+ assert.equal(massCount,51);
+ assert.equal(blockedCount,7);
+});
