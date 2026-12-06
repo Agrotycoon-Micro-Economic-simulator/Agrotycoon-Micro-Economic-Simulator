@@ -95,4 +95,4 @@ test("fertilizer and feed prices are exposed as dated HPP references, not applie
  assert.ok(inputs.some(row=>row.category==="feed"&&row.pricePerKg===8688));
  assert.ok(inputs.every(row=>row.runtimeUse==="reference_only_not_applied_to_hpp"));
 });
-\nconsole.log("PASS: runtime market reference binding contracts.");
+console.log("PASS: runtime market reference binding contracts.");
