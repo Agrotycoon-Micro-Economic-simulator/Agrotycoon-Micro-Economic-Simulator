@@ -5,7 +5,7 @@ const path=require("node:path");
 const vm=require("node:vm");
 const context=vm.createContext({console,Math,Number,String,Object,Array,Set,Map,JSON,Date});
 context.window=context;
-for(const file of ["js/commodities.js","js/market_engine.js","js/market_chain.js","js/market_prices.js","js/market_reference.js"]){
+for(const file of ["js/commodities.js","js/market_engine.js","js/market_chain.js","js/market_prices.js","js/real_economic_data.js","js/market_reference.js"]){
  vm.runInContext(fs.readFileSync(path.join(__dirname,"..",file),"utf8"),context,{filename:file});
 }
 
@@ -66,4 +66,33 @@ test("official price snapshots retain exact source-unit normalization only when 
  }
 });
 
-console.log("PASS: runtime market reference binding contracts.");
+
+test("regional Bapanas and SIMPONI price observations are queryable without geographic leakage",()=>{
+ const regional=context.AgroMarketReferences.getRegionalObservations("jagung","producer");
+ assert.equal(regional.length,38);
+ assert.ok(regional.some(row=>row.geography==="lampung"&&row.value===6327));
+ assert.equal(context.AgroMarketReferences.getStageQuote("sapi_potong","producer"),null);
+ const lampung=context.AgroMarketReferences.getStageQuote("sapi_potong","producer",{geography:"Lampung",includeHistorical:true});
+ assert.equal(lampung.value,57029);
+ assert.equal(lampung.unit,"Rp/kg berat hidup");
+ assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer"),null);
+ assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer",{includeHistorical:true}).value,42389);
+});
+
+test("source identifiers without exact catalog identity remain external rather than being falsely merged",()=>{
+ const coconut=context.AgroMarketReferences.getExternalObservations("kelapa_belum_dikupas","producer");
+ assert.ok(coconut.length>=20);
+ assert.equal(context.AgroMarketReferences.getObservations("kelapa").some(row=>row.source&&row.source.includes("Outlook Komoditas Perkebunan Kelapa")),false);
+ const audit=context.AgroMarketReferences.audit();
+ assert.ok(audit.externalObservationCount>=20);
+ assert.ok(audit.unmatchedSourceIds.includes("kelapa_belum_dikupas"));
+});
+
+test("fertilizer and feed prices are exposed as dated HPP references, not applied as automatic costs",()=>{
+ const inputs=context.AgroMarketReferences.getInputCostReferences();
+ assert.equal(inputs.length,8);
+ assert.ok(inputs.some(row=>row.category==="fertilizer"&&row.eligibility==="eligible_recipients_only"));
+ assert.ok(inputs.some(row=>row.category==="feed"&&row.pricePerKg===8688));
+ assert.ok(inputs.every(row=>row.runtimeUse==="reference_only_not_applied_to_hpp"));
+});
+\nconsole.log("PASS: runtime market reference binding contracts.");
