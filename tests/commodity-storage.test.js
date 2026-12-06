@@ -176,7 +176,7 @@ test('observed mold or rot confirms spoilage',()=>{
 test('all 60 commodities expose separate source, transaction and inventory quantity layers without guessed conversion',()=>{
  const units=vm.runInContext('AgroCommodityUnits',context);
  const contracts=units.quantityContracts;
- assert.equal(units.version,'0.2.0');
+ assert.equal(units.version,'0.3.0');
  assert.equal(Object.keys(contracts).length,60);
  for(const id of storage.catalogIds){
   const c=contracts[id];
@@ -325,7 +325,6 @@ test('FIFO valuation rejects a negative explicit lot unit cost without consuming
 });
 
 test('producer transaction mass units normalize exact 10, 50, and 100 kg packages without enabling inventory conversion',()=>{
- vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js','commodities.js'),'utf8'),context);
  const units=context.AgroCommodityUnits;
  assert.equal(units.version,'0.3.0');
  const melon=units.getProducerUnitMassKg('melon');
@@ -343,7 +342,6 @@ test('producer transaction mass units normalize exact 10, 50, and 100 kg package
 });
 
 test('non-mass producer units remain blocked until item-specific weight is evidenced',()=>{
- vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js','commodities.js'),'utf8'),context);
  const units=context.AgroCommodityUnits;
  for(const id of ['kelapa','serai','pisang','sapi_perah','ayam_pedaging']){
   const result=units.getProducerUnitMassKg(id);
