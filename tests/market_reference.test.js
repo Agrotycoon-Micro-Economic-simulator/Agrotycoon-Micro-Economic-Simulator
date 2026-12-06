@@ -105,4 +105,4 @@ test("official toll tariffs are exposed as route-specific logistics references w
  assert.equal(tariffs[0].runtimeUse,"reference_only_not_applied_to_logistics_cost");
  assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
 });
-\nconsole.log("PASS: runtime market reference binding contracts.");
+console.log("PASS: runtime market reference binding contracts.");
