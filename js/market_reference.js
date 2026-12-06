@@ -212,6 +212,23 @@
     const f=filters||{};
     return clone(state.transportCosts.filter(row=>(!f.road||row.road===String(f.road))&&(!f.entry||row.entry===String(f.entry))&&(!f.exit||row.exit===String(f.exit))));
   }
+  function calculateTollCost(segments,vehicleClass,trips){
+    const vehicle=String(vehicleClass||"").toUpperCase();
+    const count=Number(trips);
+    if(!Array.isArray(segments)||!segments.length)return {ok:false,reason:"route_segments_required",total:0,lines:[]};
+    if(!["I","II","III","IV","V"].includes(vehicle))return {ok:false,reason:"unsupported_vehicle_class",total:0,lines:[]};
+    if(!Number.isSafeInteger(count)||count<1)return {ok:false,reason:"positive_integer_trip_count_required",total:0,lines:[]};
+    const tariffKey=vehicle==="I"?"classI":(["II","III"].includes(vehicle)?"classIIandIII":"classIVandV");
+    const lines=[];
+    for(const segment of segments){
+      const matches=getTransportCostReferences({road:segment&&segment.road,entry:segment&&segment.entry,exit:segment&&segment.exit});
+      if(matches.length!==1)return {ok:false,reason:matches.length?"ambiguous_route_segment":"route_segment_not_found",total:0,lines:[]};
+      const rate=Number(matches[0].tariffs[tariffKey]);
+      if(!Number.isFinite(rate)||rate<0)return {ok:false,reason:"invalid_route_tariff",total:0,lines:[]};
+      lines.push({road:matches[0].road,entry:matches[0].entry,exit:matches[0].exit,vehicleClass:vehicle,ratePerTrip:rate,trips:count,subtotal:rate*count,decision:matches[0].decision,source:matches[0].source,sourceUrl:matches[0].sourceUrl});
+    }
+    return {ok:true,total:lines.reduce((sum,line)=>sum+line.subtotal,0),currency:"IDR",unit:"route_toll_total",vehicleClass:vehicle,tripsPerSegment:count,lines,evidenceStatus:"official_reference_calculation",scope:"toll_only_excludes_fuel_driver_loading_distance_and_non_toll_costs"};
+  }
   function getStageQuote(commodityId,stage,options){
     const opts=options||{};
     let rows=getObservations(commodityId,stage).filter(row=>row.value!==null);
@@ -239,7 +256,7 @@
     });
   }
   const api={version:"1.1.0",stages:Object.freeze(STAGES.slice()),refresh,getObservations,getRegionalObservations,
-    getExternalObservations,getInputCostReferences,getTransportCostReferences,getStageQuote,audit};
+    getExternalObservations,getInputCostReferences,getTransportCostReferences,calculateTollCost,getStageQuote,audit};
   root.AgroMarketReferences=api;
   if(root.MARKET_ENGINE)root.MARKET_ENGINE.references=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
