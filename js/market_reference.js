@@ -197,7 +197,7 @@
     const opts=options||{};
     let rows=getObservations(commodityId,stage).filter(row=>row.value!==null);
     if(opts.geography)rows=rows.filter(row=>normalizeGeo(row.geography)===normalizeGeo(opts.geography));
-    else rows=rows.filter(row=>!row.geography||normalizeGeo(row.geography)==="indonesia"||normalizeGeo(row.geography)==="national");
+    else rows=rows.filter(row=>!row.geography||["indonesia","national","national_panel_average"].includes(normalizeGeo(row.geography)));
     const eligible=rows.filter(row=>{
       if(opts.includeGameParameters!==true&&row.evidenceStatus==="game_parameter")return false;
       if(opts.includeHistorical!==true&&row.evidenceStatus==="official_historical_observation")return false;
