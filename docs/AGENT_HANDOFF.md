@@ -1,3 +1,15 @@
+# Storage write-off integrity hardening — 2026-12-07
+
+- Continued on `feat/production-tier-taxonomy`; `main` was not modified. No new branch, merge, cherry-pick, reset, or force-push was performed.
+- Hardened `writeOffExpiredStorageLot()` in `js/day.js`: it now rejects a storage lot whose quantity exceeds the aggregate inventory quantity instead of silently clamping the write-off and discarding the lot remainder. The rejection returns `storage_lot_aggregate_mismatch` with the observed lot and aggregate quantities.
+- A null/undefined/empty lot unit cost is now treated as missing and falls back to aggregate average cost. Explicit invalid or negative lot unit costs are rejected before inventory or accounting mutation.
+- Added regressions in `tests/day-storage-writeoff.test.js` for null unit-cost fallback, aggregate quantity mismatch, negative unit cost, and mismatch diagnostics.
+- First targeted workflow run `47713384777` (run 767) reached all core Node regression and four benchmark guards successfully, then failed in the standalone Node test step because the new mismatch diagnostic returned a misspelled variable (`inventoryQuantity` instead of `inventoryQty`). Corrected in commit `e024e9be29943dfccff68b53563b7ad6f0113f7e`; the test now asserts both diagnostic quantities in commit `412a3271c1c15dddcdd638d8543d83d9cc639b45`.
+- Follow-up workflow for `412a3271c1c15dddcdd638d8543d83d9cc639b45` has not yet been returned by the available Actions lookup. Therefore the new regression is **not yet CI-verified**. Do not mark this increment green until a completed run confirms it.
+- No commodity shelf-life constants, base prices, HPP values, quantity scales, or market bounds were changed. No assumptions from the Library's mixed-period case-study estimates were injected into runtime. `peta.html` and `js/map_engine.js` remain untouched.
+
+---
+
 # Quantity-contract integration — transformation & unit economics (2026-11-10)
 
 - Implemented the next quantity-integrity gate after the 3-layer commodity/storage contract.
