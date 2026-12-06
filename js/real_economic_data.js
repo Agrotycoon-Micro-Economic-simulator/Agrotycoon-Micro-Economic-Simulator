@@ -58,7 +58,7 @@ window.REAL_ECONOMIC_DATA={
   {road:"JORR NON S",entry:"Rorotan",exit:"Kebon Bawang",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
   {road:"JORR W1",entry:"Kebon Jeruk",exit:"Penjaringan",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
   {road:"JORR W2 Utara",entry:"Kebon Jeruk",exit:"Ulujami",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
-  {road:"Pondok Aren–Bintaro Viaduct–Ulujami",entry:"Pondok Aren",exit:"Ulujami",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
+  {road:"Pondok Aren–Bintaro Viaduct–Ulujami",entry:"Pondok Aren",exit:"Ulujami",golI:17000,golII_III:25000,golIV_V:33500,decision:"KEPMEN PUPR 1604/KPTS/M/2023",sourceKey:"bpjtJabodetabek",sourceConflict:true,conflictId:"pondok-aren-2026-scope"},
   {road:"Bogor Ring Road Seksi I–IIIA",entry:"Sentul Selatan",exit:"Simpang Semplak",golI:16000,golII_III:24000,golIV_V:31500,decision:"KEPMEN PU 398/KPTS/M/2025",sourceKey:"jasaMarga2026"},
   {road:"Cinere–Jagorawi",entry:"SS Cimanggis",exit:"Cinere",golI:15000,golII_III:23000,golIV_V:30500,decision:"KEPMEN PUPR 1916/KPTS/M/2023",sourceKey:"bpjtJabodetabek"},
   {road:"Pondok Aren–Serpong",entry:"Pondok Aren",exit:"Serpong",golI:9500,golII_III:14000,golIV_V:18500,decision:"KEPMEN PUPR 2149/KPTS/M/2024",sourceKey:"bpjtJabodetabek"},
