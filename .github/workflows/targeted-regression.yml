@@ -60,6 +60,7 @@ jobs:
           node tests/household_inventory_accounting.test.js
           node tests/living_stock.test.js
           node tests/market_chain_contract.test.js
+          node tests/market_reference.test.js
           node tests/payroll_accounting.test.js
           node tests/production_tiers.test.js
           node tests/real_economic_data.test.js
