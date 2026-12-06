@@ -93,7 +93,7 @@ function writeOffExpiredStorageLot(state,result,lot){
  const inventoryQty=Math.max(0,Number(state.landSystem.inventory[commodityId])||0);
  const lotQuantity=Math.max(0,Number(lot.quantity)||0);
  // Never clamp an inconsistent lot to the aggregate balance: that would silently discard quantity.
- if(lotQuantity>inventoryQty+1e-9)return {ok:false,reason:'storage_lot_aggregate_mismatch',lotQuantity,inventoryQuantity};
+ if(lotQuantity>inventoryQty+1e-9)return {ok:false,reason:'storage_lot_aggregate_mismatch',lotQuantity,inventoryQty};
  const writeoffQty=lotQuantity;
  if(writeoffQty<=0){lot.quantity=0;lot.writeoffDay=state.day;lot.writeoffReason=result.risk;return {ok:true,quantity:0,value:0,lotId:lot.id,commodityId,reason:result.risk};}
  const inventoryCost=Math.max(0,Number(state.landSystem.inventoryCost[commodityId])||0);
