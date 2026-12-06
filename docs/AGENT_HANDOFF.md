@@ -1,3 +1,16 @@
+# Producer transaction unit normalization — 2026-12-07
+
+- Added exact mass-unit normalization helpers to `js/commodities.js`: `getProducerUnitMassKg()`, `normalizeProducerQuantityToKg()`, and `normalizeProducerQuoteToKg()`. The API is exposed through `window.AgroCommodityUnits` version `0.3.0`.
+- The helpers parse only explicit mass-denominated producer transaction units (`kg`, `10 kg`, `50 kg`, `100 kg`). For example, a quote of Rp1,250,000 per 100 kg normalizes to Rp12,500/kg; 3 producer packages of 50 kg normalize to 150 kg.
+- Current registry has 58 source-unit records: 45 at kg, 2 at 10 kg, 1 at 100 kg, and 3 at 50 kg; 7 records are non-mass units (buah, ekor, sisir, ikat). Non-mass units are blocked with `non_mass_transaction_unit_requires_item_weight`; no individual weights are invented.
+- Paddy remains explicitly labeled `gabah; GKP/GKG basis unresolved`. Its source quote can be expressed per kg, but that does not authorize moisture-basis, product-form, or rice-equivalent conversion.
+- The helpers normalize source/producer transactions only. No legacy player/NPC inventory, harvest quantity, HPP, commodity price anchor, or physical inventory conversion was changed. All 60 quantity contracts still remain `unconverted_legacy_simulation_index`; `canConvertQuantity()` remains false for all items.
+- Added regression coverage in `tests/commodity-storage.test.js` for 10/50/100 kg package normalization, per-kg quote normalization, invalid inputs, non-mass unit blocks, and paddy product-form preservation.
+- Test commit `b3ca1d82032fb50c2873c42e47f2c1c6cde3c055` initially exposed two test harness issues (stale API version expectation and duplicate top-level `const` declarations in the shared VM context); both were corrected in `b3ca1d82032fb50c2873c42e47f2c1c6cde3c055`. Latest CI run 776 is pending at the time of this handoff update.
+- No physical conversion factor has been enabled for the game inventory. Next calibration work must distinguish exact mass transaction units from product-form and moisture basis, then source item weights for buah/ekor/sisir/ikat only where authoritative data exists.
+
+---
+
 # FIFO lot-cost integrity — 2026-12-07
 
 - Continued on `feat/production-tier-taxonomy` after rechecking the visible branches; `main` remains untouched.
