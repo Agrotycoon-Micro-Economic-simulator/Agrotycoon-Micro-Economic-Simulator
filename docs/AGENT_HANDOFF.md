@@ -2288,3 +2288,16 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Honey is intentionally not integrated: BPS classifies honey as a livestock product, but a harmonized and verifiable 38-province annual output dataset with unit/scope metadata was not obtained. National estimates found in secondary/government statements are not enough to infer provincial allocation; butuh riset lanjutan.
 - Data recovery note: the malformed intermediate livestock-data edit was replaced from intact seven-product source commit `3a0512f9b7b6924a4da3512fbe65fc7c1fdefa85`, then the duck-meat observations were reapplied and all 38 rows verified in CI. Current source file is back to its normal ~94 KB size; the earlier malformed intermediate commits are superseded by the passing branch head.
 - `peta.html` and `js/map_engine.js` remain untouched.
+
+
+### 2026-12-07 continuation — runtime market-reference integration
+
+- Added `js/market_reference.js` as the runtime bridge between `js/market_chain.js`, `js/market_prices.js`, the 60-item commodity catalog, and `MARKET_ENGINE`.
+- Loaded both researched reference datasets and the bridge in `index.html`; reference data is now available in the actual game runtime rather than remaining an unreferenced source file.
+- The bridge binds producer, middleman, processor-purchase, wholesale, distributor, factory, direct-sale, and retail-consumer observations to matching commodity IDs, retaining period, unit, geography, source URL, evidence status, and notes.
+- Null stage observations remain null. Historical snapshots remain historical, game parameters remain assumptions, owner-verified prices remain separately labeled, and official current observations are not conflated with historical prices.
+- Exact producer transaction-unit normalization is attempted only when the source price denomination exactly matches the registered transaction unit and the existing `AgroCommodityUnits` helper confirms the mass conversion. No product-form, moisture-basis, or inventory conversion is inferred.
+- The bridge does not overwrite endogenous `marketPrice`, price bounds, player/NPC inventory, HPP, or accounting. It exposes `AgroMarketReferences.getObservations()`, `getStageQuote()`, `refresh()`, and `audit()`, and attaches reference-only stage metadata to catalog items.
+- Added `tests/market_reference.test.js` and included it in the targeted CI standalone test sequence. Coverage checks runtime catalog binding, stage separation, null gaps, historical/game-parameter exclusion from current quotes, and non-mutation of live prices.
+- CI for this integration has been triggered by the latest branch push and is pending at handoff time. Do not report this integration as CI-verified until the run completes successfully.
+- Current implementation branch remains `feat/production-tier-taxonomy`; `main` is unchanged. `peta.html` remains excluded from this work.
