@@ -1,6 +1,6 @@
-/* Runtime bridge for researched market-stage observations.
- * Reference data calibrates and explains the market; it never silently overwrites
- * endogenous prices, owner-locked prices, physical inventory, or accounting.
+/* Runtime bridge for researched market-stage observations and production input-cost references.
+ * Source observations calibrate/explain the market; they never silently overwrite endogenous
+ * prices, owner-locked prices, physical inventory, HPP, or accounting.
  */
 (function(root){
   "use strict";
@@ -8,9 +8,10 @@
   const SOURCE_STATUSES=new Set(["official_observation","official_historical_observation","official_reference","owner_verified_field_price","game_parameter","missing"]);
   const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
   const finitePrice=value=>typeof value==="number"&&Number.isFinite(value)&&value>0;
+  const normalizeGeo=value=>String(value||"").trim().toLowerCase().replace(/\\s+/g," ");
   function normalizeObservation(row,stage,commodityId){
     if(!row||typeof row!=="object")return null;
-    const value=Number(row.value);
+    const value=row.value==null?null:Number(row.value);
     const status=String(row.type||row.status||"missing");
     if(!SOURCE_STATUSES.has(status))return null;
     const missing=status==="missing"||row.value==null;
@@ -18,13 +19,13 @@
     const observation={
       commodityId,stage,value:missing?null:value,unit:row.unit||null,
       period:row.period||null,geography:row.geography||row.geographicScope||null,
-      source:row.source||row.sourceLabel||null,sourceUrl:row.sourceUrl||null,
-      evidenceStatus:status,frequency:row.frequency||null,
+      geographyLevel:row.geographyLevel||null,source:row.source||row.sourceLabel||null,
+      sourceUrl:row.sourceUrl||null,evidenceStatus:status,frequency:row.frequency||null,
       qualityStatus:row.qualityStatus||null,note:row.note||null
     };
     const units=root.AgroCommodityUnits;
     if(!missing&&stage==="producer"&&units&&typeof units.normalizeProducerQuoteToKg==="function"&&observation.unit){
-      const match=String(observation.unit).match(/^Rp\/(.+)$/i);
+      const match=String(observation.unit).match(/^Rp\\/(.+)$/i);
       if(match){
         const normalized=units.normalizeProducerQuoteToKg(commodityId,value);
         if(normalized.ok&&String(match[1]).trim().toLowerCase()===String(normalized.inputUnit).trim().toLowerCase()){
@@ -37,53 +38,129 @@
     }
     return Object.freeze(observation);
   }
+  function sourceDetails(data,key){
+    const source=data&&data.sources&&data.sources[key];
+    return source&&typeof source==="object"?source:{};
+  }
   function collect(){
-    const data=root.MARKET_CHAIN_DATA||{};
-    const observations=[];
-    (Array.isArray(data.rows)?data.rows:[]).forEach(row=>{
+    const observations=[],external=[],inputCosts=[];
+    const catalog=root.MARKET_ENGINE&&Array.isArray(root.MARKET_ENGINE.catalog)?root.MARKET_ENGINE.catalog:[];
+    const catalogIds=new Set(catalog.map(item=>String(item.id)));
+    const add=(row,stage,id,target)=>{
+      const observation=normalizeObservation(row,stage,String(id||""));
+      if(!observation)return;
+      (target||observations).push(observation);
+    };
+    const chain=root.MARKET_CHAIN_DATA||{};
+    (Array.isArray(chain.rows)?chain.rows:[]).forEach(row=>{
       if(!row||!row.id)return;
       STAGES.forEach(stage=>{
         const value=row[stage];
-        if(!value||typeof value!=="object")return;
-        const observation=normalizeObservation(value,stage,String(row.id));
-        if(observation)observations.push(observation);
+        if(value&&typeof value==="object")add(value,stage,row.id);
       });
     });
-    (Array.isArray(data.officialSnapshots)?data.officialSnapshots:[]).forEach(row=>{
+    (Array.isArray(chain.officialSnapshots)?chain.officialSnapshots:[]).forEach(row=>{
       if(!row||!row.commodityId||!row.stage)return;
-      const observation=normalizeObservation({
-        value:row.value,unit:row.unit,period:row.period,geographicScope:row.geographicScope,
-        source:row.source,sourceUrl:row.sourceUrl,type:row.status,note:row.note
-      },String(row.stage),String(row.commodityId));
-      if(observation)observations.push(observation);
+      add({value:row.value,unit:row.unit,period:row.period,geographicScope:row.geographicScope,
+        source:row.source,sourceUrl:row.sourceUrl,type:row.status,note:row.note},row.stage,row.commodityId);
     });
-    return observations;
+
+    const data=root.REAL_ECONOMIC_DATA||{};
+    (Array.isArray(data.foodPrices)?data.foodPrices:[]).forEach(row=>{
+      if(!row||!row.commodity||!row.level)return;
+      const stage=row.level==="peternak"?"producer":row.level==="konsumen nasional"?"retailConsumer":null;
+      if(!stage)return;
+      const src=sourceDetails(data,row.source);
+      const target=catalogIds.has(String(row.commodity))?observations:external;
+      add({value:row.rpKg,unit:"Rp/kg",period:row.period,geography:"Indonesia",geographyLevel:"national",
+        source:(src.publisher||row.source)+" — "+(src.title||"official food-price reference"),
+        sourceUrl:src.url||null,type:"official_historical_observation",
+        qualityStatus:"official_period_observation_not_live",note:"Original commodity identifier: "+row.commodity+"; original market level: "+row.level},stage,row.commodity,target);
+    });
+
+    (Array.isArray(data.coconutPrices)?data.coconutPrices:[]).forEach(row=>{
+      if(!row||!row.commodity||!row.marketStage)return;
+      const stage=row.marketStage==="producer"?"producer":row.marketStage==="consumer"?"retailConsumer":null;
+      if(!stage)return;
+      const src=sourceDetails(data,row.source);
+      const target=catalogIds.has(String(row.commodity))?observations:external;
+      add({value:row.value,unit:row.unit,period:String(row.period),geography:row.geographyName||"Indonesia",
+        geographyLevel:row.geographyLevel||"national",source:(src.publisher||row.source)+" — "+(src.title||"coconut outlook"),
+        sourceUrl:src.url||null,type:"official_historical_observation",frequency:row.frequency,
+        qualityStatus:row.qualityStatus,note:"Original source commodity identifier retained: "+row.commodity},stage,row.commodity,target);
+    });
+
+    const regional=data.regionalConsumerPrices2025;
+    if(regional&&regional.records&&Array.isArray(regional.columns)){
+      Object.entries(regional.records).forEach(([province,values])=>{
+        regional.columns.forEach((sourceId,index)=>{
+          const commodityId=regional.catalogMapping&&regional.catalogMapping[sourceId]||sourceId;
+          if(!catalogIds.has(String(commodityId)))return;
+          const stage=sourceId==="jagung"?"producer":"retailConsumer";
+          const note=sourceId==="jagung"?regional.stageNote:"Annual provincial consumer-price reference; not a current quote.";
+          add({value:values[index],unit:"Rp/kg",period:"2025",geography:province,geographyLevel:"province",
+            source:(regional.source&&regional.source.publisher||"Badan Pangan Nasional")+" — "+(regional.source&&regional.source.title||"regional consumer price reference"),
+            sourceUrl:regional.source&&regional.source.url||null,type:"official_historical_observation",
+            qualityStatus:regional.source&&regional.source.qualityStatus,note},stage,commodityId);
+        });
+      });
+      (Array.isArray(regional.national)?regional.national:[]).forEach((value,index)=>{
+        const sourceId=regional.columns[index],commodityId=regional.catalogMapping&&regional.catalogMapping[sourceId]||sourceId;
+        if(!catalogIds.has(String(commodityId)))return;
+        add({value,unit:"Rp/kg",period:"2025",geography:"Indonesia",geographyLevel:"national",
+          source:(regional.source&&regional.source.publisher||"Badan Pangan Nasional")+" — "+(regional.source&&regional.source.title||"regional consumer price reference"),
+          sourceUrl:regional.source&&regional.source.url||null,type:"official_historical_observation",
+          qualityStatus:regional.source&&regional.source.qualityStatus,note:regional.stageNote},sourceId==="jagung"?"producer":"retailConsumer",commodityId);
+      });
+    }
+
+    const cattle=root.MARKET_PRICE_DATA||{};
+    if(cattle.commodity==="Sapi hidup"&&cattle.marketLevel==="Produsen"&&Array.isArray(cattle.rows)){
+      cattle.rows.forEach(row=>add({value:row.price,unit:cattle.unit,period:cattle.snapshotDate,
+        geography:row.province,geographyLevel:"province",source:cattle.sourceName||"SIMPONI Ternak",
+        sourceUrl:cattle.sourceUrl||null,type:"official_historical_observation",
+        qualityStatus:cattle.freshness||"official_snapshot_not_live_api",
+        note:"Sapi hidup tingkat produsen; harga snapshot bukan feed live. Perubahan sumber: "+String(row.changePct)+"%."},
+        "producer","sapi_potong"));
+    }
+
+    [["fertilizerSubsidyHET","fertilizer"],["feedPrices","feed"]].forEach(([key,category])=>{
+      (Array.isArray(data[key])?data[key]:[]).forEach(row=>{
+        const src=sourceDetails(data,row.source);
+        inputCosts.push(Object.freeze({
+          category,item:row.name||row.feed||null,pricePerKg:Number(row.rpKg),
+          unit:"Rp/kg",period:row.period||null,source:src.publisher||row.source||null,
+          sourceTitle:src.title||null,sourceUrl:src.url||null,
+          eligibility:row.eligibleOnly===true?"eligible_recipients_only":"not_specified",
+          evidenceStatus:"official_historical_observation",
+          runtimeUse:"reference_only_not_applied_to_hpp"
+        }));
+      });
+    });
+    return {observations,external,inputCosts};
   }
   function build(){
-    const observations=collect();
-    const byCommodity=Object.create(null);
-    observations.forEach(row=>{
-      (byCommodity[row.commodityId]||(byCommodity[row.commodityId]=[])).push(row);
-    });
-    Object.keys(byCommodity).forEach(id=>{
-      byCommodity[id].sort((a,b)=>String(a.stage).localeCompare(String(b.stage))||String(a.period||"").localeCompare(String(b.period||"")));
-      Object.freeze(byCommodity[id]);
-    });
+    const collected=collect(),observations=collected.observations,external=collected.external,inputCosts=collected.inputCosts;
+    const byCommodity=Object.create(null),externalById=Object.create(null);
+    observations.forEach(row=>(byCommodity[row.commodityId]||(byCommodity[row.commodityId]=[])).push(row));
+    external.forEach(row=>(externalById[row.commodityId]||(externalById[row.commodityId]=[])).push(row));
+    const sortRows=rows=>rows.sort((a,b)=>String(a.stage).localeCompare(String(b.stage))||String(a.period||"").localeCompare(String(b.period||""))||String(a.geography||"").localeCompare(String(b.geography||"")));
+    Object.keys(byCommodity).forEach(id=>{sortRows(byCommodity[id]);Object.freeze(byCommodity[id]);});
+    Object.keys(externalById).forEach(id=>{sortRows(externalById[id]);Object.freeze(externalById[id]);});
     const catalog=root.MARKET_ENGINE&&Array.isArray(root.MARKET_ENGINE.catalog)?root.MARKET_ENGINE.catalog:[];
-    const mappedIds=new Set(catalog.map(item=>String(item.id)));
-    const mappedCount=observations.filter(row=>mappedIds.has(row.commodityId)).length;
+    const mappedCount=observations.length;
     const summary={
-      observationCount:observations.length,
-      commodityCount:Object.keys(byCommodity).length,
-      mappedObservationCount:mappedCount,
-      mappedCommodityCount:Object.keys(byCommodity).filter(id=>mappedIds.has(id)).length,
-      catalogCount:catalog.length,
+      observationCount:observations.length,commodityCount:Object.keys(byCommodity).length,
+      mappedObservationCount:mappedCount,mappedCommodityCount:Object.keys(byCommodity).length,
+      externalObservationCount:external.length,externalCommodityCount:Object.keys(externalById).length,
+      inputCostReferenceCount:inputCosts.length,catalogCount:catalog.length,
       stageCounts:Object.fromEntries(STAGES.map(stage=>[stage,observations.filter(row=>row.stage===stage).length])),
       missingStageCount:observations.filter(row=>row.value===null).length,
       gameParameterCount:observations.filter(row=>row.evidenceStatus==="game_parameter").length,
       ownerVerifiedCount:observations.filter(row=>row.evidenceStatus==="owner_verified_field_price").length,
       officialObservationCount:observations.filter(row=>row.evidenceStatus==="official_observation").length,
-      historicalObservationCount:observations.filter(row=>row.evidenceStatus==="official_historical_observation").length
+      historicalObservationCount:observations.filter(row=>row.evidenceStatus==="official_historical_observation").length,
+      regionalObservationCount:observations.filter(row=>row.geographyLevel==="province").length
     };
     catalog.forEach(item=>{
       const rows=byCommodity[item.id]||[];
@@ -94,17 +171,33 @@
         referenceOnly:true
       });
     });
-    return {observations:Object.freeze(observations),byCommodity:Object.freeze(byCommodity),summary:Object.freeze(summary)};
+    return {observations:Object.freeze(observations),external:Object.freeze(external),byCommodity:Object.freeze(byCommodity),
+      externalById:Object.freeze(externalById),inputCosts:Object.freeze(inputCosts),summary:Object.freeze(summary)};
   }
   let state=build();
   function refresh(){state=build();return clone(state.summary);}
-  function getObservations(commodityId,stage){
-    const rows=commodityId?(state.byCommodity[String(commodityId)]||[]):state.observations;
-    return clone(stage?rows.filter(row=>row.stage===String(stage)):rows);
+  function getObservations(commodityId,stage,geography){
+    let rows=commodityId?(state.byCommodity[String(commodityId)]||[]):state.observations;
+    if(stage)rows=rows.filter(row=>row.stage===String(stage));
+    if(geography)rows=rows.filter(row=>normalizeGeo(row.geography)===normalizeGeo(geography));
+    return clone(rows);
+  }
+  function getRegionalObservations(commodityId,stage){
+    return getObservations(commodityId,stage).filter(row=>row.geographyLevel==="province");
+  }
+  function getExternalObservations(commodityId,stage){
+    let rows=commodityId?(state.externalById[String(commodityId)]||[]):state.external;
+    if(stage)rows=rows.filter(row=>row.stage===String(stage));
+    return clone(rows);
+  }
+  function getInputCostReferences(category){
+    return clone(category?state.inputCosts.filter(row=>row.category===String(category)):state.inputCosts);
   }
   function getStageQuote(commodityId,stage,options){
     const opts=options||{};
-    const rows=getObservations(commodityId,stage).filter(row=>row.value!==null);
+    let rows=getObservations(commodityId,stage).filter(row=>row.value!==null);
+    if(opts.geography)rows=rows.filter(row=>normalizeGeo(row.geography)===normalizeGeo(opts.geography));
+    else rows=rows.filter(row=>!row.geography||normalizeGeo(row.geography)==="indonesia"||normalizeGeo(row.geography)==="national");
     const eligible=rows.filter(row=>{
       if(opts.includeGameParameters!==true&&row.evidenceStatus==="game_parameter")return false;
       if(opts.includeHistorical!==true&&row.evidenceStatus==="official_historical_observation")return false;
@@ -119,14 +212,14 @@
   function audit(){
     const s=state.summary;
     return Object.assign({},clone(s),{
-      catalogReferenceCoverage: s.catalogCount? s.mappedCommodityCount+"/"+s.catalogCount:"catalog_unavailable",
-      dynamicPricesOverwritten:false,
-      inventoryConverted:false,
-      unknownStagesRemainNull:true,
-      sourceSnapshotsAreNotLive:true
+      catalogReferenceCoverage:s.catalogCount?s.mappedCommodityCount+"/"+s.catalogCount:"catalog_unavailable",
+      dynamicPricesOverwritten:false,inventoryConverted:false,hppOverwritten:false,
+      unknownStagesRemainNull:true,sourceSnapshotsAreNotLive:true,
+      unmatchedSourceIds:Object.keys(state.externalById)
     });
   }
-  const api={version:"1.0.0",stages:Object.freeze(STAGES.slice()),refresh,getObservations,getStageQuote,audit};
+  const api={version:"1.1.0",stages:Object.freeze(STAGES.slice()),refresh,getObservations,getRegionalObservations,
+    getExternalObservations,getInputCostReferences,getStageQuote,audit};
   root.AgroMarketReferences=api;
   if(root.MARKET_ENGINE)root.MARKET_ENGINE.references=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
