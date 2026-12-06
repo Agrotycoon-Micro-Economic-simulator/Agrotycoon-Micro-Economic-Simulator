@@ -62,6 +62,44 @@ test('write-off falls back to aggregate average cost only when lot unit cost is 
  assert.equal(state.landSystem.inventoryCost.jagung,400);
 });
 
+test('null lot unit cost is treated as missing and falls back to aggregate average cost',()=>{
+ const {writeOff}=loadHelper();
+ const state={day:41,landSystem:{inventory:{jagung:4},inventoryCost:{jagung:800}}};
+ const lot={id:'null-cost',commodityId:'jagung',quantity:2,unitCost:null};
+ const result=writeOff(state,{risk:'expired'},lot);
+ assert.equal(result.ok,true);
+ assert.equal(result.value,400);
+ assert.equal(state.landSystem.inventory.jagung,2);
+ assert.equal(state.landSystem.inventoryCost.jagung,400);
+});
+
+test('storage write-off rejects a lot larger than aggregate inventory without discarding quantity',()=>{
+ const {writeOff,events}=loadHelper();
+ const state={day:42,landSystem:{inventory:{jagung:1},inventoryCost:{jagung:100}}};
+ const lot={id:'mismatched',commodityId:'jagung',quantity:2,unitCost:100};
+ const result=writeOff(state,{risk:'expired'},lot);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'storage_lot_aggregate_mismatch');
+ assert.equal(state.landSystem.inventory.jagung,1);
+ assert.equal(state.landSystem.inventoryCost.jagung,100);
+ assert.equal(lot.quantity,2);
+ assert.equal(lot.writeoffDay,undefined);
+ assert.equal(events.length,0);
+});
+
+test('storage write-off rejects a negative lot unit cost without mutating inventory',()=>{
+ const {writeOff,events}=loadHelper();
+ const state={day:43,landSystem:{inventory:{jagung:2},inventoryCost:{jagung:200}}};
+ const lot={id:'negative-cost',commodityId:'jagung',quantity:1,unitCost:-10};
+ const result=writeOff(state,{risk:'expired'},lot);
+ assert.equal(result.ok,false);
+ assert.equal(result.reason,'invalid_storage_lot_unit_cost');
+ assert.equal(state.landSystem.inventory.jagung,2);
+ assert.equal(state.landSystem.inventoryCost.jagung,200);
+ assert.equal(lot.quantity,1);
+ assert.equal(events.length,0);
+});
+
 test('finished-goods write-off uses the expired lot unit cost and preserves remaining lot value',()=>{
  const {finishedWriteOff}=loadHelper();
  const state={day:10,landSystem:{finishedInventory:{jagung_bakar:5},finishedInventoryCost:{jagung_bakar:1100}}};
