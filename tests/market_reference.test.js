@@ -95,4 +95,14 @@ test("fertilizer and feed prices are exposed as dated HPP references, not applie
  assert.ok(inputs.some(row=>row.category==="feed"&&row.pricePerKg===8688));
  assert.ok(inputs.every(row=>row.runtimeUse==="reference_only_not_applied_to_hpp"));
 });
-console.log("PASS: runtime market reference binding contracts.");
+
+test("official toll tariffs are exposed as route-specific logistics references without invented trip costs",()=>{
+ const tariffs=context.AgroMarketReferences.getTransportCostReferences({road:"Tangerang–Merak",entry:"Cilegon Barat",exit:"Serang Barat"});
+ assert.equal(tariffs.length,1);
+ assert.deepEqual({...tariffs[0].tariffs},{classI:15500,classIIandIII:24000,classIVandV:31000});
+ assert.equal(tariffs[0].unit,"IDR/trip");
+ assert.equal(tariffs[0].decision,"KEPMEN PUPR 176/KPTS/M/2025");
+ assert.equal(tariffs[0].runtimeUse,"reference_only_not_applied_to_logistics_cost");
+ assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
+});
+\nconsole.log("PASS: runtime market reference binding contracts.");
