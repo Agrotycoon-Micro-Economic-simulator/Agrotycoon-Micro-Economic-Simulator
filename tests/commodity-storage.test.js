@@ -285,3 +285,41 @@ test('FIFO HPP after an expired lot write-off remains tied to the surviving lot 
  assert.equal(plan.remainingCostValue,300);
  assert.deepEqual(Array.from(plan.used, x=>x.lot.id),['survivor']);
 });
+
+
+test('null, undefined, and empty lot unit costs fall back to aggregate average cost during FIFO valuation',()=>{
+ for(const missingCost of [null,undefined,'']){
+  const state={day:10,landSystem:{inventory:{tomat:4},inventoryCost:{tomat:800},storageLots:[
+   {id:'missing-cost',commodityId:'tomat',quantity:2,unitCost:missingCost,receivedDay:1,ageDays:1,ageKnown:true,form:'whole_fresh',storageType:'ambient',temperatureC:20,relativeHumidityPct:85,quantityUnit:'unconverted_simulation_market_units',quantityCalibrationStatus:'legacy_index_to_physical_unit_conversion_pending',quantityScaleStatus:'unconverted_legacy_simulation_index'}
+  ]}};
+  const plan=storage.planLotConsumption(state,'tomat',2);
+  assert.equal(plan.ok,true);
+  assert.equal(plan.consumedCost,400);
+  assert.equal(plan.lotValuationFallbackUsed,true);
+ }
+});
+
+test('storage receipt preserves missing unit cost and rejects invalid or negative explicit costs',()=>{
+ const state={day:3,landSystem:{inventory:{},inventoryCost:{},storageLots:[]}};
+ const missing=storage.receiveLot(state,{commodityId:'tomat',quantity:2});
+ assert.equal(missing.ok,true);
+ assert.equal(missing.lot.unitCost,null);
+ for(const invalidCost of [-1,'not-a-number',Infinity]){
+  const result=storage.receiveLot(state,{commodityId:'tomat',quantity:1,unitCost:invalidCost});
+  assert.equal(result.ok,false);
+  assert.equal(result.reason,'invalid_unit_cost');
+ }
+ assert.equal(state.landSystem.storageLots.length,1);
+});
+
+test('FIFO valuation rejects a negative explicit lot unit cost without consuming inventory',()=>{
+ const state={day:10,landSystem:{inventory:{tomat:2},inventoryCost:{tomat:200},storageLots:[
+  {id:'negative-cost',commodityId:'tomat',quantity:2,unitCost:-10,receivedDay:1,ageDays:1,ageKnown:true,form:'whole_fresh',storageType:'ambient',temperatureC:20,relativeHumidityPct:85,quantityUnit:'unconverted_simulation_market_units',quantityCalibrationStatus:'legacy_index_to_physical_unit_conversion_pending',quantityScaleStatus:'unconverted_legacy_simulation_index'}
+ ]}};
+ const before=JSON.stringify(state.landSystem.storageLots);
+ const plan=storage.planLotConsumption(state,'tomat',1);
+ assert.equal(plan.ok,false);
+ assert.equal(plan.reason,'invalid_lot_unit_cost');
+ assert.equal(JSON.stringify(state.landSystem.storageLots),before);
+ assert.equal(state.landSystem.inventory.tomat,2);
+});
