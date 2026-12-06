@@ -91,10 +91,16 @@ function writeOffExpiredStorageLot(state,result,lot){
  if(lot.writeoffDay)return {ok:false,reason:'already_written_off'};
  const commodityId=lot.commodityId;
  const inventoryQty=Math.max(0,Number(state.landSystem.inventory[commodityId])||0);
- const writeoffQty=Math.min(inventoryQty,Math.max(0,Number(lot.quantity)||0));
+ const lotQuantity=Math.max(0,Number(lot.quantity)||0);
+ // Never clamp an inconsistent lot to the aggregate balance: that would silently discard quantity.
+ if(lotQuantity>inventoryQty+1e-9)return {ok:false,reason:'storage_lot_aggregate_mismatch',lotQuantity,inventoryQuantity};
+ const writeoffQty=lotQuantity;
  if(writeoffQty<=0){lot.quantity=0;lot.writeoffDay=state.day;lot.writeoffReason=result.risk;return {ok:true,quantity:0,value:0,lotId:lot.id,commodityId,reason:result.risk};}
  const inventoryCost=Math.max(0,Number(state.landSystem.inventoryCost[commodityId])||0);
- const lotUnitCost=Number.isFinite(Number(lot.unitCost))?Math.max(0,Number(lot.unitCost)):(inventoryQty>0?inventoryCost/inventoryQty:0);
+ const hasLotUnitCost=lot.unitCost!==null&&lot.unitCost!==undefined&&lot.unitCost!=='';
+ const parsedLotUnitCost=hasLotUnitCost?Number(lot.unitCost):null;
+ if(hasLotUnitCost&&(!Number.isFinite(parsedLotUnitCost)||parsedLotUnitCost<0))return {ok:false,reason:'invalid_storage_lot_unit_cost'};
+ const lotUnitCost=hasLotUnitCost?parsedLotUnitCost:(inventoryQty>0?inventoryCost/inventoryQty:0);
  const lossValue=Math.min(inventoryCost,writeoffQty*lotUnitCost);
  if(lossValue>0){
   if(typeof recordBusinessCogs!=='function')return {ok:false,reason:'storage_writeoff_cogs_unavailable'};
