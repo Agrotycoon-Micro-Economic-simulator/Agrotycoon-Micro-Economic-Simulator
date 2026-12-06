@@ -129,7 +129,14 @@ test("official BPJT tariff references expand to dated route records with route-s
  const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
  assert.equal(jabo.length,1);
  assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,58);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,59);
+ const batang=context.AgroMarketReferences.getTransportCostReferences({road:"Batang–Semarang"});
+ assert.equal(batang.length,1);
+ assert.equal(batang[0].tariffs.classI,144500);
+ assert.equal(batang[0].tariffs.classIIandIII,216500);
+ assert.equal(batang[0].tariffs.classIVandV,289000);
+ assert.equal(batang[0].decision,"KEPMEN PU 18/KPTS/M/2026");
+ assert.equal(batang[0].sourceUrl,"https://investor.jasamarga.com/newsroom/PT_Jasa_Marga_%28Persero%29_Tbk_30_September_2026_%281%29.pdf");
  assert.ok(context.AgroMarketReferences.getTransportCostReferences().every(row=>row.entry&&row.exit&&row.sourceUrl&&row.decision));
  assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
 });
