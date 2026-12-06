@@ -220,7 +220,33 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
 })));
 function getQuantityContract(commodityId){return QUANTITY_CONTRACT_REGISTRY[String(commodityId)]||null;}
 function canConvertQuantity(commodityId){const c=getQuantityContract(commodityId);return !!(c&&c.conversionStatus==="verified"&&Number.isFinite(c.conversionFactor)&&c.conversionFactor>0&&c.physicalInventoryBaseUnit);}
-if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.2.0",registry:MARKET_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity};
+// Exact producer transaction mass normalization only. This never converts legacy game inventory.
+// Non-mass units (buah, ekor, ikat, sisir) require item-specific weight evidence and remain blocked.
+function getProducerUnitMassKg(commodityId){
+ const ref=MARKET_UNIT_REGISTRY[String(commodityId)];
+ if(!ref||typeof ref.unit!=="string")return {ok:false,reason:"market_unit_reference_missing",commodityId:String(commodityId)};
+ const unit=ref.unit.trim().toLowerCase();
+ const match=unit.match(/^(?:(\\d+(?:\\.\\d+)?)\\s*)?kg$/);
+ if(!match)return {ok:false,reason:"non_mass_transaction_unit_requires_item_weight",commodityId:String(commodityId),unit:ref.unit,productForm:ref.productForm};
+ const massKg=match[1]===undefined?1:Number(match[1]);
+ if(!Number.isFinite(massKg)||massKg<=0)return {ok:false,reason:"invalid_mass_unit_reference",commodityId:String(commodityId),unit:ref.unit};
+ return {ok:true,commodityId:String(commodityId),transactionUnit:ref.unit,massKg,normalizedUnit:"kg",productForm:ref.productForm,source:ref.source,period:ref.period,status:"exact_mass_unit_normalization_only"};
+}
+function normalizeProducerQuantityToKg(commodityId,quantity){
+ const unit=getProducerUnitMassKg(commodityId);
+ if(!unit.ok)return unit;
+ const q=Number(quantity);
+ if(quantity===null||quantity===undefined||quantity===""||!Number.isFinite(q)||q<0)return {ok:false,reason:"invalid_quantity",commodityId:String(commodityId)};
+ return {ok:true,commodityId:String(commodityId),inputQuantity:q,inputUnit:unit.transactionUnit,quantityKg:q*unit.massKg,outputUnit:"kg",conversionFactor:unit.massKg,productForm:unit.productForm,status:unit.status};
+}
+function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
+ const unit=getProducerUnitMassKg(commodityId);
+ if(!unit.ok)return unit;
+ const price=Number(pricePerTransactionUnit);
+ if(pricePerTransactionUnit===null||pricePerTransactionUnit===undefined||pricePerTransactionUnit===""||!Number.isFinite(price)||price<0)return {ok:false,reason:"invalid_price",commodityId:String(commodityId)};
+ return {ok:true,commodityId:String(commodityId),inputPrice:price,inputUnit:unit.transactionUnit,pricePerKg:price/unit.massKg,outputUnit:"Rp/kg",kgPerTransactionUnit:unit.massKg,productForm:unit.productForm,source:unit.source,period:unit.period,status:unit.status};
+}
+if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.3.0",registry:MARKET_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
