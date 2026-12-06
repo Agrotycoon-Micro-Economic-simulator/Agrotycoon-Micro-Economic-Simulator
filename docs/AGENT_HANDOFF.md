@@ -2302,3 +2302,15 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - CI run 47716005718 (run 784) exposed one test-expectation issue: a BPS `official_reference` was being selected as a current quote. The bridge was corrected to exclude undated/unspecified `official_reference` rows unless explicitly requested with `includeReference`; historical rows and owner/game-only rows also remain opt-in.
 - Follow-up CI run 47716077010 (run 785), commit 94376c14f94c5f2e4bca491b5f87401c5395b138, completed successfully. Node regression suites, all four benchmark guards, all standalone Node tests including the new market-reference suite, Playwright/Chromium installation, browser smoke, gameplay E2E, payroll/finance E2E, legacy-save migration E2E, and corrupt-save recovery E2E all passed.
 - Current implementation branch remains `feat/production-tier-taxonomy`; `main` is unchanged. `peta.html` remains excluded from this work.
+
+
+### 2026-12-07 continuation — expanded official market and input-cost references
+
+- Extended `js/market_reference.js` to ingest the previously loaded but unconnected official reference tables from `REAL_ECONOMIC_DATA`: Bapanas food-price observations, 2025 provincial/national consumer-price rows, the annual coconut producer/consumer price series, and dated fertilizer/feed price references.
+- Bound the 2025 Bapanas regional consumer-price table by exact catalog mapping only. The special corn row remains a producer-stage observation as specified by the source note; the other mapped rows remain retail-consumer references. Province-level null cells remain null.
+- Added 17 province-level SIMPONI live-cattle producer observations (snapshot 2026-10-14) against the `sapi_potong` commodity. These are explicitly historical snapshots, not live API quotes. Regional quote retrieval requires an explicit geography, preventing an arbitrary province from becoming the national quote.
+- Preserved external source identifiers such as `kelapa_belum_dikupas`, `cabai_merah_keriting`, `ayam_ras`, and `telur_ayam_ras` as external observations where no exact catalog identity exists. No silent aliasing to a different product form/species.
+- Exposed dated input-cost reference rows for fertilizer HET and feed prices through `getInputCostReferences()`; subsidy eligibility remains explicit and these references are not yet applied automatically to HPP.
+- Added APIs `getRegionalObservations()` and `getExternalObservations()`, plus geographic filtering for `getObservations()` and `getStageQuote()`. Stage quote selection defaults to national/unscoped rows; province-specific data requires an explicit province.
+- Expanded `tests/market_reference.test.js` for 38 province corn observations, SIMPONI Lampung quote retrieval, national consumer-price references, unresolved product identity, and HPP input reference separation.
+- CI for the expanded reference integration is pending at handoff. No changes to endogenous market prices, inventory quantities, HPP, player accounting, or the owner-locked coconut benchmarks.
