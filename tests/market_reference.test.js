@@ -142,6 +142,6 @@ test("derived per-capita demand estimates carry formulas and do not masquerade a
  const maize=context.REAL_ECONOMIC_DATA.maizeNationalDemand.directHouseholdConsumptionTonnage;
  assert.equal(maize.value,426658.2);
  assert.match(maize.status,/derived/);
- assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalDemand.maizeNationalBalanceEstimate2025.value,null);
+ assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalBalanceEstimate2025.value,null);
  assert.ok(context.REAL_ECONOMIC_DATA.missingDataRegister.length>=5);
 });
