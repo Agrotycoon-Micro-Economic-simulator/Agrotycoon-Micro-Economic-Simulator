@@ -76,7 +76,7 @@ test("regional Bapanas and SIMPONI price observations are queryable without geog
  assert.equal(lampung.value,57029);
  assert.equal(lampung.unit,"Rp/kg berat hidup");
  assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer"),null);
- assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer",{includeHistorical:true}).value,42389);
+ assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer",{includeHistorical:true}).value,41597);
 });
 
 test("source identifiers without exact catalog identity remain external rather than being falsely merged",()=>{
