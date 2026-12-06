@@ -2332,3 +2332,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - CI run 47717074651 (run 795), commit `009d9ccac7afb75182f3c41275ed7bbb2ff79fb9`, completed SUCCESS: Node regression suites, four benchmark guards, all standalone Node tests, Playwright/Chromium setup, browser smoke, gameplay E2E, finance/payroll E2E, legacy-save migration E2E, and corrupt-save recovery E2E all passed.
 - Remaining integration work: route-specific tolls must be joined to a verified logistics route/vehicle/load model before being included in HPP; input-cost references must be joined to recipe-specific input identity and eligible purchase rules before being applied. Do not treat these reference feeds as already-calibrated cost schedules.
 - All implementation in this continuation targeted `feat/production-tier-taxonomy`. `main` was not targeted by these writes. `peta.html` remains excluded.
+
+
+### 2026-12-07 continuation — bounded toll-cost calculation
+
+- Added `AgroMarketReferences.calculateTollCost(segments, vehicleClass, trips)`. It accepts explicit ordered route-segment selectors and a supported vehicle class (I–V), then calculates only the sourced toll amount for the supplied trip count.
+- Class II/III and IV/V use the exact grouped tariff columns published by the source. Unknown or ambiguous segments, unsupported vehicle classes, and non-positive/non-integer trip counts fail closed.
+- Result line items retain the road, entry/exit, vehicle class, per-trip tariff, trip count, subtotal, ministerial decision, and source URL. The returned scope explicitly excludes fuel, driver, loading, route distance and other logistics costs.
+- Added tests for Rp31,000 (class I, two trips) and Rp48,000 (class II, two trips) on the sourced Cilegon Barat–Serang Barat segment, plus invalid route/class/trip rejection.
+- CI run 47717297135 (run 797), commit `20b7e7af6b7dc5df3bd0936b659e075af599b8ac`, completed SUCCESS: Node regression, four benchmark guards, all standalone tests, browser smoke, gameplay E2E, finance/payroll E2E, legacy-save migration E2E, and corrupt-save recovery E2E all passed.
+- This is a toll-only cost calculator. It does not claim to calculate complete logistics HPP and does not automatically post costs to player accounts.
