@@ -80,6 +80,8 @@ test('storage write-off rejects a lot larger than aggregate inventory without di
  const result=writeOff(state,{risk:'expired'},lot);
  assert.equal(result.ok,false);
  assert.equal(result.reason,'storage_lot_aggregate_mismatch');
+ assert.equal(result.inventoryQty,1);
+ assert.equal(result.lotQuantity,2);
  assert.equal(state.landSystem.inventory.jagung,1);
  assert.equal(state.landSystem.inventoryCost.jagung,100);
  assert.equal(lot.quantity,2);
