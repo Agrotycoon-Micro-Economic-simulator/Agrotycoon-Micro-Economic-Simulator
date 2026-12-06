@@ -1,3 +1,14 @@
+## Library data reconciliation — commodity catalogue compatibility (2026-12-07)
+
+- Reviewed the relevant portions of Library files `harga komoditi.docx` and `data peternakan dan pertanian.docx` against the active runtime catalogue in `js/commodities.js`.
+- The Library's 60-row presentation is assembled from an earlier 50-commodity table (items 1–50) plus a later 10-item mining/energy extension (items 51–60). Its first 50 rows include entries not present in the active 60-item runtime catalogue (for example porang, buncis, jambu biji, tuna, bandeng, cengkeh, pala, gula aren, and processed chocolate); it also models two coconut variants and a number of finished goods as if they were primary catalogue entries.
+- The current runtime catalogue is a different 60-item agricultural, horticultural, plantation, livestock, fishery, and related-product set. Do not replace or append catalogue IDs from the old Library table without an explicit catalogue decision and mapping review.
+- The Library table's Tier profits are not unit prices or HPP. Several values are scenario profit estimates, use a 1:1,000 conversion, assume 0.5 ha or equivalent livestock capacity, and the mining extension assumes 500 MT/month with a flat 25% NPM. These are game-balance assumptions, not source-backed universal operating margins. Do not load them as market prices, production costs, or physical capacity.
+- `data peternakan dan pertanian.docx` contains useful case-study ranges but several source citations are broad journal/publisher labels without exact study title, table/page, geography, production system, or full unit definition. Keep those values in research review until each row is independently verified and mapped to the exact runtime product form and unit.
+- The active catalogue and verified BPS/KKP source registry remain the runtime source of truth. The Library material is retained as a research input; no conflicting or untraceable estimate was injected into the live economy in this pass.
+
+---
+
 # Storage write-off integrity hardening — 2026-12-07
 
 - Continued on `feat/production-tier-taxonomy`; `main` was not modified. No new branch, merge, cherry-pick, reset, or force-push was performed.
