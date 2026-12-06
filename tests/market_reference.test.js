@@ -119,3 +119,29 @@ test("explicit route toll calculation applies official vehicle-class tariff and 
 });
 
 console.log("PASS: runtime market reference binding contracts.");
+
+test("official BPJT tariff references expand to dated route records with route-specific sources",()=>{
+ const jambi=context.AgroMarketReferences.getTransportCostReferences({road:"Betung–Tempino–Jambi Seksi 3"});
+ assert.equal(jambi.length,3);
+ assert.deepEqual({...jambi[0].tariffs},{classI:51500,classIIandIII:77000,classIVandV:102500});
+ assert.equal(jambi[0].decision,"KEPMEN PU 7427/KPTS/Mn/2026");
+ assert.equal(jambi[0].sourceUrl,"https://bpjt.pu.go.id/tarif-tol-betung-tempino-jambi-seksi-3-bayung-lencir-simpang-ness-pijoan-resmi-berlaku-21-agustus-2026/");
+ const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
+ assert.equal(jabo.length,1);
+ assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,58);
+ assert.ok(context.AgroMarketReferences.getTransportCostReferences().every(row=>row.entry&&row.exit&&row.sourceUrl&&row.decision));
+ assert.equal(context.AgroMarketReferences.audit().transportCostReferencesApplied,false);
+});
+
+test("derived per-capita demand estimates carry formulas and do not masquerade as official balance totals",()=>{
+ const rice=context.REAL_ECONOMIC_DATA.riceNationalFoodDemand.nationalAnnualConsumptionEstimateTon;
+ assert.equal(rice.value,26196813.48);
+ assert.match(rice.status,/derived/);
+ assert.match(rice.scope,/not comprehensive/);
+ const maize=context.REAL_ECONOMIC_DATA.maizeNationalDemand.directHouseholdConsumptionTonnage;
+ assert.equal(maize.value,426658.2);
+ assert.match(maize.status,/derived/);
+ assert.equal(context.REAL_ECONOMIC_DATA.maizeNationalDemand.maizeNationalBalanceEstimate2025.value,null);
+ assert.ok(context.REAL_ECONOMIC_DATA.missingDataRegister.length>=5);
+});
