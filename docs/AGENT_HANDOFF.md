@@ -1,3 +1,12 @@
+## Source-unit normalization contract coverage — 2026-12-07
+
+- Extended each source-backed quantity contract with `sourceUnitMassKg` and `sourceUnitNormalizationStatus`; `getProducerUnitMassKg()` now reads this contract metadata rather than independently re-parsing source strings.
+- Added exhaustive coverage for all 58 records: 51 exact mass-denominated transaction units and 7 non-mass records requiring item-weight evidence. All 60 commodity inventory contracts remain blocked from physical inventory conversion.
+- Test commit: `05486bd869abf34c408d2da78865cbe04f8bd9cd`. GitHub Actions run `47715361025` (run 780) has passed the 137-test Node regression set, all four benchmark guards, and all standalone Node regression tests. Playwright/Chromium setup is still running; browser/E2E result is pending at this update.
+- The normalization parser accepts only `kg` and explicit numeric `N kg` package units. It does not infer weights for fruit, animals, bundles, or bunches and does not resolve paddy moisture/form basis.
+
+---
+
 # Producer transaction unit normalization — 2026-12-07
 
 - Added exact mass-unit normalization helpers to `js/commodities.js`: `getProducerUnitMassKg()`, `normalizeProducerQuantityToKg()`, and `normalizeProducerQuoteToKg()`. The API is exposed through `window.AgroCommodityUnits` version `0.3.0`.
