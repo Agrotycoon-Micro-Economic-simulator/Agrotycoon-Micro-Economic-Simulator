@@ -203,7 +203,7 @@ function parseExactMassUnitKg(unit){
  if(typeof unit!=="string")return null;
  const normalized=unit.trim().toLowerCase();
  if(normalized==="kg")return 1;
- const parts=normalized.split(/\\s+/);
+ const parts=normalized.split(" ").filter(Boolean);
  if(parts.length!==2||parts[1]!=="kg")return null;
  const mass=Number(parts[0]);
  return Number.isFinite(mass)&&mass>0?mass:null;
