@@ -124,9 +124,9 @@
         "producer","sapi_potong"));
     }
 
-    const bpjt=sourceDetails(data,"bpjt");
     (Array.isArray(data.tollSegments)?data.tollSegments:[]).forEach(row=>{
       if(!row||!row.road||!row.entry||!row.exit)return;
+      const bpjt=sourceDetails(data,row.sourceKey||"bpjt");
       const tariffs={classI:Number(row.golI),classIIandIII:Number(row.golII_III),classIVandV:Number(row.golIV_V)};
       if(Object.values(tariffs).some(value=>!Number.isFinite(value)||value<0))return;
       transportCosts.push(Object.freeze({
