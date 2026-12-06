@@ -43,7 +43,7 @@
     return source&&typeof source==="object"?source:{};
   }
   function collect(){
-    const observations=[],external=[],inputCosts=[];
+    const observations=[],external=[],inputCosts=[],transportCosts=[];
     const catalog=root.MARKET_ENGINE&&Array.isArray(root.MARKET_ENGINE.catalog)?root.MARKET_ENGINE.catalog:[];
     const catalogIds=new Set(catalog.map(item=>String(item.id)));
     const add=(row,stage,id,target)=>{
@@ -124,6 +124,21 @@
         "producer","sapi_potong"));
     }
 
+    const bpjt=sourceDetails(data,"bpjt");
+    (Array.isArray(data.tollSegments)?data.tollSegments:[]).forEach(row=>{
+      if(!row||!row.road||!row.entry||!row.exit)return;
+      const tariffs={classI:Number(row.golI),classIIandIII:Number(row.golII_III),classIVandV:Number(row.golIV_V)};
+      if(Object.values(tariffs).some(value=>!Number.isFinite(value)||value<0))return;
+      transportCosts.push(Object.freeze({
+        road:String(row.road),entry:String(row.entry),exit:String(row.exit),
+        tariffs,unit:"IDR/trip",decision:row.decision||null,
+        source:bpjt.publisher||"BPJT Kementerian PU",sourceTitle:bpjt.title||null,
+        sourceUrl:bpjt.url||null,accessed:bpjt.accessed||null,
+        evidenceStatus:"official_reference",
+        runtimeUse:"reference_only_not_applied_to_logistics_cost"
+      }));
+    });
+
     [["fertilizerSubsidyHET","fertilizer"],["feedPrices","feed"]].forEach(([key,category])=>{
       (Array.isArray(data[key])?data[key]:[]).forEach(row=>{
         const src=sourceDetails(data,row.source);
@@ -137,10 +152,10 @@
         }));
       });
     });
-    return {observations,external,inputCosts};
+    return {observations,external,inputCosts,transportCosts};
   }
   function build(){
-    const collected=collect(),observations=collected.observations,external=collected.external,inputCosts=collected.inputCosts;
+    const collected=collect(),observations=collected.observations,external=collected.external,inputCosts=collected.inputCosts,transportCosts=collected.transportCosts;
     const byCommodity=Object.create(null),externalById=Object.create(null);
     observations.forEach(row=>(byCommodity[row.commodityId]||(byCommodity[row.commodityId]=[])).push(row));
     external.forEach(row=>(externalById[row.commodityId]||(externalById[row.commodityId]=[])).push(row));
@@ -153,7 +168,7 @@
       observationCount:observations.length,commodityCount:Object.keys(byCommodity).length,
       mappedObservationCount:mappedCount,mappedCommodityCount:Object.keys(byCommodity).length,
       externalObservationCount:external.length,externalCommodityCount:Object.keys(externalById).length,
-      inputCostReferenceCount:inputCosts.length,catalogCount:catalog.length,
+      inputCostReferenceCount:inputCosts.length,transportCostReferenceCount:transportCosts.length,catalogCount:catalog.length,
       stageCounts:Object.fromEntries(STAGES.map(stage=>[stage,observations.filter(row=>row.stage===stage).length])),
       missingStageCount:observations.filter(row=>row.value===null).length,
       gameParameterCount:observations.filter(row=>row.evidenceStatus==="game_parameter").length,
@@ -172,7 +187,7 @@
       });
     });
     return {observations:Object.freeze(observations),external:Object.freeze(external),byCommodity:Object.freeze(byCommodity),
-      externalById:Object.freeze(externalById),inputCosts:Object.freeze(inputCosts),summary:Object.freeze(summary)};
+      externalById:Object.freeze(externalById),inputCosts:Object.freeze(inputCosts),transportCosts:Object.freeze(transportCosts),summary:Object.freeze(summary)};
   }
   let state=build();
   function refresh(){state=build();return clone(state.summary);}
@@ -215,11 +230,11 @@
       catalogReferenceCoverage:s.catalogCount?s.mappedCommodityCount+"/"+s.catalogCount:"catalog_unavailable",
       dynamicPricesOverwritten:false,inventoryConverted:false,hppOverwritten:false,
       unknownStagesRemainNull:true,sourceSnapshotsAreNotLive:true,
-      unmatchedSourceIds:Object.keys(state.externalById)
+      unmatchedSourceIds:Object.keys(state.externalById),\n      transportCostReferencesApplied:false
     });
   }
   const api={version:"1.1.0",stages:Object.freeze(STAGES.slice()),refresh,getObservations,getRegionalObservations,
-    getExternalObservations,getInputCostReferences,getStageQuote,audit};
+    getExternalObservations,getInputCostReferences,getTransportCostReferences,getStageQuote,audit};
   root.AgroMarketReferences=api;
   if(root.MARKET_ENGINE)root.MARKET_ENGINE.references=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
