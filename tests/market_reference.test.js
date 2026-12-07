@@ -69,7 +69,7 @@ test("official price snapshots retain exact source-unit normalization only when 
 
 test("regional Bapanas and SIMPONI price observations are queryable without geographic leakage",()=>{
  const regional=context.AgroMarketReferences.getRegionalObservations("jagung","producer");
- assert.equal(regional.length,38);
+ assert.equal(regional.length,44);
  assert.ok(regional.some(row=>row.geography==="lampung"&&row.value===6327));
  assert.equal(context.AgroMarketReferences.getStageQuote("sapi_potong","producer"),null);
  const lampung=context.AgroMarketReferences.getStageQuote("sapi_potong","producer",{geography:"Lampung",includeHistorical:true});
@@ -77,6 +77,25 @@ test("regional Bapanas and SIMPONI price observations are queryable without geog
  assert.equal(lampung.unit,"Rp/kg berat hidup");
  assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer"),null);
  assert.equal(context.AgroMarketReferences.getStageQuote("bawang_merah","retailConsumer",{includeHistorical:true}).value,41597);
+});
+
+test("missing Bapanas regional price cells have opt-in derived nearest-region references with provenance",()=>{
+ const audit=context.AgroMarketReferences.audit();
+ assert.equal(audit.derivedRegionalFallbackCount,6);
+ assert.equal(context.AgroMarketReferences.getStageQuote("jagung","producer",{geography:"dki-jakarta",includeHistorical:true}),null);
+ const jakarta=context.AgroMarketReferences.getStageQuote("jagung","producer",{geography:"dki-jakarta",includeHistorical:true,includeDerived:true});
+ assert.equal(jakarta.value,5707);
+ assert.equal(jakarta.evidenceStatus,"derived_regional_fallback");
+ assert.equal(jakarta.referenceProvince,"jawa-barat");
+ assert.equal(jakarta.markupAppliedPct,0);
+ assert.equal(jakarta.markupCapPct,30);
+ const northKalimantan=context.AgroMarketReferences.getStageQuote("jagung","producer",{geography:"kalimantan-utara",includeHistorical:true,includeDerived:true});
+ assert.equal(northKalimantan.value,7564);
+ assert.equal(northKalimantan.referenceProvince,"kalimantan-timur");
+ const papuaSoy=context.AgroMarketReferences.getStageQuote("kedelai","retailConsumer",{geography:"papua-pegunungan",includeHistorical:true,includeDerived:true});
+ assert.equal(papuaSoy.value,11958);
+ assert.equal(papuaSoy.referenceProvince,"papua-tengah");
+ assert.ok(context.AgroMarketReferences.getObservations("jagung","producer","dki-jakarta").some(row=>row.evidenceStatus==="missing"&&row.value===null));
 });
 
 test("source identifiers without exact catalog identity remain external rather than being falsely merged",()=>{
