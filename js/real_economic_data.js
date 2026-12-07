@@ -185,7 +185,15 @@ window.REAL_ECONOMIC_DATA={
   }),
   national:[6446,10694,42389,40255,52128,60625],
   nullCellPolicy:"null means Bapanas has no printed value; never convert it to zero.",
-  fallbackPolicy:{exactRegionFirst:true,nearestRegionSecond:true,nationalReferenceLast:true,jakartaMaxMarkupWhenFallback:0.30,jakartaMarkupBasis:"nearest_region_reference"}
+  regionalFallbacks:[
+   {province:"sumatera-selatan",commodity:"jagung",value:6327,unit:"Rp/kg",referenceProvince:"lampung",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,note:"Nearest available adjacent provincial reference; source cell for South Sumatra is blank."},
+   {province:"kepulauan-bangka-belitung",commodity:"jagung",value:6617,unit:"Rp/kg",referenceProvince:"jambi",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,note:"Nearest available neighboring Sumatra regional reference; original source cell is blank."},
+   {province:"dki-jakarta",commodity:"jagung",value:5707,unit:"Rp/kg",referenceProvince:"jawa-barat",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,markupCapPct:30,note:"Use West Java as nearest published base; any Jakarta uplift is a separate model parameter capped at 30%, not applied to this reference."},
+   {province:"kalimantan-utara",commodity:"jagung",value:7564,unit:"Rp/kg",referenceProvince:"kalimantan-timur",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,note:"Nearest available adjacent provincial reference; source cell for North Kalimantan is blank."},
+   {province:"papua-pegunungan",commodity:"jagung",value:8341,unit:"Rp/kg",referenceProvince:"papua-tengah",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,note:"Neighboring Papua Tengah reference; original source cell is blank."},
+   {province:"papua-pegunungan",commodity:"kedelai",value:11958,unit:"Rp/kg",referenceProvince:"papua-tengah",period:"2025",status:"derived_nearest_province_reference",markupAppliedPct:0,note:"Neighboring Papua Tengah reference; original source cell is blank."}
+  ],
+  fallbackPolicy:{exactRegionFirst:true,nearestRegionSecond:true,nationalReferenceLast:true,jakartaMaxMarkupWhenFallback:0.30,jakartaMarkupBasis:"nearest_region_reference",fallbackValuesAreDerivedNotOfficial:true}
  },
  fertilizerSubsidyHET:[
   {name:"Urea",rpKg:1800,period:"2025-10-22",eligibleOnly:true,source:"fertilizer"},
