@@ -85,7 +85,7 @@ window.REAL_ECONOMIC_DATA={
   {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Padalarang",golI:4000,golII_III:7000,golIV_V:9500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
   {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"SS Padalarang",golI:3500,golII_III:6500,golIV_V:9000,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
   {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Pasir Koja",golI:4000,golII_III:7000,golIV_V:9500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
-  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo",golI:5500,golII_III:9000,golIV_V:12500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"}
+  {road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo",golI:5500,golII_III:9000,golIV_V:12500,decision:"KEPMEN PUPR 533/KPTS/M/2023",sourceKey:"bpjtNonTrans"},
   {"road":"Makassar Seksi IV","entry":"Jembatan Tallo","exit":"Mandai","golI":11000,"golII_III":18500,"golIV_V":27500,"decision":"KEPMEN PUPR 457/KPTS/M/2024","sourceKey":"bpjtSulawesi"},
   {"road":"Makassar Seksi IV","entry":"Kima (Bira Timur)","exit":"Mandai","golI":6000,"golII_III":9500,"golIV_V":14500,"decision":"KEPMEN PUPR 457/KPTS/M/2024","sourceKey":"bpjtSulawesi"},
   {"road":"Makassar Seksi IV","entry":"Mandai (Biringkanaya)","exit":"Jembatan Tallo","golI":11000,"golII_III":18500,"golIV_V":27500,"decision":"KEPMEN PUPR 457/KPTS/M/2024","sourceKey":"bpjtSulawesi"},
