@@ -916,5 +916,5 @@ window.getRealTollFare=function(segment,vehicleClass){
  const r=window.REAL_ECONOMIC_DATA.tollSegments.find(x=>x.road===segment.road&&x.entry===segment.entry&&x.exit===segment.exit);
  if(!r)return {ok:false,reason:"Segmen tidak tersedia dalam dataset resmi; tidak ada tarif estimasi pengganti."};
  const fare=vehicleClass===1?r.golI:(vehicleClass===2||vehicleClass===3)?r.golII_III:(vehicleClass===4||vehicleClass===5)?r.golIV_V:null;
- return fare==null?{ok:false,reason:"Golongan tidak dikenal."}:{ok:true,fareRp:fare,decision:r.decision,source:window.REAL_ECONOMIC_DATA.sources.bpjt};
+ return fare==null?{ok:false,reason:"Golongan tidak dikenal."}:{ok:true,fareRp:fare,decision:r.decision,source:window.REAL_ECONOMIC_DATA.sources[r.sourceKey||"bpjt"]||window.REAL_ECONOMIC_DATA.sources.bpjt};
 };
