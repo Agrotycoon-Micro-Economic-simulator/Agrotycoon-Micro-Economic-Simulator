@@ -164,6 +164,8 @@ test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated wit
  assert.deepEqual([manado.tariffs.classI,manado.tariffs.classIIandIII,manado.tariffs.classIVandV],[49000,74000,98500]);
  assert.equal(manado.decision,"KEPMEN PUPR 3035/KPTS/M/2024");
  assert.equal(manado.sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransSulawesi.pdf");
+ assert.equal(manado.sourceKey,"bpjtSulawesi");
+ assert.equal(manado.effectiveFrom,null);
  const makassar=context.AgroMarketReferences.getTransportCostReferences({road:"Makassar Seksi IV"});
  assert.equal(makassar.length,5);
  assert.ok(makassar.every(row=>row.sourceUrl&&row.decision));
@@ -173,6 +175,8 @@ test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated wit
  assert.deepEqual([manggar.tariffs.classI,manggar.tariffs.classIIandIII,manggar.tariffs.classIVandV],[146500,219500,293000]);
  assert.equal(manggar.decision,"KEPMEN PUPR 398/KPTS/M/2023");
  assert.equal(manggar.sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransKalimantan.pdf");
+ assert.equal(manggar.sourceKey,"bpjtKalimantan");
+ assert.equal(context.getRealTollFare({road:"Balikpapan–Samarinda",entry:"Manggar",exit:"Karang Joang"},1).source.publisher,"BPJT Kementerian PU");
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Balikpapan–Samarinda",entry:"Manggar",exit:"Karang Joang"}],"I",2);
  assert.equal(toll.ok,true);
  assert.equal(toll.total,32000);
