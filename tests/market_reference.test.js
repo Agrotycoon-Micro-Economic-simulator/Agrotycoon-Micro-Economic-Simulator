@@ -160,7 +160,7 @@ test("official BPJT tariff references expand to dated route records with route-s
  const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
  assert.equal(jabo.length,1);
  assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,130);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
  const nonTrans=context.AgroMarketReferences.getTransportCostReferences({road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo"});
  assert.equal(nonTrans.length,1);
  assert.deepEqual({...nonTrans[0].tariffs},{classI:5500,classIIandIII:9000,classIVandV:12500});
@@ -197,6 +197,30 @@ test("BPJT Trans Sumatera selected route pairs retain exact fares, decisions and
  assert.equal(cost.total,54000);
 });
 
+test("BPJT Jabodetabek and Non-Trans toll rows preserve official origin-destination fares",()=>{
+ const cbk=context.AgroMarketReferences.getTransportCostReferences({road:"Cengkareng–Batu Ceper–Kunciran"});
+ assert.equal(cbk.length,10);
+ const benda=cbk.find(row=>row.entry==="Benda Utama"&&row.exit==="JC Kunciran");
+ assert.deepEqual([benda.tariffs.classI,benda.tariffs.classIIandIII,benda.tariffs.classIVandV],[22500,33500,45000]);
+ assert.equal(benda.decision,"KEPMEN PUPR 1982/KPTS/M/2023");
+ assert.equal(benda.sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
+ const cibitung=context.AgroMarketReferences.getTransportCostReferences({road:"Cibitung–Cilincing Seksi 2–3"});
+ assert.equal(cibitung.length,8);
+ const tarumajaya=cibitung.find(row=>row.entry==="Cibitung"&&row.exit==="Tarumajaya");
+ assert.deepEqual([tarumajaya.tariffs.classI,tarumajaya.tariffs.classIIandIII,tarumajaya.tariffs.classIVandV],[54000,81000,107500]);
+ const gresik=context.AgroMarketReferences.getTransportCostReferences({road:"Surabaya–Gresik"});
+ assert.equal(gresik.length,15);
+ const dupak=gresik.find(row=>row.entry==="Dupak"&&row.exit==="Manyar");
+ assert.deepEqual([dupak.tariffs.classI,dupak.tariffs.classIIandIII,dupak.tariffs.classIVandV],[27500,41000,54500]);
+ const padalarang=context.AgroMarketReferences.getTransportCostReferences({road:"Cikampek–Padalarang"});
+ assert.equal(padalarang.length,10);
+ const waru=context.AgroMarketReferences.getTransportCostReferences({road:"Simpang Susun Waru–Bandara Juanda"});
+ assert.equal(waru.length,1);
+ const toll=context.AgroMarketReferences.calculateTollCost([{road:"Cengkareng–Batu Ceper–Kunciran",entry:"Benda Utama",exit:"JC Kunciran"}],"I",1);
+ assert.equal(toll.total,22500);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
+});
+
 test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated with source and decision metadata",()=>{
  const sulawesi=context.AgroMarketReferences.getTransportCostReferences({road:"Manado–Bitung"});
  assert.equal(sulawesi.length,7);
@@ -220,7 +244,7 @@ test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated wit
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Balikpapan–Samarinda",entry:"Manggar",exit:"Karang Joang"}],"I",2);
  assert.equal(toll.ok,true);
  assert.equal(toll.total,32000);
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,130);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
 });
 
 test("derived per-capita demand estimates carry formulas and do not masquerade as official balance totals",()=>{
