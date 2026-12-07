@@ -5,7 +5,7 @@
 (function(root){
   "use strict";
   const STAGES=["producer","middleman","processorPurchase","wholesale","distributionMarket","factory","direct","retailConsumer"];
-  const SOURCE_STATUSES=new Set(["official_observation","official_historical_observation","official_reference","owner_verified_field_price","game_parameter","missing"]);
+  const SOURCE_STATUSES=new Set(["official_observation","official_historical_observation","official_reference","owner_verified_field_price","game_parameter","derived_regional_fallback","missing"]);
   const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
   const finitePrice=value=>typeof value==="number"&&Number.isFinite(value)&&value>0;
   const normalizeGeo=value=>String(value||"").trim().toLowerCase().replace(/\s+/g," ");
@@ -21,7 +21,10 @@
       period:row.period||null,geography:row.geography||row.geographicScope||null,
       geographyLevel:row.geographyLevel||null,source:row.source||row.sourceLabel||null,
       sourceUrl:row.sourceUrl||null,evidenceStatus:status,frequency:row.frequency||null,
-      qualityStatus:row.qualityStatus||null,note:row.note||null
+      qualityStatus:row.qualityStatus||null,note:row.note||null,
+      referenceProvince:row.referenceProvince||null,derivation:row.derivation||null,
+      markupAppliedPct:row.markupAppliedPct==null?null:Number(row.markupAppliedPct),
+      markupCapPct:row.markupCapPct==null?null:Number(row.markupCapPct)
     };
     const units=root.AgroCommodityUnits;
     if(!missing&&stage==="producer"&&units&&typeof units.normalizeProducerQuoteToKg==="function"&&observation.unit){
@@ -114,6 +117,19 @@
       });
     }
 
+    (Array.isArray(regional&&regional.regionalFallbacks)?regional.regionalFallbacks:[]).forEach(row=>{
+      if(!row||!row.commodity||!row.province||!finitePrice(Number(row.value)))return;
+      const commodityId=regional.catalogMapping&&regional.catalogMapping[row.commodity]||row.commodity;
+      if(!catalogIds.has(String(commodityId)))return;
+      add({value:Number(row.value),unit:row.unit||"Rp/kg",period:row.period||"2025",
+        geography:row.province,geographyLevel:"province",
+        source:(regional.source&&regional.source.publisher||"Badan Pangan Nasional")+" — nearest-region fallback from "+row.referenceProvince,
+        sourceUrl:regional.source&&regional.source.url||null,type:"derived_regional_fallback",
+        qualityStatus:"derived_not_official_observation",note:row.note||"Derived nearest-region reference; not an official observation for this province.",
+        referenceProvince:row.referenceProvince,derivation:"nearest_available_province_reference",
+        markupAppliedPct:row.markupAppliedPct,markupCapPct:row.markupCapPct},row.commodity==="jagung"?"producer":"retailConsumer",commodityId);
+    });
+
     const cattle=root.MARKET_PRICE_DATA||{};
     if(cattle.commodity==="Sapi hidup"&&cattle.marketLevel==="Produsen"&&Array.isArray(cattle.rows)){
       cattle.rows.forEach(row=>add({value:row.price,unit:cattle.unit,period:cattle.snapshotDate,
@@ -193,7 +209,8 @@
       ownerVerifiedCount:observations.filter(row=>row.evidenceStatus==="owner_verified_field_price").length,
       officialObservationCount:observations.filter(row=>row.evidenceStatus==="official_observation").length,
       historicalObservationCount:observations.filter(row=>row.evidenceStatus==="official_historical_observation").length,
-      regionalObservationCount:observations.filter(row=>row.geographyLevel==="province").length
+      regionalObservationCount:observations.filter(row=>row.geographyLevel==="province").length,
+      derivedRegionalFallbackCount:observations.filter(row=>row.evidenceStatus==="derived_regional_fallback").length
     };
     catalog.forEach(item=>{
       const rows=byCommodity[item.id]||[];
@@ -261,6 +278,7 @@
       if(opts.includeHistorical!==true&&row.evidenceStatus==="official_historical_observation")return false;
       if(opts.includeOwnerVerified!==true&&row.evidenceStatus==="owner_verified_field_price")return false;
       if(opts.includeReference!==true&&row.evidenceStatus==="official_reference")return false;
+      if(opts.includeDerived!==true&&row.evidenceStatus==="derived_regional_fallback")return false;
       return true;
     });
     if(!eligible.length)return null;
