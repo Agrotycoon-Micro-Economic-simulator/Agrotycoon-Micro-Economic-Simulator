@@ -2363,3 +2363,16 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Added tests for Rp31,000 (class I, two trips) and Rp48,000 (class II, two trips) on the sourced Cilegon Barat–Serang Barat segment, plus invalid route/class/trip rejection.
 - CI run 47717297135 (run 797), commit `20b7e7af6b7dc5df3bd0936b659e075af599b8ac`, completed SUCCESS: Node regression, four benchmark guards, all standalone tests, browser smoke, gameplay E2E, finance/payroll E2E, legacy-save migration E2E, and corrupt-save recovery E2E all passed.
 - This is a toll-only cost calculator. It does not claim to calculate complete logistics HPP and does not automatically post costs to player accounts.
+
+
+### 2026-12-07 continuation — BPJT Trans Sulawesi and Trans Kalimantan route ingestion
+
+- Rechecked live feature branch before editing; the starting HEAD was `53af8c486fd5f91a23af4dc28ca3d9c65b9134a2`. All writes remain on `feat/production-tier-taxonomy`; no changes to `main`, `peta.html`, or `js/map_engine.js`.
+- Added two BPJT official source records to `js/real_economic_data.js`: Trans Sulawesi tariff PDF and Trans Kalimantan tariff PDF, both accessed 2026-12-07.
+- Added 12 explicit origin-destination tariff records from BPJT Trans Sulawesi: 5 Makassar Seksi IV pairs and 7 Manado–Bitung pairs. Ujung Pandang Seksi 1–3 tariff rows that do not provide separate origin/destination endpoints are not inserted into the route calculator.
+- Added 18 explicit origin-destination tariff records for Balikpapan–Samarinda from BPJT Trans Kalimantan. Every route retains Golongan I, II/III, IV/V, ministerial decision, and source key.
+- Active route reference coverage increases from 63 to 93 records (30 added); raw toll route rows increase from 64 to 94 including the quarantined conflicting Pondok Aren record. This is still a partial national matrix, not all toll roads or every gate pair in Indonesia.
+- Fixed route source attribution in `AgroMarketReferences`: each route now exposes `sourceKey`, source URL, access date, and effective date; the legacy `getRealTollFare()` helper now returns the route's actual source rather than always attributing the fare to the Trans-Jawa BPJT PDF.
+- Added tests for the 12 Sulawesi and 18 Kalimantan routes, exact fare values, source attribution, and a calculated Balikpapan–Karang Joang class-I two-trip toll total of Rp32,000.
+- Official BPJT sources: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransSulawesi.pdf` and `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransKalimantan.pdf`. Trans Sulawesi includes KEPMEN PUPR 457/KPTS/M/2024 (Makassar Seksi IV) and 3035/KPTS/M/2024 (Manado–Bitung); Trans Kalimantan rows cite KEPMEN PUPR 398/KPTS/M/2023.
+- Next verification gate: compare the BPJT PDF tables with later tariff-adjustment decrees/operator notices before describing any entry as current on the date of gameplay. No missing tariff is imputed, and no toll charge is automatically posted to HPP or accounting.
