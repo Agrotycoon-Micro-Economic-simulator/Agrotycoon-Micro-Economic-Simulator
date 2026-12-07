@@ -132,8 +132,8 @@
       transportCosts.push(Object.freeze({
         road:String(row.road),entry:String(row.entry),exit:String(row.exit),
         tariffs,unit:"IDR/trip",decision:row.decision||null,
-        source:bpjt.publisher||"BPJT Kementerian PU",sourceTitle:bpjt.title||null,
-        sourceUrl:bpjt.url||null,accessed:bpjt.accessed||null,
+        source:bpjt.publisher||"BPJT Kementerian PU",sourceTitle:bpjt.title||null,sourceKey:row.sourceKey||"bpjt",
+        sourceUrl:bpjt.url||null,accessed:bpjt.accessed||null,effectiveFrom:row.effectiveFrom||bpjt.effectiveFrom||null,
         evidenceStatus:"official_reference",
         runtimeUse:"reference_only_not_applied_to_logistics_cost"
       }));
