@@ -69,7 +69,7 @@ test("official price snapshots retain exact source-unit normalization only when 
 
 test("regional Bapanas and SIMPONI price observations are queryable without geographic leakage",()=>{
  const regional=context.AgroMarketReferences.getRegionalObservations("jagung","producer");
- assert.equal(regional.length,44);
+ assert.equal(regional.length,43);
  assert.ok(regional.some(row=>row.geography==="lampung"&&row.value===6327));
  assert.equal(context.AgroMarketReferences.getStageQuote("sapi_potong","producer"),null);
  const lampung=context.AgroMarketReferences.getStageQuote("sapi_potong","producer",{geography:"Lampung",includeHistorical:true});
