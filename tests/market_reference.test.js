@@ -95,7 +95,7 @@ test("missing Bapanas regional price cells have opt-in derived nearest-region re
  const papuaSoy=context.AgroMarketReferences.getStageQuote("kedelai","retailConsumer",{geography:"papua-pegunungan",includeHistorical:true,includeDerived:true});
  assert.equal(papuaSoy.value,11958);
  assert.equal(papuaSoy.referenceProvince,"papua-tengah");
- assert.ok(context.AgroMarketReferences.getObservations("jagung","producer","dki-jakarta").some(row=>row.evidenceStatus==="missing"&&row.value===null));
+ assert.ok(context.AgroMarketReferences.getObservations("jagung","producer","dki-jakarta").some(row=>row.value===null&&row.period==="2025"&&row.evidenceStatus==="official_historical_observation"));
 });
 
 test("source identifiers without exact catalog identity remain external rather than being falsely merged",()=>{
