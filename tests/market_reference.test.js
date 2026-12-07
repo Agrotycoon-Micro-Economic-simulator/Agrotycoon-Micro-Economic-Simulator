@@ -205,7 +205,7 @@ test("BPJT Jabodetabek and Non-Trans toll rows preserve official origin-destinat
  assert.equal(benda.decision,"KEPMEN PUPR 1982/KPTS/M/2023");
  assert.equal(benda.sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
  const cibitung=context.AgroMarketReferences.getTransportCostReferences({road:"Cibitung–Cilincing Seksi 2–3"});
- assert.equal(cibitung.length,8);
+ assert.equal(cibitung.length,9);
  const tarumajaya=cibitung.find(row=>row.entry==="Cibitung"&&row.exit==="Tarumajaya");
  assert.deepEqual([tarumajaya.tariffs.classI,tarumajaya.tariffs.classIIandIII,tarumajaya.tariffs.classIVandV],[54000,81000,107500]);
  const gresik=context.AgroMarketReferences.getTransportCostReferences({road:"Surabaya–Gresik"});
