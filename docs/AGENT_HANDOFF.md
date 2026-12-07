@@ -2389,3 +2389,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Added tests for all 37 Sumatera route rows, exact sample tariffs, source and decision metadata, route cost arithmetic, six fallback records, province-level isolation, and the DKI 30% ceiling.
 - Official BPJT source: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransSumatera.pdf`. Relevant source table decisions include KEPMEN PUPR 414/KPTS/M/2024 (Palembang-Indralaya), 684/KPTS/M/2025 (Medan-Binjai), and 415/KPTS/M/2024 (Pekanbaru-Dumai).
 - CI run 47783640273 (run 829) has passed Node regression suites, all four benchmark guards, and all standalone Node tests; browser/E2E checks were still running at the time of this handoff update. Do not claim the full workflow passed until its final conclusion is SUCCESS.
+
+
+### 2026-12-07 continuation — BPJT Jabodetabek and Non-Trans Jawa expansion
+
+- Added 53 additional exact origin-destination tariff rows to `js/real_economic_data.js`, each with the BPJT source key, source PDF and ministerial decision.
+- Jabodetabek additions cover selected Kunciran–Serpong, Cengkareng–Batu Ceper–Kunciran, Cibitung–Cilincing Seksi 1, and Cibitung–Cilincing Seksi 2–3 pairs.
+- Non-Trans Jawa additions cover Surabaya–Gresik, Cikampek–Padalarang, Simpang Susun Waru–Bandara Juanda, Soreang–Pasir Koja, and Ciawi–Sukabumi.
+- The active route reference count is expected to increase from 130 to 183; source-scope-conflict rows remain excluded from the route calculator. This is still a selected-pair matrix, not a complete transcription of every origin/destination pair in the BPJT PDFs.
+- New regression coverage checks the Cengkareng–Batu Ceper–Kunciran tariff, Cibitung–Cilincing, Surabaya–Gresik, Cikampek–Padalarang, Waru–Juanda and calculator arithmetic.
+- Official sources: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf` and `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Non-Trans.pdf`. Source rows cite the relevant decisions including KEPMEN PUPR 1982/KPTS/M/2023, 2112/KPTS/M/2024, 750/KPTS/M/2022, 149/KPTS/M/2024, 496/KPTS/M/2023, 642/KPTS/M/2025, 43/KPTS/M/2025, and 1661/KPTS/M/2024.
+- CI run 831 (`47822440902`) was queued after the tests were committed; final status must be checked before claiming success.
