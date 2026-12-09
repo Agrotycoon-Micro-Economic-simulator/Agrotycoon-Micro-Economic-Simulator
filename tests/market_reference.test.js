@@ -169,7 +169,13 @@ test("official BPJT tariff references expand to dated route records with route-s
  assert.equal(serpongBalaraja.length,1);
  assert.deepEqual([serpongBalaraja[0].tariffs.classI,serpongBalaraja[0].tariffs.classIIandIII,serpongBalaraja[0].tariffs.classIVandV],[6000,9000,12500]);
  assert.equal(serpongBalaraja[0].decision,"KEPMEN PUPR 2808/KPTS/M/2024");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
+ const section1b=context.AgroMarketReferences.getTransportCostReferences({road:"Serpong–Balaraja Seksi 1B (SS CBD–Legok)"});
+ assert.equal(section1b.length,1);
+ assert.deepEqual([section1b[0].tariffs.classI,section1b[0].tariffs.classIIandIII,section1b[0].tariffs.classIVandV],[7000,11000,14500]);
+ assert.equal(section1b[0].source,"PT Trans Bumi Serbaraja");
+ assert.equal(section1b[0].sourceUrl,"https://serbaraja.sinarmasland.com/");
+ assert.equal(section1b[0].decision,"KEPMEN PUPR 2808/KPTS/M/2024");
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,186);
  const nonTrans=context.AgroMarketReferences.getTransportCostReferences({road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo"});
  assert.equal(nonTrans.length,1);
  assert.deepEqual({...nonTrans[0].tariffs},{classI:5500,classIIandIII:9000,classIVandV:12500});
@@ -227,7 +233,7 @@ test("BPJT Jabodetabek and Non-Trans toll rows preserve official origin-destinat
  assert.equal(waru.length,1);
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Cengkareng–Batu Ceper–Kunciran",entry:"Benda Utama",exit:"JC Kunciran"}],"I",1);
  assert.equal(toll.total,22500);
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,186);
 });
 
 test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated with source and decision metadata",()=>{
@@ -253,7 +259,7 @@ test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated wit
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Balikpapan–Samarinda",entry:"Manggar",exit:"Karang Joang"}],"I",2);
  assert.equal(toll.ok,true);
  assert.equal(toll.total,32000);
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,186);
 });
 
 test("derived per-capita demand estimates carry formulas and do not masquerade as official balance totals",()=>{
