@@ -160,7 +160,16 @@ test("official BPJT tariff references expand to dated route records with route-s
  const jabo=context.AgroMarketReferences.getTransportCostReferences({road:"Jakarta–Bogor–Ciawi"});
  assert.equal(jabo.length,1);
  assert.equal(jabo[0].sourceUrl,"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf");
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
+ const sixRuas=context.AgroMarketReferences.getTransportCostReferences({road:"6 Ruas Dalam Kota Jakarta Seksi A (Kelapa Gading–Pulo Gebang)"});
+ assert.equal(sixRuas.length,1);
+ const pulogebang=sixRuas[0];
+ assert.deepEqual([pulogebang.tariffs.classI,pulogebang.tariffs.classIIandIII,pulogebang.tariffs.classIVandV],[22000,33000,44000]);
+ assert.equal(pulogebang.decision,"KEPMEN PUPR 544/KPTS/M/2024");
+ const serpongBalaraja=context.AgroMarketReferences.getTransportCostReferences({road:"Serpong–Balaraja Seksi 1 (Serpong–SS Legok)"});
+ assert.equal(serpongBalaraja.length,1);
+ assert.deepEqual([serpongBalaraja[0].tariffs.classI,serpongBalaraja[0].tariffs.classIIandIII,serpongBalaraja[0].tariffs.classIVandV],[6000,9000,12500]);
+ assert.equal(serpongBalaraja[0].decision,"KEPMEN PUPR 2808/KPTS/M/2024");
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
  const nonTrans=context.AgroMarketReferences.getTransportCostReferences({road:"Padalarang–Cileunyi",entry:"Pasteur",exit:"Kopo"});
  assert.equal(nonTrans.length,1);
  assert.deepEqual({...nonTrans[0].tariffs},{classI:5500,classIIandIII:9000,classIVandV:12500});
