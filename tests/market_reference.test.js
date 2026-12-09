@@ -227,7 +227,7 @@ test("BPJT Jabodetabek and Non-Trans toll rows preserve official origin-destinat
  assert.equal(waru.length,1);
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Cengkareng–Batu Ceper–Kunciran",entry:"Benda Utama",exit:"JC Kunciran"}],"I",1);
  assert.equal(toll.total,22500);
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
 });
 
 test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated with source and decision metadata",()=>{
@@ -253,7 +253,7 @@ test("BPJT Trans Sulawesi and Trans Kalimantan route matrices are integrated wit
  const toll=context.AgroMarketReferences.calculateTollCost([{road:"Balikpapan–Samarinda",entry:"Manggar",exit:"Karang Joang"}],"I",2);
  assert.equal(toll.ok,true);
  assert.equal(toll.total,32000);
- assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,183);
+ assert.equal(context.AgroMarketReferences.getTransportCostReferences().length,185);
 });
 
 test("derived per-capita demand estimates carry formulas and do not masquerade as official balance totals",()=>{
