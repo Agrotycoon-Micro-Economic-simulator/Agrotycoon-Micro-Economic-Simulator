@@ -5,7 +5,7 @@ const previousFuelData=global.REAL_ECONOMIC_DATA;
 global.REAL_ECONOMIC_DATA={
   sources:{fuel:{publisher:"iNews test fixture",url:"https://example.test/fuel",primarySourceUrl:"https://pertaminapatraniaga.com/page/harga-terbaru-bbm",qualityStatus:"secondary_report_of_official_pertamina_price_list"}},
   fuelPriceSnapshots:{period:"2026-12-08",sourceKey:"fuel",records:[
-    {region:"Jawa",provinces:["DKI Jakarta"],prices:{dexlite:23700,pertamax:15950}},
+    {region:"Jawa",provinces:["DKI Jakarta"],prices:{dexlite:23700,pertamax:15950,pertamaxTurbo:19600,pertaminaDex:25200,biosolar:6800}},
     {region:"NTT",provinces:["Nusa Tenggara Timur"],prices:{biosolar:6800},provinceOverrides:{"Nusa Tenggara Timur":{biosolarNonsubsidi:23600}}},
     {region:"FTZ Sabang",provinces:[],localities:["Sabang"],prices:{dexlite:22150}}
   ]}
@@ -27,6 +27,9 @@ const logistics=require("../js/logistics_cost_engine.js");
   assert.equal(dki.live,false);
   assert.equal(dki.evidence.kind,"derived_from_source");
   assert.equal(dki.qualityStatus,"secondary_report_of_official_pertamina_price_list");
+  assert.equal(logistics.getFuelPriceReference("Pertamina Dex","DKI Jakarta").pricePerLiter,25200);
+  assert.equal(logistics.getFuelPriceReference("Pertamax Turbo","DKI Jakarta").pricePerLiter,19600);
+  assert.equal(logistics.getFuelPriceReference("Bio Solar","DKI Jakarta").pricePerLiter,6800);
   const ntt=logistics.getFuelPriceReference("biosolarNonsubsidi","Nusa Tenggara Timur");
   assert.equal(ntt.pricePerLiter,23600);
   const sabang=logistics.getFuelPriceReference("dexlite","Sabang");
