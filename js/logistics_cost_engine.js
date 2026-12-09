@@ -14,6 +14,38 @@
   const positive=value=>finite(value)&&value>0;
   const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj||{},key);
 
+  function normalize(value){
+    return String(value||"").trim().toLowerCase().replace(/\\s+/g," ");
+  }
+
+  function getFuelPriceReference(product,geography){
+    const data=root.REAL_ECONOMIC_DATA||{};
+    const snapshot=data.fuelPriceSnapshots;
+    if(!snapshot||!Array.isArray(snapshot.records))return null;
+    const wantedProduct=String(product||"").trim();
+    const wantedGeography=normalize(geography);
+    if(!wantedProduct||!wantedGeography)return null;
+    const record=snapshot.records.find(item=>
+      (Array.isArray(item.provinces)&&item.provinces.some(value=>normalize(value)===wantedGeography))||
+      (Array.isArray(item.localities)&&item.localities.some(value=>normalize(value)===wantedGeography))
+    );
+    if(!record)return null;
+    const override=Object.entries(record.provinceOverrides||{}).find(([name])=>normalize(name)===wantedGeography);
+    const prices=Object.assign({},record.prices||{},override?override[1]:{});
+    const price=prices[wantedProduct];
+    if(!positive(price))return null;
+    const source=data.sources&&data.sources[snapshot.sourceKey]||{};
+    return Object.freeze({
+      ok:true,product:wantedProduct,geography:String(geography),region:record.region,
+      pricePerLiter:price,unit:"Rp/liter",period:snapshot.period||source.period||null,
+      source:source.publisher||null,sourceUrl:source.url||null,primarySourceUrl:source.primarySourceUrl||null,
+      qualityStatus:source.qualityStatus||snapshot.coverageStatus||"source_quality_unspecified",
+      live:false,
+      evidence:{kind:"derived_from_source",sourceUrl:source.url||null,period:snapshot.period||source.period||null,
+        geography:String(geography),qualityStatus:source.qualityStatus||snapshot.coverageStatus||null}
+    });
+  }
+
   function validate(input){
     const errors=[];
     if(!input||typeof input!=="object")return {ok:false,errors:["input_must_be_object"]};
@@ -156,6 +188,6 @@
     return result;
   }
 
-  root.AgroLogisticsCost=Object.freeze({version:"1.0.0",validate,evidenceQuality,calculateTripCost});
+  root.AgroLogisticsCost=Object.freeze({version:"1.0.0",validate,evidenceQuality,getFuelPriceReference,calculateTripCost});
   if(typeof module!=="undefined"&&module.exports)module.exports=root.AgroLogisticsCost;
 })(typeof window!=="undefined"?window:globalThis);
