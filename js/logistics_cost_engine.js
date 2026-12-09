@@ -15,7 +15,7 @@
   const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj||{},key);
 
   function normalize(value){
-    return String(value||"").trim().toLowerCase().replace(/\\s+/g," ");
+    return String(value||"").trim().toLowerCase().replace(/\s+/g," ");
   }
 
   function getFuelPriceReference(product,geography){
