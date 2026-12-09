@@ -2399,4 +2399,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - The active route reference count is expected to increase from 130 to 183; source-scope-conflict rows remain excluded from the route calculator. This is still a selected-pair matrix, not a complete transcription of every origin/destination pair in the BPJT PDFs.
 - New regression coverage checks the Cengkareng–Batu Ceper–Kunciran tariff, Cibitung–Cilincing, Surabaya–Gresik, Cikampek–Padalarang, Waru–Juanda and calculator arithmetic.
 - Official sources: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf` and `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Non-Trans.pdf`. Source rows cite the relevant decisions including KEPMEN PUPR 1982/KPTS/M/2023, 2112/KPTS/M/2024, 750/KPTS/M/2022, 149/KPTS/M/2024, 496/KPTS/M/2023, 642/KPTS/M/2025, 43/KPTS/M/2025, and 1661/KPTS/M/2024.
-- CI run 831 (`47822440902`) was queued after the tests were committed; final status must be checked before claiming success.
+- CI run 832 (`47822556709`), commit `e4ba33944bf91af0100a920ecb654d92a1bcace4`, completed SUCCESS: Node regression suites, four benchmark guards, all standalone Node tests, Playwright/Chromium setup, browser smoke and end-to-end regression all passed.
+
+
+### 2026-12-10 continuation — two additional official Jabodetabek toll pairs
+
+- Rechecked the live feature branch and current BPJT Jabodetabek tariff PDF on 2026-12-10. Added two exact origin-destination references to `js/real_economic_data.js`: Kelapa Gading–Pulogebang on 6 Ruas Dalam Kota Jakarta Seksi A (Rp22,000 / Rp33,000 / Rp44,000 for Golongan I / II–III / IV–V; KEPMEN PUPR 544/KPTS/M/2024) and Serpong–SS CBD on Serpong–Balaraja Seksi 1 (Rp6,000 / Rp9,000 / Rp12,500; KEPMEN PUPR 2808/KPTS/M/2024).
+- Both records bind to the official BPJT Jabodetabek PDF source key. The source access date was refreshed to 2026-12-10. These are two additional verified pairs, not a complete tariff table for either toll road.
+- Added regression assertions for exact gate names, all three grouped vehicle-class fares, ministerial decision numbers, and the total active route-reference count, now 185 (previously 183).
+- Official source: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf`. The current BPJT table lists both entries and their three grouped tariff columns.
+- The new data and test changes were committed to `feat/production-tier-taxonomy`; run CI for the resulting head before treating the changes as validated. Toll values remain reference-only and are not yet automatically applied to logistics HPP or accounting.
