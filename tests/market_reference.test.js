@@ -288,3 +288,20 @@ test("provisional 2025 BPS maize production covers all provinces without mixing 
  assert.notEqual(d.nationalTotalTon,context.REAL_ECONOMIC_DATA.maizeProduction2025.productionAt14MoistureTon);
  assert.equal(context.REAL_ECONOMIC_DATA.maizeProvincialProduction2025Partial.coverage.verifiedProvinceCount,2);
 });
+
+
+test("Pertamina December 2026 fuel price snapshot covers 38 provinces with dated secondary-source provenance",()=>{
+ const snapshot=context.REAL_ECONOMIC_DATA.fuelPriceSnapshots;
+ assert.equal(snapshot.period,"2026-12-08");
+ const provinces=snapshot.records.flatMap(row=>row.provinces||[]);
+ assert.equal(provinces.length,38);
+ assert.equal(new Set(provinces).size,38);
+ const java=snapshot.records.find(row=>row.provinces.includes("DKI Jakarta"));
+ assert.deepEqual([java.prices.pertalite,java.prices.biosolar,java.prices.dexlite,java.prices.pertaminaDex],[10000,6800,23700,25200]);
+ const ntt=snapshot.records.find(row=>row.provinces.includes("Nusa Tenggara Timur"));
+ assert.equal(ntt.provinceOverrides["Nusa Tenggara Timur"].biosolarNonsubsidi,23600);
+ const source=context.REAL_ECONOMIC_DATA.sources[snapshot.sourceKey];
+ assert.equal(source.qualityStatus,"secondary_report_of_official_pertamina_price_list");
+ assert.equal(source.primarySourceUrl,"https://pertaminapatraniaga.com/page/harga-terbaru-bbm");
+ assert.equal(snapshot.coverageStatus,"secondary_report_of_official_pertamina_price_list_not_live_api");
+});
