@@ -1,6 +1,15 @@
 // Run with: node tests/logistics_cost_engine.test.js
 const assert=require("node:assert/strict");
 const previous=global.AgroMarketReferences;
+const previousFuelData=global.REAL_ECONOMIC_DATA;
+global.REAL_ECONOMIC_DATA={
+  sources:{fuel:{publisher:"iNews test fixture",url:"https://example.test/fuel",primarySourceUrl:"https://pertaminapatraniaga.com/page/harga-terbaru-bbm",qualityStatus:"secondary_report_of_official_pertamina_price_list"}},
+  fuelPriceSnapshots:{period:"2026-12-08",sourceKey:"fuel",records:[
+    {region:"Jawa",provinces:["DKI Jakarta"],prices:{dexlite:23700,pertamax:15950}},
+    {region:"NTT",provinces:["Nusa Tenggara Timur"],prices:{biosolar:6800},provinceOverrides:{"Nusa Tenggara Timur":{biosolarNonsubsidi:23600}}},
+    {region:"FTZ Sabang",provinces:[],localities:["Sabang"],prices:{dexlite:22150}}
+  ]}
+};
 global.AgroMarketReferences={
   calculateTollCost(segments,vehicleClass,passes){
     assert.equal(vehicleClass,"II");
@@ -9,6 +18,21 @@ global.AgroMarketReferences={
   }
 };
 const logistics=require("../js/logistics_cost_engine.js");
+
+{
+  const dki=logistics.getFuelPriceReference("dexlite","DKI Jakarta");
+  assert.equal(dki.pricePerLiter,23700);
+  assert.equal(dki.unit,"Rp/liter");
+  assert.equal(dki.period,"2026-12-08");
+  assert.equal(dki.live,false);
+  assert.equal(dki.evidence.kind,"derived_from_source");
+  assert.equal(dki.qualityStatus,"secondary_report_of_official_pertamina_price_list");
+  const ntt=logistics.getFuelPriceReference("biosolarNonsubsidi","Nusa Tenggara Timur");
+  assert.equal(ntt.pricePerLiter,23600);
+  const sabang=logistics.getFuelPriceReference("dexlite","Sabang");
+  assert.equal(sabang.pricePerLiter,22150);
+  assert.equal(logistics.getFuelPriceReference("pertaminaDex","Maluku"),null);
+}
 const evidence={kind:"game_parameter",sourceUrl:"test fixture",period:"test only"};
 const input={
   id:"farm-to-wholesale-truck",
@@ -87,4 +111,6 @@ const input={
 
 if(previous===undefined)delete global.AgroMarketReferences;
 else global.AgroMarketReferences=previous;
+if(previousFuelData===undefined)delete global.REAL_ECONOMIC_DATA;
+else global.REAL_ECONOMIC_DATA=previousFuelData;
 console.log("PASS: freight cost components, toll separation, payload limits, and kg allocation.");
