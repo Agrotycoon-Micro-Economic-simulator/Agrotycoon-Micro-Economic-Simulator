@@ -32,7 +32,10 @@
     if(!record)return null;
     const override=Object.entries(record.provinceOverrides||{}).find(([name])=>normalize(name)===wantedGeography);
     const prices=Object.assign({},record.prices||{},override?override[1]:{});
-    const price=prices[wantedProduct];
+    const productKey=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const normalizedProduct=productKey(wantedProduct);
+    const matchedPrice=Object.entries(prices).find(([key])=>productKey(key)===normalizedProduct);
+    const price=matchedPrice?matchedPrice[1]:undefined;
     if(!positive(price))return null;
     const source=data.sources&&data.sources[snapshot.sourceKey]||{};
     return Object.freeze({
