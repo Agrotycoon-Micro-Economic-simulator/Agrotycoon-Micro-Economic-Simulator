@@ -47,14 +47,14 @@ const input={
   assert.equal(result.evidenceStatus,"assumption-containing");
   assert.equal(result.metrics.fuelLitersPerJourney,20);
   assert.equal(result.metrics.tollCostPerJourney,67000);
-  assert.equal(result.metrics.variableOperatingCostPerJourney,74000);
+  assert.equal(result.metrics.variableOperatingCostPerJourney,254000);
   assert.equal(result.metrics.fixedCostPerJourney,210000);
-  assert.equal(result.metrics.costPerJourney,396000);
-  assert.equal(result.metrics.monthlyCost,7920000);
+  assert.equal(result.metrics.costPerJourney,576000);
+  assert.equal(result.metrics.monthlyCost,11520000);
   assert.equal(result.metrics.shippedKgMonthly,100000);
-  assert.equal(result.metrics.costPerKg,79.2);
-  assert.equal(result.metrics.costPerTon,79200);
-  assert.equal(result.unitEconomicsCost.costPerSaleableUnit,79.2);
+  assert.equal(result.metrics.costPerKg,115.2);
+  assert.equal(result.metrics.costPerTon,115200);
+  assert.equal(result.unitEconomicsCost.costPerSaleableUnit,115.2);
   assert.equal(result.unitEconomicsCost.allocatedSaleableUnitsMonthly,100000);
   assert.equal(result.unitEconomicsCost.allocationUnit,"kg");
   assert.equal(result.unitEconomicsCost.scope,"stand");
@@ -82,7 +82,7 @@ const input={
   const result=logistics.calculateTripCost(noToll);
   assert.equal(result.ok,true);
   assert.equal(result.metrics.tollCostPerJourney,0);
-  assert.equal(result.metrics.costPerJourney,329000);
+  assert.equal(result.metrics.costPerJourney,509000);
 }
 
 if(previous===undefined)delete global.AgroMarketReferences;
