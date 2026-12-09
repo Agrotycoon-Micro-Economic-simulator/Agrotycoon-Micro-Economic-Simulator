@@ -2409,3 +2409,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Added regression assertions for exact gate names, all three grouped vehicle-class fares, ministerial decision numbers, and the total active route-reference count, now 185 (previously 183).
 - Official source: `https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf`. The current BPJT table lists both entries and their three grouped tariff columns.
 - The new data and test changes were committed to `feat/production-tier-taxonomy`; run CI for the resulting head before treating the changes as validated. Toll values remain reference-only and are not yet automatically applied to logistics HPP or accounting.
+
+
+### 2026-12-10 continuation — Serpong–Balaraja Section 1B operator tariff
+
+- Added the official toll-operator tariff for Serpong–Balaraja Seksi 1B, SS CBD → SS Legok: Rp7,000 (Golongan I), Rp11,000 (Golongan II/III), Rp14,500 (Golongan IV/V). This complements the BPJT-listed Seksi 1A Serpong → SS CBD pair and keeps the two gate-to-gate sections separate.
+- Added source metadata for PT Trans Bumi Serbaraja (`https://serbaraja.sinarmasland.com/`), access date 2026-12-10, and regression assertions for exact gate names, fares, source attribution and KEPMEN PUPR 2808/KPTS/M/2024.
+- Active route-specific toll references now total 186. The national matrix remains partial and selected-pair only; no rates are extrapolated to unlisted gate pairs.
+- CI run 834 failed because two total-count assertions still expected 183 after the preceding two-row BPJT addition. The assertions were corrected. CI run 836 was also triggered by the data commit before its paired test-update commit landed, so its old expected-count assertion failed as an intermediate commit state. CI run 837 is the first run for the final Section 1B data + tests commit `e845a930971b56013d49437bf47a266a705de791`; it must complete successfully before marking this continuation validated.
+- Official tariff evidence: BPJT's Jabodetabek table lists the Seksi 1A pair and tariff decision; the toll operator's current tariff page lists Seksi 1A and Seksi 1B separately. Do not combine both sections into a single tariff or treat the Section 1B operator source as a BPJT table entry.
+- Toll references remain read-only inputs. No integration to route distance, vehicle payload, fuel, driver, cold-chain losses, HPP or accounting has been claimed.
