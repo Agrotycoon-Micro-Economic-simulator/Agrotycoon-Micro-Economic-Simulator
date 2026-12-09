@@ -115,6 +115,18 @@
       if (!Number.isInteger(asset.usefulLifeMonths) || asset.usefulLifeMonths <= 0) errors.push("capex[" + i + "].usefulLifeMonths wajib integer > 0");
       if (asset.scope && !["stand", "upstream", "chain"].includes(asset.scope)) errors.push("capex[" + i + "].scope tidak dikenal");
     });
+    if (scenario.logisticsCosts != null && !Array.isArray(scenario.logisticsCosts)) errors.push("logisticsCosts wajib berupa array bila diisi");
+    if (Array.isArray(scenario.logisticsCosts)) scenario.logisticsCosts.forEach((cost, i) => {
+      if (!cost || typeof cost.id !== "string" || !cost.id.trim()) errors.push("logisticsCosts[" + i + "].id wajib diisi");
+      if (!finiteNonNegative(cost.costPerSaleableUnit)) errors.push("logisticsCosts[" + i + "].costPerSaleableUnit belum diketahui");
+      if (!finiteNonNegative(cost.allocatedSaleableUnitsMonthly)) errors.push("logisticsCosts[" + i + "].allocatedSaleableUnitsMonthly belum diketahui");
+      if (typeof cost.allocationUnit !== "string" || !cost.allocationUnit.trim()) errors.push("logisticsCosts[" + i + "].allocationUnit wajib diisi");
+      if (!scenario.salesUnit || cost.allocationUnit !== scenario.salesUnit) errors.push("logisticsCosts[" + i + "] allocationUnit harus sama dengan salesUnit");
+      if (!["stand", "upstream", "chain"].includes(cost.scope)) errors.push("logisticsCosts[" + i + "].scope wajib stand, upstream, atau chain");
+      if (finiteNonNegative(cost.allocatedSaleableUnitsMonthly) && cost.allocatedSaleableUnitsMonthly > scenario.plannedSalesUnitsPerMonth) {
+        errors.push("logisticsCosts[" + i + "] allocatedSaleableUnitsMonthly melebihi plannedSalesUnitsPerMonth");
+      }
+    });
     return { ok: errors.length === 0, errors };
   }
 
@@ -162,22 +174,35 @@
       });
     }
 
+    const logisticsCosts = Array.isArray(scenario.logisticsCosts) ? scenario.logisticsCosts : [];
+    const logisticsBreakdown = logisticsCosts.map(item => ({
+      id: item.id,
+      costPerSaleableUnit: item.costPerSaleableUnit,
+      allocatedSaleableUnitsMonthly: item.allocatedSaleableUnitsMonthly,
+      allocationUnit: item.allocationUnit,
+      scope: item.scope,
+      monthlyCost: item.costPerSaleableUnit * item.allocatedSaleableUnitsMonthly,
+      evidenceStatus: evidenceStatus(item.evidence)
+    }));
+    const logisticsCost = logisticsBreakdown.reduce((sum, item) => sum + item.monthlyCost, 0);
+    const standLogisticsCost = logisticsBreakdown.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.monthlyCost), 0);
     const variableCostPerProducedUnit = scenario.variableCosts.reduce((sum, item) => sum + item.costPerProducedUnit, 0);
     const variableCost = variableCostPerProducedUnit * productionUnits;
     const fixedCost = scenario.fixedCostsMonthly.reduce((sum, item) => sum + item.amountPerMonth, 0);
     const standFixedCost = scenario.fixedCostsMonthly.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.amountPerMonth), 0);
     const depreciation = scenario.capex.reduce((sum, asset) => sum + asset.amount / asset.usefulLifeMonths, 0);
     const standDepreciation = scenario.capex.reduce((sum, asset) => sum + (asset.scope === "upstream" ? 0 : asset.amount / asset.usefulLifeMonths), 0);
-    const standCashCosts = standInputCost + variableCost + standFixedCost;
-    const integratedCashCosts = integratedInputCost + variableCost + fixedCost;
-    const opportunityCosts = opportunityInputCost + variableCost + fixedCost + depreciation;
-    const accountingCosts = integratedInputCost + variableCost + fixedCost + depreciation;
+    const standCashCosts = standInputCost + variableCost + standLogisticsCost + standFixedCost;
+    const integratedCashCosts = integratedInputCost + variableCost + logisticsCost + fixedCost;
+    const opportunityCosts = opportunityInputCost + variableCost + logisticsCost + fixedCost + depreciation;
+    const accountingCosts = integratedInputCost + variableCost + logisticsCost + fixedCost + depreciation;
     const capexCashOutflow = scenario.capex.reduce((sum, asset) => sum + asset.amount, 0);
     const evidence = [evidenceStatus(scenario.sellPriceEvidence), evidenceStatus(scenario.salesVolumeEvidence), evidenceStatus(scenario.wasteEvidence)];
     for (const input of scenario.inputs) evidence.push(...inputEvidenceStatuses(input));
     for (const cost of scenario.variableCosts) evidence.push(evidenceStatus(cost.evidence));
     for (const cost of scenario.fixedCostsMonthly) evidence.push(evidenceStatus(cost.evidence));
     for (const asset of scenario.capex) evidence.push(evidenceStatus(asset.evidence));
+    for (const cost of logisticsCosts) evidence.push(evidenceStatus(cost.evidence));
     const evidenceComplete = evidence.length > 0 && evidence.every(status => status === "source-backed");
     const evidenceUnknown = evidence.length === 0 || evidence.some(status => status === "unknown" || status === "incomplete-provenance");
 
@@ -194,6 +219,9 @@
         integratedInputCostMonthly: integratedInputCost,
         opportunityCostOfInputsMonthly: opportunityInputCost,
         otherVariableCostMonthly: variableCost,
+        logisticsCostMonthly: logisticsCost,
+        standLogisticsCostMonthly: standLogisticsCost,
+        integratedLogisticsCostMonthly: logisticsCost,
         fixedCostMonthly: fixedCost,
         standFixedCostMonthly: standFixedCost,
         depreciationMonthly: depreciation,
@@ -204,20 +232,21 @@
         integratedChainOperatingCashProfitMonthly: revenue - integratedCashCosts,
         integratedChainAccountingProfitMonthly: revenue - accountingCosts,
         opportunityAdjustedProfitMonthly: revenue - opportunityCosts,
-        hppPerSaleableUnit: (integratedInputCost + variableCost + fixedCost + depreciation) / (saleableUnits || 1),
-        grossMarginPercent: revenue === 0 ? null : ((revenue - integratedInputCost - variableCost) / revenue) * 100,
-        contributionPerSaleableUnit: saleableUnits === 0 ? null : (revenue - integratedInputCost - variableCost) / saleableUnits,
+        hppPerSaleableUnit: (integratedInputCost + variableCost + logisticsCost + fixedCost + depreciation) / (saleableUnits || 1),
+        grossMarginPercent: revenue === 0 ? null : ((revenue - integratedInputCost - variableCost - logisticsCost) / revenue) * 100,
+        contributionPerSaleableUnit: saleableUnits === 0 ? null : (revenue - integratedInputCost - variableCost - logisticsCost) / saleableUnits,
         breakEvenSaleableUnitsMonthly: (() => {
-          const contribution = scenario.sellPricePerUnit - ((integratedInputCost + variableCost) / (saleableUnits || 1));
+          const contribution = scenario.sellPricePerUnit - ((integratedInputCost + variableCost + logisticsCost) / (saleableUnits || 1));
           return contribution <= 0 ? null : Math.ceil((fixedCost + depreciation) / contribution);
         })()
       },
       inputBreakdown,
+      logisticsBreakdown,
       assumptions: {
         currency: scenario.currency || "IDR",
         wasteRate: scenario.wasteRate,
         evidenceKinds: Array.from(evidenceKinds),
-        note: "Model tidak membuktikan harga/biaya sebagai data riil. Status provenance berasal dari evidence setiap input."
+        note: "Model tidak membuktikan harga/biaya sebagai data riil. Status provenance berasal dari evidence setiap input. Biaya logistik dihitung terpisah dari variableCosts dan dijumlahkan sekali ke HPP; jangan masukkan biaya perjalanan yang sama ke kedua bagian."
       }
     };
   }
