@@ -3,7 +3,7 @@ window.REAL_ECONOMIC_DATA={
  meta:{schemaVersion:1,curatedAt:"2026-11-09"},
  sources:{
   bpjt:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Trans Jawa",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",accessed:"2026-12-07"},
-  bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-07"},
+  bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-10"},
   bpjtJambi:{publisher:"BPJT Kementerian PU / Hutama Karya",title:"Tarif Tol Betung–Tempino–Jambi Seksi 3",url:"https://bpjt.pu.go.id/tarif-tol-betung-tempino-jambi-seksi-3-bayung-lencir-simpang-ness-pijoan-resmi-berlaku-21-agustus-2026/",accessed:"2026-12-07",effectiveFrom:"2026-08-21",decision:"KEPMEN PU 7427/KPTS/Mn/2026"},
   bpjtBatang:{publisher:"PT Jasa Marga (Persero) Tbk / PT Jasamarga Semarang Batang; JDIH Kementerian PU",title:"Tarif terjauh Tol Batang–Semarang setelah Kepmen PU 18/KPTS/M/2026",url:"https://investor.jasamarga.com/newsroom/PT_Jasa_Marga_%28Persero%29_Tbk_30_September_2026_%281%29.pdf",decisionUrl:"https://jdih.pu.go.id/detail-dokumen/KepmenPU-nomor-18KPTSM2026-tahun-2026-Penetapan-Golongan-Jenis-Kendaraan-Bermotor-Dan-Penyesuaian-Tarif-Tol-Pada-Jalan-Tol-Batang-Semarang",accessed:"2026-12-07",effectiveFrom:"2026-03-07",decision:"KEPMEN PU 18/KPTS/M/2026"},
   bpjtNonTrans:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Non-Trans",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Non-Trans.pdf",accessed:"2026-12-07"},
@@ -207,7 +207,9 @@ window.REAL_ECONOMIC_DATA={
   {"road":"Ciawi–Sukabumi","entry":"SS Ciawi","exit":"Ciawi","golI":2500,"golII_III":3500,"golIV_V":4500,"decision":"KEPMEN PUPR 1661/KPTS/M/2024","sourceKey":"bpjtNonTrans"},
   {"road":"Ciawi–Sukabumi","entry":"Ciawi","exit":"SS Cigombong","golI":19000,"golII_III":28000,"golIV_V":37500,"decision":"KEPMEN PUPR 1661/KPTS/M/2024","sourceKey":"bpjtNonTrans"},
   {"road":"Ciawi–Sukabumi","entry":"SS Cigombong","exit":"SS Cibadak","golI":17000,"golII_III":25000,"golIV_V":33500,"decision":"KEPMEN PUPR 1661/KPTS/M/2024","sourceKey":"bpjtNonTrans"},
- ],
+  {"road":"6 Ruas Dalam Kota Jakarta Seksi A (Kelapa Gading–Pulo Gebang)","entry":"Kelapa Gading","exit":"Pulogebang","golI":22000,"golII_III":33000,"golIV_V":44000,"decision":"KEPMEN PUPR 544/KPTS/M/2024","sourceKey":"bpjtJabodetabek"},
+  {"road":"Serpong–Balaraja Seksi 1 (Serpong–SS Legok)","entry":"Serpong","exit":"SS CBD","golI":6000,"golII_III":9000,"golIV_V":12500,"decision":"KEPMEN PUPR 2808/KPTS/M/2024","sourceKey":"bpjtJabodetabek"}
+ ], 
  foodPrices:[
   {commodity:"jagung",level:"peternak",rpKg:6823,period:"2026-03",source:"bapanas"},
   {commodity:"bawang_merah",level:"konsumen nasional",rpKg:41597,period:"2026-03",source:"bapanas"},
