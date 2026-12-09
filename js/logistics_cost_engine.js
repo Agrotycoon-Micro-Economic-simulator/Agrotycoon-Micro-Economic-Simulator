@@ -20,7 +20,7 @@
     if(typeof input.id!=="string"||!input.id.trim())errors.push("id_required");
     ["distanceKm","payloadCapacityKg","payloadKg","fuelEfficiencyKmPerLiter","fuelPricePerLiter",
       "maintenanceCostPerKm","oilCostPerKm","tireCostPerKm","driverVariableCostPerJourney",
-      "loadingCostPerJourney","otherCostPerJourney"].forEach(key=>{
+      "loadingCostPerJourney","otherNonTollCostPerJourney"].forEach(key=>{
       if(!own(input,key)||!nonNegative(input[key]))errors.push(key+"_must_be_explicit_non_negative_number");
     });
     ["distanceKm","payloadCapacityKg","payloadKg","fuelEfficiencyKmPerLiter"].forEach(key=>{
@@ -102,11 +102,11 @@
       tireCostPerJourney,
       maintenanceCostPerJourney,
       fixedVehicleCosts:{...input.fixedVehicleCostsMonthly,totalMonthly:fixedMonthly,allocatedPerJourney:fixedCostPerJourney},
-      otherCostPerJourney:input.otherCostPerJourney
+      otherNonTollCostPerJourney:input.otherNonTollCostPerJourney
     };
     const costPerJourney=tollPerJourney+fuelCostPerJourney+input.driverVariableCostPerJourney+
       input.loadingCostPerJourney+oilCostPerJourney+tireCostPerJourney+
-      maintenanceCostPerJourney+fixedCostPerJourney+input.otherCostPerJourney;
+      maintenanceCostPerJourney+fixedCostPerJourney+input.otherNonTollCostPerJourney;
     const monthlyCost=costPerJourney*input.tripsPerMonth;
     const shippedKgMonthly=input.payloadKg*input.tripsPerMonth;
     const costPerKg=costPerJourney/input.payloadKg;
@@ -136,7 +136,7 @@
         payloadBasis:"payloadKg_is_actual_loaded_saleable_payload_per_journey",
         fixedCostAllocation:"monthly_fixed_vehicle_costs_divided_by_tripsPerMonth",
         tollBasis:"official_origin_destination_tariff_times_tollPassesPerJourney",
-        exclusions:["cargo insurance","cold-chain energy unless included in otherCostPerJourney","spoilage and shrinkage","warehouse rent unless included in fixed costs","taxes not explicitly entered"]
+        exclusions:["cargo insurance","cold-chain energy unless included in otherNonTollCostPerJourney","spoilage and shrinkage","warehouse rent unless included in fixed costs","taxes not explicitly entered"]
       }
     };
     result.unitEconomicsCost={
