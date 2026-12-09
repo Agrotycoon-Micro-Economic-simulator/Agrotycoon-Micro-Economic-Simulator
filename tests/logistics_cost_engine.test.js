@@ -22,7 +22,7 @@ const input={
   tireCostPerKm:100,
   driverVariableCostPerJourney:25000,
   loadingCostPerJourney:15000,
-  otherCostPerJourney:5000,
+  otherNonTollCostPerJourney:5000,
   tripsPerMonth:20,
   scope:"stand",
   vehicleClass:"II",
