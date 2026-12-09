@@ -2434,3 +2434,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - CI run 843 failed only because a fractional HPP assertion used strict floating-point equality. The test now uses a 1e-9 tolerance. CI run 847 completed SUCCESS for Node suites, all four benchmark guards, standalone regression tests, Playwright/Chromium, browser smoke and E2E. The additional regional fuel-price data and final test coverage are included in the subsequent branch commits; CI run 852 is queued for that newer head and must complete before this latest data addition is marked fully validated.
 - Methodology sources: PM Perhubungan 60/2019 Annex IV sets freight-rate components across fixed and variable vehicle costs; Bina Marga Pd T-15-2005-B is the current listed running-cost technical guideline. This implementation follows the component structure but does not claim its scenario inputs are empirically calibrated fleet coefficients.
 - Known limitations: no actual fuel-efficiency model by truck type, route distance graph, fleet utilization schedule, cold-chain energy/loss, warehouse handling or commodity-specific load factor has been populated from verified datasets yet. These require further official/empirical research. The freight engine is available to the runtime and unit-economics calculator, but no existing gameplay transaction automatically creates a freight charge until its route, vehicle, payload and cost inputs are supplied.
+
+
+# Fuel product-name lookup correction — 2026-12-10
+
+- Rechecked the live feature branch after CI run 852 completed successfully and confirmed `main` remained at `5c4d62f5f7468b81aff554ad31709bc5dc4d9d2c`.
+- Found a runtime lookup mismatch in `AgroLogisticsCost.getFuelPriceReference()`: stored product keys use normalized identifiers such as `pertamaxTurbo` and `pertaminaDex`, while callers may reasonably supply display names such as `Pertamax Turbo` and `Pertamina Dex`. Exact-key lookup silently returned no reference for those display names.
+- Updated the lookup to compare product keys after removing spaces and punctuation and applying lowercase normalization. It still requires an exact normalized key match; it does not invent aliases or substitute another fuel grade.
+- Extended `tests/logistics_cost_engine.test.js` to cover `Pertamina Dex`, `Pertamax Turbo`, and `Bio Solar` display-name lookups against the dated DKI Jakarta test fixture.
+- This is a lookup compatibility correction only. It does not change any recorded fuel price, source period, evidence quality, or the non-live status of the snapshot.
+- Commits: `9bab714d779cb22d30f38851cb652bf2c31b4d0c` (runtime fix), `80d71efafda282a9dc92a04ca58771cec9dae0ac` (regression tests), and the current handoff documentation update.
+- Validation status: CI run 852 completed with all jobs successful before this correction. The correction and its new assertions require a fresh CI run; do not treat run 852 as validation of these latest commits.
