@@ -141,4 +141,53 @@ const scenario = {
   assert.ok(result.errors.some(error => error.includes("physical quantity execution requires a verified conversion factor")));
 }
 
+
+{
+  const freight = structuredClone(scenario);
+  freight.id = "freight-cost-integrated-into-hpp";
+  freight.salesUnit = "kg";
+  freight.logisticsCosts = [{
+    id: "farm-to-wholesale-freight",
+    costPerSaleableUnit: 115.2,
+    allocatedSaleableUnitsMonthly: 1000,
+    allocationUnit: "kg",
+    scope: "stand",
+    evidence: gameEvidence
+  }];
+  const result = economics.calculate(freight);
+  assert.equal(result.ok, true);
+  assert.equal(result.metrics.logisticsCostMonthly, 115200);
+  assert.equal(result.metrics.standLogisticsCostMonthly, 115200);
+  assert.equal(result.metrics.hppPerSaleableUnit, 2396.866666666667);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2710000);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2710000);
+  assert.equal(result.logisticsBreakdown[0].monthlyCost, 115200);
+
+  const mismatchedUnit = structuredClone(freight);
+  mismatchedUnit.salesUnit = "butir";
+  assert.equal(economics.validateScenario(mismatchedUnit).ok, false);
+
+  const overAllocated = structuredClone(freight);
+  overAllocated.logisticsCosts[0].allocatedSaleableUnitsMonthly = 1001;
+  assert.equal(economics.validateScenario(overAllocated).ok, false);
+}
+
+{
+  const upstreamFreight = structuredClone(scenario);
+  upstreamFreight.salesUnit = "kg";
+  upstreamFreight.logisticsCosts = [{
+    id: "farm-input-delivery",
+    costPerSaleableUnit: 50,
+    allocatedSaleableUnitsMonthly: 1000,
+    allocationUnit: "kg",
+    scope: "upstream",
+    evidence: gameEvidence
+  }];
+  const result = economics.calculate(upstreamFreight);
+  assert.equal(result.metrics.logisticsCostMonthly, 50000);
+  assert.equal(result.metrics.standLogisticsCostMonthly, 0);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2775000);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2825000);
+}
+
 console.log("PASS: unit economics quantity-contract guard prevents unverified physical conversion.");
