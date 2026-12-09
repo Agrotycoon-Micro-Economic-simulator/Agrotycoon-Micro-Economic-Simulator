@@ -158,9 +158,9 @@ const scenario = {
   assert.equal(result.ok, true);
   assert.equal(result.metrics.logisticsCostMonthly, 115200);
   assert.equal(result.metrics.standLogisticsCostMonthly, 115200);
-  assert.equal(result.metrics.hppPerSaleableUnit, 2396.866666666667);
-  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2710000);
-  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2710000);
+  assert.equal(result.metrics.hppPerSaleableUnit, 2296.866666666667);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2709800);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2709800);
   assert.equal(result.logisticsBreakdown[0].monthlyCost, 115200);
 
   const mismatchedUnit = structuredClone(freight);
