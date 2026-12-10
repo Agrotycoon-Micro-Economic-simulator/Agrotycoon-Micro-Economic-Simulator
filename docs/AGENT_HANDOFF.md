@@ -1,3 +1,88 @@
+# LATEST HANDOFF — MARKET-STAGE + REGIONAL SUPPLY DATA POPULATED — 2026-12-10
+
+**New-chat startup rule:** read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` first, then this handoff, `docs/CORE_DESIGN_REGISTER_POST_DATA.md`, and relevant Library/GitHub files. Do not start editing from the old chronology without checking the current branch.
+
+Owner instructions:
+- Use only existing engines. Do not create new/parallel engines.
+- Fill `commodity_evidence_crosswalk.js`; it is an existing active data module, not merely a report.
+- Library = game design specification for implementation after economic data maturity. GitHub research = empirical evidence. Library examples are not empirical observations.
+- Research prices must be translated into separate game data. Never copy raw research prices into live game prices.
+- Regional price differences must be grounded in comparable regional observations. Regional price ratios are combined outcomes, not causal proof; separately evidence production, demand, quality, freight, fuel, toll, storage, market stage and policy.
+- Translated initial bands are separate from later live simulation movement (inflation, disaster, policy, stocks, taxes, shares/finance, etc.).
+- Permanent es-kelapa owner benchmark must not be changed. See protocol section 5.
+- No invented values; use **butuh riset lanjutan** for unsupported data.
+- Never modify `main`, do not create branch/merge/cherry-pick/reset/force-push without permission. Ignore `peta.html`; do not modify `js/map_engine.js`.
+
+## Latest code/data implementation
+
+The current crosswalk now consumes the existing market-stage reference bridge and regional production evidence. It does not add a replacement engine.
+
+Recent commits:
+- `c87a7400ee83440c87d829e946ef796bb3b5d74c`: populate crosswalk rows from existing `AgroMarketReferences` stage observations.
+- `f9b2ee42545de5f98c61076bb452d4f97593c33f`: reorder existing script load so `market_chain.js`, `market_prices.js` and `market_reference.js` load before the crosswalk.
+- `d06176a10e9f1769cf525bf4961c6763750dc197`: expose regional annual production and standing-population evidence from existing research datasets.
+- `e305afac2f6edd667da5c4dca4370356c805ca07`: tests provincial supply/population coverage and physical-unit/product-form gates.
+- `7d15054582ac25238bf91bd917552bec41bbd586`: tests load the real runtime order and lock owner es-kelapa constants from `data.js`.
+- `493116f8a396bdb771eadbf6488c06ad4135ddab`: protocol documents market-stage bridge, regional supply evidence and owner arithmetic caveat.
+- `4706832303a920968a81e07ed03ceb42a7c12ab3`: design register records the new evidence integration.
+
+Earlier commits in this segment:
+- `8846f8a59c8ca9f17937473e44032ca1fefc36e2`: explicit 60/60 research mapping and typed evidence.
+- `af439f55c7cb8c9c9185c0b88bda4cdff171bf7b`: initial crosswalk tests.
+- `f9653e6f7872fcf0b6cf35016bd792faf3f3efe0`: canonical owner protocol created.
+- `1750e7f39f7fad100eb78d6781727487d9d1ab95` and `448cd70ac23c8ccde28a6c5dd066cdff475b6b94`: reuse existing translator and load it before crosswalk.
+- `774a012716101644c150f1483f8bd586f050e982` / `83df7d8d348b8f1e205c06a186702f9fa0c6af5b`: derived nearest-region fallback support and tests.
+- `064b425112e4b3735df79f4b7f39f4f5f2b78240` / `75627584264267ee47dd5b37b4c5e0ca4991e9a8`: livestock product-form separation and tests.
+
+## What the crosswalk now exposes
+
+- All 60 runtime IDs have explicit research profiles and source-key integrity checks.
+- Price evidence is separate from production, demand, input cost, population and farm-cost evidence.
+- Existing `AgroMarketReferences` observations are attached per commodity with distinct owner-verified, official, historical, derived, game-parameter and missing statuses.
+- Six Bapanas 2025 regional price series are preserved with their correct stage: jagung = JPK producer; kedelai, bawang merah, bawang putih, cabai merah and cabai rawit = consumer.
+- Translated game regional price previews use the existing `economic_price_translation.js`: game anchor × regional/national research ratio. The game band uses the observed provincial min/max ratio. Preview is pending anchor approval and `runtimePriceApplied:false`.
+- Nearest-region fallbacks remain derived and separate. Corn has five documented fallback cells; soybean has one. DKI corn uses West Java with 0% markup applied and a 30% cap recorded; no retail uplift is applied to a producer-stage quote.
+- Provincial supply evidence is exposed for paddy, maize, horticulture, plantation crops, livestock, poultry and mapped aquaculture species. Annual output/standing population is not converted into daily stock or NPC orders.
+- Permanent owner coconut reference is attached from the existing market-stage bridge and protected. Regression tests verify the real owner values in `data.js`.
+
+## Owner es-kelapa benchmark protection
+
+Existing constants verified by tests:
+- whole coconut retail Rp13,000;
+- farmer purchase reference Rp3,500;
+- harvest labor Rp500/coconut;
+- es kelapa Rp5,000/glass; four glasses per coconut;
+- ice Rp20,000/40 portions;
+- syrup approx. 1 L Rp20,000/50 portions;
+- cups Rp15,000/50 pcs;
+- refrigerator Rp2,000,000/capacity 200.
+
+The owner example 200 coconuts × Rp3,500 = Rp700,000 inventory is arithmetically consistent. Its separate Rp50,000 labor example does not reconcile with Rp500 × 200 = Rp100,000. Preserve both statements; do not silently modify the source data. The example's labor quantity/scope requires owner clarification before treating it as a calculated total. No coconut milk recipe is authorized by this benchmark. The game's tengkulak path is separate and is not evidence that the owner's real stall sells through tengkulak.
+
+## CI validation
+
+GitHub Actions run **48520856880** for test commit `7d15054582ac25238bf91bd917552bec41bbd586` completed **SUCCESS**. Job `node-regression` passed:
+- market, NPC economy and inventory-accounting Node suites;
+- UTL oil-palm, UTP broiler, UTP cattle and official livestock-price guards;
+- all standalone Node regression tests, including crosswalk, regional translation, fallback, regional supply, market-stage integration and owner es-kelapa protection;
+- Playwright/Chromium browser smoke and E2E.
+
+Latest documentation commits `493116f8a396bdb771eadbf6488c06ad4135ddab` and `4706832303a920968a81e07ed03ceb42a7c12ab3` are docs-only after the tested runtime commit.
+
+## Still incomplete — do not claim economic data maturity
+
+1. Regional price series are currently populated for six commodities only. Other commodities require verified source observations and separate translation.
+2. Regional production data is not yet reconciled with regional household/non-household demand, feed/seed/processing requirements, imports, stocks and losses. Do not infer local surplus or shortage from production alone.
+3. Freight, fuel, toll, cold-chain, storage, market access and intermediary margins are not yet causally decomposed into per-region price factors.
+4. Translated bands are previews; legacy game anchors still need approval before runtime price-band application.
+5. Commodity recipes, physical input quantities, yields, losses, byproducts, labor, capacity, HPP and full downstream costs remain incomplete for most of the 60 items.
+6. Owner's canonical Library 60 and runtime 60 are not identical. Preserve IDs and save compatibility; no unapproved renames or migrations.
+7. Library gameplay/feature design remains deferred until economic data maturity.
+
+Next: expand comparable regional producer/wholesale/consumer price series using official BPS/Bapanas/Kementan sources, then correlate those prices with provincial supply, demand and logistics evidence. Continue filling existing engines only.
+
+---
+
 # LATEST HANDOFF — REGIONAL RESEARCH-TO-GAME PREVIEW AND CI VERIFIED — 2026-12-10
 
 Read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` before any data/engine changes. Owner instructions remain binding: fill existing engines only, no replacement engines; Library is game-design authority for after data maturity; preserve the permanent es-kelapa real-business benchmark; never copy research quotes directly into live game prices.
