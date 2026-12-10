@@ -152,3 +152,24 @@ Work from upstream to downstream and from evidence-rich commodity groups to less
 - Run targeted tests and inspect actual GitHub Actions results after commits. Do not claim CI success from an earlier commit.
 - Update this protocol and `docs/AGENT_HANDOFF.md` after material owner instructions or architecture changes.
 - At the end of each work segment, report files changed, exact commit/HEAD, tests and CI status, completed data, blockers and next executable task.
+
+
+## 10. First regional translation implementation — 2026-12-10
+
+The existing translator is now loaded before the existing crosswalk in `index.html`. The crosswalk calls `AgroEconomicPriceTranslation`; it does not duplicate the translator or create another price engine.
+
+For the six columns in the official Bapanas 2025 regional table (jagung, kedelai, bawang merah, bawang putih, cabai merah and cabai rawit), the crosswalk:
+- preserves each exact provincial observation and national reference;
+- calculates regional factor = provincial observation / national reference, with matching commodity, unit, market stage and period;
+- uses the current `COMMODITIES[].basePrice` only as a **preview anchor**, without changing that parameter or approving it;
+- translates the observed provincial min/max factor into a game preview floor/ceiling around that anchor;
+- translates each observed province into a separate game initial-price preview;
+- labels the result `translated_preview_pending_game_anchor_approval` and `runtimePriceApplied:false`;
+- retains nearest-region fallback cells separately as derived, never as official observations.
+
+Coverage notes:
+- The exact table has six commodity columns; other commodities do not inherit these price factors.
+- The existing research fallback records add five derived maize cells and one derived soybean cell. These remain visibly derived.
+- DKI Jakarta's maize fallback uses West Java as its reference, with 0% markup applied and a 30% cap recorded. Since this series is a producer-stage JPK quote, the consumer/retail uplift is not applied to it.
+- The translated regional price factor is a combined observed outcome. It does not prove the contribution of freight, supply, demand or any other single cause.
+- Existing market-engine bands are not overwritten by this preview. Runtime integration is deferred until anchor and data approval gates pass.
