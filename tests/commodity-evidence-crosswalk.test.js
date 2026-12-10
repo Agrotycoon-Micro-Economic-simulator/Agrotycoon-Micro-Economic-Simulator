@@ -368,3 +368,15 @@ test("protected es-kelapa benchmark is exposed as owner data, not a research tra
   assert.deepEqual(row.ownerBenchmark.costSeparation,["coconut inventory","harvest labor","ice","syrup","cups","water"]);
   assert.equal(row.translatedGameBandPreview,null);
 });
+
+test("commodity price evidence stages remain distinct when producer and consumer observations coexist",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const shallot=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah");
+  assert.deepEqual(shallot.priceEvidenceStages,["consumer","producer"]);
+  assert.equal(shallot.regionalPriceEvidence.marketStage,"consumer");
+  assert.equal(shallot.historicalRegionalPriceEvidence.marketStage,"producer");
+  const redChili=api.snapshot.rows.find(row=>row.commodityId==="cabai_merah");
+  assert.deepEqual(redChili.priceEvidenceStages,["consumer","producer"]);
+  assert.equal(redChili.regionalPriceEvidence.marketStage,"consumer");
+  assert.equal(redChili.commodityEconomicsEvidence.marketStage,"producer");
+});
