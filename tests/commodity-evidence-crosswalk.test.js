@@ -263,6 +263,27 @@ test("BPS 2024 producer-price extremes are preserved separately with unit normal
   const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
   assert.ok(maize.historicalRegionalPriceEvidence);
   assert.ok(maize.regionalPriceEvidence);
-  assert.equal(api.snapshot.historicalRegionalPriceEvidenceCommodityCount,8);
-  assert.equal(api.snapshot.historicalRegionalPriceObservationCount,16);
+  assert.equal(api.snapshot.historicalRegionalPriceEvidenceCommodityCount,12);
+  assert.equal(api.snapshot.historicalRegionalPriceObservationCount,24);
+});
+
+test("BPS 2024 livestock and aquaculture producer-price extremes preserve source trade units",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const cattle=api.snapshot.rows.find(row=>row.commodityId==="sapi_potong").historicalRegionalPriceEvidence;
+  assert.equal(cattle.unit,"Rp/head (standard 250 kg)");
+  assert.equal(cattle.nationalReference,19009894);
+  assert.equal(cattle.records.find(row=>row.rank==="high").region,"papua-tengah");
+  assert.equal(cattle.records.find(row=>row.rank==="low").region,"nusa-tenggara-timur");
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging").historicalRegionalPriceEvidence;
+  assert.equal(broiler.unit,"Rp/head (standard 1.5 kg)");
+  assert.equal(broiler.nationalReference,52111);
+  assert.equal(broiler.records.find(row=>row.rank==="high").value,121193);
+  const tilapia=api.snapshot.rows.find(row=>row.commodityId==="nila").historicalRegionalPriceEvidence;
+  assert.equal(tilapia.unit,"Rp/kg");
+  assert.equal(tilapia.nationalReference,null);
+  assert.equal(tilapia.records.find(row=>row.rank==="high").region,"papua-tengah");
+  assert.equal(tilapia.records.find(row=>row.rank==="high").regionalFactor,null);
+  const gourami=api.snapshot.rows.find(row=>row.commodityId==="gurami").historicalRegionalPriceEvidence;
+  assert.equal(gourami.records.find(row=>row.rank==="low").region,"sumatera-selatan");
+  assert.equal(gourami.translationEligibility,false);
 });
