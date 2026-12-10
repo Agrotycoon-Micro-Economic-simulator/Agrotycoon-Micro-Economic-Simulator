@@ -355,3 +355,15 @@ No commodity IDs were created or renamed. Egg price records are not mapped to `a
 The existing translator produces 19 relative regional producer-stage previews. Seven runtime matrices are blocked for product-form, anchor or subtype reasons. All previews remain research-to-game translations only (`runtimePriceApplied:false`), pending independent game-anchor and market-stage approval. Coconut's source series remains Rp/butir research-only and cannot alter the permanent owner es-kelapa benchmark. Cattle/goat source values are Rp/kg liveweight; game anchors are Rp/ternak and previews use only unitless provincial/national ratios with source standard-weight notes.
 
 CI run 48527641066 completed SUCCESS for the substantive code/test commit `cd944f2f57ab6d83f582d5ccbfa8937cac650c72`, including Node suites, benchmark guards, browser smoke and E2E. The later current HEAD `1b054294820704fc490ec4c890971fcef7690748` only removes duplicate metadata keys.
+
+
+## 2026-12-10 — 28 runtime matrices and 5 unmapped Kementan research records
+
+The existing Kementan 2025 source dataset now has 33 producer-price matrices with annual 2020–2024 history and 37 province rows per matrix:
+- 28 runtime-mapped matrices: 908 non-null 2024 provincial observations;
+- five research-only unmapped records: cengkeh biji kering, pala, kemiri, telur ayam ras, telur ayam buras (137 observations);
+- 1,045 non-null 2024 observations across the 33 source records.
+
+All units are item-specific and published nulls remain null. No runtime IDs were added. The existing translator generates 19 relative producer-stage previews; nine matrices are blocked for product-form, source anomaly, subtype or game-anchor mismatch. Coconut research remains separate from and cannot alter the protected owner es-kelapa benchmark. Cattle/goat liveweight ratios are applied only as dimensionless provincial factors to per-ternak anchors, with source conversion notes retained.
+
+CI run 48528259289 completed SUCCESS for test commit `8dcae1f06355590a77f0a478eba5fb39a6c5a694`, including all Node regression, benchmark guards, browser smoke and E2E. All 33 matrices pass 37×5 dimension and value/null integrity checks.
