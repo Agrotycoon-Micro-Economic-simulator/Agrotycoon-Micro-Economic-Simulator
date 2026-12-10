@@ -90,7 +90,7 @@ const AGRONOMY_PROFILES={
  kakao:{areaM2:9,spacing:"3 × 3 m",yieldQty:1200,yieldUnit:"buah ekuivalen/pohon/tahun"},
  pisang:{areaM2:16,spacing:"4 × 4 m",yieldQty:250,yieldUnit:"buah/pohon/tahun"},
  pepaya:{areaM2:9,spacing:"3 × 3 m",yieldQty:1800,yieldUnit:"buah/pohon/tahun"},
- padi:{areaM2:4,spacing:"20 × 20 cm; modul 4 m²",yieldQty:2.2,yieldUnit:"kg gabah/modul 4 m²"},
+ padi:{areaM2:4,spacing:"20 × 20 cm; modul 4 m²",yieldQty:1.854,yieldUnit:"kg gabah/modul 4 m²",note:"BPS SEP 2024 Table 2.1: UTP padi panen sendiri 46.35 ku/ha, dinormalisasi menjadi 1.854 kg/4 m²; mutu GKP/GKG belum ditetapkan."},
  tomat:{areaM2:4,spacing:"50–60 × 50–60 cm; modul 4 m²",yieldQty:8,yieldUnit:"kg/modul 4 m²"},
  kentang:{areaM2:4,spacing:"70–80 × 30 cm; modul 4 m²",yieldQty:8,yieldUnit:"kg umbi/modul 4 m²"},
  kedelai:{areaM2:4,spacing:"40 × 15 cm; modul 4 m²",yieldQty:0.8,yieldUnit:"kg biji/modul 4 m²"},
@@ -214,6 +214,16 @@ function parseExactMassUnitKg(unit){
 // Official agronomic output-unit evidence is separate from producer transaction units.
 // A kg/ha productivity statistic does not prove the market transaction unit or price denominator.
 const AGRONOMY_PRODUCTION_UNIT_REGISTRY=Object.freeze({
+ padi:Object.freeze({
+  measurementUnit:"kg/ha",
+  productForm:"gabah hasil panen sendiri; mutu GKP/GKG belum dirinci",
+  evidenceType:"official_agricultural_economic_survey_productivity",
+  source:"BPS, Hasil Survei Ekonomi Pertanian (SEP) 2024, Tabel 2.1, p.15; UTP padi yang dipanen sendiri",
+  period:"2024",
+  url:"https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian-sep-2024-nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html",
+  status:"production_measurement_unit_verified_transaction_quality_basis_unresolved"
+ }),
+
  stroberi:Object.freeze({
   measurementUnit:"kg/ha",
   productForm:"buah stroberi segar",
@@ -340,7 +350,10 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
 if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,unitEvidenceReviewRegistry:UNIT_EVIDENCE_REVIEW_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,auditAgronomyProfileCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
+ padi:{unit:"kg gabah (UTP panen sendiri; mutu GKP/GKG belum dikunci)",growDays:110,yieldPer4m2:1.854,costPer4m2:6115.036,productionValuePer4m2:10547.944,reportedIncomePer4m2:4432.844,farmerPrice:5760,costPerKg:3590,sourceEvidence:{source:"BPS SEP 2024 Table 2.1, p.15",geography:"Indonesia",holdingType:"UTP",period:"2024",denominator:"per hectare; converted arithmetically to 4 m²",productionValuePerHa:26369860,productionCostPerHa:15287590,reportedIncomePerHa:11082110,producerPricePerKg:5760,productionCostPerKg:3590,yieldKgPerHa:4635,yieldUnit:"kg gabah/ha",sourceUnitStatus:"GKP/GKG quality basis unresolved"},notes:"Nilai biaya dan hasil adalah rata-rata nasional UTP padi yang dipanen sendiri. Harga produsen Rp5.760/kg dan produktivitas 46,35 ku/ha dilaporkan terpisah oleh BPS; jangan memaksa perkalian keduanya agar sama persis dengan nilai produksi tabel. Biaya/subsidi terimputasi belum seluruhnya dihitung. Belum ada konversi gabah ke beras atau resep penggilingan yang diaktifkan."},
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
  cabai_merah:{unit:"kg",growDays:100,yieldPer4m2:2.36,costPer4m2:24310,farmerPrice:27810,tengkulakPrice:25000,retailPrice:35000,processed:{id:"sambal_cabai_250g",name:"Sambal kemasan 250 g",inputKg:.25,price:18000,otherCost:4500,outputQty:1,outputUnit:"kemasan",inputTier:1,outputTier:4,routeId:"cabai-merah-to-sambal-250g"},notes:"Acuan statistik BPS SEP 2024: nilai produksi Rp159,09 juta/ha, biaya Rp60,78 juta/ha, produktivitas 0,59 kg/m², harga petani Rp27.810/kg dan biaya Rp13.340/kg. Game memakai 4 m² per unit petak; angka setup Rp24.310 sedikit di atas acuan biaya 4 m² untuk memasukkan biaya pengelolaan."},
  jagung:{unit:"kg pipilan kering",growDays:100,yieldPer4m2:1.72,costPer4m2:4594,farmerPrice:5992,tengkulakPrice:5400,retailPrice:8000,processed:{id:"jagung_bakar",name:"Jagung bakar",inputKg:.25,price:10000,otherCost:2500,outputQty:1,outputUnit:"porsi",inputTier:1,outputTier:4,routeId:"jagung-kering-to-jagung-bakar"},notes:"BPS SEP 2024 melaporkan produktivitas rata-rata 42,94 kuintal/ha, biaya produksi Rp11,486 juta/ha dan harga petani Rp4.970/kg; dataset Badan Pangan Nasional mencatat Rp5.992/kg pada November 2025. Hasil 1,72 kg/4 m² dan biaya Rp4.594/4 m² diturunkan dari survei 2024; variasi wilayah, varietas dan kadar air tetap berlaku."}
 };
+
+if(typeof window!=="undefined"&&window.AgroCommodityUnits)window.AgroCommodityUnits.commodityEconomics=COMMODITY_ECONOMICS;
