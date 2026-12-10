@@ -1521,6 +1521,104 @@ window.REAL_ECONOMIC_DATA={
     ],
     translationEligibility:false,
     translationStatus:"blocked_until_getah_tebal_form_and_grade_match_runtime_karet"
+   },
+   kopi:{
+    table:"2.32",productForm:"kopi robusta; runtime catalog is generic kopi",
+    years:[2020,2021,2022,2023,2024],national:[20404,20141,21715,25817,38789],
+    values:[
+     [32775,34291,40463,47460,62448],[21318,21525,28010,31540,36646],[18816,19062,20908,24569,37134],
+     [null,null,null,null,null],[15635,16851,17884,20464,32505],[17210,18210,20543,29161,50502],
+     [15847,16670,19491,25821,56559],[15313,16040,18481,24346,50929],[null,null,null,null,null],
+     [null,null,null,null,null],[17327,15903,17356,19265,26937],[20125,20325,21914,25650,30356],
+     [18664,18539,21573,25681,25373],[23377,22639,24047,27709,44570],[16734,15852,15995,16581,13527],
+     [22754,21012,23092,28256,41785],[27750,28578,30051,35230,67186],[28148,27577,27972,31792,64080],
+     [12872,13041,13724,11960,40634],[null,null,null,null,null],[null,null,null,null,null],
+     [13482,13411,14744,16790,15128],[12000,12000,12154,12927,null],[23833,19067,15253,null,null],
+     [19181,18042,18881,21370,36536],[23057,22075,25294,28609,39160],[21214,20617,20603,22296,20251],
+     [22576,22955,23441,25378,24681],[21953,21764,25220,32466,46041],[null,null,null,null,null],
+     [null,37417,37417,34299,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,47701],[null,null,null,null,null]
+    ],
+    translationEligibility:false,
+    translationStatus:"blocked_until_robusta_variety_is_aligned_with_runtime_kopi"
+   },
+   kakao:{
+    table:"2.33",productForm:"kakao; producer grade/fermentation condition not specified",
+    years:[2020,2021,2022,2023,2024],national:[20447,20967,21249,23670,47270],
+    values:[
+     [17138,17351,17434,17711,39332],[18089,18286,19503,21798,57359],[23806,25038,24999,31477,66157],
+     [17576,18158,17574,19394,null],[20294,22084,22110,24869,44019],[17274,18174,17538,21175,52576],
+     [18091,18857,19809,19335,41370],[19740,21558,21917,25284,59461],[null,null,null,21136,30789],
+     [null,null,null,null,null],[23846,24264,24559,31428,49421],[12761,13100,14698,15847,25264],
+     [19554,20657,22535,26484,32235],[23947,23877,25061,27841,43137],[19386,17498,16644,16430,27317],
+     [27712,28346,29373,33659,55496],[25175,25789,29307,31490,73755],[22731,23261,23405,26460,52136],
+     [null,null,15102,16293,15381],[null,19536,18888,19900,null],[null,null,null,null,null],
+     [18182,18519,19057,20853,56869],[13281,12747,13327,14804,26502],[14130,14984,15760,19275,60163],
+     [26311,27052,26765,31359,77227],[25676,26689,27184,30681,69051],[24350,23995,23980,28331,56296],
+     [20845,21153,22061,23869,54370],[22761,23610,23741,30153,85279],[18164,18963,20228,20734,35047],
+     [16615,17235,18618,18548,36195],[19730,20176,20067,20250,26405],[null,null,null,null,null],
+     [25340,27074,26238,26902,21781],[null,null,null,null,null],[null,null,null,null,47701],
+     [null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   cengkeh:{
+    table:"2.35",productForm:"cengkeh biji kering",
+    years:[2020,2021,2022,2023,2024],national:[68443,77304,91046,99385,105062],
+    values:[
+     [62393,74177,94052,99538,102017],[89519,90238,105679,123534,114819],[63180,74363,89170,103708,97670],
+     [null,null,null,null,null],[101653,98405,101838,97244,93395],[50768,51679,49745,56969,62353],
+     [60527,62088,70047,79680,78846],[78193,93060,108691,104172,100859],[null,null,null,null,null],
+     [72017,81619,87457,95979,102424],[66200,85264,102311,109568,109581],[66524,76601,95501,104271,112248],
+     [63662,83535,106988,119570,144430],[67929,77958,91591,99191,122288],[66084,72801,93859,97130,100478],
+     [64279,69507,81658,93827,111576],[75002,81345,94892,111293,122447],[59561,68020,83020,94025,106881],
+     [null,null,null,null,null],[null,null,null,null,null],[70006,72240,79582,95839,111343],
+     [null,null,null,null,null],[null,null,null,null,null],[58994,80783,97411,105534,108622],
+     [56645,66291,78157,86169,108873],[58883,76979,95272,104474,106121],[65810,77222,91147,95943,105806],
+     [71308,74575,92781,106082,115201],[66461,84074,118502,134886,109962],[68268,78145,91455,99295,107171],
+     [72308,73923,82614,85962,97367],[83333,85000,83785,80139,78836],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   pala:{
+    table:"2.36",productForm:"pala; product grade/form not specified",
+    years:[2020,2021,2022,2023,2024],national:[41569,44827,52093,53610,56540],
+    values:[
+     [34134,35170,35854,39147,43934],[null,null,null,null,null],[40953,48042,44775,49394,63558],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [29405,32176,34644,38526,46190],[42432,46026,46638,46570,48737],[null,null,null,null,null],
+     [null,null,null,null,null],[44600,46887,50209,52221,56901],[40554,41479,54313,63893,70270],
+     [null,null,null,null,null],[null,null,null,null,null],[65890,64430,66854,67119,77083],
+     [30427,33529,32862,34229,36588],[null,null,null,null,null],[35215,38112,40481,42310,42375],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[47644,52190,54058,51749,51810],[31092,35072,39210,41839,44721],
+     [33847,41751,42814,42532,44331],[28202,25939,28328,29833,44958],[60000,60481,62106,59534,58257],
+     [null,null,null,null,41934],[54873,62109,77891,79202,83071],[54213,60958,75415,74832,81011],
+     [33197,37715,99135,98439,81988],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   kemiri:{
+    table:"2.37",productForm:"kemiri; product grade/form not specified",
+    years:[2020,2021,2022,2023,2024],national:[29179,29690,30195,31240,34758],
+    values:[
+     [19356,21402,21337,21844,28860],[16647,17880,18166,19254,22216],[20225,20242,20651,23200,22605],
+     [null,null,null,null,null],[null,null,null,null,16340],[31260,28354,23452,23452,null],
+     [29641,32749,31960,35786,null],[27990,27360,28179,30251,36277],[27203,27203,27203,26997,null],
+     [null,null,null,null,null],[null,null,null,null,41294],[32917,31667,33327,36813,58675],
+     [null,null,null,null,null],[34359,37890,38007,39741,59720],[null,null,null,null,null],
+     [46161,41518,37500,37500,37750],[36004,37932,39581,37354,19452],[17635,16117,17608,19869,19387],
+     [null,null,null,null,null],[46904,46904,46904,null,null],[34835,37907,38884,41605,35884],
+     [26458,26458,27510,31978,43750],[null,null,null,null,null],[26779,30199,30373,38264,34124],
+     [22720,23979,23955,25078,25124],[30827,30914,33774,38534,31355],[22577,25776,29620,31666,48326],
+     [21460,21276,21398,22552,25157],[22869,21314,21194,23240,32196],[35417,37083,40819,40752,33541],
+     [36952,36952,36952,36952,57893],[null,null,null,null,null],[null,null,null,null,null],
+     [46688,47020,49435,49689,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
    }
   },
   note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
