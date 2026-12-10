@@ -586,6 +586,92 @@ window.REAL_ECONOMIC_DATA={
   note:"The source is national annual production. It is not allocated to provinces, monthly harvest or daily NPC stock. Cabai Merah combines the BPS rows for big chili and curly chili; this mapping is explicit. BPS uses '–' for zero/no production and NA for unavailable values; no absent row has been fabricated."
  },
 
+ utpCropBenchmarks2024:{
+  publisher:"Badan Pusat Statistik",
+  title:"Hasil Survei Ekonomi Pertanian (SEP) 2024 — Nilai dan Biaya Produksi Beberapa Komoditas Utama pada Subsektor Tanaman Pangan, Hortikultura, dan Perkebunan",
+  catalogue:"5101026",publication:"05100.25001",releaseDate:"2025-01-24",
+  sourceUrl:"https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian--sep--2024--nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html",
+  period:"2024",geography:"Indonesia",unitType:"UTP",sourceMoneyUnit:"thousand IDR (000 Rp)",storedMoneyUnit:"IDR",
+  moneyConversion:{formula:"source_value_thousand_IDR * 1000",factor:1000},
+  incomeDefinition:"BPS-reported production value minus production cost; retain published values and arithmetic differences separately.",
+  costImputationNote:"BPS technical notes state that some imputed cost/subsidy variables have not yet been estimated. These national UTP observations are not complete cost models or approved runtime recipes.",
+  records:{
+   padi:{
+    table:"2.1",printedPage:15,productForm:"gabah kering panen (GKP)",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:26369860,productionCostRp:15287590,reportedIncomeRp:11082110,
+    producerPriceRpPerKg:5760,costRpPerKg:3590,productivity:{value:46.35,unit:"kuintal/ha",equivalentKgPerHa:4635},
+    costComponentsRp:{seed:689970,fertilizer:2100150,pesticides:798000,laborAndAgriculturalServices:5056400,fuelAndLubricants:331890,electricityAndWater:139480,landRentAndImputed:5619140,otherExpenses:552560},
+    costComponentsSumRp:15287590,costComponentsDifferenceFromReportedCostRp:0,
+    incomeArithmeticDifferenceRp:11082110-(26369860-15287590),
+    runtimeMappingStatus:"mapped_existing_id_product_quality_gate"
+   },
+   jagung:{
+    table:"2.2",printedPage:16,productForm:"jagung pipilan kering; kadar air/grade perlu dicocokkan",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:20943600,productionCostRp:11486060,reportedIncomeRp:9457540,
+    producerPriceRpPerKg:4970,costRpPerKg:3130,productivity:{value:42.94,unit:"kuintal/ha",equivalentKgPerHa:4294},
+    costComponentsRp:{seed:1375300,fertilizer:2188370,pesticides:654630,laborAndAgriculturalServices:2421520,fuelAndLubricants:318650,electricityAndWater:120610,landRentAndImputed:3979700,otherExpenses:427290},
+    costComponentsSumRp:11486070,costComponentsDifferenceFromReportedCostRp:10,
+    incomeArithmeticDifferenceRp:9457540-(20943600-11486060),
+    runtimeMappingStatus:"mapped_existing_id_moisture_quality_gate"
+   },
+   bawang_merah:{
+    table:"2.3",printedPage:17,productForm:"umbi kering panen dengan daun",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:141997490,productionCostRp:75286090,reportedIncomeRp:66711410,
+    producerPriceRpPerKg:20630,costRpPerKg:11620,productivity:{value:0.73,unit:"kg/m2",equivalentKgPerHa:7300},
+    costComponentsRp:{seed:21520430,fertilizer:8323310,pesticides:15588880,laborAndAgriculturalServices:12790500,fuelAndLubricants:1755760,electricityAndWater:409700,landRentAndImputed:11644370,otherExpenses:3253150},
+    costComponentsSumRp:75286100,costComponentsDifferenceFromReportedCostRp:10,
+    incomeArithmeticDifferenceRp:66711410-(141997490-75286090),
+    runtimeMappingStatus:"mapped_existing_id_product_form_grade_gate"
+   },
+   cabai_hijau:{
+    table:"2.4",printedPage:18,productForm:"cabai hijau segar",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:96295280,productionCostRp:40216900,reportedIncomeRp:56078370,
+    producerPriceRpPerKg:19780,costRpPerKg:10750,
+    incomeArithmeticDifferenceRp:56078370-(96295280-40216900),
+    runtimeMappingStatus:"unmapped_no_exact_runtime_commodity_id"
+   },
+   cabai_merah_besar:{
+    table:"2.5",printedPage:19,productForm:"cabai merah besar segar",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:159090370,productionCostRp:60775690,reportedIncomeRp:98314680,
+    producerPriceRpPerKg:27810,costRpPerKg:13340,productivity:{value:0.59,unit:"kg/m2",equivalentKgPerHa:5900},
+    costComponentsRp:{seed:4434150,fertilizer:11489800,pesticides:12913160,laborAndAgriculturalServices:15195080,fuelAndLubricants:1638910,electricityAndWater:442400,landRentAndImputed:11050840,otherExpenses:3611360},
+    costComponentsSumRp:60775700,costComponentsDifferenceFromReportedCostRp:10,
+    incomeArithmeticDifferenceRp:98314680-(159090370-60775690),
+    runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
+   },
+   cabai_merah_keriting:{
+    table:"2.6",printedPage:20,productForm:"cabai merah keriting segar",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:135680790,productionCostRp:54709620,reportedIncomeRp:80971170,
+    producerPriceRpPerKg:29490,costRpPerKg:17880,
+    costComponentsRp:{seed:4002020,fertilizer:11463510,pesticides:11530030,laborAndAgriculturalServices:12266530,fuelAndLubricants:2457780,electricityAndWater:199590,landRentAndImputed:9329330,otherExpenses:3460840},
+    costComponentsSumRp:54709630,costComponentsDifferenceFromReportedCostRp:10,
+    incomeArithmeticDifferenceRp:80971170-(135680790-54709620),
+    runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
+   },
+   cabai_rawit:{
+    table:"2.7",printedPage:21,productForm:"cabai rawit segar",denominator:"per hectare; UTP panen sendiri",
+    productionValueRp:103548290,productionCostRp:34607540,reportedIncomeRp:68940750,
+    producerPriceRpPerKg:28350,costRpPerKg:15730,productivity:{value:0.37,unit:"kg/m2",equivalentKgPerHa:3700},
+    costComponentsRp:{seed:2748150,fertilizer:5649830,pesticides:4812020,laborAndAgriculturalServices:7573010,fuelAndLubricants:1318600,electricityAndWater:316060,landRentAndImputed:9566240,otherExpenses:2623640},
+    costComponentsSumRp:34607550,costComponentsDifferenceFromReportedCostRp:10,
+    incomeArithmeticDifferenceRp:68940750-(103548290-34607540),
+    runtimeMappingStatus:"mapped_existing_id_product_form_cultivar_gate"
+   },
+   kelapa:{
+    table:"2.10",printedPage:24,productForm:"kelapa segar; cultivar tidak dipisahkan",denominator:"per 100 pohon; UTP panen sendiri",
+    productionValueRp:12788560,productionCostRp:4642550,reportedIncomeRp:8146040,
+    producerPriceRpPerKg:2650,costRpPerKg:1110,productivity:{value:6072.41,unit:"kg/100 pohon"},
+    costComponentsRp:{seed:40520,fertilizer:119310,pesticides:75080,laborAndAgriculturalServices:1468070,fuelAndLubricants:198350,electricityAndWater:4040,landRentAndImputed:2554870,otherExpenses:182300},
+    costComponentsSumRp:4642540,costComponentsDifferenceFromReportedCostRp:-10,
+    incomeArithmeticDifferenceRp:8146040-(12788560-4642550),
+    runtimeMappingStatus:"mapped_existing_id_owner_benchmark_protected"
+   }
+  },
+  sourceStatus:"official_bps_table_observations",
+  runtimePriceApplied:false,
+  gamePriceTranslationAllowed:false,
+  useLimit:"National UTP production-cost references; not local procurement prices, not a complete HPP model, not retail prices, and not authorization to alter game prices or the protected es-kelapa benchmark."
+ },
  utpBroilerBenchmark2024:{
   geography:"Indonesia",
   unitType:"UTP",
