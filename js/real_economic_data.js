@@ -586,6 +586,80 @@ window.REAL_ECONOMIC_DATA={
   note:"The source is national annual production. It is not allocated to provinces, monthly harvest or daily NPC stock. Cabai Merah combines the BPS rows for big chili and curly chili; this mapping is explicit. BPS uses '–' for zero/no production and NA for unavailable values; no absent row has been fabricated."
  },
 
+ secondaryCropProduction2024:{
+  publisher:"Kementerian Pertanian, Pusdatin; source tables cite Kementerian Pertanian and BPS",
+  title:"Statistik Pertanian 2025 / Agricultural Statistics 2025",
+  sourceUrl:"https://satudata.pertanian.go.id/assets/docs/publikasi/7ac141132b916c67eeac812c81d140e3.pdf",
+  period:"2024",referenceYear:2024,unit:"tonne/year",provinceCount:38,
+  sourceTables:{
+   kedelai:"2.1.5, printed page 113",kacang_tanah:"2.1.6, printed page 114",
+   kacang_hijau:"2.1.7, printed page 115",ubi_kayu:"2.1.8, printed page 116",
+   ubi_jalar:"2.1.9, printed page 117"
+  },
+  catalogMapping:{kedelai:"kedelai",kacang_tanah:"kacang_tanah",kacang_hijau:"kacang_hijau",ubi_kayu:"ubi_kayu",ubi_jalar:"ubi_jalar"},
+  productForms:{
+   kedelai:{form:"dry shelled soybean seed",status:"explicit_source_note"},
+   kacang_tanah:{form:"kacang tanah; table-specific quality footnote needs visual verification",status:"butuh_riset_lanjutan"},
+   kacang_hijau:{form:"kacang hijau; table-specific quality footnote needs visual verification",status:"butuh_riset_lanjutan"},
+   ubi_kayu:{form:"fresh cassava roots",status:"explicit_source_note"},
+   ubi_jalar:{form:"fresh sweet-potato roots",status:"explicit_source_note"}
+  },
+  nationalTotalsTon:{
+   kedelai:230209,kacang_tanah:291739,kacang_hijau:113149,ubi_kayu:16706443,ubi_jalar:1489596
+  },
+  provinceSumAuditTon:{
+   kedelai:{sumOfNumericProvinceCells:230208,differenceFromPublishedNational:-1,status:"source_rounding_or_aggregation_gap_preserved"},
+   kacang_tanah:{sumOfNumericProvinceCells:291740,differenceFromPublishedNational:1,status:"source_rounding_or_aggregation_gap_preserved"},
+   kacang_hijau:{sumOfNumericProvinceCells:113149,differenceFromPublishedNational:0,status:"reconciles"},
+   ubi_kayu:{sumOfNumericProvinceCells:16706441,differenceFromPublishedNational:-2,status:"source_rounding_or_aggregation_gap_preserved"},
+   ubi_jalar:{sumOfNumericProvinceCells:1489596,differenceFromPublishedNational:0,status:"reconciles"}
+  },
+  records:{
+   aceh:{kedelai:7101,kacang_tanah:1629,kacang_hijau:334,ubi_kayu:32391,ubi_jalar:5800},
+   "sumatera-utara":{kedelai:13760,kacang_tanah:5613,kacang_hijau:551,ubi_kayu:1007999,ubi_jalar:81715},
+   "sumatera-barat":{kedelai:null,kacang_tanah:3362,kacang_hijau:138,ubi_kayu:99620,ubi_jalar:98284},
+   riau:{kedelai:219,kacang_tanah:484,kacang_hijau:73,ubi_kayu:61728,ubi_jalar:4605},
+   jambi:{kedelai:866,kacang_tanah:1204,kacang_hijau:58,ubi_kayu:49041,ubi_jalar:28477},
+   "sumatera-selatan":{kedelai:882,kacang_tanah:1266,kacang_hijau:190,ubi_kayu:165246,ubi_jalar:23278},
+   bengkulu:{kedelai:908,kacang_tanah:1119,kacang_hijau:184,ubi_kayu:35041,ubi_jalar:18140},
+   lampung:{kedelai:5697,kacang_tanah:1409,kacang_hijau:230,ubi_kayu:7906179,ubi_jalar:21692},
+   "kepulauan-bangka-belitung":{kedelai:null,kacang_tanah:190,kacang_hijau:0,ubi_kayu:55682,ubi_jalar:1767},
+   "kepulauan-riau":{kedelai:null,kacang_tanah:55,kacang_hijau:null,ubi_kayu:15872,ubi_jalar:2156},
+   "dki-jakarta":{kedelai:null,kacang_tanah:null,kacang_hijau:null,ubi_kayu:null,ubi_jalar:null},
+   "jawa-barat":{kedelai:13154,kacang_tanah:27114,kacang_hijau:3523,ubi_kayu:1349393,ubi_jalar:458605},
+   "jawa-tengah":{kedelai:70905,kacang_tanah:49651,kacang_hijau:57189,ubi_kayu:2183991,ubi_jalar:123210},
+   "di-yogyakarta":{kedelai:3587,kacang_tanah:44232,kacang_hijau:149,ubi_kayu:730469,ubi_jalar:1483},
+   "jawa-timur":{kedelai:66857,kacang_tanah:93181,kacang_hijau:28721,ubi_kayu:1560752,ubi_jalar:329760},
+   banten:{kedelai:1591,kacang_tanah:2149,kacang_hijau:581,ubi_kayu:47127,ubi_jalar:14147},
+   bali:{kedelai:1605,kacang_tanah:4101,kacang_hijau:47,ubi_kayu:31320,ubi_jalar:19738},
+   "nusa-tenggara-barat":{kedelai:10064,kacang_tanah:21256,kacang_hijau:7045,ubi_kayu:32854,ubi_jalar:13433},
+   "nusa-tenggara-timur":{kedelai:7127,kacang_tanah:5979,kacang_hijau:7816,ubi_kayu:371995,ubi_jalar:31895},
+   "kalimantan-barat":{kedelai:28,kacang_tanah:621,kacang_hijau:156,ubi_kayu:126166,ubi_jalar:17483},
+   "kalimantan-tengah":{kedelai:34,kacang_tanah:176,kacang_hijau:9,ubi_kayu:37262,ubi_jalar:3090},
+   "kalimantan-selatan":{kedelai:126,kacang_tanah:2340,kacang_hijau:80,ubi_kayu:35961,ubi_jalar:8091},
+   "kalimantan-timur":{kedelai:18,kacang_tanah:718,kacang_hijau:64,ubi_kayu:61322,ubi_jalar:10064},
+   "kalimantan-utara":{kedelai:0,kacang_tanah:49,kacang_hijau:4,ubi_kayu:41424,ubi_jalar:874},
+   "sulawesi-utara":{kedelai:8381,kacang_tanah:1942,kacang_hijau:198,ubi_kayu:38221,ubi_jalar:17199},
+   "sulawesi-tengah":{kedelai:6586,kacang_tanah:1759,kacang_hijau:155,ubi_kayu:21100,ubi_jalar:9364},
+   "sulawesi-selatan":{kedelai:3643,kacang_tanah:13677,kacang_hijau:4226,ubi_kayu:284249,ubi_jalar:55537},
+   "sulawesi-tenggara":{kedelai:585,kacang_tanah:2476,kacang_hijau:313,ubi_kayu:112451,ubi_jalar:13879},
+   gorontalo:{kedelai:5044,kacang_tanah:113,kacang_hijau:11,ubi_kayu:1516,ubi_jalar:390},
+   "sulawesi-barat":{kedelai:1110,kacang_tanah:324,kacang_hijau:310,ubi_kayu:23207,ubi_jalar:5410},
+   maluku:{kedelai:222,kacang_tanah:1463,kacang_hijau:386,ubi_kayu:84650,ubi_jalar:24956},
+   "maluku-utara":{kedelai:58,kacang_tanah:1203,kacang_hijau:333,ubi_kayu:61925,ubi_jalar:16759},
+   "papua-barat":{kedelai:10,kacang_tanah:12,kacang_hijau:null,ubi_kayu:5907,ubi_jalar:2451},
+   "papua-barat-daya":{kedelai:25,kacang_tanah:91,kacang_hijau:5,ubi_kayu:5432,ubi_jalar:2070},
+   papua:{kedelai:3,kacang_tanah:231,kacang_hijau:25,ubi_kayu:11034,ubi_jalar:3235},
+   "papua-selatan":{kedelai:5,kacang_tanah:351,kacang_hijau:41,ubi_kayu:8387,ubi_jalar:10049},
+   "papua-tengah":{kedelai:7,kacang_tanah:200,kacang_hijau:4,ubi_kayu:9426,ubi_jalar:10426},
+   "papua-pegunungan":{kedelai:null,kacang_tanah:null,kacang_hijau:null,ubi_kayu:101,ubi_jalar:84}
+  },
+  sourceStatus:"official_2024_provincial_annual_production",
+  runtimeUse:"reference_only_not_daily_market_supply",
+  runtimePriceApplied:false,
+  sourceArithmeticNote:"Province sums differ from published national totals by -1 tonne soybean, +1 tonne peanut and -2 tonnes cassava. Preserve both source values; do not adjust provincial observations to force reconciliation.",
+  provinceBoundaryNote:"All 38 current provinces are listed in these tables; new Papua provinces have their own rows. Null is source-unavailable, while numeric zero is preserved as a reported zero."
+ },
  utpCropBenchmarks2024:{
   publisher:"Badan Pusat Statistik",
   title:"Hasil Survei Ekonomi Pertanian (SEP) 2024 — Nilai dan Biaya Produksi Beberapa Komoditas Utama pada Subsektor Tanaman Pangan, Hortikultura, dan Perkebunan",
