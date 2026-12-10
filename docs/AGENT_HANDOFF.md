@@ -1,3 +1,39 @@
+# LATEST UPDATE — 38-PROVINCE SECONDARY-CROP PRODUCTION EVIDENCE ADDED TO EXISTING CROSSWALK — 2026-12-10
+
+**Branch:** `feat/production-tier-taxonomy`  
+**HEAD before this handoff update:** `2da31bff5fda77c32ce7be1fb4d2ef066b30799e`  
+**Latest code/test commit:** `eb79a7bbf7d8e8c602e41097f8b11149522fb75b`  
+**CI:** GitHub Actions run `48553416917` — SUCCESS.
+
+## Regional supply data populated
+
+The existing `REAL_ECONOMIC_DATA.secondaryCropProduction2024` now contains official 2024 production output for five existing runtime commodities, sourced from Kementan/BPS *Statistik Pertanian 2025*, tables 2.1.5–2.1.9 (printed pages 113–117). Unit is tonnes/year; all 38 current provinces have a row; the crosswalk exposes the data as `regionalSupplyEvidence` with `runtimeUse:"reference_only_not_daily_market_supply"`.
+
+| Runtime commodity | Table | Numeric province observations | Published national total (tonnes) |
+|---|---:|---:|---:|
+| `kedelai` | 2.1.5 | 33/38 | 230,209 |
+| `kacang_tanah` | 2.1.6 | 36/38 | 291,739 |
+| `kacang_hijau` | 2.1.7 | 34/38 | 113,149 |
+| `ubi_kayu` | 2.1.8 | 37/38 | 16,706,443 |
+| `ubi_jalar` | 2.1.9 | 37/38 | 1,489,596 |
+
+There are **177 direct numeric provincial observations** and 13 source-null cells. Numeric zero is preserved separately from null. Province-sum reconciliation gaps are retained: soybean -1 tonne, peanut +1 tonne, mungbean 0, cassava -2 tonnes, sweet potato 0. No province values are adjusted to force national totals.
+
+## Product-form and runtime boundaries
+
+- Soybean source note explicitly identifies dry shelled seed.
+- Cassava and sweet potato source notes explicitly identify fresh roots.
+- Peanut and mungbean table quality notes repeat the soybean dry-seed note; their product-quality alignment is unresolved and marked `butuh_riset_lanjutan`.
+- Annual output is not daily marketable supply, stock, or inventory. Do not convert tonnes/year into daily stock without a separate validated flow/seasonality model.
+- These observations help explain regional supply differences but do not prove the causal share of price differences. Price, production, quality, demand, input costs and logistics remain separate evidence layers.
+
+## Tests and CI
+
+CI run `48553416917` completed SUCCESS for `eb79a7bbf7d8e8c602e41097f8b11149522fb75b`. It passed all standalone Node regression tests, benchmark guards, Playwright/Chromium setup, browser smoke and E2E. New tests validate 38 province rows, source null/zero semantics, national totals, province-sum audit gaps, product-form gates and five crosswalk supply series.
+
+No new engine, commodity ID, recipe, game price, game bound, physical inventory conversion, or es-kelapa owner parameter was created or changed.
+
+---
 # LATEST UPDATE — BPS SEP 2024 UTP CROP COST/YIELD DATA POPULATED IN EXISTING CROSSWALK — 2026-12-10
 
 **Branch:** `feat/production-tier-taxonomy`  
