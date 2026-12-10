@@ -339,3 +339,32 @@ test("crosswalk attaches existing regional logistics and agricultural input-cost
   assert.ok(api.snapshot.regionalFuelProvinceRecordCount>0);
   assert.ok(api.snapshot.officialTollSegmentEvidenceCount>0);
 });
+
+test("protected es-kelapa benchmark is exposed as owner data, not a research translation input",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const row=api.snapshot.rows.find(item=>item.commodityId==="kelapa");
+  const owner=row.ownerBenchmark;
+  assert.ok(owner);
+  assert.equal(owner.protectedFromResearchTranslation,true);
+  assert.equal(owner.wholeCoconutRetailPrice,13000);
+  assert.equal(owner.farmerPurchasePrice,3500);
+  assert.equal(owner.harvestLaborPerCoconut,500);
+  assert.equal(owner.esKelapaPricePerGlass,5000);
+  assert.equal(owner.glassesPerCoconut,4);
+  assert.equal(owner.ice.price,20000);
+  assert.equal(owner.ice.portions,40);
+  assert.equal(owner.syrup.price,20000);
+  assert.equal(owner.syrup.portions,50);
+  assert.equal(owner.cupPack.price,15000);
+  assert.equal(owner.cupPack.pieces,50);
+  assert.equal(owner.refrigerator.price,2000000);
+  assert.equal(owner.refrigerator.capacity,200);
+  assert.equal(owner.ownerExample.inventoryQuantity,200);
+  assert.equal(owner.ownerExample.inventoryValue,700000);
+  assert.equal(owner.ownerExample.separateHarvestLaborTotal,50000);
+  assert.equal(owner.ownerExample.reconciliationStatus,"not_reconciled_with_500_IDR_per_coconut_times_200_quantity");
+  assert.equal(owner.noCoconutMilkInOwnerReference,true);
+  assert.equal(owner.ownerRealBusinessDoesNotSellThroughTengkulak,true);
+  assert.deepEqual(row.ownerBenchmark.costSeparation,["coconut inventory","harvest labor","ice","syrup","cups","water"]);
+  assert.equal(row.translatedGameBandPreview,null);
+});
