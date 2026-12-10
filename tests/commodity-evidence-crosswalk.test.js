@@ -403,7 +403,7 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(preview.regionalPrices.length,33);
   const aceh=preview.regionalPrices.find(row=>row.region==="aceh");
   assert.equal(aceh.researchPrice,4938);
-  assert.equal(aceh.translatedGameInitialPrice,Math.round(maize.basePrice*(4938/5909)));
+  assert.equal(aceh.translatedGameInitialPrice,Math.round(maize.gameAnchorPrice*(4938/5909)));
   assert.equal(preview.empiricalValuesCopiedAsGamePrice,false);
   const shallot=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah");
   assert.equal(shallot.kementanRegionalPriceEvidence.sourceTable,"2.8");
