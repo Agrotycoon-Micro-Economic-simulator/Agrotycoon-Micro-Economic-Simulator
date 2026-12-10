@@ -107,7 +107,7 @@
       const value=Array.isArray(row)?row[index]:null;
       if(typeof value==="number"&&value>0){
         records.push(Object.freeze({region,value,unit:"Rp/kg",period:"2025",
-          marketStage:commodityId==="jagung"?"producer":"consumer",
+          marketStage:commodityId==="jagung"?"producer":"consumer",qualityStatus:"verified",
           nationalReference:nationalValue,regionalFactor:value/nationalValue,
           observedDifferencePct:(value/nationalValue-1)*100,
           evidenceStatus:"official_regional_observation",
@@ -124,6 +124,75 @@
       driverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
       gameTranslationStatus:"research_factor_available_game_price_translation_not_yet_approved"});
   }
+  // Build a non-runtime translation preview with the existing translator. The current
+  // basePrice is treated only as a legacy game anchor until its approval is recorded.
+  function buildGameTranslationPreview(regionalEvidence,item,translator){
+    if(!regionalEvidence||!item||!translator||
+       typeof translator.translateResearchToGamePrice!=="function"||
+       typeof translator.regionalFactor!=="function")return null;
+    const observations=regionalEvidence.records||[];
+    if(!observations.length||!(typeof regionalEvidence.nationalReference==="number"&&regionalEvidence.nationalReference>0))return null;
+    const anchor=Number(item.basePrice);
+    if(!(Number.isFinite(anchor)&&anchor>0))return null;
+    const factors=observations.map(row=>row.regionalFactor).filter(value=>Number.isFinite(value)&&value>0);
+    if(!factors.length)return null;
+    const minFactor=Math.min(...factors),maxFactor=Math.max(...factors);
+    const empirical={
+      ok:true,status:"empirical_observed_range",commodityId:regionalEvidence.commodityId,
+      floor:Math.min(...observations.map(row=>row.value)),
+      ceiling:Math.max(...observations.map(row=>row.value)),
+      unit:regionalEvidence.unit,marketStage:regionalEvidence.marketStage,
+      geography:"Indonesia — exact provincial observations in source table",
+      period:regionalEvidence.period,observationCount:observations.length,
+      sourceIds:regionalEvidence.source?[regionalEvidence.source]:[]
+    };
+    const band=translator.translateResearchToGamePrice(empirical,{
+      gameAnchorPrice:anchor,regionalFactor:1,qualityFactor:1,logisticsFactor:1,marketFactor:1,
+      initialLowFactor:minFactor,initialHighFactor:maxFactor
+    });
+    const nationalObservation={
+      commodityId:regionalEvidence.commodityId,unit:regionalEvidence.unit,
+      marketStage:regionalEvidence.marketStage,period:regionalEvidence.period,
+      value:regionalEvidence.nationalReference,qualityStatus:"verified"
+    };
+    const regionalPrices=observations.map(row=>{
+      const regionalObservation={
+        commodityId:regionalEvidence.commodityId,unit:regionalEvidence.unit,
+        marketStage:regionalEvidence.marketStage,period:regionalEvidence.period,
+        value:row.value,qualityStatus:row.qualityStatus
+      };
+      const regionalFactor=translator.regionalFactor(regionalObservation,nationalObservation);
+      const translated=translator.translateResearchToGamePrice({
+        ...empirical,floor:row.value,ceiling:row.value,observationCount:1
+      },{
+        gameAnchorPrice:anchor,regionalFactor,qualityFactor:1,logisticsFactor:1,marketFactor:1,
+        initialLowFactor:1,initialHighFactor:1
+      });
+      return Object.freeze({
+        region:row.region,researchPrice:row.value,unit:row.unit,period:row.period,
+        marketStage:row.marketStage,regionalFactor,
+        translatedGameInitialPrice:translated.initialPrice,
+        sourceStatus:row.evidenceStatus,
+        causalAttributionStatus:row.causalAttributionStatus
+      });
+    });
+    return Object.freeze({
+      status:"translated_preview_pending_game_anchor_approval",
+      runtimePriceApplied:false,
+      gameAnchorStatus:"legacy_game_anchor_requires_independent_review",
+      gameAnchorPrice:band.gameAnchorPrice,initialGamePrice:band.initialPrice,
+      gameFloor:band.floor,gameCeiling:band.ceiling,unit:regionalEvidence.unit,
+      marketStage:regionalEvidence.marketStage,period:regionalEvidence.period,
+      empiricalRange:Object.freeze({floor:empirical.floor,ceiling:empirical.ceiling,unit:empirical.unit,
+        observationCount:empirical.observationCount,sourceIds:Object.freeze(empirical.sourceIds.slice())}),
+      regionalFactorRange:Object.freeze({min:minFactor,max:maxFactor}),
+      regionalPrices:Object.freeze(regionalPrices),
+      translation:band.translation,
+      boundsMethod:"game_anchor_scaled_by_observed_regional_min_max_ratio",
+      empiricalValuesCopiedAsGamePrice:false,
+      causalAttributionStatus:"regional_price_difference_is_observed_combined_outcome"
+    });
+  }
   const defaultEvidence=Object.freeze({status:"butuh_riset_lanjutan",sourceKeys:[],unit:null,marketStage:null,period:null,note:"Belum ada observasi empiris yang lolos kontrak komoditas, satuan, tahap pasar, wilayah dan periode untuk item ini."});
   function buildCrosswalk(catalog){
     if(!Array.isArray(catalog)) throw new TypeError("Commodity catalog must be an array.");
@@ -134,6 +203,8 @@
       const evidence=evidenceByCommodity[item.id]||defaultEvidence;
       const research=researchMap[item.id]||Object.freeze({keys:[],types:[],price:"no_research_mapping"});
       const regionalPriceEvidence=buildRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const translationEngine=root.AgroEconomicPriceTranslation||null;
+      const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
       const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
         ?economicsRegistry[research.economicsKey].sourceEvidence||null:null;
@@ -167,6 +238,7 @@
         priceEvidenceStages:Object.freeze((research.stage||[]).slice()),
         commodityEconomicsEvidence:economicsEvidence?Object.freeze(Object.assign({},economicsEvidence)):null,
         regionalPriceEvidence,
+        translatedGameBandPreview,
         regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
         regionalPriceTranslationStatus:regionalPriceEvidence?regionalPriceEvidence.gameTranslationStatus:"no_comparable_regional_price_series",
         regionalPriceDrivers:Object.freeze(REGIONAL_PRICE_DRIVER_CANDIDATES.slice()),
@@ -199,7 +271,7 @@
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildGameTranslationPreview,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
