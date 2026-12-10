@@ -236,6 +236,17 @@
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
       const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
         ?economicsRegistry[research.economicsKey].sourceEvidence||null:null;
+      const marketReferenceApi=root.AgroMarketReferences||null;
+      const marketStageEvidence=marketReferenceApi&&typeof marketReferenceApi.getObservations==="function"
+        ?marketReferenceApi.getObservations(item.id):[];
+      const marketStageEvidenceSummary=Object.freeze({
+        count:marketStageEvidence.length,
+        ownerVerifiedCount:marketStageEvidence.filter(row=>row.evidenceStatus==="owner_verified_field_price").length,
+        officialObservationCount:marketStageEvidence.filter(row=>row.evidenceStatus==="official_observation"||row.evidenceStatus==="official_historical_observation"||row.evidenceStatus==="official_reference").length,
+        gameParameterCount:marketStageEvidence.filter(row=>row.evidenceStatus==="game_parameter").length,
+        derivedFallbackCount:marketStageEvidence.filter(row=>row.evidenceStatus==="derived_regional_fallback").length,
+        missingStageCount:marketStageEvidence.filter(row=>row.evidenceStatus==="missing"||row.value===null).length
+      });
       const sourceKeys=Array.from(new Set(evidence.sourceKeys.concat(research.keys||[])));
       const sourceKeyIntegrity=sourceKeys.every(key=>Object.prototype.hasOwnProperty.call(root.REAL_ECONOMIC_DATA||{},key));
       const hasPriceReference=!!research.price&&!research.price.startsWith("no_comparable")&&research.price!=="no_research_mapping";
@@ -268,6 +279,9 @@
         priceEvidenceStatus:research.price||"no_research_mapping",
         priceEvidenceStages:Object.freeze((research.stage||[]).slice()),
         commodityEconomicsEvidence:economicsEvidence?Object.freeze(Object.assign({},economicsEvidence)):null,
+        marketStageEvidence:Object.freeze(marketStageEvidence.map(row=>Object.freeze(Object.assign({},row)))),
+        marketStageEvidenceSummary,
+        protectedOwnerBenchmark:item.id==="kelapa",
         regionalPriceEvidence,
         translatedGameBandPreview,
         regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
@@ -291,6 +305,9 @@
       sourceKeyIntegrityFailureCount:rows.filter(x=>!x.sourceKeyIntegrity).length,
       regionalPriceEvidenceCommodityCount:rows.filter(x=>x.regionalPriceEvidence).length,
       regionalPriceObservationCount:rows.reduce((sum,x)=>sum+x.regionalPriceFactorCount,0),
+      marketStageEvidenceCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.count,0),
+      ownerVerifiedPriceEvidenceCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.ownerVerifiedCount,0),
+      marketStageOfficialObservationCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.officialObservationCount,0),
       priceEvidenceCount:rows.filter(x=>x.priceEvidenceStatus!=="no_comparable_price_observation"&&x.priceEvidenceStatus!=="no_comparable_species_specific_price_or_output"&&x.priceEvidenceStatus!=="no_research_mapping").length,
       evidenceAvailableCount:rows.filter(x=>x.empiricalEvidenceStatus==="empirical_reference_available").length,
       partialEvidenceCount:rows.filter(x=>x.empiricalEvidenceStatus==="partial_empirical_reference").length,
