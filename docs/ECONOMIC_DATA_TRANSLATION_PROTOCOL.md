@@ -302,10 +302,19 @@ The runtime dataset `REAL_ECONOMIC_DATA.kementanProducerPrices2024` preserves fi
 | Bayam | 2.10 | 7,682 | 37/37 | 0 |
 | Cabai merah | 2.12 | 38,943 | 36/37 | 1 |
 | Cabai rawit | 2.13 | 45,698 | 37/37 | 0 |
+| Kacang panjang | 2.14 | 7,857 | 37/37 | 0 |
+| Kangkung | 2.15 | 6,578 | 36/37 | 1 |
+| Kentang | 2.16 | 16,790 | 31/37 | 6 |
+| Mentimun | 2.17 | 6,411 | 36/37 | 1 |
+| Kubis | 2.18 | 10,372 | 32/37 | 5 |
+| Terong panjang | 2.19 | 7,701 | 37/37 | 0 |
+| Tomat sayur | 2.20 | 11,955 | 37/37 | 0 |
+| Wortel | 2.21 | 13,071 | 27/37 | 10 |
+| Jeruk | 2.22 | 11,802 | 37/37 | 0 |
 
-The table coverage is 37 provinces and excludes DKI Jakarta. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them.
+The table coverage is 37 provinces and excludes DKI Jakarta. The 15 matrices currently contain 511 non-null 2024 provincial observations; all 2020–2024 annual history is retained. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them. Table 2.19 is specifically long eggplant; it is stored for research but its translated preview is blocked because the runtime catalog ID is generic terong.
 
-For each of the six commodities, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**:
+For 14 of the 15 commodities, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**. Terong panjang is retained as evidence but translation is blocked pending product-form alignment:
 - provincial factor = province's 2024 annual producer price / national 2024 annual producer price;
 - translated provincial game preview = existing game `basePrice` × provincial factor;
 - translated game floor/ceiling = existing game anchor × observed minimum/maximum provincial factor;
@@ -314,4 +323,4 @@ For each of the six commodities, the existing `economic_price_translation.js` no
 
 These producer-stage previews are distinct from Bapanas 2025 consumer-price observations. Where both exist (shallot, garlic, red chili, bird's-eye chili), they must not be collapsed into one price. For corn, the 2024 Kementan producer series and 2025 Bapanas JPK producer quote remain separate period/product-form observations; moisture comparability is not assumed.
 
-The 2024 matrix demonstrates real regional variation but does not identify the causal contribution of production, demand, quality, freight or market structure. The source PDF contains additional producer-price tables; the next expansion should extract other runtime-matching commodities from the same publication, preserving all nulls and product forms.
+The 2024 matrices demonstrate real regional variation but do not identify the causal contribution of production, demand, quality, freight or market structure. The source PDF contains additional producer-price tables; the next expansion should extract other runtime-matching commodities from the same publication, preserving all nulls and product forms.
