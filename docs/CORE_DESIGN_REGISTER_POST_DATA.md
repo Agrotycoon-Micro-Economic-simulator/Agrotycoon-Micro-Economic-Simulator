@@ -328,3 +328,16 @@ The owner es-kelapa benchmark is immutable and tested. The stated 200-coconut in
 GitHub Actions run 48522659139 completed SUCCESS for test commit `3c6f8b626475726f2d6bb68a0c7b0856347821f3`, including all Node regression suites, benchmark guards, browser smoke and E2E. Latest handoff is in `docs/AGENT_HANDOFF.md`; canonical instructions are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`.
 
 Remaining: extract numeric tables from BPS 2025 publications, expand regional price coverage beyond six Bapanas columns, quantify regional drivers, and complete recipes/HPP/yields/losses/storage/logistics using existing modules only. No gameplay/UI design backlog until economic data maturity.
+
+
+## 2026-12-10 — Kementan full provincial producer-price matrix expanded to 15 commodities
+
+The existing `REAL_ECONOMIC_DATA.kementanProducerPrices2024` now preserves five-year provincial/national annual series (2020–2024) for 15 runtime commodities: jagung, bawang merah, bawang putih, bayam, cabai merah, cabai rawit, kacang panjang, kangkung, kentang, mentimun, kubis, terong panjang, tomat sayur, wortel and jeruk.
+
+For 2024, this is 511 non-null provincial observations across the 37-province table coverage (DKI Jakarta excluded). Null cells remain null. The existing translator generates 14 producer-stage relative-price previews; long-eggplant evidence is blocked from translation because the runtime terong catalog form is generic. Every preview is separate from live market price and retains pending game-anchor/market-stage approval.
+
+The 2025 Bapanas regional price series remain separate, preserving consumer and producer stages. Existing BPS 2024 extreme-price references remain as separate source evidence; they are not substituted for full provincial matrices.
+
+CI run 48524712372 completed SUCCESS for test commit `9ae9834e6324ec7d2c29e43dfbb35367ab20e49e`, including Node regression, all standalone tests, browser smoke and E2E. The handoff and canonical protocol were updated after implementation.
+
+Remaining source tables in the same Kementan publication include fruit, plantation, livestock and egg commodities (tables 2.23–2.45). Extract only rows matching actual runtime IDs and preserve product-form mismatches. Numeric 2025 BPS producer-price tables remain the next latest-source extraction priority.
