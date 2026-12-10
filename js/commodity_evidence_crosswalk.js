@@ -134,6 +134,94 @@
       driverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
       gameTranslationStatus:"research_factor_available_game_price_translation_not_yet_approved"});
   }
+  // Attach regional production/population observations already curated in REAL_ECONOMIC_DATA.
+  // Annual output and standing population are not daily market stock or demand.
+  function buildRegionalSupplyEvidence(data,commodityId){
+    const series=[];
+    const add=(key,measure,unit,productForm,records,extractor,period,status,runtimeUse)=>{
+      if(!records||typeof records!=="object")return;
+      const rows=[],missingRegions=[];
+      Object.keys(records).forEach(region=>{
+        const raw=extractor(records[region],region);
+        if(raw===null||raw===undefined||!Number.isFinite(Number(raw))){
+          missingRegions.push(region);
+          return;
+        }
+        rows.push(Object.freeze({region,value:Number(raw)}));
+      });
+      if(rows.length)series.push(Object.freeze({sourceKey:key,measure,unit,productForm,period,status,
+        records:Object.freeze(rows),observationCount:rows.length,missingRegions:Object.freeze(missingRegions),
+        runtimeUse:runtimeUse||"reference_only_not_daily_market_supply"}));
+    };
+    if(commodityId==="padi"){
+      const d=data.paddyProvincialProduction2025;
+      if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
+        d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
+    }
+    if(commodityId==="jagung"){
+      const d=data.maizeProvincialProduction2025Provisional;
+      if(d)add("maizeProvincialProduction2025Provisional","annual_production","tonne JPK-KA14/year",d.product,
+        d.records,row=>row,d.referenceYear,d.status,d.runtimeUse);
+    }
+    const horticulture=data.horticultureNationalProduction2025;
+    if(horticulture&&horticulture.provincialRecords){
+      const records={};
+      Object.keys(horticulture.provincialRecords).forEach(region=>{
+        const value=horticulture.provincialRecords[region]&&horticulture.provincialRecords[region][commodityId];
+        if(value!==undefined)records[region]=value;
+      });
+      add("horticultureNationalProduction2025","annual_production","quintal/year",
+        (horticulture.records&&horticulture.records[commodityId]&&horticulture.records[commodityId].sourceCommodity)||commodityId,
+        records,row=>row,horticulture.referenceYear,horticulture.status,
+        "partial_provincial_rows_only_not_national_or_daily_supply");
+    }
+    const plantation=data.plantationProduction2024Partial;
+    if(plantation&&plantation.commodityMap&&plantation.commodityMap[commodityId]){
+      add("plantationProduction2024Partial","annual_production","thousand_tonne/year",
+        plantation.commodityMap[commodityId],plantation.records,row=>row&&row[commodityId],
+        plantation.referenceYear,plantation.status,plantation.runtimeUse);
+    }
+    const livestock=data.livestockProduction2025;
+    if(livestock&&livestock.products&&livestock.records){
+      Object.keys(livestock.products).forEach(productKey=>{
+        const product=livestock.products[productKey];
+        if(product.catalogSpeciesId!==commodityId)return;
+        add("livestockProduction2025:"+productKey,"annual_product_output",product.unit,
+          product.product+" ["+product.productForm+"]",livestock.records,
+          row=>row&&row[productKey],livestock.referenceYear,livestock.status,livestock.runtimeUse);
+      });
+    }
+    const livestockPopulation=data.livestockPopulation2024;
+    if(livestockPopulation&&livestockPopulation.catalogMapping&&
+       Object.values(livestockPopulation.catalogMapping).includes(commodityId)){
+      const speciesKeys=Object.keys(livestockPopulation.species);
+      const index=speciesKeys.findIndex(key=>livestockPopulation.catalogMapping[key]===commodityId);
+      add("livestockPopulation2024","standing_population","head",
+        livestockPopulation.species[speciesKeys[index]],livestockPopulation.records,
+        row=>Array.isArray(row)?row[index]:null,livestockPopulation.referenceYear,
+        livestockPopulation.status,livestockPopulation.runtimeUse);
+    }
+    const poultry=data.poultryPopulation2025;
+    if(poultry&&poultry.catalogMapping&&Object.values(poultry.catalogMapping).includes(commodityId)){
+      const speciesKeys=Object.keys(poultry.species);
+      const index=speciesKeys.findIndex(key=>poultry.catalogMapping[key]===commodityId);
+      add("poultryPopulation2025","standing_population","head",
+        poultry.species[speciesKeys[index]],poultry.records,
+        row=>Array.isArray(row)?row[index]:null,poultry.referenceYear,
+        poultry.status,poultry.runtimeUse);
+    }
+    const aquaculture=data.aquacultureProvincialProduction2024Bps;
+    if(aquaculture&&aquaculture.catalogMapping&&aquaculture.catalogMapping[commodityId]){
+      const speciesKeys=Object.keys(aquaculture.species);
+      const sourceSpecies=speciesKeys.find(key=>aquaculture.catalogMapping[key]===commodityId);
+      const index=speciesKeys.indexOf(sourceSpecies);
+      add("aquacultureProvincialProduction2024Bps","annual_aquaculture_output","tonne/year",
+        aquaculture.species[sourceSpecies],aquaculture.records,
+        row=>Array.isArray(row)?row[index]:null,aquaculture.referenceYear,
+        aquaculture.status,aquaculture.runtimeUse);
+    }
+    return Object.freeze(series);
+  }
   // Build a non-runtime translation preview with the existing translator. The current
   // basePrice is treated only as a legacy game anchor until its approval is recorded.
   function buildGameTranslationPreview(regionalEvidence,item,translator){
@@ -231,6 +319,7 @@
       const evidence=evidenceByCommodity[item.id]||defaultEvidence;
       const research=researchMap[item.id]||Object.freeze({keys:[],types:[],price:"no_research_mapping"});
       const regionalPriceEvidence=buildRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
       const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
@@ -283,6 +372,7 @@
         marketStageEvidenceSummary,
         protectedOwnerBenchmark:item.id==="kelapa",
         regionalPriceEvidence,
+        regionalSupplyEvidence,
         translatedGameBandPreview,
         regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
         regionalPriceTranslationStatus:regionalPriceEvidence?regionalPriceEvidence.gameTranslationStatus:"no_comparable_regional_price_series",
@@ -305,6 +395,9 @@
       sourceKeyIntegrityFailureCount:rows.filter(x=>!x.sourceKeyIntegrity).length,
       regionalPriceEvidenceCommodityCount:rows.filter(x=>x.regionalPriceEvidence).length,
       regionalPriceObservationCount:rows.reduce((sum,x)=>sum+x.regionalPriceFactorCount,0),
+      regionalSupplyCommodityCount:rows.filter(x=>x.regionalSupplyEvidence.length>0).length,
+      regionalSupplySeriesCount:rows.reduce((sum,x)=>sum+x.regionalSupplyEvidence.length,0),
+      regionalSupplyObservationCount:rows.reduce((sum,x)=>sum+x.regionalSupplyEvidence.reduce((n,s)=>n+s.observationCount,0),0),
       marketStageEvidenceCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.count,0),
       ownerVerifiedPriceEvidenceCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.ownerVerifiedCount,0),
       marketStageOfficialObservationCount:rows.reduce((sum,x)=>sum+x.marketStageEvidenceSummary.officialObservationCount,0),
@@ -319,7 +412,7 @@
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildGameTranslationPreview,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildRegionalSupplyEvidence,buildGameTranslationPreview,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
