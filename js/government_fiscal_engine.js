@@ -19,14 +19,14 @@
   }
 
   const EXTRA_ACCOUNTS=Object.freeze([
-    {code:"1210",name:"Persediaan Barang Impor Pemerintah",type:"asset",statement:"balance"},
-    {code:"1520",name:"Aset Infrastruktur Publik",type:"asset",statement:"balance"},
+    {code:"1230",name:"Persediaan Cadangan Pangan Pemerintah",type:"asset",statement:"balance"},
+    {code:"1240",name:"Persediaan Barang Impor Pemerintah",type:"asset",statement:"balance"},\n    {code:"1510",name:"Aset Infrastruktur Publik",type:"asset",statement:"balance"},
     {code:"2300",name:"Utang Bunga Pemerintah",type:"liability",statement:"balance"},
     {code:"3300",name:"Dana Awal Pemerintah",type:"equity",statement:"balance"},
-    {code:"4010",name:"Penerimaan Pajak",type:"revenue",statement:"income"},
-    {code:"4020",name:"Penerimaan Bea dan Tarif",type:"revenue",statement:"income"},
-    {code:"4030",name:"Penerimaan Negara Bukan Pajak",type:"revenue",statement:"income"},
-    {code:"4040",name:"Pengembalian Pajak",type:"revenue",contra:true,statement:"income"},
+    {code:"1110",name:"Piutang Pajak Pemerintah",type:"asset",statement:"balance"},\n    {code:"4020",name:"Penerimaan Pajak",type:"revenue",statement:"income"},
+    {code:"4030",name:"Penerimaan Bea dan Tarif",type:"revenue",statement:"income"},
+    {code:"4040",name:"Penerimaan Negara Bukan Pajak",type:"revenue",statement:"income"},
+    {code:"4050",name:"Pengembalian Pajak",type:"revenue",contra:true,statement:"income"},
     {code:"5100",name:"Beban Subsidi",type:"expense",statement:"income"},
     {code:"5200",name:"Beban Transfer Pemerintah",type:"expense",statement:"income"},
     {code:"5300",name:"Kerugian Persediaan Cadangan",type:"expense",statement:"income"},
@@ -35,15 +35,15 @@
 
   const POSTINGS=Object.freeze({
     opening_treasury:[["1000","debit"],["3300","credit"]],
-    tax_assessed:[["1100","debit"],["4010","credit"]],
-    tax_collected:[["1000","debit"],["1100","credit"]],
-    tariff_collected:[["1000","debit"],["4020","credit"]],
+    tax_assessed:[["1110","debit"],["4020","credit"]],
+    tax_collected:[["1000","debit"],["1110","credit"]],
+    tariff_collected:[["1000","debit"],["4040","credit"]],
     non_tax_revenue:[["1000","debit"],["4030","credit"]],
-    tax_refunded:[["4040","debit"],["1000","credit"]],
+    tax_refunded:[["4050","debit"],["1000","credit"]],
     subsidy_paid:[["5100","debit"],["1000","credit"]],
-    procurement_paid:[["1200","debit"],["1000","credit"]],
-    import_paid:[["1210","debit"],["1000","credit"]],
-    infrastructure_acquired:[["1520","debit"],["1000","credit"]],
+    procurement_paid:[["1230","debit"],["1000","credit"]],
+    import_paid:[["1240","debit"],["1000","credit"]],
+    infrastructure_acquired:[["1510","debit"],["1000","credit"]],
     infrastructure_expense_paid:[["5400","debit"],["1000","credit"]],
     transfer_paid:[["5200","debit"],["1000","credit"]],
     interest_accrued:[["7000","debit"],["2300","credit"]],
@@ -51,7 +51,7 @@
     interest_settled:[["2300","debit"],["1000","credit"]],
     debt_issued:[["1000","debit"],["2100","credit"]],
     debt_principal_repaid:[["2100","debit"],["1000","credit"]],
-    inventory_loss:[["5300","debit"],["1200","credit"]]
+    inventory_loss:[["5300","debit"],["1230","credit"]]
   });
 
   const CASH_OUT=new Set([
@@ -152,7 +152,7 @@
       if(eventType==="interest_settled"&&amount>this.ledger.accountBalance("2300")){
         throw new FiscalError("INTEREST_PAYABLE_EXCEEDED","Interest settlement exceeds accrued interest payable.");
       }
-      if(eventType==="inventory_loss"&&amount>this.ledger.accountBalance("1200")){
+      if(eventType==="inventory_loss"&&amount>this.ledger.accountBalance("1230")){
         throw new FiscalError("RESERVE_LOSS_EXCEEDED","Inventory loss exceeds government reserve inventory.");
       }
 
@@ -205,13 +205,13 @@
       return {
         currency:this.ledger.currency,
         treasury:this.ledger.accountBalance("1000"),
-        taxReceivable:this.ledger.accountBalance("1100"),
+        taxReceivable:this.ledger.accountBalance("1110"),
         foodReserveInventory:this.ledger.accountBalance("1200"),
-        importedInventory:this.ledger.accountBalance("1210"),
-        infrastructureAssets:this.ledger.accountBalance("1520"),
+        importedInventory:this.ledger.accountBalance("1240"),
+        infrastructureAssets:this.ledger.accountBalance("1510"),
         governmentDebt:this.ledger.accountBalance("2100"),
         interestPayable:this.ledger.accountBalance("2300"),
-        taxRevenue:this.ledger.accountBalance("4010"),
+        taxRevenue:this.ledger.accountBalance("4040"),
         tariffRevenue:this.ledger.accountBalance("4020"),
         nonTaxRevenue:this.ledger.accountBalance("4030"),
         subsidyExpense:this.ledger.accountBalance("5100"),
