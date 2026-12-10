@@ -232,6 +232,28 @@ const AGRONOMY_PRODUCTION_UNIT_REGISTRY=Object.freeze({
   status:"production_measurement_unit_verified_transaction_unit_unverified"
  })
 });
+// Candidate units from non-market administrative records are retained for audit only.
+// They must never populate MARKET_UNIT_REGISTRY or authorize producer/inventory conversion.
+const UNIT_EVIDENCE_REVIEW_REGISTRY=Object.freeze({
+ stroberi:Object.freeze({
+  candidateUnit:"kg",
+  productForm:"buah stroberi segar; ukuran pengadaan tercantum 1 kg",
+  evidenceRole:"government_procurement_standard_price_unit",
+  source:"Peraturan Gubernur 10 Tahun 2025, Standar Harga Satuan Pemerintah Daerah, entri Buah Stroberi ukuran 1 Kg",
+  url:"https://peraturan.bpk.go.id/Download/398896/PERGUB%2010%20TAHUN%202025%20-%20Standar%20Harga%20Satuan%20Pemerintah%20Daerah.pdf",
+  transactionEvidenceStatus:"not_verified_administrative_unit_only",
+  priceUseStatus:"excluded_from_producer_market_price"
+ }),
+ kapas:Object.freeze({
+  candidateUnit:"kg",
+  productForms:Object.freeze(["kapas", "kapas berbiji", "serat kapas"]),
+  evidenceRole:"administrative_non_tax_state_revenue_tariff_unit",
+  source:"PP Nomor 35 Tahun 2016, lampiran jenis PNBP kelompok tanaman perkebunan; tarif administrasi membedakan kapas, kapas berbiji, dan serat kapas per kilogram",
+  url:"https://perizinan.pertanian.go.id/portal-simpel/public/webfile/panduan/Pendaftaran%20Pestisida/Biaya%20Pendaftaran%20Pestisida%20PP%20Nomor%2035%20Tahun%202016.pdf",
+  transactionEvidenceStatus:"not_verified_administrative_unit_only",
+  priceUseStatus:"excluded_from_producer_market_price"
+ })
+});
 const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.map(c=>{
  const ref=MARKET_UNIT_REGISTRY[c.id]||null;
  return [c.id,Object.freeze({
@@ -261,6 +283,7 @@ function auditQuantityContractCoverage(){
  const nonMassTransactionUnitIds=sourceUnitReferenceIds.filter(id=>QUANTITY_CONTRACT_REGISTRY[id].sourceUnitNormalizationStatus==="blocked_non_mass_unit_requires_item_weight");
  const physicalInventoryConversionEnabledIds=ids.filter(id=>canConvertQuantity(id));
  const agronomyProductionUnitReferenceIds=Object.keys(AGRONOMY_PRODUCTION_UNIT_REGISTRY).filter(id=>ids.includes(id));
+ const nonMarketUnitEvidenceReviewIds=Object.keys(UNIT_EVIDENCE_REVIEW_REGISTRY).filter(id=>ids.includes(id));
  return {
   catalogCount:ids.length,
   quantityContractCount:Object.keys(QUANTITY_CONTRACT_REGISTRY).length,
@@ -276,6 +299,8 @@ function auditQuantityContractCoverage(){
   physicalInventoryConversionBlockedCount:ids.length-physicalInventoryConversionEnabledIds.length,
   agronomyProductionUnitReferenceCount:agronomyProductionUnitReferenceIds.length,
   agronomyProductionUnitReferenceIds,
+  nonMarketUnitEvidenceReviewCount:nonMarketUnitEvidenceReviewIds.length,
+  nonMarketUnitEvidenceReviewIds,
   legacyQuantityScaleStatus:"unconverted_legacy_simulation_index",
   physicalConversionStatus:"blocked_until_commodity_specific_factor_and_test_are_verified"
  };
@@ -304,7 +329,7 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
  if(pricePerTransactionUnit===null||pricePerTransactionUnit===undefined||pricePerTransactionUnit===""||!Number.isFinite(price)||price<0)return {ok:false,reason:"invalid_price",commodityId:String(commodityId)};
  return {ok:true,commodityId:String(commodityId),inputPrice:price,inputUnit:unit.transactionUnit,pricePerKg:price/unit.massKg,outputUnit:"Rp/kg",kgPerTransactionUnit:unit.massKg,productForm:unit.productForm,source:unit.source,period:unit.period,status:unit.status};
 }
-if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
+if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,unitEvidenceReviewRegistry:UNIT_EVIDENCE_REVIEW_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
