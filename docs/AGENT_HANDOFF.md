@@ -1,3 +1,16 @@
+# Runtime quantity-coverage audit — 2026-12-10
+
+- Added `auditQuantityContractCoverage()` to the runtime `AgroCommodityUnits` API (version 0.4.0). The audit reads the active 60-item catalogue and all 60 quantity contracts; it reports source-unit references, missing source-unit IDs, exact mass-denominated transaction units, non-mass units requiring item-weight evidence, and physical inventory conversion gates.
+- The live coverage is 60 catalogue items / 60 quantity contracts; 58 source-unit references; 51 exact mass transaction-unit references; 7 non-mass transaction-unit references; and 2 source-unit reference gaps: `stroberi` and `kapas`.
+- The two missing source-unit references now carry the explicit contract status `missing_source_unit_reference`, rather than being conflated with non-mass units. Their physical units remain unresolved; do not infer kg from the product category or harvest model. Mark as `butuh riset lanjutan` until a traceable producer transaction source is verified.
+- All 60 game inventory conversions remain blocked: `physicalInventoryConversionEnabledCount=0`. The legacy quantity scale remains `unconverted_legacy_simulation_index`; source-unit normalization is not a conversion of player/NPC inventory, harvest quantities, production recipes, HPP, or logistics payloads.
+- Added a regression asserting the exact 60/58/51/7/2 coverage split, both missing IDs, and zero enabled physical inventory conversions.
+- Implementation commit: `cf6deffbd386d2f52f2ff0bfc253da08365d00a8`; test commit: `d64e2e375931957b5e918062fcf81d77b9cbae54`.
+- GitHub Actions was not yet associated with the test commit at handoff time; rerun/verify CI before treating this change as fully validated. The preceding full run `48435677259` completed SUCCESS, but predates these changes.
+- `main` remains untouched. `peta.html` and `js/map_engine.js` remain out of scope.
+
+---
+
 
 ---
 
