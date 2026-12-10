@@ -376,7 +376,7 @@ test("commodity price evidence stages remain distinct when producer and consumer
   assert.equal(shallot.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(shallot.historicalRegionalPriceEvidence.marketStage,"producer");
   const redChili=api.snapshot.rows.find(row=>row.commodityId==="cabai_merah");
-  assert.deepEqual(redChili.priceEvidenceStages,["consumer","producer"]);
+  assert.deepEqual(redChili.priceEvidenceStages,["consumer","producer_note_unstructured"]);
   assert.equal(redChili.regionalPriceEvidence.marketStage,"consumer");
-  assert.equal(redChili.commodityEconomicsEvidence.marketStage,"producer");
+  assert.equal(redChili.commodityEconomicsEvidence,null);
 });
