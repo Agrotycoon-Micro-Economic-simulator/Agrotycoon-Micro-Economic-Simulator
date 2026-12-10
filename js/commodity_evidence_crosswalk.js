@@ -24,6 +24,106 @@
     gurami:{status:"partial_empirical_reference",sourceKeys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],unit:"tonne/year",marketStage:"annual_aquaculture_output",period:"2024",note:"KKP/BPS series conflict is preserved; annual output is not price."},
     patin:{status:"partial_empirical_reference",sourceKeys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],unit:"tonne/year",marketStage:"annual_aquaculture_output",period:"2024",note:"KKP/BPS series conflict is preserved; annual output is not price."}
   };
+  // Explicit source-to-commodity map. Keys refer only to datasets already curated in REAL_ECONOMIC_DATA.
+  // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
+  const researchMap=Object.freeze({
+    kelapa:{keys:["coconutPrices","plantationProduction2024Partial"],types:["historical_price_series","regional_annual_production"],price:"historical_national_producer_consumer_series",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
+    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production"],price:"regional_producer_price_series",stage:["producer"]},
+    padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025"],types:["demand_balance","provincial_production"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
+    bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"]},
+    bawang_putih:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"]},
+    cabai_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"],economicsKey:"cabai_merah"},
+    cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"]},
+    tomat:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    kentang:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    ubi_kayu:{keys:[],types:[],price:"no_comparable_price_observation"},
+    ubi_jalar:{keys:["sweetPotatoGuide"],types:["cultivation_guide"],price:"no_comparable_price_observation"},
+    kedelai:{keys:["regionalConsumerPrices2025"],types:["regional_price_observation"],price:"regional_consumer_price_series",stage:["consumer"]},
+    kacang_tanah:{keys:[],types:[],price:"no_comparable_price_observation"},
+    kacang_hijau:{keys:[],types:[],price:"no_comparable_price_observation"},
+    kacang_panjang:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    mentimun:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    terong:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    bayam:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    kangkung:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    sawi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    kubis:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    wortel:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    jahe:{keys:[],types:[],price:"no_comparable_price_observation"},
+    kunyit:{keys:[],types:[],price:"no_comparable_price_observation"},
+    lengkuas:{keys:[],types:[],price:"no_comparable_price_observation"},
+    serai:{keys:[],types:[],price:"no_comparable_price_observation"},
+    tebu:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    kopi:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    kakao:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    teh:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    karet:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    kelapa_sawit:{keys:["plantationProduction2024Partial"],types:["regional_annual_production"],price:"no_comparable_price_observation"},
+    pisang:{keys:[],types:[],price:"no_comparable_price_observation"},
+    pepaya:{keys:[],types:[],price:"no_comparable_price_observation"},
+    mangga:{keys:[],types:[],price:"no_comparable_price_observation"},
+    durian:{keys:[],types:[],price:"no_comparable_price_observation"},
+    alpukat:{keys:[],types:[],price:"no_comparable_price_observation"},
+    jeruk:{keys:[],types:[],price:"no_comparable_price_observation"},
+    nanas:{keys:[],types:[],price:"no_comparable_price_observation"},
+    semangka:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    stroberi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    vanili:{keys:[],types:[],price:"no_comparable_price_observation"},
+    lada:{keys:[],types:[],price:"no_comparable_price_observation"},
+    kapas:{keys:[],types:[],price:"no_comparable_price_observation"},
+    tembakau:{keys:[],types:[],price:"no_comparable_price_observation"},
+    ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
+    ayam_petelur:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
+    bebek:{keys:["livestockProduction2025","poultryPopulation2025","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
+    kambing:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"historical_species_related_price_or_cost_benchmark"},
+    sapi_potong:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
+    sapi_perah:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
+    domba:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
+    lele:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
+    nila:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
+    gurami:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
+    udang_vaname:{keys:[],types:[],price:"no_comparable_species_specific_price_or_output"},
+    patin:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
+    madu:{keys:[],types:[],price:"no_comparable_price_observation"},
+    jamur_tiram:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"}
+  });
+  const REGIONAL_PRICE_DRIVER_CANDIDATES=Object.freeze([
+    "local_supply_and_production_capacity","seasonality_and_harvest_calendar","product_grade_and_quality",
+    "distance_to_producer_and_market","freight_fuel_toll_and_route_availability","storage_cold_chain_and_shrinkage",
+    "local_household_and_non_household_demand","market_stage_and_intermediary_margin","policy_and_market_access"
+  ]);
+  function buildRegionalPriceEvidence(researchData,commodityId){
+    const dataset=researchData&&researchData.regionalConsumerPrices2025;
+    if(!dataset||!Array.isArray(dataset.columns)||!dataset.records)return null;
+    const index=dataset.columns.indexOf(commodityId);
+    if(index<0)return null;
+    const nationalRow=dataset.records.national;
+    const nationalValue=Array.isArray(nationalRow)?nationalRow[index]:null;
+    if(!(typeof nationalValue==="number"&&nationalValue>0))return null;
+    const records=[];
+    Object.keys(dataset.records).filter(region=>region!=="national").forEach(region=>{
+      const row=dataset.records[region];
+      const value=Array.isArray(row)?row[index]:null;
+      if(typeof value==="number"&&value>0){
+        records.push(Object.freeze({region,value,unit:"Rp/kg",period:"2025",
+          marketStage:commodityId==="jagung"?"producer":"consumer",
+          nationalReference:nationalValue,regionalFactor:value/nationalValue,
+          observedDifferencePct:(value/nationalValue-1)*100,
+          evidenceStatus:"official_regional_observation",
+          causalAttributionStatus:"not_causally_decomposed"}));
+      }
+    });
+    return Object.freeze({commodityId,unit:"Rp/kg",period:"2025",
+      marketStage:commodityId==="jagung"?"producer":"consumer",
+      nationalReference:nationalValue,records:Object.freeze(records),
+      exactRegionalObservationCount:records.length,
+      source:dataset.source&&dataset.source.url||null,
+      fallbackPolicy:dataset.fallbackPolicy||null,
+      factorMeaning:"Observed regional-to-national price ratio; it combines all local conditions and is not a causal estimate of any single driver.",
+      driverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
+      gameTranslationStatus:"research_factor_available_game_price_translation_not_yet_approved"});
+  }
   const defaultEvidence=Object.freeze({status:"butuh_riset_lanjutan",sourceKeys:[],unit:null,marketStage:null,period:null,note:"Belum ada observasi empiris yang lolos kontrak komoditas, satuan, tahap pasar, wilayah dan periode untuk item ini."});
   function buildCrosswalk(catalog){
     if(!Array.isArray(catalog)) throw new TypeError("Commodity catalog must be an array.");
@@ -32,6 +132,13 @@
       if(!item||!item.id||seen.has(item.id)) throw new Error("Missing or duplicate commodity id.");
       seen.add(item.id);
       const evidence=evidenceByCommodity[item.id]||defaultEvidence;
+      const research=researchMap[item.id]||Object.freeze({keys:[],types:[],price:"no_research_mapping"});
+      const regionalPriceEvidence=buildRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
+      const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
+        ?economicsRegistry[research.economicsKey].sourceEvidence||null:null;
+      const sourceKeys=Array.from(new Set(evidence.sourceKeys.concat(research.keys||[])));
+      const sourceKeyIntegrity=sourceKeys.every(key=>Object.prototype.hasOwnProperty.call(root.REAL_ECONOMIC_DATA||{},key));
       const anchor=Number(item.basePrice);
       const unitReference=item.marketUnitReference&&typeof item.marketUnitReference==="object"?item.marketUnitReference:null;
       const unitEvidence=unitReference?Object.freeze({
@@ -53,7 +160,17 @@
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
         gameAnchorStatus:item.id==="kelapa"?"owner_defined_game_parameter":"legacy_game_anchor_requires_independent_review",
         gameBoundsStatus:item.marketBoundsStatus||"unknown",
-        empiricalEvidenceStatus:evidence.status,sourceKeys:Object.freeze(evidence.sourceKeys.slice()),
+        empiricalEvidenceStatus:evidence.status,sourceKeys:Object.freeze(sourceKeys),
+        researchEvidenceTypes:Object.freeze((research.types||[]).slice()),
+        sourceKeyIntegrity,
+        priceEvidenceStatus:research.price||"no_research_mapping",
+        priceEvidenceStages:Object.freeze((research.stage||[]).slice()),
+        commodityEconomicsEvidence:economicsEvidence?Object.freeze(Object.assign({},economicsEvidence)):null,
+        regionalPriceEvidence,
+        regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
+        regionalPriceTranslationStatus:regionalPriceEvidence?regionalPriceEvidence.gameTranslationStatus:"no_comparable_regional_price_series",
+        regionalPriceDrivers:Object.freeze(REGIONAL_PRICE_DRIVER_CANDIDATES.slice()),
+        regionalPriceDriverAttributionStatus:"not_causally_decomposed_requires_cost_supply_demand_and_route_evidence",
         empiricalUnit:evidence.unit,marketStage:evidence.marketStage,period:evidence.period,
         marketUnitStatus:item.marketUnitStatus||"butuh_riset_lanjutan",
         marketUnitEvidence:unitEvidence,
@@ -66,7 +183,12 @@
         note:evidence.note
       });
     });
-    return Object.freeze({schemaVersion:1,commodityCount:rows.length,translationReadyCount:0,
+    return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:0,
+      researchProfileCount:rows.filter(x=>Object.prototype.hasOwnProperty.call(researchMap,x.commodityId)).length,
+      sourceKeyIntegrityFailureCount:rows.filter(x=>!x.sourceKeyIntegrity).length,
+      regionalPriceEvidenceCommodityCount:rows.filter(x=>x.regionalPriceEvidence).length,
+      regionalPriceObservationCount:rows.reduce((sum,x)=>sum+x.regionalPriceFactorCount,0),
+      priceEvidenceCount:rows.filter(x=>x.priceEvidenceStatus!=="no_comparable_price_observation"&&x.priceEvidenceStatus!=="no_comparable_species_specific_price_or_output"&&x.priceEvidenceStatus!=="no_research_mapping").length,
       evidenceAvailableCount:rows.filter(x=>x.empiricalEvidenceStatus==="empirical_reference_available").length,
       partialEvidenceCount:rows.filter(x=>x.empiricalEvidenceStatus==="partial_empirical_reference").length,
       researchGapCount:rows.filter(x=>x.empiricalEvidenceStatus==="butuh_riset_lanjutan").length,
@@ -77,7 +199,8 @@
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,defaultEvidence,evidenceByCommodity:Object.freeze(evidenceByCommodity),
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,defaultEvidence,
+    evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
