@@ -93,7 +93,19 @@ Preserve the owner-specified facts:
 - coconut acquisition/production HPP must remain separate from ice, sugar/syrup, cup, water and other retail inputs;
 - inventory acquisition, harvest labor, processing inputs, packaging, spoilage, finished goods and sales must remain separately identifiable.
 
-These values are owner-provided real-business data and must be stored with owner-defined provenance. Do not convert them into national empirical statistics. If the runtime currently has a conflicting legacy coconut chain (for example a tengkulak route or a single combined input cost), do not silently overwrite it; record the discrepancy and correct only the data mapping while preserving save compatibility and the owner benchmark.
+Additional owner reference constants already present in `js/data.js` and to be preserved:
+- es kelapa selling price Rp5,000/glass; one coconut yields four glasses;
+- one ice bag Rp20,000 for approximately 40 portions;
+- approximately 1 L palm-sugar syrup batch Rp20,000 for 50 portions (Rp400/portion); water and cooking fuel are not included in this syrup reference;
+- cup pack Rp15,000 for 50 cups (Rp300/cup);
+- mini refrigerator Rp2,000,000 with capacity reference 200;
+- existing coconut yield/cycle reference: ordinary tree 20 coconuts/month, super tree 30/month; 30-day cycle and 1,080-day maturity. These are owner/game benchmark inputs, not national empirical averages.
+
+The example states 200 coconuts × Rp3,500 = Rp700,000 inventory and Rp50,000 harvest labor separately. There is an arithmetic reconciliation issue with the separate Rp500-per-coconut labor constant: 200 × Rp500 = Rp100,000, not Rp50,000. Preserve both owner-provided records without silently changing either. Treat the example's Rp50,000 as its own stated amount until the owner clarifies its quantity/scope. Do not force the example to reconcile by changing the per-coconut labor value.
+
+The game has a separate tengkulak pathway in its design/data. That pathway is not evidence that the owner's real es-kelapa stall sells through tengkulak; do not apply it to the owner benchmark. Likewise, the absence of coconut milk in the owner reference does not prohibit a separately designed future game chain, but no coconut-milk recipe is authorized by this benchmark.
+
+These values are owner-provided real-business data and must be stored with owner-defined provenance. Do not convert them into national empirical statistics. Do not convert them into national empirical statistics. If the runtime currently has a conflicting legacy coconut chain (for example a tengkulak route or a single combined input cost), do not silently overwrite it; record the discrepancy and correct only the data mapping while preserving save compatibility and the owner benchmark.
 
 ## 6. Existing engines to populate — no replacements
 
