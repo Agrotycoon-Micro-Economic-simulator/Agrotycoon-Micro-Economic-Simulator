@@ -185,3 +185,30 @@ Coverage notes:
 - DKI Jakarta's maize fallback uses West Java as its reference, with 0% markup applied and a 30% cap recorded. Since this series is a producer-stage JPK quote, the consumer/retail uplift is not applied to it.
 - The translated regional price factor is a combined observed outcome. It does not prove the contribution of freight, supply, demand or any other single cause.
 - Existing market-engine bands are not overwritten by this preview. Runtime integration is deferred until anchor and data approval gates pass.
+
+
+## 11. Existing market-stage bridge and regional supply evidence — 2026-12-10
+
+The existing `market_reference.js` is now loaded before `commodity_evidence_crosswalk.js`. The crosswalk consumes `AgroMarketReferences.getObservations()` for each catalog ID. This reuses the already-built market-stage bridge and preserves:
+- owner-verified field prices;
+- official current/historical observations;
+- game parameters;
+- derived nearest-region fallbacks;
+- null/missing stages.
+
+These statuses are not interchangeable. In particular, an owner-verified coconut transaction is not a national research quote, and a game parameter is not an empirical price. The crosswalk stores market-stage observations and a per-commodity status summary without overwriting market prices or HPP.
+
+The crosswalk also exposes regional supply evidence already present in `REAL_ECONOMIC_DATA`, including:
+- paddy GKG annual production by all 38 provinces;
+- maize JPK-KA14 provisional annual production for 37 provinces, with DKI Jakarta explicitly null;
+- horticulture annual production for the three provinces currently represented in that source table;
+- plantation production for seven mapped crops across 38 provinces;
+- livestock annual product output and standing population by province;
+- poultry standing population, preserving DKI unavailable cells;
+- aquaculture annual output by province for exact mapped species.
+
+These series are supply-side evidence, not daily available stock, daily harvest, NPC order volume or physical inventory conversion. Product form and unit remain attached to every series. Annual output must not be divided by 365 or injected into daily supply without a validated harvest calendar, post-harvest loss and marketable-stock model.
+
+The test suite now loads the existing `data.js`, `market_engine.js`, `market_chain.js`, `market_prices.js`, `market_reference.js`, translator and crosswalk in runtime order. It protects the owner es-kelapa constants (Rp13,000 whole coconut, Rp500 harvest labor per coconut, Rp5,000 per glass, four glasses per coconut, ice/syrup/cup/fridge references) and verifies that research translation previews do not apply to live market prices.
+
+**Owner-example arithmetic discrepancy:** 200 coconuts × Rp3,500 = Rp700,000 inventory is consistent. Rp500 per coconut × 200 = Rp100,000, while the separately stated owner example says Rp50,000 harvest labor. Both records are preserved; do not silently change either. The example's quantity/scope requires owner clarification before it is used as a calculated labor total.
