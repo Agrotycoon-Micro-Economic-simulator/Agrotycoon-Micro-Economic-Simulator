@@ -1,3 +1,43 @@
+# LATEST UPDATE — BPS SEP 2024 UTP CROP COST/YIELD DATA POPULATED IN EXISTING CROSSWALK — 2026-12-10
+
+**Branch:** `feat/production-tier-taxonomy`  
+**HEAD before this handoff update:** `77ef10d56640a4bd2e7b15da3dc530557b27477e`  
+**Latest code/test commit:** `77ef10d56640a4bd2e7b15da3dc530557b27477e`  
+**CI:** GitHub Actions run `48552273383` — SUCCESS.
+
+## New empirical data
+
+The existing `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` now contains eight source records from BPS SEP 2024, publication 05100.25001, Catalogue 5101026, released 2025-01-24. Source money values in thousand Rp were converted to Rp by ×1,000, while the source unit, period, geography, UTP holding type, output form and denominator are retained.
+
+- Runtime-mapped research references: padi (GKP, per ha), jagung (dry shelled grain, per ha), bawang merah (dry harvested bulb with leaves, per ha), cabai rawit (fresh fruit, per ha), and kelapa (fresh coconut, per 100 trees).
+- Research-only unmatched forms: cabai hijau, cabai merah besar, cabai merah keriting. They are not silently merged into generic runtime `cabai_merah`.
+- Cost component schedules are stored where extracted: seed, fertilizer, pesticides, labor/agricultural services, fuel/lubricants, electricity/water, land rent/imputed and other expenses.
+- Published total cost and component sums remain separate. Source differences of Rp10 (and coconut -Rp10) are preserved rather than forced to balance; padi reconciles exactly. Published income arithmetic differences are also retained.
+- BPS notes some cost/subsidy imputations are not yet estimated. These are national UTP 2024 benchmarks, not local quotes, not complete HPP models, and not evidence of current game costs.
+
+The existing `commodity_evidence_crosswalk.js` now exposes `utpCropBenchmarkEvidence` for five mapped runtime IDs and `unmappedUtpCropRecords` for the three unmatched chili forms. This is a data addition to the existing crosswalk; no new engine was created.
+
+## Protected separation
+
+The dataset explicitly sets `runtimePriceApplied:false` and `gamePriceTranslationAllowed:false`. No game price, lower/upper game bound, farmer price, recipe quantity, physical inventory conversion, production behavior or es-kelapa benchmark was changed. Coconut SEP data are per 100 trees and Rp/kg; they must not overwrite the owner-defined whole-coconut direct sale Rp13,000/butir or the separate game sourcing anchor.
+
+## Tests and CI
+
+CI run `48552273383` completed SUCCESS for `77ef10d56640a4bd2e7b15da3dc530557b27477e`. It passed all standalone Node regression tests, benchmark guards, Playwright/Chromium installation, browser smoke and E2E. Added tests assert:
+- eight BPS UTP records and source metadata;
+- converted money values, physical denominators and output forms;
+- cost-component sums and unresolved differences;
+- five exact/partial runtime mappings and three unmapped forms;
+- no game-price application or research-price copying.
+
+## Next work
+
+1. Continue adding exact source-backed production-cost/yield/input evidence only where table form, holding type, period, unit and denominator match.
+2. Use the existing `AgroUnitEconomics` calculator and `AgroCommodityTransformation` engine; do not invent recipes or cost values to fill blanks.
+3. For downstream recipes, collect physical input quantities, outputs/byproducts, losses, cycle time, labor, capacity, energy, packaging and logistics from verified source records; unknown values stay null/blocked.
+4. Keep research references separate from game anchors and runtime market prices. The permanent es-kelapa benchmark remains immutable.
+
+---
 # LATEST UPDATE — FIVE PRIMARY-CROP MATRICES ADDED TO EXISTING RESEARCH/CROSSWALK PIPELINE — 2026-12-10
 
 **Branch:** `feat/production-tier-taxonomy`  
