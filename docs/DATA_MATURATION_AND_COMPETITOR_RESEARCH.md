@@ -206,3 +206,52 @@ Until the data-maturation gates are reviewed and accepted:
 ## 8. Research source note
 
 Competitor descriptions above are based on official developer/publisher pages or official game guides where available. They are design references, not proof of internal engine implementation. GTA's exact pedestrian streaming internals are not publicly verified here; any detailed claim about its proprietary code requires further research.
+
+
+## 9. First-pass readiness findings from the existing 60-commodity research register
+
+The existing `docs/COMMODITY_60_BULK_DATA_REGISTER.md` explicitly reports:
+- 60/60 owner commodity inventory rows are listed.
+- 8 owner rows have directly relevant producer-price observations; one poultry observation is per bird and is not yet comparable per kg.
+- 0 rows have a complete validated price + cost + yield + loss + fixed-cost model.
+- 0 runtime approvals are recorded by that research-register checkpoint.
+
+Interpretation: the catalog inventory is complete as a list, but the full unit-economics evidence package is not complete. This does not mean every existing runtime commodity record is empty; it means the research register does not authorize a complete empirical business model for any of the 60 owner rows at that checkpoint. Keep these two statuses separate.
+
+The same register records unresolved or partial evidence, including:
+- BPS livestock SEP 2024 table extraction/access blockers and pending primary-PDF visual reconciliation.
+- Aquaculture/fishery cost evidence that remains pending or incomplete.
+- Producer-price records that cannot be promoted to retail prices or complete HPP/profit models.
+- Source arithmetic discrepancies that must be preserved as source-reported and calculated values, not silently corrected.
+- Missing yield, mortality, feed conversion, storage loss, conversion, fixed capital, and cycle-time evidence for multiple sectors.
+
+### First data-maturation acceptance table
+
+| Domain | Current verified state | Required disposition |
+|---|---|---|
+| 60 commodity inventory | 60/60 listed | Keep catalog IDs; finish evidence coverage per commodity |
+| Complete empirical unit economics | 0/60 approved at register checkpoint | Block full HPP/profit claims until price, cost, yield, loss, fixed cost, and unit basis reconcile |
+| Producer prices | 8 owner rows with directly relevant observations at register checkpoint | Preserve producer stage; do not infer retail/processed stage |
+| Livestock economics | Several partial tables; unresolved extraction/reconciliation remains | Extract source tables and visually reconcile printed pages |
+| Aquaculture/fishery | Partial output references; cost model incomplete | Obtain and reconcile official cost/yield evidence |
+| Government fiscal model | Policy architecture exists; key intervention values experimental | Build source-backed fiscal/accounting inputs before activating policy behavior |
+| Population scenario | Prior design contract says 200m | Owner-directed target is 250m statistical residents; keep distinct from observed demographic series |
+| Locality population | Some authoritative weights; many derived equal-share estimates | Mark derived allocations; do not present as official locality population |
+| Non-household demand | Official source identified; numeric extraction pending | Extract separately from household consumption and reconcile |
+| Toll/logistics | Partial verified route matrix; source scope conflicts quarantined | Complete origin-destination and vehicle-class coverage; unknown remains unknown |
+
+## 10. Government-model data status — no activation authorization yet
+
+The current national design document describes a government reserve prototype with a starting reserve at 25% of monthly demand index, a 30-day target, procurement up to 5% of monthly demand, release up to 15% of monthly demand under a low-cover/high-price condition, and imports up to 10% of monthly demand subject to treasury. These are explicitly experimental game parameters, not empirical Indonesian policy values.
+
+Before these controls can be treated as mature inputs, the model needs:
+- a government budget baseline and accounting period;
+- revenue bases and tax collection assumptions;
+- reserve inventory in physical units by commodity and location;
+- storage capacity, quality, aging, rotation, shrinkage, and spoilage;
+- procurement and release mechanisms with actual budget/cash constraints;
+- import origin, landed cost, FX, lead time, port capacity, tariff, and domestic substitution;
+- policy trigger thresholds with sensitivity analysis and scenario tests.
+
+Do not copy government amounts or percentages from Library illustrations into runtime. A design feature can be specified now while its empirical and balance parameters remain blocked.
+
