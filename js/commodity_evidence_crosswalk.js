@@ -66,7 +66,7 @@
     alpukat:{keys:[],types:[],price:"no_comparable_price_observation"},
     jeruk:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     nanas:{keys:[],types:[],price:"no_comparable_price_observation"},
-    semangka:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_producer_price_series_outlier_review_gate",stage:["producer"]},
+    semangka:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     stroberi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     vanili:{keys:[],types:[],price:"no_comparable_price_observation"},
