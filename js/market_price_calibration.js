@@ -37,22 +37,14 @@
     };
   }
 
-  function gameBand(empirical, parameters) {
+  function empiricalReference(empirical) {
     if (!empirical || empirical.ok !== true || empirical.status !== "empirical_observed_range") {
       throw new Error("A verified empirical range is required before creating a calibrated game band.");
     }
-    const p = parameters || {};
-    const lowerFactor = p.lowerFactor == null ? 1 : Number(p.lowerFactor);
-    const upperFactor = p.upperFactor == null ? 1 : Number(p.upperFactor);
-    if (!valid(lowerFactor) || !valid(upperFactor) || lowerFactor > upperFactor) {
-      throw new Error("Invalid game-band factors.");
-    }
     return Object.freeze({
-      floor: Math.round(empirical.floor * lowerFactor),
-      ceiling: Math.round(empirical.ceiling * upperFactor),
-      empiricalFloor: empirical.floor,
-      empiricalCeiling: empirical.ceiling,
-      status: lowerFactor === 1 && upperFactor === 1 ? "empirical_band_unadjusted" : "game_band_calibrated_from_empirical",
+      floor: empirical.floor,
+      ceiling: empirical.ceiling,
+      status: "empirical_observed_range_reference_only",
       empiricalContract: Object.freeze({
         commodityId: empirical.commodityId, unit: empirical.unit,
         marketStage: empirical.marketStage, geography: empirical.geography,
@@ -62,7 +54,7 @@
     });
   }
 
-  const api = Object.freeze({ calibrate, gameBand });
+  const api = Object.freeze({ calibrate, empiricalReference });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.AgroMarketPriceCalibration = api;
 })(typeof window !== "undefined" ? window : globalThis);
