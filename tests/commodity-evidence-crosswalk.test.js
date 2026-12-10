@@ -519,8 +519,8 @@ test("Kementan 2024 matrices extend to cabbage, long eggplant, tomato, carrot an
   assert.equal(citrus.kementanRegionalPriceEvidence.nationalReference,11802);
   assert.equal(citrus.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(citrus.translatedProducerGameBandPreview.regionalPrices.length,37);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,15);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,511);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
 });
 
 test("Kementan papaya, watermelon and coconut matrices preserve product and owner-reference gates",()=>{
