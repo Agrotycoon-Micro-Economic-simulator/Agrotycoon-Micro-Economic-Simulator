@@ -244,3 +244,32 @@ The commodity evidence crosswalk now exposes the existing market transaction-uni
 CI run 895 passed the targeted regression workflow, all standalone Node tests, browser smoke and E2E at test commit `35d92c3e7c0728f0e83a4b52c9f19793f97b7e47`.
 
 **Important denominator:** these 60 rows are the current runtime catalogue, not the owner's canonical 60-item inventory. The owner/runtime crosswalk continues to contain generic collisions, product-form mismatches and missing owner items. Do not claim canonical owner-inventory completion, replace owner rows with runtime-only commodities, or rename IDs before save migration is designed and tested. Research-price translation remains a separate pending gate.
+
+
+## 13. Owner clarification — data translation is the current work, not gameplay design
+
+The owner clarified on 2026-12-10 that the immediate task is to populate the existing economic data system from upstream to downstream. The engines have already been built; do not create a replacement or parallel engine. In particular, `js/commodity_evidence_crosswalk.js` is an existing module to be populated and tested, not merely a commentary/audit document.
+
+Authority and sequencing:
+- GitHub code defines existing engine contracts and runtime behavior.
+- GitHub research files preserve empirical evidence and provenance.
+- Library documents define the intended game design, business chains, relationships and future feature scope. They are to be implemented after the economic game data reaches its maturity gate; illustrative Library figures are not empirical source data.
+- The permanent es-kelapa benchmark is owner-supplied real-world business data. It is a protected reference chain and must not be recalibrated from national coconut research or overwritten by generic game assumptions.
+- Research data is translated into separate game parameters. It is never copied directly as a live game price.
+
+Required data layers:
+1. Research evidence: price, production, demand, input cost, yield, losses, stock, quality, regional, period and source metadata kept distinct.
+2. Game translation: independently approved game anchor, comparable regional factor, quality/logistics/market adjustments, and translated initial game price with game lower/upper bounds. Bounds must be outputs of a documented translation, not raw research extrema.
+3. Live simulation: existing engines later move prices through supply-demand, stock, inflation, disasters, government rules/interventions, taxation, shares/finance and other simulated events after the baseline is stable.
+
+Regional price differences must be grounded in observed regional data and then explained through separately evidenced production capacity, seasonality, local supply-demand, product form/grade, freight, fuel, toll, storage/cold chain, market stage, intermediary margins, policy and market access. An observed regional ratio is a combined outcome, not proof of a single causal driver. Missing provincial cells remain explicitly derived/fallback or blocked; never describe them as direct observations.
+
+The permanent coconut reference preserves the owner-specified Rp13,000 direct whole-coconut retail, no tengkulak in the real-stall benchmark, no coconut milk, 1 L syrup ≈50 portions, Rp500 harvest labor per coconut, example 200 coconuts at Rp3,500 each = Rp700,000 inventory, Rp50,000 harvest labor separate from inventory, and separate HPP for coconut versus ice/sugar/cup/water. These are owner data, not national research values.
+
+The new canonical operating contract is `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`. Every new chat/agent must read it before modifying commodity, research, crosswalk, translation or price data.
+
+2026-12-10 implementation update:
+- `js/commodity_evidence_crosswalk.js` now has an explicit 60/60 runtime research mapping, typed evidence categories, source-key integrity checks, price-evidence status separate from output/cost/demand evidence, and regional price observations for the six commodities present in the 2025 Bapanas 38-province table.
+- Regional ratios are marked as observed combined price differences; causal attribution is explicitly unresolved. The six mapped series are not generalized to the other 54 runtime commodities.
+- Current translation readiness remains blocked. No unsupported game anchor, recipe, physical conversion or regional price is fabricated.
+- Tests added for 60-item research mapping, source-key integrity, regional factor arithmetic, producer/consumer stage and permanent coconut reference. CI status must be checked on the test commit before declaring success.
