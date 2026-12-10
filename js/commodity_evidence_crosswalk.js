@@ -36,11 +36,11 @@
     cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"]},
     tomat:{keys:["horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     kentang:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    ubi_kayu:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    ubi_jalar:{keys:["sweetPotatoGuide","kementanProducerPrices2024"],types:["cultivation_guide","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    kedelai:{keys:["regionalConsumerPrices2025","kementanProducerPrices2024"],types:["regional_price_observation","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_producer_price_series",stage:["consumer","producer"]},
-    kacang_tanah:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    kacang_hijau:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
+    ubi_kayu:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024","secondaryCropProduction2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","provincial_annual_production_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
+    ubi_jalar:{keys:["sweetPotatoGuide","kementanProducerPrices2024","secondaryCropProduction2024"],types:["cultivation_guide","full_provincial_producer_price_series_2020_2024","provincial_annual_production_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
+    kedelai:{keys:["regionalConsumerPrices2025","kementanProducerPrices2024","secondaryCropProduction2024"],types:["regional_price_observation","full_provincial_producer_price_series_2020_2024","provincial_annual_production_2024"],price:"regional_consumer_and_producer_price_series",stage:["consumer","producer"]},
+    kacang_tanah:{keys:["kementanProducerPrices2024","secondaryCropProduction2024"],types:["full_provincial_producer_price_series_2020_2024","provincial_annual_production_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
+    kacang_hijau:{keys:["kementanProducerPrices2024","secondaryCropProduction2024"],types:["full_provincial_producer_price_series_2020_2024","provincial_annual_production_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     kacang_panjang:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     mentimun:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     terong:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"producer_price_series_long_eggplant_form_gate",stage:["producer"]},
@@ -274,6 +274,14 @@
       const d=data.paddyProvincialProduction2025;
       if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
         d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
+    }
+    const secondary=data.secondaryCropProduction2024;
+    if(secondary&&secondary.catalogMapping&&secondary.catalogMapping[commodityId]){
+      const seriesKey=secondary.catalogMapping[commodityId];
+      const form=secondary.productForms&&secondary.productForms[seriesKey];
+      add("secondaryCropProduction2024","annual_production",secondary.unit,
+        form?form.form:seriesKey,secondary.records,row=>row&&row[seriesKey],
+        secondary.referenceYear,secondary.sourceStatus,secondary.runtimeUse);
     }
     if(commodityId==="jagung"){
       const d=data.maizeProvincialProduction2025Provisional;
