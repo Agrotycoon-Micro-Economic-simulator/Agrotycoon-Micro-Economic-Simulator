@@ -1063,7 +1063,7 @@ window.REAL_ECONOMIC_DATA={
   referenceYear:2024,
   marketStage:"producer",
   status:"official_published_annual_regional_extremes_only",
-  coverage:{provinceCount:38,coverageStatus:"BPS_publication_reports_38_provinces; stored values are only published high_low examples"},
+  coverage:{provinceCountBySubsector:{livestock:37,fisheries:38},livestockExcludes:"DKI Jakarta",coverageStatus:"BPS publication covers 37 livestock provinces excluding DKI and 38 fishery provinces; stored values are only published high_low examples"},
   source:{
    publisher:"Badan Pusat Statistik",
    title:"Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024",
