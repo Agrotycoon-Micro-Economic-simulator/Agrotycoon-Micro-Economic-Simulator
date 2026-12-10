@@ -2630,3 +2630,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Existing `tests/accounting_ledger.test.js`, `tests/accounting-inventory.test.js`, and `tests/unit_economics.test.js` provide regression coverage. No tests were run in this connector-only documentation step. No runtime code, empirical observations, `main`, `peta.html`, or `js/map_engine.js` were changed.
 - Next implementation work: design a separate accounting domain core with balanced journal validation, chart of accounts, trial balance and statement reconciliation; then wire existing sales/purchase/production/inventory/asset/loan transactions into it incrementally with regression tests. Do not replace all of `js/akuntansi.js` in one unverified edit.
 - Current documentation commit: `d04a251e189811f22a5e6dcfa29a340552474a93`.
+
+
+## 2026-12-10 — Accounting domain core v0.1 added
+
+- Added `js/accounting_core.js`: independent deterministic double-entry ledger core with a starter chart of accounts, integer-IDR debit/credit validation, balanced posting, immutable journal records, period-close guard, idempotency keys, reversal entries, account balances, trial balance, income statement, balance sheet and audit checks.
+- Added `tests/accounting-core.test.js` covering balanced/unbalanced journals, accrual purchase/sale/COGS/expense postings, loan disbursement vs principal vs interest, idempotency, duplicate IDs, period closure, reversals and invalid account/amount inputs.
+- Corrected posting order so a retry with the same idempotency key and journal ID returns the already-posted journal rather than failing the duplicate-ID check.
+- Commit sequence: core `fb8c5e0b4a6788c8b2e6b77cacd360bce32b465e`; tests `f32697af7875f2a13413b134a2bcd96e4cd73d90`; idempotency correction `e99efd729dc6e15b7ac85aefb3d12f5140b059f6`.
+- GitHub Actions targeted regression run 882 for commit `e99efd729dc6e15b7ac85aefb3d12f5140b059f6` was still `in_progress` at handoff update time. Do not report pass/fail until it completes.
+- Important scope limit: this is an isolated domain core and is not yet wired into legacy gameplay transactions or `js/akuntansi.js`. It does not yet implement inventory lot costing/FIFO-average valuation, WIP allocation, fixed-asset depreciation schedule, cash-flow statement, tax engine, consolidation, loan amortization schedule, disaster loss posting, or 60-commodity runtime recipes. Do not call the accounting overhaul complete.
+- Next: verify run 882; fix any failures; then build inventory/costing and subledger modules; migrate transactions one domain at a time; remove legacy estimated balance-sheet totals only after source balances and opening balances can be reconciled.
