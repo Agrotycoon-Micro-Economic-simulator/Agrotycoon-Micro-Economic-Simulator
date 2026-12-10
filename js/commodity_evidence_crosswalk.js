@@ -73,11 +73,11 @@
     lada:{keys:[],types:[],price:"no_comparable_price_observation"},
     kapas:{keys:[],types:[],price:"no_comparable_price_observation"},
     tembakau:{keys:[],types:[],price:"no_comparable_price_observation"},
-    ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
-    ayam_petelur:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
+    ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark"],price:"historical_live_bird_producer_and_meat_consumer_series_separate_forms",stage:["producer_live_weight","consumer_meat"]},
+    ayam_petelur:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost"],price:"historical_egg_producer_and_consumer_price_series",stage:["producer","consumer"]},
     bebek:{keys:["livestockProduction2025","poultryPopulation2025","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
-    kambing:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"historical_species_related_price_or_cost_benchmark"},
-    sapi_potong:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark"],price:"historical_producer_and_consumer_price_benchmarks",stage:["producer","consumer"]},
+    kambing:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
+    sapi_potong:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark"],price:"historical_liveweight_producer_and_beef_consumer_series_separate_forms",stage:["producer_live_weight","consumer_beef"]},
     sapi_perah:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     domba:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     lele:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
@@ -238,6 +238,9 @@
         ?economicsRegistry[research.economicsKey].sourceEvidence||null:null;
       const sourceKeys=Array.from(new Set(evidence.sourceKeys.concat(research.keys||[])));
       const sourceKeyIntegrity=sourceKeys.every(key=>Object.prototype.hasOwnProperty.call(root.REAL_ECONOMIC_DATA||{},key));
+      const hasPriceReference=!!research.price&&!research.price.startsWith("no_comparable")&&research.price!=="no_research_mapping";
+      const hasAnyResearch=sourceKeys.length>0||!!economicsEvidence;
+      const effectiveEmpiricalEvidenceStatus=hasPriceReference?"empirical_reference_available":hasAnyResearch?"partial_empirical_reference":"butuh_riset_lanjutan";
       const anchor=Number(item.basePrice);
       const unitReference=item.marketUnitReference&&typeof item.marketUnitReference==="object"?item.marketUnitReference:null;
       const unitEvidence=unitReference?Object.freeze({
@@ -259,7 +262,7 @@
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
         gameAnchorStatus:item.id==="kelapa"?"owner_defined_game_parameter":"legacy_game_anchor_requires_independent_review",
         gameBoundsStatus:item.marketBoundsStatus||"unknown",
-        empiricalEvidenceStatus:evidence.status,sourceKeys:Object.freeze(sourceKeys),
+        empiricalEvidenceStatus:effectiveEmpiricalEvidenceStatus,sourceKeys:Object.freeze(sourceKeys),
         researchEvidenceTypes:Object.freeze((research.types||[]).slice()),
         sourceKeyIntegrity,
         priceEvidenceStatus:research.price||"no_research_mapping",
