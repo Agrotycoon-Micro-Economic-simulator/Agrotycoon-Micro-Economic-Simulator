@@ -1562,6 +1562,27 @@ window.REAL_ECONOMIC_DATA={
     ],
     translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
    },
+   lada:{
+    table:"2.34",productForm:"lada/merica; grade and processing form not specified",
+    years:[2020,2021,2022,2023,2024],national:[70666,80527,88548,88319,80189],
+    unit:"Rp/kg",
+    sourceRowNote:"The printed table has 37 numbered rows but repeats Papua Pegunungan at rows 36 and 37; both source rows are retained as null, and the 36th row aligns to the province list's Papua Pegunungan entry. Do not infer an additional province.",
+    values:[
+     [93915,94403,134181,134181,null],[87750,87750,117473,117473,91546],[113906,null,null,null,null],
+     [146858,151427,156493,158493,null],[null,null,null,null,null],[29087,32854,47028,47861,49230],
+     [45148,62866,50923,49655,65174],[44606,56207,50229,52756,69380],[38906,49276,50946,49148,88398],
+     [50408,57502,60927,62829,91053],[78953,85675,86615,80874,57426],[49108,56112,67972,66429,85261],
+     [62562,83571,95000,null,106146],[60315,70833,91050,94496,128816],[68301,63795,65262,66686,82657],
+     [null,null,null,null,null],[null,null,null,null,null],[85809,94728,108670,117393,78744],
+     [33222,45162,49638,48364,68855],[49956,48421,69923,80479,89443],[null,null,null,null,null],
+     [58110,77221,91302,91828,76116],[60264,65089,69814,63948,62212],[null,null,null,null,null],
+     [61492,70383,87567,86784,72614],[null,null,null,null,null],[41344,53713,58875,56513,70195],
+     [null,null,null,null,null],[41555,54739,62019,64778,79773],[null,null,null,null,null],
+     [159365,184796,207311,193849,null],[null,null,null,null,null],[164615,230192,182769,185538,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_grade_approval_pending"
+   },
    cengkeh:{
     table:"2.35",productForm:"cengkeh biji kering",
     years:[2020,2021,2022,2023,2024],national:[68443,77304,91046,99385,105062],
