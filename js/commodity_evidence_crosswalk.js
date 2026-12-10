@@ -73,16 +73,16 @@
     lada:{keys:[],types:[],price:"no_comparable_price_observation"},
     kapas:{keys:[],types:[],price:"no_comparable_price_observation"},
     tembakau:{keys:[],types:[],price:"no_comparable_price_observation"},
-    ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark"],price:"historical_live_bird_producer_and_meat_consumer_series_separate_forms",stage:["producer_live_weight","consumer_meat"]},
+    ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024","bpsLivestockFishProducerPriceExtremes2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark","historical_regional_price_extremes"],price:"historical_live_bird_producer_and_meat_consumer_series_separate_forms",stage:["producer_live_weight","consumer_meat"]},
     ayam_petelur:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost"],price:"historical_egg_producer_and_consumer_price_series",stage:["producer","consumer"]},
     bebek:{keys:["livestockProduction2025","poultryPopulation2025","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     kambing:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
-    sapi_potong:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark"],price:"historical_liveweight_producer_and_beef_consumer_series_separate_forms",stage:["producer_live_weight","consumer_beef"]},
+    sapi_potong:{keys:["livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024","bpsLivestockFishProducerPriceExtremes2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark","historical_regional_price_extremes"],price:"historical_liveweight_producer_and_beef_consumer_series_separate_forms",stage:["producer_live_weight","consumer_beef"]},
     sapi_perah:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     domba:{keys:["livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     lele:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
-    nila:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
-    gurami:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
+    nila:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","bpsLivestockFishProducerPriceExtremes2024"],types:["national_output","provincial_output","historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
+    gurami:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","bpsLivestockFishProducerPriceExtremes2024"],types:["national_output","provincial_output","historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
     udang_vaname:{keys:[],types:[],price:"no_comparable_species_specific_price_or_output"},
     patin:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
     madu:{keys:[],types:[],price:"no_comparable_price_observation"},
@@ -135,22 +135,30 @@
       gameTranslationStatus:"research_factor_available_game_price_translation_not_yet_approved"});
   }
   function buildHistoricalRegionalPriceEvidence(data,commodityId){
-    const dataset=data&&data.bpsProducerPriceExtremes2024;
-    const item=dataset&&dataset.records&&dataset.records[commodityId];
+    const candidates=[
+      data&&data.bpsProducerPriceExtremes2024,
+      data&&data.bpsLivestockFishProducerPriceExtremes2024
+    ].filter(Boolean);
+    let dataset=null,item=null;
+    for(const candidate of candidates){
+      if(candidate.records&&candidate.records[commodityId]){dataset=candidate;item=candidate.records[commodityId];break;}
+    }
     if(!item)return null;
     const factor=item.sourceUnit==="Rp/100 kg"?0.01:1;
-    const nationalReference=item.nationalAverageSource*factor;
+    const normalizedUnit=item.normalizedUnit||(factor===0.01?"Rp/kg":item.sourceUnit);
+    const nationalReference=Number.isFinite(item.nationalAverageSource)?item.nationalAverageSource*factor:null;
     const records=["high","low"].map(rank=>{
       const source=item[rank];
-      return Object.freeze({region:source.province,value:source.sourceValue*factor,
-        sourceValue:source.sourceValue,sourceUnit:item.sourceUnit,unit:"Rp/kg",
-        period:"2024 annual average",marketStage:"producer",qualityStatus:"verified",
+      const value=source.sourceValue*factor;
+      return Object.freeze({region:source.province,value,sourceValue:source.sourceValue,
+        sourceUnit:item.sourceUnit,unit:normalizedUnit,period:"2024 annual average",
+        marketStage:"producer",qualityStatus:"verified",
         evidenceStatus:"official_published_regional_extreme",rank,
-        nationalReference,regionalFactor:(source.sourceValue*factor)/nationalReference,
+        nationalReference,regionalFactor:nationalReference?value/nationalReference:null,
         productForm:item.productForm,translationEligibility:item.translationEligibility,
         blockingReason:item.blockingReason});
     });
-    return Object.freeze({commodityId,unit:"Rp/kg",sourceUnit:item.sourceUnit,
+    return Object.freeze({commodityId,unit:normalizedUnit,sourceUnit:item.sourceUnit,
       period:"2024 annual average",marketStage:"producer",productForm:item.productForm,
       nationalReference,records:Object.freeze(records),exactRegionalObservationCount:2,
       regionalCoverageCount:2,provinceCoverage:dataset.coverage,
@@ -159,6 +167,7 @@
       translationStatus:"blocked_until_product_form_grade_and_game_anchor_comparability_review",
       blockingReason:item.blockingReason,source:dataset.source.officialUrl,
       sourcePublication:dataset.source.title,
+      surveyMethod:dataset.surveyMethod||null,
       driverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
       causalAttributionStatus:"published_extremes_do_not_decompose_causal_drivers"});
   }
