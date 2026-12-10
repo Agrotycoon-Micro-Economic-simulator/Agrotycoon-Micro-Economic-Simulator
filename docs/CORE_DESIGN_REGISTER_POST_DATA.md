@@ -367,3 +367,19 @@ The existing Kementan 2025 source dataset now has 33 producer-price matrices wit
 All units are item-specific and published nulls remain null. No runtime IDs were added. The existing translator generates 19 relative producer-stage previews; nine matrices are blocked for product-form, source anomaly, subtype or game-anchor mismatch. Coconut research remains separate from and cannot alter the protected owner es-kelapa benchmark. Cattle/goat liveweight ratios are applied only as dimensionless provincial factors to per-ternak anchors, with source conversion notes retained.
 
 CI run 48528259289 completed SUCCESS for test commit `8dcae1f06355590a77f0a478eba5fb39a6c5a694`, including all Node regression, benchmark guards, browser smoke and E2E. All 33 matrices pass 37×5 dimension and value/null integrity checks.
+
+
+## 2026-12-10 — five additional staple-crop producer-price matrices
+
+The existing `kementanProducerPrices2024` registry and existing `commodity_evidence_crosswalk.js` now map tables 2.3–2.7 from the official Pusdatin Kementan 2025 publication (source tables cite BPS) to existing runtime IDs:
+- Kacang hijau (`kacang_hijau`), table 2.3: national Rp20,438/kg, 30/37 direct 2024 provincial observations.
+- Kacang kedelai (`kedelai`), table 2.4: national Rp12,280/kg, 19/37 observations.
+- Kacang tanah (`kacang_tanah`), table 2.5: national Rp20,525/kg, 37/37 observations.
+- Ketela pohon (`ubi_kayu`), table 2.6: national Rp4,826/kg, 37/37 observations.
+- Ketela rambat (`ubi_jalar`), table 2.7: national Rp6,401/kg, 37/37 observations.
+
+The records retain the 2020–2024 annual history and 37 province rows, including source nulls. Existing crosswalk and translator now produce regional evidence and provisional game translation previews without applying prices to the runtime market. No new engine, runtime ID, recipe, physical unit conversion or game price behavior was created.
+
+Current Kementan evidence total: 39 matrices, 34 mapped runtime IDs with 1,087 direct 2024 provincial observations, plus five unmapped research-only records with 137 observations. The existing translator provides 25 previews; nine mappings remain blocked for explicit identity, product form, protected benchmark or anchor/unit reasons.
+
+GitHub Actions run 48551175394 completed SUCCESS for code/test commit `f60725ea668e79fdf5568db15e65547a653775d6`, including Node regression, standalone tests, benchmark guards, browser smoke and E2E.
