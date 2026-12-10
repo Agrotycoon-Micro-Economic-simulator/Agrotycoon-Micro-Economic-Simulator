@@ -1,3 +1,41 @@
+# LATEST UPDATE — FIVE PRIMARY-CROP MATRICES ADDED TO EXISTING RESEARCH/CROSSWALK PIPELINE — 2026-12-10
+
+**Branch:** `feat/production-tier-taxonomy`  
+**Current HEAD before this handoff update:** `aff6cf1ff7b6cc2bf24f246f08a6cf0cf5b7d9a2`  
+**Latest code/test commit:** `f60725ea668e79fdf5568db15e65547a653775d6`  
+**CI:** GitHub Actions run `48551175394` — SUCCESS.
+
+## New data populated
+
+The existing `REAL_ECONOMIC_DATA.kementanProducerPrices2024.records` registry now includes five additional official Pusdatin Kementan 2025 / BPS producer-price tables, all 2020–2024, Rp/kg, producer stage, and 37 province rows:
+- Kacang hijau — table 2.3 — 2024 national Rp20,438/kg — 30 direct provincial observations.
+- Kacang kedelai — table 2.4 — 2024 national Rp12,280/kg — 19 direct observations.
+- Kacang tanah — table 2.5 — 2024 national Rp20,525/kg — 37 direct observations.
+- Ketela pohon/ubi kayu — table 2.6 — 2024 national Rp4,826/kg — 37 direct observations.
+- Ketela rambat/ubi jalar — table 2.7 — 2024 national Rp6,401/kg — 37 direct observations.
+
+These map only to the five existing runtime IDs `kacang_hijau`, `kedelai`, `kacang_tanah`, `ubi_kayu`, and `ubi_jalar`. No new commodity ID, engine, price behavior, recipe, quantity conversion or runtime price was introduced. The existing crosswalk now exposes these matrices and the existing translator generates provisional regional previews from the legacy game anchors. All remain `runtimePriceApplied:false`, `empiricalValuesCopiedAsGamePrice:false`, and `legacy_game_anchor_requires_independent_review`.
+
+## Current source coverage
+
+The Kementan registry now contains **39 matrices**:
+- **34 mapped to existing runtime IDs**, with **1,087 direct numeric 2024 provincial observations**.
+- **5 research-only unmapped records**, with **137 direct observations**: cengkeh, pala, kemiri, telur ayam ras and telur ayam buras.
+- **1,224 direct numeric 2024 observations** across all 39 matrices.
+
+The existing translator now generates **25 provisional producer-stage previews out of 34 mapped matrices**. Nine remain blocked by product-form, subtype, protected-owner-benchmark or game-anchor/unit gates. Missing cells remain null; no fabricated provincial values or inferred market-price causal shares are added.
+
+## Tests and CI
+
+CI run `48551175394` completed SUCCESS for code/test commit `f60725ea668e79fdf5568db15e65547a653775d6`. Node regression suites, standalone Node tests, benchmark guards, Playwright/Chromium setup, browser smoke and E2E completed successfully. The test suite validates 39 source records × 37 province rows × five annual cells, the new matrix counts and selected source values, the crosswalk's 34 mapped records/1,087 direct observations, and the translation-preview non-runtime flags.
+
+## Source and next work
+
+Official source: [Statistik Harga Komoditas Pertanian 2025, Pusdatin Kementerian Pertanian](https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf), tables 2.3–2.7, pages 20–24 (PDF pages 48–52). The publication identifies BPS as the source below the provincial producer-price tables.
+
+Next: continue exact product-form mapping from the same publication (including source-only items that must remain unmapped until a matching runtime ID exists), then continue source evidence for downstream processors, inputs, yields, losses, costs, capacities and logistics through the already-built modules. Keep research, translation and live simulation as three distinct layers. Never modify the permanent es-kelapa reference.
+
+---
 # LATEST UPDATE — PEPPER MATRIX MAPPED TO EXISTING RUNTIME ID — 2026-12-10
 
 **Branch:** `feat/production-tier-taxonomy`  
