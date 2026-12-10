@@ -1,3 +1,91 @@
+# LATEST HANDOFF — CROSSWALK DATA POPULATION + REGIONAL DRIVER EVIDENCE — 2026-12-10
+
+**Startup:** A new chat must read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` before touching code or data, then this handoff and `docs/CORE_DESIGN_REGISTER_POST_DATA.md`. Confirm the current branch and SHA before every write.
+
+Binding owner directives:
+- Do not create a new or parallel engine. Populate and connect only existing modules.
+- `js/commodity_evidence_crosswalk.js` is an existing active evidence/data module that must be filled, not merely commented on.
+- Library documents are game design and feature specifications for implementation after economic game data is mature. GitHub research files preserve empirical evidence. Library illustrative figures are not automatically empirical data.
+- Research prices must be translated into separate game parameters, never copied directly into live game prices.
+- Initial translated floors/ceilings and regional factors are distinct from later dynamic market changes (inflation, disasters, government rules/stocks, tax/subsidy, shares/finance, etc.).
+- Es-kelapa is a protected owner-supplied real-business reference. Never reprice or modify it from national research.
+- Unsupported data remains **butuh riset lanjutan**. No fabricated price, unit, recipe, conversion, yield or causal attribution.
+- Never modify `main`; no unapproved branch/merge/cherry-pick/reset/force-push. Ignore `peta.html`; do not modify `js/map_engine.js`.
+
+## Current branch checkpoint
+
+Branch: `feat/production-tier-taxonomy`  
+HEAD: `3c6f8b626475726f2d6bb68a0c7b0856347821f3`
+
+Latest code/data commits in this segment:
+- `2cc4e96d201cd9ccbb96a1b7957954576a4379b1`: added BPS 2024 crop producer-price annual national/high/low observations for eight mapped commodities.
+- `448260de7f8010da21f68b2c6a48b6df64a0c351`: corrected BPS livestock/fishery province coverage to livestock 37 (excluding DKI) and fisheries 38.
+- `1a53698877df55c474534eac35a1063b720ddb3f`: tested BPS crop/livestock/fishery price evidence and coverage.
+- `005d9fc87d1b589e6f37088bfa97c981d106a77d`: recorded the latest BPS 2025 producer-price publication metadata; numeric tables are not yet ingested.
+- `9433b436f64635f75e3f8a8c9dfa2f20cfd3f341`: attached existing regional fuel, toll, fertilizer and feed evidence to crosswalk rows.
+- `c3976430d562bb1f49e9bd63593116f9ec9bfa36`: tests existing regional cost-driver evidence.
+- `5bf2ce19cdea15e61d7c9c239f25a3d1f83ca1bf`: exposes the permanent owner es-kelapa benchmark as protected crosswalk data.
+- `fc572a8c8dc82b0c372be0b1e5b7ad3d8b906cc9`: tests protected owner coconut benchmark values.
+- `7342d7bf990bbcd89ba7879f75975d1bdccaa823`: labels red-chili producer benchmark note as unstructured pending source record.
+- `3c6f8b626475726f2d6bb68a0c7b0856347821f3`: tests producer/consumer stage separation and unstructured red-chili producer note.
+- Protocol and handoff docs are updated after code validation; read the canonical protocol for full source links and value definitions.
+
+## Crosswalk data now populated
+
+The existing `commodity_evidence_crosswalk.js` now exposes:
+1. Explicit research profiles for all 60 runtime commodity IDs and source-key integrity checks.
+2. Typed evidence categories and separate price-evidence status; output/cost/demand/population evidence is not automatically price evidence.
+3. Existing `AgroMarketReferences` market-stage observations for each commodity, with owner-verified, official, historical, derived, game-parameter and missing statuses separated.
+4. 2025 Bapanas regional price factors for six commodities: jagung (producer JPK) and kedelai, bawang merah, bawang putih, cabai merah, cabai rawit (consumer).
+5. A translated game-price preview for those six series through the existing `economic_price_translation.js`. It uses existing game `basePrice` as a legacy preview anchor, regional/national research ratio, and observed provincial min/max ratio for game band. It is pending anchor approval and `runtimePriceApplied:false`.
+6. Derived nearest-region fallbacks kept separate from exact observations. Corn has five fallback cells and soybean one; DKI corn references West Java with 0% markup applied and 30% cap recorded. No retail markup is applied to the producer-stage quote.
+7. BPS 2024 historical producer-price extremes for 12 runtime commodities (24 high/low observations): cassava, maize, shallot, tomato, papaya, tangerine, rubber, oil palm, cattle, broiler, tilapia and gourami. These are only published extremes, not full provincial matrices. Per-head standard weights are preserved; fish rows with no national reference have no calculated regional factor. All remain translation-blocked pending product-form/grade/unit/anchor comparability.
+8. Regional annual production/standing-population evidence for paddy, maize, horticulture, plantation crops, livestock, poultry and mapped aquaculture species. Annual production is not daily market stock or NPC orders.
+9. Existing regional cost-driver evidence: fuel price groups, partial official toll segments, eligible-only fertilizer HET and feed price references. These are candidate cost drivers, not a causal price decomposition.
+10. A protected `ownerBenchmark` object for es-kelapa, separate from research and translated prices.
+
+## Permanent owner es-kelapa benchmark
+
+The crosswalk exposes and tests the current `data.js` constants:
+- whole coconut retail Rp13,000;
+- farmer purchase reference Rp3,500;
+- harvest labor Rp500/coconut;
+- es kelapa Rp5,000/glass; four glasses/coconut;
+- ice Rp20,000/40 portions;
+- syrup approx. 1 L Rp20,000/50 portions;
+- cups Rp15,000/50 pcs;
+- refrigerator Rp2,000,000/capacity 200;
+- no coconut milk in owner reference; owner real stall does not sell through tengkulak;
+- coconut inventory, harvest labor, ice, syrup, cups and water remain separate cost components.
+
+The separate owner example says 200 coconuts × Rp3,500 = Rp700,000 inventory and Rp50,000 harvest labor. This does not reconcile with Rp500 × 200 = Rp100,000. Preserve both without adjustment; the quantity/scope of the Rp50,000 example needs owner clarification before it is used as a calculated total.
+
+## Latest CI
+
+GitHub Actions run **48522659139** for test commit `3c6f8b626475726f2d6bb68a0c7b0856347821f3` completed **SUCCESS**.
+- Node regression suites for market, NPC economy and inventory accounting passed.
+- UTL oil-palm, UTP broiler, UTP cattle and official 2024 livestock benchmark guards passed.
+- All standalone Node tests passed, including crosswalk source integrity, BPS 2024 price evidence, regional translation/fallbacks, provincial supply, fuel/toll/fertilizer/feed evidence, market-stage separation and owner es-kelapa protection.
+- Playwright/Chromium browser smoke and E2E passed: onboarding/save-load, gameplay harvest/sale/day transition, finance/payroll, legacy save migration and corrupt-save recovery.
+
+## Latest official sources and remaining gaps
+
+- BPS 2024 crop producer-price publication (37 provinces excluding DKI): `https://www.bps.go.id/id/publication/2025/04/22/67c2e8e76bac46931c0a0f80/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html`.
+- BPS 2024 livestock/fishery producer-price publication: `https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html`.
+- Newer BPS 2025 producer-price publications were released 24 April 2026 (crop 06200.26010; livestock/fishery 06200.26009). Their metadata is recorded, but numeric 2025 tables are **not yet ingested**. Extract those next before treating 2024 as latest.
+- Only six commodities have the current full regional Bapanas 2025 price series. The other regional prices need source-backed extraction.
+- The 12 BPS 2024 historical price records are high/low only, not complete province matrices. Several product forms/grades and anchors remain blocked.
+- Regional supply data is not reconciled to provincial household/non-household demand, feed/seed/processing needs, stocks, imports, losses or daily marketable availability.
+- Fuel/toll/fertilizer/feed references are not yet allocated into commodity-specific per-route cost factors. Missing toll routes are not zero.
+- Causal decomposition of regional price gaps remains incomplete.
+- Translated bands are preview-only; existing market-engine bands are unchanged.
+- Commodity recipes, physical input quantities, yields, losses, byproducts, labor, capacity, HPP, storage and full downstream costs remain incomplete for most items.
+- Owner canonical Library 60 and runtime 60 still differ. No ID replacement or save migration is authorized.
+
+Next executable task: extract and validate the 2025 BPS annual provincial price tables for every matching runtime commodity, then connect the resulting comparable evidence to existing translation inputs. Continue upstream-to-downstream data completion through existing engines only; do not start gameplay/UI design before the economic data maturity gate passes.
+
+---
+
 # LATEST HANDOFF — MARKET-STAGE + REGIONAL SUPPLY DATA POPULATED — 2026-12-10
 
 **New-chat startup rule:** read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` first, then this handoff, `docs/CORE_DESIGN_REGISTER_POST_DATA.md`, and relevant Library/GitHub files. Do not start editing from the old chronology without checking the current branch.
