@@ -1,3 +1,14 @@
+## 2026-12-10 — BPS SEP 2024 crop cost/yield records loaded into the existing research registry
+
+Eight crop benchmark records from BPS SEP 2024 are now populated in `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` and exposed through the existing `commodity_evidence_crosswalk.js`:
+- Runtime-mapped references: padi (Table 2.1), jagung (2.2), bawang merah (2.3), cabai rawit (2.7), and kelapa (2.10).
+- Research-only forms: cabai hijau (2.4), cabai merah besar (2.5), and cabai merah keriting (2.6); do not merge them into generic `cabai_merah`.
+- Money values from the source's thousand-Rp unit are converted to Rp ×1,000. Original denominator, UTP status, product form, period, source page and source URL remain attached.
+- Cost component breakdowns are retained where transcribed. Component-sum differences from published totals (typically Rp10; coconut -Rp10) and reported-income arithmetic differences are not normalized away.
+- This is research evidence, not complete HPP: national UTP 2024, some imputed costs/subsidies not estimated, and no regional input quantities, full asset schedules, losses or logistics. The crosswalk sets `runtimePriceApplied:false` and `gamePriceTranslationAllowed:false`.
+
+The latest CI test run 48552273383 passed. No runtime game prices, game bounds, recipe quantities, inventory conversions or the protected es-kelapa benchmark changed.
+
 ## Checkpoint — livestock table reconciliation and remaining UTP coverage (2026-10-22)
 
 ### New verification status
