@@ -159,3 +159,15 @@ test("nearest-region price fallbacks stay labelled derived and preserve the Jaka
   assert.equal(highlands.referenceProvince,"papua-tengah");
   assert.equal(highlands.sourceStatus,"derived_nearest_province_reference");
 });
+
+test("livestock price evidence keeps liveweight, carcass/meat and egg stages separate",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  assert.equal(broiler.priceEvidenceStatus,"historical_live_bird_producer_and_meat_consumer_series_separate_forms");
+  assert.deepEqual(broiler.priceEvidenceStages,["producer_live_weight","consumer_meat"]);
+  const cattle=api.snapshot.rows.find(row=>row.commodityId==="sapi_potong");
+  assert.equal(cattle.priceEvidenceStatus,"historical_liveweight_producer_and_beef_consumer_series_separate_forms");
+  const goat=api.snapshot.rows.find(row=>row.commodityId==="kambing");
+  assert.equal(goat.priceEvidenceStatus,"no_comparable_price_observation");
+  assert.equal(goat.empiricalEvidenceStatus,"partial_empirical_reference");
+});
