@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 92708441d95c14edce3a5fb3f13c550543739b7d
+head_before_this_status_commit: 69126f8a28cb1e7133c1b4a052338044e521e86d
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-9270844.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-69126f8.md
 ---
 
 # STATUS — current work snapshot
