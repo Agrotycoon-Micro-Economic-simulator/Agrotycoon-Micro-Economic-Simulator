@@ -156,7 +156,7 @@ Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan
 1. Baca dokumen ini dari awal sampai akhir sebagai dokumen pertama.
 2. Baca `docs/01-governance/STATUS.md` dan verifikasi HEAD branch langsung dari GitHub; STATUS adalah snapshot, bukan otoritas HEAD.
 3. Baca `docs/01-governance/DECISIONS.md`; jangan menafsirkan usulan lama sebagai keputusan.
-4. Baca `docs/01-governance/TODO.md` untuk satu-satunya register progres tugas. Periksa ID tugas, persentase, kriteria selesai, blocker, dan log revisi sebelum memilih pekerjaan.
+4. Baca `docs/01-governance/TODO.md` untuk satu-satunya register progres dan roadmap. TODO bukan sekadar daftar pekerjaan yang pernah muncul dalam commit: ia wajib memuat (a) pekerjaan historis/berjalan yang ditemukan dari repo, dan (b) semua pekerjaan yang direncanakan owner/kontrak/dokumen meskipun belum pernah diimplementasikan. Periksa ID tugas, persentase, kriteria selesai, blocker, dependensi, rencana engine, dan log revisi sebelum memilih pekerjaan. Jangan menghapus rencana hanya karena belum ada commit. Tambahkan tugas baru ketika dokumen, keputusan, atau kebutuhan owner memperkenalkan pekerjaan baru.
 5. Baca README folder domain yang terkait, lalu kontrak dan bukti spesifik. Untuk pekerjaan komoditas, wajib baca README komoditas, master matrix, bulk audit/register, Library DOCX audit, dan crosswalk/translasi terkait. Untuk akuntansi, wajib baca README economic models, unit economics contract, real-company accounting contract, serta dokumen runtime yang dirujuk.
 6. Periksa kode, test, dan pemanggil runtime aktual sebelum menyimpulkan status implementasi. Cari semua jalur pemakaian, bukan hanya definisi modul.
 7. Jangan menganggap konteks percakapan sebelumnya, commit message, laporan lama, atau ringkasan AI sebagai bukti status terkini.
@@ -175,7 +175,7 @@ Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan
 - Detail sumber, kriteria selesai, dependensi, dan progres terkini tetap di TODO/domain evidence; laporan hanya menyebut rujukan relevan.
 - Jika SHA baru diketahui setelah commit dibuat, commit berikutnya harus menambahkan laporan untuk commit sebelumnya. Jangan mengarang SHA atau hasil test.
 - Sebelum mengakhiri sesi, pastikan semua commit pada sesi tersebut sudah memiliki laporan. Jika perlu, buat commit pelaporan terakhir dan cantumkan laporan untuk commit sebelumnya; STATUS harus menunjuk laporan terbaru yang tersedia.
-- Setiap pekerjaan bermakna memperbarui TODO bila progres/status/tugas berubah. Tugas baru ditambahkan dengan ID berikutnya; ID lama tidak dihapus.
+- TODO menggabungkan backlog historis dan rencana masa depan. Dokumen domain/keputusan dapat menghasilkan tugas baru walau belum ada implementasi. Setiap pekerjaan bermakna memperbarui TODO bila progres/status/tugas berubah. Tugas baru ditambahkan dengan ID berikutnya; ID lama tidak dihapus.
 - Tugas 100% dapat dilewati dalam pekerjaan rutin. Audit ulang hanya bila ada perubahan dependensi/kode/data/keputusan, temuan baru, test/CI gagal, indikasi regresi, atau permintaan owner.
 - Bila tugas 100% diperbaiki, tambahkan log revisi permanen pada entri tugas di TODO: pemicu, perubahan, bukti/test, commit, dan dampak progres/status. Jangan menimpa riwayat.
 

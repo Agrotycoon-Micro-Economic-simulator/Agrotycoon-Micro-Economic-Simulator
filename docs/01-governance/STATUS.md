@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: f7188bce1eb5c6b7b8095e5ff6bd428bf8216676
+baseline_head: c0468525c5bd228eef7092893fbd8c8aba778f58
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-f7188bc.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-c046852.md
 ---
 
 # STATUS — current work snapshot
@@ -15,10 +15,10 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-f7188bc.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD at this audit: `f7188bce1eb5c6b7b8095e5ff6bd428bf8216676`.
+- Live HEAD before this update: `c0468525c5bd228eef7092893fbd8c8aba778f58`.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through current HEAD (2026-12-10). History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
-- Canonical task register: `docs/01-governance/TODO.md`. It now includes AT-001–AT-026, progress, evidence, completion criteria, blockers and scope-change log.
+- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work derived from owner decisions and domain contracts. TODO is both historical register and forward roadmap.
 - Handoff remains first-read instruction. It is not a substitute for domain documents.
 
 ## Major workstreams discovered in commit history
@@ -43,8 +43,9 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-f7188bc.md
 2. AT-005: audit real runtime call paths for all economic data and systems.
 3. AT-002/AT-003: continue primary source locator, extraction and reconciliation; preserve raw evidence and NULL.
 4. AT-004/AT-006: finish approved research-to-game translation and Tier 1–4 economics, no synthetic inputs.
-5. AT-007/AT-014–AT-022: close national/regional, NPC, government, market, logistics, accounting and persistence gates.
-6. AT-009/AT-026: full Markdown link audit and governance consistency.
+5. AT-027–AT-038: translate every relevant Library/DOCX design into system requirements and complete price, inflation, government, fiscal, monetary, trade, macro, labor and time engines; see dependency gates in TODO.
+6. AT-007/AT-014–AT-022: close national/regional, NPC, government, market, logistics, accounting and persistence gates.
+7. AT-009/AT-026: full Markdown link audit and governance consistency.
 
 ## Binding gates
 Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. D-009 requires owner approval before operational fallback/proxy/imputation/interpolation/estimate/synthetic values. Es-kelapa benchmark is immutable under D-001. `peta.html` and `js/map_engine.js` are out of active scope. Do not claim 60/60 complete economic models or runtime approval without code/test proof.
