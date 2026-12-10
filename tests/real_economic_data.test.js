@@ -24,3 +24,36 @@ assert.notEqual(producer2024.marketStage, consumer2024.marketStage, "producer an
 assert.equal(new Set(data.coconutPrices.map(row => row.period + ":" + row.marketStage)).size, 46, "no duplicate year/stage keys");
 assert.ok(data.coconutPrices.every(row => row.qualityStatus === "verified" && row.frequency === "annual"));
 console.log("PASS: official coconut price history, source provenance, units, coverage and market-stage separation.");
+
+const utp=data.utpCropBenchmarks2024;
+assert.equal(utp.publisher,"Badan Pusat Statistik");
+assert.equal(utp.catalogue,"5101026");
+assert.equal(utp.publication,"05100.25001");
+assert.equal(utp.period,"2024");
+assert.equal(utp.unitType,"UTP");
+assert.equal(utp.moneyConversion.factor,1000);
+assert.equal(Object.keys(utp.records).length,8);
+assert.equal(utp.records.padi.productionCostRp,15287590);
+assert.equal(utp.records.padi.incomeArithmeticDifferenceRp,-160);
+assert.equal(utp.records.jagung.productionCostRp,11486060);
+assert.equal(utp.records.jagung.costComponentsDifferenceFromReportedCostRp,10);
+assert.equal(utp.records.bawang_merah.table,"2.3");
+assert.equal(utp.records.bawang_merah.producerPriceRpPerKg,20630);
+assert.equal(utp.records.bawang_merah.productivity.equivalentKgPerHa,7300);
+assert.equal(utp.records.cabai_rawit.table,"2.7");
+assert.equal(utp.records.cabai_rawit.costRpPerKg,15730);
+assert.equal(utp.records.cabai_rawit.costComponentsDifferenceFromReportedCostRp,10);
+assert.equal(utp.records.kelapa.denominator,"per 100 pohon; UTP panen sendiri");
+assert.equal(utp.records.kelapa.productionCostRp,4642550);
+assert.equal(utp.records.kelapa.costComponentsDifferenceFromReportedCostRp,-10);
+assert.equal(utp.runtimePriceApplied,false);
+assert.equal(utp.gamePriceTranslationAllowed,false);
+for(const [id,row] of Object.entries(utp.records)){
+  assert.equal(row.runtimeMappingStatus.startsWith("unmapped_"),["cabai_hijau","cabai_merah_besar","cabai_merah_keriting"].includes(id));
+  if(row.costComponentsRp){
+    const sum=Object.values(row.costComponentsRp).reduce((total,value)=>total+value,0);
+    assert.equal(sum,row.costComponentsSumRp,id+" component sum must match preserved audit");
+    assert.equal(sum-row.productionCostRp,row.costComponentsDifferenceFromReportedCostRp,id+" component difference must remain explicit");
+  }
+}
+console.log("PASS: BPS SEP 2024 crop cost/yield records preserve source units, component audits, product-form gates and non-runtime status.");
