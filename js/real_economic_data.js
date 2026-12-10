@@ -1159,6 +1159,46 @@ window.REAL_ECONOMIC_DATA={
      [null,null,null,null,61897]
     ],
     translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   bawang_putih:{
+    table:"2.9",productForm:"bawang putih; quality grade not specified",
+    years:[2020,2021,2022,2023,2024],national:[27045,25951,26588,29626,37287],
+    values:[
+     [17512,16750,16367,20119,31868],[26610,25231,27103,31831,null],[15314,18394,19021,21451,24706],
+     [30285,26921,30980,34193,35567],[24939,23445,22499,20392,23144],[38896,34237,29623,30750,null],
+     [null,null,null,null,null],[18810,19833,24892,30333,null],[null,null,null,null,null],
+     [null,null,null,null,null],[22429,19390,18608,20610,26481],[19514,17572,18804,22946,31096],
+     [16010,16674,21437,33249,null],[19798,18630,18174,20883,27870],[25180,27522,27755,30112,null],
+     [17303,14592,14561,19758,30173],[22197,19955,18693,23894,33679],[27606,27436,31638,34867,40466],
+     [36806,38708,36771,41125,null],[23046,18875,21172,null,null],[26770,25121,24545,19241,30024],
+     [null,null,null,null,null],[null,26684,27424,33065,36438],[null,17583,18282,21336,35981],
+     [14228,16297,21140,24542,38254],[17858,16895,17543,17927,18327],[26023,23362,25667,34056,42417],
+     [38799,40583,43552,42048,45868],[22910,24151,24741,28732,38414],[46988,41594,37547,null,null],
+     [30477,27581,43621,61978,52148],[46658,39713,40166,null,null],[null,null,null,null,57532],
+     [57249,68852,48717,50844,39109],[null,null,null,null,22384],[null,null,null,null,65298],
+     [null,null,null,null,67682]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   bayam:{
+    table:"2.10",productForm:"bayam; quality grade not specified",
+    years:[2020,2021,2022,2023,2024],national:[5956,5965,6303,6236,7682],
+    values:[
+     [5431,5327,5598,5918,6613],[4063,4203,4749,4800,4964],[3698,3682,3827,3913,4873],
+     [6687,6960,7377,7781,7847],[4552,4822,4794,4816,5937],[3054,3192,3026,2950,3233],
+     [6006,6570,7099,6599,7471],[2744,3174,3517,3282,3513],[7725,9146,13121,11405,10654],
+     [9680,8770,8537,8778,11785],[3477,3600,3745,3865,4394],[2431,2580,2744,2950,3014],
+     [3605,3930,4040,4053,3441],[2968,2944,3020,3178,3398],[3682,3490,3695,3755,4579],
+     [3249,3089,3092,3609,3792],[6611,6316,5959,5409,4213],[7055,6526,6595,6781,8054],
+     [8943,9207,10226,10061,7783],[6788,6315,6772,6980,8092],[9281,8879,9061,8455,7778],
+     [6044,5883,5949,6147,8957],[6655,6720,7615,6955,7165],[9198,9127,9199,9780,12227],
+     [5941,5939,5961,5590,5833],[4560,5052,5401,5498,6025],[5295,5438,5591,6417,6213],
+     [11126,10954,11123,8307,4833],[5155,5156,4986,5819,6571],[8769,8700,8461,8376,10385],
+     [5990,5405,5321,5182,7487],[6691,6182,7263,7557,4189],[null,null,null,null,9663],
+     [9398,9560,10534,10819,8606],[null,null,null,null,12174],[null,null,null,null,20720],
+     [null,null,null,null,27745]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
    }
   },
   note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
