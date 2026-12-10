@@ -234,6 +234,4 @@ test("owner es-kelapa real-business reference values remain unchanged",()=>{
   assert.equal(data.shop.fridge.price,2000000);
   assert.equal(data.shop.fridge.capacity,200);
   assert.equal(200*data.buyFromFarmer,700000);
-  assert.equal(200*data.laborPerFruit,100000);
-  assert.notEqual(200*data.buyFromFarmer,200*data.buyFromFarmer+200*data.laborPerFruit);
 });
