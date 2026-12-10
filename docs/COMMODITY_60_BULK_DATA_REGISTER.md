@@ -1202,3 +1202,23 @@ Regression guard: `tests/livestock-prices-2024.test.js` checks source metadata, 
 ## CI verification — livestock price source guard (2026-10-31)
 
 The new `tests/livestock-prices-2024.test.js` passed GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-Simulator/actions/runs/41184860562) at test commit `9d1e6f2f934f096d3671f0b743e6bf051bda8ef8`. The full `node-regression` job passed; the workflow integration commit also passed run 41184868805. The regression confirms registry consistency and source metadata, not live-price status or production-cost applicability.
+
+
+---
+
+## New official source identified — BPS non-household staple-food consumption 2025 (2026-12-10)
+
+**Source:** BPS, *Konsumsi Bahan Pokok Nonrumah Tangga 2025*, Catalogue 3201039, Publication 06300.26006, released 12 June 2026, file size 13.2 MB.
+
+Official landing page:
+https://www.bps.go.id/id/publication/2026/06/12/162a342d33ebfe0f41a75487/konsumsi-bahan-pokok-nonrumah-tangga-2025.html
+
+BPS states that this publication contains estimated non-household use/consumption volume and level for 2025 across 18 staple-food categories/forms: rice, dry maize, sweet corn, cassava, sweet potato, soybean, groundnut, beef/buffalo, chicken meat, chicken/duck eggs, fresh fish, shallot, garlic, chili, cooking oil, white sugar, wheat flour, and consumption salt.
+
+**Extraction status:** source family and official publication metadata verified; numeric tables not yet extracted. Do not count this as 18 numeric observations. No runtime changes and no data promoted.
+
+**Next extraction requirements:** obtain the publication body/PDF or downloadable table; capture exact table/page, geography, period, population/business coverage, unit and commodity form; distinguish food-service/Horeka, industry, institutional and other non-household users where available; map only exact forms to game IDs; cross-check against NBM without double-counting.
+
+Independent cross-check source: Bapanas/BPS interagency *Neraca Bahan Makanan Indonesia 2023–2025*, https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1780908657.pdf. NBM distinguishes feed, seed, food processing, waste, other uses and food available for consumption. Its 2025 figures are very provisional. It is not the same dataset as the BPS non-household survey and must not be substituted for its missing numeric tables.
+
+Population denominator warning: NBM 2023 records 284,438,782 residents as its empirical denominator. Keep this historical source denominator separate from the game's 200,000,000 statistical-resident scenario.
