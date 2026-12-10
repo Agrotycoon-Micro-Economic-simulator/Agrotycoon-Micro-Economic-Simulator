@@ -426,8 +426,8 @@ test('administrative kg references for strawberry and cotton remain excluded fro
 test('official strawberry and cotton production mass units are recorded without inventing transaction units',()=>{
  const units=context.AgroCommodityUnits;
  const report=units.auditQuantityContractCoverage();
- assert.equal(report.agronomyProductionUnitReferenceCount,2);
- assert.deepEqual(Array.from(report.agronomyProductionUnitReferenceIds).sort(),['kapas','stroberi']);
+ assert.equal(report.agronomyProductionUnitReferenceCount,3);
+ assert.deepEqual(Array.from(report.agronomyProductionUnitReferenceIds).sort(),['kapas','padi','stroberi']);
  for(const id of ['stroberi','kapas']){
   const ref=units.agronomyProductionUnitRegistry[id];
   assert.equal(ref.measurementUnit,'kg/ha');
