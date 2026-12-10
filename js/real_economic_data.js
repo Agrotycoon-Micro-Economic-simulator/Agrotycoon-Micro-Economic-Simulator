@@ -1058,6 +1058,29 @@ window.REAL_ECONOMIC_DATA={
   },
   note:"The BPS publication reports 2024 annual average producer prices and names the province with the highest and lowest annual average for these selected commodities. This object stores only those published national/high/low observations; it does not reconstruct the other 35 provincial values. Values remain separate from the 2025 Bapanas consumer/producer series. Do not treat the high/low points as a full provincial price matrix or as causal decomposition."
  },
+ bpsLivestockFishProducerPriceExtremes2024:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  marketStage:"producer",
+  status:"official_published_annual_regional_extremes_only",
+  coverage:{provinceCount:38,coverageStatus:"BPS_publication_reports_38_provinces; stored values are only published high_low examples"},
+  source:{
+   publisher:"Badan Pusat Statistik",
+   title:"Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024",
+   catalogue:"7103013",publicationNumber:"06200.25012",releaseDate:"2025-04-22",
+   officialUrl:"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html",
+   tablePdfMirror:"https://assets.dataindonesia.id/2025/09/20/1758375725357-43-statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.pdf",
+   qualityStatus:"official_bps_publication_content_mirrored_for_extraction"
+  },
+  surveyMethod:{collection:"monthly rural producer-price survey",respondentsPerCommodityPerProvince:{"min":2,"max":3},qualityDifferenceMayExplainRegionalVariation:true},
+  records:{
+   sapi_potong:{productForm:"live cattle, standard weight 250 kg per head",sourceUnit:"Rp/head (standard 250 kg)",normalizedUnit:"Rp/head (standard 250 kg)",nationalAverageSource:19009894,high:{province:"papua-tengah",sourceValue:29792579},low:{province:"nusa-tenggara-timur",sourceValue:10014991},translationEligibility:false,blockingReason:"game anchor and liveweight/standard-head market-unit equivalence require review"},
+   ayam_pedaging:{productForm:"live broiler, standard weight 1.5 kg per head",sourceUnit:"Rp/head (standard 1.5 kg)",normalizedUnit:"Rp/head (standard 1.5 kg)",nationalAverageSource:52111,high:{province:"papua-selatan",sourceValue:121193},low:{province:"di-yogyakarta",sourceValue:26607},translationEligibility:false,blockingReason:"game anchor and liveweight/standard-head market-unit equivalence require review"},
+   nila:{productForm:"tilapia; quality grade not specified",sourceUnit:"Rp/kg",normalizedUnit:"Rp/kg",nationalAverageSource:null,high:{province:"papua-tengah",sourceValue:70808},low:{province:"lampung",sourceValue:25202},translationEligibility:false,blockingReason:"national average and game anchor comparability not yet recorded"},
+   gurami:{productForm:"giant gourami; quality grade not specified",sourceUnit:"Rp/kg",normalizedUnit:"Rp/kg",nationalAverageSource:null,high:{province:"papua-barat",sourceValue:94026},low:{province:"sumatera-selatan",sourceValue:30225},translationEligibility:false,blockingReason:"national average and game anchor comparability not yet recorded"}
+  },
+  note:"Only the national annual average where explicitly published and the named high/low province observations are stored. This is not a full provincial matrix. The BPS methodology states that prices are collected from 2–3 respondents per commodity in each province and that striking inter-provincial differences may reflect product quality. Preserve per-head standard weights; do not silently convert head prices into kg prices."
+ },
  missingDataRegister:[{dataset:"regionalConsumerPrices2025",field:"province commodity cells",status:"source_published_unavailable",cells:["sumatera-selatan:jagung","kepulauan-bangka-belitung:jagung","dki-jakarta:jagung","kalimantan-utara:jagung","papua-pegunungan:jagung","papua-pegunungan:kedelai"],policy:"Keep null; no proxy province or zero imputation."},{dataset:"poultryPopulation2025",field:"DKI Jakarta poultry stocks",status:"source_published_unavailable",cells:["dki-jakarta:ayam_ras_petelur","dki-jakarta:ayam_ras_pedaging"],policy:"BPS ellipsis is unavailable, not zero."},
   {dataset:"maizeProvincialProduction2025Partial",field:"province-level 2025 production",status:"official_source_coverage_incomplete",coverage:{verifiedProvinces:2,totalProvinces:38,unverifiedProvinces:36},policy:"Do not allocate the national remainder to the other provinces; ingest the corresponding official BPS province releases or table values first."},
   {dataset:"maizeProvincialProduction2025Provisional",field:"DKI Jakarta province production",status:"source_excluded_from_KSA",coverage:{availableProvinces:37,totalProvinces:38},policy:"BPS KSA excludes DKI Jakarta; keep null and do not infer zero. This provisional 2025 series is separate from the final national aggregate."},{dataset:"riceNationalFoodDemand",field:"nationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Projection is preserved; actual balance needs same-period stock, trade, loss and demand inputs."},{dataset:"maizeNationalDemand",field:"maizeNationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Final production alone is insufficient for a realized balance."},{dataset:"tollSegments",field:"unlisted routes",status:"not_yet_verified",policy:"No estimated tariff; add only from official dated BPJT/PU or operator source."}],
