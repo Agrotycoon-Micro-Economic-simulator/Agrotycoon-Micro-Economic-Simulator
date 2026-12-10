@@ -201,6 +201,7 @@
       }else missingRegions.push(region);
     });
     return Object.freeze({commodityId,unit:evidenceUnit,period:"2024",
+      gameAnchorUnit:item.gameAnchorUnit||null,anchorUnitNote:item.anchorUnitNote||null,
       historicalYears:Object.freeze(item.years.slice()),marketStage:"producer",
       productForm:item.productForm,nationalReference,
       nationalSeries:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,item.national[i]]))),
