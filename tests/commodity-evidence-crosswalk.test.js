@@ -7,7 +7,7 @@ const vm=require("node:vm");
 function loadRuntimeCrosswalk(){
   const context=vm.createContext({});
   context.window=context;
-  for(const file of ["commodities.js","real_economic_data.js","economic_price_translation.js","commodity_evidence_crosswalk.js"]){
+  for(const file of ["commodities.js","market_engine.js","real_economic_data.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
     const filename=path.join(__dirname,"..","js",file);
     vm.runInContext(fs.readFileSync(filename,"utf8"),context,{filename:file});
   }
@@ -170,4 +170,20 @@ test("livestock price evidence keeps liveweight, carcass/meat and egg stages sep
   const goat=api.snapshot.rows.find(row=>row.commodityId==="kambing");
   assert.equal(goat.priceEvidenceStatus,"no_comparable_price_observation");
   assert.equal(goat.empiricalEvidenceStatus,"partial_empirical_reference");
+});
+
+test("crosswalk consumes existing market-stage references and preserves owner-verified coconut prices",()=>{
+  const {api,context}=loadRuntimeCrosswalk();
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(coconut.protectedOwnerBenchmark,true);
+  assert.ok(coconut.marketStageEvidenceSummary.ownerVerifiedCount>=2);
+  const ownerDirect=coconut.marketStageEvidence.find(row=>row.stage==="direct"&&row.evidenceStatus==="owner_verified_field_price");
+  assert.ok(ownerDirect);
+  assert.equal(ownerDirect.value,13000);
+  assert.equal(ownerDirect.unit,"Rp/buah");
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  assert.ok(maize.marketStageEvidence.some(row=>row.evidenceStatus==="official_observation"&&row.period==="2026-01"));
+  assert.ok(maize.marketStageEvidence.some(row=>row.evidenceStatus==="game_parameter"));
+  assert.equal(context.MARKET_ENGINE.getPrice("jagung"),5992);
+  assert.equal(maize.translatedGameBandPreview.runtimePriceApplied,false);
 });
