@@ -1,18 +1,73 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {buildCrosswalk}=require("../js/commodity_evidence_crosswalk.js");
-const catalog=Array.from({length:60},(_,i)=>({id:"commodity_"+i,name:"Commodity "+i,category:"test",basePrice:100,marketBoundsStatus:"game_balance_band"}));
-catalog[0].id="kelapa";
-test("crosswalk preserves 60 catalog items and does not mark incomplete evidence translation-ready",()=>{
- const result=buildCrosswalk(catalog);
- assert.equal(result.commodityCount,60);
- assert.equal(result.translationReadyCount,0);
- assert.equal(result.rows[0].empiricalEvidenceStatus,"empirical_reference_available");
- assert.equal(result.rows[0].gameAnchorStatus,"owner_defined_game_parameter");
- assert.equal(result.rows[1].empiricalEvidenceStatus,"butuh_riset_lanjutan");
- assert.equal(result.rows.every(row=>row.translationReady===false),true);
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+
+function loadRuntimeCrosswalk(){
+  const context=vm.createContext({});
+  context.window=context;
+  for(const file of ["commodities.js","real_economic_data.js","commodity_evidence_crosswalk.js"]){
+    const filename=path.join(__dirname,"..","js",file);
+    vm.runInContext(fs.readFileSync(filename,"utf8"),context,{filename:file});
+  }
+  return {
+    context,
+    catalog:vm.runInContext("COMMODITIES",context),
+    realData:context.REAL_ECONOMIC_DATA,
+    api:context.AgroCommodityEvidenceCrosswalk
+  };
+}
+
+test("runtime crosswalk covers the actual 60-item catalog and preserves source-key integrity",()=>{
+  const {catalog,realData,api}=loadRuntimeCrosswalk();
+  assert.equal(catalog.length,60);
+  assert.ok(api&&api.snapshot);
+  const result=api.snapshot;
+  assert.equal(result.commodityCount,60);
+  assert.equal(result.rows.length,60);
+  assert.equal(result.translationReadyCount,0);
+  assert.equal(result.evidenceAvailableCount+result.partialEvidenceCount+result.researchGapCount,60);
+  assert.deepEqual(
+    result.rows.map(row=>row.commodityId),
+    catalog.map(item=>item.id)
+  );
+  for(const row of result.rows){
+    assert.equal(row.translationReady,false,row.commodityId+" must remain blocked pending approval");
+    assert.ok(row.gameAnchorPrice===null||Number.isFinite(row.gameAnchorPrice));
+    for(const key of row.sourceKeys){
+      assert.ok(Object.prototype.hasOwnProperty.call(realData,key),
+        row.commodityId+" references missing research key "+key);
+    }
+  }
 });
+
+test("physical transaction-unit evidence is exposed separately from price evidence and game bounds",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const result=api.snapshot;
+  const withUnitEvidence=result.rows.filter(row=>row.marketUnitEvidence);
+  assert.ok(withUnitEvidence.length>0);
+  for(const row of withUnitEvidence){
+    assert.ok(row.marketUnitEvidence.unit);
+    assert.ok(row.marketUnitEvidence.productForm);
+    assert.ok(row.marketUnitEvidence.status);
+    assert.equal(row.translationReady,false);
+  }
+  assert.ok(result.rows.every(row=>row.quantityScaleStatus==="unconverted_legacy_simulation_index"));
+  assert.ok(result.rows.every(row=>row.gameBoundsStatus==="game_balance_band"));
+});
+
+test("owner coconut anchor remains distinct from empirical price observations",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(coconut.gameAnchorStatus,"owner_defined_game_parameter");
+  assert.equal(coconut.gameAnchorPrice,3500);
+  assert.equal(coconut.empiricalEvidenceStatus,"empirical_reference_available");
+  assert.equal(coconut.translationReady,false);
+});
+
 test("crosswalk rejects duplicate or missing commodity identifiers",()=>{
- assert.throws(()=>buildCrosswalk([{id:"x"},{id:"x"}]),/duplicate/);
- assert.throws(()=>buildCrosswalk([{name:"missing"}]),/duplicate/);
+  const {api}=loadRuntimeCrosswalk();
+  assert.throws(()=>api.buildCrosswalk([{id:"x"},{id:"x"}]),/duplicate/);
+  assert.throws(()=>api.buildCrosswalk([{name:"missing"}]),/duplicate/);
 });
