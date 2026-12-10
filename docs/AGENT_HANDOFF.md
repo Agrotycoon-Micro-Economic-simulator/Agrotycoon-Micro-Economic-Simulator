@@ -2703,7 +2703,7 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Physical inventory conversion remains enabled for 0/60 commodities. Every quantity contract retains a null conversion factor and a blocked conversion status pending a commodity-specific verified factor and fixture.
 - The new regression assertions require 58/60 unit references, exactly 2 explicit gaps, 3 agronomy production-unit references and 0 physical inventory conversions. They also verify that all source keys remain valid and the game price bands remain game-balance bands.
 - No live game price, game bounds, market orders, inventory quantity or recipe values were changed. Runtime market-price translation remains deliberately separate and gated.
-- Validation status for commits `9fe42a7` and `35d92c3`: changes are committed on the feature branch; GitHub Actions has not yet returned a workflow run for the test commit at the time of this handoff. Do not infer test success from the earlier CI run 893, which predates these changes.
+- Validation status at initial handoff: workflow had not yet returned. **Superseded by the completion record below:** CI run 895 subsequently passed for test commit `35d92c3`.
 
 
 - CI completion: GitHub Actions run **895** (run ID `48513480204`) completed **SUCCESS** for test commit `35d92c3e7c0728f0e83a4b52c9f19793f97b7e47`. Node regression, all standalone Node tests, Playwright/Chromium installation, browser smoke and E2E all completed successfully.
