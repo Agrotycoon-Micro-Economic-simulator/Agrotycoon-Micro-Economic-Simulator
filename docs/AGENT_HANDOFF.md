@@ -2692,3 +2692,15 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 
 
 - Validation completion update: GitHub Actions run 893 for `332f7e160261d3f16a946db67b4d8c13f45a959b` completed **SUCCESS**. All Node regression and standalone suites passed; Playwright/Chromium installation, browser smoke and E2E also completed successfully. This validates the crosswalk implementation and tests at that code commit. The later handoff-only documentation commit does not change runtime code or tests.
+
+
+## 2026-12-10 — Quantity-contract evidence surfaced in the 60-commodity crosswalk
+
+- The crosswalk now reads the existing `AgroCommodityUnits` API from the already-loaded commodity catalog and exposes each commodity's `quantityContract` independently from price evidence.
+- It also exposes the official agronomy production-unit record, when present. Production measurement (for example kg/ha) is explicitly not treated as a producer transaction unit or a physical inventory conversion.
+- Current catalog audit: 60 quantity contracts; 58 have a documented producer transaction-unit reference and 2 remain without a verified market transaction unit. The missing references are not filled with guessed units.
+- Three separate agronomy production-unit records are exposed for the catalog. These are evidence references, not authorization to convert the game's legacy quantity index.
+- Physical inventory conversion remains enabled for 0/60 commodities. Every quantity contract retains a null conversion factor and a blocked conversion status pending a commodity-specific verified factor and fixture.
+- The new regression assertions require 58/60 unit references, exactly 2 explicit gaps, 3 agronomy production-unit references and 0 physical inventory conversions. They also verify that all source keys remain valid and the game price bands remain game-balance bands.
+- No live game price, game bounds, market orders, inventory quantity or recipe values were changed. Runtime market-price translation remains deliberately separate and gated.
+- Validation status for commits `9fe42a7` and `35d92c3`: changes are committed on the feature branch; GitHub Actions has not yet returned a workflow run for the test commit at the time of this handoff. Do not infer test success from the earlier CI run 893, which predates these changes.
