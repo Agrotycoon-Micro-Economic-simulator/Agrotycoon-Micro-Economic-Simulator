@@ -534,7 +534,22 @@
         note:evidence.note
       });
     });
+    const runtimeIds=new Set(rows.map(row=>row.commodityId));
+    const unmappedResearchRecords=Object.entries((root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024?.records||{})
+      .filter(([commodityId])=>!runtimeIds.has(commodityId))
+      .map(([commodityId,record])=>Object.freeze({commodityId,sourceKey:"kementanProducerPrices2024",
+        sourceTable:record.table,productForm:record.productForm,unit:record.unit||((root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024.unit),
+        nationalReference:record.national[record.years.indexOf(2024)],
+        exactRegionalObservationCount:record.values.reduce((count,values)=>count+(typeof values[record.years.indexOf(2024)]==="number"?1:0),0),
+        runtimeMappingStatus:"unmapped_runtime_id",
+        translationEligibility:false,
+        blockingReason:"No matching runtime commodity ID; do not create or rename runtime IDs without owner-approved inventory/save migration.",
+        source:(root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024.source.url,
+        record:Object.freeze(record)}));
     return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:0,
+      unmappedResearchRecords:Object.freeze(unmappedResearchRecords),
+      unmappedResearchRecordCount:unmappedResearchRecords.length,
+      unmappedResearchObservationCount:unmappedResearchRecords.reduce((sum,row)=>sum+row.exactRegionalObservationCount,0),
       researchProfileCount:rows.filter(x=>Object.prototype.hasOwnProperty.call(researchMap,x.commodityId)).length,
       sourceKeyIntegrityFailureCount:rows.filter(x=>!x.sourceKeyIntegrity).length,
       regionalPriceEvidenceCommodityCount:rows.filter(x=>x.regionalPriceEvidence).length,
