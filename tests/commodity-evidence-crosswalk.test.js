@@ -415,8 +415,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,6);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,201);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,10);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,341);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -462,4 +462,28 @@ test("Kementan 2024 red-chili producer matrices cover 36 and 37 provinces separa
   assert.equal(rawit.kementanRegionalPriceEvidence.records.find(row=>row.region==="papua-pegunungan").value,80314);
   assert.equal(rawit.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(rawit.translatedProducerGameBandPreview.regionalPrices.length,37);
+});
+
+test("Kementan 2024 full provincial matrices cover long beans, water spinach, potato and cucumber",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const beans=api.snapshot.rows.find(row=>row.commodityId==="kacang_panjang");
+  assert.equal(beans.kementanRegionalPriceEvidence.sourceTable,"2.14");
+  assert.equal(beans.kementanRegionalPriceEvidence.nationalReference,7857);
+  assert.equal(beans.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
+  assert.equal(beans.translatedProducerGameBandPreview.regionalPrices.length,37);
+  const waterSpinach=api.snapshot.rows.find(row=>row.commodityId==="kangkung");
+  assert.equal(waterSpinach.kementanRegionalPriceEvidence.sourceTable,"2.15");
+  assert.equal(waterSpinach.kementanRegionalPriceEvidence.nationalReference,6578);
+  assert.equal(waterSpinach.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.equal(waterSpinach.kementanRegionalPriceEvidence.missingRegions.length,1);
+  const potato=api.snapshot.rows.find(row=>row.commodityId==="kentang");
+  assert.equal(potato.kementanRegionalPriceEvidence.sourceTable,"2.16");
+  assert.equal(potato.kementanRegionalPriceEvidence.nationalReference,16790);
+  assert.equal(potato.kementanRegionalPriceEvidence.exactRegionalObservationCount,31);
+  assert.equal(potato.kementanRegionalPriceEvidence.missingRegions.length,6);
+  const cucumber=api.snapshot.rows.find(row=>row.commodityId==="mentimun");
+  assert.equal(cucumber.kementanRegionalPriceEvidence.sourceTable,"2.17");
+  assert.equal(cucumber.kementanRegionalPriceEvidence.nationalReference,6411);
+  assert.equal(cucumber.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.equal(cucumber.kementanRegionalPriceEvidence.missingRegions.length,1);
 });
