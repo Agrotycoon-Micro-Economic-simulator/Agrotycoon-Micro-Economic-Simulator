@@ -420,8 +420,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,697);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -519,8 +519,8 @@ test("Kementan 2024 matrices extend to cabbage, long eggplant, tomato, carrot an
   assert.equal(citrus.kementanRegionalPriceEvidence.nationalReference,11802);
   assert.equal(citrus.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(citrus.translatedProducerGameBandPreview.regionalPrices.length,37);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,697);
 });
 
 test("Kementan papaya, watermelon and coconut matrices preserve product and owner-reference gates",()=>{
@@ -545,8 +545,8 @@ test("Kementan papaya, watermelon and coconut matrices preserve product and owne
   assert.equal(coconut.translatedProducerGameBandPreview,null);
   assert.equal(coconut.ownerBenchmark.protectedFromResearchTranslation,true);
   assert.equal(coconut.ownerBenchmark.wholeCoconutRetailPrice,13000);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,697);
 });
 
 test("Kementan oil-palm and thick-rubber producer matrices preserve units and block unverified forms",()=>{
@@ -565,6 +565,30 @@ test("Kementan oil-palm and thick-rubber producer matrices preserve units and bl
   assert.equal(rubber.kementanRegionalPriceEvidence.records.find(row=>row.region==="sulawesi-selatan").value,11053);
   assert.equal(rubber.kementanRegionalPriceEvidence.translationEligibility,false);
   assert.equal(rubber.translatedProducerGameBandPreview,null);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,697);
+});
+
+test("robusta and cocoa producer matrices map to runtime while unmapped crops remain research-only",()=>{
+  const {api,catalog}=loadRuntimeCrosswalk();
+  const coffee=api.snapshot.rows.find(row=>row.commodityId==="kopi");
+  assert.equal(coffee.kementanRegionalPriceEvidence.sourceTable,"2.32");
+  assert.equal(coffee.kementanRegionalPriceEvidence.nationalReference,38789);
+  assert.equal(coffee.kementanRegionalPriceEvidence.exactRegionalObservationCount,22);
+  assert.equal(coffee.kementanRegionalPriceEvidence.translationEligibility,false);
+  assert.equal(coffee.translatedProducerGameBandPreview,null);
+  const cocoa=api.snapshot.rows.find(row=>row.commodityId==="kakao");
+  assert.equal(cocoa.kementanRegionalPriceEvidence.sourceTable,"2.33");
+  assert.equal(cocoa.kementanRegionalPriceEvidence.nationalReference,47270);
+  assert.equal(cocoa.kementanRegionalPriceEvidence.exactRegionalObservationCount,30);
+  assert.equal(cocoa.translatedProducerGameBandPreview.regionalPrices.length,30);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,697);
+  assert.equal(api.snapshot.unmappedResearchRecordCount,3);
+  assert.equal(api.snapshot.unmappedResearchObservationCount,65);
+  const unmapped=api.snapshot.unmappedResearchRecords;
+  assert.deepEqual(unmapped.map(row=>row.commodityId).sort(),["cengkeh","kemiri","pala"]);
+  assert.deepEqual(unmapped.map(row=>row.sourceTable).sort(),["2.35","2.36","2.37"]);
+  assert.ok(unmapped.every(row=>row.runtimeMappingStatus==="unmapped_runtime_id"&&row.translationEligibility===false));
+  assert.ok(!catalog.some(row=>["cengkeh","kemiri","pala"].includes(row.id)));
 });
