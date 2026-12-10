@@ -1,7 +1,7 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_sha_last_verified: 60c93fe1a682f2dff913db368dce6dda825ff2b3
+head_sha_verified_before_status_refresh: 7b14d187a6ec7d956be84ea324d1ad5911a47300
 head_verified_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
@@ -16,7 +16,7 @@ updated_at: 2026-12-10
 
 ## Kondisi repository
 - Branch kerja: `feat/production-tier-taxonomy`.
-- HEAD terakhir diverifikasi setelah konsolidasi handoff: `60c93fe1a682f2dff913db368dce6dda825ff2b3`.
+- HEAD terakhir diverifikasi sebelum commit refresh STATUS ini: `7b14d187a6ec7d956be84ea324d1ad5911a47300`. Karena pembaruan STATUS menghasilkan commit baru, agent berikutnya tetap wajib fetch HEAD branch sebelum write.
 - CI terakhir yang terverifikasi: run `48553416917`, SUCCESS untuk commit kode/test `eb79a7bbf7d8e8c602e41097f8b11149522fb75b`.
 - Commit dokumentasi setelah commit CI tersebut tidak mengubah kode/test pada rangkaian perubahan yang diperiksa. Jangan menyebut HEAD terbaru telah diuji CI; tidak ada run baru yang diklaim.
 - Handoff lama 511 KB disalin utuh ke `docs/handoff/archive/AGENT_HANDOFF_legacy_2026-12-10.md`; `docs/AGENT_HANDOFF.md` sekarang menjadi pedoman ringkas.
