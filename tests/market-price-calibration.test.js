@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { calibrate, gameBand } = require("../js/market_price_calibration.js");
+const { calibrate, empiricalReference } = require("../js/market_price_calibration.js");
 
 const observations = [
   { commodityId: "cabai_merah", value: 24000, unit: "Rp/kg", marketStage: "producer", geography: "Indonesia", period: "2024", qualityStatus: "verified", sourceId: "BPS-SEP-2024" },
@@ -34,17 +34,16 @@ test("requires complete empirical contract and valid observations", () => {
   assert.equal(calibrate(null, contract).status, "invalid_observations");
 });
 
-test("game price band preserves empirical range and records explicit game calibration", () => {
+test("empirical reference remains empirical and is not translated into game price", () => {
   const empirical = calibrate(observations, contract);
-  const band = gameBand(empirical, { lowerFactor: 0.9, upperFactor: 1.1 });
-  assert.equal(band.empiricalFloor, 24000);
-  assert.equal(band.empiricalCeiling, 27810);
-  assert.equal(band.floor, 21600);
-  assert.equal(band.ceiling, 30591);
-  assert.equal(band.status, "game_band_calibrated_from_empirical");
+  const reference = empiricalReference(empirical);
+  assert.equal(reference.floor, 24000);
+  assert.equal(reference.ceiling, 27810);
+  assert.equal(reference.status, "empirical_observed_range_reference_only");
+  assert.equal("gameFloor" in reference, false);
 });
 
-test("refuses to generate a calibrated band from missing empirical data", () => {
-  assert.throws(() => gameBand({ ok: false }), /verified empirical range/);
-  assert.throws(() => gameBand(calibrate([], contract), { lowerFactor: 2, upperFactor: 1 }), /verified empirical range/);
+test("refuses to create an empirical reference from missing evidence", () => {
+  assert.throws(() => empiricalReference({ ok: false }), /verified empirical range/);
+  assert.throws(() => empiricalReference(calibrate([], contract)), /verified empirical range/);
 });
