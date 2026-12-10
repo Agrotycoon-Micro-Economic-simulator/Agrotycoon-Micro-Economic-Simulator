@@ -1,10 +1,11 @@
 # Agrotycoon Documentation Hub
 
-## Mandatory entry sequence
-1. [Current status](01-governance/STATUS.md)
-2. [Agent handoff](01-governance/AGENT_HANDOFF.md)
-3. [Owner decisions](01-governance/DECISIONS.md)
-4. Read the relevant domain folder README before editing.
+## Mandatory entry sequence — do not skip
+1. **[AGENT HANDOFF — mandatory first document](01-governance/AGENT_HANDOFF.md)**. Read the entire file before any research, code inspection, edits, or commits. It contains cross-session operating rules, project complexity, source/data gates, architecture contracts, commit-report requirements, and the domain-document reading routes.
+2. [Current STATUS](01-governance/STATUS.md). Verify branch HEAD directly; STATUS is a snapshot and can lag.
+3. [Owner DECISIONS](01-governance/DECISIONS.md). Treat only explicit active owner decisions as binding.
+4. Read the relevant domain folder README, then every linked contract/evidence document needed for the task. Inspect current runtime code and tests before claiming implementation status.
+5. Every commit must have its own report in `01-governance/commit-reports/`; no unreported commit may be left at session handoff.
 
 ## Folder map and translation destinations
 | Folder | Contents | Destination |

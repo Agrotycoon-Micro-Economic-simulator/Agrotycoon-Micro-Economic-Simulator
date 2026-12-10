@@ -1,17 +1,18 @@
 # AGENT HANDOFF — Agrotycoon Micro-Economic Simulator
 
-> **Dokumen operasional utama.** Agent wajib membaca dokumen ini sebelum bekerja. Status terkini berada di `docs/01-governance/STATUS.md`; keputusan owner berada di `docs/01-governance/DECISIONS.md`. Dokumen riset dan kontrak domain tetap menjadi sumber detail sesuai tautan di bawah.
+> **DOKUMEN PERTAMA WAJIB DIBACA — jangan mulai dari file lain.** Dokumen ini adalah kontrak operasi lintas-sesi dan lintas-agent. Baca utuh sebelum membuka kode, menjalankan riset, mengedit file, atau membuat commit. Dokumen ini memuat identitas proyek, batas kewenangan, aturan sumber data, gate ekonomi, arsitektur konseptual, urutan kerja, protokol commit, dan rute dokumen. Setelah selesai membaca dokumen ini, baca `docs/01-governance/STATUS.md` untuk kondisi HEAD/pekerjaan terkini, lalu `docs/01-governance/DECISIONS.md`, README folder domain, dan kontrak domain yang relevan. Jika konteks chat terputus, ulangi urutan ini; jangan mengandalkan ringkasan chat atau ingatan agent.
 
 ## 1. Aturan kerja yang tidak dapat dilanggar
 
-1. Kerjakan hanya pada branch yang dikonfirmasi owner. Jangan menyentuh `main`, membuat branch baru, merge, cherry-pick, reset, force-push, atau mengubah riwayat tanpa izin eksplisit.
-2. Sebelum setiap sesi write: fetch branch dan HEAD terbaru, periksa working target, baca STATUS dan keputusan relevan. Jangan mengandalkan SHA/status dari handoff lama.
-3. Jangan mengubah kode, data, parameter, kontrak, atau dokumen di luar lingkup tugas yang disetujui. Bila instruksi ambigu atau berdampak destruktif, berhenti dan tanya owner.
-4. Jangan menghapus dokumen, data, field, atau catatan yang tampak tidak relevan/berulang sebelum mengidentifikasi dampak referensi dan meminta persetujuan owner. Konsolidasikan duplikasi di dokumen operasional; pertahankan sumber historis kecuali owner menyetujui penghapusan.
-5. Jangan mengklaim implementasi, cakupan, test, atau CI selesai tanpa memeriksa kode aktual dan hasil run yang sesuai commit.
-6. Jangan membuat engine tandingan. Perluas modul dan kontrak existing setelah memeriksa integrasi, API, test, serta kompatibilitas save.
-7. Jangan mengubah `peta.html` atau `js/map_engine.js`; keduanya berada di luar lingkup pekerjaan saat ini.
-8. Setiap perubahan harus memiliki alasan, sumber, cakupan, test, dan commit yang dapat ditelusuri. Update STATUS dan handoff setelah perubahan state pekerjaan yang material.
+1. Identitas proyek: **Agrotycoon — Micro-Economic Simulator**, simulasi ekonomi/bisnis edukatif 2D. Prioritas fase sekarang adalah pematangan data, rantai produksi, unit economics, akuntansi, pasar regional/nasional, dan integrasi engine. Gameplay/UI baru dikerjakan setelah gate ekonomi lolos. Jangan menganggap desain konseptual sebagai fitur runtime.
+2. Kerjakan hanya pada branch yang dikonfirmasi owner. Branch kerja saat ini yang perlu diverifikasi ulang: `feat/production-tier-taxonomy`. Jangan menyentuh `main`, membuat branch baru, merge, cherry-pick, reset, force-push, atau mengubah riwayat tanpa izin eksplisit.
+3. Sebelum setiap sesi write: fetch branch dan HEAD terbaru, periksa working target, baca STATUS dan keputusan relevan. Jangan mengandalkan SHA/status dari handoff lama.
+4. Jangan mengubah kode, data, parameter, kontrak, atau dokumen di luar lingkup tugas yang disetujui. Bila instruksi ambigu atau berdampak destruktif, berhenti dan tanya owner.
+5. Jangan menghapus dokumen, data, field, atau catatan yang tampak tidak relevan/berulang sebelum mengidentifikasi dampak referensi dan meminta persetujuan owner. Konsolidasikan duplikasi di dokumen operasional; pertahankan sumber historis kecuali owner menyetujui penghapusan.
+6. Jangan mengklaim implementasi, cakupan, test, atau CI selesai tanpa memeriksa kode aktual dan hasil run yang sesuai commit.
+7. Jangan membuat engine tandingan. Perluas modul dan kontrak existing setelah memeriksa integrasi, API, test, serta kompatibilitas save.
+8. Jangan mengubah `peta.html` atau `js/map_engine.js`; keduanya berada di luar lingkup pekerjaan saat ini.
+9. Setiap perubahan harus memiliki alasan, sumber, cakupan, test, dan commit yang dapat ditelusuri. **Setiap commit wajib memiliki laporan tersendiri** di `docs/01-governance/commit-reports/`. Laporan minimal mencatat SHA commit, parent SHA, tujuan, file berubah, sumber, target translasi, test yang benar-benar dijalankan, status CI untuk SHA yang tepat, gap, dan langkah berikutnya. Jika SHA baru diketahui setelah commit dibuat, commit berikutnya harus menambahkan laporan untuk commit sebelumnya; jangan membiarkan commit tanpa laporan melewati handoff sesi. Update STATUS dan log bulanan setelah perubahan state pekerjaan yang material.
 
 ## 2. Otoritas dan pemisahan sumber
 
@@ -129,10 +130,11 @@ Sebelum mengubah modul, periksa API dan pemakaian existing. Beberapa modul trans
 
 ## 9. Dokumen kanonik dan cara membacanya
 
-Mulai dari:
+Setelah membaca handoff ini, lanjutkan dengan:
 1. `docs/01-governance/STATUS.md`
 2. `docs/01-governance/DECISIONS.md`
-3. Dokumen domain yang relevan di bawah.
+3. README folder domain yang relevan.
+4. Dokumen kontrak dan bukti domain yang disebut oleh README.
 
 Dokumen domain existing yang harus dipertahankan dan dirujuk, bukan diduplikasi:
 - `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` — riset ke rentang/harga game.
@@ -149,6 +151,23 @@ Dokumen domain existing yang harus dipertahankan dan dirujuk, bukan diduplikasi:
 Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan, dan status kerja; dokumen domain menyimpan spesifikasi dan bukti rinci. Buka arsip legacy hanya jika membutuhkan jejak historis atau alasan keputusan lama.
 
 ## 10. Handoff dan pelaporan
+
+### 10.1 Protokol wajib untuk chat/agent baru
+1. Baca dokumen ini dari awal sampai akhir sebagai dokumen pertama.
+2. Baca `docs/01-governance/STATUS.md` dan verifikasi HEAD branch langsung dari GitHub; STATUS adalah snapshot, bukan otoritas HEAD.
+3. Baca `docs/01-governance/DECISIONS.md`; jangan menafsirkan usulan lama sebagai keputusan.
+4. Baca README folder domain yang terkait, lalu kontrak dan bukti spesifik. Untuk pekerjaan komoditas, wajib baca README komoditas, master matrix, bulk audit/register, Library DOCX audit, dan crosswalk/translasi terkait. Untuk akuntansi, wajib baca README economic models, unit economics contract, real-company accounting contract, serta dokumen runtime yang dirujuk.
+5. Periksa kode, test, dan pemanggil runtime aktual sebelum menyimpulkan status implementasi. Cari semua jalur pemakaian, bukan hanya definisi modul.
+6. Jangan menganggap konteks percakapan sebelumnya, commit message, laporan lama, atau ringkasan AI sebagai bukti status terkini.
+
+### 10.2 Aturan setiap commit
+- Satu commit = satu unit perubahan yang dapat diaudit; hindari commit campuran yang tidak berkaitan.
+- Setiap commit memiliki satu laporan unik. Nama file: `YYYY-MM-DD-<shortsha>.md`.
+- Isi laporan wajib: SHA penuh, parent SHA, tujuan, lingkup, daftar file, sumber dan lokasi tabel/halaman, klasifikasi evidence, target translasi/runtime, test/perintah/hasil, CI run dan SHA tervalidasi, gap/asumsi/approval, serta pekerjaan lanjutan.
+- Jangan menyebut test/CI `pass` jika tidak dijalankan atau jika run menguji SHA lain. Gunakan `not run`, `pending`, atau `not applicable` secara eksplisit.
+- Setelah membuat commit, verifikasi branch HEAD dan isi commit. Jika laporan tidak dapat dimasukkan secara atomik karena SHA belum diketahui, commit berikutnya harus melaporkan commit sebelumnya dan STATUS harus menunjuk laporan terbaru yang tersedia.
+- Sebelum mengakhiri sesi, pastikan tidak ada commit yang belum memiliki laporan; bila ada, buat laporan itu sebelum mengerjakan fitur baru.
+
 
 Setiap pekerjaan bermakna harus memperbarui:
 - `docs/01-governance/STATUS.md`: HEAD terbaru, commit yang diuji, CI run, fase, gate, blocker, dan tiga langkah berikutnya.
