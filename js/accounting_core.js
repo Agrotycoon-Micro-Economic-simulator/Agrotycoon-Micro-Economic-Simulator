@@ -86,14 +86,14 @@
       if (!id || !period || !date || !description || !Array.isArray(lines) || lines.length < 2) {
         throw new AccountingError("INCOMPLETE_JOURNAL", "Jurnal memerlukan id, periode, tanggal, keterangan, dan minimal dua baris.");
       }
-      if (this.journalIds.has(id)) throw new AccountingError("DUPLICATE_JOURNAL", "ID jurnal sudah pernah diposting.");
-      if (this.closedPeriods.has(period)) throw new AccountingError("PERIOD_CLOSED", "Periode " + period + " sudah ditutup.");
       const key = journal.idempotencyKey == null ? null : String(journal.idempotencyKey);
       if (key && this.idempotencyKeys.has(key)) {
         const prior = this.idempotencyKeys.get(key);
         if (prior === id) return clone(this.journals.find(item => item.id === id));
         throw new AccountingError("IDEMPOTENCY_CONFLICT", "Kunci idempotensi sudah dipakai transaksi lain.");
       }
+      if (this.journalIds.has(id)) throw new AccountingError("DUPLICATE_JOURNAL", "ID jurnal sudah pernah diposting.");
+      if (this.closedPeriods.has(period)) throw new AccountingError("PERIOD_CLOSED", "Periode " + period + " sudah ditutup.");
 
       let totalDebit = 0;
       let totalCredit = 0;
