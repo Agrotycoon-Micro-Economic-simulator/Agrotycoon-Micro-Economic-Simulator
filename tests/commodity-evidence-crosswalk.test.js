@@ -312,3 +312,30 @@ test("latest BPS 2025 producer-price publications are tracked without claiming n
   assert.equal(index.livestockFishery.provinceCoverage.fisheries,38);
   assert.equal(index.livestockFishery.extractionStatus,"publication_verified_tables_not_yet_ingested");
 });
+
+test("crosswalk attaches existing regional logistics and agricultural input-cost evidence",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const paddy=api.snapshot.rows.find(row=>row.commodityId==="padi");
+  const fuel=paddy.regionalCostDriverEvidence.fuel;
+  assert.ok(fuel);
+  assert.equal(fuel.sourceKey,"fuelPriceSnapshots");
+  assert.equal(fuel.period,"2026-12-08");
+  assert.equal(fuel.unit,"Rp/liter");
+  assert.equal(fuel.coverageStatus,"secondary_report_of_official_pertamina_price_list_not_live_api");
+  assert.ok(fuel.provinceRecordCount>0);
+  const ntt=fuel.provinceRecords.find(row=>row.province==="Nusa Tenggara Timur");
+  assert.equal(ntt.prices.biosolarNonsubsidi,23600);
+  const toll=paddy.regionalCostDriverEvidence.toll;
+  assert.ok(toll.segmentCount>0);
+  assert.equal(toll.coverageStatus,"partial_official_segment_coverage_missing_routes_are_not_zero");
+  assert.ok(toll.segments.every(row=>row.decision));
+  const fertilizer=paddy.regionalCostDriverEvidence.fertilizer;
+  assert.equal(fertilizer.records.length,5);
+  assert.ok(fertilizer.records.every(row=>row.eligibleOnly===true));
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  assert.equal(broiler.regionalCostDriverEvidence.feed.records.length,3);
+  assert.equal(broiler.regionalCostDriverEvidence.feed.unit,"Rp/kg");
+  assert.equal(broiler.regionalCostDriverEvidence.causalAttributionStatus,"candidate_cost_drivers_only_not_a_causal_price_decomposition");
+  assert.ok(api.snapshot.regionalFuelProvinceRecordCount>0);
+  assert.ok(api.snapshot.officialTollSegmentEvidenceCount>0);
+});
