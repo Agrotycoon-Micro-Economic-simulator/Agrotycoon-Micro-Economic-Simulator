@@ -207,8 +207,8 @@
       exactRegionalObservationCount:records.length,missingRegions:Object.freeze(missingRegions),
       regionalCoverageCount:records.length,provinceCount:dataset.provinceCoverage,
       coverageStatus:"37_province_matrix_with_published_null_cells_preserved",
-      translationEligibility:"relative_regional_preview_only",
-      translationStatus:"relative_regional_translation_preview_only_existing_game_anchor_and_market_stage_pending_approval",
+      translationEligibility:item.translationEligibility===false?false:"relative_regional_preview_only",
+      translationStatus:item.translationStatus||"relative_regional_translation_preview_only_existing_game_anchor_and_market_stage_pending_approval",
       source:dataset.source.url,sourcePublisher:dataset.publisher,
       sourceTable:item.table,causalAttributionStatus:"regional_price_factors_are_observed_combined_outcomes"});
   }
