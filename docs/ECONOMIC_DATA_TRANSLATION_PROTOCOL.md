@@ -285,3 +285,33 @@ The active crosswalk now attaches existing regional cost-driver evidence:
 These values are attached as potential cost drivers. They are not automatically summed into every commodity price. Route, vehicle, distance, fuel use, toll class, handling and commodity-specific recipe quantities must be evaluated through the existing logistics and unit-economics engines. The evidence does not by itself prove the causal share of a regional price gap.
 
 The crosswalk also exposes the permanent owner es-kelapa benchmark as a protected owner-data object, separate from national research and translated commodity prices. It includes the current real business constants, packaging/ice/syrup references, the refrigerator reference and the separately stated 200-coconut example. Regression tests protect this object and assert that no translated game band is generated for the protected coconut row.
+
+
+## 16. Full provincial Kementan producer-price matrices — 2020–2024
+
+The existing crosswalk and translator now use the 2024 column of the Pusdatin Kementerian Pertanian publication **Statistik Harga Komoditas Pertanian 2025**. The publication cites BPS as the source for provincial producer-price tables. Source PDF:
+`https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf`
+
+The runtime dataset `REAL_ECONOMIC_DATA.kementanProducerPrices2024` preserves five annual columns (2020–2024) for each extracted province and the national average. Current full provincial producer-price matrices:
+
+| Commodity | Table | 2024 national average (Rp/kg) | Non-null provinces | Missing cells |
+|---|---:|---:|---:|---:|
+| Jagung pipilan | 2.2 | 5,909 | 33/37 | 4 |
+| Bawang merah | 2.8 | 31,673 | 34/37 | 3 |
+| Bawang putih | 2.9 | 37,287 | 24/37 | 13 |
+| Bayam | 2.10 | 7,682 | 37/37 | 0 |
+| Cabai merah | 2.12 | 38,943 | 36/37 | 1 |
+| Cabai rawit | 2.13 | 45,698 | 37/37 | 0 |
+
+The table coverage is 37 provinces and excludes DKI Jakarta. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them.
+
+For each of the six commodities, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**:
+- provincial factor = province's 2024 annual producer price / national 2024 annual producer price;
+- translated provincial game preview = existing game `basePrice` × provincial factor;
+- translated game floor/ceiling = existing game anchor × observed minimum/maximum provincial factor;
+- the 2020–2024 provincial history is retained for trend analysis;
+- `runtimePriceApplied:false`; game anchors and their market-stage alignment remain pending approval.
+
+These producer-stage previews are distinct from Bapanas 2025 consumer-price observations. Where both exist (shallot, garlic, red chili, bird's-eye chili), they must not be collapsed into one price. For corn, the 2024 Kementan producer series and 2025 Bapanas JPK producer quote remain separate period/product-form observations; moisture comparability is not assumed.
+
+The 2024 matrix demonstrates real regional variation but does not identify the causal contribution of production, demand, quality, freight or market structure. The source PDF contains additional producer-price tables; the next expansion should extract other runtime-matching commodities from the same publication, preserving all nulls and product forms.
