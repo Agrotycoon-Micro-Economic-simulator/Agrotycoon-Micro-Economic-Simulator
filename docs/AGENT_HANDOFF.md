@@ -2609,3 +2609,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Do not assume CI status from a previous commit. Verify the workflow run attached to the exact test commit.
 - If no local test runner is available through the GitHub connector, state that limitation; do not claim tests passed.
 - Do not create branches, merge, cherry-pick, reset, force-push, or edit `main` without explicit authorization.
+
+
+## 2026-12-10 — New BPS non-household demand source found; extraction pending
+
+- Identified BPS *Konsumsi Bahan Pokok Nonrumah Tangga 2025*, Catalogue 3201039 / Publication 06300.26006, released 2026-06-12. Official page: https://www.bps.go.id/id/publication/2026/06/12/162a342d33ebfe0f41a75487/konsumsi-bahan-pokok-nonrumah-tangga-2025.html
+- Its abstract covers 18 staple-food forms and reports estimated non-household use/consumption during 2025. The landing page metadata is verified; exact numeric tables have not yet been extracted. Do not count this as numeric coverage or promote runtime values.
+- Cross-check source identified: Bapanas/BPS *Neraca Bahan Makanan Indonesia 2023–2025*, https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1780908657.pdf. NBM utilization separates feed, seed, food processing, waste, other uses and food available for consumption; 2025 values are very provisional.
+- NBM 2023 per-capita denominator is 284,438,782 empirical residents. Keep separate from Agrotycoon game scenario population 200,000,000.
+- Next: obtain BPS publication body/tables, extract exact page/row/unit/geography/coverage, map exact product forms, and cross-check NBM without double counting household consumption or feed/seed/industrial use.
+- No runtime or empirical price/yield/cost values changed; no gameplay system activated.
