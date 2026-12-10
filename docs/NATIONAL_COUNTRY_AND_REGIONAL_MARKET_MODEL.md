@@ -449,3 +449,34 @@ This integration is currently specific to maize. Other physical anchors remain s
 ## Official source-link provenance for physical market-unit references (2026-11-10)
 
 The seven current `MARKET_UNIT_REGISTRY` records now carry `evidenceLinks` arrays so each runtime reference can be traced to a source family or owner contract. BPS 2025 producer-price publications provide broad official coverage: crops/horticulture/people's plantations are surveyed monthly in 37 rural provinces, while livestock/fisheries are surveyed monthly in 38 provinces. These are publication-level coverage facts, not proof that every catalog product has a verified stage, grade or physical unit. The registry therefore retains its existing seven records and statuses; the other 53 commodity IDs remain `butuh_riset_lanjutan`. No quantity conversion has been enabled. Tests now assert that all seven reference records carry evidence links, but execution/CI remains pending.
+
+
+---
+
+## Research checkpoint — 2025 non-household food demand source identified (2026-12-10)
+
+A materially newer primary statistical source has now been identified:
+
+- BPS, *Konsumsi Bahan Pokok Nonrumah Tangga 2025*.
+- Catalogue 3201039; publication 06300.26006.
+- Released 12 June 2026; 13.2 MB.
+- Official page: https://www.bps.go.id/id/publication/2026/06/12/162a342d33ebfe0f41a75487/konsumsi-bahan-pokok-nonrumah-tangga-2025.html
+- BPS abstract states the publication estimates volume and level of non-household use/consumption during 2025 for 18 commodity groups/forms: rice, dry maize, sweet corn, cassava, sweet potato, soybean, groundnut, beef/buffalo, chicken meat, chicken/duck eggs, fresh fish, shallot, garlic, chili, cooking oil, white sugar, wheat flour, and consumption salt.
+
+The official publication landing page and metadata are discoverable, but the publication body/download tables were not yet extracted in this checkpoint. Therefore no numeric non-household value is added to runtime or national demand. **Butuh riset lanjutan** for exact table extraction, geography, unit, survey coverage, reference period, and commodity-form matching.
+
+A second source family is available for independent accounting checks:
+- Bapanas/BPS and interagency team, *Neraca Bahan Makanan Indonesia 2023–2025*, official 2026 publication: https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1780908657.pdf
+- It distinguishes supply and utilization; utilization columns include feed, seed, food processing, waste, other uses, and food available for consumption. Its 2025 figures are marked **very provisional** in the publication.
+- The NBM is not interchangeable with the BPS 2025 non-household survey. It is a national material-balance dataset and should be used for cross-checking only after commodity form, period, units, and coverage are aligned.
+- The 2023 NBM records a national population of 284,438,782 for its per-capita denominator. This is an empirical source-year denominator, not the game's 200,000,000 scenario population. Do not overwrite either value or silently scale one into the other.
+
+### Integration gate
+1. Extract BPS non-household 2025 tables first and preserve each source table/row and unit.
+2. Map only exact product forms to game commodity IDs; do not equate raw material with processed food.
+3. Separate Horeka/institutional use, industrial use, feed, seed, and household consumption where source tables permit.
+4. Cross-check totals against NBM utilization and national food-balance sources without double-counting.
+5. Store source observations separately from game scenario scaling and regional allocation.
+6. Add regression tests for source provenance, units, period, non-duplication, and total balance before runtime approval.
+
+No runtime values or gameplay behavior changed in this checkpoint.
