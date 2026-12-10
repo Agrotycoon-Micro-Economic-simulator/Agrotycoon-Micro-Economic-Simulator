@@ -1,3 +1,15 @@
+# Agronomy profile coverage made explicit — 2026-12-10
+
+- Added agronomyProfileKind to all 60 runtime commodity records. Items with an explicit AGRONOMY_PROFILES entry are marked commodity_specific_model_profile; items populated through generic unitType fallbacks are marked generic_fallback_assumption.
+- Every item also carries agronomyEvidenceStatus: requires_commodity_specific_source_review. A commodity-specific model profile is not automatically an official yield observation, and a generic fallback is not an agronomic benchmark.
+- Added auditAgronomyProfileCoverage() to AgroCommodityUnits. It reports specific-profile IDs, generic-fallback IDs, invalid/missing agronomy parameter IDs, and explicitly states that production values do not authorize physical inventory conversion.
+- No yield, area, spacing, cycle, price, recipe, NPC quantity, HPP, or conversion factor was changed. Existing market-unit evidence gates remain unchanged.
+- Evidence basis for the review workflow: Kementan Statistik Pertanian 2025 contains five-year series across upstream inputs, farm production/population, downstream prices/consumption and supporting services; BPS Statistik Hortikultura 2025 reports production, harvested area and producing plants for 18 strategic horticulture commodities. Aggregate publication scope does not validate every game parameter by itself. Sources: https://repository.pertanian.go.id/items/f7dbbb60-5b4a-402a-8c23-ee4ea57c971e ; https://www.bps.go.id/assets/publication/2026/06/12/43da5ec30fc7d87985e108a5/statistik-hortikultura-2025.html .
+- Added tests/agronomy-profile-coverage.test.js to assert 60/60 classification, zero malformed agronomy records, and no physical conversion enablement.
+- CI status: no push or pull-request workflow run is currently associated with the prior HEAD. The new test must be run in CI before it is reported as passing.
+- main, peta.html, and js/map_engine.js remain untouched.
+
+---
 # Administrative unit evidence reviewed but not admitted as producer transaction units — 2026-12-10
 
 - Strawberry: a 2025 regional government standard-price schedule lists fresh strawberry as a procurement item with a 1 kg size. This is an administrative procurement/budget unit, not evidence of a farm-gate transaction unit or producer price denominator. It is recorded only in `UNIT_EVIDENCE_REVIEW_REGISTRY`; the quoted amount is deliberately not imported into market prices or HPP.
