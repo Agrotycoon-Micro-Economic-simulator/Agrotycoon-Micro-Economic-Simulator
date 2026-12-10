@@ -14,6 +14,6 @@ assert.ok(audit.genericFallbackAssumptionCount>0);
 assert.equal(audit.invalidAgronomyParameterCount,0);
 assert.equal(audit.evidenceStatus,"requires_commodity_specific_source_review");
 assert.equal(audit.productionValuesArePhysicalInventoryConversions,false);
-for(const id of audit.genericFallbackAssumptionIds){const item=context.COMMODITIES.find(x=>x.id===id);assert.equal(item.agronomyEvidenceStatus,"requires_commodity_specific_source_review");assert.equal(item.agronomyProfileKind,"generic_fallback_assumption");}
+for(const record of audit.records){assert.equal(record.evidenceStatus,"requires_commodity_specific_source_review");assert.ok(["commodity_specific_model_profile","generic_fallback_assumption"].includes(record.profileKind));}
 assert.equal(units.auditQuantityContractCoverage().physicalInventoryConversionEnabledCount,0);
 console.log("PASS: 60-commodity agronomy profile coverage is classified; generic assumptions remain unverified and do not enable physical conversion.");
