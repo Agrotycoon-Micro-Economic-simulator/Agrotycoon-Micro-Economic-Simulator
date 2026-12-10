@@ -205,3 +205,25 @@ The official LAKIN PDF has now been searched directly, not merely via an indexed
 The appropriate denominator for the 2024 sugarcane series is **harvested area**, not the annual-crop TM target previously found in a planning table. Official Pusdatin Kementan, *Outlook Tebu 2025*, Appendix 1 and Tables/series in Chapter IV, reports 2024 (temporary figures): harvested area 520,823 ha; GKP (crystal white sugar) production 2,465,514 t; cane production 33,216,613 t; GKP productivity 4.73 t/ha; cane productivity 63.78 t/ha; rendemen 7.42%. The arithmetic checks: 2,465,514 / 520,823 ≈ 4.733 t GKP/ha; 33,216,613 / 520,823 ≈ 63.77 t cane/ha. Source: https://satudata.pertanian.go.id/assets/docs/publikasi/OUTLOOK_TEBU_2025_sign_compressed.pdf (2025 publication, 2024 marked Angka Sementara).
 
 BPS, *Statistik Tanaman Perkebunan Semusim Indonesia 2024 (Tebu dan Tembakau)* reports the sugarcane area at 520.82 thousand ha and the **production form is sugar**, while the Ditjenbun/Pusdatin time series distinguishes GKP and cane. These are not interchangeable output measures. Source: https://www.bps.go.id/id/publication/2025/08/29/35f854853b5e9a06ae5bad9d/statistik-tanaman-perkebunan-semusim-indonesia-2024--tebu-dan-tembakau-.html. Use harvested area for this crop's yield/productivity; do not invent or substitute a TM denominator. Figures are national aggregate and provisional, not farm-level performance. No runtime/model approval follows.
+
+
+## Numeric extraction tranche — 2024 provincial secondary-crop production (five runtime commodities)
+
+Five official tables from *Statistik Pertanian 2025* have now been transcribed into `REAL_ECONOMIC_DATA.secondaryCropProduction2024` and exposed through the existing commodity crosswalk's `regionalSupplyEvidence`:
+- Table 2.1.5, soybean (`kedelai`): 33 numeric province observations, published national total 230,209 tonnes; province sum 230,208 (difference -1).
+- Table 2.1.6, peanut (`kacang_tanah`): 36 numeric observations, national 291,739 tonnes; province sum 291,740 (difference +1).
+- Table 2.1.7, mungbean (`kacang_hijau`): 34 numeric observations, national 113,149 tonnes; province sum reconciles.
+- Table 2.1.8, cassava (`ubi_kayu`): 37 numeric observations, national 16,706,443 tonnes; province sum 16,706,441 (difference -2).
+- Table 2.1.9, sweet potato (`ubi_jalar`): 37 numeric observations, national 1,489,596 tonnes; province sum reconciles.
+
+Coverage is 38 current provinces for every table, for **177 direct numeric 2024 observations across five commodities**. Source nulls remain null; printed zeros remain numeric zero. Published national totals and province sums are retained separately, with source arithmetic gaps not normalized.
+
+Product-form gates:
+- Soybean: source note explicitly says dry shelled seed.
+- Cassava and sweet potato: source notes explicitly say fresh roots.
+- Peanut and mungbean: the table-level quality footnote repeats the soybean dry-seed note; exact product-quality form needs visual source verification. Keep the commodity identity from table titles, but mark quality form **butuh riset lanjutan**.
+
+These are annual production flows, not daily marketable inventory, stock or sales. The crosswalk labels them `reference_only_not_daily_market_supply`; they may support regional supply context but cannot be used directly as daily market supply or a physical stock conversion. Harvested area and provincial productivity tables 2.1.12–2.1.23 remain separate extraction work.
+
+Source: official Kementan PDF, tables 2.1.5–2.1.9, printed pages 113–117: https://satudata.pertanian.go.id/assets/docs/publikasi/7ac141132b916c67eeac812c81d140e3.pdf.
+
