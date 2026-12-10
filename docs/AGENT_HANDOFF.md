@@ -2704,3 +2704,8 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - The new regression assertions require 58/60 unit references, exactly 2 explicit gaps, 3 agronomy production-unit references and 0 physical inventory conversions. They also verify that all source keys remain valid and the game price bands remain game-balance bands.
 - No live game price, game bounds, market orders, inventory quantity or recipe values were changed. Runtime market-price translation remains deliberately separate and gated.
 - Validation status for commits `9fe42a7` and `35d92c3`: changes are committed on the feature branch; GitHub Actions has not yet returned a workflow run for the test commit at the time of this handoff. Do not infer test success from the earlier CI run 893, which predates these changes.
+
+
+- CI completion: GitHub Actions run **895** (run ID `48513480204`) completed **SUCCESS** for test commit `35d92c3e7c0728f0e83a4b52c9f19793f97b7e47`. Node regression, all standalone Node tests, Playwright/Chromium installation, browser smoke and E2E all completed successfully.
+- Scope caveat: the 60/60 crosswalk refers to the current runtime `COMMODITIES` array only. It is **not** proof that the runtime catalog matches the owner's canonical 60-row inventory. `docs/COMMODITY_INVENTORY_CROSSWALK.md` still records generic collisions, product-form mismatches and missing owner rows (including Buncis, Jambu Biji, Porang, Tuna, Bandeng, village chicken, cloves, nutmeg and industrial/mineral nodes). Do not silently treat runtime-only items as replacements for owner rows or migrate IDs without a save-compatibility plan.
+- The 58/60 transaction-unit coverage is also runtime-catalog coverage. It must not be reported as 58/60 owner-inventory coverage.
