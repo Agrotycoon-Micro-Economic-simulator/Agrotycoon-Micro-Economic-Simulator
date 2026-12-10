@@ -1,0 +1,103 @@
+# Government Fiscal Ledger Contract
+
+Status: **standalone double-entry ledger v1 implemented; integration with national treasury pending**
+Owner task: AT-031
+Implementation: `js/government_fiscal_engine.js`
+Regression suite: `tests/government-fiscal-engine.test.js`
+
+## 1. Purpose and ownership boundary
+
+The fiscal ledger records government financial events using the shared `AccountingLedger`. It is a bookkeeping layer for public revenue, receivables, treasury cash, inventory assets, infrastructure, subsidies, transfers, interest and debt.
+
+It does not replace the government procurement/reserve logic in `js/national_economy.js`, and it is not yet wired to that module's legacy treasury. The two balances must not be combined or displayed as one source of truth until an explicit migration/adapter is implemented and tested.
+
+## 2. No invented fiscal parameters
+
+The module defines no default:
+- Tax, tariff, subsidy, interest or spending rates.
+- Government opening treasury.
+- Debt ceiling, deficit target or reserve target.
+- Procurement volume, import share or public-sector wage.
+- Regional tax distribution or intergovernmental transfer rate.
+
+A tax calculation requires explicit `baseAmount`, `rate`, `policyId`, and approval status. An owner-approved policy requires a `decisionId`. The rate is not read from a DOCX, research table or `background_economy.js` default automatically.
+
+## 3. Approval states
+
+- `owner_approved`: requires a decision ID and may be marked runtime eligible.
+- `experimental`: may be journaled for simulation/testing but always returns `runtimeEligible=false`.
+- Pending/rejected policies cannot be posted.
+
+The approval marker is retained in the event record. Every event also requires a stable event ID, period, date, policy ID and source record ID.
+
+## 4. Double-entry event map
+
+| Event | Debit | Credit | Accounting meaning |
+|---|---|---|---|
+| `opening_treasury` | Government cash | Opening government fund | Explicitly approved/experimental opening balance; never defaulted |
+| `tax_assessed` | Tax receivable | Tax revenue | Accrual assessment, not cash receipt |
+| `tax_collected` | Government cash | Tax receivable | Settles an existing assessment; cannot exceed outstanding receivable |
+| `tariff_collected` | Government cash | Tariff revenue | Import tariff receipt |
+| `non_tax_revenue` | Government cash | Non-tax revenue | Other public revenue |
+| `tax_refunded` | Tax refund contra-revenue | Government cash | Cash refund |
+| `subsidy_paid` | Subsidy expense | Government cash | Transfer/subsidy outflow |
+| `procurement_paid` | Food reserve inventory | Government cash | Procurement capitalizes stock; it is not immediately an expense |
+| `import_paid` | Imported inventory | Government cash | Imported stock is recorded as an asset |
+| `infrastructure_acquired` | Public infrastructure asset | Government cash | Capital expenditure asset acquisition |
+| `infrastructure_expense_paid` | Infrastructure expense | Government cash | Operating/maintenance expenditure |
+| `transfer_paid` | Government transfer expense | Government cash | Public transfer |
+| `interest_accrued` | Interest expense | Interest payable | Accrual before payment |
+| `interest_paid` | Interest expense | Government cash | Direct cash interest payment when not previously accrued |
+| `interest_settled` | Interest payable | Government cash | Settlement of accrued interest |
+| `debt_issued` | Government cash | Government debt | Borrowing increases cash and liability |
+| `debt_principal_repaid` | Government debt | Government cash | Principal repayment; cannot exceed outstanding debt |
+| `inventory_loss` | Reserve loss expense | Food reserve inventory | Loss/write-off; cannot exceed stock |
+
+Procurement and imports increase inventory assets. A later reserve release, sale, distribution, spoilage, valuation loss and cost-of-goods recognition require separate event contracts; they are not silently treated as expenses here.
+
+## 5. Invariants
+
+- Currency amounts are positive safe integers in the ledger's configured currency.
+- Every posted journal balances debit and credit.
+- Cash outflows cannot exceed treasury cash.
+- Tax collection must reference an existing tax assessment and cannot exceed its outstanding balance.
+- Debt principal repayment cannot exceed outstanding debt.
+- Interest settlement cannot exceed accrued interest payable.
+- Inventory loss cannot exceed government reserve stock.
+- Event IDs are idempotent: same ID/same payload returns the prior event; same ID/different payload is rejected.
+- Closed accounting periods reject new postings.
+- Revenue is recognized at tax assessment; collection settles receivable and does not recognize revenue a second time.
+- Tax, tariff and subsidy receipts/transfers are not automatically treated as money destruction. A coin sink is a separate monetary event and requires a distinct contract.
+
+## 6. Existing engine integration gaps
+
+- `js/national_economy.js` has a legacy treasury and procurement/import/reserve operations. Its purchase/import debits are not yet posted to this fiscal ledger.
+- `js/background_economy.js` has experimental production tax, input subsidy, tariff and interest multipliers that affect NPC supply flow. Those multipliers do not currently generate tax receivables, cash receipts, subsidy payments, tariff receipts or credit journals.
+- The fiscal adapter must map each existing government/NPC event to exactly one fiscal event ID and prevent duplicate cash debits. No second treasury may be introduced into gameplay.
+- The adapter must reconcile reserve inventory quantities/value with `national_economy.js` stock before this ledger becomes the government accounting source of truth.
+
+## 7. Acceptance tests
+
+The current test suite covers:
+- Explicit opening treasury and balanced balance sheet.
+- Explicit tax base/rate/policy/approval and decision ID.
+- Tax assessment vs tax collection without double-counting revenue.
+- Receivable bounds and source lineage.
+- Experimental vs owner-approved runtime eligibility.
+- Procurement/import inventory capitalization.
+- Debt issuance/principal repayment and interest accrual/settlement.
+- Cash, debt, payable and inventory bounds.
+- Event idempotency and conflict rejection.
+- Period closing and integer currency amounts.
+
+Remaining work:
+1. Verify the standalone tests on exact branch SHA and CI.
+2. Add tax refunds with assessment/collection lineage and reserve-release sale/distribution events.
+3. Build the approved-policy registry and tax-base calculators by actor/transaction/profit/income.
+4. Integrate fiscal event posting into the existing national government treasury without double posting.
+5. Add consolidated government balance sheet, revenue/expenditure report, budget balance, deficit/debt and regional transfers.
+6. Add stress tests for food shock, disaster, war, import surge, subsidy expansion, reserve intervention and fiscal insolvency.
+
+## 8. Data-source boundary
+
+The 223-page `data game.docx` contains draft tax, corruption, tender, coin-sink and reserve proposals with conflicting bases/rates. Those remain staging-only. The 34 selected records are pending/research-only; no rate is imported as a default. Owner decisions and explicit policy approval are required before a proposal can affect runtime.
