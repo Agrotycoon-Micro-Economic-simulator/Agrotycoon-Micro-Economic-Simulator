@@ -1,3 +1,57 @@
+# OWNER HANDOFF — DATA-FIRST ECONOMIC TRANSLATION, NO NEW ENGINE — 2026-12-10
+
+## Binding instructions for the next chat/agent
+
+Read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` first, then this handoff, `docs/CORE_DESIGN_REGISTER_POST_DATA.md`, and the relevant commodity/research files before editing anything.
+
+The owner clarified:
+- Existing economic engines are already built. **Do not create a new engine or parallel system.** Fill data and integrate it into existing contracts.
+- `js/commodity_evidence_crosswalk.js` is an existing data/evidence engine that must be populated and tested. Do not treat it as merely a commentary or audit report.
+- Work now is upstream-to-downstream economic data completion and research-to-game translation. Gameplay/Library design backlog is deferred until economic game data is mature.
+- Library DOCX/images/diagrams are game design authority and describe intended game chains and features. They are not automatically empirical research; illustrative values must not overwrite verified GitHub research.
+- Research is a separate evidence layer. Translate it into game-specific starting prices, regional factors and game lower/upper bounds. Never copy raw research quotes directly into game prices.
+- Regional price differences must be based on comparable regional observations. Explain drivers using separately evidenced local production/supply, seasonality, demand, grade/form, distance, freight, fuel, toll, storage/cold chain, market stage, intermediary margins and policy. An observed ratio is a combined difference, not causal proof.
+- Initial translated bands are separate from live simulation movement. Only after baseline data is stable should the existing engines apply inflation, disasters, disease, government rules/interventions, taxes/subsidies, stocks, imports/exports, shares/finance and other dynamic events.
+- Es-kelapa is the permanent owner-supplied real-business benchmark. Do not modify or reprice it from national coconut research. Preserve direct whole-coconut retail Rp13,000; no tengkulak in the real-stall benchmark; no coconut milk; 1 L syrup ≈50 portions; harvest labor Rp500/coconut; example 200 coconuts × Rp3,500 = Rp700,000 inventory; Rp50,000 harvest labor separately; coconut HPP separate from ice, sugar/syrup, cup, water and other retail inputs.
+- No invented values to fill gaps. Mark unsupported fields **butuh riset lanjutan**.
+- Do not modify `main`, create branches, merge/cherry-pick/reset/force-push without permission. `peta.html` is sandbox; do not modify it or `js/map_engine.js`.
+
+## Work completed in this handoff update
+
+Branch: `feat/production-tier-taxonomy`
+
+Commits:
+- `8846f8a59c8ca9f17937473e44032ca1fefc36e2` — populated `js/commodity_evidence_crosswalk.js` with explicit research mappings for all 60 current runtime IDs, typed evidence categories, price-evidence status, source-key integrity, and regional price observations from the six commodity columns in Bapanas 2025 regional table.
+- `af439f55c7cb8c9c9185c0b88bda4cdff171bf7b` — added crosswalk regression tests for full mapping, source-key integrity, observed regional factors, market stage and owner coconut protection.
+- `f9653e6f7872fcf0b6cf35016bd792faf3f3efe0` — created canonical `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`.
+- `31f36b3bfc8c712ae35d55488605ad76152a42df` — recorded owner clarification in `docs/CORE_DESIGN_REGISTER_POST_DATA.md`.
+
+Current implementation details:
+- The crosswalk now maps 60/60 current runtime commodity IDs to explicit research profiles. Some profiles intentionally have no source keys because the current research registry does not contain relevant observations; this is a visible research gap, not a fabricated record.
+- Evidence types separate price observations from annual output, population, demand/balance, input-cost and farm-cost evidence.
+- Price evidence status is separate from generic empirical evidence status. A production-output series does not make a commodity price-ready.
+- Regional price factors are exposed for the six commodity columns in `regionalConsumerPrices2025`: jagung, kedelai, bawang merah, bawang putih, cabai merah and cabai rawit. The table's stage distinction is preserved: jagung is a JPK producer-stage quote; the other five are consumer-stage references.
+- The regional factor is province quote divided by the same series' national reference, preserving unit, period and market stage. It is explicitly labelled a combined observed regional difference, not a causal attribution.
+- The remaining 54 runtime commodities do not inherit those six regional factors.
+- Existing translation readiness remains false pending comparable price evidence, valid unit/product-form contract and approved game anchor. Do not claim translated game floors/ceilings have been completed by this crosswalk-only update.
+- The permanent kelapa anchor remains Rp3,500 and the crosswalk deliberately does not apply the six-column regional price table to kelapa.
+
+Validation still required:
+- Check GitHub Actions for the test commit `af439f55c7cb8c9c9185c0b88bda4cdff171bf7b` and the latest branch HEAD after docs commits. Do not assume success.
+- If tests fail, inspect the first failing assertion and fix only the actual defect; do not weaken source integrity or coconut protections.
+- Re-fetch branch HEAD and each target blob SHA before every write.
+
+Next executable tasks:
+1. Validate the new crosswalk and its tests via current CI.
+2. Complete price series mapping from existing `REAL_ECONOMIC_DATA` for all supported commodities, keeping source unit/form/stage/period/region distinct.
+3. Expand regional translation only where comparable provincial price data exists; keep fallback-derived cells explicitly labelled.
+4. Fill the translation inputs for commodities with verified prices and approved game anchors using the existing `economic_price_translation.js`; preserve separate game floor/ceiling and provenance. Do not infer missing anchors.
+5. Populate existing upstream/downstream recipe and unit-economics contracts from verified data and Library design, preserving the Library's role as future game specification.
+6. Integrate storage, logistics, market stage, demand, accounting and inventory using existing engines; do not create replacements.
+7. Add tests for each data chain and update this handoff with exact results.
+
+---
+
 # Paddy post-harvest conversion model added as historical province-scoped estimator — 2026-12-10
 
 - Added 2018 BPS SKGB provincial conversion rates for 34 provinces: GKP→GKG and GKG→rice. This is an official historical baseline, not a claim that the rates are current in 2026.
