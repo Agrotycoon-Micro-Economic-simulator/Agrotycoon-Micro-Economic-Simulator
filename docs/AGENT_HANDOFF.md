@@ -1,3 +1,56 @@
+# LATEST UPDATE — 26 RUNTIME PRODUCER-PRICE MATRICES + 5 UNMAPPED RESEARCH RECORDS — 2026-12-10
+
+This section supersedes earlier Kementan matrix totals below. Canonical procedure and table coverage are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16.
+
+**Branch:** `feat/production-tier-taxonomy`  
+**Current branch HEAD:** `1b054294820704fc490ec4c890971fcef7690748`  
+**Latest CI-tested substantive code/test commit:** `cd944f2f57ab6d83f582d5ccbfa8937cac650c72`
+
+## Data now populated
+
+The existing `REAL_ECONOMIC_DATA.kementanProducerPrices2024` contains **31 research records** from the Pusdatin Kementerian Pertanian 2025 publication (tables citing BPS), preserving 2020–2024 annual series and 37 source province rows per matrix:
+- **26 records mapped to existing runtime IDs**, containing **838 non-null 2024 provincial observations**;
+- **5 records kept research-only/unmapped**, containing **137 non-null 2024 provincial observations**: cengkeh biji kering, pala, kemiri, telur ayam ras, telur ayam buras;
+- total source evidence: **975 non-null 2024 observations**.
+
+No runtime IDs were added or renamed. Egg records remain unmapped because runtime has live ayam_petelur but no separate egg-product IDs. Cengkeh, pala and kemiri remain unmapped until canonical owner inventory and runtime IDs are reconciled.
+
+## Translation and protected boundaries
+
+The existing `economic_price_translation.js` generates **19 relative producer-stage previews** for the 26 runtime-mapped matrices. Seven remain blocked by explicit evidence/identity gates:
+- terong panjang vs generic runtime terong;
+- kelapa tua research vs protected permanent owner es-kelapa benchmark;
+- kelapa sawit traded form/TBS not verified;
+- karet getah tebal vs generic runtime karet;
+- kopi robusta vs generic runtime kopi;
+- generic ayam source subtype not verified as broiler;
+- bebek game-anchor magnitude/unit not reconciled.
+
+The kelapa matrix is retained separately in Rp/butir; it never recalibrates the owner es-kelapa benchmark. Cattle and goat producer series are Rp/kg liveweight while game anchors are Rp/ternak; their preview uses only dimensionless province/national ratios and retains the source's standard-weight note (cattle 250 kg/head; goat 20 kg/head). No absolute source price is copied into game price. Every preview has `runtimePriceApplied:false`; game anchor and market-stage approvals remain pending.
+
+The translator and crosswalk are existing project modules; no new price engine or simulation engine was created. Regional price observations are combined outcomes, not causal decompositions. Existing regional supply evidence and candidate cost drivers (fuel, toll, fertilizer, feed) must be used as explanatory evidence without claiming causal shares unsupported by data.
+
+## Regression and CI
+
+GitHub Actions run **48527641066** completed **SUCCESS** for `cd944f2f57ab6d83f582d5ccbfa8937cac650c72`. It passed:
+- Node regression suites (market, NPC economy, inventory/accounting);
+- UTL, UTP broiler and cattle benchmark guards;
+- official 2024 livestock price benchmark guard;
+- all standalone Node regression tests;
+- Playwright/Chromium installation, browser smoke and end-to-end tests.
+
+The current HEAD `1b054294820704fc490ec4c890971fcef7690748` subsequently removes duplicate metadata keys only; the successful CI run validates the substantive 31-record data and crosswalk tests immediately before that cleanup.
+
+## Next work
+
+1. Continue extracting source tables for remaining runtime-matching commodities; do not claim 60/60 complete.
+2. Add 2025 numeric BPS producer-price tables when directly verifiable; keep period/product-form/stage distinct.
+3. Continue translating regional price evidence into separate initial game anchors and min/max bounds; do not alter runtime prices until unit, market-stage and anchor approval.
+4. Complete regional causal-driver evidence (production/supply, consumption/demand, quality, seasonality, input cost, logistics, market structure, policy) using available data. Mark unknown causal shares as unresolved.
+5. Continue upstream-to-downstream recipe/input/yield/loss/capacity/cost completion through existing transformation, unit-economics, storage, logistics and market modules. No new engines.
+6. Keep owner canonical 60 vs runtime 60 reconciliation explicit; no ID renames or save migrations without authorization.
+
+---
 # LATEST UPDATE — 15 FULL PROVINCIAL PRODUCER-PRICE MATRICES — 2026-12-10
 
 This update supersedes older Kementan-matrix counts further down the handoff. Read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16 for exact table provenance and coverage.
