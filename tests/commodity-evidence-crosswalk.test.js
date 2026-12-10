@@ -298,3 +298,17 @@ test("BPS 2024 producer-price source preserves different livestock and fishery p
   assert.equal(tilapia.surveyMethod.qualityDifferenceMayExplainRegionalVariation,true);
   assert.equal(tilapia.translationEligibility,false);
 });
+
+test("latest BPS 2025 producer-price publications are tracked without claiming numeric ingestion",()=>{
+  const {realData}=loadRuntimeCrosswalk();
+  const index=realData.bpsProducerPrice2025PublicationIndex;
+  assert.equal(index.referenceYear,2025);
+  assert.equal(index.latestPublicationDate,"2026-04-24");
+  assert.equal(index.crops.publicationNumber,"06200.26010");
+  assert.equal(index.crops.provinceCoverage,37);
+  assert.equal(index.crops.extractionStatus,"publication_verified_tables_not_yet_ingested");
+  assert.equal(index.livestockFishery.publicationNumber,"06200.26009");
+  assert.equal(index.livestockFishery.provinceCoverage.livestock,37);
+  assert.equal(index.livestockFishery.provinceCoverage.fisheries,38);
+  assert.equal(index.livestockFishery.extractionStatus,"publication_verified_tables_not_yet_ingested");
+});
