@@ -6,7 +6,7 @@ updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-0a27950.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-920f378.md
 ---
 
 # STATUS — mandatory entry point
@@ -14,7 +14,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-0a27950.md
 Start: STATUS → AGENT_HANDOFF → DECISIONS → relevant folder README → domain document. Master index: ../README.md.
 
 ## Repository state
-- Branch: `feat/production-tier-taxonomy`; HEAD before this status update: `c85efdc5b76f292ea4f95cd42a55cebb9b13f133`.
+- Branch: `feat/production-tier-taxonomy`; HEAD before this status update: `06a0ec1aa37da26eff77bfdb981a3c6846f0a160`.
 - Added 60-row raw research matrix; all owner rows indexed, but most Tier 1–4 evidence remains partial or pending.
 - Added real-company accounting research contract using IAI, Japfa audited 2025, CPIN 2025 and BPS poultry-company benchmarks.
 - Commit reports: [matrix](commit-reports/2026-12-10-27c6536.md), [accounting](commit-reports/2026-12-10-0e5f228.md), [index/status update](commit-reports/2026-12-10-f2769fb.md).
