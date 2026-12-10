@@ -2641,3 +2641,15 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - GitHub Actions targeted regression run 882 for commit `e99efd729dc6e15b7ac85aefb3d12f5140b059f6` was still `in_progress` at handoff update time. Do not report pass/fail until it completes.
 - Important scope limit: this is an isolated domain core and is not yet wired into legacy gameplay transactions or `js/akuntansi.js`. It does not yet implement inventory lot costing/FIFO-average valuation, WIP allocation, fixed-asset depreciation schedule, cash-flow statement, tax engine, consolidation, loan amortization schedule, disaster loss posting, or 60-commodity runtime recipes. Do not call the accounting overhaul complete.
 - Next: verify run 882; fix any failures; then build inventory/costing and subledger modules; migrate transactions one domain at a time; remove legacy estimated balance-sheet totals only after source balances and opening balances can be reconciled.
+
+
+---
+# Empirical market price-band calibration contract — 2026-12-10
+
+- Added `js/market_price_calibration.js` and `tests/market-price-calibration.test.js`.
+- The calibration function accepts only verified observations with an identical commodity ID, physical unit, market stage (producer/wholesale/consumer), geography and period. It computes the observed minimum and maximum; it does not combine producer and retail prices, unlike units, or unlike periods.
+- Game bands may be explicitly adjusted from an empirical range, while retaining the original observed floor/ceiling and provenance contract. Missing or incomparable evidence is rejected, not imputed.
+- This is a standalone evidence gate and is not yet wired into the 60-item runtime catalog. Existing `js/commodities.js` bounds are currently tagged `game_balance_band` and derive from sector multipliers around `basePrice`; they must not be described as fully empirical ranges.
+- Current evidence in `js/real_economic_data.js` covers only subsets of the 60 catalog and includes distinct data types (e.g. annual producer, consumer, and regional references). The complete 60-commodity empirical low/high matrix remains unfinished. Existing verified research values are preserved.
+- Next work: map each existing source observation to catalog IDs without changing source values; extract additional official price observations for uncovered commodities; then wire only validated ranges into the game catalog and add 60/60 coverage gates.
+- Validation tests added for stage/unit/period/geography isolation, min/max, missing evidence rejection and explicit game-band adjustment. No local test execution is claimed; check CI on commit `0db5f2e621b0b4f7fdfc01bee7de10ae433a9a5b`.
