@@ -1,3 +1,52 @@
+# LATEST UPDATE — 28 RUNTIME PRICE MATRICES + 5 UNMAPPED RESEARCH RECORDS — 2026-12-10
+
+This section supersedes earlier Kementan counts below. Canonical source, table coverage, units and translation gates are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16.
+
+**Branch:** `feat/production-tier-taxonomy`  
+**Current branch HEAD:** `f98dbf55402426311ae78926904bc9a07a4ad3cd`  
+**Latest CI-tested code/test commit:** `8dcae1f06355590a77f0a478eba5fb39a6c5a694`
+
+## Current Kementan research dataset
+
+The existing `REAL_ECONOMIC_DATA.kementanProducerPrices2024` contains **33 source records** from the Pusdatin Kementan 2025 publication (tables citing BPS), preserving annual series 2020–2024 and 37 province rows per matrix:
+- **28 mapped to existing runtime IDs:** 908 non-null provincial 2024 observations;
+- **5 retained as unmapped research records:** 137 observations — cengkeh biji kering, pala, kemiri, telur ayam ras, telur ayam buras;
+- total: **1,045 non-null 2024 observations** across 33 source records.
+
+No runtime commodity IDs were created or renamed. Source nulls remain null. Product forms and units are item-specific; e.g. coconut is Rp/butir, Ambon banana is Rp/sisir, liveweight livestock is Rp/kg, and egg products retain their own units.
+
+## Translation status
+
+The existing `economic_price_translation.js` generates **19 relative producer-stage previews** across 28 runtime-mapped matrices. Nine are blocked:
+1. Terong panjang — product-form mismatch with generic runtime terong.
+2. Kelapa tua — permanent owner es-kelapa benchmark is protected; research-only.
+3. Kelapa sawit — TBS/other traded form not verified.
+4. Karet getah tebal — not aligned with generic runtime karet.
+5. Kopi robusta — not aligned with generic runtime kopi.
+6. Generic ayam source — broiler subtype not verified.
+7. Bebek — game anchor unit/magnitude not reconciled.
+8. Mangga — source table contains extreme 2024 values (e.g. 744, 847, 946) requiring source anomaly review.
+9. Pisang Ambon — source product form differs from generic runtime pisang.
+
+Cattle and goat price evidence is Rp/kg liveweight while game anchors are Rp/ternak. The source's standard-weight notes are retained (cattle 250 kg/head; goat 20 kg/head); previews use only unitless province/national ratios, never absolute Rp/kg copied into a per-head game price. Coconut's Rp/butir research matrix never recalibrates the permanent owner es-kelapa data. Every preview remains `runtimePriceApplied:false`; game anchor and market-stage approval are pending.
+
+The crosswalk also exposes the five unmapped records under `unmappedResearchRecords` with `unmapped_runtime_id`; eggs are not mapped to live `ayam_petelur`.
+
+## Regression / CI
+
+GitHub Actions run **48528259289** completed **SUCCESS** for `8dcae1f06355590a77f0a478eba5fb39a6c5a694`. It passed Node market/NPC/accounting regression suites, UTL/UTP benchmark guards, official livestock benchmark guards, all standalone Node tests, Playwright/Chromium installation, browser smoke and E2E. The test suite also checks all 33 matrices have 37 province rows × 5 annual cells, with only non-negative numbers or preserved nulls.
+
+The current HEAD `f98dbf55402426311ae78926904bc9a07a4ad3cd` adds documentation after the tested code commit.
+
+## Next work
+
+1. Continue extracting other runtime-matching producer-price tables, but do not call 60/60 complete.
+2. Ingest directly verifiable numeric 2025 BPS producer-price tables; keep product form, grade, unit, stage and period separate.
+3. Complete regional cause evidence using existing regional production/population, fuel, toll, fertilizer, feed, quality, seasonality and demand data. Treat observed prices as combined outcomes; do not invent causal shares.
+4. Complete upstream-to-downstream inputs, recipes, yield, losses, capacity, costs and byproducts through existing transformation, unit-economics, storage, logistics and market modules only.
+5. Reconcile owner canonical 60 vs runtime 60 without unauthorized ID changes or save migrations.
+
+---
 # LATEST UPDATE — 26 RUNTIME PRODUCER-PRICE MATRICES + 5 UNMAPPED RESEARCH RECORDS — 2026-12-10
 
 This section supersedes earlier Kementan matrix totals below. Canonical procedure and table coverage are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16.
