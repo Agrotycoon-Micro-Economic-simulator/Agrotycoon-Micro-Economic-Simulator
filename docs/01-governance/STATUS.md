@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 1330d39360b445b8fe81421e9846ae1b7fe3b5cb
+head_before_this_status_commit: 821fb782512ff9b17705953401324cf089504892
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: pending-next-commit-report
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-983a751.md (older documentation commits pending reports)
 ---
 
 # STATUS — current work snapshot
@@ -15,7 +15,7 @@ latest_commit_report: pending-next-commit-report
 
 ## Repository state
 - Branch: `feat/production-tier-taxonomy`.
-- Live HEAD after task-register/reporting-policy changes: `63066b78a034603eed485e071655acadf0428fed`.
+- Live HEAD entering this STATUS update: `821fb782512ff9b17705953401324cf089504892`.
 - Central task register: `docs/01-governance/TODO.md`; task percentages and revision history are maintained there, not copied into commit reports.
 - Reporting policy: concise commit delta reports; task details and evidence remain in TODO/domain documents.
 - HEAD entering this STATUS update: `29914e8a822695596c9e101cffdb8d2b7e0f6a11`.
@@ -30,7 +30,7 @@ latest_commit_report: pending-next-commit-report
 ## CI and tests
 - Last known CI success: run `48553416917` on `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
 - That historical run does **not** validate later commits.
-- No tests or CI were run for the documentation-only commits `d519b9a`, `3d8b555`, `9270844`, `69126f8`, or `29914e8` and `1330d39`.
+- No tests or CI were run for documentation-only commits `d519b9a`, `3d8b555`, `9270844`, `69126f8`, `29914e8`, `1330d39`, `71c845a`, `63066b7`, `983a751`, and the subsequent report/documentation commits; historical CI remains non-applicable to these SHAs.
 - Runtime code/data were unchanged by these documentation/research-audit commits.
 
 ## Translation map
