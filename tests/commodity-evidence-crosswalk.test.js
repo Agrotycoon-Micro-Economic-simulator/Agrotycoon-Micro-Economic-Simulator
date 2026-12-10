@@ -187,3 +187,32 @@ test("crosswalk consumes existing market-stage references and preserves owner-ve
   assert.equal(context.MARKET_ENGINE.getPrice("jagung"),5992);
   assert.equal(maize.translatedGameBandPreview.runtimePriceApplied,false);
 });
+
+test("crosswalk exposes province-level supply evidence without converting annual output into daily stock",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const paddy=api.snapshot.rows.find(row=>row.commodityId==="padi");
+  const paddyOutput=paddy.regionalSupplyEvidence.find(row=>row.sourceKey==="paddyProvincialProduction2025");
+  assert.ok(paddyOutput);
+  assert.equal(paddyOutput.observationCount,38);
+  assert.equal(paddyOutput.unit,"tonne GKG/year");
+  assert.equal(paddyOutput.productForm,"padi gabah kering giling (GKG)");
+  assert.match(paddyOutput.runtimeUse,/annual_physical_supply_reference_only/);
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  const maizeOutput=maize.regionalSupplyEvidence.find(row=>row.sourceKey==="maizeProvincialProduction2025Provisional");
+  assert.equal(maizeOutput.observationCount,37);
+  assert.deepEqual(maizeOutput.missingRegions,["dki-jakarta"]);
+  assert.equal(maizeOutput.unit,"tonne JPK-KA14/year");
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  const coconutOutput=coconut.regionalSupplyEvidence.find(row=>row.sourceKey==="plantationProduction2024Partial");
+  assert.equal(coconutOutput.observationCount,38);
+  assert.equal(coconut.protectedOwnerBenchmark,true);
+  const cattle=api.snapshot.rows.find(row=>row.commodityId==="sapi_potong");
+  assert.ok(cattle.regionalSupplyEvidence.some(row=>row.sourceKey==="livestockProduction2025:beef_meatyield"));
+  assert.ok(cattle.regionalSupplyEvidence.some(row=>row.sourceKey==="livestockPopulation2024"));
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  assert.ok(broiler.regionalSupplyEvidence.some(row=>row.sourceKey==="livestockProduction2025:broiler_meat"));
+  const catfish=api.snapshot.rows.find(row=>row.commodityId==="lele");
+  assert.ok(catfish.regionalSupplyEvidence.some(row=>row.sourceKey==="aquacultureProvincialProduction2024Bps"));
+  assert.ok(api.snapshot.regionalSupplyCommodityCount>0);
+  assert.ok(api.snapshot.regionalSupplyObservationCount>0);
+});
