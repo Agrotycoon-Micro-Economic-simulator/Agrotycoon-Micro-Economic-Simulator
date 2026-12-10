@@ -317,7 +317,7 @@ The runtime dataset `REAL_ECONOMIC_DATA.kementanProducerPrices2024` preserves fi
 
 The table coverage is 37 provinces and excludes DKI Jakarta. The 18 matrices currently contain 605 non-null 2024 provincial observations; all 2020–2024 annual history is retained. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them. Table 2.19 is specifically long eggplant; it is stored for research but its translated preview is blocked because the runtime catalog ID is generic terong.
 
-For 15 of the 18 matrices, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**. Three matrices remain translation-blocked for explicit reasons: terong panjang (product-form mismatch), semangka (source outlier review), and kelapa tua (protected owner es-kelapa benchmark):
+For 16 of the 18 matrices, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**. Two matrices remain translation-blocked for explicit reasons: terong panjang (product-form mismatch) and kelapa tua (protected owner es-kelapa benchmark). Semangka is preview-eligible using its 22 published 2024 provincial observations; its 15 null provinces remain unfilled.
 - provincial factor = province's 2024 annual producer price / national 2024 annual producer price;
 - translated provincial game preview = existing game `basePrice` × provincial factor;
 - translated game floor/ceiling = existing game anchor × observed minimum/maximum provincial factor;
