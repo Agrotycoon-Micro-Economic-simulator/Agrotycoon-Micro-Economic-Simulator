@@ -1,3 +1,60 @@
+# LATEST HANDOFF — REGIONAL RESEARCH-TO-GAME PREVIEW AND CI VERIFIED — 2026-12-10
+
+Read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` before any data/engine changes. Owner instructions remain binding: fill existing engines only, no replacement engines; Library is game-design authority for after data maturity; preserve the permanent es-kelapa real-business benchmark; never copy research quotes directly into live game prices.
+
+## Latest implementation since the prior handoff entry
+
+- `1750e7f39f7fad100eb78d6781727487d9d1ab95`: crosswalk now creates translated regional game-price previews by calling the existing `AgroEconomicPriceTranslation` API. No duplicate translator was introduced.
+- `448cd70ac23c8ccde28a6c5dd066cdff475b6b94`: loaded existing `economic_price_translation.js` before `commodity_evidence_crosswalk.js` in `index.html`.
+- `8b2a5880fc416d5941fdf07da8e4c31fdb5c5a76`: added tests for research-derived game floor/ceiling, province game-price previews, and non-application to runtime prices.
+- `774a012716101644c150f1483f8bd586f050e982`: included documented nearest-region fallback records as a separate derived dataset; they are not mislabelled as direct provincial observations.
+- `83df7d8d348b8f1e205c06a186702f9fa0c6af5b`: tested derived regional coverage and Jakarta fallback cap handling.
+- `064b425112e4b3735df79f4b7f39f4f5f2b78240`: refined crosswalk evidence status so a production/cost series does not count as a price observation; kept livestock liveweight, meat and egg product forms/stages separate; corrected goat evidence to cost/output only, not a market price.
+- `75627584264267ee47dd5b37b4c5e0ca4991e9a8`: added regression tests for livestock price-form separation.
+- `e261d2771591f36787cfca36b21bd919449ed33b`: documented regional translation preview and fallback rules in the canonical protocol.
+
+## Regional translation logic now present
+
+For the six official Bapanas 2025 provincial table columns — jagung, kedelai, bawang merah, bawang putih, cabai merah and cabai rawit — the crosswalk preserves exact source cells and national reference values. Jagung remains a JPK producer-stage series; the other five remain consumer-stage series.
+
+The existing translator generates a **preview only**:
+- provincial factor = comparable provincial observation / national observation;
+- game provincial initial price = existing game `basePrice` × provincial factor;
+- translated game floor/ceiling = existing game anchor × minimum/maximum observed provincial factor;
+- no raw research price is copied as a game price;
+- the existing `basePrice` remains a legacy anchor pending approval; the preview does not apply to live market runtime.
+
+Current official table coverage plus explicitly derived fallback cells:
+- Jagung: 33 direct provincial cells plus 5 documented nearest-region fallback cells = 38 province references.
+- Kedelai: 37 direct cells plus 1 documented nearest-region fallback cell = 38 province references.
+- Other four mapped commodities retain direct source observations; no fallback is invented.
+- DKI Jakarta jagung fallback uses West Java, 0% markup applied and 30% cap recorded. Since the source series is producer-stage JPK, no retail markup is applied.
+- Derived fallback prices remain in `derivedRegionalPrices`, with reference province, source status and markup metadata. They are not included in the exact observation set.
+- Regional factors show combined observed differences only. Causal drivers remain unquantified until local production/supply-demand, route/freight, fuel/toll, storage, quality and market-structure data are reconciled.
+
+## Validation
+
+GitHub Actions run **48519366744** for test commit `75627584264267ee47dd5b37b4c5e0ca4991e9a8` completed **SUCCESS**. Job `node-regression` passed:
+- market, NPC economy and inventory-accounting Node test-runner suites;
+- UTL oil-palm, UTP broiler, UTP cattle and official livestock price benchmark guards;
+- all standalone Node regression tests;
+- Playwright/Chromium browser smoke and E2E.
+
+The latest documentation-only commit is `e261d2771591f36787cfca36b21bd919449ed33b`; it does not change the tested runtime code. Re-fetch branch HEAD before the next write.
+
+## Still incomplete — do not claim data maturity
+
+- Only six of 60 runtime commodities have the current 2025 provincial price-table regional factor set.
+- No causal decomposition yet proves how much of each regional gap is due to production, demand, logistics, quality, storage or market margin.
+- The translated regional bands are previews pending game-anchor approval; they are not yet applied to `market_engine.js`.
+- Other 54 commodity prices and their lower/upper game bounds need source-backed translation or explicit **butuh riset lanjutan** status.
+- Commodity-specific input quantities, yields, losses, recipes, byproducts, labor, capacity, HPP, storage and route costs still need completion using existing engines.
+- Owner's canonical Library 60 and runtime 60 remain different; no ID replacement or save migration is authorized.
+
+Next: expand verified price and regional-driver evidence by commodity group, then fill the existing translation and upstream/downstream data contracts. Do not start gameplay/UI design backlog until the data maturity gate passes.
+
+---
+
 # OWNER HANDOFF — DATA-FIRST ECONOMIC TRANSLATION, NO NEW ENGINE — 2026-12-10
 
 ## Binding instructions for the next chat/agent
