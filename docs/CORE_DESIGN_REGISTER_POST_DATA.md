@@ -221,3 +221,17 @@ Formal contract:
 The initial game band is independently configured around the translated game anchor. Empirical minima/maxima remain evidence references and must not be copied into game floor/ceiling values. Regional factors may be calculated only from like-for-like verified observations (same commodity, physical unit, product form/grade, market stage and period). Where those comparisons do not exist, mark **butuh riset lanjutan** or use a separately declared game scenario factor; never label a scenario factor as empirical.
 
 Implementation status: `js/economic_price_translation.js` provides the independent-anchor translation and like-for-like regional-factor functions with regression tests. Runtime catalog wiring and full 60-commodity evidence crosswalk remain pending. Existing sector-multiplier ranges remain game-balance parameters and must not be relabelled as research-backed bands.
+
+
+## 2026-12-10 — Crosswalk implementation status update
+
+The initial evidence crosswalk is now present in the runtime load order after `real_economic_data.js`. It exposes the actual 60 catalog rows and carries separate fields for empirical evidence, market transaction-unit evidence, legacy quantity-scale status, agronomy evidence, game anchor and game-balance bounds.
+
+This is a **coverage and provenance register**, not a price-calibration approval:
+- 8 rows have explicit empirical-reference entries, 9 have partial empirical references, and 43 remain `butuh_riset_lanjutan` in the current evidence map.
+- Several explicit references are production/output/input-cost evidence, not directly comparable producer/wholesale/consumer price observations.
+- All 60 rows remain `translationReady: false`; no research extrema are copied to game floors or ceilings.
+- Existing game bands remain `game_balance_band`; physical market quantities remain `unconverted_legacy_simulation_index` until commodity-specific conversion is verified.
+- Actual-catalog regression tests validate 60/60 IDs, source-key integrity, separation of unit evidence and price evidence, and the owner-defined coconut anchor. CI run 893 passed Node, browser smoke and E2E.
+
+The next data task is to replace broad evidence labels with explicit per-series observations (product form, grade, market stage, geography, period, physical unit, source and verification state), then complete the 60-item crosswalk. Runtime price translation remains gated until a commodity has both a verified comparable price series and an independently approved game anchor.
