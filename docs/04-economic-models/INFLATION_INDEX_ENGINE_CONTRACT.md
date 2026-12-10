@@ -63,12 +63,15 @@ A computed index is `preview_only` unless both are true:
 
 This is an eligibility marker, not a database write. The runtime adapter must independently verify the approved basket version and price-observation lineage before persisting a time-series observation.
 
-Each future basket item must include:
-- Stable `itemId` and `category`;
+Each basket item must include:
+- Stable `itemId`, `category` and `unit`;
 - Base price, current price and fixed base quantity in compatible units;
 - Explicit inclusion flags for headline, core and PPI;
-- Region and period identity at the index-input level;
-- Provenance to an approved game-price observation, not an unapproved research value.
+- `sourceRecordId`, `baseObservationId` and `currentObservationId`;
+- Item-level `priceObservationStatus` (`preview` or `approved`), in addition to the top-level observation status;
+- Region and period identity at the index-input level.
+
+Every row must have explicit provenance. Runtime eligibility requires the basket decision to be owner-approved, the top-level price observation status to be approved, and every basket row's price observation status to be approved. A single preview row keeps the result preview-only.
 
 All selected prices and quantities must be finite and positive. Duplicate item IDs are rejected. An empty or zero-expenditure basket is rejected.
 
