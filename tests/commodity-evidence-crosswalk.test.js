@@ -7,7 +7,7 @@ const vm=require("node:vm");
 function loadRuntimeCrosswalk(){
   const context=vm.createContext({});
   context.window=context;
-  for(const file of ["commodities.js","real_economic_data.js","commodity_evidence_crosswalk.js"]){
+  for(const file of ["commodities.js","real_economic_data.js","economic_price_translation.js","commodity_evidence_crosswalk.js"]){
     const filename=path.join(__dirname,"..","js",file);
     vm.runInContext(fs.readFileSync(filename,"utf8"),context,{filename:file});
   }
@@ -118,4 +118,24 @@ test("owner es-kelapa reference is excluded from research-driven regional repric
   assert.equal(coconut.gameAnchorStatus,"owner_defined_game_parameter");
   assert.equal(coconut.regionalPriceEvidence,null);
   assert.equal(coconut.translationReady,false);
+});
+
+test("regional research observations translate into a separate game-price preview with research-derived bounds",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  const preview=maize.translatedGameBandPreview;
+  assert.ok(preview);
+  assert.equal(preview.status,"translated_preview_pending_game_anchor_approval");
+  assert.equal(preview.runtimePriceApplied,false);
+  assert.equal(preview.gameAnchorPrice,5992);
+  assert.equal(preview.empiricalValuesCopiedAsGamePrice,false);
+  assert.equal(preview.boundsMethod,"game_anchor_scaled_by_observed_regional_min_max_ratio");
+  const factors=preview.regionalPrices.map(row=>row.regionalFactor);
+  assert.equal(preview.gameFloor,Math.round(5992*Math.min(...factors)));
+  assert.equal(preview.gameCeiling,Math.round(5992*Math.max(...factors)));
+  const aceh=preview.regionalPrices.find(row=>row.region==="aceh");
+  assert.equal(aceh.translatedGameInitialPrice,Math.round(5992*(7000/6446)));
+  assert.equal(aceh.causalAttributionStatus,"not_causally_decomposed");
+  const kelapa=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(kelapa.translatedGameBandPreview,null);
 });
