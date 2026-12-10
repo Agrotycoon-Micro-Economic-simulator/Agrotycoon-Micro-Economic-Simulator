@@ -261,3 +261,14 @@ Published annual producer-price highlights now preserved:
 Preserve cattle and broiler prices in their published per-head standard-weight units. Do not silently convert these into Rp/kg or compare them to carcass/meat prices. The tilapia and gourami high/low points are only two regional extremes; they are not a full provincial matrix. All four records remain blocked from game translation pending comparable product form, grade, unit and game-anchor review.
 
 The BPS quality caveat is a documented possible explanation for regional price differences. It does not establish that quality alone caused the observed gap; local production, demand, logistics and market structure still require separate evidence.
+
+
+## 14. Latest BPS 2025 producer-price publications — extraction pending
+
+As of 2026-12-10, BPS has released newer 2025 producer-price publications on 24 April 2026:
+- Food crops, horticulture and smallholder estate crops 2025, publication 06200.26010, catalogue 7103012, 37 provinces excluding DKI: `https://www.bps.go.id/id/publication/2026/04/24/ab557ad3c44be1254c87c5aa/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2025.html`.
+- Livestock and fishery 2025, publication 06200.26009, catalogue 7103013, livestock 37 provinces and fisheries 38 provinces: `https://www.bps.go.id/id/publication/2026/04/24/471c9fc5982e7c8927c362f8/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2025.html`.
+
+These are the latest official annual producer-price publications identified in this work. Their publication metadata is recorded in `REAL_ECONOMIC_DATA.bpsProducerPrice2025PublicationIndex`, but numeric 2025 tables have **not** yet been ingested. Do not label 2024 observations as the latest available data and do not claim 2025 numeric price coverage until the source tables are extracted, checked for product form/unit/stage and mapped into the existing crosswalk.
+
+Next research priority is to extract annual provincial averages from the 2025 publications for all runtime-matching commodities, preserving null cells, survey coverage, product quality, standard head weights and market stage. Then reconcile 2025 producer prices with Bapanas consumer prices and the existing market-stage references without mixing those stages.
