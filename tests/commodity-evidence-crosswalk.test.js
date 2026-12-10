@@ -420,8 +420,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -519,8 +519,8 @@ test("Kementan 2024 matrices extend to cabbage, long eggplant, tomato, carrot an
   assert.equal(citrus.kementanRegionalPriceEvidence.nationalReference,11802);
   assert.equal(citrus.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(citrus.translatedProducerGameBandPreview.regionalPrices.length,37);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
 });
 
 test("Kementan papaya, watermelon and coconut matrices preserve product and owner-reference gates",()=>{
@@ -545,6 +545,26 @@ test("Kementan papaya, watermelon and coconut matrices preserve product and owne
   assert.equal(coconut.translatedProducerGameBandPreview,null);
   assert.equal(coconut.ownerBenchmark.protectedFromResearchTranslation,true);
   assert.equal(coconut.ownerBenchmark.wholeCoconutRetailPrice,13000);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
+});
+
+test("Kementan oil-palm and thick-rubber producer matrices preserve units and block unverified forms",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const palm=api.snapshot.rows.find(row=>row.commodityId==="kelapa_sawit");
+  assert.equal(palm.kementanRegionalPriceEvidence.sourceTable,"2.30");
+  assert.equal(palm.kementanRegionalPriceEvidence.unit,"Rp/kg");
+  assert.equal(palm.kementanRegionalPriceEvidence.nationalReference,2105);
+  assert.equal(palm.kementanRegionalPriceEvidence.exactRegionalObservationCount,21);
+  assert.equal(palm.kementanRegionalPriceEvidence.translationEligibility,false);
+  assert.equal(palm.translatedProducerGameBandPreview,null);
+  const rubber=api.snapshot.rows.find(row=>row.commodityId==="karet");
+  assert.equal(rubber.kementanRegionalPriceEvidence.sourceTable,"2.31");
+  assert.equal(rubber.kementanRegionalPriceEvidence.nationalReference,9301);
+  assert.equal(rubber.kementanRegionalPriceEvidence.exactRegionalObservationCount,19);
+  assert.equal(rubber.kementanRegionalPriceEvidence.records.find(row=>row.region==="sulawesi-selatan").value,11053);
+  assert.equal(rubber.kementanRegionalPriceEvidence.translationEligibility,false);
+  assert.equal(rubber.translatedProducerGameBandPreview,null);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,20);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,645);
 });
