@@ -341,3 +341,17 @@ The 2025 Bapanas regional price series remain separate, preserving consumer and 
 CI run 48524712372 completed SUCCESS for test commit `9ae9834e6324ec7d2c29e43dfbb35367ab20e49e`, including Node regression, all standalone tests, browser smoke and E2E. The handoff and canonical protocol were updated after implementation.
 
 Remaining source tables in the same Kementan publication include fruit, plantation, livestock and egg commodities (tables 2.23–2.45). Extract only rows matching actual runtime IDs and preserve product-form mismatches. Numeric 2025 BPS producer-price tables remain the next latest-source extraction priority.
+
+
+## 2026-12-10 — 26 runtime regional producer-price matrices and five research-only records
+
+The existing `kementanProducerPrices2024` source register now holds 31 full 2020–2024 annual matrices from the Pusdatin Kementan 2025 publication (tables citing BPS), each aligned to the 37-province source order and preserving nulls:
+- 26 records mapped to existing runtime commodity IDs, with 838 non-null 2024 provincial observations;
+- five records remain unmapped research evidence (cengkeh biji kering, pala, kemiri, telur ayam ras, telur ayam buras), with 137 observations;
+- 975 non-null observations across all 31 records.
+
+No commodity IDs were created or renamed. Egg price records are not mapped to `ayam_petelur`, because that runtime ID represents the live laying bird, not an egg product. Unmapped records are surfaced by the existing crosswalk as `unmappedResearchRecords` with `unmapped_runtime_id` status.
+
+The existing translator produces 19 relative regional producer-stage previews. Seven runtime matrices are blocked for product-form, anchor or subtype reasons. All previews remain research-to-game translations only (`runtimePriceApplied:false`), pending independent game-anchor and market-stage approval. Coconut's source series remains Rp/butir research-only and cannot alter the permanent owner es-kelapa benchmark. Cattle/goat source values are Rp/kg liveweight; game anchors are Rp/ternak and previews use only unitless provincial/national ratios with source standard-weight notes.
+
+CI run 48527641066 completed SUCCESS for the substantive code/test commit `cd944f2f57ab6d83f582d5ccbfa8937cac650c72`, including Node suites, benchmark guards, browser smoke and E2E. The later current HEAD `1b054294820704fc490ec4c890971fcef7690748` only removes duplicate metadata keys.
