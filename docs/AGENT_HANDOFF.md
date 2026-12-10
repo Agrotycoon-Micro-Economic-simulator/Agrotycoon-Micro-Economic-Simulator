@@ -1,3 +1,38 @@
+# LATEST UPDATE — 15 FULL PROVINCIAL PRODUCER-PRICE MATRICES — 2026-12-10
+
+This update supersedes older Kementan-matrix counts further down the handoff. Read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16 for exact table provenance and coverage.
+
+**Branch:** `feat/production-tier-taxonomy`  
+**Current branch HEAD after documentation:** `09fafa8412ca24ed38226dd9dde868ca9e6f24e3`  
+**Latest tested code commit:** `9ae9834e6324ec7d2c29e43dfbb35367ab20e49e`
+
+## Latest data population
+
+The existing `kementanProducerPrices2024` research data now contains full provincial producer-price matrices for **15 runtime commodities**, with **511 non-null province observations for 2024** and annual provincial/national history retained for 2020–2024:
+- jagung, bawang merah, bawang putih, bayam;
+- cabai merah, cabai rawit;
+- kacang panjang, kangkung, kentang, mentimun;
+- kubis, terong panjang, tomat sayur, wortel, jeruk.
+
+Coverage: 37 provinces excluding DKI Jakarta. Every published null remains null; no imputation. Unit: Rp/kg; market stage: producer. Kementan/Pusdatin publication cites BPS as the table source. Source: `https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf`.
+
+The existing `economic_price_translation.js` now creates separate producer-stage regional previews for 14 matrices using the existing game anchor × province/national observed-price ratio and the observed provincial min/max ratio for game bounds. Previews remain `runtimePriceApplied:false`; base-price stage/anchor approval is pending. Terong panjang table 2.19 is stored but its preview is blocked because the source's long-eggplant product form does not match the runtime's generic terong identity.
+
+The 2025 Bapanas regional consumer/producer series remain separate. For commodities with both consumer and producer observations, the crosswalk preserves separate market stages; do not collapse them.
+
+Recent commits:
+- `7abcdd163fb09e217a582aae67c8adb89c2f3b7a`: add five more Kementan matrices (kubis, terong panjang, tomat, wortel, jeruk).
+- `0fff0b294efc720f0e4caceba3328b7e8e7d8134`: map the five matrices and block long-eggplant translation on form mismatch.
+- `2d8242b498e005f7b4aabb3a487429249341a321`: honor the product-form translation gate.
+- `9ae9834e6324ec7d2c29e43dfbb35367ab20e49e`: regression tests for 15 matrices, 511 observations and form gate.
+- `09fafa8412ca24ed38226dd9dde868ca9e6f24e3`: update canonical protocol table and counts.
+
+**CI:** GitHub Actions run **48524712372** completed **SUCCESS** for code commit `9ae9834e6324ec7d2c29e43dfbb35367ab20e49e`. Node suites, all standalone tests, benchmark guards, browser smoke and Playwright E2E passed.
+
+Next: extract more runtime-matching commodity tables from the same Kementan publication (tables 2.23–2.45), then extract numeric 2025 BPS producer-price tables. Do not call regional producer-price coverage complete: 15/60 matrices are ingested; the remaining runtime commodities still require verified data. Continue with existing engines only.
+
+---
+
 # LATEST HANDOFF — CROSSWALK DATA POPULATION + REGIONAL DRIVER EVIDENCE — 2026-12-10
 
 **Startup:** A new chat must read `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` before touching code or data, then this handoff and `docs/CORE_DESIGN_REGISTER_POST_DATA.md`. Confirm the current branch and SHA before every write.
