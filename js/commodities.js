@@ -405,7 +405,7 @@ function getPaddyProcessingConversion(provinceId){
  const id=String(provinceId||"").trim().toLowerCase();
  const rates=PADDY_PROCESSING_CONVERSION_REGISTRY[id];
  if(!rates)return {ok:false,reason:"province_conversion_rate_unavailable",provinceId:id||null,availableProvinceCount:Object.keys(PADDY_PROCESSING_CONVERSION_REGISTRY).length,sourcePeriod:"2018"};
- return {ok:true,provinceId:id,...rates,sourcePeriod:"2018",source:"BPS Survei Konversi Gabah ke Beras 2018, Lampiran 4 / Tabel 12",status:"historical_official_baseline_pending_2025_survey_result",inventoryConversionAuthorized:false};
+ return {ok:true,provinceId:id,...rates,sourcePeriod:"2018",source:"BPS Survei Konversi Gabah ke Beras 2018, Lampiran 4 / Tabel 12",status:"historical_official_baseline_pending_2025_2026_survey_results",inventoryConversionAuthorized:false};
 }
 function calculatePaddyProcessing(inputKgGkp,provinceId){
  const input=Number(inputKgGkp),conversion=getPaddyProcessingConversion(provinceId);
