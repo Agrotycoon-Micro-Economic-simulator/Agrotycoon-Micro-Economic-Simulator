@@ -380,3 +380,38 @@ test("commodity price evidence stages remain distinct when producer and consumer
   assert.equal(redChili.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(redChili.commodityEconomicsEvidence,null);
 });
+
+test("full Kementan 2024 producer-price matrices translate regional factors without imputing null cells",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  const maizeEvidence=maize.kementanRegionalPriceEvidence;
+  assert.ok(maizeEvidence);
+  assert.equal(maizeEvidence.sourceTable,"2.2");
+  assert.equal(maizeEvidence.unit,"Rp/kg");
+  assert.equal(maizeEvidence.marketStage,"producer");
+  assert.equal(maizeEvidence.nationalReference,5909);
+  assert.equal(maizeEvidence.exactRegionalObservationCount,33);
+  assert.equal(maizeEvidence.missingRegions.length,4);
+  assert.deepEqual(maizeEvidence.historicalYears,[2020,2021,2022,2023,2024]);
+  const acehHistory=maizeEvidence.history.find(row=>row.region==="aceh");
+  assert.equal(acehHistory.valuesByYear[2020],3851);
+  assert.equal(acehHistory.valuesByYear[2024],4938);
+  assert.ok(maizeEvidence.missingRegions.includes("kepulauan-riau"));
+  const preview=maize.translatedProducerGameBandPreview;
+  assert.equal(preview.status,"translated_preview_pending_game_anchor_approval");
+  assert.equal(preview.runtimePriceApplied,false);
+  assert.equal(preview.regionalPrices.length,33);
+  const aceh=preview.regionalPrices.find(row=>row.region==="aceh");
+  assert.equal(aceh.researchPrice,4938);
+  assert.equal(aceh.translatedGameInitialPrice,Math.round(maize.basePrice*(4938/5909)));
+  assert.equal(preview.empiricalValuesCopiedAsGamePrice,false);
+  const shallot=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah");
+  assert.equal(shallot.kementanRegionalPriceEvidence.sourceTable,"2.8");
+  assert.equal(shallot.kementanRegionalPriceEvidence.nationalReference,31673);
+  assert.equal(shallot.kementanRegionalPriceEvidence.exactRegionalObservationCount,34);
+  assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
+  assert.ok(shallot.translatedProducerGameBandPreview);
+  assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,2);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,67);
+});
