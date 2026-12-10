@@ -139,3 +139,23 @@ test("regional research observations translate into a separate game-price previe
   const kelapa=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
   assert.equal(kelapa.translatedGameBandPreview,null);
 });
+
+test("nearest-region price fallbacks stay labelled derived and preserve the Jakarta markup cap",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  assert.equal(maize.regionalPriceEvidence.regionalCoverageCount,38);
+  assert.equal(maize.regionalPriceEvidence.derivedRegionalFallbackCount,5);
+  const dki=maize.translatedGameBandPreview.derivedRegionalPrices.find(row=>row.region==="dki-jakarta");
+  assert.ok(dki);
+  assert.equal(dki.referenceProvince,"jawa-barat");
+  assert.equal(dki.sourceStatus,"derived_nearest_province_reference");
+  assert.equal(dki.markupAppliedPct,0);
+  assert.equal(dki.markupCapPct,30);
+  assert.equal(dki.qualityStatus,"derived");
+  assert.equal(dki.translatedGameInitialPrice,maize.translatedGameBandPreview.regionalPrices.find(row=>row.region==="jawa-barat").translatedGameInitialPrice);
+  const soybean=api.snapshot.rows.find(row=>row.commodityId==="kedelai");
+  assert.equal(soybean.regionalPriceEvidence.regionalCoverageCount,38);
+  const highlands=soybean.translatedGameBandPreview.derivedRegionalPrices.find(row=>row.region==="papua-pegunungan");
+  assert.equal(highlands.referenceProvince,"papua-tengah");
+  assert.equal(highlands.sourceStatus,"derived_nearest_province_reference");
+});
