@@ -1619,6 +1619,28 @@ window.REAL_ECONOMIC_DATA={
      [null,null,null,null,null]
     ],
     translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   sapi_potong:{
+    table:"2.38",productForm:"sapi potong hidup; producer price standardized to liveweight",
+    years:[2020,2021,2022,2023,2024],national:[59006,66538,67742,69611,76040],
+    unit:"Rp/kg berat hidup",gameAnchorUnit:"Rp/ekor",
+    anchorUnitNote:"Game anchor is a per-head parameter. The source's regional factors are unitless ratios within one Rp/kg liveweight series; the source explicitly converts one live animal to 250 kg. Do not treat Rp/kg as the game's per-head absolute price.",
+    values:[
+     [68215,80858,81212,85030,91965],[68565,62054,65034,67846,69598],[58827,62952,67699,65477,69352],
+     [68333,92219,77039,75823,80296],[62725,77092,73958,77010,81724],[67263,67272,72945,74905,78146],
+     [59473,61145,67269,70308,73898],[57395,62674,69888,66618,70469],[77376,73882,78804,87123,92916],
+     [57398,93676,72212,77152,80959],[64434,72101,81174,86390,89772],[61554,63153,73345,72555,80475],
+     [62412,64577,61761,59163,64413],[66628,75955,74841,76467,80989],[67396,73850,74797,80346,88225],
+     [41745,40130,43538,41481,43562],[50624,48843,47866,55621,62705],[34290,38407,42533,37853,40060],
+     [79711,102867,102372,109326,110635],[74828,76620,81538,86389,90408],[61833,71506,79651,83099,86830],
+     [63475,69302,74554,68192,73557],[51775,58506,66297,78940,81050],[67038,70158,90214,80673,84630],
+     [49991,59336,56903,63135,66157],[53323,56993,57104,63461,67968],[42080,47705,51725,58276,58612],
+     [49368,52426,54979,56651,61927],[49674,63129,51319,56251,59489],[44936,67742,61501,51348,49942],
+     [40599,56384,44729,50866,55609],[54403,60323,58165,66995,70167],[null,null,null,null,74788],
+     [69522,71914,78511,66379,83872],[null,null,null,null,83121],[null,null,null,null,119170],
+     [null,null,null,null,96010]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_unit_is_per_head_source_unit_is_rp_per_kg"
    }
   },
   note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
