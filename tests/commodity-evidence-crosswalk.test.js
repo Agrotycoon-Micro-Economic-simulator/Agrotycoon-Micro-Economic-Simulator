@@ -287,3 +287,14 @@ test("BPS 2024 livestock and aquaculture producer-price extremes preserve source
   assert.equal(gourami.records.find(row=>row.rank==="low").region,"sumatera-selatan");
   assert.equal(gourami.translationEligibility,false);
 });
+
+test("BPS 2024 producer-price source preserves different livestock and fishery province coverage",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const cattle=api.snapshot.rows.find(row=>row.commodityId==="sapi_potong").historicalRegionalPriceEvidence;
+  const tilapia=api.snapshot.rows.find(row=>row.commodityId==="nila").historicalRegionalPriceEvidence;
+  assert.equal(cattle.provinceCoverage.provinceCountBySubsector.livestock,37);
+  assert.equal(cattle.provinceCoverage.livestockExcludes,"DKI Jakarta");
+  assert.equal(tilapia.provinceCoverage.provinceCountBySubsector.fisheries,38);
+  assert.equal(tilapia.surveyMethod.qualityDifferenceMayExplainRegionalVariation,true);
+  assert.equal(tilapia.translationEligibility,false);
+});
