@@ -1101,6 +1101,68 @@ window.REAL_ECONOMIC_DATA={
   },
   note:"These 2025 BPS publications are newer than the currently ingested 2024 producer-price highlights. Their existence is recorded for research workflow control only; do not claim numeric 2025 producer-price observations have been ingested until the actual tables are extracted and validated."
  },
+ kementanProducerPrices2024:{
+  publisher:"Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+  dataSource:"Badan Pusat Statistik",
+  title:"Statistik Harga Komoditas Pertanian 2025",
+  referenceYears:[2020,2021,2022,2023,2024],
+  currentPriceYear:2024,
+  marketStage:"producer",
+  unit:"Rp/kg",
+  provinceCoverage:37,
+  excludes:"DKI Jakarta",
+  source:{
+   publisher:"Pusat Data dan Sistem Informasi Pertanian — Kementerian Pertanian",
+   title:"Statistik Harga Komoditas Pertanian 2025",
+   url:"https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+   tableSources:"BPS, as cited below the individual producer-price tables",
+   extractionStatus:"table_values_transcribed_and_unit_checked"
+  },
+  provinces:["Aceh","Sumatera Utara","Sumatera Barat","Riau","Jambi","Sumatera Selatan","Bengkulu","Lampung","Kepulauan Bangka Belitung","Kepulauan Riau","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten","Bali","Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Utara","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Sulawesi Barat","Maluku","Maluku Utara","Papua Barat","Papua Barat Daya","Papua","Papua Selatan","Papua Tengah","Papua Pegunungan"],
+  records:{
+   jagung:{
+    table:"2.2",productForm:"jagung pipilan; moisture/grade basis not separately specified",
+    years:[2020,2021,2022,2023,2024],national:[4888,5132,5160,5360,5909],
+    values:[
+     [3851,4108,4328,4451,4938],[3296,3692,3858,3881,4552],[3939,4607,4612,4543,4929],
+     [5421,5566,6033,6059,6516],[4509,4415,4559,4621,5876],[4399,4606,4619,4811,4997],
+     [4653,4989,5300,5398,5499],[2957,3558,3481,3475,3694],[5767,6029,6550,6624,6847],
+     [null,null,null,null,null],[3434,3675,4213,4643,5087],[4471,4757,4930,5258,5220],
+     [4343,4774,4958,5046,5438],[4315,4927,4977,5392,5305],[5767,5660,5432,5371,5574],
+     [5397,5703,5814,5911,6732],[4052,4174,4102,4614,5368],[5860,5669,5959,6494,6718],
+     [6921,6962,5765,6115,6213],[4831,4571,4519,4489,6321],[4638,4536,4632,4809,5269],
+     [5894,4927,5148,5379,6907],[5041,6109,6206,6511,8176],[3872,4291,4377,4543,5680],
+     [3852,4299,4409,4670,4367],[4841,5228,5313,5548,4304],[4375,4675,5103,5195,6314],
+     [3914,4384,4649,5224,3888],[4439,4819,4542,4598,5106],[7564,8373,7153,7941,9433],
+     [6816,7205,6168,6480,6465],[7098,7073,7168,7387,8245],[null,null,null,null,null],
+     [5874,5861,6244,6046,7253],[null,null,null,null,null],[null,null,null,null,7778],
+     [null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   bawang_merah:{
+    table:"2.8",productForm:"bawang merah; quality grade not specified",
+    years:[2020,2021,2022,2023,2024],national:[26684,23914,27084,26919,31673],
+    values:[
+     [23499,21365,25413,27252,27058],[20887,18046,23322,22617,25145],[22431,22460,27252,19223,22239],
+     [28134,28363,30826,34814,26943],[19768,17631,21898,20555,25823],[20135,19848,20422,20670,23453],
+     [null,19676,18751,16893,22908],[25109,27037,35808,28714,null],[null,29295,30386,29879,29969],
+     [null,null,null,null,28239],[20294,17738,20872,23594,18571],[21670,20133,25295,26152,20794],
+     [23571,21297,24685,26773,26819],[20553,17777,24985,27043,20742],[16572,14565,15236,14151,21080],
+     [21063,19326,25823,23798,20767],[20981,19040,26761,34229,20895],[24565,25230,28548,29422,27690],
+     [19675,20162,19933,20455,null],[25876,21495,26469,null,null],[25682,22706,29130,28615,38447],
+     [null,22292,25000,null,31312],[31633,27281,29992,28122,32405],[20233,15463,18067,20442,28115],
+     [26139,18747,19526,19740,24995],[18973,16052,18486,15252,20679],[32733,27443,32114,30503,32680],
+     [42922,32609,38449,38399,33386],[18962,15242,16695,17421,25728],[38065,37200,35801,35009,28745],
+     [37482,32810,35940,33550,38385],[49547,42036,41485,42369,39359],[null,null,null,null,60794],
+     [56669,54870,53311,51914,53281],[null,null,null,null,41479],[null,null,null,null,76073],
+     [null,null,null,null,61897]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   }
+  },
+  note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
+ },
  missingDataRegister:[{dataset:"regionalConsumerPrices2025",field:"province commodity cells",status:"source_published_unavailable",cells:["sumatera-selatan:jagung","kepulauan-bangka-belitung:jagung","dki-jakarta:jagung","kalimantan-utara:jagung","papua-pegunungan:jagung","papua-pegunungan:kedelai"],policy:"Keep null; no proxy province or zero imputation."},{dataset:"poultryPopulation2025",field:"DKI Jakarta poultry stocks",status:"source_published_unavailable",cells:["dki-jakarta:ayam_ras_petelur","dki-jakarta:ayam_ras_pedaging"],policy:"BPS ellipsis is unavailable, not zero."},
   {dataset:"maizeProvincialProduction2025Partial",field:"province-level 2025 production",status:"official_source_coverage_incomplete",coverage:{verifiedProvinces:2,totalProvinces:38,unverifiedProvinces:36},policy:"Do not allocate the national remainder to the other provinces; ingest the corresponding official BPS province releases or table values first."},
   {dataset:"maizeProvincialProduction2025Provisional",field:"DKI Jakarta province production",status:"source_excluded_from_KSA",coverage:{availableProvinces:37,totalProvinces:38},policy:"BPS KSA excludes DKI Jakarta; keep null and do not infer zero. This provisional 2025 series is separate from the final national aggregate."},{dataset:"riceNationalFoodDemand",field:"nationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Projection is preserved; actual balance needs same-period stock, trade, loss and demand inputs."},{dataset:"maizeNationalDemand",field:"maizeNationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Final production alone is insufficient for a realized balance."},{dataset:"tollSegments",field:"unlisted routes",status:"not_yet_verified",policy:"No estimated tariff; add only from official dated BPJT/PU or operator source."}],
