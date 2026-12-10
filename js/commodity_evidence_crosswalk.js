@@ -34,7 +34,7 @@
     bawang_putih:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
     cabai_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"],economicsKey:"cabai_merah"},
     cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"]},
-    tomat:{keys:["horticultureNationalProduction2025","bpsProducerPriceExtremes2024"],types:["national_production","historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
+    tomat:{keys:["horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     kentang:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     ubi_kayu:{keys:["bpsProducerPriceExtremes2024"],types:["historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
     ubi_jalar:{keys:["sweetPotatoGuide"],types:["cultivation_guide"],price:"no_comparable_price_observation"},
@@ -43,12 +43,12 @@
     kacang_hijau:{keys:[],types:[],price:"no_comparable_price_observation"},
     kacang_panjang:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     mentimun:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    terong:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    terong:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"producer_price_series_long_eggplant_form_gate",stage:["producer"]},
     bayam:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"historical_regional_producer_price_series",stage:["producer"]},
     kangkung:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     sawi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
-    kubis:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
-    wortel:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    kubis:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
+    wortel:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     jahe:{keys:[],types:[],price:"no_comparable_price_observation"},
     kunyit:{keys:[],types:[],price:"no_comparable_price_observation"},
     lengkuas:{keys:[],types:[],price:"no_comparable_price_observation"},
@@ -64,7 +64,7 @@
     mangga:{keys:[],types:[],price:"no_comparable_price_observation"},
     durian:{keys:[],types:[],price:"no_comparable_price_observation"},
     alpukat:{keys:[],types:[],price:"no_comparable_price_observation"},
-    jeruk:{keys:["bpsProducerPriceExtremes2024"],types:["historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
+    jeruk:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     nanas:{keys:[],types:[],price:"no_comparable_price_observation"},
     semangka:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
@@ -439,7 +439,7 @@
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
-      const translatedProducerGameBandPreview=buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine);
+      const translatedProducerGameBandPreview=kementanRegionalPriceEvidence&&kementanRegionalPriceEvidence.translationEligibility!==false?buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine):null;
       const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
       const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
