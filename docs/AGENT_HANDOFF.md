@@ -1,3 +1,16 @@
+# Paddy post-harvest conversion model added as historical province-scoped estimator — 2026-12-10
+
+- Added 2018 BPS SKGB provincial conversion rates for 34 provinces: GKP→GKG and GKG→rice. This is an official historical baseline, not a claim that the rates are current in 2026.
+- Added explicit NBM allocation splits reproduced in BPS Kabupaten Takalar 2022: GKG allocation = 92.70% to processing, 5.40% loss/spillage, 0.44% feed, 0.56% industry, 0.90% seed; milled rice allocation = 96.67% food, 2.50% loss/spillage, 0.17% feed, 0.66% industry. Each stage sums to 100%.
+- Added getPaddyProcessingConversion(provinceId), calculatePaddyProcessing(inputKgGkp, provinceId), and auditPaddyProcessingCoverage() to the runtime AgroCommodityUnits API. The estimator retains distinct GKP, GKG, GKG-for-processing, milled rice, and rice-for-food stages and reports allocation losses/non-food streams separately.
+- Four post-2018 Papua expansion provinces have no direct 2018 conversion observation: Papua Barat Daya, Papua Selatan, Papua Tengah and Papua Pegunungan. They are explicitly blocked; no parent-province rates are copied.
+- The estimator does not authorize physical inventory or NPC order conversion. GKP moisture/quality-specific price and transaction unit, 2025 SKGB updated factors, and exact milling byproduct masses (bran, husk, broken rice) remain unresolved. Do not book these as sellable byproducts or HPP credits without source evidence.
+- Added tests/paddy-processing-conversion.test.js covering the 34-province historical coverage, all four blocked provinces, balanced allocation arithmetic, South Sulawesi example, invalid input and physical conversion gate.
+- Sources: BPS Sumatera Utara, Ringkasan Eksekutif Luas Panen dan Produksi Padi 2023 (Angka Tetap), Tabel 12, SKGB 2018; BPS Kabupaten Takalar, Luas Panen dan Produksi Beras Kabupaten Takalar 2022, Gambar 10, citing SKGB 2018 and NBM 2016–2018; BPS announcement of SKGB2025 (9 October 2025) confirms new survey coverage but is not itself a published updated conversion table. URLs: https://sumut.bps.go.id ; https://web-api.bps.go.id/download.php?f=h8z1tKxm7bUcC3NWVbc40nJEOFY2MVQrQ3BTc25pVEl1aE54QTRaS2pkM2MwdTI2U25rRjVDa2xYN0FVRW5rT2kxSU9wYktKV25ETlNEc3JGMUlBYUk3RnB1ZDNsWndzQVdlZXcxbVhvamo0U0t4bzdlQ2hqYjduOEN0YWl5YTFOMnJROHBHZVRJT1pvZUFiL2xnQUIwdXJNdHQ0cmEydmZtQjFDVUNaZ1RuUmwwT1NCV2R2OHptei9tQnk4QmtGTnljMkRjd3JzMGtQOEZ1eEErRXJUUTY4QjR4cDZwY25Kek1UMjB4TzJ3eVM2YkRETUtKNEFLSDdFWWdpMEVGYWlRbGNJdEpEYWJXenQvdzU3ZnRhZk02UVNtUVRhL3grZ3JHZ0ZDOTBHa3hZa1l1Vndid0JmVjBWN0FJTzNpajVZc3RFSTBlVC8zL1RiY0py ; https://sangihekab.bps.go.id/id/news/2025/10/09/193/2025-grain-to-rice-conversion-survey--skgb2025-.html .
+- Added tests/paddy-processing-conversion.test.js. CI status must be checked on the resulting commit; no test result is assumed from earlier runs.
+- main, peta.html, and js/map_engine.js remain untouched.
+
+---
 # Paddy UTP benchmark integrated with quality and conversion gates — 2026-12-10
 
 - Added BPS SEP 2024 Table 2.1 (p.15) paddy UTP self-harvested benchmark to runtime agronomy and commodity economics records.
