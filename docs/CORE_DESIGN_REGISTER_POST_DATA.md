@@ -293,3 +293,14 @@ Livestock price evidence now explicitly distinguishes live broiler, broiler meat
 CI run 48519366744 completed SUCCESS for test commit `75627584264267ee47dd5b37b4c5e0ca4991e9a8`, including all standalone Node tests, market/NPC/accounting suites, benchmark guards, browser smoke and E2E. The subsequent handoff/protocol edits are documentation-only.
 
 Remaining data work: expand verified price series and regional driver evidence beyond these six columns; quantify causal drivers rather than assuming them; complete translated bands only when anchors and evidence pass the approval gates; fill upstream/downstream recipes, physical units, yields, costs, losses and logistics using existing modules.
+
+
+## 2026-12-10 — Existing market-stage and provincial supply evidence connected to crosswalk
+
+The existing `market_reference.js` is loaded before `commodity_evidence_crosswalk.js`. The crosswalk now reads the existing `AgroMarketReferences` API and stores market-stage observations by runtime commodity. Owner-verified prices, official observations, derived fallbacks, game parameters and missing stages remain separate.
+
+The crosswalk now also exposes the existing provincial supply/population evidence for paddy, maize, horticulture, plantation crops, livestock, poultry and mapped aquaculture species. Annual output and standing animal population are explicitly not daily stock, daily harvest or NPC market supply. Product form, unit, source period, missing province cells and runtime-use restrictions are retained.
+
+Regression tests protect the owner es-kelapa constants in `data.js` and verify that the crosswalk does not apply its translated price preview to live market prices. The example labor amount (Rp50,000 for 200 coconuts) does not arithmetically reconcile with Rp500/coconut (Rp100,000 for 200); both owner statements are preserved without silently adjusting either.
+
+CI run 48520856880 completed SUCCESS for test commit `7d15054582ac25238bf91bd917552bec41bbd586`, including all standalone Node tests, market/NPC/accounting suites, benchmark guards, browser smoke and E2E. The latest protocol/handoff updates are documentation-only.
