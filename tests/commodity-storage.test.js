@@ -384,3 +384,21 @@ test('all 58 source-unit contracts expose exact mass normalization or an explici
  assert.equal(massCount,51);
  assert.equal(blockedCount,7);
 });
+
+test('runtime quantity coverage audit accounts for all 60 commodities without enabling unverified conversions',()=>{
+ const units=context.AgroCommodityUnits;
+ const report=units.auditQuantityContractCoverage();
+ assert.equal(report.catalogCount,60);
+ assert.equal(report.quantityContractCount,60);
+ assert.equal(report.sourceUnitReferenceCount,58);
+ assert.equal(report.missingSourceUnitReferenceCount,2);
+ assert.deepEqual(Array.from(report.missingSourceUnitReferenceIds),['stroberi','kapas']);
+ assert.equal(report.exactMassTransactionUnitCount,51);
+ assert.equal(report.nonMassTransactionUnitCount,7);
+ assert.equal(report.physicalInventoryConversionEnabledCount,0);
+ assert.equal(report.physicalInventoryConversionBlockedCount,60);
+ assert.equal(units.getQuantityContract('stroberi').sourceUnitNormalizationStatus,'missing_source_unit_reference');
+ assert.equal(units.getQuantityContract('kapas').sourceUnitNormalizationStatus,'missing_source_unit_reference');
+ assert.equal(units.getProducerUnitMassKg('stroberi').reason,'market_unit_reference_missing');
+ assert.equal(units.getProducerUnitMassKg('kapas').reason,'market_unit_reference_missing');
+});
