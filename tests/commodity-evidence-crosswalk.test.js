@@ -7,12 +7,13 @@ const vm=require("node:vm");
 function loadRuntimeCrosswalk(){
   const context=vm.createContext({});
   context.window=context;
-  for(const file of ["commodities.js","market_engine.js","real_economic_data.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
+  for(const file of ["data.js","commodities.js","market_engine.js","real_economic_data.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
     const filename=path.join(__dirname,"..","js",file);
     vm.runInContext(fs.readFileSync(filename,"utf8"),context,{filename:file});
   }
   return {
     context,
+    data:vm.runInContext("DATA",context),
     catalog:vm.runInContext("COMMODITIES",context),
     realData:context.REAL_ECONOMIC_DATA,
     api:context.AgroCommodityEvidenceCrosswalk
@@ -215,4 +216,24 @@ test("crosswalk exposes province-level supply evidence without converting annual
   assert.ok(catfish.regionalSupplyEvidence.some(row=>row.sourceKey==="aquacultureProvincialProduction2024Bps"));
   assert.ok(api.snapshot.regionalSupplyCommodityCount>0);
   assert.ok(api.snapshot.regionalSupplyObservationCount>0);
+});
+
+test("owner es-kelapa real-business reference values remain unchanged",()=>{
+  const {data}=loadRuntimeCrosswalk();
+  assert.equal(data.wholePrice,13000);
+  assert.equal(data.laborPerFruit,500);
+  assert.equal(data.buyFromFarmer,3500);
+  assert.equal(data.es.price,5000);
+  assert.equal(data.es.glassesPerCoconut,4);
+  assert.equal(data.shop.iceKarung.price,20000);
+  assert.equal(data.shop.iceKarung.portions,40);
+  assert.equal(data.shop.sugarBloc.price,20000);
+  assert.equal(data.shop.sugarBloc.portions,50);
+  assert.equal(data.shop.cupPack.price,15000);
+  assert.equal(data.shop.cupPack.pcs,50);
+  assert.equal(data.shop.fridge.price,2000000);
+  assert.equal(data.shop.fridge.capacity,200);
+  assert.equal(200*data.buyFromFarmer,700000);
+  assert.equal(200*data.laborPerFruit,100000);
+  assert.notEqual(200*data.buyFromFarmer,200*data.buyFromFarmer+200*data.laborPerFruit);
 });
