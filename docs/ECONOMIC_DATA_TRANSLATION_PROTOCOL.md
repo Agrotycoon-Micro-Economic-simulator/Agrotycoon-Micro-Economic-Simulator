@@ -1,0 +1,154 @@
+# Agrotycoon — Economic Research-to-Game Data Translation Protocol
+
+Status: OWNER-MANDATED WORKING CONTRACT  
+Date: 2026-12-10  
+Branch: `feat/production-tier-taxonomy`  
+Scope: economic data completion before gameplay/design backlog activation
+
+## 1. Owner directives — binding
+
+1. Complete the economic data from upstream to downstream using the engines already built in this repository.
+2. **Do not create a replacement engine or a new parallel engine.** Populate and connect existing modules and their existing data contracts. The evidence crosswalk is an existing module that must be filled and tested; it is not merely an audit note or a list of gaps.
+3. Do not redesign the gameplay, UI, or deferred Library feature set during the data-maturation phase.
+4. Preserve the user's real es-kelapa business benchmark permanently. It is an owner-supplied real-world reference, not a temporary game-balance assumption.
+5. Document these instructions and every material implementation decision here and in `docs/AGENT_HANDOFF.md`, so a new chat/agent can continue without reinterpreting the project.
+6. Research and game prices are separate layers. Never copy raw research prices directly into the game economy.
+
+## 2. Authority and role of project materials
+
+- **GitHub source code** is the authority for the currently built engine contracts, runtime behavior, IDs, script load order and tests.
+- **GitHub research datasets/registers** preserve empirical observations and their provenance.
+- **Library DOCX, images and diagrams** are the product/game design authority: intended business chains, tiers, entities, relationships, progression and future gameplay. Treat examples and illustrative numbers in those files as design material, not automatically as empirical observations.
+- Implement Library design only after the economic data maturity gate is satisfied, unless a specific design detail is required to correctly interpret a data record.
+- Never replace a verified GitHub research observation with an illustrative Library value. Never assume a Library example is a production-ready recipe or a verified market quote.
+
+## 3. Three distinct economic-data layers
+
+### 3.1 Research/evidence layer
+
+Preserve source observations as facts, with at least:
+- commodity identity and exact product form/grade;
+- physical unit and denominator;
+- market stage (farm-gate/producer, collector, wholesale, processor, retail/consumer);
+- geography and geographic level;
+- reference period, publication date and retrieval date where available;
+- source publisher, document/table/page and URL;
+- observation status (official, official projection, secondary report, derived, disputed, incomplete);
+- evidence type: price, production/output, inventory/stock, demand/consumption, input cost, yield/productivity, loss, conversion, population/capacity, freight/toll, etc.
+
+An annual production figure is not a daily stock. A production-cost observation is not a sale price. A consumer quote is not a producer quote. Liveweight is not carcass or retail meat. Gabah is not milled rice. Missing or incompatible evidence stays blocked and is labelled **butuh riset lanjutan**.
+
+### 3.2 Translation/calibration layer
+
+Translate evidence into game parameters using the existing `js/economic_price_translation.js` and the existing `js/commodity_evidence_crosswalk.js`. Do not create a competing translator.
+
+For each supported commodity, the translation data must expose:
+- the exact source observations and comparability contract;
+- an independently defined game anchor (or an explicit unresolved-anchor status);
+- a regional factor where a comparable regional observation exists;
+- quality/product-form, logistics and market-stage adjustments only where evidence or a separately labelled game-design parameter supports them;
+- translated game initial price and translated game lower/upper bounds;
+- transformation formula, factor values, source lineage and approval status.
+
+The game lower/upper bounds are **translated game parameters**, not copied research minima/maxima. The translation may use a game anchor and explicit conversion/design factors, but every factor must be visible and testable. Do not silently use a generic sector multiplier as empirical evidence. Do not approve a legacy `basePrice` as a final independent anchor without an explicit owner/design decision and recorded status.
+
+If the source has only one annual observation, output, cost or an incompatible product form, it cannot be presented as a complete regional price range. Keep the translation blocked rather than manufacture a band.
+
+### 3.3 Live simulation layer
+
+After initial game data and bounds are stable, the existing simulation engines may move prices through their own mechanics: supply and demand, production capacity, consumption, inventory, quality, spoilage, trade, logistics, competition and order-book execution.
+
+Later dynamic drivers include inflation, disaster, disease, war, government procurement/release/import/export, regulation/tax/subsidy, stock intervention, company finance and shares/equity. These are live simulation drivers, not substitutes for missing baseline evidence. Do not activate them as arbitrary price multipliers merely to make the data appear complete.
+
+## 4. Why prices differ by region
+
+The game must represent regional differences through traceable factors, not an unexplained province multiplier. Candidate determinants to research and quantify include:
+
+1. Local production volume, productivity, producer density and seasonal harvest calendar.
+2. Local supply-demand balance, household and non-household demand, feed/seed/processing requirements and substitution.
+3. Product variety, grade, moisture, freshness, size, processing form and quality acceptance.
+4. Distance from production area to collection point, processor, wholesale market and retail market.
+5. Freight mode, vehicle capacity, fuel price, toll, ferry/port charges, route condition and route availability.
+6. Storage, cold chain, electricity, handling, spoilage, shrinkage and time-to-market.
+7. Market structure, number of intermediaries, competition, market concentration and producer/wholesale/retail margins.
+8. Regional taxes, levies, subsidies, price controls, import restrictions and public stock releases.
+9. Local purchasing power and the timing/composition of household and business demand.
+
+An observed regional price ratio combines several of these factors. It is **not** a causal decomposition. Do not claim, for example, that a 20% regional price gap is caused by freight alone unless freight and other components are separately measured. Record causal attribution as unresolved until evidence supports it.
+
+For missing provincial price cells: use an official nearest-region reference only when the existing research fallback rules permit it; label it **derived**, retain the source region and method, and never call it a direct provincial observation. The existing Jakarta fallback markup ceiling of 30% applies only under the documented nearest-region fallback condition; it is not a universal Jakarta price multiplier.
+
+## 5. Permanent es-kelapa reference — do not modify
+
+The user's real coconut/ice-coconut business is the permanent reference case for correct upstream-to-downstream data separation. It is not to be recalibrated from national coconut statistics or overwritten by game balancing.
+
+Preserve the owner-specified facts:
+- direct whole-coconut retail at the owner's real stall: Rp13,000;
+- no tengkulak sales in this real-business reference;
+- no coconut milk product;
+- 1 litre syrup is approximately 50 portions, using approximately one spoon per glass;
+- harvest labor is Rp500 per coconut;
+- example stock: 200 coconuts valued at Rp700,000 using Rp3,500 per coconut;
+- example harvest labor for those 200 coconuts: Rp50,000, separate from the inventory value;
+- coconut acquisition/production HPP must remain separate from ice, sugar/syrup, cup, water and other retail inputs;
+- inventory acquisition, harvest labor, processing inputs, packaging, spoilage, finished goods and sales must remain separately identifiable.
+
+These values are owner-provided real-business data and must be stored with owner-defined provenance. Do not convert them into national empirical statistics. If the runtime currently has a conflicting legacy coconut chain (for example a tengkulak route or a single combined input cost), do not silently overwrite it; record the discrepancy and correct only the data mapping while preserving save compatibility and the owner benchmark.
+
+## 6. Existing engines to populate — no replacements
+
+Use the existing modules and contracts, including:
+- `js/commodities.js`: runtime commodity catalogue, current game anchors/bands, market-unit references, agronomy and commodity-economics records;
+- `js/real_economic_data.js`: empirical research/source datasets;
+- `js/commodity_evidence_crosswalk.js`: per-commodity source/evidence map, typed evidence, price-evidence status, regional observations and translation gates;
+- `js/economic_price_translation.js`: research-to-game transformation and comparability checks;
+- `js/commodity_transformation.js`: recipes, input/output quantities, production plans, yield and byproducts;
+- `js/unit_economics.js`: input cost, labor, overhead, CAPEX, depreciation and unit economics;
+- `js/commodity_storage.js`: shelf life and condition-dependent loss;
+- `js/logistics_cost_engine.js`, `js/market_reference.js`, `js/market_chain.js` and `js/market_engine.js`: route costs, market stages, delivered costs and live market pricing;
+- `js/national_economy.js`, `js/background_economy.js` and existing demand/stock modules: aggregate supply, demand and regional flows;
+- existing accounting/inventory modules and their tests.
+
+Do not add a new price engine, recipe engine, logistics engine, regional economy engine, or parallel commodity registry. Extend existing contracts only when necessary and document why. Data-only completion is preferred when the existing contract already supports the required field.
+
+## 7. Crosswalk completion contract
+
+The crosswalk must cover every current runtime commodity ID and make evidence distinctions explicit:
+- source keys must resolve to actual keys in `REAL_ECONOMIC_DATA`;
+- evidence types must distinguish price from production, demand, costs, capacity and input evidence;
+- price stage and product form must be explicit;
+- regional price observations must preserve the published period, unit, stage and exact source cell;
+- regional ratios must be calculated only against the same commodity, unit, stage and period;
+- missing data must be visible, not filled with invented values;
+- translation readiness requires comparable price evidence, valid unit/product-form contract, an approved game anchor and complete translation parameters;
+- a row having any empirical evidence does not automatically mean it has usable price evidence;
+- output/production coverage does not imply recipe, HPP or physical-inventory conversion approval.
+
+The runtime 60-item catalogue and the owner's canonical 60-item Library inventory are not yet identical. Preserve owner rows, product forms and save IDs. Do not claim canonical inventory completion from 60/60 runtime coverage.
+
+## 8. Data maturity gate and work order
+
+A commodity chain is not complete merely because it has a name, base price or output quantity. Required completion, where applicable:
+1. identity, product form, grade and transaction unit;
+2. research provenance and comparable price evidence;
+3. regional production, supply, demand and price observations;
+4. upstream inputs and physical input quantities;
+5. production capacity, cycle time, labor, yield and loss;
+6. processing recipes, input/output ratios, byproducts and waste;
+7. storage and quality degradation by commodity and condition;
+8. route, freight, toll, fuel, handling and distribution loss;
+9. game anchor, regional/quality/logistics/market translation factors and translated initial floor/ceiling;
+10. inventory, HPP, revenue, margin and accounting integration;
+11. regression tests for source integrity, unit consistency, arithmetic and engine integration.
+
+Work from upstream to downstream and from evidence-rich commodity groups to less-covered groups. Do not activate unsupported physical conversion or translation. Track exact blockers per commodity and source.
+
+## 9. Change control and handoff
+
+- Work only on the confirmed branch `feat/production-tier-taxonomy`.
+- Re-fetch current branch HEAD and target-file SHA before every write.
+- Never modify `main`; no new branch, merge, cherry-pick, reset or force-push without explicit permission.
+- `peta.html` is a sandbox; do not modify it or `js/map_engine.js`.
+- Run targeted tests and inspect actual GitHub Actions results after commits. Do not claim CI success from an earlier commit.
+- Update this protocol and `docs/AGENT_HANDOFF.md` after material owner instructions or architecture changes.
+- At the end of each work segment, report files changed, exact commit/HEAD, tests and CI status, completed data, blockers and next executable task.
