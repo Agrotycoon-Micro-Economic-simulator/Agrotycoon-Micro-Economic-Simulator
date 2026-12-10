@@ -407,6 +407,25 @@
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
       const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
         ?economicsRegistry[research.economicsKey].sourceEvidence||null:null;
+      const ownerBenchmark=item.id==="kelapa"&&typeof DATA!=="undefined"?Object.freeze({
+        source:"owner_supplied_real_business_reference",
+        protectedFromResearchTranslation:true,
+        wholeCoconutRetailPrice:DATA.wholePrice,
+        farmerPurchasePrice:DATA.buyFromFarmer,
+        harvestLaborPerCoconut:DATA.laborPerFruit,
+        esKelapaPricePerGlass:DATA.es.price,
+        glassesPerCoconut:DATA.es.glassesPerCoconut,
+        ice:Object.freeze({price:DATA.shop.iceKarung.price,portions:DATA.shop.iceKarung.portions}),
+        syrup:Object.freeze({price:DATA.shop.sugarBloc.price,portions:DATA.shop.sugarBloc.portions,volume:"approximately 1 L"}),
+        cupPack:Object.freeze({price:DATA.shop.cupPack.price,pieces:DATA.shop.cupPack.pcs}),
+        refrigerator:Object.freeze({price:DATA.shop.fridge.price,capacity:DATA.shop.fridge.capacity}),
+        ownerExample:Object.freeze({inventoryQuantity:200,inventoryValue:700000,separateHarvestLaborTotal:50000,
+          reconciliationStatus:"not_reconciled_with_500_IDR_per_coconut_times_200_quantity"}),
+        noCoconutMilkInOwnerReference:true,
+        ownerRealBusinessDoesNotSellThroughTengkulak:true,
+        costSeparation:Object.freeze(["coconut inventory","harvest labor","ice","syrup","cups","water"]),
+        protectedStatus:"do_not_modify_without_explicit_owner_authorization"
+      }):null;
       const marketReferenceApi=root.AgroMarketReferences||null;
       const marketStageEvidence=marketReferenceApi&&typeof marketReferenceApi.getObservations==="function"
         ?marketReferenceApi.getObservations(item.id):[];
@@ -453,6 +472,7 @@
         marketStageEvidence:Object.freeze(marketStageEvidence.map(row=>Object.freeze(Object.assign({},row)))),
         marketStageEvidenceSummary,
         protectedOwnerBenchmark:item.id==="kelapa",
+        ownerBenchmark,
         regionalPriceEvidence,
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
