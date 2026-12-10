@@ -535,8 +535,8 @@ test("Kementan papaya, watermelon and coconut matrices preserve product and owne
   assert.equal(watermelon.kementanRegionalPriceEvidence.sourceTable,"2.28");
   assert.equal(watermelon.kementanRegionalPriceEvidence.nationalReference,8309);
   assert.equal(watermelon.kementanRegionalPriceEvidence.exactRegionalObservationCount,22);
-  assert.equal(watermelon.kementanRegionalPriceEvidence.translationEligibility,false);
-  assert.equal(watermelon.translatedProducerGameBandPreview,null);
+  assert.equal(watermelon.kementanRegionalPriceEvidence.translationEligibility,"relative_regional_preview_only");
+  assert.equal(watermelon.translatedProducerGameBandPreview.regionalPrices.length,22);
   const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
   assert.equal(coconut.kementanRegionalPriceEvidence.sourceTable,"2.29");
   assert.equal(coconut.kementanRegionalPriceEvidence.unit,"Rp/butir");
