@@ -119,3 +119,17 @@ test("machine-readable schema matches validator evidence and promotion enums",()
   assert.ok(schema.required.includes("value_raw"));
   assert.equal(schema.allOf.length,4);
 });
+
+test("selected data game blueprint records remain validated staging-only inputs",()=>{
+  const fs=require("node:fs");
+  const path=require("node:path");
+  const records=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/library_staging/data_game_blueprint_records.json"),"utf8"));
+  const result=validateStagingBatch(records);
+  assert.equal(result.ok,true,result.errors.join("; "));
+  assert.ok(records.length>=30);
+  assert.ok(records.every(item=>item.source_doc==="data game.docx"));
+  assert.ok(records.every(item=>item.runtime_status==="research_only"));
+  assert.ok(records.every(item=>item.approval_status==="pending"));
+  assert.ok(records.some(item=>item.evidence_class==="conflict_arithmetic_exception"));
+  assert.equal(new Set(records.map(item=>item.record_id)).size,records.length);
+});
