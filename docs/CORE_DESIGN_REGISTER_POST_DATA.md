@@ -394,3 +394,10 @@ Five records map to existing runtime IDs as research references only: padi/GKP, 
 The existing commodity crosswalk exposes the five mapped records as `utpCropBenchmarkEvidence` and three unmatched records as `unmappedUtpCropRecords`. The data explicitly disallows runtime price application and game-price translation. No game price, game bound, recipe, physical inventory unit or owner es-kelapa value changed.
 
 CI run 48552273383 completed SUCCESS for code/test commit `77ef10d56640a4bd2e7b15da3dc530557b27477e`, including all standalone Node regression tests, benchmark guards, browser smoke and E2E.
+
+
+## 2026-12-10 — 38-province annual secondary-crop production evidence
+
+Official Kementan/BPS *Statistik Pertanian 2025* tables 2.1.5–2.1.9 are now populated in the existing `REAL_ECONOMIC_DATA.secondaryCropProduction2024` and surfaced by the existing crosswalk. The five runtime commodities are soybean (33 numeric rows), peanut (36), mungbean (34), cassava (37) and sweet potato (37), for 177 direct 2024 province observations across 38 province rows each. National totals and province-sum differences are retained; source nulls and numeric zeros remain distinct. Soybean, cassava and sweet-potato product forms are explicit; peanut/mungbean quality form remains unresolved.
+
+The crosswalk labels this annual production as reference-only, never daily market supply or inventory. CI run 48553416917 completed SUCCESS for commit `eb79a7bbf7d8e8c602e41097f8b11149522fb75b`, including Node regression, benchmark guards, browser smoke and E2E. No game price or physical inventory conversion changed.
