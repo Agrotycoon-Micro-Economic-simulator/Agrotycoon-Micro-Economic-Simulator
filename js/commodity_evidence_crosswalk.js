@@ -42,6 +42,12 @@
         period:unitReference.period||null,
         evidenceLinks:Object.freeze(Array.isArray(unitReference.evidenceLinks)?unitReference.evidenceLinks.slice():[])
       }):null;
+      const unitApi=root.AgroCommodityUnits||null;
+      const quantityContract=unitApi&&typeof unitApi.getQuantityContract==="function"
+        ?unitApi.getQuantityContract(item.id):null;
+      const agronomyRegistry=unitApi&&unitApi.agronomyProductionUnitRegistry
+        ?unitApi.agronomyProductionUnitRegistry:{};
+      const agronomyEvidence=agronomyRegistry[item.id]||null;
       return Object.freeze({
         commodityId:item.id,name:item.name,category:item.category,
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
@@ -51,8 +57,10 @@
         empiricalUnit:evidence.unit,marketStage:evidence.marketStage,period:evidence.period,
         marketUnitStatus:item.marketUnitStatus||"butuh_riset_lanjutan",
         marketUnitEvidence:unitEvidence,
+        quantityContract:quantityContract?Object.freeze(Object.assign({},quantityContract)):null,
         quantityScaleStatus:item.quantityScaleStatus||"unconverted_legacy_simulation_index",
         agronomyEvidenceStatus:item.agronomyEvidenceStatus||"butuh_riset_lanjutan",
+        agronomyProductionEvidence:agronomyEvidence?Object.freeze(Object.assign({},agronomyEvidence)):null,
         translationReady:false,
         blockingReason:"Independent game anchor approval plus like-for-like verified price observations and unit calibration are required.",
         note:evidence.note
@@ -62,6 +70,10 @@
       evidenceAvailableCount:rows.filter(x=>x.empiricalEvidenceStatus==="empirical_reference_available").length,
       partialEvidenceCount:rows.filter(x=>x.empiricalEvidenceStatus==="partial_empirical_reference").length,
       researchGapCount:rows.filter(x=>x.empiricalEvidenceStatus==="butuh_riset_lanjutan").length,
+      marketUnitReferenceCount:rows.filter(x=>x.marketUnitEvidence).length,
+      missingMarketUnitReferenceCount:rows.filter(x=>!x.marketUnitEvidence).length,
+      agronomyProductionUnitReferenceCount:rows.filter(x=>x.agronomyProductionEvidence).length,
+      physicalInventoryConversionEnabledCount:rows.filter(x=>x.quantityContract&&x.quantityContract.conversionStatus==="verified"&&Number.isFinite(x.quantityContract.conversionFactor)&&x.quantityContract.conversionFactor>0).length,
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
