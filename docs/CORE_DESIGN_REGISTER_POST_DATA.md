@@ -1,0 +1,206 @@
+# Agrotycoon — Core Design Register for Post-Data Implementation
+
+Status: DESIGN BASELINE / IMPLEMENTATION DEFERRED UNTIL DATA MATURITY GATE
+Date: 2026-12-10
+Branch: feat/production-tier-taxonomy
+Owner decisions: 200,000,000 statistical game-world population; data-first; preserve verified GitHub research; Library is design authority; ignore peta.html sandbox.
+
+## 1. Authority and sequencing
+
+1. Library DOCX, screenshots and diagrams define intended product design, feature relationships, player flows and presentation examples.
+2. GitHub source code, research registers and provenance define current implementation and empirical data.
+3. An illustrative Library value is never empirical evidence and must not overwrite a verified observation or runtime research value.
+4. This register is a design backlog, not authorization to activate systems during the data-maturation phase.
+5. The 200 million population is a game scenario parameter, not a measured Indonesian population denominator. Keep statistical aggregates separate from visible NPC instances.
+6. Data must pass source, unit, denominator, period, geography, quality and reconciliation checks before being promoted into runtime economic calculations.
+
+## 2. Product identity and design pillars
+
+Agrotycoon is an educational micro- and macro-economic simulation. Its core differentiator is a traceable economy: physical goods, money, labor, capital, credit, government and household demand must reconcile through connected records.
+
+Pillars:
+- Real business economics: sourcing, production, processing, logistics, wholesale, retail and consumption.
+- Company accounting: double-entry books, accrual recognition, inventory valuation, cost accounting, financial statements and audit trail.
+- Regional and national economy: population cohorts, household demand, non-household demand, firms, labor, prices, supply chains and public finance.
+- Resilience: flood, drought, disease, fire, road disruption, price shocks and recovery finance.
+- Player progression: microbusiness to multi-sector company and, later, national leadership/government responsibilities.
+- Performance: aggregate simulation for distant regions; spatially streamed visible NPCs only around the player.
+
+## 3. Core design drawn from Library and existing project references
+
+The following are design requirements to reconcile against the complete Library document set before implementation. Do not infer missing UI details from this summary.
+
+### 3.1 Coconut-stall reference business
+Use the user's coconut/ice-coconut stall as the reference unit-economics pattern:
+- Separate raw coconut, ice, syrup/sugar, cup and packaging inventories.
+- Separate upstream coconut cultivation/harvest from purchased inputs and retail operations.
+- Distinguish inventory acquisition, inventory consumption, work-in-process, finished goods, sales, spoilage and shrinkage.
+- Include direct labor, fixed overhead, variable operating costs, equipment CAPEX, depreciation, working capital and financing.
+- Preserve owner-specified coconut constants and existing source-backed research; do not replace them with illustrative assumptions.
+- Report contribution margin, gross profit, operating profit, pre-tax profit, net profit and cash flow separately.
+
+### 3.2 Household and business separation
+- Household cash, household inventory and personal expenses must not be mixed with company books.
+- Owner contributions and withdrawals flow through equity/drawings accounts, not sales revenue or operating expense.
+- Household consumption is a distinct demand channel from non-household use, industry, feed, seed, waste and government procurement.
+
+### 3.3 Enterprise and production system
+- Farms, livestock, fisheries, mines, processors, warehouses, distributors, retailers and service firms are separate economic entities.
+- Each firm has its own chart of accounts, inventory, capacity, workforce, fixed assets, financing and tax profile.
+- Internal transfers between commonly owned firms must be recorded at a declared transfer-pricing policy; consolidated group statements eliminate intercompany balances and unrealized profit.
+- Production recipes use physical units and conversion factors with evidence. No legacy market index may be treated as kg, litre, head, tonne or unit without a verified conversion contract.
+
+### 3.4 National and regional simulation
+- Preserve the 200 million statistical population scenario and existing 38-province aggregate model.
+- Separate household population, household expenditure, non-household consumption, feed, seed, processing, losses, other use and exports.
+- Regional shocks must propagate through actual production, inventory, route capacity and delivered quantities; do not implement a disaster as a price multiplier alone.
+- Distant regions advance through aggregate state transitions. Instantiate individual pedestrians, workers, shoppers or vehicles only when spatially relevant to the player or a required interaction.
+- The visible entity budget is measured against target devices; it is not a fixed claim about proprietary GTA internals.
+
+## 4. Accounting architecture — required standard
+
+The replacement accounting system must be a deterministic, testable domain engine, not a report assembled from display labels.
+
+### 4.1 Accounting basis and ledger
+- Accrual basis with double-entry journal lines; every posted journal must balance exactly in the currency's smallest unit.
+- Immutable posted journals. Corrections use reversing and replacement entries; never silently mutate historical postings.
+- Each entry carries legal entity, branch, accounting period, source transaction ID, timestamp/game day, currency, source module, evidence reference and posting status.
+- Enforce closed-period controls, idempotency keys, duplicate prevention and audit trail.
+- Chart of accounts supports assets, contra-assets, liabilities, equity, revenue, contra-revenue, COGS, operating expenses, finance costs, tax and other comprehensive/exceptional items where needed.
+- Separate cash movement from accounting recognition.
+
+### 4.2 Inventory and cost accounting
+- Track SKU, grade/quality, lot, physical unit, location, ownership, acquisition date, expiry, quantity, cost and provenance.
+- FIFO or weighted-average valuation must be an explicit per-policy choice; never mix methods silently.
+- Purchases debit inventory/input tax receivable as applicable and credit cash/payables.
+- Production consumes raw material into work-in-process; labor and allocated manufacturing overhead enter WIP; completion transfers WIP to finished goods.
+- Sales recognize revenue under the configured recognition rule and relieve inventory to COGS in the same atomic transaction.
+- Spoilage, shrinkage, quality downgrade, by-products, returns and inventory write-downs have separate reason codes and journal treatments.
+- Physical quantity conservation and value conservation are both tested.
+
+### 4.3 Fixed assets and capital
+- CAPEX is capitalized when recognition criteria are met; classify land, buildings, machinery, vehicles, biological assets and intangible assets separately.
+- Depreciation/amortization method, useful life, residual value, in-service date and impairment must be explicit.
+- Land is not automatically depreciated. Biological assets require their own supported measurement policy.
+- Repairs and maintenance are expensed unless capitalization criteria are met.
+- Distinguish paid-in capital, retained earnings, owner drawings/dividends and shareholder loans.
+
+### 4.4 Financial statements and controls
+Produce from the same posted ledger:
+- General journal and general ledger.
+- Trial balance and adjusted trial balance.
+- Income statement by entity, business line, product, region and period.
+- Balance sheet with assets = liabilities + equity.
+- Cash-flow statement separating operating, investing and financing flows.
+- Inventory valuation, fixed-asset roll-forward, debt schedule and tax reconciliation.
+- Segment reporting and consolidated statements with elimination entries.
+- Every report must reconcile to the ledger; no independent hard-coded report totals.
+
+### 4.5 Company performance metrics
+Display separately:
+- Revenue, gross sales, discounts, returns and net revenue.
+- COGS, gross profit and gross margin.
+- Contribution margin and break-even volume.
+- Operating expenses, EBITDA (where appropriate), depreciation, EBIT, finance costs, tax and net income.
+- Operating cash flow, free cash flow, working capital, debt-service coverage and liquidity.
+Never label revenue less incomplete recorded costs as net profit.
+
+## 5. Financing and bank system
+
+- Loan contract stores lender, borrower legal entity, principal, currency, disbursement date, nominal/effective rate, rate basis, compounding convention, tenor, grace period, repayment frequency, fees, collateral, covenants and default rules.
+- Generate a deterministic amortization schedule. Each payment separates principal, interest, fees and penalties.
+- Disbursement debits cash and credits loan liability; it is never revenue.
+- Principal repayment reduces liability; interest and fees are expenses as incurred under the chosen accounting policy.
+- Support annuity, equal-principal and bullet structures only when the product contract defines them.
+- Track arrears, days past due, restructuring, collateral realization, impairment/expected credit loss and bankruptcy.
+- Disaster-related moratoria or restructuring must be policy decisions with transparent fiscal/bank impacts, not automatic debt cancellation.
+
+## 6. Disaster and risk accounting
+
+Disaster simulation must connect hazard, exposure, vulnerability, physical damage, production interruption, logistics and recovery:
+- Hazard: type, probability, severity, footprint, duration and time period.
+- Exposure: geospatial assets, crops, livestock, inventory, roads, factories, homes and population cohorts.
+- Vulnerability: asset/material-specific damage functions and crop/livestock stage sensitivity.
+- Direct loss: damaged inventory, asset impairment, livestock loss, crop loss and repair cost.
+- Indirect loss: downtime, output shortfall, rerouting, spoilage, lost sales opportunity and working-capital stress.
+- Recovery: repair, replacement, insurance claim, grants, subsidies, emergency credit and government procurement.
+- Accounting distinguishes recognized asset/inventory losses from counterfactual lost revenue. Do not book hypothetical lost sales as ordinary expense.
+- Hazard maps and damage ratios require local empirical evidence; unsupported coefficients remain explicit experimental parameters and block claims of empirical profit.
+
+## 7. Competitor and reference-game design register
+
+These are patterns to study, not systems to copy wholesale. Revalidate current feature status and platform availability before any implementation.
+
+| Reference | Design patterns to consider | Agrotycoon boundary |
+|---|---|---|
+| Sim Companies | Farm/ranch production, exchange, contracts, capacity and player-company trade | Preserve physical unit-cost traceability and full books |
+| Capitalism Lab | Retail/manufacturing/farming/mining/distribution, staffing, R&D, subsidiaries, shares, city economy, taxes and public expenditure | Separate company books, group consolidation and government accounts |
+| Cities: Skylines II | Household/business/service flows, jobs, consumption, taxes, subsidies and citizen lifepaths | Household demand must reconcile with population and budgets |
+| OpenTTD | Multimodal freight, industry chains, transfer stations, vehicle and station capacity | Actual physical cargo, route cost and delivery reconciliation |
+| X4: Foundations | Persistent autonomous production and faction trade | Aggregate off-screen simulation, deterministic and auditable |
+| Grand Theft Auto V | Population-density controls and performance-aware pedestrian/vehicle presentation | Public sources support density scaling, not claims about proprietary streaming internals |
+| Kota Niaga | Business report, market/banking/trade, city and policy concepts; inspect as a local Indonesian design reference | Reuse only features that add depth without duplicating existing Agrotycoon systems |
+| Nusantara: Governor Simulator | APBD, local government, public policy, development and disaster governance | Government phase comes after validated national data and public-finance model |
+| Indonesia Life Simulator | Household/life progression, education, assets and NPC context | Secondary reference; not a substitute for firm economics |
+| Ayo Jadi Bos | Shop operations, equipment, employees and service interactions | Operational UX reference only; not an empirical economic model |
+
+### Public reference links
+- Sim Companies: https://simcompanies.atlassian.net/wiki/spaces/GUIDES/pages/196609/Guide%20for%20beginners
+- Capitalism Lab: https://www.capitalismlab.com/press-kit/ ; https://www.capitalismlab.com/ces-dlc/ ; https://www.capitalismlab.com/ces-dlc/government-mode/
+- Cities: Skylines II: https://www.paradoxinteractive.com/games/cities-skylines-ii/features/economy-production ; https://www.paradoxinteractive.com/games/cities-skylines-ii/features/citizen-simulation-lifepath
+- OpenTTD: https://store.steampowered.com/app/1536610/OpenTTD/ ; https://wiki.openttd.org/en/Manual/Industries
+- X4: Foundations: https://store.steampowered.com/app/392160/X4__Foundations/
+- GTA V: https://www.rockstargames.com/newswire/article/25o2411812a31k/grand-theft-auto-v-is-now-available-for-pc ; https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/
+- Kota Niaga: https://kotaniaga.com/
+- Nusantara: Governor Simulator: https://kawalight-studio.itch.io/nusantara-governor-simulator
+- Indonesia Life Simulator: https://penteroski.itch.io/indonesia-life-simulator
+- Ayo Jadi Bos: https://arimbitech.id/portofolio/ayo-jadi-bos-game-bisnis-3d
+
+## 8. Data-first implementation gates
+
+### Gate 1 — Commodity master data
+For all 60 owner commodities, validate identity, market form, grade, physical unit, conversion, shelf life, storage, regions, price stage, period, source and provenance.
+
+### Gate 2 — Complete chain economics
+For every enabled chain stage: input recipe, yield, co-products, waste, labor, energy, water, packaging, equipment, capacity, cycle time, fixed costs, variable costs, CAPEX, depreciation, logistics, working capital, tax and finance assumptions.
+
+### Gate 3 — Empirical reconciliation
+Reconcile source denominators and units; distinguish producer/wholesale/retail; household/non-household; wet/dry; paddy/rice; liveweight/carcass; feed/food; per-head/per-kg/per-cycle/per-ha. Retain source values and any derived normalization separately.
+
+### Gate 4 — Accounting acceptance
+All enabled sample businesses must pass journal balance, stock quantity/value roll-forward, COGS, fixed-asset roll-forward, debt schedule, tax, income statement, balance sheet and cash-flow reconciliation.
+
+### Gate 5 — Disaster and credit acceptance
+Run controlled scenarios and verify physical losses, financial postings, insurance/assistance, loan schedules and recovery do not create money or erase liabilities without a valid transaction.
+
+Only after these gates pass should the post-data implementation backlog be activated.
+
+## 9. Known source and implementation gaps to preserve
+
+- 2025 BPS non-household staple-consumption publication has been located, but numeric tables must be extracted and reconciled before replacing older assumptions.
+- Rice milling by-product mass denominators and province/system-specific processing costs remain unresolved; do not create inventory credits from unverified percentages.
+- Toll and route data are partial; unknown tolls or freight are not zero.
+- Some market quantities remain legacy indices, not physical units.
+- Population scenario 200 million is not an official demographic observation.
+- Government fiscal and intervention parameters remain experimental until sourced and reconciled.
+- Missing evidence must be labelled **butuh riset lanjutan**; do not fabricate numbers to fill a schema.
+
+## 10. Execution order after this register
+
+1. Audit and replace the legacy accounting model behind js/akuntansi.js; design and test the ledger core before wiring all gameplay transactions.
+2. Build chart of accounts, journal posting, trial balance, subledgers, statements and reconciliation.
+3. Integrate inventory lot costing and production/WIP/COGS for all supported chains.
+4. Integrate CAPEX, depreciation, working capital, owner equity and corporate taxation.
+5. Integrate bank contracts, amortization and credit risk.
+6. Integrate hazard/damage/recovery models with physical and accounting subledgers.
+7. Complete 60 commodity chain data and enable only chains passing evidence and accounting gates.
+8. Implement deferred competitor/Library design backlog, government, broader NPC and UX systems.
+
+## 11. Change control
+
+- Do not modify main.
+- Do not create a branch, merge, cherry-pick, reset or force-push without explicit authorization.
+- Work only on the confirmed existing feature branch.
+- Re-fetch branch HEAD and target file SHA before every write.
+- Do not modify peta.html or js/map_engine.js; peta.html is a sandbox.
+- Every implementation commit records files changed, source evidence, tests executed and unresolved limitations.
