@@ -176,7 +176,7 @@ test('observed mold or rot confirms spoilage',()=>{
 test('all 60 commodities expose separate source, transaction and inventory quantity layers without guessed conversion',()=>{
  const units=vm.runInContext('AgroCommodityUnits',context);
  const contracts=units.quantityContracts;
- assert.equal(units.version,'0.3.0');
+ assert.equal(units.version,'0.4.0');
  assert.equal(Object.keys(contracts).length,60);
  for(const id of storage.catalogIds){
   const c=contracts[id];
@@ -326,7 +326,7 @@ test('FIFO valuation rejects a negative explicit lot unit cost without consuming
 
 test('producer transaction mass units normalize exact 10, 50, and 100 kg packages without enabling inventory conversion',()=>{
  const units=context.AgroCommodityUnits;
- assert.equal(units.version,'0.3.0');
+ assert.equal(units.version,'0.4.0');
  const melon=units.getProducerUnitMassKg('melon');
  assert.equal(melon.ok,true);assert.equal(melon.massKg,100);assert.equal(melon.normalizedUnit,'kg');
  const ginger=units.getProducerUnitMassKg('jahe');
