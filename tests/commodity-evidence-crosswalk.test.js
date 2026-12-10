@@ -415,6 +415,30 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,2);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,67);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,4);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,128);
+});
+
+test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const garlic=api.snapshot.rows.find(row=>row.commodityId==="bawang_putih");
+  const garlicEvidence=garlic.kementanRegionalPriceEvidence;
+  assert.equal(garlicEvidence.sourceTable,"2.9");
+  assert.equal(garlicEvidence.nationalReference,37287);
+  assert.equal(garlicEvidence.exactRegionalObservationCount,24);
+  assert.equal(garlicEvidence.missingRegions.length,13);
+  assert.equal(garlicEvidence.records.find(row=>row.region==="aceh").value,31868);
+  assert.equal(garlic.translatedProducerGameBandPreview.marketStage,"producer");
+  assert.equal(garlic.translatedProducerGameBandPreview.regionalPrices.length,24);
+  const spinach=api.snapshot.rows.find(row=>row.commodityId==="bayam");
+  const spinachEvidence=spinach.kementanRegionalPriceEvidence;
+  assert.equal(spinachEvidence.sourceTable,"2.10");
+  assert.equal(spinachEvidence.nationalReference,7682);
+  assert.equal(spinachEvidence.exactRegionalObservationCount,37);
+  assert.equal(spinachEvidence.missingRegions.length,0);
+  assert.equal(spinachEvidence.records.find(row=>row.region==="papua-pegunungan").value,27745);
+  assert.equal(spinach.translatedProducerGameBandPreview.regionalPrices.length,37);
+  assert.deepEqual(garlic.priceEvidenceStages,["consumer","producer"]);
+  assert.equal(garlic.regionalPriceEvidence.marketStage,"consumer");
+  assert.equal(garlic.kementanRegionalPriceEvidence.marketStage,"producer");
 });
