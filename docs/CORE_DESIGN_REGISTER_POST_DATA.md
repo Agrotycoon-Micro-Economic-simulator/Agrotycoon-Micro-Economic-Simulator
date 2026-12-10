@@ -273,3 +273,23 @@ The new canonical operating contract is `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL
 - Regional ratios are marked as observed combined price differences; causal attribution is explicitly unresolved. The six mapped series are not generalized to the other 54 runtime commodities.
 - Current translation readiness remains blocked. No unsupported game anchor, recipe, physical conversion or regional price is fabricated.
 - Tests added for 60-item research mapping, source-key integrity, regional factor arithmetic, producer/consumer stage and permanent coconut reference. CI status must be checked on the test commit before declaring success.
+
+
+## 2026-12-10 — Regional price translation preview and fallback handling
+
+The existing `economic_price_translation.js` is now loaded before the evidence crosswalk and is called by `commodity_evidence_crosswalk.js`. This is integration of an existing translator, not a new engine.
+
+For the six Bapanas 2025 regional price columns, the crosswalk exposes:
+- exact provincial price observations and national reference;
+- same-commodity/unit/market-stage/period regional factors;
+- a preview game price for each observed province using the existing game `basePrice` as a legacy anchor;
+- translated game floor/ceiling based on the observed provincial minimum/maximum factor;
+- derived nearest-region fallbacks in a separate collection with source province and derivation status.
+
+The preview is `runtimePriceApplied:false` and `translated_preview_pending_game_anchor_approval`. Existing live market bands and prices are unchanged. The six-column regional table is not generalized to the remaining commodities. DKI Jakarta's maize producer-stage fallback records the 30% markup cap but applies 0%, because a producer-stage JPK quote is not a retail price.
+
+Livestock price evidence now explicitly distinguishes live broiler, broiler meat, live cattle, beef and eggs. Goat production/cost benchmarks are not misclassified as goat price observations.
+
+CI run 48519366744 completed SUCCESS for test commit `75627584264267ee47dd5b37b4c5e0ca4991e9a8`, including all standalone Node tests, market/NPC/accounting suites, benchmark guards, browser smoke and E2E. The subsequent handoff/protocol edits are documentation-only.
+
+Remaining data work: expand verified price series and regional driver evidence beyond these six columns; quantify causal drivers rather than assuming them; complete translated bands only when anchors and evidence pass the approval gates; fill upstream/downstream recipes, physical units, yields, costs, losses and logistics using existing modules.
