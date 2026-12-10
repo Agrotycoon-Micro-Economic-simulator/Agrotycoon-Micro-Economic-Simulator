@@ -437,9 +437,9 @@
       const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
-      const translatedProducerGameBandPreview=buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine);
       const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
+      const translatedProducerGameBandPreview=buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine);
       const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
       const economicsEvidence=research.economicsKey&&economicsRegistry[research.economicsKey]
