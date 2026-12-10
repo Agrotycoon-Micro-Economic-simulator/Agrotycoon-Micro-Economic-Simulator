@@ -114,10 +114,20 @@
           causalAttributionStatus:"not_causally_decomposed"}));
       }
     });
+    const exactRegions=new Set(records.map(row=>row.region));
+    const fallbackRecords=(dataset.regionalFallbacks||[]).filter(row=>row.commodity===commodityId&&!exactRegions.has(row.province))
+      .map(row=>Object.freeze({region:row.province,value:row.value,unit:row.unit||"Rp/kg",
+        period:row.period||"2025",marketStage:commodityId==="jagung"?"producer":"consumer",
+        qualityStatus:"derived",evidenceStatus:row.status,referenceProvince:row.referenceProvince,
+        markupAppliedPct:row.markupAppliedPct||0,markupCapPct:row.markupCapPct||null,
+        note:row.note||null,causalAttributionStatus:"derived_nearest_region_reference_not_direct_observation"}));
     return Object.freeze({commodityId,unit:"Rp/kg",period:"2025",
       marketStage:commodityId==="jagung"?"producer":"consumer",
       nationalReference:nationalValue,records:Object.freeze(records),
+      fallbackRecords:Object.freeze(fallbackRecords),
       exactRegionalObservationCount:records.length,
+      derivedRegionalFallbackCount:fallbackRecords.length,
+      regionalCoverageCount:records.length+fallbackRecords.length,
       source:dataset.source&&dataset.source.url||null,
       fallbackPolicy:dataset.fallbackPolicy||null,
       factorMeaning:"Observed regional-to-national price ratio; it combines all local conditions and is not a causal estimate of any single driver.",
@@ -176,6 +186,23 @@
         causalAttributionStatus:row.causalAttributionStatus
       });
     });
+    const derivedRegionalPrices=(regionalEvidence.fallbackRecords||[]).map(row=>{
+      const reference=regionalPrices.find(item=>item.region===row.referenceProvince);
+      if(!reference)return Object.freeze({region:row.region,sourceStatus:row.evidenceStatus,
+        translatedGameInitialPrice:null,blockingReason:"nearest-region reference is not present in verified observations"});
+      const markupFactor=1+(Number(row.markupAppliedPct)||0)/100;
+      const regionalFactor=reference.regionalFactor*markupFactor;
+      const translated=translator.translateResearchToGamePrice(empirical,{
+        gameAnchorPrice:anchor,regionalFactor,qualityFactor:1,logisticsFactor:1,marketFactor:1,
+        initialLowFactor:1,initialHighFactor:1
+      });
+      return Object.freeze({region:row.region,researchPrice:row.value,unit:row.unit,period:row.period,
+        marketStage:row.marketStage,referenceProvince:row.referenceProvince,
+        regionalFactor,translatedGameInitialPrice:translated.initialPrice,
+        markupAppliedPct:row.markupAppliedPct,markupCapPct:row.markupCapPct,
+        sourceStatus:row.evidenceStatus,qualityStatus:"derived",
+        causalAttributionStatus:row.causalAttributionStatus});
+    });
     return Object.freeze({
       status:"translated_preview_pending_game_anchor_approval",
       runtimePriceApplied:false,
@@ -186,7 +213,8 @@
       empiricalRange:Object.freeze({floor:empirical.floor,ceiling:empirical.ceiling,unit:empirical.unit,
         observationCount:empirical.observationCount,sourceIds:Object.freeze(empirical.sourceIds.slice())}),
       regionalFactorRange:Object.freeze({min:minFactor,max:maxFactor}),
-      regionalPrices:Object.freeze(regionalPrices),
+      regionalPrices:Object.freeze(regionalPrices),derivedRegionalPrices:Object.freeze(derivedRegionalPrices),
+      regionalCoverageCount:regionalPrices.length+derivedRegionalPrices.length,
       translation:band.translation,
       boundsMethod:"game_anchor_scaled_by_observed_regional_min_max_ratio",
       empiricalValuesCopiedAsGamePrice:false,
