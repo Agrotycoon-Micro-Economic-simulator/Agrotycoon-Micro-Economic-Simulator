@@ -1,3 +1,14 @@
+# Administrative unit evidence reviewed but not admitted as producer transaction units — 2026-12-10
+
+- Strawberry: a 2025 regional government standard-price schedule lists fresh strawberry as a procurement item with a 1 kg size. This is an administrative procurement/budget unit, not evidence of a farm-gate transaction unit or producer price denominator. It is recorded only in `UNIT_EVIDENCE_REVIEW_REGISTRY`; the quoted amount is deliberately not imported into market prices or HPP.
+- Cotton: a government PNBP schedule distinguishes `kapas`, `kapas berbiji`, and `serat kapas`, with administrative tariff units stated per kilogram. The distinctions matter: seed cotton and lint are not interchangeable product forms. The tariff schedule does not establish a farm-gate trading unit or a producer market price basis.
+- Added runtime `UNIT_EVIDENCE_REVIEW_REGISTRY` and exposed it through `AgroCommodityUnits.unitEvidenceReviewRegistry`. The coverage audit now reports the two reviewed-but-not-admitted IDs. Regression tests assert these records do not populate `MARKET_UNIT_REGISTRY`, enable `getProducerUnitMassKg()`, or enable physical inventory conversion.
+- References: Pergub 10/2025 regional standard-price schedule, https://peraturan.bpk.go.id/Download/398896/PERGUB%2010%20TAHUN%202025%20-%20Standar%20Harga%20Satuan%20Pemerintah%20Daerah.pdf ; PP 35/2016 PNBP schedule, https://perizinan.pertanian.go.id/portal-simpel/public/webfile/panduan/Pendaftaran%20Pestisida/Biaya%20Pendaftaran%20Pestisida%20PP%20Nomor%2035%20Tahun%202016.pdf .
+- Decision: both remain `butuh riset lanjutan` for producer transaction units. No candidate unit or administrative tariff is treated as a market price.
+- No physical conversion, NPC order unit, price, recipe, or yield was changed. `main`, `peta.html`, and `js/map_engine.js` were not modified.
+
+---
+
 ## Quantity audit consistency correction — 2026-12-10
 
 - Follow-up inspection found that the agronomy evidence regression test expected agronomyProductionUnitReferenceCount and agronomyProductionUnitReferenceIds, but the runtime coverage-audit return object did not yet expose those fields. Added both values, derived directly from AGRONOMY_PRODUCTION_UNIT_REGISTRY and filtered against the active 60-item catalogue.
