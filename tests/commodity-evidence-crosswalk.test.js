@@ -43,20 +43,30 @@ test("runtime crosswalk covers the actual 60-item catalog and preserves source-k
 });
 
 test("physical transaction-unit evidence is exposed separately from price evidence and game bounds",()=>{
-  const {api}=loadRuntimeCrosswalk();
+  const {api,context}=loadRuntimeCrosswalk();
   const result=api.snapshot;
+  const unitAudit=context.AgroCommodityUnits.auditQuantityContractCoverage();
   const withUnitEvidence=result.rows.filter(row=>row.marketUnitEvidence);
-  assert.ok(withUnitEvidence.length>0);
+  assert.equal(result.marketUnitReferenceCount,58);
+  assert.equal(result.missingMarketUnitReferenceCount,2);
+  assert.equal(withUnitEvidence.length,unitAudit.sourceUnitReferenceCount);
+  assert.deepEqual(
+    result.rows.filter(row=>!row.marketUnitEvidence).map(row=>row.commodityId),
+    unitAudit.missingSourceUnitReferenceIds
+  );
   for(const row of withUnitEvidence){
     assert.ok(row.marketUnitEvidence.unit);
     assert.ok(row.marketUnitEvidence.productForm);
     assert.ok(row.marketUnitEvidence.status);
+    assert.ok(row.quantityContract);
+    assert.equal(row.quantityContract.commodityId,row.commodityId);
     assert.equal(row.translationReady,false);
   }
+  assert.equal(result.agronomyProductionUnitReferenceCount,3);
+  assert.equal(result.physicalInventoryConversionEnabledCount,0);
   assert.ok(result.rows.every(row=>row.quantityScaleStatus==="unconverted_legacy_simulation_index"));
   assert.ok(result.rows.every(row=>row.gameBoundsStatus==="game_balance_band"));
 });
-
 test("owner coconut anchor remains distinct from empirical price observations",()=>{
   const {api}=loadRuntimeCrosswalk();
   const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
