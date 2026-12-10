@@ -242,3 +242,22 @@ Important constraints:
 - DKI is not part of this BPS rural producer-price survey. Do not infer a DKI price.
 - High/low regional variation is observed; its causal decomposition into local supply, demand, logistics, quality and market structure is not contained in these highlights.
 - These historical coconut-sector observations must never replace or reprice the protected owner es-kelapa benchmark. The owner reference remains the controlling game example for that chain.
+
+
+## 13. BPS 2024 livestock/fishery producer-price evidence
+
+A second BPS publication is now mapped into the same historical regional price evidence contract:
+- Publication: `Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024`, catalogue 7103013, publication 06200.25012, released 22 April 2025.
+- Official source: `https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html`.
+- Livestock subsector coverage: 37 provinces, excluding DKI Jakarta. Fishery coverage: 38 provinces.
+- The publication states that commodity prices are collected from 2–3 respondents per commodity per province; it explicitly notes that striking inter-provincial price differences may reflect differences in product quality.
+
+Published annual producer-price highlights now preserved:
+- Cattle: national Rp19,009,894/head (standard 250 kg); high Papua Tengah Rp29,792,579/head; low Nusa Tenggara Timur Rp10,014,991/head.
+- Broiler: national Rp52,111/head (standard 1.5 kg); high Papua Selatan Rp121,193/head; low DI Yogyakarta Rp26,607/head.
+- Tilapia: high Papua Tengah Rp70,808/kg; low Lampung Rp25,202/kg; no national annual reference copied from the chart, so no regional factor is calculated.
+- Giant gourami: high Papua Barat Rp94,026/kg; low Sumatera Selatan Rp30,225/kg; no national annual reference copied from the chart, so no regional factor is calculated.
+
+Preserve cattle and broiler prices in their published per-head standard-weight units. Do not silently convert these into Rp/kg or compare them to carcass/meat prices. The tilapia and gourami high/low points are only two regional extremes; they are not a full provincial matrix. All four records remain blocked from game translation pending comparable product form, grade, unit and game-anchor review.
+
+The BPS quality caveat is a documented possible explanation for regional price differences. It does not establish that quality alone caused the observed gap; local production, demand, logistics and market structure still require separate evidence.
