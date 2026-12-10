@@ -592,3 +592,24 @@ test("robusta and cocoa producer matrices map to runtime while unmapped crops re
   assert.ok(unmapped.every(row=>row.runtimeMappingStatus==="unmapped_runtime_id"&&row.translationEligibility===false));
   assert.ok(!catalog.some(row=>["cengkeh","kemiri","pala"].includes(row.id)));
 });
+
+test("all Kementan 2020-2024 research matrices have 37 province rows and five annual cells",()=>{
+  const {realData,api}=loadRuntimeCrosswalk();
+  const dataset=realData.kementanProducerPrices2024;
+  assert.equal(dataset.provinces.length,37);
+  assert.equal(dataset.referenceYears.length,5);
+  assert.equal(Object.keys(dataset.records).length,25);
+  for(const [commodityId,record] of Object.entries(dataset.records)){
+    assert.equal(record.years.length,5,commodityId+" year columns");
+    assert.equal(record.national.length,5,commodityId+" national series");
+    assert.equal(record.values.length,37,commodityId+" province rows");
+    for(const [index,values] of record.values.entries()){
+      assert.equal(values.length,5,commodityId+" row "+index+" annual cells");
+      assert.ok(values.every(value=>value===null||(Number.isFinite(value)&&value>=0)),
+        commodityId+" row "+index+" must preserve numeric values or nulls");
+    }
+    assert.ok(record.national.every(value=>Number.isFinite(value)&&value>=0),commodityId+" national values");
+  }
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,22);
+  assert.equal(api.snapshot.unmappedResearchRecordCount,3);
+});
