@@ -235,3 +235,12 @@ This is a **coverage and provenance register**, not a price-calibration approval
 - Actual-catalog regression tests validate 60/60 IDs, source-key integrity, separation of unit evidence and price evidence, and the owner-defined coconut anchor. CI run 893 passed Node, browser smoke and E2E.
 
 The next data task is to replace broad evidence labels with explicit per-series observations (product form, grade, market stage, geography, period, physical unit, source and verification state), then complete the 60-item crosswalk. Runtime price translation remains gated until a commodity has both a verified comparable price series and an independently approved game anchor.
+
+
+## 2026-12-10 — Quantity evidence and canonical inventory boundary
+
+The commodity evidence crosswalk now exposes the existing market transaction-unit reference and quantity contract from `AgroCommodityUnits`, plus separate agronomy production-unit evidence. Current runtime-catalog coverage is 58/60 transaction-unit references, 3 agronomy production-unit references, and 0/60 verified physical inventory conversions. Missing unit references remain explicit; no conversion factor is inferred.
+
+CI run 895 passed the targeted regression workflow, all standalone Node tests, browser smoke and E2E at test commit `35d92c3e7c0728f0e83a4b52c9f19793f97b7e47`.
+
+**Important denominator:** these 60 rows are the current runtime catalogue, not the owner's canonical 60-item inventory. The owner/runtime crosswalk continues to contain generic collisions, product-form mismatches and missing owner items. Do not claim canonical owner-inventory completion, replace owner rows with runtime-only commodities, or rename IDs before save migration is designed and tested. Research-price translation remains a separate pending gate.
