@@ -1,8 +1,8 @@
 # DOCX / Library → Game Engine Crosswalk
 
-Status: **crosswalk v1 — domain mapping; not runtime approval**
+Status: **crosswalk v2 — corrected Library inventory and expanded data-game domain map; not runtime approval**
 Date: 2026-12-10
-Branch baseline inspected: `feat/production-tier-taxonomy` at `c129881c997fb48a34f6193492fbcb421fa0671a`
+Branch baseline inspected: `feat/production-tier-taxonomy` at `8dd728c82a8a569a84d7a4178a29970334826527`
 Owner decisions: D-001 through D-011 in `docs/01-governance/DECISIONS.md`
 
 ## 1. Purpose and boundary
@@ -11,7 +11,7 @@ This document maps the three audited Library DOCX and their domain concepts to t
 
 The DOCX are not authoritative runtime datasets:
 - `harga komoditi.docx` (45 pages): value chains, business activities, cost structures, yields, prices and margins. It has received a semantic/arithmetic intake audit, but not every numeric row has been extracted into structured evidence.
-- `data game.docx` (17 pages): game-oriented price, cost, yield, BEP and profit examples. Claims with incomplete source locators/denominators remain unverified or scenario assumptions.
+- `data game.docx` (223 pages, Library version 1): iterative game blueprint spanning asset/property, credit, payroll, NPC/population, market, government/fiscal, inflation/coin sinks, politics/tender, household finance, skill/R&D, time, monetization, analytics, backend/security and supply-chain contracts. The earlier 17-page figure was incorrect; only selected page ranges have been inspected so far.
 - `data peternakan dan pertanian.docx` (17 pages): 20 product groups. All pages were read in the page audit; the records remain secondary/unverified or scenario assumptions until source reconciliation.
 
 The translation pipeline is:
@@ -59,6 +59,44 @@ The table identifies inspected code surfaces, not a claim that every file is cal
 | Imports, exports and exchange exposure | Commodity form/grade, origin, world price, currency, FX rate, port, freight, tariff, quota, arrival, stock and settlement | External trade + FX + government reserve + logistics | Import caps/reserve hooks and logistics cost surface | Import flow adds stock only on arrival; FX/cash/fiscal costs recorded; export reduces domestic stock; trade balance uses consistent valuation | AT-033; source and runtime gates remain |
 | Calendar, season and settlement periods | Daily/weekly/monthly/yearly period, harvest calendar, payroll/tax/interest due dates, monthly government review and annual accounts | Deterministic economic scheduler | Daily tick/monthly review/seasonal hooks referenced by existing contracts | Event order deterministic; accrual vs cash explicit; period close idempotent; save/replay tests | AT-038; orchestration still requires full audit |
 | Politics and progression | Eligibility, institutions, election cycle, public approval, campaign, policy authority and dialogue triggers | Political progression + government decision layer + narrative data | Narrative/policy concepts in handoff and TODO; exact runtime module not confirmed | Player progression cannot grant omnipotent price control; policy effects bounded by fiscal/stock/legal constraints; narrative trigger reflects actual state | AT-037 deferred until economy/government gates pass |
+
+## 3A. Expanded page map — `data game.docx` (223 pages)
+
+This map is based on direct Library page reads and exact phrase/page lookup. It is **partial**, not a claim that all 223 pages have been audited. The page references below are source locations; all values remain design proposals unless an explicit owner decision promotes them.
+
+| Source pages | Source concepts and raw proposal | Target engine(s) | Runtime/validation gate |
+|---|---|---|---|
+| 1–2 | Land investment and progressive purchase price; livestock land; mine capacity/investment; store rent and automation premium | Asset/property registry, capex/asset valuation, depreciation, rent/lease, business permissions | Distinguish real-world Rp references from in-game Coin; owner-approved starting assets and price curves; asset ledger and save/load |
+| 3–5 | Automatic loan trigger, 100 game-month tenor, 5% admin, microloan ads, collateral grades and 60%/75% asset lending ratios | Credit policy, loan origination, collateral valuation, amortization, default and accounting | Reconcile asset value, loan principal, rate basis, period, repayment source and default; double-entry and stress tests |
+| 5–7 | Employee wage tiers linked to unit profitability; professional roles and skill prerequisites | Labor market, wage formation, job matching, payroll, skill unlock | Define profit period and actor; wage floor/ceiling, unique worker count, payroll liability and capacity |
+| 7–9 | Hybrid SQL/NoSQL database, 5m NPC, monthly demand, raw-material price fields and `current_inflation_rate` | Population aggregate, NPC representative agents, demand model, market price/index schema, persistence | Old 5m NPC design is not a population approval; field name alone is not an inflation model |
+| 10–12 | Government anti-deflation buyout when national supply exceeds demand and retail price falls below HPP; HPP+2% floor; fiscal receipts/expenses; corruption pool | Market stabilizer, government inventory, procurement, fiscal budget, corruption ledger | Validate HPP per product form, budget affordability, purchase caps, stock ownership, distribution and fiscal journals; no universal floor by assumption |
+| 13–14 | Police/military/security fees, crime risk, fines, loss assets and corruption interaction | Institutional/risk engine, public safety spending, fines and asset-loss accounting | Policy authority, triggers, probability, liability, player protection and audit trail; gameplay phase deferred |
+| 15–17 | Presidential donations/friendship points, national tender, factory projects, export contracts, stimulus, penalties | Political influence, public procurement/tender, project finance, external trade and fiscal transmission | Separate political reputation from public money; verify tender access, selection, contract cost, delivery, budget and anti-corruption controls |
+| 22–25 | 25-skill categories and productivity/research effects | Skill/R&D graph, productivity modifiers, research cost/time, unlock system | Define effect stacking, caps, costs, time units, actor and test against production/cost double-counting |
+| 39 | Rewarded ads for planting, livestock, research, emergency loans and household events | Ad reward service, time accelerator, emergency relief | Monetization design only; enforce optionality, frequency cap, platform validation and currency-inflation constraints |
+| 50 | Corporate Wallet vs Personal Wallet; dividends/personal salary; household expenses and personal debt at 5% per 24 game hours | Company/household accounting, dividend/payroll, personal credit, household consumption | Separate entity cash; personal debt rate/time basis and family events need approval; never debit company profit directly as household spending |
+| 64, 71 | One game year = 90 real minutes; time-scaled costs/harvest/research; stamina and daily/weekly retention loops | Central clock/calendar, deterministic tick scheduler, production/harvest, payroll/tax/interest periods | Reconcile with page 102's 1 game day = 3 seconds and page 217 sample config; no mixed wall-clock/game-clock timers |
+| 102, 109–111 | GAME_TICKS/time_service, server authority, immutable logs, queueing, anti-fraud, payroll/tender concurrency, integer money | Economic scheduler, backend authority, security/fraud controls, immutable ledger and job queue | Runtime architecture audit; fixed-point money; idempotency, signed actions, concurrency and replay tests |
+| 116 | DAU/MAU, retention D1/D7/D30/D90, ARPDAU, ARPPU, ad-watch/fill-rate and A/B testing | Analytics event schema, experiment registry, product metrics | KPIs are measurement requirements, not forecast proof; privacy, consent and event provenance required |
+| 123–124 | Event-triggered ads, adaptive rewards, NPC rendering limits and background virtualization | Monetization controls, NPC virtualization and performance budgets | Bound adaptive rewards to prevent currency inflation; profile server/CPU/memory and player fairness |
+| 155–156 | Player-owned village bank, NPC deposits/microcredit/state credit/default; corruption hard cap 500m/month | Bank balance sheet, deposits/liabilities, credit assets/default, government corruption control | Deposits are liabilities; loans are receivables; reconcile 500m cap to tax base, currency, period and fiscal books |
+| 183–187 | National commodity school, production buffs, school tax, maintenance and coin sinks | Human-capital/education, productivity, fiscal sinks, money circulation and inflation | Rates differ across pages (5–10%, 10%, 5%, 3%, 2%); do not add or choose a rate without decision and a common base |
+| 192, 199 | National supply-chain contracts; daily quantity, flat contract price, Tier 1–4 buyer/seller dependency | Contract market, procurement, supply-chain commitments, delivery/default and settlement | Contract quality, price indexation, quantity, lead time, delivery, penalty, payment and stock reconciliation |
+| 202 | School tax 10%, contract tax 5%, industry maintenance 5%, variable event sink | Fiscal/coin-sink engine and macro money-flow reconciliation | Distinguish tax revenue from money destroyed/transferred; avoid counting a transfer as both tax income and coin sink |
+| 215–218 | Corruption soft/hard caps 400m/500m, HPP+2% stabilizer, ads configuration, CI test proposal and sample config | Government stabilizer, anti-corruption controller, config compiler and CI | Pseudocode/sample config is not repository implementation; test with 30–60 game-day scenarios after definitions are approved |
+
+### 3A.1 Conflicts and decision precedence
+
+- **Population:** pages 7–9 describe 5 million NPC. The owner’s later national-economy requirement uses 200 million as an aggregate statistical population with a bounded active-agent population. The older 5m design is not a substitute for that newer target.
+- **Time:** pages 64/71 say one game year equals 90 real minutes; page 102 says one game day equals 3 seconds; page 217 sample config includes `year_minutes=90`, `day_seconds=3`, and `month_real_minutes=7.5`. These values cannot all be combined until game-day/month/year definitions are reconciled.
+- **Inflation:** page 9 includes a field named `current_inflation_rate`; page 10 describes demand exceeding supply as inflation; pages 183–187 and 202 propose coin sinks. None defines a complete CPI basket, weights, base period, index formula, regional coverage or transmission model.
+- **Government/fiscal:** page 11 proposes 0–5% corruption with 2% baseline; page 156 says a 500m monthly hard cap; pages 215–218 add a 400m soft cap and 500m hard cap. Tax base, currency, month definition and enforcement sequence must be reconciled.
+- **Price floor:** HPP+2% appears on pages 10–12 and 215–218. This does not prove that every commodity has a verified HPP or that a universal floor is economically/owner-approved.
+- **Currency and debt:** the document uses a Coin/Rupiah conversion, 100 game-month loan tenor and personal debt interest per 24 game hours. Their common time/currency basis must be specified before any financial engine consumes them.
+- **Repeated “final” labels:** the 223-page document contains iterative and sometimes conflicting versions. Page order or the word “final” is not sufficient authority. Current owner decisions and explicit approval take precedence over old draft text.
+
+No proposal in this page map is runtime-approved. Monetization, security, politics and UI/gameplay remain separate workstreams; do not let them bypass the economic data/approval gates.
 
 ## 4. Mandatory staging record
 
