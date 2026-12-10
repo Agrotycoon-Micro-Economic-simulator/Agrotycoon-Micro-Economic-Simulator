@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: f69fdbc705524a55062d529311cbf063ddc9617d
+baseline_head: 700ab2214c90cb8e000689da4c2fec4b0e9b75b0
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-53a9217.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-104cba7.md
 ---
 
 # STATUS — current work snapshot
@@ -15,7 +15,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-53a9217.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `f69fdbc705524a55062d529311cbf063ddc9617d`.
+- Live HEAD before this update: `700ab2214c90cb8e000689da4c2fec4b0e9b75b0`.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through current HEAD (2026-12-10). History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 25% after the first inflation measurement engine and its measurement contract; AT-031 is 20% after the standalone double-entry government fiscal ledger and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -27,7 +27,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-53a9217.md
 - Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It is standalone and not integrated with `national_economy.js` treasury; no default tax rate or opening balance exists.
 - Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
 - Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
-- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. Ten staging assertions and 12 inflation assertions passed only in scratch Node 22 harnesses using mirrored file contents; the 34 live staging records were separately parsed and checked against required fields/enums in the orchestration runtime with zero structural errors. These are not repository checkout test runs. GitHub Actions run `48601911301` for SHA `671f3c72e87dee01f9f83e1ca101dd74d29d2c4d` failed at inflation test 5; the library staging suite passed and fiscal suite was skipped. Root cause was a test fixture that did not mark each price row approved after item-level provenance was enforced; corrected in `a532e657`. A workflow metadata update in `8a048ac` returned no new run at last lookup. Do not claim CI green.
+- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. Ten staging assertions and 12 inflation assertions passed only in scratch Node 22 harnesses using mirrored file contents; the 34 live staging records were separately parsed and checked against required fields/enums in the orchestration runtime with zero structural errors. These are not repository checkout test runs. GitHub Actions run `48601911301` for SHA `671f3c72e87dee01f9f83e1ca101dd74d29d2c4d` failed at inflation test 5; the library staging suite passed and fiscal suite was skipped. Root cause was a test fixture that did not mark each price row approved after item-level provenance was enforced; corrected in `a532e657`. A workflow metadata update in `8a048ac` returned no new run at last lookup. The local scratch suite now passes 13 inflation tests and 14 fiscal tests with a local AccountingLedger stub; neither substitutes for exact repository CI. Do not claim CI green.
 
 ## Major workstreams discovered in commit history
 - 60-item commodity catalogue, production-tier taxonomy, physical data, storage/spoilage, harvest and processing.
