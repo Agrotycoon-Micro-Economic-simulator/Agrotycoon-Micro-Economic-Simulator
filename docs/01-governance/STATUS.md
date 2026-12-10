@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 3d8b555ec8f168de63603b15187737f1204a9137
+head_before_this_status_commit: 92708441d95c14edce3a5fb3f13c550543739b7d
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-3d8b555.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-9270844.md
 ---
 
 # STATUS — current work snapshot
@@ -18,6 +18,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-3d8b555.md
 - HEAD entering this status update: `3d8b555ec8f168de63603b15187737f1204a9137`.
 - The first-read handoff is now explicitly `docs/01-governance/AGENT_HANDOFF.md`; `docs/README.md` points to it before STATUS.
 - The handoff defines project complexity, owner constraints, evidence/data gates, intake/translating rules, NPC/population and streaming contracts, implementation order, new-session reading path, and per-commit reporting.
+- STATUS and the monthly handoff log are synchronized with the governance change.
 - A report was added for previously unreported checkpoint `d519b9a3077913c22c1b0d4324c996328316ff1c`.
 - Earlier research assets remain: 60-owner-row raw research matrix, Library DOCX source audit, and real-company accounting research contract. These are research/documentation assets, not proof that 60 commodities or runtime are complete.
 - Library DOCX audit: `harga komoditi.docx` and `data game.docx` were read for initial semantic/arithmetic checks; `data peternakan dan pertanian.docx` and full page-level structured extraction remain pending.
@@ -26,7 +27,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-3d8b555.md
 ## CI and tests
 - Last known CI success: run `48553416917` on commit `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
 - That historical run does **not** validate commits after that SHA.
-- No tests or CI were run for the documentation-only commits `d519b9a` and `3d8b555`.
+- No tests or CI were run for the documentation-only commits `d519b9a`, `3d8b555`, and `9270844`.
 - Runtime code/data were not changed in those commits.
 
 ## Translation map
