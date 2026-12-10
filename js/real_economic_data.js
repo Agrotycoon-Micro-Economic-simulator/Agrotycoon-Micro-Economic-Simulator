@@ -1623,7 +1623,7 @@ window.REAL_ECONOMIC_DATA={
    sapi_potong:{
     table:"2.38",productForm:"sapi potong hidup; producer price standardized to liveweight",
     years:[2020,2021,2022,2023,2024],national:[59006,66538,67742,69611,76040],
-    unit:"Rp/kg berat hidup",gameAnchorUnit:"Rp/ekor",
+    unit:"Rp/kg berat hidup",gameAnchorUnit:"Rp/ternak",
     anchorUnitNote:"Game anchor is a per-head parameter. The source's regional factors are unitless ratios within one Rp/kg liveweight series; the source explicitly converts one live animal to 250 kg. Do not treat Rp/kg as the game's per-head absolute price.",
     values:[
      [68215,80858,81212,85030,91965],[68565,62054,65034,67846,69598],[58827,62952,67699,65477,69352],
