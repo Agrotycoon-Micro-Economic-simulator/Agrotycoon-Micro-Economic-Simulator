@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 8504509b5bb40e99a94929ba221ba08e8c318615
+head_before_this_status_commit: 0949884f1ad8dbc6ca2c402bba7b0b1bcc4d03fb
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-5135591.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-7524158.md
 ---
 
 # STATUS — mandatory entry point
