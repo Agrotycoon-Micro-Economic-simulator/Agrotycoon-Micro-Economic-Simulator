@@ -57,3 +57,31 @@ for(const [id,row] of Object.entries(utp.records)){
   }
 }
 console.log("PASS: BPS SEP 2024 crop cost/yield records preserve source units, component audits, product-form gates and non-runtime status.");
+
+const secondary=data.secondaryCropProduction2024;
+assert.equal(secondary.publisher,"Kementerian Pertanian, Pusdatin; source tables cite Kementerian Pertanian and BPS");
+assert.equal(secondary.referenceYear,2024);
+assert.equal(secondary.provinceCount,38);
+assert.equal(Object.keys(secondary.records).length,38);
+assert.deepEqual(Object.keys(secondary.catalogMapping).sort(),["kacang_hijau","kacang_tanah","kedelai","ubi_jalar","ubi_kayu"]);
+for(const [region,record] of Object.entries(secondary.records)){
+  assert.equal(Object.keys(record).length,5,region+" must retain all five crop columns");
+}
+assert.equal(secondary.nationalTotalsTon.kedelai,230209);
+assert.equal(secondary.nationalTotalsTon.kacang_tanah,291739);
+assert.equal(secondary.nationalTotalsTon.kacang_hijau,113149);
+assert.equal(secondary.nationalTotalsTon.ubi_kayu,16706443);
+assert.equal(secondary.nationalTotalsTon.ubi_jalar,1489596);
+assert.equal(secondary.provinceSumAuditTon.kedelai.differenceFromPublishedNational,-1);
+assert.equal(secondary.provinceSumAuditTon.kacang_tanah.differenceFromPublishedNational,1);
+assert.equal(secondary.provinceSumAuditTon.kacang_hijau.differenceFromPublishedNational,0);
+assert.equal(secondary.provinceSumAuditTon.ubi_kayu.differenceFromPublishedNational,-2);
+assert.equal(secondary.provinceSumAuditTon.ubi_jalar.differenceFromPublishedNational,0);
+assert.equal(secondary.records.lampung.ubi_kayu,7906179);
+assert.equal(secondary.records["jawa-tengah"].kacang_hijau,57189);
+assert.equal(secondary.records["papua-pegunungan"].ubi_jalar,84);
+assert.equal(secondary.records["kalimantan-utara"].kedelai,0);
+assert.equal(secondary.records["dki-jakarta"].ubi_kayu,null);
+assert.equal(secondary.runtimeUse,"reference_only_not_daily_market_supply");
+assert.equal(secondary.runtimePriceApplied,false);
+console.log("PASS: 2024 secondary-crop provincial production evidence preserves all 38 provinces, null/zero distinction and national reconciliation gaps.");
