@@ -2445,3 +2445,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - This is a lookup compatibility correction only. It does not change any recorded fuel price, source period, evidence quality, or the non-live status of the snapshot.
 - Commits: `9bab714d779cb22d30f38851cb652bf2c31b4d0c` (runtime fix), `80d71efafda282a9dc92a04ca58771cec9dae0ac` (regression tests), and the current handoff documentation update.
 - Validation status: CI run 852 completed with all jobs successful before this correction. The correction and its new assertions require a fresh CI run; do not treat run 852 as validation of these latest commits.
+
+
+# Fuel lookup regression expansion — 2026-12-10
+
+- Expanded the fuel lookup regression fixture to include Pertamax Green 95 and assertions for:
+  - `Pertamax Green 95` display-name lookup;
+  - whitespace and uppercase normalization for `PERTAMAX TURBO`;
+  - NTT province override lookup via `Bio Solar Nonsubsidi`.
+- This verifies product-key normalization across spaces, case, and the province-specific override. It does not change runtime prices or the source-quality classification.
+- Distribution integration remains deliberately blocked from automatic freight charging: NPC order quantities still carry `unconverted_simulation_market_units` and `legacy_index_to_physical_unit_conversion_pending`; the regional order book matches only within the same province and market stage; no verified interprovincial route-distance dataset or vehicle/payload contract is yet wired into settlement. Treating province adjacency or price-reference fallback as a transport route would be incorrect. Freight must remain a separately calculated, explicitly evidenced cost until physical quantity conversion and route data are available.
+- Validation: CI run 854 completed successfully for the preceding normalization fix. The additional regression assertions require the new CI run triggered by commit `95916a136a68989366d6436dcc66e192e847f147`.
