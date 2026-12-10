@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agrotycoon.example/schemas/library-staging-record-v1.json",
+  "$id": "urn:agrotycoon:library-staging-record:v1",
   "title": "Agrotycoon Library Staging Record",
   "description": "Immutable source evidence staged for review. This schema does not authorize runtime promotion.",
   "type": "object",
@@ -226,7 +226,13 @@
         "null"
       ]
     },
-    "proposed_game_value": {},
+    "proposed_game_value": {
+      "type": [
+        "string",
+        "number",
+        "null"
+      ]
+    },
     "approval_status": {
       "enum": [
         "pending",
