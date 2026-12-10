@@ -58,7 +58,8 @@ test("measurement is preview-only until basket and price observations are approv
   const approved=engine.calculateLaspeyresIndex(input({
     basketApprovalStatus:"owner_approved",
     priceObservationStatus:"approved",
-    decisionId:"D-INFLATION-001"
+    decisionId:"D-INFLATION-001",
+    basket:input().basket.map(row=>({...row,priceObservationStatus:"approved"}))
   }));
   assert.equal(approved.runtimeEligible,true);
   assert.equal(approved.promotionStatus,"approved_measurement");
