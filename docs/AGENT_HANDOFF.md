@@ -2679,3 +2679,13 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - GitHub Actions run 888 for calibration-test commit `77c1e758d5b2e6a3cac7c791240c999efb7f3147`: completed SUCCESS. Node regression suites, standalone tests, benchmark guards, browser smoke and E2E all completed successfully.
 - These CI runs validate the commits named above and their code at those points. The later documentation-only commits do not alter runtime or tests.
 - Runtime translation integration and 60-commodity evidence crosswalk remain open; passing CI does not imply those unfinished tasks are complete.
+
+
+## 2026-12-10 — Crosswalk catalog integrity and physical-unit evidence
+
+- Extended `js/commodity_evidence_crosswalk.js` to expose `marketUnitEvidence` separately from empirical price evidence. The separate unit record retains unit, product form, evidence status, source, period and evidence links when present; it does not promote a unit-only record into a price observation.
+- The crosswalk also exposes `marketUnitStatus`, `quantityScaleStatus` and `agronomyEvidenceStatus` for each actual catalog row. Existing game bounds remain tagged `game_balance_band`; legacy quantity indices remain unconverted.
+- Replaced the synthetic 60-row fixture in `tests/commodity-evidence-crosswalk.test.js` with a VM-loaded integration check of the actual `commodities.js`, `real_economic_data.js` and crosswalk scripts. It verifies all 60 catalog IDs, source-key existence, blocked translation status, unit-evidence separation and the owner-defined coconut anchor.
+- Coverage interpretation at this crosswalk revision: 8 catalog rows have explicit empirical-reference entries, 9 have partial empirical references, and 43 are marked `butuh_riset_lanjutan`. These are evidence-register classifications, not 17 price-ready commodities: several references describe production, output or input costs rather than a comparable market-price series. Translation-ready remains 0/60.
+- No game price, floor, ceiling, market transaction, recipe, or physical quantity conversion was changed. The translator remains unconnected to runtime market initialization.
+- GitHub Actions run 893 for test commit `332f7e160261d3f16a946db67b4d8c13f45a959b`: Node regression suites and standalone Node tests completed successfully; Playwright/Chromium installation was still in progress at this handoff update. Browser smoke/E2E are not yet certified for this commit.
