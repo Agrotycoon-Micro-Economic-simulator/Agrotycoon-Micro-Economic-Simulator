@@ -81,3 +81,41 @@ test("crosswalk rejects duplicate or missing commodity identifiers",()=>{
   assert.throws(()=>api.buildCrosswalk([{id:"x"},{id:"x"}]),/duplicate/);
   assert.throws(()=>api.buildCrosswalk([{name:"missing"}]),/duplicate/);
 });
+
+test("the crosswalk is a populated 60-item research mapping, not only a gap commentary list",()=>{
+  const {catalog,realData,api}=loadRuntimeCrosswalk();
+  const result=api.snapshot;
+  assert.equal(result.researchProfileCount,60);
+  assert.equal(result.sourceKeyIntegrityFailureCount,0);
+  assert.equal(api.researchMap&&Object.keys(api.researchMap).length,60);
+  for(const row of result.rows){
+    assert.ok(Array.isArray(row.researchEvidenceTypes),row.commodityId+" must expose typed research evidence");
+    assert.ok(typeof row.priceEvidenceStatus==="string"&&row.priceEvidenceStatus.length>0);
+    assert.equal(row.sourceKeyIntegrity,true,row.commodityId+" has a research source key not present in REAL_ECONOMIC_DATA");
+    assert.ok(Array.isArray(row.regionalPriceDrivers));
+  }
+  assert.equal(result.regionalPriceEvidenceCommodityCount,6);
+  assert.ok(result.regionalPriceObservationCount>0);
+  assert.ok(result.priceEvidenceCount>0);
+  const maize=result.rows.find(row=>row.commodityId==="jagung");
+  assert.equal(maize.regionalPriceEvidence.marketStage,"producer");
+  assert.equal(maize.regionalPriceEvidence.period,"2025");
+  const aceh=maize.regionalPriceEvidence.records.find(row=>row.region==="aceh");
+  assert.equal(aceh.value,7000);
+  assert.equal(aceh.nationalReference,6446);
+  assert.ok(Math.abs(aceh.regionalFactor-(7000/6446))<1e-12);
+  assert.equal(aceh.causalAttributionStatus,"not_causally_decomposed");
+  assert.equal(maize.regionalPriceTranslationStatus,"research_factor_available_game_price_translation_not_yet_approved");
+  const tomato=result.rows.find(row=>row.commodityId==="tomat");
+  assert.equal(tomato.priceEvidenceStatus,"no_comparable_price_observation");
+  assert.ok(tomato.researchEvidenceTypes.includes("national_production"));
+  assert.equal(tomato.translationReady,false);
+});
+test("owner es-kelapa reference is excluded from research-driven regional repricing",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(coconut.gameAnchorPrice,3500);
+  assert.equal(coconut.gameAnchorStatus,"owner_defined_game_parameter");
+  assert.equal(coconut.regionalPriceEvidence,null);
+  assert.equal(coconut.translationReady,false);
+});
