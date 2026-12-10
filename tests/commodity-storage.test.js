@@ -402,3 +402,21 @@ test('runtime quantity coverage audit accounts for all 60 commodities without en
  assert.equal(units.getProducerUnitMassKg('stroberi').reason,'market_unit_reference_missing');
  assert.equal(units.getProducerUnitMassKg('kapas').reason,'market_unit_reference_missing');
 });
+
+test('official strawberry and cotton production mass units are recorded without inventing transaction units',()=>{
+ const units=context.AgroCommodityUnits;
+ const report=units.auditQuantityContractCoverage();
+ assert.equal(report.agronomyProductionUnitReferenceCount,2);
+ assert.deepEqual(Array.from(report.agronomyProductionUnitReferenceIds).sort(),['kapas','stroberi']);
+ for(const id of ['stroberi','kapas']){
+  const ref=units.agronomyProductionUnitRegistry[id];
+  assert.equal(ref.measurementUnit,'kg/ha');
+  assert.equal(ref.status,'production_measurement_unit_verified_transaction_unit_unverified');
+  assert.ok(ref.source);
+  assert.ok(ref.url.startsWith('https://'));
+  assert.equal(units.getProducerUnitMassKg(id).ok,false);
+  assert.equal(units.getProducerUnitMassKg(id).reason,'market_unit_reference_missing');
+  assert.equal(units.canConvertQuantity(id),false);
+ }
+ assert.equal(units.auditQuantityContractCoverage().missingSourceUnitReferenceCount,2);
+});
