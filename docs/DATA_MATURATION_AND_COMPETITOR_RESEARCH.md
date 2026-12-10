@@ -17,25 +17,25 @@ This register implements the project owner's instruction:
 
 ## 2. Population scenario decision
 
-**Required game-world population: 250,000,000 statistical residents.**
+**Required game-world population: 200,000,000 statistical residents.**
 
 This is a game scenario parameter, not a claim about Indonesia's measured population. It must never overwrite BPS/Dukcapil observations or their source periods.
 
-The current GitHub architecture contract still documents a 200,000,000-resident scenario in:
+The existing GitHub architecture contract already documents the 200,000,000-resident scenario in:
 - `docs/WORLD_SIMULATION_ENGINE.md`
 - `docs/NATIONAL_COUNTRY_AND_REGIONAL_MARKET_MODEL.md`
 
-The current national model also describes 38 province aggregates and approximately 1,000–5,000 representative agents. The new design target is to preserve statistical population at 250 million while separating it from rendered/individually simulated characters.
+The owner has confirmed that this existing 200 million scenario must remain. The previously proposed 200 million target is cancelled because changing the established model would add unnecessary migration and reconciliation work. The national model also describes 38 province aggregates and approximately 1,000–5,000 representative agents. Preserve the 200 million statistical population while separating it from rendered/individually simulated characters.
 
 Target architecture to specify after data readiness:
-- Population cohorts and economic aggregates represent all 250 million residents.
+- Population cohorts and economic aggregates represent all 200 million residents.
 - Background regions not currently explored remain data/state aggregates; they do not instantiate per-resident game objects.
 - Individual pedestrian/vehicle/NPC entities are streamed only where spatially relevant to the player camera, nearby gameplay, or a required local interaction.
 - When an area unloads, its visible entities are despawned; durable economic consequences are committed to regional aggregate state.
 - The visible-NPC budget is a performance setting to be measured on target devices, not a fixed population claim.
 - The aggregate economic clock must continue outside the player's explored area without running individual navigation, animation, collision, or per-agent decision loops for every resident.
 
-This register records the required 250 million scenario. It does not silently change existing runtime behavior in this data-maturation phase.
+This register records the required 200 million scenario. It does not silently change existing runtime behavior in this data-maturation phase.
 
 ## 3. Current GitHub evidence inspected
 
@@ -169,12 +169,12 @@ No government budget, reserve, tax, import, or subsidy amount may be invented fr
 - Physical capacity and delivery lead time must reconcile with inventory movement.
 
 ### Gate G — NPC demographic and economic aggregates
-- Required scenario population is 250,000,000, explicitly separate from empirical reference population.
+- Required scenario population is 200,000,000, explicitly separate from empirical reference population.
 - Define cohort dimensions: locality, age band, household size, income class, occupation, employment status, sector, and consumption profile.
-- Ensure all cohort counts sum exactly to 250 million and no population is duplicated between localities.
+- Ensure all cohort counts sum exactly to 200 million and no population is duplicated between localities.
 - Define household income, disposable income, consumption budget, savings, labor supply, unemployment, migration, and lifecycle transitions.
 - Keep active visual NPC count separate from representative economic-agent count and statistical resident count.
-- Do not create 250 million per-resident game objects.
+- Do not create 200 million per-resident game objects.
 
 ### Gate H — Cross-domain reconciliation and tests
 - Reconcile commodity mass balances, financial double-entry, stock valuation, HPP, production capacity, household demand, regional flows, government accounts, and transport charges.
@@ -188,7 +188,7 @@ Until the data-maturation gates are reviewed and accepted:
 - Do not replace verified source-backed values with DOCX examples.
 - Do not activate a new government, political, tax, reserve, or NPC behavior system based only on illustrative figures.
 - Do not convert experimental indices into physical quantities without evidence.
-- Do not treat the 250 million scenario as a BPS observation.
+- Do not treat the 200 million scenario as a BPS observation.
 - Do not change `main`, create a new branch, merge, cherry-pick, reset, or force-push without explicit authorization.
 - Continue auditing, source reconciliation, data dictionaries, calculation validation, and tests first.
 
@@ -235,7 +235,7 @@ The same register records unresolved or partial evidence, including:
 | Livestock economics | Several partial tables; unresolved extraction/reconciliation remains | Extract source tables and visually reconcile printed pages |
 | Aquaculture/fishery | Partial output references; cost model incomplete | Obtain and reconcile official cost/yield evidence |
 | Government fiscal model | Policy architecture exists; key intervention values experimental | Build source-backed fiscal/accounting inputs before activating policy behavior |
-| Population scenario | Prior design contract says 200m | Owner-directed target is 250m statistical residents; keep distinct from observed demographic series |
+| Population scenario | Prior design contract says 200m | Confirmed: retain 200m statistical residents; keep distinct from observed demographic series |
 | Locality population | Some authoritative weights; many derived equal-share estimates | Mark derived allocations; do not present as official locality population |
 | Non-household demand | Official source identified; numeric extraction pending | Extract separately from household consumption and reconcile |
 | Toll/logistics | Partial verified route matrix; source scope conflicts quarantined | Complete origin-destination and vehicle-class coverage; unknown remains unknown |
@@ -255,3 +255,14 @@ Before these controls can be treated as mature inputs, the model needs:
 
 Do not copy government amounts or percentages from Library illustrations into runtime. A design feature can be specified now while its empirical and balance parameters remain blocked.
 
+
+
+## 11. Owner decision update — population scenario confirmed at 200 million
+
+Date: 2026-12-10.
+
+The temporary 250,000,000 proposal is cancelled. Retain the existing 200,000,000 statistical-resident scenario already used by the GitHub architecture contract. Do not migrate runtime population allocations or regional weights to 250 million. This avoids unnecessary rebalancing and preserves continuity with the established model.
+
+The 200 million figure is a game simulation scenario parameter, not a substitute for empirical BPS/Dukcapil population observations. Keep official demographic datasets, dates, and geographic coverage unchanged.
+
+The performance architecture remains unchanged: population exists as statistical cohorts/aggregates; only locally relevant visible NPCs are instantiated as individual world entities. Unexplored regions continue through aggregate economic state, not per-resident GameObjects.
