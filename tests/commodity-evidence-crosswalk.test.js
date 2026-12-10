@@ -367,6 +367,11 @@ test("protected es-kelapa benchmark is exposed as owner data, not a research tra
   assert.equal(owner.ownerRealBusinessDoesNotSellThroughTengkulak,true);
   assert.deepEqual(row.ownerBenchmark.costSeparation,["coconut inventory","harvest labor","ice","syrup","cups","water"]);
   assert.equal(row.translatedGameBandPreview,null);
+  assert.equal(row.translatedProducerGameBandPreview,null);
+  assert.equal(row.kementanRegionalPriceEvidence.unit,"Rp/butir");
+  assert.equal(row.kementanRegionalPriceEvidence.nationalReference,3422);
+  assert.equal(row.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.equal(row.kementanRegionalPriceEvidence.translationEligibility,false);
 });
 
 test("commodity price evidence stages remain distinct when producer and consumer observations coexist",()=>{
@@ -415,8 +420,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,15);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,511);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -516,4 +521,30 @@ test("Kementan 2024 matrices extend to cabbage, long eggplant, tomato, carrot an
   assert.equal(citrus.translatedProducerGameBandPreview.regionalPrices.length,37);
   assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,15);
   assert.equal(api.snapshot.kementanRegionalPriceObservationCount,511);
+});
+
+test("Kementan papaya, watermelon and coconut matrices preserve product and owner-reference gates",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const papaya=api.snapshot.rows.find(row=>row.commodityId==="pepaya");
+  assert.equal(papaya.kementanRegionalPriceEvidence.sourceTable,"2.24");
+  assert.equal(papaya.kementanRegionalPriceEvidence.nationalReference,5311);
+  assert.equal(papaya.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.equal(papaya.kementanRegionalPriceEvidence.records.find(row=>row.region==="papua-barat").value,11658);
+  assert.equal(papaya.translatedProducerGameBandPreview.regionalPrices.length,36);
+  const watermelon=api.snapshot.rows.find(row=>row.commodityId==="semangka");
+  assert.equal(watermelon.kementanRegionalPriceEvidence.sourceTable,"2.28");
+  assert.equal(watermelon.kementanRegionalPriceEvidence.nationalReference,8309);
+  assert.equal(watermelon.kementanRegionalPriceEvidence.exactRegionalObservationCount,22);
+  assert.equal(watermelon.kementanRegionalPriceEvidence.translationEligibility,false);
+  assert.equal(watermelon.translatedProducerGameBandPreview,null);
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(coconut.kementanRegionalPriceEvidence.sourceTable,"2.29");
+  assert.equal(coconut.kementanRegionalPriceEvidence.unit,"Rp/butir");
+  assert.equal(coconut.kementanRegionalPriceEvidence.nationalReference,3422);
+  assert.equal(coconut.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.equal(coconut.translatedProducerGameBandPreview,null);
+  assert.equal(coconut.ownerBenchmark.protectedFromResearchTranslation,true);
+  assert.equal(coconut.ownerBenchmark.wholeCoconutRetailPrice,13000);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,18);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,605);
 });
