@@ -44,6 +44,10 @@
       ids.add(item.itemId);
       if(typeof item[flag]!=="boolean") throw new Error(item.itemId+" requires explicit "+flag+" boolean");
       if(!nonBlank(item.category)) throw new Error(item.itemId+" requires category");
+      for(const key of ["unit","sourceRecordId","baseObservationId","currentObservationId"]){
+        if(!nonBlank(item[key])) throw new Error(item.itemId+" requires "+key+" provenance");
+      }
+      if(!["preview","approved"].includes(item.priceObservationStatus)) throw new Error(item.itemId+" requires explicit priceObservationStatus");
       if(!positive(item.basePrice)||!positive(item.currentPrice)||!positive(item.baseQuantity)){
         throw new Error(item.itemId+" requires positive basePrice, currentPrice and baseQuantity");
       }
@@ -61,7 +65,8 @@
       if(item[flag]) weights[item.itemId]=round6((item.basePrice*item.baseQuantity)/baseExpenditure);
     });
     const index=round6((currentExpenditure/baseExpenditure)*100);
-    const runtimeEligible=input.basketApprovalStatus==="owner_approved"&&input.priceObservationStatus==="approved";
+    const allPricesApproved=input.basket.every(item=>item.priceObservationStatus==="approved");
+    const runtimeEligible=input.basketApprovalStatus==="owner_approved"&&input.priceObservationStatus==="approved"&&allPricesApproved;
     return Object.freeze({
       regionId:input.regionId,basketId:input.basketId,indexType:input.indexType,
       basePeriod:input.basePeriod,currentPeriod:input.currentPeriod,periodOrdinal:input.periodOrdinal,
