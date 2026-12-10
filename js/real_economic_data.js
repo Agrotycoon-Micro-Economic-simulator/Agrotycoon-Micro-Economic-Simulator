@@ -1031,6 +1031,33 @@ window.REAL_ECONOMIC_DATA={
   ],
   note:"Snapshot sekunder yang melaporkan harga dari laman resmi Pertamina Patra Niaga. Tidak live; variasi harga mengikuti wilayah/PBBKB dan ketersediaan produk. FTZ Sabang/Batam dipisahkan dari harga provinsi. Gunakan sumber primer resmi untuk pembaruan berikutnya."
  },
+ bpsProducerPriceExtremes2024:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  marketStage:"producer",
+  status:"official_published_annual_regional_extremes_only",
+  coverage:{provinceCount:37,dkijakartaIncluded:false,storedRegionalExtremesPerCommodity:2,coverageStatus:"published_high_low_province_extremes_not_full_37_province_matrix"},
+  source:{
+   publisher:"Badan Pusat Statistik",
+   title:"Statistik Harga Produsen Pertanian Subsektor Tanaman Pangan, Hortikultura, dan Tanaman Perkebunan Rakyat 2024",
+   catalogue:"7103012",publicationNumber:"06200.25011",releaseDate:"2025-04-22",
+   officialUrl:"https://www.bps.go.id/id/publication/2025/04/22/67c2e8e76bac46931c0a0f80/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html",
+   tablePdfMirror:"https://assets.dataindonesia.id/2025/09/01/1756711285382-92-1.-statistik-harga-produsen-pertanian-subsektor-tanaman-pangan--hortikultura--dan-tanaman-perkebunan-rakyat-2024.pdf",
+   qualityStatus:"official_bps_publication_content_mirrored_for_extraction"
+  },
+  normalization:{sourceUnitVariants:["Rp/100 kg","Rp/kg"],normalizedUnit:"Rp/kg",rpPer100KgFactor:0.01,conversionType:"currency_unit_scale_only_not_physical_inventory_conversion"},
+  records:{
+   ubi_kayu:{productForm:"ubi kayu/akar segar; grade not specified",sourceUnit:"Rp/100 kg",nationalAverageSource:482551,high:{province:"papua-pegunungan",sourceValue:1343746},low:{province:"lampung",sourceValue:183224},translationEligibility:false,blockingReason:"legacy game market stage and product grade require comparability review"},
+   jagung:{productForm:"jagung pipilan/pocelan; moisture basis not specified",sourceUnit:"Rp/100 kg",nationalAverageSource:590936,high:{province:"maluku",sourceValue:943349},low:{province:"lampung",sourceValue:369449},translationEligibility:false,blockingReason:"moisture/quality basis is not demonstrated equivalent to JPK-KA14 or the 2025 Bapanas producer series"},
+   bawang_merah:{productForm:"bawang merah; grade not specified",sourceUnit:"Rp/100 kg",nationalAverageSource:3167345,high:{province:"papua-tengah",sourceValue:7607270},low:{province:"jawa-barat",sourceValue:1857143},translationEligibility:false,blockingReason:"product grade and anchor market-stage equivalence require review"},
+   tomat:{productForm:"tomat sayur; grade not specified",sourceUnit:"Rp/100 kg",nationalAverageSource:1195463,high:{province:"papua-tengah",sourceValue:3517387},low:{province:"bali",sourceValue:575363},translationEligibility:false,blockingReason:"product grade and anchor market-stage equivalence require review"},
+   pepaya:{productForm:"pepaya; variety and grade not specified",sourceUnit:"Rp/100 kg",nationalAverageSource:531075,high:{province:"papua-barat",sourceValue:1165769},low:{province:"bengkulu",sourceValue:219208},translationEligibility:false,blockingReason:"variety/grade and anchor market-stage equivalence require review"},
+   jeruk:{productForm:"jeruk keprok/siam; not every citrus variety",sourceUnit:"Rp/100 kg",nationalAverageSource:1180201,high:{province:"papua-pegunungan",sourceValue:3549510},low:{province:"sulawesi-selatan",sourceValue:606657},translationEligibility:false,blockingReason:"catalog citrus variety and grade equivalence require review"},
+   karet:{productForm:"karet; processing/quality grade not specified",sourceUnit:"Rp/kg",nationalAverageSource:9301,high:{province:"sulawesi-selatan",sourceValue:11053},low:{province:"jawa-tengah",sourceValue:8041},translationEligibility:false,blockingReason:"rubber product form/quality grade and market anchor require review"},
+   kelapa_sawit:{productForm:"kelapa sawit; exact traded form (e.g. TBS) requires confirmation",sourceUnit:"Rp/100 kg",nationalAverageSource:210481,high:{province:"sulawesi-tenggara",sourceValue:279142},low:{province:"banten",sourceValue:133969},translationEligibility:false,blockingReason:"traded product form and game anchor stage require confirmation"}
+  },
+  note:"The BPS publication reports 2024 annual average producer prices and names the province with the highest and lowest annual average for these selected commodities. This object stores only those published national/high/low observations; it does not reconstruct the other 35 provincial values. Values remain separate from the 2025 Bapanas consumer/producer series. Do not treat the high/low points as a full provincial price matrix or as causal decomposition."
+ },
  missingDataRegister:[{dataset:"regionalConsumerPrices2025",field:"province commodity cells",status:"source_published_unavailable",cells:["sumatera-selatan:jagung","kepulauan-bangka-belitung:jagung","dki-jakarta:jagung","kalimantan-utara:jagung","papua-pegunungan:jagung","papua-pegunungan:kedelai"],policy:"Keep null; no proxy province or zero imputation."},{dataset:"poultryPopulation2025",field:"DKI Jakarta poultry stocks",status:"source_published_unavailable",cells:["dki-jakarta:ayam_ras_petelur","dki-jakarta:ayam_ras_pedaging"],policy:"BPS ellipsis is unavailable, not zero."},
   {dataset:"maizeProvincialProduction2025Partial",field:"province-level 2025 production",status:"official_source_coverage_incomplete",coverage:{verifiedProvinces:2,totalProvinces:38,unverifiedProvinces:36},policy:"Do not allocate the national remainder to the other provinces; ingest the corresponding official BPS province releases or table values first."},
   {dataset:"maizeProvincialProduction2025Provisional",field:"DKI Jakarta province production",status:"source_excluded_from_KSA",coverage:{availableProvinces:37,totalProvinces:38},policy:"BPS KSA excludes DKI Jakarta; keep null and do not infer zero. This provisional 2025 series is separate from the final national aggregate."},{dataset:"riceNationalFoodDemand",field:"nationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Projection is preserved; actual balance needs same-period stock, trade, loss and demand inputs."},{dataset:"maizeNationalDemand",field:"maizeNationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Final production alone is insufficient for a realized balance."},{dataset:"tollSegments",field:"unlisted routes",status:"not_yet_verified",policy:"No estimated tariff; add only from official dated BPJT/PU or operator source."}],
