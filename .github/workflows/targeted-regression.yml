@@ -40,6 +40,8 @@ jobs:
         run: node --test tests/library-staging-validator.test.js
       - name: Run inflation index engine regression
         run: node --test tests/inflation-engine.test.js
+      - name: Run government fiscal ledger regression
+        run: node --test tests/government-fiscal-engine.test.js
       - name: Run UTL oil-palm benchmark source and arithmetic guard
         run: node tests/utl-oil-palm-benchmark.test.js
       - name: Run UTP broiler benchmark provenance and arithmetic guard
