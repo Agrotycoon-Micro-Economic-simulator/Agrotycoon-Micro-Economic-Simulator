@@ -383,3 +383,14 @@ The records retain the 2020–2024 annual history and 37 province rows, includin
 Current Kementan evidence total: 39 matrices, 34 mapped runtime IDs with 1,087 direct 2024 provincial observations, plus five unmapped research-only records with 137 observations. The existing translator provides 25 previews; nine mappings remain blocked for explicit identity, product form, protected benchmark or anchor/unit reasons.
 
 GitHub Actions run 48551175394 completed SUCCESS for code/test commit `f60725ea668e79fdf5568db15e65547a653775d6`, including Node regression, standalone tests, benchmark guards, browser smoke and E2E.
+
+
+## 2026-12-10 — BPS SEP 2024 UTP crop cost/yield evidence in existing crosswalk
+
+The existing `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` now stores eight official BPS SEP 2024 table records (publication 05100.25001; Catalogue 5101026). The source's thousand-Rp figures are converted arithmetically to Rp and retain the original denominator, output form, UTP system, national geography and 2024 period.
+
+Five records map to existing runtime IDs as research references only: padi/GKP, jagung pipilan kering, bawang merah, cabai rawit, and kelapa per 100 trees. Three unmatched product forms (cabai hijau, cabai merah besar, cabai merah keriting) remain research-only and are not collapsed into generic runtime IDs. Cost components are preserved separately from published total costs; Rp10 rounding/source differences and income arithmetic differences remain explicit. BPS's incomplete cost/subsidy imputation caveat is retained.
+
+The existing commodity crosswalk exposes the five mapped records as `utpCropBenchmarkEvidence` and three unmatched records as `unmappedUtpCropRecords`. The data explicitly disallows runtime price application and game-price translation. No game price, game bound, recipe, physical inventory unit or owner es-kelapa value changed.
+
+CI run 48552273383 completed SUCCESS for code/test commit `77ef10d56640a4bd2e7b15da3dc530557b27477e`, including all standalone Node regression tests, benchmark guards, browser smoke and E2E.
