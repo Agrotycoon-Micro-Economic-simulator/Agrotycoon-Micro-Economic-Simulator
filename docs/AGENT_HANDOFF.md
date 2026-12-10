@@ -1,3 +1,17 @@
+# Agronomy output-unit evidence separated from transaction units — 2026-12-10
+
+- Added `AGRONOMY_PRODUCTION_UNIT_REGISTRY` to `js/commodities.js`, exposed through `AgroCommodityUnits.agronomyProductionUnitRegistry` and the coverage audit.
+- `stroberi`: official Directorate General of Horticulture, *Buku ATAP Hortikultura 2023*, Table 3.93 reports strawberry productivity in kg/ha for 2019–2023. Source: https://hortikultura.pertanian.go.id/wp-content/uploads/2024/04/buku_atap_2023.pdf
+- `kapas`: official Directorate General of Estate Crops, *Statistik Unggulan 2020–2022*, cotton section reports productivity in kg/ha for 2016–2022 (2022 marked estimated). The production form is cotton fibre. Source: https://ditjenbun.pertanian.go.id/template/uploads/2022/08/STATISTIK-UNGGULAN-2020-2022.pdf
+- These are production-output measurement units only. They do not establish producer market transaction unit, sale grade, moisture/quality basis, or price denominator. The two producer transaction-unit gaps therefore remain open and `getProducerUnitMassKg()` continues to reject both.
+- All 60 physical inventory conversions remain blocked. Do not use kg/ha productivity as a transaction conversion factor, harvest quantity, or NPC order unit. Transaction-unit evidence and commodity-specific yield/cycle data need separate validation.
+- Added regression coverage asserting both official source records, their kg/ha basis, the unverified transaction-unit gate, and disabled inventory conversion.
+- Implementation commit: `87294558c635c1c17e7d57fb1c91d0a0627c5ab1`; test commit: `2d516bedb429d77ce1eda2b1894ae441185e3b66`.
+- The preceding CI run `48435677259` predates this change. A fresh CI run must be observed before calling the new test validated.
+- `main` remains untouched; map sandbox files remain out of scope.
+
+---
+
 # Runtime quantity-coverage audit — 2026-12-10
 
 - Added `auditQuantityContractCoverage()` to the runtime `AgroCommodityUnits` API (version 0.4.0). The audit reads the active 60-item catalogue and all 60 quantity contracts; it reports source-unit references, missing source-unit IDs, exact mass-denominated transaction units, non-mass units requiring item-weight evidence, and physical inventory conversion gates.
