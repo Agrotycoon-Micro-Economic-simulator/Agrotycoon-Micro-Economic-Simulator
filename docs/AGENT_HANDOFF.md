@@ -2653,3 +2653,21 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Current evidence in `js/real_economic_data.js` covers only subsets of the 60 catalog and includes distinct data types (e.g. annual producer, consumer, and regional references). The complete 60-commodity empirical low/high matrix remains unfinished. Existing verified research values are preserved.
 - Next work: map each existing source observation to catalog IDs without changing source values; extract additional official price observations for uncovered commodities; then wire only validated ranges into the game catalog and add 60/60 coverage gates.
 - Validation tests added for stage/unit/period/geography isolation, min/max, missing evidence rejection and explicit game-band adjustment. No local test execution is claimed; check CI on commit `0db5f2e621b0b4f7fdfc01bee7de10ae433a9a5b`.
+
+
+## 2026-12-10 — Research evidence and game-price translation are separate layers
+
+- Owner clarification is binding: empirical research is the evidence layer; game prices are a separate translated dataset. Do not copy research minima/maxima directly into game floors, ceilings, or live prices.
+- Architecture contract:
+  1. **Research evidence:** immutable source observations with source ID, publisher, URL, observation date/period, geography, product form, grade, physical unit, market stage, and quality status.
+  2. **Normalization and comparison:** validate like-for-like units, quality, geography, period and stage; retain original values and any normalized values separately. Regional comparisons must use comparable observations.
+  3. **Economic translation:** combine empirical reference signals with independently specified game design anchors and explicit regional, quality, logistics and market factors. The output is a game initial price model, not a copied quote.
+  4. **Live game economy:** the market engine moves game prices through in-game supply, demand, inventory, production capacity, transactions, logistics, quality and policy. Research is not queried as a real-time quote on every tick.
+- Added `js/economic_price_translation.js`: requires an independent `gameAnchorPrice`; accepts explicit regional/quality/logistics/market factors; emits game initial price and separate empirical provenance. Includes a regional-factor comparator that rejects mismatched commodity, unit, market stage or period and unverified observations.
+- Added `tests/economic-price-translation.test.js`: verifies independent anchor translation, non-copying of empirical bounds, missing-anchor rejection and like-for-like regional comparison.
+- Revised `js/market_price_calibration.js`: its output is now explicitly an empirical observed-range reference only. Removed the prior helper that could be misread as converting empirical extrema directly into game bounds.
+- Revised `tests/market-price-calibration.test.js` to assert that empirical references remain separate from game price settings.
+- Important remaining integration gate: the new translator is a tested domain module but is not yet wired into the runtime catalog/market-engine boot sequence. Do not claim 60/60 commodity translation coverage. Existing catalog bounds still use sector game-balance multipliers around `basePrice`; they remain simulation parameters, not empirical price bands.
+- Data coverage must be reported per commodity as: verified empirical observations, derived normalization, independent game design parameters, regional calibration coverage, and unresolved gaps. Missing empirical coverage is **butuh riset lanjutan**, not a reason to fabricate a price.
+- Validation: no local test execution is available from the GitHub file connector. Trigger and inspect GitHub Actions for the latest test commits before marking the tests passed.
+- Commits: translation engine `30e2974e4debec02f73af2d7f6f66f45e8b4c9bf`; translation tests `a739b06fca96919e195e1d1085dbf1e7c49f2a74`; empirical isolation correction `8d281cfe18d43d203b2c6dc95699091b53f5dad6`; calibration regression update `77c1e758d5b2e6a3cac7c791240c999efb7f3147`.
