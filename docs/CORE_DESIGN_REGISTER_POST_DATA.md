@@ -304,3 +304,27 @@ The crosswalk now also exposes the existing provincial supply/population evidenc
 Regression tests protect the owner es-kelapa constants in `data.js` and verify that the crosswalk does not apply its translated price preview to live market prices. The example labor amount (Rp50,000 for 200 coconuts) does not arithmetically reconcile with Rp500/coconut (Rp100,000 for 200); both owner statements are preserved without silently adjusting either.
 
 CI run 48520856880 completed SUCCESS for test commit `7d15054582ac25238bf91bd917552bec41bbd586`, including all standalone Node tests, market/NPC/accounting suites, benchmark guards, browser smoke and E2E. The latest protocol/handoff updates are documentation-only.
+
+
+## 2026-12-10 — Crosswalk now includes historical prices and regional cost drivers
+
+The active crosswalk now consumes the existing market-stage bridge and attaches the existing regional fuel, toll, fertilizer and feed references. It also exposes the permanent owner es-kelapa benchmark as a protected data object. No replacement engine has been created.
+
+Historical BPS 2024 producer-price evidence is now stored for 12 runtime commodities (24 published high/low province observations): cassava, maize, shallot, tomato, papaya, tangerine, rubber, oil palm, cattle, broiler, tilapia and gourami. The source units and standard per-head weights are retained; Rp/100 kg to Rp/kg is only a currency-unit scaling. These are published regional extremes, not full provincial matrices, and remain blocked from game translation where product-form/grade/unit/anchor comparability is unresolved.
+
+The BPS 2024 crop publication covers 37 provinces excluding DKI. The livestock/fishery publication covers livestock in 37 provinces excluding DKI and fisheries in 38 provinces. Its survey method records 2–3 respondents per commodity per province and notes that product-quality differences can explain some regional price differences; this is a candidate explanation, not causal proof.
+
+The latest BPS 2025 producer-price publications (released 24 April 2026) are tracked in `REAL_ECONOMIC_DATA.bpsProducerPrice2025PublicationIndex`; numeric tables remain pending extraction. This prevents the 2024 series from being mislabelled as latest available.
+
+The crosswalk now also exposes provincial supply/population evidence and regional cost-driver evidence:
+- annual production and population by province, with units and periods preserved;
+- fuel snapshots by region group, explicitly secondary and not live;
+- partial official toll segments, with missing routes not treated as zero;
+- fertilizer HET limited to eligible users/commodities;
+- feed prices separated from recipe quantities/FCR.
+
+The owner es-kelapa benchmark is immutable and tested. The stated 200-coconut inventory example (Rp700,000) is consistent; the separate Rp50,000 labor example does not reconcile with Rp500 per coconut × 200 (Rp100,000). Both are preserved without adjustment pending owner clarification.
+
+GitHub Actions run 48522659139 completed SUCCESS for test commit `3c6f8b626475726f2d6bb68a0c7b0856347821f3`, including all Node regression suites, benchmark guards, browser smoke and E2E. Latest handoff is in `docs/AGENT_HANDOFF.md`; canonical instructions are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`.
+
+Remaining: extract numeric tables from BPS 2025 publications, expand regional price coverage beyond six Bapanas columns, quantify regional drivers, and complete recipes/HPP/yields/losses/storage/logistics using existing modules only. No gameplay/UI design backlog until economic data maturity.
