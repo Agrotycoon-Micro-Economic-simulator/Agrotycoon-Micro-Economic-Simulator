@@ -1,3 +1,7 @@
+## 2026-12-10 — 2024 provincial production data integrated for five secondary crops
+
+Kementan/BPS *Statistik Pertanian 2025* tables 2.1.5–2.1.9 are now populated in `REAL_ECONOMIC_DATA.secondaryCropProduction2024` and exposed through the existing crosswalk: kedelai (33 numeric provinces), kacang tanah (36), kacang hijau (34), ubi kayu (37), ubi jalar (37). The 38-province matrices retain source nulls and numeric zero separately, preserve published national totals, and audit province-sum differences (-1, +1, 0, -2, 0 tonnes respectively). The crosswalk marks annual output as reference-only, not daily market supply or inventory. Peanut/mungbean product-quality notes remain `butuh_riset_lanjutan`. CI run 48553416917 passed.
+
 ## 2026-12-10 — BPS SEP 2024 crop cost/yield records loaded into the existing research registry
 
 Eight crop benchmark records from BPS SEP 2024 are now populated in `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` and exposed through the existing `commodity_evidence_crosswalk.js`:
