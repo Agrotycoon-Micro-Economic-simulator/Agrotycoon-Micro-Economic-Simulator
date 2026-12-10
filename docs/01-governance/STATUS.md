@@ -1,42 +1,41 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: dfd8bfe48eab37d48e4e1703ef1ca8ebebd35928
+head_before_this_status_commit: 0e5f22858ad09a35c0dac2a65f69061720e91e7d
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-dfd8bfe.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-0e5f228.md
 ---
 
-# STATUS — mandatory entry point for every new chat/agent
+# STATUS — mandatory entry point
 
-Start sequence: STATUS → AGENT_HANDOFF → DECISIONS → relevant folder README → domain document. Master index: ../README.md.
+Start: STATUS → AGENT_HANDOFF → DECISIONS → relevant folder README → domain document. Master index: ../README.md.
 
-## Current repository state
-- Branch: feat/production-tier-taxonomy. Fetch HEAD before every write.
-- HEAD before this status/report follow-up: dfd8bfe48eab37d48e4e1703ef1ca8ebebd35928.
-- Latest completed report: [dfd8bfe documentation follow-up](commit-reports/2026-12-10-dfd8bfe.md).
-- Last verified CI: run 48553416917 passed on eb79a7bbf7d8e8c602e41097f8b11149522fb75b only; it does not certify later commits.
-- Documentation-only changes; no runtime code, production data or tests changed.
+## Repository state
+- Branch: `feat/production-tier-taxonomy`; HEAD before this bookkeeping commit: `0e5f22858ad09a35c0dac2a65f69061720e91e7d`.
+- Added 60-row raw research matrix; all 60 rows indexed, but most Tier 1–4 economic evidence remains partial or pending.
+- Added real-company accounting research contract using IAI, Japfa audited 2025, CPIN 2025 and BPS poultry company benchmarks.
+- Reports: [matrix](commit-reports/2026-12-10-27c6536.md), [accounting](commit-reports/2026-12-10-0e5f228.md).
+- Last verified CI: run 48553416917 passed on `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only; not these later commits.
+- Docs-only changes; no runtime data/code or tests changed.
 
-## Folder and translation map
-- 01-governance/: agent control, decisions, owner benchmark, monthly handoff and commit reports.
-- 02-research/commodities/: commodity evidence → 03-economic-translation for proposed production, HPP, price-bound and regional-driver parameters.
-- 02-research/official-statistics/: BPS/Kementan evidence → 03-economic-translation for regional supply, production and producer-stage cost/price evidence.
-- 02-research/market-intelligence/: competitor patterns and maturity gates → design/validation requirements, not raw game prices.
-- 03-economic-translation/: traceable research → owner-approved game parameters mapped to existing engine fields.
-- 04-economic-models/: approved parameters → national/regional economy, unit economics and simulation runtime contracts.
-- 05-game-design/: system design → gameplay implementation after data/economy gates and owner authorization.
-- 06-engineering-records/: historical engineering records; verify current code/tests.
+## Translation map
+- `02-research/commodities/` → `03-economic-translation/` for evidence-backed process nodes, HPP, comparable observed ranges and regional drivers.
+- `02-research/official-statistics/` → `03-economic-translation/` for production, supply and producer-price evidence.
+- `03-economic-translation/` → approved parameters in existing engine modules.
+- `04-economic-models/` → existing accounting, unit economics and national/regional simulation modules.
 
-## Binding data rules
-Research ≠ game parameters ≠ runtime state. Preserve all research and historical evidence. NULL means missing, not zero. No unapproved operational NULL, proxy, imputation, interpolation, assumption or synthetic production value. Coconut owner benchmark is immutable. Never claim runtime integration or 60/60 completion without proof.
+## Binding gates
+Research ≠ game parameters ≠ runtime. Preserve all raw evidence. NULL means missing, not zero. No unapproved proxy, imputation, interpolation, estimate or synthetic production value. Coconut owner benchmark is immutable. No claim of 60/60 economic completeness or runtime integration without proof.
 
 ## Active queue
-1. Repository-wide link/reference audit for all moved docs and repository-level references; repair without changing research substance.
-2. Review document overlap by role and cross-reference. Retain distinct audit/register/program/ledger functions; ask owner before destructive merge/deletion.
-3. Continue data maturation and translation only after checking source evidence and existing runtime modules.
+1. Extract all remaining row-level prices, yields, costs, losses, capacity and fixed costs across the 60 owner commodities.
+2. Complete Tier 1–4 process-node economics and comparable observed min/max before proposing game bounds.
+3. Expand audited company financial extraction across agriculture, fishery, plantations, mining, energy and manufacturing.
+4. Audit existing accounting, inventory, unit-economics and crosswalk runtime paths; integrate only through existing modules.
+5. Add regression tests and verify CI on exact resulting commit.
 
-## Commit reporting
-Every work commit requires a report in commit-reports: exact SHA/parent, objective/scope, changed files, sources, translation target, tests/CI, gaps, approvals and next task. If SHA is only known after creation, the immediately following commit records it. STATUS points to the latest completed report. Never infer test/CI success.
+## Reporting
+Every work commit needs exact SHA/parent, scope, changed files, sources, translation destination, test/CI result, gaps and next task. If SHA is known only after commit creation, next commit reports it.
