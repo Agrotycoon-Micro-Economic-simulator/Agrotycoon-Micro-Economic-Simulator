@@ -1,3 +1,41 @@
+# LATEST UPDATE — PEPPER MATRIX MAPPED TO EXISTING RUNTIME ID — 2026-12-10
+
+**Branch:** `feat/production-tier-taxonomy`  
+**Latest code/test commit:** `02d65146b04cfabdbbed543e9e065b4b56c06c40`  
+**Latest documentation commit:** `0f34753b9f729ddb5e66df68cc4bb67503f6e6df`  
+**CI run:** `48550698114` (check final status before treating this commit as validated).
+
+## What changed
+
+The existing research registry `REAL_ECONOMIC_DATA.kementanProducerPrices2024.records` now includes the official Pusdatin Kementan 2025 table 2.34 for **lada/merica**, mapped to the existing runtime commodity ID `lada`. This is data population in existing modules, not a new engine and not a new commodity ID.
+
+- Unit: Rp/kg; producer stage; 2020–2024 annual series.
+- National annual references: 2020 Rp70,666; 2021 Rp80,527; 2022 Rp88,548; 2023 Rp88,319; 2024 Rp80,189.
+- 37 published province rows; 19 direct numeric 2024 observations; 18 nulls preserved.
+- The printed source table numbers both rows 36 and 37 as Papua Pegunungan. The repeated source row is preserved as null; it is not treated as a new province or imputed.
+- The existing crosswalk now resolves the data to runtime `lada`; the existing translator creates a regional producer-price preview from the legacy game anchor Rp55,000. This is explicitly provisional: `runtimePriceApplied:false`, `empiricalValuesCopiedAsGamePrice:false`, and the anchor remains `legacy_game_anchor_requires_independent_review`.
+
+The current Kementan register now has **34 research matrices**: **29 mapped to runtime IDs** (927 direct numeric 2024 province observations) and five research-only unmapped matrices (137 observations). The unmapped records remain cengkeh, pala, kemiri, telur ayam ras, and telur ayam buras. No runtime ID was added or renamed.
+
+## Source and verification
+
+Official source: [Statistik Harga Komoditas Pertanian 2025, Pusdatin Kementerian Pertanian](https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf), table 2.34, page 52 (PDF page 79). The table cites BPS. Numeric rows and null cells were transcribed from the source; the table's national annual series and unit are retained separately from province observations.
+
+The test suite now asserts:
+- 34 research records, each with 37 province rows × 5 year cells;
+- 29 runtime-mapped producer-price matrices and 927 direct 2024 provincial observations;
+- lada table ID, unit, national reference, regional count, selected regional values, null retention, source-row anomaly note and non-runtime translation flags.
+
+Do not interpret the observed regional ratio as a causal freight/quality margin. Regional causes still require separate production, demand, grade, cost, logistics and market-structure evidence. No game base price, lower/upper bound, recipe, quantity or runtime market price was changed.
+
+## Next continuation
+
+1. Continue mapping only exact source product forms to existing runtime IDs; keep nonmatching fruit/spice/livestock records research-only.
+2. Extract numeric tables from the newer BPS 2025 producer-price publications where the actual table cells are accessible; metadata alone is not numeric evidence.
+3. Continue populating upstream-to-downstream data contracts in the existing production, unit-economics, inventory, storage, logistics and market modules. Do not create replacement engines.
+4. Preserve the owner es-kelapa constants and separate the research price layer from all game price parameters.
+
+---
 # LATEST UPDATE — 28 RUNTIME PRICE MATRICES + 5 UNMAPPED RESEARCH RECORDS — 2026-12-10
 
 This section supersedes earlier Kementan counts below. Canonical source, table coverage, units and translation gates are in `docs/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` section 16.
