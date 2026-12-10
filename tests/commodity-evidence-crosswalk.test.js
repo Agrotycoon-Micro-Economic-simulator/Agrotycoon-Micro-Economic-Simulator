@@ -391,6 +391,7 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(maizeEvidence.marketStage,"producer");
   assert.equal(maizeEvidence.nationalReference,5909);
   assert.equal(maizeEvidence.exactRegionalObservationCount,33);
+  assert.equal(maizeEvidence.translationEligibility,"relative_regional_preview_only");
   assert.equal(maizeEvidence.missingRegions.length,4);
   assert.deepEqual(maizeEvidence.historicalYears,[2020,2021,2022,2023,2024]);
   const acehHistory=maizeEvidence.history.find(row=>row.region==="aceh");
@@ -400,6 +401,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   const preview=maize.translatedProducerGameBandPreview;
   assert.equal(preview.status,"translated_preview_pending_game_anchor_approval");
   assert.equal(preview.runtimePriceApplied,false);
+  assert.equal(preview.marketStage,"producer");
+  assert.equal(preview.gameAnchorMarketStageStatus,"legacy_base_price_market_stage_not_yet_verified");
   assert.equal(preview.regionalPrices.length,33);
   const aceh=preview.regionalPrices.find(row=>row.region==="aceh");
   assert.equal(aceh.researchPrice,4938);
