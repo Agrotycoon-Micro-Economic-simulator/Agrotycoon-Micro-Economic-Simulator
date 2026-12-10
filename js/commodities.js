@@ -210,6 +210,28 @@ function parseExactMassUnitKg(unit){
 }
 // Three distinct quantity layers: source statistic, producer transaction, and game inventory.
 // No physical conversion is enabled until a commodity-specific factor and test are verified.
+// Official agronomic output-unit evidence is separate from producer transaction units.
+// A kg/ha productivity statistic does not prove the market transaction unit or price denominator.
+const AGRONOMY_PRODUCTION_UNIT_REGISTRY=Object.freeze({
+ stroberi:Object.freeze({
+  measurementUnit:"kg/ha",
+  productForm:"buah stroberi segar",
+  evidenceType:"official_horticulture_productivity_statistic",
+  source:"Direktorat Jenderal Hortikultura, Buku ATAP Hortikultura 2023, Tabel 3.93 Produktivitas Stroberi 2019–2023",
+  period:"2019–2023",
+  url:"https://hortikultura.pertanian.go.id/wp-content/uploads/2024/04/buku_atap_2023.pdf",
+  status:"production_measurement_unit_verified_transaction_unit_unverified"
+ }),
+ kapas:Object.freeze({
+  measurementUnit:"kg/ha",
+  productForm:"serat kapas",
+  evidenceType:"official_estate_crop_productivity_statistic",
+  source:"Direktorat Jenderal Perkebunan, Statistik Unggulan 2020–2022, komoditas Kapas, tabel Produktivitas",
+  period:"2016–2022*",
+  url:"https://ditjenbun.pertanian.go.id/template/uploads/2022/08/STATISTIK-UNGGULAN-2020-2022.pdf",
+  status:"production_measurement_unit_verified_transaction_unit_unverified"
+ })
+});
 const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.map(c=>{
  const ref=MARKET_UNIT_REGISTRY[c.id]||null;
  return [c.id,Object.freeze({
@@ -279,7 +301,7 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
  if(pricePerTransactionUnit===null||pricePerTransactionUnit===undefined||pricePerTransactionUnit===""||!Number.isFinite(price)||price<0)return {ok:false,reason:"invalid_price",commodityId:String(commodityId)};
  return {ok:true,commodityId:String(commodityId),inputPrice:price,inputUnit:unit.transactionUnit,pricePerKg:price/unit.massKg,outputUnit:"Rp/kg",kgPerTransactionUnit:unit.massKg,productForm:unit.productForm,source:unit.source,period:unit.period,status:unit.status};
 }
-if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
+if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
