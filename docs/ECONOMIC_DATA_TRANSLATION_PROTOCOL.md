@@ -294,27 +294,30 @@ The existing crosswalk and translator now use the 2024 column of the Pusdatin Ke
 
 The runtime dataset `REAL_ECONOMIC_DATA.kementanProducerPrices2024` preserves five annual columns (2020–2024) for each extracted province and the national average. Current full provincial producer-price matrices:
 
-| Commodity | Table | 2024 national average (Rp/kg) | Non-null provinces | Missing cells |
-|---|---:|---:|---:|---:|
-| Jagung pipilan | 2.2 | 5,909 | 33/37 | 4 |
-| Bawang merah | 2.8 | 31,673 | 34/37 | 3 |
-| Bawang putih | 2.9 | 37,287 | 24/37 | 13 |
-| Bayam | 2.10 | 7,682 | 37/37 | 0 |
-| Cabai merah | 2.12 | 38,943 | 36/37 | 1 |
-| Cabai rawit | 2.13 | 45,698 | 37/37 | 0 |
-| Kacang panjang | 2.14 | 7,857 | 37/37 | 0 |
-| Kangkung | 2.15 | 6,578 | 36/37 | 1 |
-| Kentang | 2.16 | 16,790 | 31/37 | 6 |
-| Mentimun | 2.17 | 6,411 | 36/37 | 1 |
-| Kubis | 2.18 | 10,372 | 32/37 | 5 |
-| Terong panjang | 2.19 | 7,701 | 37/37 | 0 |
-| Tomat sayur | 2.20 | 11,955 | 37/37 | 0 |
-| Wortel | 2.21 | 13,071 | 27/37 | 10 |
-| Jeruk | 2.22 | 11,802 | 37/37 | 0 |
+| Commodity | Table | Unit | 2024 national average | Non-null provinces | Missing cells |
+|---|---:|---|---:|---:|---:|
+| Jagung pipilan | 2.2 | Rp/kg | 5,909 | 33/37 | 4 |
+| Bawang merah | 2.8 | Rp/kg | 31,673 | 34/37 | 3 |
+| Bawang putih | 2.9 | Rp/kg | 37,287 | 24/37 | 13 |
+| Bayam | 2.10 | Rp/kg | 7,682 | 37/37 | 0 |
+| Cabai merah | 2.12 | Rp/kg | 38,943 | 36/37 | 1 |
+| Cabai rawit | 2.13 | Rp/kg | 45,698 | 37/37 | 0 |
+| Kacang panjang | 2.14 | Rp/kg | 7,857 | 37/37 | 0 |
+| Kangkung | 2.15 | Rp/kg | 6,578 | 36/37 | 1 |
+| Kentang | 2.16 | Rp/kg | 16,790 | 31/37 | 6 |
+| Mentimun | 2.17 | Rp/kg | 6,411 | 36/37 | 1 |
+| Kubis | 2.18 | Rp/kg | 10,372 | 32/37 | 5 |
+| Terong panjang | 2.19 | Rp/kg | 7,701 | 37/37 | 0 |
+| Tomat sayur | 2.20 | Rp/kg | 11,955 | 37/37 | 0 |
+| Wortel | 2.21 | Rp/kg | 13,071 | 27/37 | 10 |
+| Jeruk | 2.22 | Rp/kg | 11,802 | 37/37 | 0 |
+| Pepaya | 2.24 | Rp/kg | 5,311 | 36/37 | 1 |
+| Semangka | 2.28 | Rp/kg | 8,309 | 22/37 | 15 |
+| Kelapa tua belum dikupas | 2.29 | Rp/butir | 3,422 | 36/37 | 1 |
 
-The table coverage is 37 provinces and excludes DKI Jakarta. The 15 matrices currently contain 511 non-null 2024 provincial observations; all 2020–2024 annual history is retained. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them. Table 2.19 is specifically long eggplant; it is stored for research but its translated preview is blocked because the runtime catalog ID is generic terong.
+The table coverage is 37 provinces and excludes DKI Jakarta. The 18 matrices currently contain 605 non-null 2024 provincial observations; all 2020–2024 annual history is retained. All unavailable cells remain null; no nearest-province or national imputation is applied to these matrices. The source uses Rp/kg and the producer stage. Product grade/moisture details remain attached as caveats where the publication does not specify them. Table 2.19 is specifically long eggplant; it is stored for research but its translated preview is blocked because the runtime catalog ID is generic terong.
 
-For 14 of the 15 commodities, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**. Terong panjang is retained as evidence but translation is blocked pending product-form alignment:
+For 15 of the 18 matrices, the existing `economic_price_translation.js` now generates a separate **producer-stage preview**. Three matrices remain translation-blocked for explicit reasons: terong panjang (product-form mismatch), semangka (source outlier review), and kelapa tua (protected owner es-kelapa benchmark):
 - provincial factor = province's 2024 annual producer price / national 2024 annual producer price;
 - translated provincial game preview = existing game `basePrice` × provincial factor;
 - translated game floor/ceiling = existing game anchor × observed minimum/maximum provincial factor;
@@ -323,4 +326,4 @@ For 14 of the 15 commodities, the existing `economic_price_translation.js` now g
 
 These producer-stage previews are distinct from Bapanas 2025 consumer-price observations. Where both exist (shallot, garlic, red chili, bird's-eye chili), they must not be collapsed into one price. For corn, the 2024 Kementan producer series and 2025 Bapanas JPK producer quote remain separate period/product-form observations; moisture comparability is not assumed.
 
-The 2024 matrices demonstrate real regional variation but do not identify the causal contribution of production, demand, quality, freight or market structure. The source PDF contains additional producer-price tables; the next expansion should extract other runtime-matching commodities from the same publication, preserving all nulls and product forms.
+The kelapa tua producer-price matrix is retained in Rp/butir as separate historical research only; it cannot recalibrate the permanent owner es-kelapa reference. The 2024 matrices demonstrate real regional variation but do not identify the causal contribution of production, demand, quality, freight or market structure. The source PDF contains additional producer-price tables; the next expansion should extract other runtime-matching commodities from the same publication, preserving all nulls and product forms.
