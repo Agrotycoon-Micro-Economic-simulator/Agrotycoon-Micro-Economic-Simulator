@@ -2671,3 +2671,11 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Data coverage must be reported per commodity as: verified empirical observations, derived normalization, independent game design parameters, regional calibration coverage, and unresolved gaps. Missing empirical coverage is **butuh riset lanjutan**, not a reason to fabricate a price.
 - Validation: no local test execution is available from the GitHub file connector. Trigger and inspect GitHub Actions for the latest test commits before marking the tests passed.
 - Commits: translation engine `30e2974e4debec02f73af2d7f6f66f45e8b4c9bf`; translation tests `a739b06fca96919e195e1d1085dbf1e7c49f2a74`; empirical isolation correction `8d281cfe18d43d203b2c6dc95699091b53f5dad6`; calibration regression update `77c1e758d5b2e6a3cac7c791240c999efb7f3147`.
+
+
+## Validation follow-up — price translation tests and CI
+
+- GitHub Actions run 886 for translation-test commit `a739b06fca96919e195e1d1085dbf1e7c49f2a74`: completed SUCCESS. Node regression suites, standalone tests, benchmark guards, browser smoke and E2E all completed successfully.
+- GitHub Actions run 888 for calibration-test commit `77c1e758d5b2e6a3cac7c791240c999efb7f3147`: completed SUCCESS. Node regression suites, standalone tests, benchmark guards, browser smoke and E2E all completed successfully.
+- These CI runs validate the commits named above and their code at those points. The later documentation-only commits do not alter runtime or tests.
+- Runtime translation integration and 60-commodity evidence crosswalk remain open; passing CI does not imply those unfinished tasks are complete.
