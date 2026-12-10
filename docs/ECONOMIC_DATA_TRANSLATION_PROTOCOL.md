@@ -212,3 +212,33 @@ These series are supply-side evidence, not daily available stock, daily harvest,
 The test suite now loads the existing `data.js`, `market_engine.js`, `market_chain.js`, `market_prices.js`, `market_reference.js`, translator and crosswalk in runtime order. It protects the owner es-kelapa constants (Rp13,000 whole coconut, Rp500 harvest labor per coconut, Rp5,000 per glass, four glasses per coconut, ice/syrup/cup/fridge references) and verifies that research translation previews do not apply to live market prices.
 
 **Owner-example arithmetic discrepancy:** 200 coconuts × Rp3,500 = Rp700,000 inventory is consistent. Rp500 per coconut × 200 = Rp100,000, while the separately stated owner example says Rp50,000 harvest labor. Both records are preserved; do not silently change either. The example's quantity/scope requires owner clarification before it is used as a calculated labor total.
+
+
+## 12. Historical BPS 2024 producer-price regional extremes added
+
+A further official source has been ingested into `REAL_ECONOMIC_DATA.bpsProducerPriceExtremes2024` and mapped through the existing crosswalk. BPS publication 06200.25011 (catalogue 7103012), released 22 April 2025, reports 2024 rural producer prices monthly by province for food crops, horticulture and smallholder estate crops. Coverage is 37 provinces, excluding DKI Jakarta.
+
+Official publication page:
+`https://www.bps.go.id/id/publication/2025/04/22/67c2e8e76bac46931c0a0f80/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html`
+
+The extracted BPS publication tables/highlights contain these published national annual averages and regional extremes (source unit normalized to Rp/kg where the publication uses Rp/100 kg):
+
+| Commodity | National average (Rp/kg) | Highest province (Rp/kg) | Lowest province (Rp/kg) |
+|---|---:|---:|---:|
+| Cassava | 4,825.51 | Papua Pegunungan 13,437.46 | Lampung 1,832.24 |
+| Loose maize | 5,909.36 | Maluku 9,433.49 | Lampung 3,694.49 |
+| Shallot | 31,673.45 | Papua Tengah 76,072.70 | Jawa Barat 18,571.43 |
+| Tomato | 11,954.63 | Papua Tengah 35,173.87 | Bali 5,753.63 |
+| Papaya | 5,310.75 | Papua Barat 11,657.69 | Bengkulu 2,192.08 |
+| Tangerine/siam orange | 11,802.01 | Papua Pegunungan 35,495.10 | Sulawesi Selatan 6,066.57 |
+| Rubber | 9,301.00 | Sulawesi Selatan 11,053.00 | Jawa Tengah 8,041.00 |
+| Oil palm | 2,104.81 | Sulawesi Tenggara 2,791.42 | Banten 1,339.69 |
+
+Important constraints:
+- Only the published high and low province observations are stored for these eight commodities; this is **not** a full 37-province matrix.
+- `Rp/100 kg` to `Rp/kg` uses a monetary unit scaling factor of 0.01; this is not a physical inventory conversion.
+- These are 2024 annual producer-price references, not consumer/retail prices and not current 2026 market quotes.
+- Product grade, moisture, exact form or market-stage equivalence is unresolved for several rows. Therefore `translationEligibility:false` remains explicit; do not use them to set game bands until the existing comparability and anchor gates are satisfied.
+- DKI is not part of this BPS rural producer-price survey. Do not infer a DKI price.
+- High/low regional variation is observed; its causal decomposition into local supply, demand, logistics, quality and market structure is not contained in these highlights.
+- These historical coconut-sector observations must never replace or reprice the protected owner es-kelapa benchmark. The owner reference remains the controlling game example for that chain.
