@@ -184,6 +184,7 @@
     const yearIndex=item.years.indexOf(2024);
     if(yearIndex<0)return null;
     const nationalReference=item.national[yearIndex];
+    const evidenceUnit=item.unit||dataset.unit;
     const history=[],records=[],missingRegions=[];
     dataset.provinces.forEach((province,index)=>{
       const values=item.values[index]||[];
@@ -192,14 +193,14 @@
       history.push(Object.freeze({region,provinceName:province,
         valuesByYear:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,values[i]===undefined?null:values[i]])))}));
       if(typeof value==="number"&&value>0){
-        records.push(Object.freeze({region,provinceName:province,value,unit:dataset.unit,
+        records.push(Object.freeze({region,provinceName:province,value,unit:evidenceUnit,
           period:"2024",marketStage:"producer",qualityStatus:"verified",
           evidenceStatus:"official_provincial_annual_average",
           nationalReference,regionalFactor:value/nationalReference,
           productForm:item.productForm,sourceTable:item.table}));
       }else missingRegions.push(region);
     });
-    return Object.freeze({commodityId,unit:dataset.unit,period:"2024",
+    return Object.freeze({commodityId,unit:evidenceUnit,period:"2024",
       historicalYears:Object.freeze(item.years.slice()),marketStage:"producer",
       productForm:item.productForm,nationalReference,
       nationalSeries:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,item.national[i]]))),
