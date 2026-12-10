@@ -107,3 +107,15 @@ test("batch validation rejects non-array input",()=>{
   assert.equal(result.ok,false);
   assert.ok(result.errors.some(error=>error.includes("records must be an array")));
 });
+
+test("machine-readable schema matches validator evidence and promotion enums",()=>{
+  const fs=require("node:fs");
+  const path=require("node:path");
+  const schema=JSON.parse(fs.readFileSync(path.join(__dirname,"../data/library_staging/record.schema.json"),"utf8"));
+  assert.equal(schema.$id,"urn:agrotycoon:library-staging-record:v1");
+  assert.deepEqual(schema.properties.evidence_class.enum.slice().sort(),require("../js/library_staging_validator.js").evidenceClasses.slice().sort());
+  assert.deepEqual(schema.properties.approval_status.enum.slice().sort(),require("../js/library_staging_validator.js").approvalStatuses.slice().sort());
+  assert.deepEqual(schema.properties.runtime_status.enum.slice().sort(),require("../js/library_staging_validator.js").runtimeStatuses.slice().sort());
+  assert.ok(schema.required.includes("value_raw"));
+  assert.equal(schema.allOf.length,4);
+});
