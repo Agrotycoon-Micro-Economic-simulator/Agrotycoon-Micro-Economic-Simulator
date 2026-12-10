@@ -1774,7 +1774,7 @@ window.REAL_ECONOMIC_DATA={
     translationStatus:"blocked_pending_source_value_anomaly_review_before_regional_translation"
    },
    pisang:{
-    table:"2.25",productForm:"pisang Ambon; runtime catalog form is generic pisang",
+    table:"2.25",productForm:"pisang Ambon; runtime catalog form is generic pisang",unit:"Rp/sisir",
     years:[2020,2021,2022,2023,2024],national:[8308,8224,8330,8584,10790],
     values:[
      [8311,8417,8498,8466,7870],[6127,6255,6445,6571,7221],[6996,6976,7105,7366,8615],
