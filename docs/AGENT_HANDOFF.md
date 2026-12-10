@@ -2619,3 +2619,14 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - NBM 2023 per-capita denominator is 284,438,782 empirical residents. Keep separate from Agrotycoon game scenario population 200,000,000.
 - Next: obtain BPS publication body/tables, extract exact page/row/unit/geography/coverage, map exact product forms, and cross-check NBM without double counting household consumption or feed/seed/industrial use.
 - No runtime or empirical price/yield/cost values changed; no gameplay system activated.
+
+
+## 2026-12-10 — Core design register created; accounting rebuild audit opened
+
+- Added `docs/CORE_DESIGN_REGISTER_POST_DATA.md` as the new consolidated post-data design register. It records the product pillars, Library-vs-GitHub authority, coconut-stall reference economics, company/household separation, 200m aggregate population, competitor patterns (Sim Companies, Capitalism Lab, Cities: Skylines II, OpenTTD, X4, GTA V) and Indonesian references (Kota Niaga, Nusantara: Governor Simulator, Indonesia Life Simulator, Ayo Jadi Bos).
+- The new register defines the deferred accounting architecture: accrual double-entry, immutable/idempotent journals, chart of accounts, inventory lots and costing, WIP, COGS, CAPEX/depreciation, trial balance, income statement, balance sheet, cash-flow statement, consolidation, tax, loans and disaster accounting. It is a specification/backlog, not a claim that these systems are already implemented.
+- Audit finding: existing `js/akuntansi.js` is a presentation/report script that infers some legacy transactions from categories/descriptions and contains explicit notes that COGS, depreciation and other commodity costs are incomplete. It includes hard-coded/estimated asset values (including inherited land value) and does not yet provide a full company-grade ledger/reporting engine. Do not label its current margin as net profit.
+- Existing `js/unit_economics.js` has useful validation/provenance and fixed/variable/CAPEX/logistics calculation foundations, but its quantity contract deliberately blocks unverified conversion from legacy market indices to physical units. Preserve this guard.
+- Existing `tests/accounting_ledger.test.js`, `tests/accounting-inventory.test.js`, and `tests/unit_economics.test.js` provide regression coverage. No tests were run in this connector-only documentation step. No runtime code, empirical observations, `main`, `peta.html`, or `js/map_engine.js` were changed.
+- Next implementation work: design a separate accounting domain core with balanced journal validation, chart of accounts, trial balance and statement reconciliation; then wire existing sales/purchase/production/inventory/asset/loan transactions into it incrementally with regression tests. Do not replace all of `js/akuntansi.js` in one unverified edit.
+- Current documentation commit: `d04a251e189811f22a5e6dcfa29a340552474a93`.
