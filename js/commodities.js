@@ -399,7 +399,7 @@ const PADDY_PROCESSING_CONVERSION_REGISTRY=Object.freeze({
 const PADDY_POSTHARVEST_ALLOCATION=Object.freeze({
  gkgForProcessingPct:93.18,gkgLossPct:4.92,gkgFeedPct:0.44,gkgIndustrialPct:0.56,gkgSeedPct:0.90,
  riceForFoodPct:96.67,riceLossPct:2.50,riceFeedPct:0.17,riceIndustrialPct:0.66,
- source:"BPS/NBM allocation reproduced in BPS Kabupaten Takalar, Luas Panen dan Produksi Beras 2022, Gambar 10; NBM 2016-2018",
+ source:"BPS/Bapanas Petunjuk Teknis Proyeksi Neraca Pangan 2025, Tabel 3.1 (NBM 2018-2020); cross-check: BPS Kabupaten Takalar 2022, Gambar 10",
 });
 function getPaddyProcessingConversion(provinceId){
  const id=String(provinceId||"").trim().toLowerCase();
