@@ -120,13 +120,14 @@ const AGRONOMY_PROFILES={
 };
 for(const c of COMMODITIES){
  const a=AGRONOMY_PROFILES[c.id];
- if(a){Object.assign(c,a);}
- else if(c.unitType==="pohon"){c.areaM2=36;c.plantsPerUnit=1;c.spacing="6 × 6 m (asumsi awal; sesuaikan spesies)";c.yieldUnit="hasil/pohon/siklus";}
- else if(c.unitType==="ternak"){c.areaM2=10;c.spacing="alokasi kandang 10 m²/ekor (asumsi awal)";c.yieldUnit="ekor/kelompok";}
- else if(c.unitType==="kolam"){c.areaM2=20;c.spacing="20 m²/kolam";c.yieldUnit="ekor/kolam";}
- else if(c.unitType==="koloni"){c.areaM2=5;c.spacing="5 m²/koloni";c.yieldUnit="kg/koloni";}
- else if(c.unitType==="rak"){c.areaM2=2;c.spacing="2 m²/rak";c.yieldUnit="kg/rak";}
- else {c.areaM2=4;c.plantsPerUnit=10;c.spacing="modul lahan 4 m² (estimasi awal)";c.yieldUnit="unit hasil/modul";}
+ if(a){Object.assign(c,a);c.agronomyProfileKind="commodity_specific_model_profile";}
+ else if(c.unitType==="pohon"){c.areaM2=36;c.plantsPerUnit=1;c.spacing="6 × 6 m (asumsi awal; sesuaikan spesies)";c.yieldUnit="hasil/pohon/siklus";c.agronomyProfileKind="generic_fallback_assumption";}
+ else if(c.unitType==="ternak"){c.areaM2=10;c.spacing="alokasi kandang 10 m²/ekor (asumsi awal)";c.yieldUnit="ekor/kelompok";c.agronomyProfileKind="generic_fallback_assumption";}
+ else if(c.unitType==="kolam"){c.areaM2=20;c.spacing="20 m²/kolam";c.yieldUnit="ekor/kolam";c.agronomyProfileKind="generic_fallback_assumption";}
+ else if(c.unitType==="koloni"){c.areaM2=5;c.spacing="5 m²/koloni";c.yieldUnit="kg/koloni";c.agronomyProfileKind="generic_fallback_assumption";}
+ else if(c.unitType==="rak"){c.areaM2=2;c.spacing="2 m²/rak";c.yieldUnit="kg/rak";c.agronomyProfileKind="generic_fallback_assumption";}
+ else {c.areaM2=4;c.plantsPerUnit=10;c.spacing="modul lahan 4 m² (estimasi awal)";c.yieldUnit="unit hasil/modul";c.agronomyProfileKind="generic_fallback_assumption";}
+ c.agronomyEvidenceStatus="requires_commodity_specific_source_review";
 }
 if(COMMODITIES.length!==60)throw new Error("Katalog harus berisi tepat 60 komoditas; saat ini "+COMMODITIES.length);
 const COMMODITY_BY_ID=Object.fromEntries(COMMODITIES.map(c=>[c.id,c]));
@@ -273,6 +274,13 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
   quantityScaleStatus:"unconverted_legacy_simulation_index"
  })];
 })));
+function auditAgronomyProfileCoverage(){
+ const ids=COMMODITIES.map(c=>c.id);
+ const specificIds=COMMODITIES.filter(c=>c.agronomyProfileKind==="commodity_specific_model_profile").map(c=>c.id);
+ const fallbackIds=COMMODITIES.filter(c=>c.agronomyProfileKind==="generic_fallback_assumption").map(c=>c.id);
+ const invalidIds=COMMODITIES.filter(c=>!Number.isFinite(c.areaM2)||c.areaM2<=0||!Number.isFinite(c.yieldQty)||c.yieldQty<=0||!c.yieldUnit||!c.spacing).map(c=>c.id);
+ return {catalogCount:ids.length,classifiedCount:specificIds.length+fallbackIds.length,commoditySpecificModelProfileCount:specificIds.length,commoditySpecificModelProfileIds:specificIds,genericFallbackAssumptionCount:fallbackIds.length,genericFallbackAssumptionIds:fallbackIds,invalidAgronomyParameterCount:invalidIds.length,invalidAgronomyParameterIds:invalidIds,evidenceStatus:"requires_commodity_specific_source_review",productionValuesArePhysicalInventoryConversions:false};
+}
 function getQuantityContract(commodityId){return QUANTITY_CONTRACT_REGISTRY[String(commodityId)]||null;}
 function canConvertQuantity(commodityId){const c=getQuantityContract(commodityId);return !!(c&&c.conversionStatus==="verified"&&Number.isFinite(c.conversionFactor)&&c.conversionFactor>0&&c.physicalInventoryBaseUnit);}
 function auditQuantityContractCoverage(){
@@ -329,7 +337,7 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
  if(pricePerTransactionUnit===null||pricePerTransactionUnit===undefined||pricePerTransactionUnit===""||!Number.isFinite(price)||price<0)return {ok:false,reason:"invalid_price",commodityId:String(commodityId)};
  return {ok:true,commodityId:String(commodityId),inputPrice:price,inputUnit:unit.transactionUnit,pricePerKg:price/unit.massKg,outputUnit:"Rp/kg",kgPerTransactionUnit:unit.massKg,productForm:unit.productForm,source:unit.source,period:unit.period,status:unit.status};
 }
-if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,unitEvidenceReviewRegistry:UNIT_EVIDENCE_REVIEW_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
+if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,unitEvidenceReviewRegistry:UNIT_EVIDENCE_REVIEW_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,auditAgronomyProfileCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
