@@ -27,7 +27,7 @@
   // Explicit source-to-commodity map. Keys refer only to datasets already curated in REAL_ECONOMIC_DATA.
   // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
   const researchMap=Object.freeze({
-    kelapa:{keys:["coconutPrices","plantationProduction2024Partial"],types:["historical_price_series","regional_annual_production"],price:"historical_national_producer_consumer_series",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
+    kelapa:{keys:["coconutPrices","plantationProduction2024Partial","kementanProducerPrices2024"],types:["historical_price_series","regional_annual_production","full_provincial_producer_price_series_2020_2024"],price:"owner_benchmark_protected_historical_producer_series_separate",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
     jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_producer_price_series",stage:["producer"]},
     padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025"],types:["demand_balance","provincial_production"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
     bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
@@ -60,13 +60,13 @@
     karet:{keys:["plantationProduction2024Partial","bpsProducerPriceExtremes2024"],types:["regional_annual_production","historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
     kelapa_sawit:{keys:["plantationProduction2024Partial","bpsProducerPriceExtremes2024"],types:["regional_annual_production","historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
     pisang:{keys:[],types:[],price:"no_comparable_price_observation"},
-    pepaya:{keys:["bpsProducerPriceExtremes2024"],types:["historical_regional_price_extremes"],price:"historical_regional_producer_price_extremes_quality_gate",stage:["producer"]},
+    pepaya:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     mangga:{keys:[],types:[],price:"no_comparable_price_observation"},
     durian:{keys:[],types:[],price:"no_comparable_price_observation"},
     alpukat:{keys:[],types:[],price:"no_comparable_price_observation"},
     jeruk:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     nanas:{keys:[],types:[],price:"no_comparable_price_observation"},
-    semangka:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    semangka:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_producer_price_series_outlier_review_gate",stage:["producer"]},
     melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     stroberi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     vanili:{keys:[],types:[],price:"no_comparable_price_observation"},
