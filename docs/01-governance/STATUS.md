@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 0f96587c20441ad8fc9574ab8158d2aaedc7fba0
+baseline_head: f4a70c8b52908f329ebd5b6c9f57c60fccdacafa
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-6d4f4e5.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-6a8aa87.md
 ---
 
 # STATUS — current work snapshot
@@ -15,7 +15,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-6d4f4e5.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `0f96587c20441ad8fc9574ab8158d2aaedc7fba0`.
+- Live HEAD before this update: `f4a70c8b52908f329ebd5b6c9f57c60fccdacafa`.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through current HEAD (2026-12-10). History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 25% after the standalone double-entry government fiscal ledger and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
