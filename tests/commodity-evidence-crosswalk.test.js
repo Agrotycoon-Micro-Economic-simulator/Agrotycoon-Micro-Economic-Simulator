@@ -752,3 +752,38 @@ test("five additional primary-crop producer matrices map to existing runtime com
   assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,34);
   assert.equal(api.snapshot.kementanRegionalPriceObservationCount,1087);
 });
+
+test("BPS SEP UTP cost/yield benchmarks are exposed separately from game prices and unmatched forms",()=>{
+  const {api,realData,catalog}=loadRuntimeCrosswalk();
+  assert.equal(api.snapshot.utpCropBenchmarkRecordCount,8);
+  assert.equal(api.snapshot.utpCropBenchmarkMappedRecordCount,5);
+  assert.equal(api.snapshot.unmappedUtpCropRecordCount,3);
+  const mappedIds=["padi","jagung","bawang_merah","cabai_rawit","kelapa"];
+  for(const id of mappedIds){
+    const row=api.snapshot.rows.find(entry=>entry.commodityId===id);
+    assert.ok(row.utpCropBenchmarkEvidence,id+" UTP evidence must be exposed");
+    assert.ok(row.sourceKeys.includes("utpCropBenchmarks2024"));
+    assert.equal(row.sourceKeyIntegrity,true);
+    assert.equal(row.utpCropBenchmarkEvidence.period,"2024");
+    assert.equal(row.utpCropBenchmarkEvidence.unitType,"UTP");
+    assert.equal(row.utpCropBenchmarkEvidence.runtimePriceApplied,false);
+    assert.equal(row.utpCropBenchmarkEvidence.gamePriceTranslationAllowed,false);
+  }
+  const shallot=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah").utpCropBenchmarkEvidence;
+  assert.equal(shallot.table,"2.3");
+  assert.equal(shallot.productionCostRp,75286090);
+  assert.equal(shallot.producerPriceRpPerKg,20630);
+  assert.equal(shallot.productivity.equivalentKgPerHa,7300);
+  const rawit=api.snapshot.rows.find(row=>row.commodityId==="cabai_rawit").utpCropBenchmarkEvidence;
+  assert.equal(rawit.table,"2.7");
+  assert.equal(rawit.productionCostRp,34607540);
+  const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
+  assert.equal(coconut.protectedOwnerBenchmark,true);
+  assert.equal(coconut.ownerBenchmark.protectedFromResearchTranslation,true);
+  assert.equal(coconut.utpCropBenchmarkEvidence.denominator,"per 100 pohon; UTP panen sendiri");
+  const unmatched=api.snapshot.unmappedUtpCropRecords.map(row=>row.commodityId).sort();
+  assert.deepEqual(unmatched,["cabai_hijau","cabai_merah_besar","cabai_merah_keriting"]);
+  assert.ok(unmatched.every(id=>!catalog.some(item=>item.id===id)));
+  assert.ok(api.snapshot.unmappedUtpCropRecords.every(row=>row.runtimePriceApplied===false&&row.gamePriceTranslationAllowed===false));
+  assert.equal(realData.utpCropBenchmarks2024.records.cabai_merah_besar.producerPriceRpPerKg,27810);
+});
