@@ -20,10 +20,12 @@
 
   const EXTRA_ACCOUNTS=Object.freeze([
     {code:"1230",name:"Persediaan Cadangan Pangan Pemerintah",type:"asset",statement:"balance"},
-    {code:"1240",name:"Persediaan Barang Impor Pemerintah",type:"asset",statement:"balance"},\n    {code:"1510",name:"Aset Infrastruktur Publik",type:"asset",statement:"balance"},
+    {code:"1240",name:"Persediaan Barang Impor Pemerintah",type:"asset",statement:"balance"},
+    {code:"1510",name:"Aset Infrastruktur Publik",type:"asset",statement:"balance"},
     {code:"2300",name:"Utang Bunga Pemerintah",type:"liability",statement:"balance"},
     {code:"3300",name:"Dana Awal Pemerintah",type:"equity",statement:"balance"},
-    {code:"1110",name:"Piutang Pajak Pemerintah",type:"asset",statement:"balance"},\n    {code:"4020",name:"Penerimaan Pajak",type:"revenue",statement:"income"},
+    {code:"1110",name:"Piutang Pajak Pemerintah",type:"asset",statement:"balance"},
+    {code:"4020",name:"Penerimaan Pajak",type:"revenue",statement:"income"},
     {code:"4030",name:"Penerimaan Bea dan Tarif",type:"revenue",statement:"income"},
     {code:"4040",name:"Penerimaan Negara Bukan Pajak",type:"revenue",statement:"income"},
     {code:"4050",name:"Pengembalian Pajak",type:"revenue",contra:true,statement:"income"},
