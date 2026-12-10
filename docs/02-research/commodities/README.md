@@ -6,7 +6,8 @@ Canonical documents:
 - COMMODITY_60_BULK_AUDIT.md: evidence coverage audit.
 - COMMODITY_60_BULK_DATA_REGISTER.md: append-only extraction register.
 - 60_COMMODITY_RAW_RESEARCH_MASTER_MATRIX.md: all 60 owner rows, source map, current gaps, raw schema and Tier research gates.
-- LIBRARY_DOCX_SOURCE_AUDIT.md: audit of Library DOCX, evidence classification, actor separation and arithmetic exceptions.
+- LIBRARY_DOCX_SOURCE_AUDIT.md: audit of harga komoditi.docx and data game.docx, evidence classification and arithmetic exceptions.
+- LIBRARY_DATA_PETERNAKAN_PERTANIAN_PAGE_AUDIT.md: full 17-page audit of data peternakan dan pertanian.docx, with page-level claims, unit/actor/stage mismatches, arithmetic checks and runtime promotion gates.
 - REAL_COMMODITY_RESEARCH_PROGRAM.md: coordinated research program.
 - REAL_COMMODITY_TIER1_RESEARCH.md: Tier 1 evidence ledger.
 
