@@ -1480,6 +1480,47 @@ window.REAL_ECONOMIC_DATA={
     ],
     translationEligibility:false,
     translationStatus:"protected_owner_benchmark_research_only_never_reprice_es_kelapa"
+   },
+   kelapa_sawit:{
+    table:"2.30",productForm:"kelapa sawit; exact traded form (TBS or other) not explicit in table label",
+    years:[2020,2021,2022,2023,2024],national:[1170,1584,2089,2342,2105],
+    values:[
+     [1176,1714,2193,2409,2002],[1547,1847,2042,2281,2056],[1407,1866,2219,2147,2141],
+     [1501,1786,2000,2257,2256],[1277,1730,2444,2885,2478],[1137,2190,2511,2682,2104],
+     [1407,1743,2385,2826,2256],[1202,1740,2228,2340,2153],[1199,1937,2733,2892,2242],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[753,866,936,931,1340],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[1206,1698,2281,2583,2271],[1141,1819,2282,2468,1879],
+     [1282,1727,2190,2398,2002],[1494,1792,2025,2180,2360],[838,1409,2210,2450,2045],
+     [null,null,null,null,null],[705,1065,1274,1225,1898],[963,1264,2498,2783,2124],
+     [718,1061,2627,3494,2791],[null,null,null,null,null],[1296,1696,2292,2442,2198],
+     [null,null,null,null,null],[null,null,null,null,null],[984,1205,1274,1158,1859],
+     [null,null,null,null,null],[1339,1118,1222,null,1746],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null]
+    ],
+    translationEligibility:false,
+    translationStatus:"blocked_until_fresh_fruit_bunch_product_form_is_verified"
+   },
+   karet:{
+    table:"2.31",productForm:"karet getah tebal; grade/processing condition not fully mapped to runtime generic karet",
+    years:[2020,2021,2022,2023,2024],national:[6416,7725,7958,7400,9301],
+    values:[
+     [6907,7637,8026,7642,9806],[6381,7544,8061,7594,8802],[6965,9057,9310,8185,9230],
+     [6252,7845,8206,7509,9041],[7192,9142,9555,8701,10712],[7049,8998,8931,8171,10605],
+     [5356,7071,7068,6071,8138],[6267,8452,8606,7752,9043],[5464,6756,6567,5517,8189],
+     [6080,6844,7374,6504,9317],[5281,5354,5489,5358,8349],[null,null,5923,6563,8041],
+     [null,null,null,null,null],[6000,6000,6000,null,null],[6856,9004,9460,8762,9928],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [6899,8169,8314,6896,9169],[6377,7579,7863,7012,8915],[6913,8533,8705,7846,9879],
+     [6079,7098,7342,6455,9062],[6658,6980,8874,9759,9438],[null,null,null,null,null],
+     [null,null,null,null,null],[7541,7740,8212,8600,11053],[5800,8700,9225,7096,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],
+     [null,null,null,null,null]
+    ],
+    translationEligibility:false,
+    translationStatus:"blocked_until_getah_tebal_form_and_grade_match_runtime_karet"
    }
   },
   note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
