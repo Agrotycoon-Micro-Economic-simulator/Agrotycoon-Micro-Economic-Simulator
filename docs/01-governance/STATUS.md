@@ -1,49 +1,56 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 821fb782512ff9b17705953401324cf089504892
+baseline_head: f7188bce1eb5c6b7b8095e5ff6bd428bf8216676
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-983a751.md (older documentation commits pending reports)
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-f7188bc.md
 ---
 
 # STATUS — current work snapshot
 
-**Mandatory reading order:** first read [AGENT_HANDOFF](AGENT_HANDOFF.md) in full; then this STATUS; then [DECISIONS](DECISIONS.md); then [TODO](TODO.md); then the relevant domain README and linked contracts/evidence. Verify live branch HEAD before every write.
+**Mandatory reading order:** first read `AGENT_HANDOFF.md` in full; then this STATUS; then `DECISIONS.md`; then `TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
 ## Repository state
-- Branch: `feat/production-tier-taxonomy`.
-- Live HEAD entering this STATUS update: `821fb782512ff9b17705953401324cf089504892`.
-- Central task register: `docs/01-governance/TODO.md`; task percentages and revision history are maintained there, not copied into commit reports.
-- Reporting policy: concise commit delta reports; task details and evidence remain in TODO/domain documents.
-- HEAD entering this STATUS update: `29914e8a822695596c9e101cffdb8d2b7e0f6a11`.
-- Mandatory first-read handoff and README order are established.
-- The 60-owner-row raw research matrix, existing crosswalk and real-company accounting contract remain research/contract assets; none proves 60/60 runtime readiness.
-- Library DOCX audits:
-  - `harga komoditi.docx` and `data game.docx`: initial semantic/arithmetic audit recorded in `LIBRARY_DOCX_SOURCE_AUDIT.md`.
-  - `data peternakan dan pertanian.docx`: all 17 pages read and audited in `LIBRARY_DATA_PETERNAKAN_PERTANIAN_PAGE_AUDIT.md`; 20 commodity/product groups indexed with page-level evidence gaps and arithmetic/definition checks.
-- The 17-page audit is an evidence-quality gate, not data import. All figures remain unverified secondary/scenario assumptions until primary source locator, period, geography, stage, unit, denominator and method are reconciled.
-- Raw Library sources remain intact. No numbers from this audit were promoted to runtime. Coconut owner benchmark remains untouched.
+- Active branch: `feat/production-tier-taxonomy`.
+- Live HEAD at this audit: `f7188bce1eb5c6b7b8095e5ff6bd428bf8216676`.
+- Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through current HEAD (2026-12-10). History was fetched in 24 pages (23 × 100 + 24).
+- The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
+- Canonical task register: `docs/01-governance/TODO.md`. It now includes AT-001–AT-026, progress, evidence, completion criteria, blockers and scope-change log.
+- Handoff remains first-read instruction. It is not a substitute for domain documents.
+
+## Major workstreams discovered in commit history
+- 60-item commodity catalogue, production-tier taxonomy, physical data, storage/spoilage, harvest and processing.
+- Official research intake: BPS, Kementan, Bapanas, Ditjen PKH, ESDM and company reports; source provenance, unit/form/stage separation and reconciliation.
+- Evidence crosswalk and research-to-game price translation; regional price corridors and market clearing.
+- National population (200m aggregate), administrative hierarchy/locality consumption, regional production/supply/demand and disaster shocks.
+- NPC representative agents, persistent orders, local order-book matching, player reservations, FIFO settlement and transaction-to-price flow.
+- Government reserves, imports, emergency override, logistics/freight/toll and regional distribution.
+- Player/company accounting, inventory/COGS/WIP, payroll, loans, cashflow, unit economics and coconut owner benchmark.
+- UI/onboarding/progression/staff/land/market/accounting views; monetization/competitor research; localization and release readiness.
+- Governance, handoff, status, source audit, link repair and commit-report trail.
 
 ## CI and tests
-- Last known CI success: run `48553416917` on `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
-- That historical run does **not** validate later commits.
-- No tests or CI were run for documentation-only commits `d519b9a`, `3d8b555`, `9270844`, `69126f8`, `29914e8`, `1330d39`, `71c845a`, `63066b7`, `983a751`, and the subsequent report/documentation commits; historical CI remains non-applicable to these SHAs.
-- Runtime code/data were unchanged by these documentation/research-audit commits.
+- Last CI success known to this audit is run `48553416917` on historical commit `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
+- This does not validate current HEAD or later code/data/documentation.
+- Exact-HEAD test/CI status: **not run in this audit**. See AT-010.
+- Previous historical green CI runs remain evidence only for their exact test SHAs; do not transfer their pass status to later commits.
 
-## Translation map
-- `02-research/commodities/` → `03-economic-translation/` for process-node evidence, HPP, comparable observed ranges and regional drivers.
-- `02-research/official-statistics/` → `03-economic-translation/` for production, supply and producer-price evidence.
-- `03-economic-translation/` → approved parameters in existing engine modules.
-- `04-economic-models/` → existing accounting, unit economics and national/regional simulation modules.
+## Active priority
+1. AT-010: run relevant tests/CI on current exact HEAD and resolve first failure before changing progress claims.
+2. AT-005: audit real runtime call paths for all economic data and systems.
+3. AT-002/AT-003: continue primary source locator, extraction and reconciliation; preserve raw evidence and NULL.
+4. AT-004/AT-006: finish approved research-to-game translation and Tier 1–4 economics, no synthetic inputs.
+5. AT-007/AT-014–AT-022: close national/regional, NPC, government, market, logistics, accounting and persistence gates.
+6. AT-009/AT-026: full Markdown link audit and governance consistency.
 
 ## Binding gates
-Research ≠ game parameters ≠ runtime. Preserve all raw evidence. NULL means missing, not zero. No unapproved proxy, imputation, interpolation, estimate, fallback or synthetic production value. Coconut owner benchmark is immutable. No claim of 60/60 economic completeness or runtime integration without code/test proof.
-
-## Active work queue
-See `docs/01-governance/TODO.md` for the authoritative task register, percentages, completion criteria, dependencies, and revision logs. Current priority sequence: AT-002 primary-source locators; AT-003 official evidence extraction; AT-004 evidence-to-game crosswalk; AT-005 runtime call-path audit; AT-006 Tier 1–4 unit economics; AT-007 national/regional market; AT-008 accounting; AT-009 link audit; AT-010 exact-SHA CI.
+Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. D-009 requires owner approval before operational fallback/proxy/imputation/interpolation/estimate/synthetic values. Es-kelapa benchmark is immutable under D-001. `peta.html` and `js/map_engine.js` are out of active scope. Do not claim 60/60 complete economic models or runtime approval without code/test proof.
 
 ## Reporting
-Every commit has a concise dedicated report in `01-governance/commit-reports/`. Reports record full SHA/parent, file scope, task progress delta, actual tests, exact-SHA CI state, blockers, and next task IDs. `TODO.md` is the single source for task details and revision logs. If SHA is known only after creation, the immediately following commit reports it. Do not leave an unreported commit at session handoff.
+- TODO is the only progress register.
+- Each commit report is concise: full SHA/parent, scope, task delta, tests, exact-SHA CI, blocker and next task IDs.
+- If SHA is only known after commit creation, the next commit adds its report.
+- Every revision to a completed task adds a permanent revision log in TODO.

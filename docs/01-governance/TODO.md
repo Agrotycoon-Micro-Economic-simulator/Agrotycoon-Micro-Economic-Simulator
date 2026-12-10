@@ -1,48 +1,68 @@
 # TODO & TASK PROGRESS — Agrotycoon
 
-> **Sumber tunggal status tugas.** Agent wajib membaca dokumen ini setelah `AGENT_HANDOFF.md`, `STATUS.md`, dan `DECISIONS.md`. Jangan membuat daftar TODO paralel di laporan commit atau handoff.
+> **Sumber tunggal daftar pekerjaan dan progres.** Baseline audit: 2026-12-10, branch `feat/production-tier-taxonomy`, HEAD saat audit `f7188bce1eb5c6b7b8095e5ff6bd428bf8216676`. Register ini direkonstruksi dari 2.324 commit pada riwayat branch aktif (24 halaman API; 2026-10-15 s.d. 2026-12-10), handoff, STATUS, keputusan, dokumen domain, serta artefak kode/test yang terdaftar. Persentase adalah estimasi cakupan pekerjaan yang terbukti pada baseline dokumenter, bukan hasil menjalankan ulang seluruh tes pada HEAD ini.
 
-## Aturan pencatatan
+## Aturan register
 
-- Gunakan ID tugas permanen `AT-###`; ID tidak boleh dipakai ulang atau dihapus. Tugas baru ditambahkan di bagian akhir dengan ID berikutnya.
-- Persentase hanya menunjukkan bagian pekerjaan yang sudah selesai dan dibuktikan. Gunakan 0%, 25%, 50%, 75%, atau 100% agar konsisten; angka antara boleh dipakai bila ada ukuran yang jelas.
-- Setiap tugas wajib memiliki: tujuan/ruang lingkup, progres, status, kriteria selesai, bukti/artefak, dan dependensi atau blocker.
-- **100% berarti kriteria tugas tersebut telah terpenuhi dan diverifikasi**, bukan berarti seluruh domain/proyek selesai. Tugas 100% dapat dilewati dalam pekerjaan rutin.
-- Audit ulang tugas 100% hanya jika ada perubahan dependensi/kode/data/keputusan, temuan baru, test/CI gagal, indikasi regresi, atau permintaan owner. Audit ulang tidak otomatis menurunkan progres; bila ditemukan cacat, buka log revisi dan hitung ulang status sesuai dampak.
-- Setiap perbaikan pada tugas selesai wajib dicatat pada **Log revisi** tugas: tanggal, alasan pemicu, perubahan, bukti/test, commit, dampak progres/status. Jangan menimpa atau menghapus riwayat.
-- Bila ruang lingkup tugas berubah, pertahankan ID dan catat perubahan ruang lingkup di log; pecah menjadi sub-tugas baru hanya bila unit kerja memang independen.
-- Laporan commit tidak mengulang uraian tugas. Cukup tulis delta, misalnya `AT-003: 20% → 50%`, hasil yang ditambahkan, test/CI, blocker, dan ID log revisi bila ada.
-- Bila commit menyentuh beberapa tugas, cantumkan semua ID dan delta. Jika tidak ada perubahan progres, tulis `progress unchanged` dan alasan singkat.
-- Status yang diperbolehkan: `todo`, `in_progress`, `blocked`, `done`, `reopened`.
-- Tidak boleh memberi 100% jika integrasi runtime, cakupan, atau pengujian yang menjadi kriteria tugas belum dibuktikan. `not run` bukan `pass`.
-- Tugas baru yang muncul selama pekerjaan langsung ditambahkan di sini sebelum atau bersamaan dengan implementasi pertamanya.
+- ID `AT-###` permanen; jangan hapus, daur ulang, atau mengubah identitas tugas. Tambahkan tugas baru di akhir.
+- Persentase harus didasarkan pada artefak, coverage, dan acceptance criteria. Gunakan 0/25/50/75/100 bila tidak ada ukuran kuantitatif yang lebih baik. Jangan menganggap commit berjudul `feat`, dokumen, atau test yang pernah hijau sebagai bukti bahwa kondisi HEAD sekarang lulus.
+- `100%` hanya berarti ruang lingkup tugas spesifik telah selesai dan diverifikasi. Satu tugas selesai tidak berarti seluruh domain selesai.
+- Status: `todo`, `in_progress`, `blocked`, `done`, `reopened`, `deferred`, `superseded`.
+- TODO ini satu-satunya daftar progres. Commit report hanya delta progres, bukti singkat, test/CI, blocker, dan log revisi ID.
+- Bila tugas lama diganti/dipecah/dihentikan, jangan hapus. Ubah status menjadi `superseded` atau `deferred`, tautkan pengganti, dan tulis alasan/tanggal/commit pada **Log perubahan ruang lingkup**.
+- Tugas 100% boleh dilewati dalam pekerjaan rutin. Audit ulang hanya karena perubahan dependency/kode/data/keputusan, temuan baru, test/CI gagal, regresi, atau permintaan owner. Perbaikan tugas selesai wajib menambah log revisi: pemicu, perubahan, bukti/test, commit, dan dampak progres.
+- Setiap angka riset tetap dipisahkan dari parameter game. NULL bukan nol. D-009 mensyaratkan izin owner sebelum fallback, proxy, imputasi, interpolasi, estimasi, atau angka sintetis operasional.
+- Persentase di bawah tidak boleh dinaikkan hanya karena ada file atau commit. Bila ada konflik antara register lama, handoff, dan artefak terkini, tandai gap dan audit sebelum klaim selesai.
 
-## Active task register
+## Active task register — baseline rekonstruksi
 
-| ID | Tugas | Progres | Status | Kriteria 100% / bukti utama | Dependensi / blocker |
+| ID | Pekerjaan / cakupan | Progres | Status | Bukti yang sudah ada | Kriteria 100% / sisa utama |
 |---|---|---:|---|---|---|
-| AT-001 | Audit semantik dan aritmetika tiga dokumen Library komoditas/peternakan yang sudah diidentifikasi | 100% | done | Audit awal `LIBRARY_DOCX_SOURCE_AUDIT.md` dan audit 17 halaman `LIBRARY_DATA_PETERNAKAN_PERTANIAN_PAGE_AUDIT.md` tersedia; hasilnya tetap berstatus audit bukti, bukan impor runtime | Audit primer dan verifikasi angka adalah tugas terpisah |
-| AT-002 | Lengkapi locator sumber primer untuk 20 kelompok komoditas/produk dari audit `data peternakan dan pertanian.docx` | 0% | todo | Setiap angka yang hendak dipakai memiliki sumber primer, halaman/tabel/seri, periode, geografi, bentuk produk, satuan, denominator, dan status verifikasi; gap tetap ditandai bila sumber tidak tersedia | AT-001 |
-| AT-003 | Ekstraksi dan rekonsiliasi riset resmi komoditas (BPS/Kementan/Bapanas dan sumber sektoral) | 0% | todo | Register bukti memiliki provenance dan definisi sebanding; konflik dan data NULL tercatat tanpa imputasi | AT-002; keputusan D-009 |
-| AT-004 | Lengkapi mesin/crosswalk bukti-ke-parameter game secara terpisah dari riset mentah | 0% | todo | Crosswalk memiliki pemetaan eksplisit evidence → transformasi yang disetujui → parameter game, tanpa menyalin harga riset langsung; seluruh input dan status missing terlacak | Kontrak translasi dan keputusan owner; periksa D-009 |
-| AT-005 | Audit jalur runtime dan integrasi crosswalk, harga, produksi Tier 1–4, inventori, dan akuntansi | 0% | todo | Call path aktual terdokumentasi; modul existing digunakan; tidak ada engine tandingan; integrasi dibuktikan melalui test | AT-004; inspeksi kode dan kontrak |
-| AT-006 | Lengkapi unit economics dan rantai proses Tier 1–4 untuk 60 komoditas | 0% | todo | Coverage per komoditas dan per proses terbukti: unit, HPP, tenaga kerja, kapasitas, waktu, modal, stok, susut, hasil samping, mass balance, margin, aktor, dan test; tidak mengarang nilai kosong | AT-002–AT-005; approval untuk asumsi |
-| AT-007 | Validasi pasar regional/nasional, supply-demand, konsumsi, logistik, kapasitas, dan intervensi pemerintah | 0% | todo | Model dan data terintegrasi pada runtime dengan test skenario wilayah/krisis; stok, impor, distribusi, dan harga konsisten | AT-003–AT-006 |
-| AT-008 | Validasi akuntansi perusahaan dan rumah tangga end-to-end | 0% | todo | Ledger double-entry, inventory/COGS/WIP, transaksi, payroll, pajak, depresiasi, cash flow, dan pemisahan dana lolos test integrasi | AT-005–AT-007 |
-| AT-009 | Audit seluruh tautan Markdown repository | 0% | todo | Seluruh tautan internal yang relevan diperiksa terhadap path/anchor aktual; broken links diperbaiki atau dicatat; cakupan audit terdokumentasi | Tidak ada |
-| AT-010 | Verifikasi CI dan regresi pada HEAD branch terkini | 0% | todo | Test suite relevan dan CI berjalan pada SHA tepat yang dilaporkan; hasil dan kegagalan pertama tercatat | Perubahan kode/test terkait |
+| AT-001 | Audit semantik, aritmetika, dan kualitas tiga DOCX Library komoditas/peternakan | 100% | done | `LIBRARY_DOCX_SOURCE_AUDIT.md`; audit 17 halaman `LIBRARY_DATA_PETERNAKAN_PERTANIAN_PAGE_AUDIT.md`; 20 kelompok produk diperiksa | Selesai sebagai audit intake. Tidak berarti seluruh angka sumber primer telah diverifikasi atau masuk runtime. Audit ulang hanya bila DOCX berubah/temuan baru. |
+| AT-002 | Locator sumber primer untuk 60 komoditas dan seluruh 20 kelompok dari DOCX | 45% | in_progress | Master matrix 60 baris; BPS/Kementan/Bapanas/ESDM source families; register Kementan; crosswalk historis menyebut 27 owner rows dengan seri harga produsen | Locator spesifik per observasi/angka: penerbit, tabel/halaman/URL, periode, wilayah, produk/grade, stage, unit, denominator; cakupan 60 row dilaporkan kuantitatif. Banyak sumber masih hanya family/locator, bukan ekstraksi. |
+| AT-003 | Ekstraksi, verifikasi primer, dan rekonsiliasi statistik resmi | 40% | in_progress | Data historis BPS/Kementan/Bapanas, seri produksi provinsi, harga produsen, data biaya dan populasi sudah tercatat; beberapa test menjaga provenance/NULL | Ekstraksi lengkap yang relevan untuk semua 60 item; cek PDF/tabel asli, aritmetika, revisi, perbedaan definisi, stage, unit dan denominator. Jangan menganggap seluruh data terdaftar sudah lolos source QA. |
+| AT-004 | Translasi riset menjadi parameter ekonomi game yang disetujui | 35% | in_progress | `commodity_evidence_crosswalk.js`, `economic_price_translation.js`, test terkait, preview rentang dan pemisahan research/game fields | Setiap parameter game memiliki anchor, formula, approval, lineage, floor/ceiling dan test; preview bukan runtime approval. Tidak boleh copy harga riset atau fallback tanpa izin. |
+| AT-005 | Audit integrasi runtime end-to-end dan pemanggil aktual | 55% | in_progress | Audit/guard runtime untuk sejumlah dataset, storage, market, NPC, population, accounting; sejumlah modul dan tes telah dibuat | Petakan semua jalur data→engine→game state→UI/transaksi/save; verifikasi tidak ada engine tandingan, dead code, jalur tidak terhubung, atau status yang hanya dokumenter. |
+| AT-006 | Model ekonomi lengkap Tier 1–4 untuk 60 komoditas | 15% | in_progress | Katalog 60 item, tier taxonomy, chain metadata, unit economics calculator, storage/physical catalog coverage | 60/60 model terukur dengan proses nyata, bentuk produk, unit, yield, input, HPP, tenaga kerja, waktu, kapasitas, modal, susut, byproduct, mass balance, margin, aktor dan test. Dokumen sendiri menyatakan 0/60 complete validated models pada checkpoint sumber. |
+| AT-007 | Ekonomi negara, provinsi, kabupaten/kota, kecamatan, desa/kelurahan; supply-demand-populasi | 75% | in_progress | Model populasi agregat 200m, master administrasi, konsumsi Bapanas, produksi BPS, demand locality, regional price/stock, skenario shock dan sejumlah tes | Tutup gap non-household, wilayah/komoditas yang belum terpetakan, pembuktian stock-flow dan supply-demand lintas seluruh area, konsistensi migrasi save dan performance. |
+| AT-008 | Akuntansi perusahaan dan rumah tangga end-to-end | 50% | in_progress | `accounting_core.js`, inventory/ledger/payroll/household tests, unit economics calculator; beberapa perbaikan pengakuan persediaan, HPP dan biaya rumah tangga | Double-entry penuh untuk seluruh event; aset/WIP/COGS, pajak, payroll, capex/depresiasi, utang, cashflow, laporan bulanan, pemisahan entitas usaha/pribadi; semua transaksi nyata dan migrasi save lolos integrasi. Kontrak real-company accounting masih menyatakan bukan runtime implementation. |
+| AT-009 | Audit seluruh tautan Markdown internal repository | 0% | todo | Perbaikan link dan navigasi pernah dilakukan pada sejumlah dokumen | Crawl seluruh Markdown/anchor/path pada seluruh repository; laporan cakupan dan semua broken link diperbaiki atau diberi alasan. Perbaikan parsial sebelumnya bukan audit menyeluruh. |
+| AT-010 | Regresi dan CI pada SHA branch terkini | 0% | todo | Banyak workflow/test historis berhasil pada SHA tertentu; STATUS mencatat CI lama | Jalankan suite relevan dan CI pada SHA persis; rekam run URL, commit test SHA, first failure, retry/fix dan hasil. CI historis tidak berlaku otomatis untuk HEAD `f7188bc`. |
+| AT-011 | Katalog komoditas 60 item, ID, bentuk, unit, dan metadata fisik | 85% | in_progress | Katalog 60 item, storage profiles all-60, tests coverage dan referensi fisik | Audit setiap atribut aktual terhadap bentuk produk/unit; semua missing/unknown eksplisit; bukti runtime call path dan regression pada HEAD. |
+| AT-012 | Penyimpanan, umur simpan, kualitas, FIFO, lingkungan dan write-off | 90% | in_progress | `commodity_storage.js`, profil 60 item, suhu/kelembapan, opened coconut/WIP, FIFO dan test; no generic daily expiry | Audit kondisi lintas semua komoditas, lifecycle save/load, transaksi/write-off/ledger, seluruh jalur WIP dan regression terbaru. 90% bukan klaim final HEAD pass. |
+| AT-013 | Panen, transformasi, proses Tier, hasil samping dan mass balance | 55% | in_progress | Harvest quantity, transformation, tier-chain, processing runtime modules/tests | Semua proses per item dan node proses punya input/output/yield/susut/byproduct/capacity/labor/cost; mass balance dan inventory/accounting sinkron. |
+| AT-014 | Harga dinamis, price corridor, regional quote, dan pembentukan harga | 80% | in_progress | Price calibration, differentiated bands, market reference, regional quote guards, national emergency override; tests | Audit sumber anchor dan seluruh komoditas/wilayah; pastikan order execution/stock/demand memengaruhi harga secara benar; no unauthorized fallback; verifikasi exact SHA. |
+| AT-015 | Pasar lokal, order book, transaksi pemain/NPC, FIFO settlement | 85% | in_progress | Persistent player orders/reservations, expiry, price-time priority matching, daily NPC order settlement, inventory/ledger settlement dan regression | Uji end-to-end semua sisi order, partial fills, cancellation/expiry, idempotence, save/load, race/stock reservation, accounting dan price-flow pada HEAD. |
+| AT-016 | Perilaku NPC aktif dan ekonomi latar statistik | 70% | in_progress | Population aggregate, bounded active agent model, daily representative agent decisions, NPC order proposals dan tests | Profiling target 100–500 active, ≤20 visible/viewport, statistik 200m tanpa object per capita; perilaku multi-sektor dan persistensi deterministik. |
+| AT-017 | Kebijakan pemerintah, cadangan, impor, bencana/perang dan stabilisasi pasar | 70% | in_progress | Government reserve accumulation/release, monthly import caps, disaster/war events, price-band override gate dan tests | Stock policy lengkap, procurement/intervention timing/volume, regional allocation, fiscal/accounting, national balance, scenario tests dan source/approval gates. |
+| AT-018 | Logistik, distribusi antardaerah, biaya angkut dan kapasitas transport | 45% | in_progress | `logistics_cost_engine.js`, route/freight/toll/fuel references dan tests/contract parsial | Seluruh tarif tol diminta owner dengan data aktual; biaya kendaraan, rute, jarak, kapasitas, waktu, susut, bottleneck dan regional price pass-through harus bersumber dan terintegrasi. Jangan isi tarif kosong dengan tebakan. |
+| AT-019 | Akuntansi HPP, inventori, transaksi, payroll, pinjaman dan kas pemain | 55% | in_progress | Berbagai accounting core/inventory/ledger/payroll/loan/household test; coconut sale/purchase boundary fixes | Rekonsiliasi seluruh transaksi player & perusahaan, opening/closing balance, loan IDs, expense recognition, inventory capitalization, HPP, payroll, tax, interest, monthly close dan migration. |
+| AT-020 | Unit economics dan profitabilitas tiap jenis usaha/rantai | 35% | in_progress | `unit_economics.js`, provenance validation, stand/upstream/chain views, coconut scenario benchmark | Semua usaha punya skenario input lengkap, provenance, HPP, contribution, break-even, cash/accounting profit dan validasi source. Es kelapa owner benchmark D-001 tidak boleh diubah. |
+| AT-021 | Kualitas sumber harga, produksi, konsumsi, populasi dan integritas NULL | 65% | in_progress | Crosswalk typed evidence, BPS/Kementan/Bapanas registers, provenance/null guards, source vintage and unit tests | Satu registry evidence lintas dataset dengan audit missingness, duplicate/version, units, geography, product form, date, source quality dan approved use. |
+| AT-022 | Save/load, migrasi, idempotensi dan backward compatibility | 75% | in_progress | Berbagai save migration, daily persistence, order persistence, legacy inventory preservation dan tests | Audit semua schema migrations dan state transitions lintas economy/market/storage/accounting; prove no duplication/loss after repeated load/tick. |
+| AT-023 | UI gameplay, onboarding, progression, staff, land, warung, dashboard dan laporan | 45% | deferred | MVP awal, onboarding, level/XP, achievement, shop/market/accounting pages, staff/land/warehouse UI ada dalam commit history | Gameplay/UI baru ditahan sampai fondasi ekonomi matang sesuai arahan owner. Sebelum melanjutkan, audit UI yang sudah ada terhadap engine; jangan redesign tanpa persetujuan. |
+| AT-024 | Riset pasar, kompetitor, monetisasi, IAP, iklan opsional, subscription dan Play Store readiness | 15% | todo | Dokumen R&D/competitor/monetization dan arahan owner terkait target komersial; belum ada bukti release-ready pipeline | Riset pasar terkini yang terverifikasi, model revenue/retention, kebijakan platform, payment verification, pricing, analytics/privacy, localization dan release checklist. Jangan implementasi monetisasi sebelum ekonomi/core dan approval. |
+| AT-025 | Bahasa, lokalisasi dan kesiapan distribusi internasional | 0% | todo | Kebutuhan multi-bahasa termasuk Mandarin tercatat dalam arahan owner; tidak ada bukti coverage runtime penuh | Inventory semua string, i18n architecture, translation QA, locale/currency/date/number handling, store assets dan test tiap bahasa. |
+| AT-026 | Tata kelola dokumen, handoff, TODO, commit report dan jejak keputusan | 60% | in_progress | Handoff mandatory first-read, STATUS/DECISIONS/TODO, commit reports, archive legacy | Hilangkan inkonsistensi path/HEAD/status; seluruh task historis dipetakan; setiap commit punya delta report; seluruh sesi tidak meninggalkan commit tanpa laporan. |
+
+## Riwayat perubahan ruang lingkup
+
+| Tanggal | ID terdampak | Perubahan | Alasan / dampak |
+|---|---|---|---|
+| 2026-12-10 | AT-001–AT-010 | Register awal 10 pekerjaan yang masih kasar diganti baseline rekonstruksi berbasis riwayat commit dan artefak; ID lama dipertahankan | Angka 0% pada hampir semua task lama mengabaikan implementasi dan riset historis. Tugas lintas domain dipecah menjadi AT-011–AT-026 agar progres tidak menutupi sub-sistem. Persentase awal diperbarui sebagai estimasi evidence-based; perlu audit teknis untuk mengunci angka. |
+| 2026-12-10 | AT-023–AT-025 | Gameplay/UI dipisahkan dari fondasi ekonomi; monetisasi dan lokalisasi dicatat sebagai stream tersendiri | Arahan owner: matangkan ekonomi dahulu, gameplay kemudian. Arahan rilis Play Store/multi-bahasa tetap tercatat tetapi tidak boleh menggeser prioritas inti. |
 
 ## Log revisi tugas selesai
 
-Belum ada revisi setelah register ini dibuat. Tambahkan entri baru di bawah tugas terkait bila AT-001 atau tugas lain yang sudah `done` perlu diperbaiki/audit ulang.
+Belum ada revisi pasca-100% dalam baseline ini. Jika AT-001 diaudit ulang, catat pemicu dan temuan baru tanpa menghapus audit terdahulu.
 
-## Template penambahan tugas
+## Pekerjaan yang digantikan / tidak boleh dianggap aktif otomatis
 
-Tambahkan baris baru dengan ID berikutnya dan lengkapi:
-- Tujuan/ruang lingkup:
-- Progres awal: 0%
-- Status: todo
-- Kriteria 100%:
-- Bukti/artefak:
-- Dependensi/blocker:
-- Riwayat perubahan ruang lingkup/log revisi:
+- Dokumen handoff append-only lama, checkpoint 100-commit/500-commit/1.000-commit, dan status harian historis adalah jejak audit, bukan daftar pekerjaan aktif baru. Gunakan sebagai sumber bukti dan alasan perubahan, bukan TODO paralel.
+- Peta prototipe `peta.html` dan `js/map_engine.js` dikecualikan dari scope aktif sesuai arahan owner; jangan mengubahnya.
+- Implementasi UI/gameplay baru ditunda sampai ekonomi matang (AT-023 deferred); UI yang sudah ada tetap perlu audit integrasi.
+- Dataset riset yang belum lolos gate tidak dihapus atau dianggap tidak relevan; tetap research-only dan tidak boleh dipromosikan ke runtime tanpa syarat.
+
+## Aturan penambahan tugas
+
+Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, status, acceptance criteria, artefak/bukti, dependensi, serta log perubahan ruang lingkup. Satu task harus cukup terukur untuk dilaporkan dengan delta progres di commit report.
