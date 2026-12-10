@@ -33,6 +33,15 @@
       seen.add(item.id);
       const evidence=evidenceByCommodity[item.id]||defaultEvidence;
       const anchor=Number(item.basePrice);
+      const unitReference=item.marketUnitReference&&typeof item.marketUnitReference==="object"?item.marketUnitReference:null;
+      const unitEvidence=unitReference?Object.freeze({
+        unit:unitReference.unit||null,
+        productForm:unitReference.productForm||null,
+        status:unitReference.status||item.marketUnitStatus||"unknown",
+        source:unitReference.source||null,
+        period:unitReference.period||null,
+        evidenceLinks:Object.freeze(Array.isArray(unitReference.evidenceLinks)?unitReference.evidenceLinks.slice():[])
+      }):null;
       return Object.freeze({
         commodityId:item.id,name:item.name,category:item.category,
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
@@ -40,6 +49,10 @@
         gameBoundsStatus:item.marketBoundsStatus||"unknown",
         empiricalEvidenceStatus:evidence.status,sourceKeys:Object.freeze(evidence.sourceKeys.slice()),
         empiricalUnit:evidence.unit,marketStage:evidence.marketStage,period:evidence.period,
+        marketUnitStatus:item.marketUnitStatus||"butuh_riset_lanjutan",
+        marketUnitEvidence:unitEvidence,
+        quantityScaleStatus:item.quantityScaleStatus||"unconverted_legacy_simulation_index",
+        agronomyEvidenceStatus:item.agronomyEvidenceStatus||"butuh_riset_lanjutan",
         translationReady:false,
         blockingReason:"Independent game anchor approval plus like-for-like verified price observations and unit calibration are required.",
         note:evidence.note
