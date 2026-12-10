@@ -204,3 +204,20 @@ Only after these gates pass should the post-data implementation backlog be activ
 - Re-fetch branch HEAD and target file SHA before every write.
 - Do not modify peta.html or js/map_engine.js; peta.html is a sandbox.
 - Every implementation commit records files changed, source evidence, tests executed and unresolved limitations.
+
+
+## 12. Binding market-data architecture: research is not game price
+
+The owner has explicitly defined two distinct datasets and one translation boundary:
+
+- **Research dataset (evidence/binary layer):** source observations are preserved as immutable facts with their original unit, product form, grade, stage, geography, period, source and verification state. An observation is not automatically a player-facing price.
+- **Translation dataset (game calibration layer):** a deterministic transformation maps verified evidence into game-specific starting parameters. It uses an independently specified game anchor and explicit regional, quality, logistics and market design factors. The output records its evidence lineage and all transformation parameters.
+- **Live game economy (simulation layer):** supply, demand, inventory, production capacity, storage, quality, logistics, trade execution and policy determine price movement after initialization. Research observations are not fetched as live quotes during each simulation tick.
+
+Formal contract:
+
+`P_{game,region,0} = A_{game} \times F_{region} \times F_{quality} \times F_{logistics} \times F_{market}`
+
+The initial game band is independently configured around the translated game anchor. Empirical minima/maxima remain evidence references and must not be copied into game floor/ceiling values. Regional factors may be calculated only from like-for-like verified observations (same commodity, physical unit, product form/grade, market stage and period). Where those comparisons do not exist, mark **butuh riset lanjutan** or use a separately declared game scenario factor; never label a scenario factor as empirical.
+
+Implementation status: `js/economic_price_translation.js` provides the independent-anchor translation and like-for-like regional-factor functions with regression tests. Runtime catalog wiring and full 60-commodity evidence crosswalk remain pending. Existing sector-multiplier ranges remain game-balance parameters and must not be relabelled as research-backed bands.
