@@ -1,3 +1,13 @@
+## Quantity audit consistency correction — 2026-12-10
+
+- Follow-up inspection found that the agronomy evidence regression test expected agronomyProductionUnitReferenceCount and agronomyProductionUnitReferenceIds, but the runtime coverage-audit return object did not yet expose those fields. Added both values, derived directly from AGRONOMY_PRODUCTION_UNIT_REGISTRY and filtered against the active 60-item catalogue.
+- Corrected two stale AgroCommodityUnits.version assertions in tests/commodity-storage.test.js from 0.3.0 to the runtime's declared 0.4.0. The mismatch would otherwise fail tests unrelated to the new evidence gate.
+- No producer transaction unit was inferred for strawberry or cotton. Both remain absent from MARKET_UNIT_REGISTRY, getProducerUnitMassKg() remains blocked, and all physical inventory conversions remain disabled.
+- Validation: source-level consistency and regression assertions updated. No local test runner is exposed by the GitHub file-edit connector in this session; the new branch head still requires GitHub Actions confirmation. Do not report tests as passing until CI completes.
+- main and sandbox map files were not modified.
+
+---
+
 # Agronomy output-unit evidence separated from transaction units — 2026-12-10
 
 - Added `AGRONOMY_PRODUCTION_UNIT_REGISTRY` to `js/commodities.js`, exposed through `AgroCommodityUnits.agronomyProductionUnitRegistry` and the coverage audit.
