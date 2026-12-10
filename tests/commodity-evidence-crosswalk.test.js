@@ -787,3 +787,33 @@ test("BPS SEP UTP cost/yield benchmarks are exposed separately from game prices 
   assert.ok(api.snapshot.unmappedUtpCropRecords.every(row=>row.runtimePriceApplied===false&&row.gamePriceTranslationAllowed===false));
   assert.equal(realData.utpCropBenchmarks2024.records.cabai_merah_besar.producerPriceRpPerKg,27810);
 });
+
+test("2024 secondary-crop production is available as 38-province regional supply evidence",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const cases=[
+    {id:"kedelai",count:33,missing:5,national:230209,table:"2.1.5",region:"aceh",value:7101,diff:-1},
+    {id:"kacang_tanah",count:36,missing:2,national:291739,table:"2.1.6",region:"jawa-timur",value:93181,diff:1},
+    {id:"kacang_hijau",count:34,missing:4,national:113149,table:"2.1.7",region:"jawa-tengah",value:57189,diff:0},
+    {id:"ubi_kayu",count:37,missing:1,national:16706443,table:"2.1.8",region:"lampung",value:7906179,diff:-2},
+    {id:"ubi_jalar",count:37,missing:1,national:1489596,table:"2.1.9",region:"papua-pegunungan",value:84,diff:0}
+  ];
+  for(const item of cases){
+    const row=api.snapshot.rows.find(entry=>entry.commodityId===item.id);
+    const evidence=row.regionalSupplyEvidence.find(entry=>entry.sourceKey==="secondaryCropProduction2024");
+    assert.ok(evidence,item.id+" supply evidence must be mapped");
+    assert.equal(evidence.measure,"annual_production");
+    assert.equal(evidence.unit,"tonne/year");
+    assert.equal(evidence.period,2024);
+    assert.equal(evidence.sourceTable,item.table);
+    assert.equal(evidence.nationalReferenceTon,item.national);
+    assert.equal(evidence.observationCount,item.count);
+    assert.equal(evidence.missingRegions.length,item.missing);
+    assert.equal(evidence.records.find(entry=>entry.region===item.region).value,item.value);
+    assert.equal(evidence.provinceSumAuditTon.differenceFromPublishedNational,item.diff);
+    assert.equal(evidence.runtimeUse,"reference_only_not_daily_market_supply");
+    assert.ok(row.sourceKeys.includes("secondaryCropProduction2024"));
+    assert.equal(row.sourceKeyIntegrity,true);
+  }
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kedelai").regionalSupplyEvidence.find(entry=>entry.sourceKey==="secondaryCropProduction2024").productFormStatus,"explicit_source_note");
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kacang_hijau").regionalSupplyEvidence.find(entry=>entry.sourceKey==="secondaryCropProduction2024").productFormStatus,"butuh_riset_lanjutan");
+});
