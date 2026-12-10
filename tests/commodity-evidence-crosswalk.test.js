@@ -628,6 +628,8 @@ test("Kementan liveweight cattle matrix translates regional factors while retain
   assert.equal(preview.marketStage,"producer");
   assert.equal(preview.unit,"Rp/kg berat hidup");
   assert.equal(preview.gameAnchorUnit,"Rp/ternak");
+  assert.ok(preview.anchorUnitNote.includes("250 kg"));
+  assert.equal(preview.gameAnchorStatus,"legacy_game_anchor_requires_independent_review");
   assert.equal(preview.regionalPrices.length,37);
   const aceh=preview.regionalPrices.find(row=>row.region==="aceh");
   assert.equal(aceh.researchPrice,91965);
