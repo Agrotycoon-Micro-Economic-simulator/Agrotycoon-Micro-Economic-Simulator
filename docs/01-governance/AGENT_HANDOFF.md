@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Agrotycoon Micro-Economic Simulator
 
-> **DOKUMEN PERTAMA WAJIB DIBACA — jangan mulai dari file lain.** Dokumen ini adalah kontrak operasi lintas-sesi dan lintas-agent. Baca utuh sebelum membuka kode, menjalankan riset, mengedit file, atau membuat commit. Dokumen ini memuat identitas proyek, batas kewenangan, aturan sumber data, gate ekonomi, arsitektur konseptual, urutan kerja, protokol commit, dan rute dokumen. Setelah selesai membaca dokumen ini, baca `docs/01-governance/STATUS.md` untuk kondisi HEAD/pekerjaan terkini, lalu `docs/01-governance/DECISIONS.md`, README folder domain, dan kontrak domain yang relevan. Jika konteks chat terputus, ulangi urutan ini; jangan mengandalkan ringkasan chat atau ingatan agent.
+> **DOKUMEN PERTAMA WAJIB DIBACA — jangan mulai dari file lain.** Dokumen ini adalah kontrak operasi lintas-sesi dan lintas-agent. Baca utuh sebelum membuka kode, menjalankan riset, mengedit file, atau membuat commit. Dokumen ini memuat identitas proyek, batas kewenangan, aturan sumber data, gate ekonomi, arsitektur konseptual, urutan kerja, protokol commit, dan rute dokumen. Setelah selesai membaca dokumen ini, baca berurutan `docs/01-governance/STATUS.md`, `docs/01-governance/DECISIONS.md`, dan `docs/01-governance/TODO.md`, lalu README folder domain dan kontrak domain yang relevan. Jika konteks chat terputus, ulangi urutan ini; jangan mengandalkan ringkasan chat atau ingatan agent.
 
 ## 1. Aturan kerja yang tidak dapat dilanggar
 
@@ -12,7 +12,7 @@
 6. Jangan mengklaim implementasi, cakupan, test, atau CI selesai tanpa memeriksa kode aktual dan hasil run yang sesuai commit.
 7. Jangan membuat engine tandingan. Perluas modul dan kontrak existing setelah memeriksa integrasi, API, test, serta kompatibilitas save.
 8. Jangan mengubah `peta.html` atau `js/map_engine.js`; keduanya berada di luar lingkup pekerjaan saat ini.
-9. Setiap perubahan harus memiliki alasan, sumber, cakupan, test, dan commit yang dapat ditelusuri. **Setiap commit wajib memiliki laporan tersendiri** di `docs/01-governance/commit-reports/`. Laporan minimal mencatat SHA commit, parent SHA, tujuan, file berubah, sumber, target translasi, test yang benar-benar dijalankan, status CI untuk SHA yang tepat, gap, dan langkah berikutnya. Jika SHA baru diketahui setelah commit dibuat, commit berikutnya harus menambahkan laporan untuk commit sebelumnya; jangan membiarkan commit tanpa laporan melewati handoff sesi. Update STATUS dan log bulanan setelah perubahan state pekerjaan yang material.
+9. Setiap perubahan harus memiliki alasan, sumber, cakupan, test, dan commit yang dapat ditelusuri. **Setiap commit wajib memiliki laporan ringkas tersendiri** di `docs/01-governance/commit-reports/`. Detail tugas/progres berada di `TODO.md`; laporan cukup memuat SHA/parent, scope, delta ID tugas, test/CI SHA tepat, blocker, dan langkah berikutnya. Jika SHA baru diketahui setelah commit dibuat, commit berikutnya harus menambahkan laporan untuk commit sebelumnya; jangan membiarkan commit tanpa laporan melewati handoff sesi. Update STATUS dan log bulanan setelah perubahan state pekerjaan yang material.
 
 ## 2. Otoritas dan pemisahan sumber
 
