@@ -272,3 +272,16 @@ As of 2026-12-10, BPS has released newer 2025 producer-price publications on 24 
 These are the latest official annual producer-price publications identified in this work. Their publication metadata is recorded in `REAL_ECONOMIC_DATA.bpsProducerPrice2025PublicationIndex`, but numeric 2025 tables have **not** yet been ingested. Do not label 2024 observations as the latest available data and do not claim 2025 numeric price coverage until the source tables are extracted, checked for product form/unit/stage and mapped into the existing crosswalk.
 
 Next research priority is to extract annual provincial averages from the 2025 publications for all runtime-matching commodities, preserving null cells, survey coverage, product quality, standard head weights and market stage. Then reconcile 2025 producer prices with Bapanas consumer prices and the existing market-stage references without mixing those stages.
+
+
+## 15. Existing regional cost-driver references and owner benchmark exposed in crosswalk
+
+The active crosswalk now attaches existing regional cost-driver evidence:
+- `fuelPriceSnapshots`: province-to-region fuel price groups, period and source status. The current snapshot is a secondary report of official Pertamina prices, not a live API.
+- `tollSegments`: exact official segment tariffs and vehicle classes already present in the data. Coverage is partial; an unlisted route is missing evidence, not a zero toll.
+- `fertilizerSubsidyHET`: eligible-user/eligible-commodity prices only; not a general open-market fertilizer price.
+- `feedPrices`: feed input-price references for livestock; these do not supply recipe quantities or FCR.
+
+These values are attached as potential cost drivers. They are not automatically summed into every commodity price. Route, vehicle, distance, fuel use, toll class, handling and commodity-specific recipe quantities must be evaluated through the existing logistics and unit-economics engines. The evidence does not by itself prove the causal share of a regional price gap.
+
+The crosswalk also exposes the permanent owner es-kelapa benchmark as a protected owner-data object, separate from national research and translated commodity prices. It includes the current real business constants, packaging/ice/syrup references, the refrigerator reference and the separately stated 200-coconut example. Regression tests protect this object and assert that no translated game band is generated for the protected coconut row.
