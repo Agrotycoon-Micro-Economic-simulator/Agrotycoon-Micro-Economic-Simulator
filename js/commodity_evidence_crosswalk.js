@@ -134,6 +134,49 @@
       driverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
       gameTranslationStatus:"research_factor_available_game_price_translation_not_yet_approved"});
   }
+  function buildRegionalCostDriverEvidence(data,commodityId){
+    const fuel=data&&data.fuelPriceSnapshots;
+    const toll=data&&data.tollSegments;
+    const fertilizer=data&&data.fertilizerSubsidyHET;
+    const feed=data&&data.feedPrices;
+    const fuelGroups=fuel&&Array.isArray(fuel.records)?fuel.records.map(group=>Object.freeze({
+      region:group.region,provinces:Object.freeze((group.provinces||[]).slice()),
+      localities:Object.freeze((group.localities||[]).slice()),
+      prices:Object.freeze(Object.assign({},group.prices||{})),
+      provinceOverrides:Object.freeze(Object.assign({},group.provinceOverrides||{}))
+    })):[];
+    const provinceFuelRecords=[];
+    fuelGroups.forEach(group=>{
+      group.provinces.forEach(province=>{
+        const override=group.provinceOverrides[province]||{};
+        provinceFuelRecords.push(Object.freeze({province,regionGroup:group.region,
+          prices:Object.freeze(Object.assign({},group.prices,override))}));
+      });
+    });
+    const plantIds=new Set(["padi","jagung","bawang_merah","bawang_putih","cabai_merah","cabai_rawit",
+      "tomat","kentang","ubi_kayu","ubi_jalar","kedelai","kacang_tanah","kacang_hijau",
+      "kacang_panjang","mentimun","terong","bayam","kangkung","sawi","kubis","wortel",
+      "jahe","kunyit","lengkuas","serai","tebu","kopi","kakao","teh","karet","kelapa_sawit",
+      "pisang","pepaya","mangga","durian","alpukat","jeruk","nanas","semangka","melon",
+      "stroberi","vanili","lada","kapas","tembakau","kelapa","jamur_tiram"]);
+    const livestockIds=new Set(["ayam_pedaging","ayam_petelur","bebek","kambing","sapi_potong","sapi_perah","domba"]);
+    return Object.freeze({
+      fuel:fuel?Object.freeze({sourceKey:"fuelPriceSnapshots",period:fuel.period,unit:fuel.unit,
+        coverageStatus:fuel.coverageStatus,regionGroupCount:fuelGroups.length,
+        provinceRecordCount:provinceFuelRecords.length,regionGroups:Object.freeze(fuelGroups),
+        provinceRecords:Object.freeze(provinceFuelRecords),note:fuel.note}):null,
+      toll:toll?Object.freeze({sourceKey:"tollSegments",segmentCount:toll.length,
+        coverageStatus:"partial_official_segment_coverage_missing_routes_are_not_zero",
+        segments:Object.freeze(toll.map(row=>Object.freeze(Object.assign({},row))))}):null,
+      fertilizer:plantIds.has(commodityId)&&Array.isArray(fertilizer)
+        ?Object.freeze({sourceKey:"fertilizerSubsidyHET",records:Object.freeze(fertilizer.map(row=>Object.freeze(Object.assign({},row)))),
+          eligibility:"eligible_users_and_eligible_commodities_only_not_general_market_price"}):null,
+      feed:livestockIds.has(commodityId)&&Array.isArray(feed)
+        ?Object.freeze({sourceKey:"feedPrices",records:Object.freeze(feed.map(row=>Object.freeze(Object.assign({},row)))),
+          unit:"Rp/kg",note:"Feed prices are input-cost references; recipe quantity and FCR must be separately verified."}):null,
+      causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
+    });
+  }
   function buildHistoricalRegionalPriceEvidence(data,commodityId){
     const candidates=[
       data&&data.bpsProducerPriceExtremes2024,
@@ -358,6 +401,7 @@
       const regionalPriceEvidence=buildRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
       const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
       const economicsRegistry=typeof COMMODITY_ECONOMICS!=="undefined"?COMMODITY_ECONOMICS:{};
@@ -412,6 +456,7 @@
         regionalPriceEvidence,
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
+        regionalCostDriverEvidence,
         translatedGameBandPreview,
         regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
         regionalPriceTranslationStatus:regionalPriceEvidence?regionalPriceEvidence.gameTranslationStatus:"no_comparable_regional_price_series",
@@ -436,6 +481,9 @@
       regionalPriceObservationCount:rows.reduce((sum,x)=>sum+x.regionalPriceFactorCount,0),
       historicalRegionalPriceEvidenceCommodityCount:rows.filter(x=>x.historicalRegionalPriceEvidence).length,
       historicalRegionalPriceObservationCount:rows.reduce((sum,x)=>sum+(x.historicalRegionalPriceEvidence?x.historicalRegionalPriceEvidence.exactRegionalObservationCount:0),0),
+      regionalCostDriverEvidenceCommodityCount:rows.filter(x=>x.regionalCostDriverEvidence.fuel||x.regionalCostDriverEvidence.toll).length,
+      regionalFuelProvinceRecordCount:rows[0]?rows[0].regionalCostDriverEvidence.fuel?.provinceRecordCount||0:0,
+      officialTollSegmentEvidenceCount:rows[0]?rows[0].regionalCostDriverEvidence.toll?.segmentCount||0:0,
       regionalSupplyCommodityCount:rows.filter(x=>x.regionalSupplyEvidence.length>0).length,
       regionalSupplySeriesCount:rows.reduce((sum,x)=>sum+x.regionalSupplyEvidence.length,0),
       regionalSupplyObservationCount:rows.reduce((sum,x)=>sum+x.regionalSupplyEvidence.reduce((n,s)=>n+s.observationCount,0),0),
@@ -453,7 +501,7 @@
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildRegionalSupplyEvidence,buildGameTranslationPreview,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalPriceEvidence:buildHistoricalRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
