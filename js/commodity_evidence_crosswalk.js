@@ -255,7 +255,7 @@
   // Annual output and standing population are not daily market stock or demand.
   function buildRegionalSupplyEvidence(data,commodityId){
     const series=[];
-    const add=(key,measure,unit,productForm,records,extractor,period,status,runtimeUse)=>{
+    const add=(key,measure,unit,productForm,records,extractor,period,status,runtimeUse,metadata)=>{
       if(!records||typeof records!=="object")return;
       const rows=[],missingRegions=[];
       Object.keys(records).forEach(region=>{
@@ -266,9 +266,9 @@
         }
         rows.push(Object.freeze({region,value:Number(raw)}));
       });
-      if(rows.length)series.push(Object.freeze({sourceKey:key,measure,unit,productForm,period,status,
+      if(rows.length)series.push(Object.freeze(Object.assign({sourceKey:key,measure,unit,productForm,period,status,
         records:Object.freeze(rows),observationCount:rows.length,missingRegions:Object.freeze(missingRegions),
-        runtimeUse:runtimeUse||"reference_only_not_daily_market_supply"}));
+        runtimeUse:runtimeUse||"reference_only_not_daily_market_supply"},metadata||{})));
     };
     if(commodityId==="padi"){
       const d=data.paddyProvincialProduction2025;
@@ -281,7 +281,14 @@
       const form=secondary.productForms&&secondary.productForms[seriesKey];
       add("secondaryCropProduction2024","annual_production",secondary.unit,
         form?form.form:seriesKey,secondary.records,row=>row&&row[seriesKey],
-        secondary.referenceYear,secondary.sourceStatus,secondary.runtimeUse);
+        secondary.referenceYear,secondary.sourceStatus,secondary.runtimeUse,{
+          source:secondary.sourceUrl,sourceTable:secondary.sourceTables[seriesKey],
+          nationalReferenceTon:secondary.nationalTotalsTon[seriesKey],
+          provinceSumAuditTon:secondary.provinceSumAuditTon[seriesKey],
+          provinceCount:secondary.provinceCount,
+          productFormStatus:form&&form.status,
+          provinceBoundaryNote:secondary.provinceBoundaryNote||"38 current provinces listed"
+        });
     }
     if(commodityId==="jagung"){
       const d=data.maizeProvincialProduction2025Provisional;
