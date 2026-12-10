@@ -1458,8 +1458,7 @@ window.REAL_ECONOMIC_DATA={
      [14230,15819,19997,19860,14795],[10833,10000,10000,10000,12498],[15000,15000,15000,15000,15321],
      [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]
     ],
-    translationEligibility:false,
-    translationStatus:"blocked_pending_source_outlier_review_and_regional_comparability_check"
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
    },
    kelapa:{
     table:"2.29",productForm:"kelapa tua belum dikupas",
