@@ -376,7 +376,7 @@ test("commodity price evidence stages remain distinct when producer and consumer
   assert.equal(shallot.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(shallot.historicalRegionalPriceEvidence.marketStage,"producer");
   const redChili=api.snapshot.rows.find(row=>row.commodityId==="cabai_merah");
-  assert.deepEqual(redChili.priceEvidenceStages,["consumer","producer_note_unstructured"]);
+  assert.deepEqual(redChili.priceEvidenceStages,["consumer","producer"]);
   assert.equal(redChili.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(redChili.commodityEconomicsEvidence,null);
 });
@@ -415,8 +415,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,4);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,128);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,6);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,201);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -441,4 +441,25 @@ test("Kementan 2024 full producer matrices extend to garlic and spinach with nul
   assert.deepEqual(garlic.priceEvidenceStages,["consumer","producer"]);
   assert.equal(garlic.regionalPriceEvidence.marketStage,"consumer");
   assert.equal(garlic.kementanRegionalPriceEvidence.marketStage,"producer");
+});
+
+test("Kementan 2024 red-chili producer matrices cover 36 and 37 provinces separately from Bapanas consumer prices",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const red=api.snapshot.rows.find(row=>row.commodityId==="cabai_merah");
+  assert.equal(red.kementanRegionalPriceEvidence.sourceTable,"2.12");
+  assert.equal(red.kementanRegionalPriceEvidence.nationalReference,38943);
+  assert.equal(red.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
+  assert.deepEqual(red.kementanRegionalPriceEvidence.missingRegions,["papua-selatan"]);
+  assert.equal(red.kementanRegionalPriceEvidence.records.find(row=>row.region==="papua-pegunungan").value,78375);
+  assert.equal(red.regionalPriceEvidence.marketStage,"consumer");
+  assert.equal(red.translatedProducerGameBandPreview.marketStage,"producer");
+  assert.equal(red.translatedProducerGameBandPreview.regionalPrices.length,36);
+  const rawit=api.snapshot.rows.find(row=>row.commodityId==="cabai_rawit");
+  assert.equal(rawit.kementanRegionalPriceEvidence.sourceTable,"2.13");
+  assert.equal(rawit.kementanRegionalPriceEvidence.nationalReference,45698);
+  assert.equal(rawit.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
+  assert.equal(rawit.kementanRegionalPriceEvidence.missingRegions.length,0);
+  assert.equal(rawit.kementanRegionalPriceEvidence.records.find(row=>row.region==="papua-pegunungan").value,80314);
+  assert.equal(rawit.regionalPriceEvidence.marketStage,"consumer");
+  assert.equal(rawit.translatedProducerGameBandPreview.regionalPrices.length,37);
 });
