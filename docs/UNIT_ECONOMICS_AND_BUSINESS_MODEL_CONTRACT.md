@@ -122,3 +122,12 @@ The existing registry is a small curated snapshot, not thousands of historical o
 - Every cost/price has evidence class, source, period, geography and unit as applicable.
 - Tests cover unit conversion, waste, zero sales, fixed costs, depreciation, break-even, own-vs-buy and missing-data behavior.
 - No backend/Supabase work until the local frontend and simulation engine are accepted.
+
+
+## 2026-12-10 — BPS SEP 2024 UTP cost/yield research register
+
+The existing `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` now carries eight BPS SEP 2024 crop benchmark records. Five are exposed in the existing commodity crosswalk for padi, jagung, bawang merah, cabai rawit and kelapa; three unmatched chili forms remain research-only. Fields include production value, production cost, BPS-reported income, producer price, unit cost, productivity where published, detailed cost components where extracted, denominator and arithmetic reconciliation.
+
+**Do not treat these records as complete recipes or game HPP.** They are national UTP observations for 2024. They do not provide every commodity's regional cost, input quantities, exact quality, full imputed-cost coverage, fixed assets, financing, losses, packaging or logistics. Cost component sums that differ from published totals are retained as source differences. Do not force the values to balance, and do not derive missing fields by reverse calculation.
+
+The research records are deliberately separated from `COMMODITY_ECONOMICS` game anchors and from runtime market prices. They set `runtimePriceApplied:false` and `gamePriceTranslationAllowed:false`. The kelapa record uses a per-100-tree denominator and Rp/kg producer unit; it cannot overwrite or be converted into the owner-defined es-kelapa whole-fruit benchmark. The next stage is to supply verified physical input quantities and recipe yields to the existing `AgroCommodityTransformation` and `AgroUnitEconomics` modules; unknown values remain null.
