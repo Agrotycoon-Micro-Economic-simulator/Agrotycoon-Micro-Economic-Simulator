@@ -1081,6 +1081,26 @@ window.REAL_ECONOMIC_DATA={
   },
   note:"Only the national annual average where explicitly published and the named high/low province observations are stored. This is not a full provincial matrix. The BPS methodology states that prices are collected from 2–3 respondents per commodity in each province and that striking inter-provincial differences may reflect product quality. Preserve per-head standard weights; do not silently convert head prices into kg prices."
  },
+ bpsProducerPrice2025PublicationIndex:{
+  status:"official_publications_available_numeric_table_extraction_pending",
+  referenceYear:2025,
+  latestPublicationDate:"2026-04-24",
+  crops:{
+   publisher:"Badan Pusat Statistik",catalogue:"7103012",publicationNumber:"06200.26010",
+   title:"Statistik Harga Produsen Pertanian Subsektor Tanaman Pangan, Hortikultura, dan Tanaman Perkebunan Rakyat 2025",
+   officialUrl:"https://www.bps.go.id/id/publication/2026/04/24/ab557ad3c44be1254c87c5aa/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2025.html",
+   releaseDate:"2026-04-24",provinceCoverage:37,excludes:"DKI Jakarta",
+   extractionStatus:"publication_verified_tables_not_yet_ingested"
+  },
+  livestockFishery:{
+   publisher:"Badan Pusat Statistik",catalogue:"7103013",publicationNumber:"06200.26009",
+   title:"Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2025",
+   officialUrl:"https://www.bps.go.id/id/publication/2026/04/24/471c9fc5982e7c8927c362f8/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2025.html",
+   releaseDate:"2026-04-24",provinceCoverage:{livestock:37,fisheries:38},
+   extractionStatus:"publication_verified_tables_not_yet_ingested"
+  },
+  note:"These 2025 BPS publications are newer than the currently ingested 2024 producer-price highlights. Their existence is recorded for research workflow control only; do not claim numeric 2025 producer-price observations have been ingested until the actual tables are extracted and validated."
+ },
  missingDataRegister:[{dataset:"regionalConsumerPrices2025",field:"province commodity cells",status:"source_published_unavailable",cells:["sumatera-selatan:jagung","kepulauan-bangka-belitung:jagung","dki-jakarta:jagung","kalimantan-utara:jagung","papua-pegunungan:jagung","papua-pegunungan:kedelai"],policy:"Keep null; no proxy province or zero imputation."},{dataset:"poultryPopulation2025",field:"DKI Jakarta poultry stocks",status:"source_published_unavailable",cells:["dki-jakarta:ayam_ras_petelur","dki-jakarta:ayam_ras_pedaging"],policy:"BPS ellipsis is unavailable, not zero."},
   {dataset:"maizeProvincialProduction2025Partial",field:"province-level 2025 production",status:"official_source_coverage_incomplete",coverage:{verifiedProvinces:2,totalProvinces:38,unverifiedProvinces:36},policy:"Do not allocate the national remainder to the other provinces; ingest the corresponding official BPS province releases or table values first."},
   {dataset:"maizeProvincialProduction2025Provisional",field:"DKI Jakarta province production",status:"source_excluded_from_KSA",coverage:{availableProvinces:37,totalProvinces:38},policy:"BPS KSA excludes DKI Jakarta; keep null and do not infer zero. This provisional 2025 series is separate from the final national aggregate."},{dataset:"riceNationalFoodDemand",field:"nationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Projection is preserved; actual balance needs same-period stock, trade, loss and demand inputs."},{dataset:"maizeNationalDemand",field:"maizeNationalBalanceEstimate2025",status:"not_estimable_from_verified_actual_inputs",policy:"Final production alone is insufficient for a realized balance."},{dataset:"tollSegments",field:"unlisted routes",status:"not_yet_verified",policy:"No estimated tariff; add only from official dated BPJT/PU or operator source."}],
