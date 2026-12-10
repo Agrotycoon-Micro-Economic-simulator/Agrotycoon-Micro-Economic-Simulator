@@ -350,10 +350,80 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
 if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,agronomyProductionUnitRegistry:AGRONOMY_PRODUCTION_UNIT_REGISTRY,unitEvidenceReviewRegistry:UNIT_EVIDENCE_REVIEW_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,auditAgronomyProfileCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
- padi:{unit:"kg gabah (UTP panen sendiri; mutu GKP/GKG belum dikunci)",growDays:110,yieldPer4m2:1.854,costPer4m2:6115.036,productionValuePer4m2:10547.944,reportedIncomePer4m2:4432.844,farmerPrice:5760,costPerKg:3590,sourceEvidence:{source:"BPS SEP 2024 Table 2.1, p.15",geography:"Indonesia",holdingType:"UTP",period:"2024",denominator:"per hectare; converted arithmetically to 4 m²",productionValuePerHa:26369860,productionCostPerHa:15287590,reportedIncomePerHa:11082110,producerPricePerKg:5760,productionCostPerKg:3590,yieldKgPerHa:4635,yieldUnit:"kg gabah/ha",sourceUnitStatus:"GKP/GKG quality basis unresolved"},notes:"Nilai biaya dan hasil adalah rata-rata nasional UTP padi yang dipanen sendiri. Harga produsen Rp5.760/kg dan produktivitas 46,35 ku/ha dilaporkan terpisah oleh BPS; jangan memaksa perkalian keduanya agar sama persis dengan nilai produksi tabel. Biaya/subsidi terimputasi belum seluruhnya dihitung. Belum ada konversi gabah ke beras atau resep penggilingan yang diaktifkan."},
+ padi:{unit:"kg gabah (UTP panen sendiri; mutu GKP/GKG belum dikunci)",growDays:110,yieldPer4m2:1.854,costPer4m2:6115.036,productionValuePer4m2:10547.944,reportedIncomePer4m2:4432.844,farmerPrice:5760,costPerKg:3590,sourceEvidence:{source:"BPS SEP 2024 Table 2.1, p.15",geography:"Indonesia",holdingType:"UTP",period:"2024",denominator:"per hectare; converted arithmetically to 4 m²",productionValuePerHa:26369860,productionCostPerHa:15287590,reportedIncomePerHa:11082110,producerPricePerKg:5760,productionCostPerKg:3590,yieldKgPerHa:4635,yieldUnit:"kg gabah/ha",sourceUnitStatus:"GKP/GKG quality basis unresolved"},notes:"Nilai biaya dan hasil adalah rata-rata nasional UTP padi yang dipanen sendiri. Harga produsen Rp5.760/kg dan produktivitas 46,35 ku/ha dilaporkan terpisah oleh BPS; jangan memaksa perkalian keduanya agar sama persis dengan nilai produksi tabel. Biaya/subsidi terimputasi belum seluruhnya dihitung. Konversi gabah-ke-beras tersedia sebagai estimator historis berbasis provinsi (SKGB 2018), tetapi belum mengotorisasi konversi inventaris fisik; mutu input, hasil samping penggilingan dan pembaruan SKGB 2025 masih harus ditinjau."},
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
  cabai_merah:{unit:"kg",growDays:100,yieldPer4m2:2.36,costPer4m2:24310,farmerPrice:27810,tengkulakPrice:25000,retailPrice:35000,processed:{id:"sambal_cabai_250g",name:"Sambal kemasan 250 g",inputKg:.25,price:18000,otherCost:4500,outputQty:1,outputUnit:"kemasan",inputTier:1,outputTier:4,routeId:"cabai-merah-to-sambal-250g"},notes:"Acuan statistik BPS SEP 2024: nilai produksi Rp159,09 juta/ha, biaya Rp60,78 juta/ha, produktivitas 0,59 kg/m², harga petani Rp27.810/kg dan biaya Rp13.340/kg. Game memakai 4 m² per unit petak; angka setup Rp24.310 sedikit di atas acuan biaya 4 m² untuk memasukkan biaya pengelolaan."},
  jagung:{unit:"kg pipilan kering",growDays:100,yieldPer4m2:1.72,costPer4m2:4594,farmerPrice:5992,tengkulakPrice:5400,retailPrice:8000,processed:{id:"jagung_bakar",name:"Jagung bakar",inputKg:.25,price:10000,otherCost:2500,outputQty:1,outputUnit:"porsi",inputTier:1,outputTier:4,routeId:"jagung-kering-to-jagung-bakar"},notes:"BPS SEP 2024 melaporkan produktivitas rata-rata 42,94 kuintal/ha, biaya produksi Rp11,486 juta/ha dan harga petani Rp4.970/kg; dataset Badan Pangan Nasional mencatat Rp5.992/kg pada November 2025. Hasil 1,72 kg/4 m² dan biaya Rp4.594/4 m² diturunkan dari survei 2024; variasi wilayah, varietas dan kadar air tetap berlaku."}
 };
 
 if(typeof window!=="undefined"&&window.AgroCommodityUnits)window.AgroCommodityUnits.commodityEconomics=COMMODITY_ECONOMICS;
+
+// Historical official provincial conversion baseline from BPS SKGB 2018.
+// This is a scenario estimator only: it does not authorize player/NPC inventory conversion.
+const PADDY_PROCESSING_CONVERSION_REGISTRY=Object.freeze({
+ aceh:{gkpToGkgPct:87.86,gkgToRicePct:63.95},
+ "sumatera-utara":{gkpToGkgPct:85.74,gkgToRicePct:63.68},
+ "sumatera-barat":{gkpToGkgPct:86.86,gkgToRicePct:64.28},
+ riau:{gkpToGkgPct:88.76,gkgToRicePct:63.71},
+ jambi:{gkpToGkgPct:84.76,gkgToRicePct:64.22},
+ "sumatera-selatan":{gkpToGkgPct:85.86,gkgToRicePct:63.75},
+ bengkulu:{gkpToGkgPct:85.47,gkgToRicePct:63.94},
+ lampung:{gkpToGkgPct:82.92,gkgToRicePct:63.82},
+ "kepulauan-bangka-belitung":{gkpToGkgPct:74.12,gkgToRicePct:65.80},
+ "kepulauan-riau":{gkpToGkgPct:82.73,gkgToRicePct:63.53},
+ "dki-jakarta":{gkpToGkgPct:84.12,gkgToRicePct:65.44},
+ "jawa-barat":{gkpToGkgPct:81.99,gkgToRicePct:64.11},
+ "jawa-tengah":{gkpToGkgPct:82.60,gkgToRicePct:63.84},
+ "di-yogyakarta":{gkpToGkgPct:80.87,gkgToRicePct:63.06},
+ "jawa-timur":{gkpToGkgPct:83.17,gkgToRicePct:64.10},
+ banten:{gkpToGkgPct:83.04,gkgToRicePct:63.23},
+ bali:{gkpToGkgPct:84.56,gkgToRicePct:62.61},
+ "nusa-tenggara-barat":{gkpToGkgPct:83.00,gkgToRicePct:63.23},
+ "nusa-tenggara-timur":{gkpToGkgPct:89.39,gkgToRicePct:65.03},
+ "kalimantan-barat":{gkpToGkgPct:85.54,gkgToRicePct:65.68},
+ "kalimantan-tengah":{gkpToGkgPct:85.76,gkgToRicePct:65.94},
+ "kalimantan-selatan":{gkpToGkgPct:86.28,gkgToRicePct:65.69},
+ "kalimantan-timur":{gkpToGkgPct:86.67,gkgToRicePct:64.57},
+ "kalimantan-utara":{gkpToGkgPct:81.63,gkgToRicePct:65.81},
+ "sulawesi-utara":{gkpToGkgPct:86.04,gkgToRicePct:62.38},
+ "sulawesi-tengah":{gkpToGkgPct:85.79,gkgToRicePct:65.53},
+ "sulawesi-selatan":{gkpToGkgPct:83.81,gkgToRicePct:63.71},
+ "sulawesi-tenggara":{gkpToGkgPct:83.37,gkgToRicePct:63.75},
+ gorontalo:{gkpToGkgPct:84.25,gkgToRicePct:61.99},
+ "sulawesi-barat":{gkpToGkgPct:83.98,gkgToRicePct:63.76},
+ maluku:{gkpToGkgPct:82.19,gkgToRicePct:62.17},
+ "maluku-utara":{gkpToGkgPct:80.46,gkgToRicePct:62.13},
+ "papua-barat":{gkpToGkgPct:85.68,gkgToRicePct:66.70},
+ papua:{gkpToGkgPct:84.21,gkgToRicePct:63.39},
+});
+const PADDY_POSTHARVEST_ALLOCATION=Object.freeze({
+ gkgForProcessingPct:92.70,gkgLossPct:5.40,gkgFeedPct:0.44,gkgIndustrialPct:0.56,gkgSeedPct:0.90,
+ riceForFoodPct:96.67,riceLossPct:2.50,riceFeedPct:0.17,riceIndustrialPct:0.66,
+ source:"BPS/NBM allocation reproduced in BPS Kabupaten Takalar, Luas Panen dan Produksi Beras 2022, Gambar 10; NBM 2016-2018",
+});
+function getPaddyProcessingConversion(provinceId){
+ const id=String(provinceId||"").trim().toLowerCase();
+ const rates=PADDY_PROCESSING_CONVERSION_REGISTRY[id];
+ if(!rates)return {ok:false,reason:"province_conversion_rate_unavailable",provinceId:id||null,availableProvinceCount:Object.keys(PADDY_PROCESSING_CONVERSION_REGISTRY).length,sourcePeriod:"2018"};
+ return {ok:true,provinceId:id,...rates,sourcePeriod:"2018",source:"BPS Survei Konversi Gabah ke Beras 2018, Lampiran 4 / Tabel 12",status:"historical_official_baseline_pending_2025_survey_result",inventoryConversionAuthorized:false};
+}
+function calculatePaddyProcessing(inputKgGkp,provinceId){
+ const input=Number(inputKgGkp),conversion=getPaddyProcessingConversion(provinceId);
+ if(!conversion.ok)return conversion;
+ if(inputKgGkp===null||inputKgGkp===undefined||inputKgGkp===""||!Number.isFinite(input)||input<0)return {ok:false,reason:"invalid_gkp_input",provinceId:String(provinceId)};
+ const gkg=input*conversion.gkpToGkgPct/100;
+ const gkgForProcessing=gkg*PADDY_POSTHARVEST_ALLOCATION.gkgForProcessingPct/100;
+ const rice=gkgForProcessing*conversion.gkgToRicePct/100;
+ const riceFood=rice*PADDY_POSTHARVEST_ALLOCATION.riceForFoodPct/100;
+ const round=n=>Number(n.toFixed(6));
+ return {ok:true,provinceId:conversion.provinceId,input:{quantityKg:input,productForm:"GKP"},conversion:{gkpToGkgPct:conversion.gkpToGkgPct,gkgToRicePct:conversion.gkgToRicePct},outputsKg:{gkg:round(gkg),gkgForProcessing:round(gkgForProcessing),riceMilled:round(rice),riceForFood:round(riceFood)},gkgAllocationKg:{forProcessing:round(gkgForProcessing),loss:round(gkg*PADDY_POSTHARVEST_ALLOCATION.gkgLossPct/100),feed:round(gkg*PADDY_POSTHARVEST_ALLOCATION.gkgFeedPct/100),industrial:round(gkg*PADDY_POSTHARVEST_ALLOCATION.gkgIndustrialPct/100),seed:round(gkg*PADDY_POSTHARVEST_ALLOCATION.gkgSeedPct/100)},riceAllocationKg:{forFood:round(riceFood),loss:round(rice*PADDY_POSTHARVEST_ALLOCATION.riceLossPct/100),feed:round(rice*PADDY_POSTHARVEST_ALLOCATION.riceFeedPct/100),industrial:round(rice*PADDY_POSTHARVEST_ALLOCATION.riceIndustrialPct/100)},allocation:PADDY_POSTHARVEST_ALLOCATION,sourcePeriod:"2018",status:conversion.status,inventoryConversionAuthorized:false,byproductMassStatus:"rice_bran_husk_and_broken_rice_not_separately_quantified"};
+}
+function auditPaddyProcessingCoverage(){
+ const ids=Object.keys(PADDY_PROCESSING_CONVERSION_REGISTRY);
+ const missing=["papua-barat-daya","papua-selatan","papua-tengah","papua-pegunungan"];
+ const allocationTotals={gkg:PADDY_POSTHARVEST_ALLOCATION.gkgForProcessingPct+PADDY_POSTHARVEST_ALLOCATION.gkgLossPct+PADDY_POSTHARVEST_ALLOCATION.gkgFeedPct+PADDY_POSTHARVEST_ALLOCATION.gkgIndustrialPct+PADDY_POSTHARVEST_ALLOCATION.gkgSeedPct,rice:PADDY_POSTHARVEST_ALLOCATION.riceForFoodPct+PADDY_POSTHARVEST_ALLOCATION.riceLossPct+PADDY_POSTHARVEST_ALLOCATION.riceFeedPct+PADDY_POSTHARVEST_ALLOCATION.riceIndustrialPct};
+ return {verifiedHistoricalProvinceCount:ids.length,unavailableProvinceIds:missing,sourcePeriod:"2018",gkgAllocationTotalPct:allocationTotals.gkg,riceAllocationTotalPct:allocationTotals.rice,allocationBalancesTo100Pct:Math.abs(allocationTotals.gkg-100)<1e-9&&Math.abs(allocationTotals.rice-100)<1e-9,inventoryConversionAuthorized:false,byproductMassStatus:"rice_bran_husk_and_broken_rice_not_separately_quantified"};
+}
+
+if(typeof window!=="undefined"&&window.AgroCommodityUnits){window.AgroCommodityUnits.paddyProcessingConversionRegistry=PADDY_PROCESSING_CONVERSION_REGISTRY;window.AgroCommodityUnits.getPaddyProcessingConversion=getPaddyProcessingConversion;window.AgroCommodityUnits.calculatePaddyProcessing=calculatePaddyProcessing;window.AgroCommodityUnits.auditPaddyProcessingCoverage=auditPaddyProcessingCoverage;}
+
