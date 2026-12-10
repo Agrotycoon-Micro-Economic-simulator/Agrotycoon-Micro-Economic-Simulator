@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_before_this_status_commit: 29914e8a822695596c9e101cffdb8d2b7e0f6a11
+head_before_this_status_commit: 1330d39360b445b8fe81421e9846ae1b7fe3b5cb
 updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-29914e8.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-1330d39.md
 ---
 
 # STATUS — current work snapshot
@@ -27,7 +27,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-29914e8.md
 ## CI and tests
 - Last known CI success: run `48553416917` on `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
 - That historical run does **not** validate later commits.
-- No tests or CI were run for the documentation-only commits `d519b9a`, `3d8b555`, `9270844`, `69126f8`, or `29914e8`.
+- No tests or CI were run for the documentation-only commits `d519b9a`, `3d8b555`, `9270844`, `69126f8`, or `29914e8` and `1330d39`.
 - Runtime code/data were unchanged by these documentation/research-audit commits.
 
 ## Translation map
