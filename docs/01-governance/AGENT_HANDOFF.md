@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Agrotycoon Micro-Economic Simulator
 
-> **Dokumen operasional utama.** Agent wajib membaca dokumen ini sebelum bekerja. Status terkini berada di `docs/STATUS.md`; keputusan owner berada di `docs/DECISIONS.md`. Dokumen riset dan kontrak domain tetap menjadi sumber detail sesuai tautan di bawah.
+> **Dokumen operasional utama.** Agent wajib membaca dokumen ini sebelum bekerja. Status terkini berada di `docs/01-governance/STATUS.md`; keputusan owner berada di `docs/01-governance/DECISIONS.md`. Dokumen riset dan kontrak domain tetap menjadi sumber detail sesuai tautan di bawah.
 
 ## 1. Aturan kerja yang tidak dapat dilanggar
 
@@ -56,11 +56,13 @@ Alur wajib:
 
 Field staging minimum: `record_id` stabil, `source_doc`, `section/page`, `metric`, `value_raw`, `unit`, `scope`, `period`, `geography`, `denominator`, `evidence_class`, `originator`, `approval_status`, `decision_id`, `runtime_status`, `gate`. Jangan mengarang field value yang tidak tersedia; gunakan status missing dan minta izin bila perlu nilai pengganti.
 
+Audit intake terbaru: baca `docs/02-research/commodities/LIBRARY_DOCX_SOURCE_AUDIT.md` sebelum mengambil angka dari Library; status audit tidak berarti seluruh halaman DOCX telah diekstrak.
+
 Koreksi semantik wajib: angka profit harus melekat pada aktor dan aktivitas yang menghasilkan profit. Contoh yang pernah ditemukan pada DOCX ayam pedaging: profit pemotongan/retail tidak boleh ditempatkan sebagai profit Tier 1/livebird. Pisahkan tiap aktor dan tahapan rantai nilai; jangan memindahkan angka antar-tier tanpa dasar.
 
 ## 5. Keputusan owner yang harus dihormati
 
-Rujuk `docs/DECISIONS.md` untuk register aktif dan riwayat supersede. Pokok yang sudah ditetapkan:
+Rujuk `docs/01-governance/DECISIONS.md` untuk register aktif dan riwayat supersede. Pokok yang sudah ditetapkan:
 - Benchmark warung kelapa owner bersifat immutable dan tidak boleh direkalibrasi oleh data nasional.
 - Kelapa utuh yang dijual langsung adalah **kelapa obat**, Rp13.000/butir.
 - Es kelapa dijual Rp5.000/gelas; satu kelapa menghasilkan empat gelas. Harga jual per gelas adalah ALL-IN termasuk plastik/cup, gula merah, es, upah, dan komponen terkait. Jangan menambahkan komponen tersebut sekali lagi di atas harga jual.
@@ -128,8 +130,8 @@ Sebelum mengubah modul, periksa API dan pemakaian existing. Beberapa modul trans
 ## 9. Dokumen kanonik dan cara membacanya
 
 Mulai dari:
-1. `docs/STATUS.md`
-2. `docs/DECISIONS.md`
+1. `docs/01-governance/STATUS.md`
+2. `docs/01-governance/DECISIONS.md`
 3. Dokumen domain yang relevan di bawah.
 
 Dokumen domain existing yang harus dipertahankan dan dirujuk, bukan diduplikasi:
@@ -149,8 +151,8 @@ Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan
 ## 10. Handoff dan pelaporan
 
 Setiap pekerjaan bermakna harus memperbarui:
-- `docs/STATUS.md`: HEAD terbaru, commit yang diuji, CI run, fase, gate, blocker, dan tiga langkah berikutnya.
-- `docs/DECISIONS.md`: hanya jika ada keputusan owner baru, supersede, atau klarifikasi.
+- `docs/01-governance/STATUS.md`: HEAD terbaru, commit yang diuji, CI run, fase, gate, blocker, dan tiga langkah berikutnya.
+- `docs/01-governance/DECISIONS.md`: hanya jika ada keputusan owner baru, supersede, atau klarifikasi.
 - `docs/handoff/YYYY-MM.md`: catatan bulanan ringkas, append-only, berisi perubahan, sumber, commit, test/CI, dan pekerjaan terbuka.
 - Dokumen domain terkait bila kontraknya memang berubah.
 
