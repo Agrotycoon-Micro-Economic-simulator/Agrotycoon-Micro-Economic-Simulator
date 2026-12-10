@@ -235,3 +235,34 @@ test("owner es-kelapa real-business reference values remain unchanged",()=>{
   assert.equal(data.shop.fridge.capacity,200);
   assert.equal(200*data.buyFromFarmer,700000);
 });
+
+test("BPS 2024 producer-price extremes are preserved separately with unit normalization and comparability gates",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const cassava=api.snapshot.rows.find(row=>row.commodityId==="ubi_kayu");
+  const evidence=cassava.historicalRegionalPriceEvidence;
+  assert.ok(evidence);
+  assert.equal(evidence.marketStage,"producer");
+  assert.equal(evidence.period,"2024 annual average");
+  assert.equal(evidence.unit,"Rp/kg");
+  assert.equal(evidence.sourceUnit,"Rp/100 kg");
+  assert.equal(evidence.exactRegionalObservationCount,2);
+  assert.equal(evidence.regionalCoverageCount,2);
+  assert.equal(evidence.coverageStatus,"two_published_extreme_provinces_only_not_full_regional_matrix");
+  assert.equal(evidence.nationalReference,4825.51);
+  const high=evidence.records.find(row=>row.rank==="high");
+  const low=evidence.records.find(row=>row.rank==="low");
+  assert.equal(high.region,"papua-pegunungan");
+  assert.equal(high.value,13437.46);
+  assert.equal(low.region,"lampung");
+  assert.equal(low.value,1832.24);
+  assert.equal(evidence.translationEligibility,false);
+  assert.equal(evidence.causalAttributionStatus,"published_extremes_do_not_decompose_causal_drivers");
+  const rubber=api.snapshot.rows.find(row=>row.commodityId==="karet").historicalRegionalPriceEvidence;
+  assert.equal(rubber.sourceUnit,"Rp/kg");
+  assert.equal(rubber.nationalReference,9301);
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung");
+  assert.ok(maize.historicalRegionalPriceEvidence);
+  assert.ok(maize.regionalPriceEvidence);
+  assert.equal(api.snapshot.historicalRegionalPriceEvidenceCommodityCount,8);
+  assert.equal(api.snapshot.historicalRegionalPriceObservationCount,16);
+});
