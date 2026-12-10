@@ -13,7 +13,7 @@ Status: research specification created on 2026-10-18. No commodity prices, yield
 
 The controlling commercial-chain blueprint is the owner's Library file `Agrotycoon file blueprint/harga komoditi.docx`, especially its "Tabel 50 komoditi final" (pages 38–42) and the earlier commodity-by-commodity calculations. It lists 60 commodities after adding mining/energy (pages 42–45). The owner-validated coconut business model remains the reference pattern for how each chain is costed, but coconut's values are not copied to unrelated commodities.
 
-Use the owner's commercial tier meanings from `docs/COMMODITY_CHAIN_TIER_STANDARD.md`:
+Use the owner's commercial tier meanings from `docs/02-research/commodities/COMMODITY_CHAIN_TIER_STANDARD.md`:
 - **Tier 1:** primary producer / farm, pond, livestock operation, plantation, mine or raw-material source.
 - **Tier 2:** collector, tengkulak, first distributor, wholesaler, mill or intermediate market stage as appropriate to that commodity.
 - **Tier 3:** retail, lapak, food service or first directly saleable processed product.
@@ -146,7 +146,7 @@ Never merge incomparable units or stages. Convert only with a documented formula
 
 ## 6. Coconut master blueprint as the reference method, not universal values
 
-Preserve `docs/ES_KELAPA_OWNER_BENCHMARK.md` exactly for owner-entered values: whole coconut sold direct Rp13,000/butir, es kelapa Rp5,000/glass, 4 glasses per coconut, no milk, syrup allowance Rp20,000 per approximately 1 L batch/50 servings, ice Rp20,000/40 portions, cup Rp15,000/50 pieces. The current listed non-coconut consumables subtotal is Rp1,200/glass; four glasses yield Rp20,000 revenue and a Rp7,000 uplift over direct whole-fruit sale before consumables; after the listed four-serving consumables, the comparison subtotal is Rp2,200 before coconut opportunity cost, labor, water, fuel, spoilage, transport, utilities and fixed costs. This is **not net profit**. Do not overwrite the owner price with national coconut averages.
+Preserve `docs/01-governance/ES_KELAPA_OWNER_BENCHMARK.md` exactly for owner-entered values: whole coconut sold direct Rp13,000/butir, es kelapa Rp5,000/glass, 4 glasses per coconut, no milk, syrup allowance Rp20,000 per approximately 1 L batch/50 servings, ice Rp20,000/40 portions, cup Rp15,000/50 pieces. The current listed non-coconut consumables subtotal is Rp1,200/glass; four glasses yield Rp20,000 revenue and a Rp7,000 uplift over direct whole-fruit sale before consumables; after the listed four-serving consumables, the comparison subtotal is Rp2,200 before coconut opportunity cost, labor, water, fuel, spoilage, transport, utilities and fixed costs. This is **not net profit**. Do not overwrite the owner price with national coconut averages.
 
 Use the same calculation discipline for every commodity: compare like-for-like product, quantify conversion yield and loss, count all relevant costs once, include internal-input opportunity cost for integrated chains, and do not publish a profit value when required evidence is incomplete.
 
@@ -171,7 +171,7 @@ Use statuses `researching`, `price_observed`, `cost_yield_partial`, `economics_r
 
 ## Work log update — dated price extraction and livestock/feed source triangulation (2026-10-19)
 
-- Extracted January 2026 Bapanas producer-price observations for GKP paddy, GKG at mill, medium/premium rice at mill, dry shelled maize, dry soybean, curly/big/bird's-eye red chili, shallot, live cattle and eggs. Values and stage/unit caveats are recorded in `docs/REAL_COMMODITY_TIER1_RESEARCH.md`; these are national averages from selected representative respondents, not direct invoices or full economics.
+- Extracted January 2026 Bapanas producer-price observations for GKP paddy, GKG at mill, medium/premium rice at mill, dry shelled maize, dry soybean, curly/big/bird's-eye red chili, shallot, live cattle and eggs. Values and stage/unit caveats are recorded in `docs/02-research/commodities/REAL_COMMODITY_TIER1_RESEARCH.md`; these are national averages from selected representative respondents, not direct invoices or full economics.
 - Added the separate BPS 2025 livestock/fisheries producer-price publication (38 provinces, monthly) as a source family, and recorded Kementan's March 2026 sampled feed-mill prices by phase. Feed factory averages are not treated as delivered farm costs.
 - Critical data-quality issue: Bapanas table metadata/labels for poultry may not be consistent across page views. Before importing the broiler observation into a machine-readable registry, verify the original CSV/XLSX field unit and whether the observation is per bird or per kg live weight. No silent unit conversion.
 - Tier 1 remains incomplete across the 60-commodity blueprint. Direct operator/farmer/trader evidence and full input-yield-cost accounting are still missing for many rows. No game balance or owner-locked coconut values changed.
@@ -229,7 +229,7 @@ Use statuses `researching`, `price_observed`, `cost_yield_partial`, `economics_r
 
 ## 2026-10-19 research checkpoint — carrots, Cavendish, tuna and goat operator evidence
 
-- Added source-backed notes to `docs/REAL_COMMODITY_TIER1_RESEARCH.md` (ledger update commit recorded in the Git history) for: a Banjarnegara carrot-glut case with farmer-reported prices below production cost; Cavendish yield and sale-price observations from a primary-data farm study (profit figures quarantined due arithmetic inconsistencies); named tuna species landing prices and a separate Biak cooperative first-sale/cold-chain case; and a Pangandaran goat farmer's reported liveweight-price downturn with feed/housing/labor cost pressure.
+- Added source-backed notes to `docs/02-research/commodities/REAL_COMMODITY_TIER1_RESEARCH.md` (ledger update commit recorded in the Git history) for: a Banjarnegara carrot-glut case with farmer-reported prices below production cost; Cavendish yield and sale-price observations from a primary-data farm study (profit figures quarantined due arithmetic inconsistencies); named tuna species landing prices and a separate Biak cooperative first-sale/cold-chain case; and a Pangandaran goat farmer's reported liveweight-price downturn with feed/housing/labor cost pressure.
 - Source links are embedded per commodity in the research ledger. The evidence is deliberately kept as dated/local observations and not merged into a synthetic current price or universal margin.
 - No runtime game code, commodity parameters, recipes, yield/cost/margin assumptions, or owner-locked coconut benchmark changed. Tier 1 for all 60 commodities remains incomplete; Tier 2/3/4 remain gated until Tier 1 is reconciled.
 - Next: audit the original Cavendish study's cost/revenue tables; extract producer costs and cycle data for remaining food, livestock/fisheries, plantation, and mining/energy rows; then proceed through Tier 2 and Tier 3/4 in the controlling blueprint order.
@@ -260,7 +260,7 @@ Use statuses `researching`, `price_observed`, `cost_yield_partial`, `economics_r
 
 ## Work log update — canonical 60-item crosswalk (2026-10-19)
 
-- Added `docs/COMMODITY_INVENTORY_CROSSWALK.md`, mapping every owner inventory row to runtime ID candidates and marking exact/partial/generic-collision/product-form-mismatch/missing status.
+- Added `docs/03-economic-translation/COMMODITY_INVENTORY_CROSSWALK.md`, mapping every owner inventory row to runtime ID candidates and marking exact/partial/generic-collision/product-form-mismatch/missing status.
 - Do not interpret the runtime catalogue's 60-row count as coverage of the owner's 60-item list. Several owner nodes are missing, while some runtime IDs are generic aliases for multiple owner rows. Stable IDs and save migrations must be designed before aligning lists.
 - No runtime values changed. Crosswalk commit: `170275b7cc05c2f19eb4e8c5f06c5a29c491bfc7`.
 
@@ -314,13 +314,13 @@ Use statuses `researching`, `price_observed`, `cost_yield_partial`, `economics_r
 
 ## Owner direction update — 60-commodity bulk audit (2026-10-19)
 
-Owner correction: do not process commodities as a one-at-a-time sequence. Use a single coordinated evidence matrix covering all 60 owner-listed rows, extracting shared datasets in parallel and recording row-specific gaps without blocking the rest. The operational matrix is `docs/COMMODITY_60_BULK_AUDIT.md` (commit `026e64956ed8cff56a6e089f0c089e09016e1104`). It includes all 60 names, shared official source bundles, unit/form gates, and initial evidence status. This is a bulk coverage baseline, not a claim that all 60 rows have complete unit economics.
+Owner correction: do not process commodities as a one-at-a-time sequence. Use a single coordinated evidence matrix covering all 60 owner-listed rows, extracting shared datasets in parallel and recording row-specific gaps without blocking the rest. The operational matrix is `docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md` (commit `026e64956ed8cff56a6e089f0c089e09016e1104`). It includes all 60 names, shared official source bundles, unit/form gates, and initial evidence status. This is a bulk coverage baseline, not a claim that all 60 rows have complete unit economics.
 
 Bulk sources prioritized: BPS 2025 producer prices for food/horticulture/estate crops; BPS 2025 producer prices for livestock/fishery; BPS SEP 2024 costs for the subset actually surveyed; Kementan Statistik Pertanian 2025; and separate ESDM/official industry sources for mining, energy, and manufacturing. Each row must retain source, period, geography, unit, grade, product form, cost coverage and confidence. No guessed numbers and no runtime parameter changes until evidence is reconciled.
 
 ## 2026-10-20 — BPS SEP 2024 bulk extraction checkpoint
 
-Bulk extraction progress: the BPS SEP 2024 crop/estate publication was opened and table-level values were extracted for paddy (Table 2.1, printed p.15), dry shelled maize (2.2, p.16), shallot (2.3, p.17), cayenne pepper/rawit (2.7, p.21), oil-palm fresh fruit bunches (2.8, p.22), rubber latex (2.9, p.23), and generic fresh coconut (2.10, p.24). The source supplies producer price per output unit, total production cost, cost per unit and productivity for each table. The detailed records and limitations are in docs/COMMODITY_60_BULK_AUDIT.md and docs/COMMODITY_60_BULK_DATA_REGISTER.md.
+Bulk extraction progress: the BPS SEP 2024 crop/estate publication was opened and table-level values were extracted for paddy (Table 2.1, printed p.15), dry shelled maize (2.2, p.16), shallot (2.3, p.17), cayenne pepper/rawit (2.7, p.21), oil-palm fresh fruit bunches (2.8, p.22), rubber latex (2.9, p.23), and generic fresh coconut (2.10, p.24). The source supplies producer price per output unit, total production cost, cost per unit and productivity for each table. The detailed records and limitations are in docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md and docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md.
 
 These 7 tables map to 6 directly comparable owner rows (#3, #4, #5, #6, #40, #48); generic coconut is only partial for #1/#2 because cultivar is not separated and the table's price is per kg, not the owner's direct-sale price per butir. Product-form notes: GKP paddy, dry shelled maize, shallot bulbs with leaves, fresh rawit, palm TBS/FFB, rubber latex and fresh coconut. Price and cost values remain 2024 survey averages, not 2025 market prices. BPS notes some cost/subsidy imputations are not yet estimated, so no row qualifies as a complete net-profit model.
 

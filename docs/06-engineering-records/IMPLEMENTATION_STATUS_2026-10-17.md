@@ -270,7 +270,7 @@ Bulk import acceptance rule: retain raw file and source metadata, normalize with
 
 ## Repository file-path integrity repair — 2026-10-17
 
-- The branch audit found four content/path mismatches: the owner chain-standard document was stored in `docs/AGENT_HANDOFF.md`; the Tier-chain test code was stored in `docs/COMMODITY_CHAIN_TIER_STANDARD.md`; the implementation ledger was stored in `tests/commodity_tier_chain.test.js`; and the handoff text was stored in `docs/IMPLEMENTATION_STATUS_2026-10-17.md`.
+- The branch audit found four content/path mismatches: the owner chain-standard document was stored in `docs/01-governance/AGENT_HANDOFF.md`; the Tier-chain test code was stored in `docs/COMMODITY_CHAIN_TIER_STANDARD.md`; the implementation ledger was stored in `tests/commodity_tier_chain.test.js`; and the handoff text was stored in `docs/IMPLEMENTATION_STATUS_2026-10-17.md`.
 - Restored each document/test to its intended path using the content already present in the branch. No gameplay price or owner benchmark was changed by this repair.
 - Re-run the Tier-chain test and check these paths before relying on earlier status statements.
 
@@ -581,7 +581,7 @@ Audit baseline: `9b93c431d14fcdca0d102f70c2e5d0fceef978c1` (documentation checkp
 
 ## 2026-10-19 audit tranche 2 — coconut and branch-specific contracts
 
-- Reviewed the coconut benchmark, commercial Tier 1–4 standard, unit-economics contract, historical-data contract, production-tier taxonomy, world-simulation contract, coconut data registry, transformation validator, and coconut regression test. Owner-locked values and their exclusions are now explicitly recorded in `docs/AGENT_HANDOFF.md`.
+- Reviewed the coconut benchmark, commercial Tier 1–4 standard, unit-economics contract, historical-data contract, production-tier taxonomy, world-simulation contract, coconut data registry, transformation validator, and coconut regression test. Owner-locked values and their exclusions are now explicitly recorded in `docs/01-governance/AGENT_HANDOFF.md`.
 - Important architecture distinction: commercial market-chain Tier 1–4 is not the same taxonomy as `js/production_tiers.js`; keep production transformation tier separate from market stage and do not use tier as a profit multiplier.
 - Branch audit: repository currently exposes `main`, `feat/production-tier-taxonomy`, and `fix/core-auto-warung-accounting-ui`. The feature branch is two commits beyond `7c9527f` due to this session's documentation records. The fix branch is five commits beyond the SHA recorded in its handoff; identities/diffs of those five commits still require individual audit. No branch merge/rebase performed.
 - Library review is still IN PROGRESS: `data game.docx` contains 223 pages/119 tables; full sequential review is not yet complete. No gameplay values or coconut benchmark values changed.
@@ -959,7 +959,7 @@ Bulk import acceptance rule: retain raw file and source metadata, normalize with
 
 ## Repository file-path integrity repair — 2026-10-17
 
-- The branch audit found four content/path mismatches: the owner chain-standard document was stored in `docs/AGENT_HANDOFF.md`; the Tier-chain test code was stored in `docs/COMMODITY_CHAIN_TIER_STANDARD.md`; the implementation ledger was stored in `tests/commodity_tier_chain.test.js`; and the handoff text was stored in `docs/IMPLEMENTATION_STATUS_2026-10-17.md`.
+- The branch audit found four content/path mismatches: the owner chain-standard document was stored in `docs/01-governance/AGENT_HANDOFF.md`; the Tier-chain test code was stored in `docs/COMMODITY_CHAIN_TIER_STANDARD.md`; the implementation ledger was stored in `tests/commodity_tier_chain.test.js`; and the handoff text was stored in `docs/IMPLEMENTATION_STATUS_2026-10-17.md`.
 - Restored each document/test to its intended path using the content already present in the branch. No gameplay price or owner benchmark was changed by this repair.
 - Re-run the Tier-chain test and check these paths before relying on earlier status statements.
 
@@ -1270,7 +1270,7 @@ Audit baseline: `9b93c431d14fcdca0d102f70c2e5d0fceef978c1` (documentation checkp
 
 ## 2026-10-19 audit tranche 2 — coconut and branch-specific contracts
 
-- Reviewed the coconut benchmark, commercial Tier 1–4 standard, unit-economics contract, historical-data contract, production-tier taxonomy, world-simulation contract, coconut data registry, transformation validator, and coconut regression test. Owner-locked values and their exclusions are now explicitly recorded in `docs/AGENT_HANDOFF.md`.
+- Reviewed the coconut benchmark, commercial Tier 1–4 standard, unit-economics contract, historical-data contract, production-tier taxonomy, world-simulation contract, coconut data registry, transformation validator, and coconut regression test. Owner-locked values and their exclusions are now explicitly recorded in `docs/01-governance/AGENT_HANDOFF.md`.
 - Important architecture distinction: commercial market-chain Tier 1–4 is not the same taxonomy as `js/production_tiers.js`; keep production transformation tier separate from market stage and do not use tier as a profit multiplier.
 - Branch audit: repository currently exposes `main`, `feat/production-tier-taxonomy`, and `fix/core-auto-warung-accounting-ui`. The feature branch is two commits beyond `7c9527f` due to this session's documentation records. The fix branch is five commits beyond the SHA recorded in its handoff; identities/diffs of those five commits still require individual audit. No branch merge/rebase performed.
 - Library review is still IN PROGRESS: `data game.docx` contains 223 pages/119 tables; full sequential review is not yet complete. No gameplay values or coconut benchmark values changed.
@@ -1451,7 +1451,7 @@ Audit baseline: `9b93c431d14fcdca0d102f70c2e5d0fceef978c1` (documentation checkp
 ## 2026-10-19 — owner-directed 60-commodity bulk audit
 
 - Workflow correction: owner explicitly directed that the 60 commodities must be researched together rather than in serial one-by-one sessions.
-- Created `docs/COMMODITY_60_BULK_AUDIT.md` (commit `026e64956ed8cff56a6e089f0c089e09016e1104`) with all 60 owner rows, shared source bundles, unit/product-form gates, and an initial evidence-status matrix. Updated the research program and agent handoff to enforce bulk coverage reporting (commits `bb8996446b21956f4203e016c17a77c338152fbf`, `d71071ccdaacb2568e1e778b7b252fd3272d7e49`).
+- Created `docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md` (commit `026e64956ed8cff56a6e089f0c089e09016e1104`) with all 60 owner rows, shared source bundles, unit/product-form gates, and an initial evidence-status matrix. Updated the research program and agent handoff to enforce bulk coverage reporting (commits `bb8996446b21956f4203e016c17a77c338152fbf`, `d71071ccdaacb2568e1e778b7b252fd3272d7e49`).
 - Official source bundles identified: BPS 2025 agricultural producer prices; BPS 2025 livestock/fishery producer prices; BPS SEP 2024 costs for the selected commodities actually surveyed; Kementan Statistik Pertanian 2025; separate ESDM/industry sources for mineral, energy and manufactured products.
 - This is an audit baseline, **not** a claim that all 60 commodities have verified prices, costs, yields or margins. Exact row-level extraction remains outstanding. No runtime parameters or commodity IDs changed; owner-approved coconut benchmark remains locked.
 - Documentation-only changes. No tests run for this checkpoint. Browser E2E remains outstanding. Continue on `feat/production-tier-taxonomy`; never edit `main`, and do not merge/rebase without resolving branch divergence first.
@@ -1459,14 +1459,14 @@ Audit baseline: `9b93c431d14fcdca0d102f70c2e5d0fceef978c1` (documentation checkp
 
 ## 2026-10-20 — bulk producer-price evidence added
 
-- Added 18 dated observations from Bapanas national producer-price data to `docs/COMMODITY_60_BULK_AUDIT.md` in commit `5eee351378dade4cdc73c0f5250c78815cb50255`. Observations cover June/November 2025 paddy GKP, dry shelled maize, dry soybean, bird's-eye chili, shallot, live cattle, live broiler chicken and layer eggs; curly red chili is only a comparator. Units, dates and product-form caveats are preserved.
+- Added 18 dated observations from Bapanas national producer-price data to `docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md` in commit `5eee351378dade4cdc73c0f5250c78815cb50255`. Observations cover June/November 2025 paddy GKP, dry shelled maize, dry soybean, bird's-eye chili, shallot, live cattle, live broiler chicken and layer eggs; curly red chili is only a comparator. Units, dates and product-form caveats are preserved.
 - The matrix still contains all 60 owner rows. At least 8 rows have a directly relevant price observation or clearly marked comparator; no row is yet confirmed as a complete price+cost+yield+loss+fixed-cost model. These are source observations, not game parameter approvals.
 - No runtime changes; docs only; tests not run. Main branch remains untouched. Next: bulk-extract applicable BPS 2025 price tables and BPS SEP/Kementan cost/yield evidence across all relevant rows.
 
 
 ## 2026-10-20 — bulk producer-price checkpoint and unit correction
 
-- Research docs updated: `docs/COMMODITY_60_BULK_AUDIT.md` commit `e376d6a2914b25837b382061ea20d5d857b8ef70`; `docs/COMMODITY_60_BULK_DATA_REGISTER.md` commit `146ba211184eb7d7cd2abbb53015f3088abb8260`; `docs/AGENT_HANDOFF.md` commit `6f7568a9b99cdd5cf1e66d4ab5c3b30fb6ceb2f3`.
+- Research docs updated: `docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md` commit `e376d6a2914b25837b382061ea20d5d857b8ef70`; `docs/COMMODITY_60_BULK_DATA_REGISTER.md` commit `146ba211184eb7d7cd2abbb53015f3088abb8260`; `docs/01-governance/AGENT_HANDOFF.md` commit `6f7568a9b99cdd5cf1e66d4ab5c3b30fb6ceb2f3`.
 - Added January 2026 Bapanas observations for the shared staple/livestock subset. Corrected Ayam Ras price units from incorrectly reported Rp/kg to source-defined Rp/ekor hidup. No conversion to kg was made.
 - Audit scope/status: 60/60 owner rows present; 8 rows have relevant producer-price evidence; 0 full cost models verified; 0 runtime values approved. The audit remains research-only and the coconut owner benchmark remains locked.
 - Runtime code unchanged. Tests not run (documentation-only). Browser E2E remains outstanding. Main untouched; feature branch divergence unresolved.

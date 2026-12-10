@@ -19,7 +19,7 @@ The official Ministry of Agriculture publication *Statistik Pertanian / Agricult
 
 ## Next bulk extraction batch
 
-Extract the five-year series and table metadata for all relevant owner rows in one pass: food crops, horticulture, plantation crops, livestock, aquaculture/capture fisheries, and then separate mining/energy/manufacturing source families. Cross-link extracted rows to `docs/COMMODITY_60_BULK_AUDIT.md` and `docs/COMMODITY_60_BULK_DATA_REGISTER.md`.
+Extract the five-year series and table metadata for all relevant owner rows in one pass: food crops, horticulture, plantation crops, livestock, aquaculture/capture fisheries, and then separate mining/energy/manufacturing source families. Cross-link extracted rows to `docs/02-research/commodities/COMMODITY_60_BULK_AUDIT.md` and `docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md`.
 
 ## Current coverage statement
 

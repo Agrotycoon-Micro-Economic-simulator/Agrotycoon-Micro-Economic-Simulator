@@ -1,53 +1,52 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-head_sha_verified_before_status_refresh: 7b14d187a6ec7d956be84ea324d1ad5911a47300
-head_verified_at: 2026-12-10
+head_before_this_status_commit: d05edd811fbe684601b53bffa946b695d2160582
+updated_at: 2026-12-10
 last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
 last_ci_run_id: 48553416917
 last_ci_result: success
-last_ci_scope: code_and_tests_at_last_ci_commit
-updated_at: 2026-12-10
+latest_commit_report: docs/01-governance/commit-reports/2026-12-10-d05edd8.md
 ---
 
-# STATUS — titik masuk kerja agent
+# STATUS — mandatory entry point for every new chat/agent
 
-**Baca berurutan:** STATUS.md → DECISIONS.md → docs/AGENT_HANDOFF.md → kontrak/dokumen domain yang relevan. Arsip handoff hanya dibuka untuk sejarah.
+Start sequence: this file → AGENT_HANDOFF.md → DECISIONS.md → relevant folder README → domain document. Master index: ../README.md.
 
-## Kondisi repository
-- Branch kerja: `feat/production-tier-taxonomy`.
-- HEAD terakhir diverifikasi sebelum commit refresh STATUS ini: `7b14d187a6ec7d956be84ea324d1ad5911a47300`. Karena pembaruan STATUS menghasilkan commit baru, agent berikutnya tetap wajib fetch HEAD branch sebelum write.
-- CI terakhir yang terverifikasi: run `48553416917`, SUCCESS untuk commit kode/test `eb79a7bbf7d8e8c602e41097f8b11149522fb75b`.
-- Commit dokumentasi setelah commit CI tersebut tidak mengubah kode/test pada rangkaian perubahan yang diperiksa. Jangan menyebut HEAD terbaru telah diuji CI; tidak ada run baru yang diklaim.
-- Handoff lama 511 KB disalin utuh ke `docs/handoff/archive/AGENT_HANDOFF_legacy_2026-12-10.md`; `docs/AGENT_HANDOFF.md` sekarang menjadi pedoman ringkas.
+## Repository state
+- Branch: feat/production-tier-taxonomy. Fetch branch/HEAD before every write.
+- HEAD before the current report/status follow-up: d05edd811fbe684601b53bffa946b695d2160582. The follow-up commit records the exact SHA of the documentation reorganization commit.
+- Last verified CI: run 48553416917, SUCCESS on eb79a7bbf7d8e8c602e41097f8b11149522fb75b only. This does not certify later commits.
+- Latest completed work commit report: [2026-12-10 documentation reorganization](commit-reports/2026-12-10-d05edd8.md).
+- Scope: documentation organization and agent-workflow controls only; no runtime code/data/test changes.
 
-## Fase aktif
-**Konsolidasi aturan kerja dan maturasi data ekonomi.** Riset → translasi parameter harga game → runtime tetap jalur terpisah. DOCX/Library → staging → approval → integrasi sistem. Gameplay/UI/NPC belum menjadi prioritas implementasi.
+## Active phase
+Organize evidence and establish a traceable research → game translation → runtime workflow. Research documents are permanent evidence sources, not direct game-price tables.
 
-## Keputusan sistem NPC yang berlaku
-- Populasi statistik/background: 200.000.000, dimodelkan agregat, bukan object NPC.
-- Pool NPC low-fidelity hingga 5.000 boleh disediakan dalam keadaan OFF/non-simulated ketika tidak diperlukan.
-- NPC individual aktif: target 100–500 sesuai kapasitas perangkat dan hasil profiling.
-- Maksimal 20 NPC terlihat dalam satu vision/viewport karakter; komposisi berganti ketika karakter berpindah.
-- Dialog/pidato (termasuk 1.000+ konten untuk presiden) adalah data naratif berbasis kondisi, bukan jumlah object NPC.
-- Keputusan desain ini belum membuktikan implementasi runtime.
+## Folder map and translation destinations
+- 01-governance/: STATUS, handoff, decisions, immutable owner benchmark, monthly handoff and per-commit reports. Output: work control and traceability.
+- 02-research/commodities/: 60-commodity evidence audit/register, research program, Tier 1 research and chain standard. Translate into proposed commodity inputs/outputs, HPP evidence, price bounds and regional drivers via 03-economic-translation/.
+- 02-research/official-statistics/: BPS/Kementan extraction, production/price evidence and historical data contract. Translate into validated regional supply, production and producer-stage price/cost evidence via 03-economic-translation/.
+- 02-research/market-intelligence/: competitor patterns and data-maturation gates. Translate into design requirements and validation gates, not raw market prices.
+- 03-economic-translation/: research-to-game protocol and inventory/runtime crosswalk. Output: approved game parameters mapped to existing engine fields.
+- 04-economic-models/: national/regional market, national economy plan, unit economics and world simulation contracts. Output: implementation targets in existing economy/runtime modules.
+- 05-game-design/: core design and production-tier contract. Output: system/gameplay specifications after economy gates pass.
+- 06-engineering-records/: historical implementation ledger. Verify code/tests at current HEAD.
 
-## Gate dan blocker
-1. Skema dan folder staging DOCX/Library belum menjadi jalur intake runtime yang selesai; record harus diklasifikasi dan disetujui sebelum integrasi.
-2. Penggunaan NULL sebagai nilai operasional, fallback, imputasi, proksi, asumsi, atau data sintetis memerlukan izin owner.
-3. Kelengkapan bukti, bentuk produk, denominator, satuan, dan regional crosswalk masih harus diverifikasi per komoditas; jangan klaim 60/60 siap.
-4. Translasi harga harus dibuktikan terhubung ke inisialisasi market runtime sebelum dinyatakan terintegrasi.
-5. Batas NPC existing 1.000–5.000 pada modul lama perlu direkonsiliasi saat fase implementasi disetujui; jangan ubah kode pada fase dokumentasi ini.
-6. Konflik angka biaya/upah kelapa yang belum diklarifikasi tetap open item; jangan diselesaikan dengan tebakan.
+## Owner constraints and gates
+- Research evidence ≠ translated game parameters ≠ runtime state.
+- Never delete research, raw evidence or historical checkpoints as cleanup.
+- NULL means missing evidence. No operational NULL, zero substitution, proxy, estimate, interpolation or synthetic production value without owner approval.
+- Derived values require traceable valid inputs, units, denominator and formula; extra assumptions require approval.
+- Owner es-kelapa benchmark is immutable; see ES_KELAPA_OWNER_BENCHMARK.md.
+- NPC decisions are design requirements, not proof of implementation.
+- Do not claim 60/60 evidence-complete or runtime-integrated without per-commodity proof.
 
-## Tiga pekerjaan berikutnya
-1. Audit semua DOCX/Library dan petakan record desain ke staging dengan sumber, halaman, scope, satuan, periode, dan approval status.
-2. Audit dokumen GitHub untuk duplikasi dan ketidakrelevanan; ajukan daftar kandidat penghapusan kepada owner sebelum menghapus apa pun.
-3. Lanjutkan validasi evidence/crosswalk dan integrasi ekonomi sesuai kontrak existing, tanpa membuat nilai pengganti tanpa izin.
+## Current task queue
+1. Finish stale internal-link audit for moved documents; repair links without changing research content.
+2. Audit document purpose/overlap. Keep distinct audit/register/program/ledger roles. Ask owner before deletion or merging source documents.
+3. Continue evidence maturation and translation only after inspecting source evidence and current runtime modules.
+4. For implementation: inspect existing engine/API/tests, implement in existing architecture, run relevant tests and report exact results.
 
-## Larangan
-- Jangan ubah `main`, branch, riwayat Git, `peta.html`, atau `js/map_engine.js`.
-- Jangan menghapus dokumen/data yang belum disetujui owner.
-- Jangan mengarang atau mengimputasi nilai; jangan memakai NULL sebagai nilai runtime tanpa izin.
-- Jangan mengimplementasikan UI/NPC/streaming sebelum gate data dan persetujuan fase.
-- Jangan klaim test/CI lulus tanpa hasil run untuk commit yang dinyatakan.
+## Mandatory per-commit reports
+Every work commit gets one report in 01-governance/commit-reports with exact SHA/parent, date, objective/scope, changed files, sources, translation/runtime destination, test commands/results, CI run/commit/result or NOT RUN, gaps/approvals and next task. If SHA is unavailable before report creation, the immediately following commit records the preceding commit. Monthly handoff is supplementary. Never infer test/CI success.

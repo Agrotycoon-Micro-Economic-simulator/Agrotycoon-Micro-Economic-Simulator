@@ -17,7 +17,7 @@ All 60 catalog commodities have a province demand index and regional stock/produ
 
 Regional prices use local stock-cover and logistics disruption. Active representative agents adjust supply/demand intent daily. A Lampung shock changes Lampung's local quote, not all national prices. Logistics reroute intent is not yet a physical interprovincial shipment network. The government reserve model starts with 25% of monthly demand index, targets 30 days, procures up to 5% of monthly demand when below target, releases up to 15% of monthly demand when cover is below 10 days and local price index exceeds 1.15, and imports up to 10% of monthly demand subject to treasury. These are experimental game parameters.
 
-For full details, source metadata, formulas, administrative caveats and next research tasks, see `docs/NATIONAL_COUNTRY_AND_REGIONAL_MARKET_MODEL.md`.
+For full details, source metadata, formulas, administrative caveats and next research tasks, see `docs/04-economic-models/NATIONAL_COUNTRY_AND_REGIONAL_MARKET_MODEL.md`.
 
 ## Data layers
 1. Raw observations (immutable): source, source URL, dataset title, source row/key, observed date or period, geography/code, commodity/indicator, market level, unit, value, retrieval date, license/usage notes, quality status.

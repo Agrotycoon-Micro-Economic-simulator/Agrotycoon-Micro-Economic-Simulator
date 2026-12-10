@@ -90,7 +90,7 @@ Research all 60 owner-listed commodities in one coordinated matrix. Do not seria
 4. **Production/population and area:** Kementerian Pertanian, *Statistik Pertanian 2025*, and relevant directorate statistics. Production volume is not itself unit cost, yield guarantee, or profit. https://repository.pertanian.go.id/handle/123456789/29539
 5. **Mining/energy/manufacturing:** commodity-specific ESDM, Ditjen Minerba, BPS industrial statistics, SKK Migas/ESDM, and official benchmark-price regulations where applicable. Distinguish mine gate/wellhead from export, smelter, refinery, factory-gate and delivered prices. Benchmark price is not automatically realized netback.
 6. **Owner blueprint:** `Agrotycoon file blueprint/harga komoditi.docx` controls the 60 names and intended chain. It is an inventory/chain blueprint, not empirical proof of prices, yields, costs or margins.
-7. **Runtime crosswalk:** `docs/COMMODITY_INVENTORY_CROSSWALK.md`; maintain separate canonical node IDs for different cultivars, product forms and stages. No silent aliasing.
+7. **Runtime crosswalk:** `docs/03-economic-translation/COMMODITY_INVENTORY_CROSSWALK.md`; maintain separate canonical node IDs for different cultivars, product forms and stages. No silent aliasing.
 
 ## Unified 60-row coverage matrix
 
@@ -180,8 +180,8 @@ For each owner row capture: source URL/title/table/page; release and observation
 - Never label a row complete based on a category-level source alone.
 - Never calculate “net profit” from selling price minus variable inputs if labor, fixed costs, losses and transport are omitted.
 - Keep `productionTier` separate from `marketStage`.
-- Do not alter runtime catalogue IDs, prices, yields, recipes, costs or margins until the owner mapping and save-migration gates in `docs/COMMODITY_INVENTORY_CROSSWALK.md` are satisfied.
-- Update this file, `docs/REAL_COMMODITY_RESEARCH_PROGRAM.md`, `docs/REAL_COMMODITY_TIER1_RESEARCH.md`, and `docs/AGENT_HANDOFF.md` at bulk checkpoints; report evidence coverage across the whole set, not only the last row worked.
+- Do not alter runtime catalogue IDs, prices, yields, recipes, costs or margins until the owner mapping and save-migration gates in `docs/03-economic-translation/COMMODITY_INVENTORY_CROSSWALK.md` are satisfied.
+- Update this file, `docs/02-research/commodities/REAL_COMMODITY_RESEARCH_PROGRAM.md`, `docs/02-research/commodities/REAL_COMMODITY_TIER1_RESEARCH.md`, and `docs/01-governance/AGENT_HANDOFF.md` at bulk checkpoints; report evidence coverage across the whole set, not only the last row worked.
 
 
 ## 2026-10-20 — bulk producer-price extraction checkpoint
@@ -304,7 +304,7 @@ The BPS 2025 livestock/fishery producer-price publication page was verified (Cat
 
 ## 2026-10-20 — Kementan historical producer-price bulk tranche
 
-Added `docs/KEMENTAN_2025_PRICE_BULK_EXTRACTION.md` with the national annual producer-price table from Kementan Pusdatin *Statistik Harga Komoditas Pertanian 2025*. Extracted 104 exact values from Table 2.1 (26 commodity categories × 2021–2024) and 27 non-dash values from Table 1.1 (paddy by farmer/mill stage, quality and year, including limited Jan–Nov 2025 data). Source links, exact series, unit and period limitations are recorded in the extraction ledger.
+Added `docs/02-research/official-statistics/KEMENTAN_2025_PRICE_BULK_EXTRACTION.md` with the national annual producer-price table from Kementan Pusdatin *Statistik Harga Komoditas Pertanian 2025*. Extracted 104 exact values from Table 2.1 (26 commodity categories × 2021–2024) and 27 non-dash values from Table 1.1 (paddy by farmer/mill stage, quality and year, including limited Jan–Nov 2025 data). Source links, exact series, unit and period limitations are recorded in the extraction ledger.
 
 Interpretation gate: this source adds historical producer-price coverage but does not provide matched costs/yields and does not validate 26 owner rows. Most recent Table 2.1 values are for 2024. Stage/form checks still apply: liveweight animal price is not meat price, kelapa tua per nut does not distinguish owner cultivars, and coffee/rubber processing form must be matched. No game values or IDs changed; no tests run.
 
@@ -316,24 +316,24 @@ The extracted historical producer-price tables now provide category-level price 
 
 ### 2026-10-20 — detailed Kementan provincial tables
 
-A second crosswalk records table numbers and printed pages from *Statistik Harga Komoditas Pertanian 2025*. Category-level historical price series now map to 27 owner rows, including newly confirmed #8, #14, #16, #17, #18, #19, #39, #40, #42 and #48. This is price-evidence coverage only. #1/#2 generic coconut, #24 Cavendish versus Ambon, #33 duck eggs versus live ducks, #36 native chicken versus generic live chicken, and #46/#47 white versus black pepper remain product-form mismatches. See `docs/KEMENTAN_PROVINCE_PRICE_CROSSWALK.md` for exact table/page/unit crosswalk and selected province values.
+A second crosswalk records table numbers and printed pages from *Statistik Harga Komoditas Pertanian 2025*. Category-level historical price series now map to 27 owner rows, including newly confirmed #8, #14, #16, #17, #18, #19, #39, #40, #42 and #48. This is price-evidence coverage only. #1/#2 generic coconut, #24 Cavendish versus Ambon, #33 duck eggs versus live ducks, #36 native chicken versus generic live chicken, and #46/#47 white versus black pepper remain product-form mismatches. See `docs/02-research/official-statistics/KEMENTAN_PROVINCE_PRICE_CROSSWALK.md` for exact table/page/unit crosswalk and selected province values.
 
 
 ### 2026-10-20 — Kementan production-statistics source registered
 
-Located the official *Statistik Pertanian / Agricultural Statistics 2025* source, covering five-year series across farming production/population, upstream inputs, downstream trade, prices and consumption. Scope and evidence-use limits are recorded in `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`. This is source discovery, not numeric extraction; counts of exact observations, cost metrics, productivity metrics and validated models do not increase. Production totals must not be treated as yield without a matching harvested-area/population denominator. Complete models remain 0/60 and runtime approvals remain 0/60. Documentation-only; tests not run.
+Located the official *Statistik Pertanian / Agricultural Statistics 2025* source, covering five-year series across farming production/population, upstream inputs, downstream trade, prices and consumption. Scope and evidence-use limits are recorded in `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`. This is source discovery, not numeric extraction; counts of exact observations, cost metrics, productivity metrics and validated models do not increase. Production totals must not be treated as yield without a matching harvested-area/population denominator. Complete models remain 0/60 and runtime approvals remain 0/60. Documentation-only; tests not run.
 
 
 ### 2026-10-20 — production source locator pass
 
-A table-of-contents locator pass was recorded in `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`. It identifies Kementan production/area targets for secondary crops (Tables 2.1.1–2.1.13, printed pp.109–121), livestock production/population (Table 2.4.1 and population Tables 2.4.2–2.4.15, pp.270–284), and plantation production/productivity (including Tables 2.3.30 and 2.3.34–2.3.39, pp.250, 254–259). BPS *Statistik Tanaman Perkebunan Tahunan Indonesia 2025* is also registered as a focused source for the plantation rows. This work located tables but did not transcribe numeric rows because the 11.57 MB Kementan PDF could not be opened in full by the extraction viewer. No observation counts are increased by source navigation.
+A table-of-contents locator pass was recorded in `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`. It identifies Kementan production/area targets for secondary crops (Tables 2.1.1–2.1.13, printed pp.109–121), livestock production/population (Table 2.4.1 and population Tables 2.4.2–2.4.15, pp.270–284), and plantation production/productivity (including Tables 2.3.30 and 2.3.34–2.3.39, pp.250, 254–259). BPS *Statistik Tanaman Perkebunan Tahunan Indonesia 2025* is also registered as a focused source for the plantation rows. This work located tables but did not transcribe numeric rows because the 11.57 MB Kementan PDF could not be opened in full by the extraction viewer. No observation counts are increased by source navigation.
 
 Checkpoint remains: 60/60 owner rows in the audit matrix; 27 owner rows mapped to category-level historical price evidence; 0/60 complete validated economic models; 0/60 runtime approvals. No canonical IDs or game parameters changed. Documentation-only; tests not run.
 
 
 ### 2026-10-20 — BPS horticulture and seasonal-estate source expansion
 
-Registered two additional official source families in `docs/COMMODITY_60_BULK_DATA_REGISTER.md` and `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`:
+Registered two additional official source families in `docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md` and `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`:
 
 - BPS *Statistik Hortikultura 2025* (released 2026-06-12): production, harvested area and productive-plant counts for 18 strategic horticultural commodities. Apply only where an owner commodity is explicitly included.
 - BPS *Statistik Tanaman Perkebunan Semusim Indonesia 2025 (Tebu dan Tembakau)* (released 2026-08-31, revised 2026-09-16): area and production by province and management status; relevant to #44 Tebu. Cane tonnage is not equivalent to sugar output or farmer net revenue.
@@ -343,21 +343,21 @@ This is source registration, not numeric extraction. No exact observation counts
 
 ### 2026-10-20 — first numeric production tranche (BPS food crops)
 
-Added five rounded national annual indicators covering two owner rows (#3 padi and #4 maize) to `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`: paddy harvested area (~10.05 million ha), paddy production (53.14 million tonnes GKG), rice output for food consumption (30.62 million tonnes), maize harvested area (~2.55 million ha), and maize production (20.48 million tonnes at 28% moisture). The source URLs, release dates, geography, product bases and limits are recorded in the production register.
+Added five rounded national annual indicators covering two owner rows (#3 padi and #4 maize) to `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`: paddy harvested area (~10.05 million ha), paddy production (53.14 million tonnes GKG), rice output for food consumption (30.62 million tonnes), maize harvested area (~2.55 million ha), and maize production (20.48 million tonnes at 28% moisture). The source URLs, release dates, geography, product bases and limits are recorded in the production register.
 
 Classification: **2 commodity records / 5 numeric indicators**, with published rounding preserved. These are national 2024 aggregates; no farm-level yield, costs, farm-gate price, loss rate or profit is inferred. Paddy GKG and rice-equivalent output remain separate bases; maize moisture basis remains explicit. This is numeric production extraction, not economic validation. The checkpoint remains 60/60 inventory rows, 27 owner rows with category-level historical price evidence, 0/60 complete validated economic models, 0/60 economically verified rows and 0/60 runtime approvals. No game data or canonical IDs changed. Documentation-only; tests not run.
 
 
 ### 2026-10-20 — second numeric production tranche (BPS seasonal vegetables)
 
-Recorded eight 2024 national production indicators from the BPS table *Produksi Tanaman Sayuran dan Buah-Buahan Semusim Menurut Jenis Tanaman*: owner rows #5 cabai rawit, #6 bawang merah, #7 kentang, #8 tomat, #16 kubis, #17 wortel, #19 ketimun, and #21 bawang putih. Values, source URL, period, geography and the published unit (kuintal) are in `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`.
+Recorded eight 2024 national production indicators from the BPS table *Produksi Tanaman Sayuran dan Buah-Buahan Semusim Menurut Jenis Tanaman*: owner rows #5 cabai rawit, #6 bawang merah, #7 kentang, #8 tomat, #16 kubis, #17 wortel, #19 ketimun, and #21 bawang putih. Values, source URL, period, geography and the published unit (kuintal) are in `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`.
 
 This adds 8 crop records / 8 production indicators to the numeric production register. Values are preserved in the published unit; no conversion to tonnes or yield is silently performed. Matching harvested-area denominators, costs, product-grade losses and farm-gate revenue remain separate evidence requirements. Current gate: 60/60 owner inventory rows, 27 rows with category-level historical price evidence, 0/60 complete validated economic models, 0/60 economically verified rows and 0/60 runtime approvals. No runtime or canonical ID changes. Documentation-only; tests not run.
 
 
 ### 2026-10-20 — third numeric production tranche (BPS annual plantation crops)
 
-Transcribed seven national 2024 production indicators from the BPS table *Produksi Tanaman Perkebunan Menurut Provinsi dan Jenis Tanaman (Ribu Ton)* into `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`: oil palm 45,436.20; coconut 2,792.23; rubber 2,132.09; coffee 813.35; cocoa 617.11; tea 118.90; and sugarcane 2,465.51, all in thousand tonnes. Source: https://www.bps.go.id/id/statistics-table/2/MjU2NiMy/produksi-tanaman-perkebunan-menurut-provinsi-dan-jenis-tanaman--ribu-ton-.html
+Transcribed seven national 2024 production indicators from the BPS table *Produksi Tanaman Perkebunan Menurut Provinsi dan Jenis Tanaman (Ribu Ton)* into `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`: oil palm 45,436.20; coconut 2,792.23; rubber 2,132.09; coffee 813.35; cocoa 617.11; tea 118.90; and sugarcane 2,465.51, all in thousand tonnes. Source: https://www.bps.go.id/id/statistics-table/2/MjU2NiMy/produksi-tanaman-perkebunan-menurut-provinsi-dan-jenis-tanaman--ribu-ton-.html
 
 The source is the national row of the provincial plantation-production table, not the separate large-plantation-only series. Product-form gates remain active: generic coconut is not cultivar-specific; generic coffee is not a robusta-only series; rubber, palm, cocoa and tea need explicit output-stage matching; sugarcane tonnage is not sugar output. This tranche adds 7 crop records / 7 production indicators, but does not add verified economic models or runtime approvals. No game data or canonical IDs changed. Documentation-only; tests not run.
 
@@ -373,7 +373,7 @@ These are national aggregate production-to-area ratios, not verified farm-level 
 
 ### 2026-10-20 — BPS plantation production matched to total planted area (denominator gate remains open)
 
-Matched the seven 2024 national production values for oil palm, coconut, rubber, coffee, cocoa, tea and sugarcane to the BPS 2024 national total-area values. Production values are in thousand tonnes and total planted area is in thousand hectares, both at Indonesia level. Exact area values and source URLs are recorded in `docs/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`.
+Matched the seven 2024 national production values for oil palm, coconut, rubber, coffee, cocoa, tea and sugarcane to the BPS 2024 national total-area values. Production values are in thousand tonnes and total planted area is in thousand hectares, both at Indonesia level. Exact area values and source URLs are recorded in `docs/02-research/official-statistics/KEMENTAN_PRODUCTION_STATISTICS_2025_REGISTER.md`.
 
 Sources:
 - Production: https://www.bps.go.id/id/statistics-table/2/MjU2NiMy/produksi-tanaman-perkebunan-menurut-provinsi-dan-jenis-tanaman--ribu-ton-.html (BPS table updated 2026-08-27).
@@ -431,7 +431,7 @@ Exact national-row series extracted from Tables 2.6–2.8:
 - **Ubi jalar / ketela rambat**, Table 2.7, p. 25: 2020 Rp4,626/kg; 2021 Rp4,519/kg; 2022 Rp4,815/kg; 2023 Rp5,023/kg; 2024 Rp6,401/kg.
 - **Bawang merah**, Table 2.8, p. 26: 2020 Rp26,684/kg; 2021 Rp23,914/kg; 2022 Rp27,084/kg; 2023 Rp26,919/kg; 2024 Rp31,673/kg.
 
-Each is an annual historical producer-price series, not a live 2026 quote, owner observation, retail price, or cost/profit model. Variety/grade details are not fully specified by these table titles; preserve that limitation. Exact provenance and source URL are in `docs/COMMODITY_60_BULK_DATA_REGISTER.md`.
+Each is an annual historical producer-price series, not a live 2026 quote, owner observation, retail price, or cost/profit model. Variety/grade details are not fully specified by these table titles; preserve that limitation. Exact provenance and source URL are in `docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md`.
 
 Coverage effect: 3 additional owner-row candidate price series now have five annual values each. This does **not** change the global 60-row matrix or establish any complete Tier 1–4 model. No runtime parameters, recipes, canonical IDs, or owner-locked coconut/es-kelapa values changed. Tests not run; documentation-only update.
 
@@ -448,7 +448,7 @@ The full register contains source IDs and annual series. All six candidate crop 
 
 ## Consolidated producer-price extraction — Table 2.1 (2026-10-22)
 
-Extracted the full 26-row national annual summary from Kementan Pusdatin, *Statistik Harga Komoditas Pertanian Tahun 2025*, Table 2.1, printed p. 19 / PDF p. 45, source credited to BPS. The table reports 2021–2024 prices and 2023–2024 growth. The exact 26 rows × 4 annual values (104 observations), units, growth and source IDs are recorded in `docs/COMMODITY_60_BULK_DATA_REGISTER.md`.
+Extracted the full 26-row national annual summary from Kementan Pusdatin, *Statistik Harga Komoditas Pertanian Tahun 2025*, Table 2.1, printed p. 19 / PDF p. 45, source credited to BPS. The table reports 2021–2024 prices and 2023–2024 growth. The exact 26 rows × 4 annual values (104 observations), units, growth and source IDs are recorded in `docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md`.
 
 The consolidated table adds comparable producer-stage evidence across grains/legumes, roots, horticulture, plantation crops and livestock: maize, mung bean, soybean, peanut, potato, red chili, bird's-eye chili, garlic, banana, citrus, salak, robusta coffee, pepper, rubber, dried clove, cattle, buffalo, goat, pig, generic live chicken and layer eggs, while also independently cross-checking previously recorded singkong, ubi jalar, shallot, mango and coconut observations. Source units are preserved: Rp/kg for most crops, Rp/sisir for banana, Rp/butir for mature coconut, Rp/kg liveweight for livestock, and Rp/kg for eggs.
 
@@ -488,7 +488,7 @@ BPS SEP 2024 Table 2.4, printed p.17 / PDF p.34: per-head production Rp1,732.79k
 
 ## Aquaculture output/value anchors added to the 60-row matrix (2026-10-24)
 
-BPS's 2024 statistical tables sourced to KKP provide national aquaculture production volumes and production values by main commodity. The crosswalk is recorded in `docs/COMMODITY_60_BULK_DATA_REGISTER.md` with the original units and calculated implied Rp/kg values for patin, lele, nila, ikan mas, kakap, bandeng, rumput laut, kerapu, udang and “ikan lainnya.”
+BPS's 2024 statistical tables sourced to KKP provide national aquaculture production volumes and production values by main commodity. The crosswalk is recorded in `docs/02-research/commodities/COMMODITY_60_BULK_DATA_REGISTER.md` with the original units and calculated implied Rp/kg values for patin, lele, nila, ikan mas, kakap, bandeng, rumput laut, kerapu, udang and “ikan lainnya.”
 
 These calculated ratios are **implied production value per kg**, not observed transaction prices, profit, or farm-gate price quotes. The production table reports tonnes and the value table thousand rupiah, so the quotient is numerically Rp/kg; it still requires product-stage and methodology reconciliation before it can support a game price. “Gurame” is shown as a dash in the national row in both tables and is treated as unavailable, not zero.
 
