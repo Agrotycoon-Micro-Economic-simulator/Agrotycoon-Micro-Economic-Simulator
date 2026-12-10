@@ -218,7 +218,7 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
   transactionUnit:ref?ref.unit:null,
   transactionProductForm:ref?ref.productForm:null,
   sourceUnitMassKg:ref?parseExactMassUnitKg(ref.unit):null,
-  sourceUnitNormalizationStatus:ref&&parseExactMassUnitKg(ref.unit)!==null?"exact_mass_unit_normalization_only":"blocked_non_mass_unit_requires_item_weight",
+  sourceUnitNormalizationStatus:!ref?"missing_source_unit_reference":parseExactMassUnitKg(ref.unit)!==null?"exact_mass_unit_normalization_only":"blocked_non_mass_unit_requires_item_weight",
   inventoryBaseUnit:"legacy_simulation_index",
   physicalInventoryBaseUnit:null,
   conversionFactor:null,
@@ -231,6 +231,30 @@ const QUANTITY_CONTRACT_REGISTRY=Object.freeze(Object.fromEntries(COMMODITIES.ma
 })));
 function getQuantityContract(commodityId){return QUANTITY_CONTRACT_REGISTRY[String(commodityId)]||null;}
 function canConvertQuantity(commodityId){const c=getQuantityContract(commodityId);return !!(c&&c.conversionStatus==="verified"&&Number.isFinite(c.conversionFactor)&&c.conversionFactor>0&&c.physicalInventoryBaseUnit);}
+function auditQuantityContractCoverage(){
+ const ids=COMMODITIES.map(c=>c.id);
+ const missingSourceUnitReferenceIds=ids.filter(id=>!MARKET_UNIT_REGISTRY[id]);
+ const sourceUnitReferenceIds=ids.filter(id=>!!MARKET_UNIT_REGISTRY[id]);
+ const exactMassTransactionUnitIds=sourceUnitReferenceIds.filter(id=>QUANTITY_CONTRACT_REGISTRY[id].sourceUnitNormalizationStatus==="exact_mass_unit_normalization_only");
+ const nonMassTransactionUnitIds=sourceUnitReferenceIds.filter(id=>QUANTITY_CONTRACT_REGISTRY[id].sourceUnitNormalizationStatus==="blocked_non_mass_unit_requires_item_weight");
+ const physicalInventoryConversionEnabledIds=ids.filter(id=>canConvertQuantity(id));
+ return {
+  catalogCount:ids.length,
+  quantityContractCount:Object.keys(QUANTITY_CONTRACT_REGISTRY).length,
+  sourceUnitReferenceCount:sourceUnitReferenceIds.length,
+  missingSourceUnitReferenceCount:missingSourceUnitReferenceIds.length,
+  missingSourceUnitReferenceIds,
+  exactMassTransactionUnitCount:exactMassTransactionUnitIds.length,
+  exactMassTransactionUnitIds,
+  nonMassTransactionUnitCount:nonMassTransactionUnitIds.length,
+  nonMassTransactionUnitIds,
+  physicalInventoryConversionEnabledCount:physicalInventoryConversionEnabledIds.length,
+  physicalInventoryConversionEnabledIds,
+  physicalInventoryConversionBlockedCount:ids.length-physicalInventoryConversionEnabledIds.length,
+  legacyQuantityScaleStatus:"unconverted_legacy_simulation_index",
+  physicalConversionStatus:"blocked_until_commodity_specific_factor_and_test_are_verified"
+ };
+}
 // Exact producer transaction mass normalization only. This never converts legacy game inventory.
 // Non-mass units (buah, ekor, ikat, sisir) require item-specific weight evidence and remain blocked.
 function getProducerUnitMassKg(commodityId){
@@ -255,7 +279,7 @@ function normalizeProducerQuoteToKg(commodityId,pricePerTransactionUnit){
  if(pricePerTransactionUnit===null||pricePerTransactionUnit===undefined||pricePerTransactionUnit===""||!Number.isFinite(price)||price<0)return {ok:false,reason:"invalid_price",commodityId:String(commodityId)};
  return {ok:true,commodityId:String(commodityId),inputPrice:price,inputUnit:unit.transactionUnit,pricePerKg:price/unit.massKg,outputUnit:"Rp/kg",kgPerTransactionUnit:unit.massKg,productForm:unit.productForm,source:unit.source,period:unit.period,status:unit.status};
 }
-if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.3.0",registry:MARKET_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
+if(typeof window!=="undefined")window.AgroCommodityUnits={version:"0.4.0",registry:MARKET_UNIT_REGISTRY,quantityContracts:QUANTITY_CONTRACT_REGISTRY,getQuantityContract,canConvertQuantity,auditQuantityContractCoverage,getProducerUnitMassKg,normalizeProducerQuantityToKg,normalizeProducerQuoteToKg};
 
 const COMMODITY_ECONOMICS={
  kelapa:{unit:"buah",growDays:1080,yieldPerCycle:20,cyclesDays:30,farmerPrice:3500,retailPrice:13000,processed:{name:"Es kelapa",outputUnit:"gelas",inputPerUnit:1,price:13000,otherCost:2500},notes:"Harga tengkulak mengikuti harga game kelapa yang sudah ada; bukan harga nasional yang seragam."},
