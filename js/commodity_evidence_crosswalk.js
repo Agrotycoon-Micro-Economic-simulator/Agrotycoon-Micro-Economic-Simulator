@@ -70,7 +70,7 @@
     melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     stroberi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     vanili:{keys:[],types:[],price:"no_comparable_price_observation"},
-    lada:{keys:[],types:[],price:"no_comparable_price_observation"},
+    lada:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_grade_gate",stage:["producer"]},
     kapas:{keys:[],types:[],price:"no_comparable_price_observation"},
     tembakau:{keys:[],types:[],price:"no_comparable_price_observation"},
     ayam_pedaging:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024","bpsLivestockFishProducerPriceExtremes2024","kementanProducerPrices2024"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"generic_live_chicken_price_subtype_gate",stage:["producer_live_weight","consumer_meat","producer"]},
