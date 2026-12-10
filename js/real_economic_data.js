@@ -1420,6 +1420,67 @@ window.REAL_ECONOMIC_DATA={
      [null,null,null,null,35495]
     ],
     translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   pepaya:{
+    table:"2.24",productForm:"pepaya; variety/quality grade not specified",
+    years:[2020,2021,2022,2023,2024],national:[4223,4220,4366,4553,5311],
+    values:[
+     [4192,3969,3659,3754,3474],[3794,3758,3896,4007,4120],[2388,2451,2565,2759,3136],
+     [4957,5000,5041,5106,6483],[4028,4187,4354,4662,6824],[3096,3267,3674,3838,3564],
+     [3652,2938,3140,3150,2192],[2887,2903,2649,2821,3511],[4261,4334,4278,4168,4555],
+     [3768,3640,3652,3909,5631],[2660,2592,2674,2974,3608],[3048,2924,3044,3294,3358],
+     [3341,3168,3862,4620,4567],[2538,2515,2669,2943,2843],[4756,4385,4594,4819,4273],
+     [3695,3658,4059,4328,4675],[3210,3605,3366,3293,4737],[5748,6134,6534,6800,8410],
+     [3700,3879,4128,4471,5463],[4697,5031,6025,7122,6566],[3971,4111,4312,4226,5004],
+     [5359,5380,5571,5861,5932],[6360,5998,5969,5861,4910],[4671,4578,5079,5613,6550],
+     [3731,3816,3804,4188,4766],[3750,3747,3837,4066,4994],[3633,3705,3971,4462,4394],
+     [3302,3319,3656,3258,3484],[3696,3685,3517,3322,4272],[7968,8267,8053,7587,7207],
+     [3239,3275,3391,3627,5331],[9477,9020,8929,8965,11658],[null,null,null,null,8089],
+     [null,null,null,null,7793],[null,null,null,null,7793],[null,null,null,null,9503],
+     [null,null,null,null,null]
+    ],
+    translationStatus:"relative_regional_factor_preview_allowed_anchor_and_quality_approval_pending"
+   },
+   semangka:{
+    table:"2.28",productForm:"semangka; quality grade not specified",
+    years:[2020,2021,2022,2023,2024],national:[6777,7292,7443,7651,8309],
+    values:[
+     [4320,4459,4957,4916,4894],[2778,3085,3445,4023,4344],[6121,5995,5739,5539,4936],
+     [5192,4993,5571,6602,null],[5006,5322,5947,6539,7228],[3480,4019,4177,4513,5079],
+     [4962,4878,4412,4594,5300],[2374,2474,2777,4071,5288],[3449,3679,4261,4337,5846],
+     [5514,4995,5725,5436,null],[3293,3391,3488,3739,5895],[4453,4303,4179,5025,6215],
+     [1984,2339,2728,2681,4179],[3668,3657,3986,4212,5317],[4684,4743,4852,4610,null],
+     [3221,3158,3724,4062,5006],[2270,1533,1295,1294,null],[null,null,null,null,15768],
+     [5131,5211,5161,5277,6073],[3880,4154,5238,5678,null],[6990,7232,7272,7957,null],
+     [5278,5438,5761,6051,7254],[null,null,null,null,6940],[7000,7000,7000,null,null],
+     [2896,2802,3976,3976,5755],[2700,null,null,null,null],[null,8485,8485,8485,5682],
+     [null,null,null,null,null],[4472,4472,4472,4472,null],[null,null,null,null,null],
+     [14230,15819,19997,19860,14795],[10833,10000,10000,10000,12498],[15000,15000,15000,15000,15321],
+     [null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null],[null,null,null,null,null]
+    ],
+    translationEligibility:false,
+    translationStatus:"blocked_pending_source_outlier_review_and_regional_comparability_check"
+   },
+   kelapa:{
+    table:"2.29",productForm:"kelapa tua belum dikupas",
+    unit:"Rp/butir",years:[2020,2021,2022,2023,2024],national:[3003,3248,3283,3291,3422],
+    values:[
+     [1888,1952,2199,2252,2593],[3178,3639,3844,3835,4023],[2873,3176,3263,3529,3719],
+     [3448,3669,3778,3857,4685],[3370,3713,3892,3687,3825],[3134,3512,3779,3961,2912],
+     [2756,2982,2943,2591,2873],[2752,3077,3217,3558,3458],[4316,4563,4825,5081,5117],
+     [2228,2324,2328,2384,2599],[2983,3311,3292,3498,3903],[2973,3223,3092,3043,4162],
+     [4061,4140,3752,3420,4025],[5154,5210,4892,4966,5122],[2600,2741,2497,2376,2690],
+     [3777,4074,3641,3521,3992],[5047,5315,5017,4878,4147],[2137,2212,2279,2295,2695],
+     [2878,3220,3040,2665,2508],[3784,3911,3982,4368,4684],[3662,3961,3999,4267,5673],
+     [3913,4164,4384,4652,3976],[5148,5425,5900,5932,5974],[1420,1762,1706,1655,2192],
+     [1651,1869,1959,1788,2025],[2634,2825,3001,3164,3376],[2036,2489,2525,2300,2239],
+     [1200,1513,1570,1416,1270],[1970,2540,2562,2269,2081],[2212,2446,2406,2299,2566],
+     [1658,1909,2019,1972,2480],[3348,3379,3628,3859,3256],[null,null,null,null,2639],
+     [2901,2923,3118,3270,3162],[null,null,null,null,3654],[null,null,null,null,2888],
+     [null,null,null,null,null]
+    ],
+    translationEligibility:false,
+    translationStatus:"protected_owner_benchmark_research_only_never_reprice_es_kelapa"
    }
   },
   note:"This source gives annual producer-price averages by province for 2020–2024. Null cells are published unavailable data and remain null. Do not infer DKI or missing provincial observations. The 2024 national average and province rows are from the same table and same producer stage. Relative regional factors may be previewed using the existing translator; runtime use still requires approved game anchor and product-form/grade comparability."
