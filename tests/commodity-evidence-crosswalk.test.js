@@ -420,8 +420,8 @@ test("full Kementan 2024 producer-price matrices translate regional factors with
   assert.equal(shallot.kementanRegionalPriceEvidence.missingRegions.length,3);
   assert.ok(shallot.translatedProducerGameBandPreview);
   assert.equal(shallot.translatedProducerGameBandPreview.regionalPrices.length,34);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 
 test("Kementan 2024 full producer matrices extend to garlic and spinach with nulls preserved",()=>{
@@ -519,8 +519,8 @@ test("Kementan 2024 matrices extend to cabbage, long eggplant, tomato, carrot an
   assert.equal(citrus.kementanRegionalPriceEvidence.nationalReference,11802);
   assert.equal(citrus.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(citrus.translatedProducerGameBandPreview.regionalPrices.length,37);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 
 test("Kementan papaya, watermelon and coconut matrices preserve product and owner-reference gates",()=>{
@@ -545,8 +545,8 @@ test("Kementan papaya, watermelon and coconut matrices preserve product and owne
   assert.equal(coconut.translatedProducerGameBandPreview,null);
   assert.equal(coconut.ownerBenchmark.protectedFromResearchTranslation,true);
   assert.equal(coconut.ownerBenchmark.wholeCoconutRetailPrice,13000);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 
 test("Kementan oil-palm and thick-rubber producer matrices preserve units and block unverified forms",()=>{
@@ -565,8 +565,8 @@ test("Kementan oil-palm and thick-rubber producer matrices preserve units and bl
   assert.equal(rubber.kementanRegionalPriceEvidence.records.find(row=>row.region==="sulawesi-selatan").value,11053);
   assert.equal(rubber.kementanRegionalPriceEvidence.translationEligibility,false);
   assert.equal(rubber.translatedProducerGameBandPreview,null);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 
 test("robusta and cocoa producer matrices map to runtime while unmapped crops remain research-only",()=>{
@@ -582,8 +582,8 @@ test("robusta and cocoa producer matrices map to runtime while unmapped crops re
   assert.equal(cocoa.kementanRegionalPriceEvidence.nationalReference,47270);
   assert.equal(cocoa.kementanRegionalPriceEvidence.exactRegionalObservationCount,30);
   assert.equal(cocoa.translatedProducerGameBandPreview.regionalPrices.length,30);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
   assert.equal(api.snapshot.unmappedResearchRecordCount,5);
   assert.equal(api.snapshot.unmappedResearchObservationCount,137);
   const unmapped=api.snapshot.unmappedResearchRecords;
@@ -598,7 +598,7 @@ test("all Kementan 2020-2024 research matrices have 37 province rows and five an
   const dataset=realData.kementanProducerPrices2024;
   assert.equal(dataset.provinces.length,37);
   assert.equal(dataset.referenceYears.length,5);
-  assert.equal(Object.keys(dataset.records).length,33);
+  assert.equal(Object.keys(dataset.records).length,34);
   for(const [commodityId,record] of Object.entries(dataset.records)){
     assert.equal(record.years.length,5,commodityId+" year columns");
     assert.equal(record.national.length,5,commodityId+" national series");
@@ -610,7 +610,7 @@ test("all Kementan 2020-2024 research matrices have 37 province rows and five an
     }
     assert.ok(record.national.every(value=>Number.isFinite(value)&&value>=0),commodityId+" national values");
   }
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
   assert.equal(api.snapshot.unmappedResearchRecordCount,5);
 });
 
@@ -636,8 +636,8 @@ test("Kementan liveweight cattle matrix translates regional factors while retain
   assert.equal(aceh.translatedGameInitialPrice,Math.round(cattle.gameAnchorPrice*(91965/76040)));
   assert.equal(preview.runtimePriceApplied,false);
   assert.equal(preview.empiricalValuesCopiedAsGamePrice,false);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 
 test("goat, generic chicken and duck producer-price matrices retain distinct liveweight contracts",()=>{
@@ -662,8 +662,8 @@ test("goat, generic chicken and duck producer-price matrices retain distinct liv
   assert.equal(duck.kementanRegionalPriceEvidence.exactRegionalObservationCount,36);
   assert.equal(duck.kementanRegionalPriceEvidence.translationEligibility,false);
   assert.equal(duck.translatedProducerGameBandPreview,null);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
 test("layer and native egg price matrices remain research-only without runtime egg commodity IDs",()=>{
   const {api,catalog}=loadRuntimeCrosswalk();
@@ -697,6 +697,29 @@ test("mango source anomalies and Ambon-banana product form are retained but not 
   assert.equal(banana.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(banana.kementanRegionalPriceEvidence.translationEligibility,false);
   assert.equal(banana.translatedProducerGameBandPreview,null);
-  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,28);
-  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,908);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
+});
+
+test("pepper producer-price matrix maps to runtime with published nulls and independent game anchor",()=>{
+  const {api,realData}=loadRuntimeCrosswalk();
+  const pepper=api.snapshot.rows.find(row=>row.commodityId==="lada");
+  const evidence=pepper.kementanRegionalPriceEvidence;
+  assert.equal(evidence.sourceTable,"2.34");
+  assert.equal(evidence.productForm,"lada/merica; grade and processing form not specified");
+  assert.equal(evidence.unit,"Rp/kg");
+  assert.equal(evidence.nationalReference,80189);
+  assert.equal(evidence.exactRegionalObservationCount,19);
+  assert.equal(evidence.history.length,37);
+  assert.equal(evidence.history.find(row=>row.region==="aceh").valuesByYear[2024],null);
+  assert.equal(evidence.records.find(row=>row.region==="lampung").value,69380);
+  assert.equal(evidence.records.find(row=>row.region==="sumatera-utara").value,91546);
+  assert.equal(pepper.gameAnchorPrice,55000);
+  assert.equal(pepper.gameAnchorStatus,"legacy_game_anchor_requires_independent_review");
+  assert.equal(pepper.translatedProducerGameBandPreview.runtimePriceApplied,false);
+  assert.equal(pepper.translatedProducerGameBandPreview.empiricalValuesCopiedAsGamePrice,false);
+  assert.equal(pepper.translatedProducerGameBandPreview.regionalPrices.length,19);
+  assert.equal(realData.kementanProducerPrices2024.records.lada.sourceRowNote.includes("repeats Papua Pegunungan"),true);
+  assert.equal(api.snapshot.kementanRegionalPriceCommodityCount,29);
+  assert.equal(api.snapshot.kementanRegionalPriceObservationCount,927);
 });
