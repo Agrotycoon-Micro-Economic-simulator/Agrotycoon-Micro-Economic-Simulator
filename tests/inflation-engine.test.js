@@ -13,9 +13,9 @@ function input(overrides={}){
     basketApprovalStatus:"pending",
     priceObservationStatus:"preview",
     basket:[
-      {itemId:"rice",category:"food",basePrice:10000,currentPrice:11000,baseQuantity:2,includedInHeadline:true,includedInCore:true,includedInPpi:false},
-      {itemId:"chili",category:"food",basePrice:20000,currentPrice:20000,baseQuantity:1,includedInHeadline:true,includedInCore:false,includedInPpi:false},
-      {itemId:"fertilizer",category:"input",basePrice:5000,currentPrice:5500,baseQuantity:1,includedInHeadline:false,includedInCore:false,includedInPpi:true}
+      {itemId:"rice",category:"food",unit:"Rp/kg",sourceRecordId:"SRC-RICE",baseObservationId:"BASE-RICE",currentObservationId:"CURRENT-RICE",priceObservationStatus:"preview",basePrice:10000,currentPrice:11000,baseQuantity:2,includedInHeadline:true,includedInCore:true,includedInPpi:false},
+      {itemId:"chili",category:"food",unit:"Rp/kg",sourceRecordId:"SRC-CHILI",baseObservationId:"BASE-CHILI",currentObservationId:"CURRENT-CHILI",priceObservationStatus:"preview",basePrice:20000,currentPrice:20000,baseQuantity:1,includedInHeadline:true,includedInCore:false,includedInPpi:false},
+      {itemId:"fertilizer",category:"input",unit:"Rp/kg",sourceRecordId:"SRC-FERT",baseObservationId:"BASE-FERT",currentObservationId:"CURRENT-FERT",priceObservationStatus:"preview",basePrice:5000,currentPrice:5500,baseQuantity:1,includedInHeadline:false,includedInCore:false,includedInPpi:true}
     ],
     ...overrides
   };
@@ -126,4 +126,14 @@ test("inflation engine keeps regional and basket series separate",()=>{
   assert.equal(rates.find(row=>row.regionId==="lampung"&&row.basketId==="cpi-a"&&row.periodOrdinal===2).monthOnMonthPercent,5);
   assert.equal(rates.find(row=>row.regionId==="jakarta"&&row.basketId==="cpi-a"&&row.periodOrdinal===2).monthOnMonthPercent,1);
   assert.equal(rates.find(row=>row.regionId==="lampung"&&row.basketId==="ppi-a"&&row.periodOrdinal===2).monthOnMonthPercent,3);
+});
+
+test("each price row requires source/observation lineage and explicit approval state",()=>{
+  const missingSource=input();
+  delete missingSource.basket[0].sourceRecordId;
+  assert.throws(()=>engine.calculateLaspeyresIndex(missingSource),/requires sourceRecordId provenance/);
+  const pendingRows=input({basketApprovalStatus:"owner_approved",priceObservationStatus:"approved",decisionId:"D-INFLATION-002"});
+  const preview=engine.calculateLaspeyresIndex(pendingRows);
+  assert.equal(preview.runtimeEligible,false);
+  assert.equal(preview.promotionStatus,"preview_only");
 });
