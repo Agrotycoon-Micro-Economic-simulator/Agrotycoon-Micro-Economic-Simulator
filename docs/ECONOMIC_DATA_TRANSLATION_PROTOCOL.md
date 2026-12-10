@@ -105,7 +105,7 @@ The example states 200 coconuts × Rp3,500 = Rp700,000 inventory and Rp50,000 ha
 
 The game has a separate tengkulak pathway in its design/data. That pathway is not evidence that the owner's real es-kelapa stall sells through tengkulak; do not apply it to the owner benchmark. Likewise, the absence of coconut milk in the owner reference does not prohibit a separately designed future game chain, but no coconut-milk recipe is authorized by this benchmark.
 
-These values are owner-provided real-business data and must be stored with owner-defined provenance. Do not convert them into national empirical statistics. Do not convert them into national empirical statistics. If the runtime currently has a conflicting legacy coconut chain (for example a tengkulak route or a single combined input cost), do not silently overwrite it; record the discrepancy and correct only the data mapping while preserving save compatibility and the owner benchmark.
+These values are owner-provided real-business data and must be stored with owner-defined provenance. Do not convert them into national empirical statistics. If the runtime currently has a conflicting legacy coconut chain (for example a tengkulak route or a single combined input cost), do not silently overwrite it; record the discrepancy and correct only the data mapping while preserving save compatibility and the owner benchmark.
 
 ## 6. Existing engines to populate — no replacements
 
