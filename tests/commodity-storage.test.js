@@ -403,6 +403,26 @@ test('runtime quantity coverage audit accounts for all 60 commodities without en
  assert.equal(units.getProducerUnitMassKg('kapas').reason,'market_unit_reference_missing');
 });
 
+test('administrative kg references for strawberry and cotton remain excluded from producer transaction units',()=>{
+ const units=context.AgroCommodityUnits;
+ const review=units.unitEvidenceReviewRegistry;
+ const report=units.auditQuantityContractCoverage();
+ assert.equal(report.nonMarketUnitEvidenceReviewCount,2);
+ assert.deepEqual(Array.from(report.nonMarketUnitEvidenceReviewIds).sort(),['kapas','stroberi']);
+ assert.equal(review.stroberi.candidateUnit,'kg');
+ assert.equal(review.stroberi.evidenceRole,'government_procurement_standard_price_unit');
+ assert.equal(review.stroberi.transactionEvidenceStatus,'not_verified_administrative_unit_only');
+ assert.equal(review.kapas.candidateUnit,'kg');
+ assert.deepEqual(Array.from(review.kapas.productForms),['kapas','kapas berbiji','serat kapas']);
+ assert.equal(review.kapas.evidenceRole,'administrative_non_tax_state_revenue_tariff_unit');
+ for(const id of ['stroberi','kapas']){
+  assert.equal(units.registry[id],undefined);
+  assert.equal(units.getProducerUnitMassKg(id).ok,false);
+  assert.equal(units.canConvertQuantity(id),false);
+  assert.equal(review[id].priceUseStatus,'excluded_from_producer_market_price');
+ }
+});
+
 test('official strawberry and cotton production mass units are recorded without inventing transaction units',()=>{
  const units=context.AgroCommodityUnits;
  const report=units.auditQuantityContractCoverage();
