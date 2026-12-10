@@ -693,6 +693,7 @@ test("mango source anomalies and Ambon-banana product form are retained but not 
   assert.equal(banana.kementanRegionalPriceEvidence.sourceTable,"2.25");
   assert.equal(banana.kementanRegionalPriceEvidence.productForm,"pisang Ambon; runtime catalog form is generic pisang");
   assert.equal(banana.kementanRegionalPriceEvidence.nationalReference,10790);
+  assert.equal(banana.kementanRegionalPriceEvidence.unit,"Rp/sisir");
   assert.equal(banana.kementanRegionalPriceEvidence.exactRegionalObservationCount,37);
   assert.equal(banana.kementanRegionalPriceEvidence.translationEligibility,false);
   assert.equal(banana.translatedProducerGameBandPreview,null);
