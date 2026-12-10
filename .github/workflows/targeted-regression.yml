@@ -1,4 +1,5 @@
 name: Targeted Regression Tests
+# Includes approval-gated inflation and double-entry government fiscal regression suites.
 
 on:
   push:
