@@ -27,13 +27,13 @@
   // Explicit source-to-commodity map. Keys refer only to datasets already curated in REAL_ECONOMIC_DATA.
   // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
   const researchMap=Object.freeze({
-    kelapa:{keys:["coconutPrices","plantationProduction2024Partial","kementanProducerPrices2024"],types:["historical_price_series","regional_annual_production","full_provincial_producer_price_series_2020_2024"],price:"owner_benchmark_protected_historical_producer_series_separate",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
-    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_producer_price_series",stage:["producer"]},
-    padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025"],types:["demand_balance","provincial_production"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
-    bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
+    kelapa:{keys:["coconutPrices","plantationProduction2024Partial","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["historical_price_series","regional_annual_production","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_100_trees"],price:"owner_benchmark_protected_historical_producer_series_separate",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
+    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_producer_price_series",stage:["producer"]},
+    padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025","utpCropBenchmarks2024"],types:["demand_balance","provincial_production","utp_cost_yield_benchmark_gkp_per_hectare"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
+    bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
     bawang_putih:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
     cabai_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"],economicsKey:"cabai_merah"},
-    cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"]},
+    cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_consumer_and_structured_producer_price_series",stage:["consumer","producer"]},
     tomat:{keys:["horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     kentang:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     ubi_kayu:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
@@ -439,6 +439,9 @@
       const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const utpCropBenchmarkDataset=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024;
+      const utpCropBenchmarkEvidence=utpCropBenchmarkDataset&&utpCropBenchmarkDataset.records
+        ?utpCropBenchmarkDataset.records[item.id]||null:null;
       const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
       const translatedProducerGameBandPreview=kementanRegionalPriceEvidence&&kementanRegionalPriceEvidence.translationEligibility!==false?buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine):null;
@@ -516,6 +519,7 @@
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
         kementanRegionalPriceEvidence,
+        utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         translatedProducerGameBandPreview,
         regionalCostDriverEvidence,
         translatedGameBandPreview,
@@ -536,6 +540,16 @@
       });
     });
     const runtimeIds=new Set(rows.map(row=>row.commodityId));
+    const utpCropRecords=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024?.records||{};
+    const unmappedUtpCropRecords=Object.entries(utpCropRecords)
+      .filter(([commodityId])=>!runtimeIds.has(commodityId))
+      .map(([commodityId,record])=>Object.freeze({commodityId,sourceKey:"utpCropBenchmarks2024",
+        sourceTable:record.table,productForm:record.productForm,denominator:record.denominator,
+        unitType:"UTP",period:"2024",runtimeMappingStatus:record.runtimeMappingStatus,
+        runtimePriceApplied:false,gamePriceTranslationAllowed:false,
+        blockingReason:"Source product form has no exact dedicated runtime ID; preserve as research-only and do not merge into a generic commodity.",
+        source:(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024.sourceUrl,
+        record:Object.freeze(record)}));
     const unmappedResearchRecords=Object.entries((root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024?.records||{})
       .filter(([commodityId])=>!runtimeIds.has(commodityId))
       .map(([commodityId,record])=>Object.freeze({commodityId,sourceKey:"kementanProducerPrices2024",
@@ -549,6 +563,10 @@
         record:Object.freeze(record)}));
     return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:0,
       unmappedResearchRecords:Object.freeze(unmappedResearchRecords),
+      utpCropBenchmarkRecordCount:Object.keys(utpCropRecords).length,
+      utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
+      unmappedUtpCropRecords:Object.freeze(unmappedUtpCropRecords),
+      unmappedUtpCropRecordCount:unmappedUtpCropRecords.length,
       unmappedResearchRecordCount:unmappedResearchRecords.length,
       unmappedResearchObservationCount:unmappedResearchRecords.reduce((sum,row)=>sum+row.exactRegionalObservationCount,0),
       researchProfileCount:rows.filter(x=>Object.prototype.hasOwnProperty.call(researchMap,x.commodityId)).length,
