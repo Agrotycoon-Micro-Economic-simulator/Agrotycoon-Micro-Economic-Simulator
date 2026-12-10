@@ -2566,3 +2566,46 @@ GitHub Actions run [41184860562](https://github.com/Agrotycoon-Micro-Economic-si
 - Decision: keep bran, husk, broken-rice and brewers-rice mass outputs blocked from inventory and HPP credits until the underlying study provides a consistent input/output mass denominator and the model distinguishes milling system, grain moisture, variety, machine stage and quality grade. Do not treat the Tabanan fractions as mass shares of GKG without checking the full paper's denominator. Machine electricity, drying energy, labor, capacity utilization and tolling fees also remain uncalibrated for runtime.
 - BPS SKGB 2018 remains the official 34-province historical source for GKP→GKG and GKG→rice conversion. It describes drying and milling operations but is not a current 2026 operating-cost schedule. Source: https://www.bps.go.id/id/publication/2018/12/21/029eabe94ce2660ca5ade63a/konversi-gabah-ke-beras--skgb--tahun-2018.html.
 - Status: evidence audit completed; no unsupported by-product yields or processing cost coefficients added. Further official/field data collection is required before activating by-product inventory or automatic milling HPP. Marked as **butuh riset lanjutan**.
+
+
+---
+
+# Continuation checkpoint — retain 200m population; data-first work — 2026-12-10
+
+## Owner decision
+- The temporary 250,000,000 population proposal is cancelled.
+- Retain the established 200,000,000 statistical-resident game scenario already documented in `docs/WORLD_SIMULATION_ENGINE.md` and `docs/NATIONAL_COUNTRY_AND_REGIONAL_MARKET_MODEL.md`.
+- Do not migrate runtime population weights, province allocations, or regional economic baselines to 250 million.
+- This 200m scenario remains distinct from official BPS/Dukcapil demographic observations.
+- Keep the performance principle: statistical residents/cohorts represent the background population; only visible or locally relevant pedestrians/NPCs are instantiated as individual world entities. Unexplored regions continue through aggregate economic state.
+
+## Current branch and latest documentation change
+- Branch: `feat/production-tier-taxonomy`.
+- Latest population decision/documentation commit: `f9d273ca97d46a1785e4ad547f7ff7518cf812fe`.
+- Updated `docs/DATA_MATURATION_AND_COMPETITOR_RESEARCH.md` to cancel 250m and reaffirm 200m.
+- No empirical runtime data, gameplay systems, `main`, `peta.html`, or `js/map_engine.js` were changed by this decision update.
+
+## Data-first findings to carry forward
+- The 60-commodity owner inventory is listed, but the research register reports zero rows with a complete validated price + cost + yield + loss + fixed-cost model at its recorded checkpoint. This is a research-coverage status, not a claim that runtime has no commodity data.
+- Existing BPS SEP livestock records include source arithmetic discrepancies and secondary-transcription/primary-PDF verification gates. Preserve original values and residuals; do not estimate missing components.
+- Producer prices, wholesale prices, retail prices, input costs, physical yield, and HPP are separate measures. Never promote a producer-price observation into a retail quote or full profit model.
+- Non-household food demand remains a required national-balance input; do not silently set it to zero.
+- Government reserve percentages/opening treasury in the current national model are experimental scenario parameters, not official fiscal or food-policy observations.
+- Toll coverage remains partial and source-scope conflicts remain quarantined. Unknown route/toll charges must not be treated as zero.
+- `js/logistics_cost_engine.js` requires explicit route distance, payload, fuel, vehicle, driver, loading, fixed-cost, and evidence inputs; it calls the toll reference calculator when toll segments exist. Continue data coverage work before expanding runtime behavior.
+
+## Next action order
+1. Crosswalk the Library design to all existing GitHub data/runtime fields; preserve empirical source-backed data.
+2. Complete commodity source extraction and denominator/unit reconciliation for all 60 catalog rows.
+3. Resolve livestock primary-PDF verification and source arithmetic exceptions.
+4. Extract and reconcile non-household food demand separately from household demand.
+5. Complete government fiscal/reserve/import data dictionaries and distinguish sourced facts from experimental policy parameters.
+6. Complete toll route/vehicle-class coverage using official operator/regulator tariff sources and effective dates.
+7. Produce a readiness matrix and tests for conservation, accounting, and source provenance.
+8. Only after data readiness, implement the remaining government/NPC/world behavior.
+
+## Validation discipline
+- Re-fetch branch HEAD before each write.
+- Do not assume CI status from a previous commit. Verify the workflow run attached to the exact test commit.
+- If no local test runner is available through the GitHub connector, state that limitation; do not claim tests passed.
+- Do not create branches, merge, cherry-pick, reset, force-push, or edit `main` without explicit authorization.
