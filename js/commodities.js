@@ -260,6 +260,7 @@ function auditQuantityContractCoverage(){
  const exactMassTransactionUnitIds=sourceUnitReferenceIds.filter(id=>QUANTITY_CONTRACT_REGISTRY[id].sourceUnitNormalizationStatus==="exact_mass_unit_normalization_only");
  const nonMassTransactionUnitIds=sourceUnitReferenceIds.filter(id=>QUANTITY_CONTRACT_REGISTRY[id].sourceUnitNormalizationStatus==="blocked_non_mass_unit_requires_item_weight");
  const physicalInventoryConversionEnabledIds=ids.filter(id=>canConvertQuantity(id));
+ const agronomyProductionUnitReferenceIds=Object.keys(AGRONOMY_PRODUCTION_UNIT_REGISTRY).filter(id=>ids.includes(id));
  return {
   catalogCount:ids.length,
   quantityContractCount:Object.keys(QUANTITY_CONTRACT_REGISTRY).length,
@@ -273,6 +274,8 @@ function auditQuantityContractCoverage(){
   physicalInventoryConversionEnabledCount:physicalInventoryConversionEnabledIds.length,
   physicalInventoryConversionEnabledIds,
   physicalInventoryConversionBlockedCount:ids.length-physicalInventoryConversionEnabledIds.length,
+  agronomyProductionUnitReferenceCount:agronomyProductionUnitReferenceIds.length,
+  agronomyProductionUnitReferenceIds,
   legacyQuantityScaleStatus:"unconverted_legacy_simulation_index",
   physicalConversionStatus:"blocked_until_commodity_specific_factor_and_test_are_verified"
  };
