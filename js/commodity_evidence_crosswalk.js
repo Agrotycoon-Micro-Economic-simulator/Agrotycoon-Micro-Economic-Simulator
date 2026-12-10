@@ -207,7 +207,6 @@
       nationalSeries:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,item.national[i]]))),
       history:Object.freeze(history),records:Object.freeze(records),
       exactRegionalObservationCount:records.length,missingRegions:Object.freeze(missingRegions),
-      gameAnchorUnit:item.gameAnchorUnit||null,anchorUnitNote:item.anchorUnitNote||null,
       regionalCoverageCount:records.length,provinceCount:dataset.provinceCoverage,
       coverageStatus:"37_province_matrix_with_published_null_cells_preserved",
       translationEligibility:item.translationEligibility===false?false:"relative_regional_preview_only",
