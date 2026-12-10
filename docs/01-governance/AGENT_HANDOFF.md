@@ -156,34 +156,35 @@ Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan
 1. Baca dokumen ini dari awal sampai akhir sebagai dokumen pertama.
 2. Baca `docs/01-governance/STATUS.md` dan verifikasi HEAD branch langsung dari GitHub; STATUS adalah snapshot, bukan otoritas HEAD.
 3. Baca `docs/01-governance/DECISIONS.md`; jangan menafsirkan usulan lama sebagai keputusan.
-4. Baca README folder domain yang terkait, lalu kontrak dan bukti spesifik. Untuk pekerjaan komoditas, wajib baca README komoditas, master matrix, bulk audit/register, Library DOCX audit, dan crosswalk/translasi terkait. Untuk akuntansi, wajib baca README economic models, unit economics contract, real-company accounting contract, serta dokumen runtime yang dirujuk.
-5. Periksa kode, test, dan pemanggil runtime aktual sebelum menyimpulkan status implementasi. Cari semua jalur pemakaian, bukan hanya definisi modul.
-6. Jangan menganggap konteks percakapan sebelumnya, commit message, laporan lama, atau ringkasan AI sebagai bukti status terkini.
+4. Baca `docs/01-governance/TODO.md` untuk satu-satunya register progres tugas. Periksa ID tugas, persentase, kriteria selesai, blocker, dan log revisi sebelum memilih pekerjaan.
+5. Baca README folder domain yang terkait, lalu kontrak dan bukti spesifik. Untuk pekerjaan komoditas, wajib baca README komoditas, master matrix, bulk audit/register, Library DOCX audit, dan crosswalk/translasi terkait. Untuk akuntansi, wajib baca README economic models, unit economics contract, real-company accounting contract, serta dokumen runtime yang dirujuk.
+6. Periksa kode, test, dan pemanggil runtime aktual sebelum menyimpulkan status implementasi. Cari semua jalur pemakaian, bukan hanya definisi modul.
+7. Jangan menganggap konteks percakapan sebelumnya, commit message, laporan lama, atau ringkasan AI sebagai bukti status terkini.
 
-### 10.2 Aturan setiap commit
+### 10.2 Aturan setiap commit dan format laporan ringkas
 - Satu commit = satu unit perubahan yang dapat diaudit; hindari commit campuran yang tidak berkaitan.
 - Setiap commit memiliki satu laporan unik. Nama file: `YYYY-MM-DD-<shortsha>.md`.
-- Isi laporan wajib: SHA penuh, parent SHA, tujuan, lingkup, daftar file, sumber dan lokasi tabel/halaman, klasifikasi evidence, target translasi/runtime, test/perintah/hasil, CI run dan SHA tervalidasi, gap/asumsi/approval, serta pekerjaan lanjutan.
-- Jangan menyebut test/CI `pass` jika tidak dijalankan atau jika run menguji SHA lain. Gunakan `not run`, `pending`, atau `not applicable` secara eksplisit.
-- Setelah membuat commit, verifikasi branch HEAD dan isi commit. Jika laporan tidak dapat dimasukkan secara atomik karena SHA belum diketahui, commit berikutnya harus melaporkan commit sebelumnya dan STATUS harus menunjuk laporan terbaru yang tersedia.
-- Sebelum mengakhiri sesi, pastikan tidak ada commit yang belum memiliki laporan; bila ada, buat laporan itu sebelum mengerjakan fitur baru.
+- **TODO.md adalah sumber detail tugas dan progres; laporan commit bukan tempat menyimpan ulang daftar pekerjaan.**
+- Laporan commit cukup mencatat:
+  1. SHA penuh dan parent SHA.
+  2. Tujuan singkat serta file/area yang berubah.
+  3. ID tugas dan delta progres (contoh: `AT-004: 20% → 50%`); jika tidak berubah, tulis alasannya.
+  4. Bukti singkat perubahan dan test yang benar-benar dijalankan beserta hasilnya.
+  5. Status CI untuk SHA tepat (atau `not run/pending`).
+  6. Blocker/risiko dan langkah berikutnya (singkat, merujuk ID TODO).
+- Detail sumber, kriteria selesai, dependensi, dan progres terkini tetap di TODO/domain evidence; laporan hanya menyebut rujukan relevan.
+- Jika SHA baru diketahui setelah commit dibuat, commit berikutnya harus menambahkan laporan untuk commit sebelumnya. Jangan mengarang SHA atau hasil test.
+- Sebelum mengakhiri sesi, pastikan semua commit pada sesi tersebut sudah memiliki laporan. Jika perlu, buat commit pelaporan terakhir dan cantumkan laporan untuk commit sebelumnya; STATUS harus menunjuk laporan terbaru yang tersedia.
+- Setiap pekerjaan bermakna memperbarui TODO bila progres/status/tugas berubah. Tugas baru ditambahkan dengan ID berikutnya; ID lama tidak dihapus.
+- Tugas 100% dapat dilewati dalam pekerjaan rutin. Audit ulang hanya bila ada perubahan dependensi/kode/data/keputusan, temuan baru, test/CI gagal, indikasi regresi, atau permintaan owner.
+- Bila tugas 100% diperbaiki, tambahkan log revisi permanen pada entri tugas di TODO: pemicu, perubahan, bukti/test, commit, dan dampak progres/status. Jangan menimpa riwayat.
 
-
-Setiap pekerjaan bermakna harus memperbarui:
+Setiap pekerjaan bermakna memperbarui:
 - `docs/01-governance/STATUS.md`: HEAD terbaru, commit yang diuji, CI run, fase, gate, blocker, dan tiga langkah berikutnya.
 - `docs/01-governance/DECISIONS.md`: hanya jika ada keputusan owner baru, supersede, atau klarifikasi.
 - `docs/handoff/YYYY-MM.md`: catatan bulanan ringkas, append-only, berisi perubahan, sumber, commit, test/CI, dan pekerjaan terbuka.
+- `docs/01-governance/TODO.md`: sumber tunggal status tugas dan log revisi.
 - Dokumen domain terkait bila kontraknya memang berubah.
-
-Format laporan agent:
-1. Tujuan dan lingkup.
-2. File yang dibaca/diubah.
-3. Temuan dan sumber.
-4. Perubahan/commit SHA.
-5. Test yang benar-benar dijalankan dan hasilnya.
-6. CI run dan commit yang divalidasi.
-7. Gap, asumsi yang belum disetujui, dan blocker.
-8. Langkah berikutnya.
 
 **Jangan menyatakan selesai jika masih ada gate, coverage, atau integrasi runtime yang belum terbukti.**
 
