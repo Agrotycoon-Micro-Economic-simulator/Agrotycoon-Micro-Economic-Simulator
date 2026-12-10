@@ -397,7 +397,7 @@ const PADDY_PROCESSING_CONVERSION_REGISTRY=Object.freeze({
  papua:{gkpToGkgPct:84.21,gkgToRicePct:63.39},
 });
 const PADDY_POSTHARVEST_ALLOCATION=Object.freeze({
- gkgForProcessingPct:92.70,gkgLossPct:5.40,gkgFeedPct:0.44,gkgIndustrialPct:0.56,gkgSeedPct:0.90,
+ gkgForProcessingPct:93.18,gkgLossPct:4.92,gkgFeedPct:0.44,gkgIndustrialPct:0.56,gkgSeedPct:0.90,
  riceForFoodPct:96.67,riceLossPct:2.50,riceFeedPct:0.17,riceIndustrialPct:0.66,
  source:"BPS/NBM allocation reproduced in BPS Kabupaten Takalar, Luas Panen dan Produksi Beras 2022, Gambar 10; NBM 2016-2018",
 });
