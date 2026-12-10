@@ -1,3 +1,29 @@
+# Paddy UTP benchmark integrated with quality and conversion gates — 2026-12-10
+
+- Added BPS SEP 2024 Table 2.1 (p.15) paddy UTP self-harvested benchmark to runtime agronomy and commodity economics records.
+- Official source values: production value Rp26,369.86 thousand/ha; production cost Rp15,287.59 thousand/ha; reported income Rp11,082.11 thousand/ha; producer price Rp5.76 thousand/kg; production cost Rp3.59 thousand/kg; productivity 46.35 ku/ha.
+- Arithmetic normalization to the existing 4 m² model plot: yield 1.854 kg; cost Rp6,115.036; production value Rp10,547.944; reported income Rp4,432.844. Source-denominator values are retained alongside the normalized values. The separate producer price and yield observations are not forced to reconcile exactly with production value because the survey reports them as distinct measures.
+- The paddy agronomy yield parameter is updated from 2.2 to 1.854 kg/4 m². This is a source-backed UTP national average, not a region/variety-specific yield promise. Crop cycle, moisture/quality and production conditions still need calibration.
+- Product quality remains unresolved: the source row does not settle whether the transaction form is GKP or GKG. The existing padi market-unit gate remains unchanged; no GKP/GKG equivalence, milling recovery, rice conversion, NPC physical order conversion, or processing recipe is enabled.
+- Added a padi entry to AGRONOMY_PRODUCTION_UNIT_REGISTRY and a source-evidence record in COMMODITY_ECONOMICS. Added regression coverage for source denominator, values, normalization arithmetic and blocked physical conversion.
+- Source: BPS, Hasil Survei Ekonomi Pertanian (SEP) 2024, official publication https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian-sep-2024-nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html ; table extract https://web-api.bps.go.id/download.php?f=c8PKr3LM32mtv1hwb+JMyW1SOTRVdy9JeXpENmNBK2ozMEkzaVFyZUtHeWpRb3RQUmNPMnA3TDBoT3lWV0MySFNoRTNISlFrdmd4SEhNd2oxWXY4UU9jZEcydXBFeUV6djY2NEEyay9XSXdiQ0NZWVlOcmpESkxBV2tJUjB0T0VOd0NFOG1UZUhBSEJVekdibzZ2M2xzcTdsZ0VscERjRnZHWUtoV3JyKzZlblZXRHgrQzh6ci9BcjMzNWRYblhaeG90aGs3NzZJUHk0VGNtQlo1YlVjT2lsWG16RlJDTDE4dWJJVXk1V2QwL0lYd3M5MHpNMnRvMmcxL3dFd0tiNnFIRzJvL3VmdDVVT2ZDZTJaLzFWSEtLTWpGbTEwMjdXSkZSWElkeDlsOXhnc3NydkdTMThUVU1kS0pOQjkxV01RWHVCNUx6cmN0V1pNQTdXWTFNazE0Y0g2Q1VrOGZLRERoRytybTd4SDRNQU4zMm1XM2JsYXJKMndSazNrcGR3MlY0enpHRHc2WUZpcENucE1kczRMb0t2ZUNYUUN6cDgvaFZUL0s2anlYb01Xa042eHlIWElaWjQ1YTg9#page=29 .
+- Added tests/paddy-bps-benchmark.test.js and extended the agronomy evidence registry test. CI must be checked on the resulting test commit.
+- main, peta.html, and js/map_engine.js remain untouched.
+
+---
+# Paddy UTP benchmark integrated with quality and conversion gates — 2026-12-10
+
+- Added BPS SEP 2024 Table 2.1 (p.15) paddy UTP self-harvested benchmark to runtime agronomy and commodity economics records.
+- Official source values: production value Rp26,369.86 thousand/ha; production cost Rp15,287.59 thousand/ha; reported income Rp11,082.11 thousand/ha; producer price Rp5.76 thousand/kg; production cost Rp3.59 thousand/kg; productivity 46.35 ku/ha.
+- Arithmetic normalization to the existing 4 m² model plot: yield 1.854 kg; cost Rp6,115.036; production value Rp10,547.944; reported income Rp4,432.844. Source-denominator values are retained alongside the normalized values. The separate producer price and yield observations are not forced to reconcile exactly with production value because the survey reports them as distinct measures.
+- The paddy agronomy yield parameter is updated from 2.2 to 1.854 kg/4 m². This is a source-backed UTP national average, not a region/variety-specific yield promise. Crop cycle, moisture/quality and production conditions still need calibration.
+- Product quality remains unresolved: the source row does not settle whether the transaction form is GKP or GKG. The existing padi market-unit gate remains unchanged; no GKP/GKG equivalence, milling recovery, rice conversion, NPC physical order conversion, or processing recipe is enabled.
+- Added a padi entry to AGRONOMY_PRODUCTION_UNIT_REGISTRY and a source-evidence record in COMMODITY_ECONOMICS. Added regression coverage for source denominator, values, normalization arithmetic and blocked physical conversion.
+- Source: BPS, Hasil Survei Ekonomi Pertanian (SEP) 2024, official publication https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian-sep-2024-nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html ; table extract https://web-api.bps.go.id/download.php?f=c8PKr3LM32mtv1hwb+JMyW1SOTRVdy9JeXpENmNBK2ozMEkzaVFyZUtHeWpRb3RQUmNPMnA3TDBoT3lWV0MySFNoRTNISlFrdmd4SEhNd2oxWXY4UU9jZEcydXBFeUV6djY2NEEyay9XSXdiQ0NZWVlOcmpESkxBV2tJUjB0T0VOd0NFOG1UZUhBSEJVekdibzZ2M2xzcTdsZ0VscERjRnZHWUtoV3JyKzZlblZXRHgrQzh6ci9BcjMzNWRYblhaeG90aGs3NzZJUHk0VGNtQlo1YlVjT2lsWG16RlJDTDE4dWJJVXk1V2QwL0lYd3M5MHpNMnRvMmcxL3dFd0tiNnFIRzJvL3VmdDVVT2ZDZTJaLzFWSEtLTWpGbTEwMjdXSkZSWElkeDlsOXhnc3NydkdTMThUVU1kS0pOQjkxV01RWHVCNUx6cmN0V1pNQTdXWTFNazE0Y0g2Q1VrOGZLRERoRytybTd4SDRNQU4zMm1XM2JsYXJKMndSazNrcGR3MlY0enpHRHc2WUZpcENucE1kczRMb0t2ZUNYUUN6cDgvaFZUL0s2anlYb01Xa042eHlIWElaWjQ1YTg9#page=29 .
+- Added tests/paddy-bps-benchmark.test.js and extended the agronomy evidence registry test. CI must be checked on the resulting test commit.
+- main, peta.html, and js/map_engine.js remain untouched.
+
+---
 # Agronomy profile coverage made explicit — 2026-12-10
 
 - Added agronomyProfileKind to all 60 runtime commodity records. Static comparison of the 60 catalogue IDs against AGRONOMY_PROFILES confirms 60 explicit commodity-specific model profiles and zero generic unitType fallbacks in the current catalogue. The model-profile label is not an official evidence/validation claim.
