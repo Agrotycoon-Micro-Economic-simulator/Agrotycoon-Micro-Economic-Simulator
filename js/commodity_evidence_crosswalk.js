@@ -28,9 +28,9 @@
   // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
   const researchMap=Object.freeze({
     kelapa:{keys:["coconutPrices","plantationProduction2024Partial"],types:["historical_price_series","regional_annual_production"],price:"historical_national_producer_consumer_series",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
-    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes"],price:"regional_producer_price_series",stage:["producer"]},
+    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_producer_price_series",stage:["producer"]},
     padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025"],types:["demand_balance","provincial_production"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
-    bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
+    bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
     bawang_putih:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"]},
     cabai_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_series_plus_unstructured_producer_benchmark_note",stage:["consumer","producer_note_unstructured"],economicsKey:"cabai_merah"},
     cabai_rawit:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025"],types:["national_price_observation","regional_price_observation","national_production"],price:"regional_consumer_price_series",stage:["consumer"]},
@@ -176,6 +176,41 @@
           unit:"Rp/kg",note:"Feed prices are input-cost references; recipe quantity and FCR must be separately verified."}):null,
       causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
     });
+  }
+  function buildKementanRegionalPriceEvidence(data,commodityId){
+    const dataset=data&&data.kementanProducerPrices2024;
+    const item=dataset&&dataset.records&&dataset.records[commodityId];
+    if(!item)return null;
+    const yearIndex=item.years.indexOf(2024);
+    if(yearIndex<0)return null;
+    const nationalReference=item.national[yearIndex];
+    const history=[],records=[],missingRegions=[];
+    dataset.provinces.forEach((province,index)=>{
+      const values=item.values[index]||[];
+      const value=values[yearIndex];
+      const region=province.toLowerCase().replace(/\./g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      history.push(Object.freeze({region,provinceName:province,
+        valuesByYear:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,values[i]===undefined?null:values[i]])))}));
+      if(typeof value==="number"&&value>0){
+        records.push(Object.freeze({region,provinceName:province,value,unit:dataset.unit,
+          period:"2024",marketStage:"producer",qualityStatus:"verified",
+          evidenceStatus:"official_provincial_annual_average",
+          nationalReference,regionalFactor:value/nationalReference,
+          productForm:item.productForm,sourceTable:item.table}));
+      }else missingRegions.push(region);
+    });
+    return Object.freeze({commodityId,unit:dataset.unit,period:"2024",
+      historicalYears:Object.freeze(item.years.slice()),marketStage:"producer",
+      productForm:item.productForm,nationalReference,
+      nationalSeries:Object.freeze(Object.fromEntries(item.years.map((year,i)=>[year,item.national[i]]))),
+      history:Object.freeze(history),records:Object.freeze(records),
+      exactRegionalObservationCount:records.length,missingRegions:Object.freeze(missingRegions),
+      regionalCoverageCount:records.length,provinceCount:dataset.provinceCoverage,
+      coverageStatus:"37_province_matrix_with_published_null_cells_preserved",
+      translationEligibility:true,
+      translationStatus:"relative_regional_translation_preview_only_existing_game_anchor_pending_approval",
+      source:dataset.source.url,sourcePublisher:dataset.publisher,
+      sourceTable:item.table,causalAttributionStatus:"regional_price_factors_are_observed_combined_outcomes"});
   }
   function buildHistoricalRegionalPriceEvidence(data,commodityId){
     const candidates=[
@@ -401,6 +436,8 @@
       const regionalPriceEvidence=buildRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const translatedProducerGameBandPreview=buildGameTranslationPreview(kementanRegionalPriceEvidence,item,translationEngine);
       const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const translationEngine=root.AgroEconomicPriceTranslation||null;
       const translatedGameBandPreview=buildGameTranslationPreview(regionalPriceEvidence,item,translationEngine);
@@ -476,6 +513,8 @@
         regionalPriceEvidence,
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
+        kementanRegionalPriceEvidence,
+        translatedProducerGameBandPreview,
         regionalCostDriverEvidence,
         translatedGameBandPreview,
         regionalPriceFactorCount:regionalPriceEvidence?regionalPriceEvidence.exactRegionalObservationCount:0,
@@ -501,6 +540,8 @@
       regionalPriceObservationCount:rows.reduce((sum,x)=>sum+x.regionalPriceFactorCount,0),
       historicalRegionalPriceEvidenceCommodityCount:rows.filter(x=>x.historicalRegionalPriceEvidence).length,
       historicalRegionalPriceObservationCount:rows.reduce((sum,x)=>sum+(x.historicalRegionalPriceEvidence?x.historicalRegionalPriceEvidence.exactRegionalObservationCount:0),0),
+      kementanRegionalPriceCommodityCount:rows.filter(x=>x.kementanRegionalPriceEvidence).length,
+      kementanRegionalPriceObservationCount:rows.reduce((sum,x)=>sum+(x.kementanRegionalPriceEvidence?x.kementanRegionalPriceEvidence.exactRegionalObservationCount:0),0),
       regionalCostDriverEvidenceCommodityCount:rows.filter(x=>x.regionalCostDriverEvidence.fuel||x.regionalCostDriverEvidence.toll).length,
       regionalFuelProvinceRecordCount:rows[0]?rows[0].regionalCostDriverEvidence.fuel?.provinceRecordCount||0:0,
       officialTollSegmentEvidenceCount:rows[0]?rows[0].regionalCostDriverEvidence.toll?.segmentCount||0:0,
@@ -521,7 +562,7 @@
       rows:Object.freeze(rows)});
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalPriceEvidence:buildHistoricalRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
