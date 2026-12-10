@@ -1688,7 +1688,7 @@ window.REAL_ECONOMIC_DATA={
     translationStatus:"blocked_until_generic_ayam_source_is_verified_as_broiler"
    },
    bebek:{
-    table:"3.43",productForm:"itik/bebek hidup",
+    table:"2.43",productForm:"itik/bebek hidup",
     years:[2020,2021,2022,2023,2024],national:[47717,48745,49011,52261,54231],
     unit:"Rp/kg",gameAnchorUnit:"Rp/ternak",
     anchorUnitNote:"Source converts one live duck to 1.5 kg; runtime anchor magnitude/unit needs reconciliation before translation.",
@@ -1711,7 +1711,7 @@ window.REAL_ECONOMIC_DATA={
     translationStatus:"blocked_until_game_anchor_unit_and_magnitude_are_reconciled"
    },
    telur_ayam_ras:{
-    table:"3.44",productForm:"telur ayam ras (egg product, not live laying hen)",
+    table:"2.44",productForm:"telur ayam ras (egg product, not live laying hen)",
     unit:"Rp/kg",years:[2020,2021,2022,2023,2024],national:[25766,25503,26920,30408,34045],
     values:[
      [23333,27801,29372,35304,33681],[22531,22740,23701,25509,25816],[23442,20887,23491,27001,25364],
