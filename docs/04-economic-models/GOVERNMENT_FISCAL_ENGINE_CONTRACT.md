@@ -65,6 +65,7 @@ Procurement and imports increase inventory assets. A later reserve release, sale
 - Interest settlement cannot exceed accrued interest payable.
 - Inventory loss cannot exceed government reserve stock.
 - Event IDs are idempotent: same ID/same payload returns the prior event; same ID/different payload is rejected.
+- `serialize()` emits versioned JSON state containing currency, posted events and closed periods; `GovernmentFiscalLedger.restore(state)` replays journals in order and reapplies period closures. Restore rejects unsupported schema versions or malformed event collections.
 - Closed accounting periods reject new postings.
 - Revenue is recognized at tax assessment; collection settles receivable and does not recognize revenue a second time.
 - Tax, tariff and subsidy receipts/transfers are not automatically treated as money destruction. A coin sink is a separate monetary event and requires a distinct contract.
@@ -89,9 +90,10 @@ The current test suite covers:
 - Cash, debt, payable and inventory bounds.
 - Event idempotency and conflict rejection.
 - Period closing and integer currency amounts.
+- Save/restore round-trip for opening balance, tax receivable, partial collection, reserve asset, journals, and closed-period enforcement.
 
 Remaining work:
-1. Verify the standalone tests on exact branch SHA and CI.
+1. Verify the standalone tests on exact branch SHA and CI; the current 15-test suite includes a JSON save/restore round-trip.
 2. Add tax refunds with assessment/collection lineage and reserve-release sale/distribution events.
 3. Build the approved-policy registry and tax-base calculators by actor/transaction/profit/income.
 4. Integrate fiscal event posting into the existing national government treasury without double posting.
