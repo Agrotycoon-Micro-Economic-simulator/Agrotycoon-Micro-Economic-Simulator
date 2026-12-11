@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 1a26addc37568f64b8a79e230a5f497d02af2817
+baseline_head: eb715973b8f5c2f21216652b5d27b50c396bfc41
 updated_at: 2026-12-11
 last_ci_verified_commit: 6792384154490ac0370f942eeba333363161fd9f
 last_ci_run_id: 48695209837
 last_ci_result: success_on_exact_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: docs/01-governance/commit-reports/2026-12-11-70fd5a1.md
+latest_commit_report: pending_fiscal_adapter_commit_reports
 ---
 
 # STATUS — current work snapshot
@@ -24,7 +24,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-11-70fd5a1.md
 - Library source audit correction: `data game.docx` is 223 pages, not 17. The previous 100% audit claim was invalid; AT-001 has been reopened at 65%. `harga komoditi.docx` is 45 pages; `data peternakan dan pertanian.docx` is 17 pages and has its separate 20-group page audit.
 - Selected source staging: `data/library_staging/data_game_blueprint_records.json` contains 34 records from inspected data-game pages. All are `pending` and `research_only`; no values were promoted to runtime. One game-time conversion conflict is retained.
 - Inflation measurement: `js/inflation_engine.js` calculates Laspeyres CPI headline/core and PPI input indices plus exact-period MoM/YoY; contract: `docs/04-economic-models/INFLATION_INDEX_ENGINE_CONTRACT.md`. Every basket row requires source/observation IDs and explicit approval state. It has no default basket, no imputation and no market-price mutation. No approved basket or market adapter exists yet.
-- Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented.
+- Fiscal reconciliation adapter: `js/government_fiscal_adapter.js` is loaded after `js/national_economy.js`; it provides read-only treasury/reserve inspection and diagnostic cash comparison. It never posts or mutates state. Opening treasury approval, reserve-lot cost basis, fractional currency policy, procurement/import event lineage and release/distribution postings remain blockers. Seven adapter regression tests were added; exact-SHA CI is pending for this source/test batch.\n- Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented.
 - Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
 - Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
 - Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. All 34 live staging records were structurally checked against required fields/enums with zero structural errors; they remain `pending` + `research_only`. The earlier failure `48601911301` on SHA `671f3c72` was caused by a fixture whose row-level observations remained `preview`; fixture correction is in `a532e657`. Full GitHub Actions runs `48602905683` on `a532e657` and `48603000189` on `8a048ac` both succeeded. Most recent source/test run `48695209837` on exact SHA `6792384154490ac0370f942eeba333363161fd9f` also succeeded across all 14 workflow steps, including market/NPC/accounting, staging, inflation, fiscal (15 tests), benchmark guards, standalone regressions, browser smoke and E2E. Current branch HEAD after that SHA contains only documentation/report commits; the path-filtered workflow did not run on those docs-only descendants. Do not claim exact current-HEAD CI.
@@ -49,7 +49,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-11-70fd5a1.md
 - Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
 
 ## Active priority
-1. AT-030/AT-031: integrate fiscal event posting with existing national treasury/reserve operations through a single source of truth; add opening-stock valuation lineage, procurement/import journals, reserve release/distribution, tax refund lineage and reconciliation reports. Do not mark the legacy opening treasury as owner-approved.
+1. AT-030/AT-031: use the new read-only reconciliation report to establish treasury/reserve baseline; then resolve opening cash approval, currency precision, reserve-lot valuation, procurement/import event lineage and release/distribution postings before enabling a single fiscal source of truth. Do not mark the legacy opening treasury as owner-approved.
 2. AT-029: build approved regional CPI/PPI baskets and a price-observation adapter; connect index history without overwriting the national economy commodity coverage index.
 3. AT-005/AT-014/AT-015: trace runtime call paths from source data to quote, order execution, stock movement, settlement and save/load.
 4. AT-002/AT-003/AT-004/AT-006: finish primary-source extraction and translate research into approved game parameters and Tier 1–4 economics; preserve NULL and owner approval gates.
