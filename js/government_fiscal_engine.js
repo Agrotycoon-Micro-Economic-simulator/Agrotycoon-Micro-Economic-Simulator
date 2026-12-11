@@ -89,6 +89,7 @@
       this.events=[];
       this.eventMap=new Map();
       this.taxAssessments=new Map();
+      this.closedPeriods=new Set();
       if(options.openingTreasury!=null&&options.openingTreasury!==0){
         if(!integerPositive(options.openingTreasury)) throw new FiscalError("INVALID_OPENING_TREASURY","Opening treasury must be a positive integer.");
         this.postEvent({
@@ -197,9 +198,38 @@
       return this.postEvent(Object.assign({},input,{eventType:"tax_collected"}));
     }
 
-    closePeriod(period){return this.ledger.closePeriod(period);}
+    closePeriod(period){
+      const value=String(period||"").trim();
+      if(!value) throw new FiscalError("INVALID_PERIOD","Accounting period is required.");
+      const result=this.ledger.closePeriod(value);
+      this.closedPeriods.add(value);
+      return result;
+    }
 
     listEvents(){return clone(this.events);}
+
+    serialize(){
+      return {
+        schemaVersion:1,
+        currency:this.ledger.currency,
+        events:this.listEvents(),
+        closedPeriods:Array.from(this.closedPeriods).sort()
+      };
+    }
+
+    static restore(state){
+      const x=state||{};
+      if(x.schemaVersion!==1||!Array.isArray(x.events)||!Array.isArray(x.closedPeriods)){
+        throw new FiscalError("INVALID_SERIALIZED_STATE","Fiscal ledger state must use schemaVersion 1 with events and closedPeriods arrays.");
+      }
+      const ledger=new GovernmentFiscalLedger({currency:String(x.currency||"COIN")});
+      x.events.forEach(event=>{
+        if(!event||typeof event!=="object") throw new FiscalError("INVALID_SERIALIZED_EVENT","Serialized fiscal event must be an object.");
+        ledger.postEvent(event);
+      });
+      x.closedPeriods.forEach(period=>ledger.closePeriod(period));
+      return ledger;
+    }
 
     snapshot(){
       const balanceSheet=this.ledger.balanceSheet();
