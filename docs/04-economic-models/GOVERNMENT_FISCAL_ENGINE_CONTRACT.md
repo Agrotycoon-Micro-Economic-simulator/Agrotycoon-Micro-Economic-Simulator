@@ -103,3 +103,17 @@ Remaining work:
 ## 8. Data-source boundary
 
 The 223-page `data game.docx` contains draft tax, corruption, tender, coin-sink and reserve proposals with conflicting bases/rates. Those remain staging-only. The 34 selected records are pending/research-only; no rate is imported as a default. Owner decisions and explicit policy approval are required before a proposal can affect runtime.
+
+## 9. Read-only national treasury reconciliation adapter
+
+js/government_fiscal_adapter.js is loaded after js/national_economy.js in index.html. It exposes buildReconciliationReport(), inspectRuntime() and assertActivationReady().
+
+The adapter is deliberately read-only:
+- It reads the legacy treasury amount and province reserve quantities by commodity.
+- It never sums quantities across different commodity units.
+- It may compare a supplied fiscal-ledger cash snapshot with the legacy treasury, but that comparison is diagnostic only.
+- It does not instantiate a ledger, post journals, debit legacy cash, move inventory, or alter save state.
+- Opening cash remains owner_approval_required; reserve quantities with no cost-lot provenance remain missing_cost_basis.
+- Activation is always blocked in this version because the opening treasury source/approval, minor-unit policy, historical procurement/import event lineage, and reserve release/distribution postings are not yet reconciled.
+
+Regression coverage: tests/government-fiscal-adapter.test.js verifies aggregation, fractional cash visibility, diagnostic cash deltas, valuation blockers, invalid quantity rejection, and non-mutation. The adapter is not a fiscal source of truth and must not be used to represent a completed integration.
