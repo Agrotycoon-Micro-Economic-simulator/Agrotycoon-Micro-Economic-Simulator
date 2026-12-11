@@ -164,3 +164,31 @@ test("inventory losses cannot exceed government reserve stock",()=>{
   assert.equal(gov.snapshot().inventoryLossExpense,250);
   assert.equal(gov.snapshot().balanceSheet.balanced,true);
 });
+
+test("serialized fiscal ledger restores journals, tax receivables and closed periods",()=>{
+  const gov=ledger();
+  gov.assessTax({
+    eventId:"persist-tax-assess-001",period:"2026-12",date:"2026-12-06",
+    baseAmount:10000,rate:0.1,policyId:"POL-TAX-PERSIST",sourceRecordId:"SRC-TAX-PERSIST",
+    approvalStatus:"owner_approved",decisionId:"D-TAX-PERSIST"
+  });
+  gov.collectTax({
+    eventId:"persist-tax-collect-001",period:"2026-12",date:"2026-12-07",
+    amount:400,relatedEventId:"persist-tax-assess-001",policyId:"POL-TAX-COLLECT-PERSIST",
+    sourceRecordId:"SRC-TAX-RECEIPT-PERSIST",approvalStatus:"owner_approved",decisionId:"D-TAX-COLLECT-PERSIST"
+  });
+  gov.postEvent(event({
+    eventId:"persist-procurement-001",eventType:"procurement_paid",amount:2500,
+    sourceRecordId:"SRC-PROCUREMENT-PERSIST"
+  }));
+  gov.closePeriod("2026-12");
+
+  const serialized=gov.serialize();
+  const restored=GovernmentFiscalLedger.restore(JSON.parse(JSON.stringify(serialized)));
+  assert.deepEqual(restored.snapshot(),gov.snapshot());
+  assert.deepEqual(restored.listEvents(),gov.listEvents());
+  assert.throws(()=>restored.postEvent(event({
+    eventId:"persist-after-close",period:"2026-12",sourceRecordId:"SRC-AFTER-CLOSE"
+  })),error=>error.code==="PERIOD_CLOSED");
+  assert.throws(()=>GovernmentFiscalLedger.restore({schemaVersion:1,events:[],closedPeriods:"2026-12"}),error=>error.code==="INVALID_SERIALIZED_STATE");
+});
