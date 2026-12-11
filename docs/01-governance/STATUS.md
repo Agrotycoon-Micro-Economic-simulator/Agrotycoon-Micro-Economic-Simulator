@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: eb715973b8f5c2f21216652b5d27b50c396bfc41
+baseline_head: c34fb89a6416f295645b6494665c961c0de78842
 updated_at: 2026-12-11
-last_ci_verified_commit: 6792384154490ac0370f942eeba333363161fd9f
-last_ci_run_id: 48695209837
+last_ci_verified_commit: 5abf020ee50d52a84be6339f0d1b33cf206ed5ee
+last_ci_run_id: 48778539190
 last_ci_result: success_on_exact_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: pending_fiscal_adapter_commit_reports
+latest_commit_report: docs/01-governance/commit-reports/2026-12-11-e66b56d.md
 ---
 
 # STATUS — current work snapshot
@@ -41,11 +41,11 @@ latest_commit_report: pending_fiscal_adapter_commit_reports
 - Governance, handoff, status, source audit, link repair and commit-report trail.
 
 ## CI and tests
-- Last successful full targeted workflow: run `48695209837` on exact source/test SHA `6792384154490ac0370f942eeba333363161fd9f`; conclusion `success`.
+- Last successful full targeted workflow: run `48778539190` on exact source/test SHA `5abf020ee50d52a84be6339f0d1b33cf206ed5ee`; conclusion `success`.
 - All 14 workflow steps succeeded, including the market/NPC/accounting suite, Library staging validator, inflation engine, government fiscal engine, four source/benchmark guards, all standalone regression scripts, Playwright installation, browser smoke and E2E.
-- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added.
+- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The new read-only fiscal adapter suite adds seven standalone regression tests.
 - Earlier full successful runs: `48602905683` on `a532e657841f1d3718fc91be79abe1734f897c42` and `48603000189` on `8a048ac74433aa44186f6cf18165af8fb90ebd88`.
-- The current branch HEAD after `6792384154490ac0370f942eeba333363161fd9f` has only documentation and commit-report changes; the workflow path filter excludes docs-only commits. Thus code/test content at the last tested SHA is green, but the latest exact HEAD has not separately run Actions.
+- The current branch HEAD after `5abf020ee50d52a84be6339f0d1b33cf206ed5ee` contains only documentation and commit-report changes; the workflow path filter excludes docs-only commits. Thus adapter code/test content at the last tested SHA is green, but the latest exact HEAD has not separately run Actions.
 - Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
 
 ## Active priority
