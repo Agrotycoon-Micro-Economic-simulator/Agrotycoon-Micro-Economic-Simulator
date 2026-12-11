@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: ea434f13c1a969a4de096ffdfdf66f7a7dbc9e45
-updated_at: 2026-12-10
-last_ci_verified_commit: eb79a7bbf7d8e8c602e41097f8b11149522fb75b
-last_ci_run_id: 48553416917
-last_ci_result: success_on_historical_commit_only
-latest_commit_report: docs/01-governance/commit-reports/2026-12-10-eb7f073.md
+baseline_head: 1a26addc37568f64b8a79e230a5f497d02af2817
+updated_at: 2026-12-11
+last_ci_verified_commit: 6792384154490ac0370f942eeba333363161fd9f
+last_ci_run_id: 48695209837
+last_ci_result: success_on_exact_source_test_sha_docs_only_descendants_not_rerun
+latest_commit_report: docs/01-governance/commit-reports/2026-12-11-70fd5a1.md
 ---
 
 # STATUS — current work snapshot
@@ -15,19 +15,19 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-eb7f073.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `ea434f13c1a969a4de096ffdfdf66f7a7dbc9e45`.
-- Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through current HEAD (2026-12-10). History was fetched in 24 pages (23 × 100 + 24).
+- Live HEAD before this update: `1a26addc37568f64b8a79e230a5f497d02af2817`.
+- Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
-- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 25% after the standalone double-entry government fiscal ledger and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
+- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 30% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, 15 regression tests and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
 - Handoff remains first-read instruction. It is not a substitute for domain documents.
 - DOCX-to-engine mapping: `docs/03-economic-translation/DOCX_TO_ENGINE_CROSSWALK.md` v2; maps selected ranges of the 223-page data-game blueprint, but is not a full 223-page audit or runtime approval.
 - Library source audit correction: `data game.docx` is 223 pages, not 17. The previous 100% audit claim was invalid; AT-001 has been reopened at 65%. `harga komoditi.docx` is 45 pages; `data peternakan dan pertanian.docx` is 17 pages and has its separate 20-group page audit.
 - Selected source staging: `data/library_staging/data_game_blueprint_records.json` contains 34 records from inspected data-game pages. All are `pending` and `research_only`; no values were promoted to runtime. One game-time conversion conflict is retained.
 - Inflation measurement: `js/inflation_engine.js` calculates Laspeyres CPI headline/core and PPI input indices plus exact-period MoM/YoY; contract: `docs/04-economic-models/INFLATION_INDEX_ENGINE_CONTRACT.md`. Every basket row requires source/observation IDs and explicit approval state. It has no default basket, no imputation and no market-price mutation. No approved basket or market adapter exists yet.
-- Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It is standalone and not integrated with `national_economy.js` treasury; no default tax rate or opening balance exists.
+- Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented.
 - Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
 - Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
-- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. Ten staging assertions and 12 inflation assertions passed only in scratch Node 22 harnesses using mirrored file contents; the 34 live staging records were separately parsed and checked against required fields/enums in the orchestration runtime with zero structural errors. These are not repository checkout test runs. GitHub Actions run `48601911301` for SHA `671f3c72e87dee01f9f83e1ca101dd74d29d2c4d` failed at inflation test 5; the library staging suite passed and fiscal suite was skipped. Root cause was a test fixture that did not mark each price row approved after item-level provenance was enforced; corrected in `a532e657`. A workflow metadata update in `8a048ac` returned no new run at last lookup. The local scratch suite now passes 13 inflation tests and 14 fiscal tests with a local AccountingLedger stub; neither substitutes for exact repository CI. Do not claim CI green.
+- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. All 34 live staging records were structurally checked against required fields/enums with zero structural errors; they remain `pending` + `research_only`. The earlier failure `48601911301` on SHA `671f3c72` was caused by a fixture whose row-level observations remained `preview`; fixture correction is in `a532e657`. Full GitHub Actions runs `48602905683` on `a532e657` and `48603000189` on `8a048ac` both succeeded. Most recent source/test run `48695209837` on exact SHA `6792384154490ac0370f942eeba333363161fd9f` also succeeded across all 14 workflow steps, including market/NPC/accounting, staging, inflation, fiscal (15 tests), benchmark guards, standalone regressions, browser smoke and E2E. Current branch HEAD after that SHA contains only documentation/report commits; the path-filtered workflow did not run on those docs-only descendants. Do not claim exact current-HEAD CI.
 
 ## Major workstreams discovered in commit history
 - 60-item commodity catalogue, production-tier taxonomy, physical data, storage/spoilage, harvest and processing.
@@ -41,23 +41,23 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-10-eb7f073.md
 - Governance, handoff, status, source audit, link repair and commit-report trail.
 
 ## CI and tests
-- Last CI success known to this audit is run `48553416917` on historical commit `eb79a7bbf7d8e8c602e41097f8b11149522fb75b` only.
-- This does not validate current HEAD or later code/data/documentation.
-- Exact-HEAD test/CI status: **not verified**. Push-run lookup and combined status for the staging workflow commit `0af13a9d0718affe43d610f41096e184bad64e3e` returned no run/check. Ten staging assertions passed only in a scratch Node 22 harness with mirrored validator/test content and a schema contract fixture; this is not a repository checkout or CI pass. See AT-010.
-- Previous historical green CI runs remain evidence only for their exact test SHAs; do not transfer their pass status to later commits.
+- Last successful full targeted workflow: run `48695209837` on exact source/test SHA `6792384154490ac0370f942eeba333363161fd9f`; conclusion `success`.
+- All 14 workflow steps succeeded, including the market/NPC/accounting suite, Library staging validator, inflation engine, government fiscal engine, four source/benchmark guards, all standalone regression scripts, Playwright installation, browser smoke and E2E.
+- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added.
+- Earlier full successful runs: `48602905683` on `a532e657841f1d3718fc91be79abe1734f897c42` and `48603000189` on `8a048ac74433aa44186f6cf18165af8fb90ebd88`.
+- The current branch HEAD after `6792384154490ac0370f942eeba333363161fd9f` has only documentation and commit-report changes; the workflow path filter excludes docs-only commits. Thus code/test content at the last tested SHA is green, but the latest exact HEAD has not separately run Actions.
+- Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
 
 ## Active priority
-1. AT-010: run relevant tests/CI on current exact HEAD and resolve first failure before changing progress claims.
-2. AT-005: audit real runtime call paths for all economic data and systems.
-3. AT-002/AT-003: continue primary source locator, extraction and reconciliation; preserve raw evidence and NULL.
-4. AT-004/AT-006: finish approved research-to-game translation and Tier 1–4 economics, no synthetic inputs.
-5. AT-001/AT-027/AT-035: complete all 223 pages of data game, all 45 pages of harga komoditi, and source verification for the 17-page agriculture/livestock audit; add source-row staging for every relevant table, full schema validation, importer/compiler and approval workflow. Current crosswalk/schema/validator and 34 selected records are partial only.
-6. AT-029: create an approved regional CPI/PPI basket and price-observation adapter; integrate index history without overwriting the national economy's commodity coverage index. Measurement v1 and contract exist; basket/adapter/history/transmission remain open.
-7. AT-030/AT-031: integrate the standalone fiscal ledger with the existing national treasury without double posting; add the real shared AccountingLedger test run, reserve release/sale/distribution events, tax-base calculators, approved tax/subsidy policy registry, budget/deficit/debt and regional transfers.
-6. AT-028–AT-034 and AT-036/AT-038: build approved price, inflation, government, fiscal, monetary, trade, macro, labor and time engines in dependency order.
-7. AT-037 and AT-023–AT-025 remain deferred until economic gates pass.
-8. AT-007/AT-014–AT-022: close national/regional, NPC, government, market, logistics, accounting and persistence gates.
-9. AT-009/AT-026: full Markdown link audit and governance consistency.
+1. AT-030/AT-031: integrate fiscal event posting with existing national treasury/reserve operations through a single source of truth; add opening-stock valuation lineage, procurement/import journals, reserve release/distribution, tax refund lineage and reconciliation reports. Do not mark the legacy opening treasury as owner-approved.
+2. AT-029: build approved regional CPI/PPI baskets and a price-observation adapter; connect index history without overwriting the national economy commodity coverage index.
+3. AT-005/AT-014/AT-015: trace runtime call paths from source data to quote, order execution, stock movement, settlement and save/load.
+4. AT-002/AT-003/AT-004/AT-006: finish primary-source extraction and translate research into approved game parameters and Tier 1–4 economics; preserve NULL and owner approval gates.
+5. AT-001/AT-027/AT-035: audit all 223 pages of data game, 45 pages of harga komoditi and 17 pages of agriculture/livestock; stage source-row records and build the importer/compiler/approval pipeline.
+6. AT-028–AT-034 and AT-036/AT-038: complete price, inflation, government, fiscal, monetary, trade, macro, labor and economic-calendar engines in dependency order.
+7. AT-007/AT-016/AT-017/AT-018/AT-019/AT-020/AT-021/AT-022: close national/regional, NPC, reserve, logistics, accounting, unit economics, evidence and persistence gates.
+8. AT-010: run full workflow again on the next source/test change; current last-tested source/test SHA is green, latest docs-only HEAD is not separately run.
+9. AT-037 and AT-023–AT-025 remain deferred until economic gates pass; AT-009/AT-026 remain governance follow-ups.
 
 ## Binding gates
 Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. D-009 requires owner approval before operational fallback/proxy/imputation/interpolation/estimate/synthetic values. Es-kelapa benchmark is immutable under D-001. `peta.html` and `js/map_engine.js` are out of active scope. Do not claim 60/60 complete economic models or runtime approval without code/test proof.
