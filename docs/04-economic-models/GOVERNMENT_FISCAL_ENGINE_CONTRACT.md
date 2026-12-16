@@ -114,9 +114,9 @@ The adapter is deliberately read-only:
 - Reserve index values must not be capitalized as inventory assets or treated as a physical lot balance until a versioned unit/stock contract and conversion lineage exist.
 - The legacy treasury source and currency are not owner-approved/verified. Cash comparison is disabled unless both legacyCurrency and fiscalSnapshot.currency are explicitly supplied and equal. A currency mismatch or missing currency yields cashDelta=null.
 - Opening cash remains owner_approval_required. The adapter does not create an opening ledger event.
-- Activation remains blocked by opening treasury approval, currency/minor-unit policy, procurement/import event lineage, reserve unit/lot lineage and reserve release/distribution postings.
+- Activation remains blocked by opening treasury approval, currency/minor-unit policy, supplier invoice/import declaration and approved policy lineage, reserve physical unit/lot cost basis, and fiscal release/distribution postings. The operational transaction trace exists but is not source evidence or fiscal posting.
 
-Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter is diagnostic only and is not a fiscal source of truth.
+Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter v1.2 summarizes the operational transaction trace and reports duplicate/invalid event integrity; it remains diagnostic only and is not a fiscal source of truth.
 
 ## 10. Legacy government operational transaction trace
 
