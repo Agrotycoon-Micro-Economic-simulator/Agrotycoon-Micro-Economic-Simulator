@@ -112,7 +112,8 @@
       fiscalTreasury:{amount:fiscalTreasury,currency:fiscalCurrency},
       cashComparison:{status:fiscalTreasury===null?"not_requested":!currenciesMatch?"blocked_currency_unverified":"comparable"},
       cashDelta,
-      operationalTransactions:Object.freeze(operationalTransactions),\n      reserveInventory:{
+      operationalTransactions:Object.freeze(operationalTransactions),
+      reserveInventory:{
         measurementBasis:"legacy_monthly_demand_index",
         unit:"unverified_game_index_unit",
         physicalQuantityVerified:false,
