@@ -88,8 +88,8 @@
       "legacy_opening_treasury_requires_owner_source_and_approval",
       "legacy_treasury_currency_not_verified",
       "currency_minor_unit_and_fractional_cost_policy_not_approved",
-      "legacy_procurement_and_import_events_not_yet_eventized",
-      "reserve_release_and_distribution_postings_not_supported"
+      "legacy_government_transaction_source_lineage_unverified",
+      "reserve_release_distribution_cost_basis_and_fiscal_postings_not_supported"
     ];
     if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");
     if(!operationalTransactions.available)blockers.push("legacy_government_transaction_trace_not_available");
