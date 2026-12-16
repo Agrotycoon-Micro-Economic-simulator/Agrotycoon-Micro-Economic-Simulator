@@ -1222,7 +1222,7 @@ test('government procurement emits an auditable stock-transfer and cash event wi
   assert.ok(event.quantity > 0);
   assert.ok(event.cashAmount > 0);
   assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
-  assert.equal(state.government.treasury, event.treasuryAfter + (state.government.treasury - event.treasuryAfter));
+  assert.ok(event.treasuryAfter < event.treasuryBefore);
 });
 
 test('reserve release is traced as an internal stock transfer with zero treasury movement', () => {
