@@ -2,6 +2,7 @@ const test=require("node:test");
 const assert=require("node:assert/strict");
 const {
   buildReconciliationReport,
+  inspectRuntime,
   assertActivationReady
 }=require("../js/government_fiscal_adapter.js");
 
@@ -16,51 +17,78 @@ function input(overrides={}){
   };
 }
 
-test("legacy reserve quantities aggregate by commodity without cross-unit total",()=>{
+test("legacy reserve state is explicitly classified as an unverified demand index, not physical stock",()=>{
   const report=buildReconciliationReport(input());
   assert.deepEqual({...report.reserveInventory.quantitiesByCommodity},{padi:200,jagung:50});
+  assert.equal(report.reserveInventory.measurementBasis,"legacy_monthly_demand_index");
+  assert.equal(report.reserveInventory.unit,"unverified_game_index_unit");
+  assert.equal(report.reserveInventory.physicalQuantityVerified,false);
+  assert.equal(report.reserveInventory.costValuationEligible,false);
   assert.equal(report.reserveInventory.totalQuantity,null);
-  assert.equal(report.reserveInventory.valuationStatus,"missing_cost_basis");
+  assert.equal(report.reserveInventory.valuationStatus,"not_valued_unit_and_cost_basis_unverified");
   assert.equal(report.activationReady,false);
+  assert.ok(report.blockers.includes("legacy_reserve_unit_and_lot_lineage_not_defined"));
 });
 
-test("legacy opening treasury remains explicitly unapproved and fractional cash is surfaced",()=>{
+test("legacy opening treasury remains unapproved and fractional cash is surfaced",()=>{
   const report=buildReconciliationReport(input({
     nationalSnapshot:{government:{treasury:100000.25}},
     provinceSnapshots:[]
   }));
   assert.equal(report.legacyTreasury.amount,100000.25);
+  assert.equal(report.legacyTreasury.currency,null);
   assert.equal(report.legacyTreasury.approvalStatus,"owner_approval_required");
   assert.equal(report.legacyTreasury.fractionalAmountPresent,true);
   assert.ok(report.blockers.includes("legacy_opening_treasury_requires_owner_source_and_approval"));
+  assert.ok(report.blockers.includes("legacy_treasury_currency_not_verified"));
   assert.ok(report.blockers.includes("currency_minor_unit_and_fractional_cost_policy_not_approved"));
 });
 
-test("cash comparison is diagnostic only and does not authorize activation",()=>{
-  const report=buildReconciliationReport(input({
-    fiscalSnapshot:{treasury:99000,currency:"COIN"}
+test("cash comparison is performed only when both currencies are explicitly verified and equal",()=>{
+  const comparable=buildReconciliationReport(input({
+    legacyCurrency:"IDR",
+    fiscalSnapshot:{treasury:99000,currency:"IDR"}
   }));
-  assert.equal(report.cashDelta,-1000);
-  assert.equal(report.reconciliationStatus,"cash_difference_detected");
-  assert.equal(report.activationReady,false);
-});
+  assert.equal(comparable.cashDelta,-1000);
+  assert.equal(comparable.cashComparison.status,"comparable");
+  assert.equal(comparable.reconciliationStatus,"cash_difference_detected");
 
-test("cash-balanced ledgers still cannot activate while reserve valuation is missing",()=>{
-  const report=buildReconciliationReport(input({
+  const mismatch=buildReconciliationReport(input({
+    legacyCurrency:"IDR",
     fiscalSnapshot:{treasury:100000,currency:"COIN"}
   }));
+  assert.equal(mismatch.cashDelta,null);
+  assert.equal(mismatch.cashComparison.status,"blocked_currency_unverified");
+  assert.equal(mismatch.reconciliationStatus,"cash_comparison_blocked_currency_unverified");
+  assert.ok(mismatch.blockers.includes("cash_comparison_blocked_until_currencies_are_verified_and_match"));
+});
+
+test("matching cash balances still cannot activate while reserve units and lots are unresolved",()=>{
+  const report=buildReconciliationReport(input({
+    legacyCurrency:"IDR",
+    fiscalSnapshot:{treasury:100000,currency:"IDR"}
+  }));
   assert.equal(report.cashDelta,0);
-  assert.equal(report.reconciliationStatus,"cash_balanced_but_inventory_unreconciled");
+  assert.equal(report.reconciliationStatus,"cash_balanced_but_reserve_semantics_unreconciled");
   assert.throws(()=>assertActivationReady(report),error=>
     error.code==="FISCAL_ADAPTER_ACTIVATION_BLOCKED"&&
-    error.blockers.includes("opening_reserve_lots_have_no_verified_cost_basis")
+    error.blockers.includes("legacy_reserve_unit_and_lot_lineage_not_defined")
   );
 });
 
-test("invalid reserve quantities are rejected rather than coerced to zero",()=>{
+test("invalid reserve index values are rejected rather than coerced to zero",()=>{
   assert.throws(()=>buildReconciliationReport(input({
     provinceSnapshots:[{id:"lampung",reserve:{padi:null}}]
   })),error=>error.code==="INVALID_RESERVE_QUANTITY");
+});
+
+test("duplicate province snapshots are rejected to prevent double aggregation",()=>{
+  assert.throws(()=>buildReconciliationReport(input({
+    provinceSnapshots:[
+      {id:"lampung",reserve:{padi:10}},
+      {id:"lampung",reserve:{padi:10}}
+    ]
+  })),error=>error.code==="DUPLICATE_PROVINCE_SNAPSHOT");
 });
 
 test("reconciliation inspection does not mutate supplied snapshots",()=>{
@@ -70,10 +98,40 @@ test("reconciliation inspection does not mutate supplied snapshots",()=>{
   assert.equal(JSON.stringify(source),before);
 });
 
-test("missing national or province snapshot is rejected",()=>{
+test("runtime inspection reads the existing national economy API without posting or mutation",()=>{
+  const prior=globalThis.AgroNationalEconomy;
+  const state={government:{treasury:5000}};
+  globalThis.AgroNationalEconomy={
+    snapshot:()=>({government:{treasury:state.government.treasury}}),
+    provinces:[{id:"lampung"},{id:"aceh"}],
+    provinceSnapshot:id=>({id,reserve:{padi:id==="lampung"?25:15}})
+  };
+  try{
+    const report=inspectRuntime();
+    assert.equal(report.legacyTreasury.amount,5000);
+    assert.deepEqual({...report.reserveInventory.quantitiesByCommodity},{padi:40});
+    assert.equal(report.reserveInventory.physicalQuantityVerified,false);
+    assert.equal(state.government.treasury,5000);
+  }finally{
+    if(prior===undefined) delete globalThis.AgroNationalEconomy;
+    else globalThis.AgroNationalEconomy=prior;
+  }
+});
+
+test("missing national or malformed province snapshots are rejected",()=>{
   assert.throws(()=>buildReconciliationReport({provinceSnapshots:[]}),error=>error.code==="INVALID_NATIONAL_SNAPSHOT");
   assert.throws(()=>buildReconciliationReport({
     nationalSnapshot:{government:{treasury:1}},
     provinceSnapshots:[{id:"lampung"}]
   }),error=>error.code==="INVALID_PROVINCE_SNAPSHOT");
+});
+
+test("missing runtime economy API is rejected with a specific error",()=>{
+  const prior=globalThis.AgroNationalEconomy;
+  try{
+    delete globalThis.AgroNationalEconomy;
+    assert.throws(()=>inspectRuntime(),error=>error.code==="NATIONAL_ECONOMY_UNAVAILABLE");
+  }finally{
+    if(prior!==undefined) globalThis.AgroNationalEconomy=prior;
+  }
 });
