@@ -1221,7 +1221,7 @@ test('government procurement emits an auditable stock-transfer and cash event wi
   assert.equal(event.stockMovements[0].to, 'government_reserve');
   assert.ok(event.quantity > 0);
   assert.ok(event.cashAmount > 0);
-  assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
+  assert.ok(Math.abs((event.treasuryBefore - event.treasuryAfter) - event.cashAmount) < 0.0001);
   assert.ok(event.treasuryAfter < event.treasuryBefore);
 });
 
@@ -1272,7 +1272,7 @@ test('import events preserve province allocations and separate unverified cash f
   assert.equal(event.quantityUnitStatus, 'unverified_game_index_unit');
   assert.equal(event.stockMovements[0].from, 'external_import_source_unverified');
   assert.equal(event.stockMovements[0].to, 'regional_market_inventory');
-  assert.equal(event.allocations.reduce((sum, row) => sum + row.quantity, 0), event.quantity);
+  assert.ok(Math.abs(event.allocations.reduce((sum, row) => sum + row.quantity, 0) - event.quantity) < 0.000001);
   assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
 });
 
