@@ -71,7 +71,8 @@
         quantitiesByCommodity[commodityId]=(quantitiesByCommodity[commodityId]||0)+quantity;
       });
     });
-    const operationalTransactions=summarizeOperationalTransactions(national);\n    const fiscal=x.fiscalSnapshot||null;
+    const operationalTransactions=summarizeOperationalTransactions(national);
+    const fiscal=x.fiscalSnapshot||null;
     const fiscalTreasury=fiscal&&finiteNonNegative(fiscal.treasury)?fiscal.treasury:null;
     const legacyCurrency=typeof x.legacyCurrency==="string"&&x.legacyCurrency.trim()?x.legacyCurrency.trim():null;
     const fiscalCurrency=fiscal&&typeof fiscal.currency==="string"&&fiscal.currency.trim()?fiscal.currency.trim():null;
@@ -90,7 +91,9 @@
       "legacy_procurement_and_import_events_not_yet_eventized",
       "reserve_release_and_distribution_postings_not_supported"
     ];
-    if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");\n    if(!operationalTransactions.available)blockers.push("legacy_government_transaction_trace_not_available");\n    if(operationalTransactions.invalidCount||operationalTransactions.duplicateEventIds)blockers.push("legacy_transaction_trace_integrity_failed");
+    if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");
+    if(!operationalTransactions.available)blockers.push("legacy_government_transaction_trace_not_available");
+    if(operationalTransactions.invalidCount||operationalTransactions.duplicateEventIds)blockers.push("legacy_transaction_trace_integrity_failed");
     if(fiscalTreasury!==null&&!currenciesMatch) blockers.push("cash_comparison_blocked_until_currencies_are_verified_and_match");
     const reconciliationStatus=fiscalTreasury===null?"fiscal_ledger_snapshot_not_supplied":
       !currenciesMatch?"cash_comparison_blocked_currency_unverified":
