@@ -135,3 +135,54 @@ test("missing runtime economy API is rejected with a specific error",()=>{
     if(prior!==undefined) globalThis.AgroNationalEconomy=prior;
   }
 });
+
+test("operational transaction trace is summarized without treating legacy values as verified cash or stock",()=>{
+  const procurement={
+    eventId:"government:procurement:1:lampung:padi",eventType:"procurement",eventDay:1,
+    provinceId:"lampung",commodityId:"padi",quantity:12.5,quantityUnit:"legacy_monthly_demand_index",
+    quantityUnitStatus:"unverified_game_index_unit",unitPrice:100,cashAmount:1250,
+    cashCurrency:null,cashUnit:"legacy_treasury_unit_unverified",treasuryBefore:100000,treasuryAfter:98750,
+    stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:12.5,quantityUnit:"legacy_monthly_demand_index"}],
+    sourceRecordId:null,fiscalPostingStatus:"not_posted_read_only_audit_event"
+  };
+  const release={
+    eventId:"government:reserve-release:2:lampung:padi",eventType:"reserve_release",eventDay:2,
+    provinceId:"lampung",commodityId:"padi",quantity:3,quantityUnit:"legacy_monthly_demand_index",
+    quantityUnitStatus:"unverified_game_index_unit",cashAmount:0,cashCurrency:null,
+    treasuryBefore:98750,treasuryAfter:98750,
+    stockMovements:[{from:"government_reserve",to:"regional_market_inventory",quantity:3,quantityUnit:"legacy_monthly_demand_index"}],
+    sourceRecordId:null,fiscalPostingStatus:"not_posted_read_only_audit_event"
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:98750,transactionEvents:[procurement,release]}},
+    provinceSnapshots:[]
+  }));
+  assert.deepEqual({...report.operationalTransactions.countsByType},{procurement:1,reserve_release:1});
+  assert.equal(report.operationalTransactions.eventCount,2);
+  assert.equal(report.operationalTransactions.quantityUnitStatus,"unverified_game_index_unit");
+  assert.equal(report.operationalTransactions.currency,null);
+  assert.equal(report.operationalTransactions.missingSourceRecordCount,2);
+  assert.equal(report.operationalTransactions.unpostedFiscalEventCount,2);
+  assert.equal(report.operationalTransactions.integrityStatus,"structurally_valid_legacy_trace");
+  assert.ok(report.blockers.includes("legacy_government_transaction_source_lineage_unverified"));
+});
+
+test("duplicate or arithmetically inconsistent operational transaction events block trace integrity",()=>{
+  const event={
+    eventId:"government:import:1:padi",eventType:"import",eventDay:1,commodityId:"padi",
+    quantity:10,quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:100,cashCurrency:null,treasuryBefore:1000,treasuryAfter:850,
+    allocations:[{provinceId:"lampung",quantity:10}],
+    stockMovements:[{from:"external_import_source_unverified",to:"regional_market_inventory",quantity:10,quantityUnit:"legacy_monthly_demand_index"}],
+    sourceRecordId:null,fiscalPostingStatus:"not_posted_read_only_audit_event"
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:850,transactionEvents:[event,event]}},
+    provinceSnapshots:[]
+  }));
+  assert.equal(report.operationalTransactions.duplicateEventIds,1);
+  assert.equal(report.operationalTransactions.invalidCount,2);
+  assert.equal(report.operationalTransactions.integrityStatus,"invalid");
+  assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
+});
+
