@@ -117,3 +117,24 @@ The adapter is deliberately read-only:
 - Activation remains blocked by opening treasury approval, currency/minor-unit policy, procurement/import event lineage, reserve unit/lot lineage and reserve release/distribution postings.
 
 Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter is diagnostic only and is not a fiscal source of truth.
+
+## 10. Legacy government operational transaction trace
+
+`js/national_economy.js` now records operational audit events in `nationalEconomy.government.transactionEvents` and exposes a defensive-copy reader through `AgroNationalEconomy.governmentTransactionSnapshot()`.
+
+Event types:
+- `procurement`: regional market inventory → government reserve; records province, commodity, quantity index, unit price, nominal cash amount and treasury before/after.
+- `reserve_release`: government reserve → regional market inventory; records quantity index and zero cash movement.
+- `import`: unverified external import source → regional market inventory; records actual quantity allocated by province, nominal cash amount and treasury before/after.
+
+Measurement and accounting boundary:
+- Quantity is `legacy_monthly_demand_index`; `quantityUnitStatus=unverified_game_index_unit`. It is not kg, tonne, or a verified physical stock unit.
+- Cash amount is the nominal legacy treasury movement; `cashCurrency=null` and `cashUnit=legacy_treasury_unit_unverified` until owner approval and currency/minor-unit policy exist.
+- Supplier invoice, import declaration, source record, approved policy and decision ID are not available in the legacy runtime. `sourceRecordId=null` and `sourceStatus` explain the missing provenance.
+- Every record is marked `fiscalPostingStatus=not_posted_read_only_audit_event`. These events do not post to `GovernmentFiscalLedger`, do not create inventory asset values and do not alter existing cash/stock calculations.
+- IDs are deterministic by operation/day/commodity/province. Repeated IDs with changed payloads are rejected; identical payloads return the prior event. `updateDay` day guard prevents normal daily replay from producing duplicate operations.
+- The event array remains inside the existing serialized game state. The snapshot API returns a JSON defensive copy.
+
+Regression coverage in `tests/national-economy.test.js` verifies procurement, reserve release, import allocations, explicit unverified units/currency, zero-cash stock transfers, treasury deltas, defensive snapshots and duplicate-free daily replay.
+
+This is an operational trace only. It is not a fiscal ledger, verified inventory subledger, supplier registry, import customs record, or approved transaction source. Do not activate fiscal posting until the source documents, physical stock units, cost basis, currency policy and owner approvals are established.
