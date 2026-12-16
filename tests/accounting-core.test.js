@@ -113,3 +113,27 @@ test("prevents malformed account lines and non-integer currency amounts", () => 
     lines: [{ accountCode: "9999", debit: 100 }, { accountCode: "4000", credit: 100 }]
   }), error => error.code === "UNKNOWN_ACCOUNT");
 });
+
+
+test("contra accounts carry negative statement balances for contra assets and revenue", () => {
+  const ledger = new AccountingLedger();
+  ledger.post({
+    id: "contra-accounting-001", period: "2026-12", date: "2026-12-10",
+    description: "Penjualan, retur, dan penyisihan nilai",
+    lines: [
+      { accountCode: "1000", debit: 1000 },
+      { accountCode: "4000", credit: 1000 },
+      { accountCode: "4010", debit: 200 },
+      { accountCode: "1000", credit: 200 },
+      { accountCode: "1200", debit: 500 },
+      { accountCode: "1290", credit: 50 },
+      { accountCode: "1000", credit: 450 }
+    ]
+  });
+  const rows = ledger.trialBalance();
+  assert.equal(rows.find(row => row.accountCode === "4010").balance, -200);
+  assert.equal(rows.find(row => row.accountCode === "1290").balance, -50);
+  assert.equal(ledger.incomeStatement().revenue, 800);
+  assert.equal(ledger.balanceSheet().assets, 800);
+  assert.equal(ledger.balanceSheet().balanced, true);
+});

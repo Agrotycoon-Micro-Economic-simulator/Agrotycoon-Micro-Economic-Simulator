@@ -58,7 +58,7 @@ Procurement and imports increase inventory assets. A later reserve release, sale
 ## 5. Invariants
 
 - Currency amounts are positive safe integers in the ledger's configured currency.
-- Every posted journal balances debit and credit.
+- Every posted journal balances debit and credit.\n- Contra accounts retain a negative statement balance relative to their account type: contra-revenue reduces revenue, and contra-assets reduce assets. The `accountBalance()` accessor remains a positive magnitude API for contra accounts; statement rows from `trialBalance()` carry the signed presentation balance.
 - Cash outflows cannot exceed treasury cash.
 - Tax collection must reference an existing tax assessment and cannot exceed its outstanding balance.\n- Tax refunds must reference an existing assessment and cannot exceed cash tax collections already settled against that assessment, net of prior refunds. Assessment alone is not refund authority; refunds cannot exceed cash actually received.
 - Debt principal repayment cannot exceed outstanding debt.

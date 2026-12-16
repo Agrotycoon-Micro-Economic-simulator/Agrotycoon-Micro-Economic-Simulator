@@ -160,7 +160,7 @@
         selected.forEach(journal => journal.lines.forEach(line => {
           if (line.accountCode === account.code) { debit += line.debit; credit += line.credit; }
         }));
-        return { accountCode: account.code, accountName: account.name, type: account.type, debit, credit, balance: account.contra ? (normalSide(account.type) === "debit" ? credit - debit : debit - credit) : (normalSide(account.type) === "debit" ? debit - credit : credit - debit) };
+        return { accountCode: account.code, accountName: account.name, type: account.type, debit, credit, balance: normalSide(account.type) === "debit" ? debit - credit : credit - debit };
       }).filter(row => row.debit || row.credit);
     }
 
