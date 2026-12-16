@@ -1199,3 +1199,95 @@ test('physical demand and annual supply references stay separate from legacy mar
   assert.match(horticultureOutsideCoverageSupply.comparability, /no provincial allocation/);
   assert.equal(api.physicalDemandCapacityReference('not-a-commodity'), null);
 });
+
+test('government procurement emits an auditable stock-transfer and cash event without fiscal posting', () => {
+  vm.runInContext("S = { name: 'government-procurement-audit-test' }", context);
+  const api = context.AgroNationalEconomy;
+  const state = api.ensure();
+  state.eventChancePerProvinceMonthly = 0;
+  api.updateDay(1);
+  const event = api.governmentTransactionSnapshot().find(row =>
+    row.eventType === 'procurement' && row.provinceId === 'lampung' && row.commodityId === 'padi'
+  );
+  assert.ok(event);
+  assert.match(event.eventId, /^government:procurement:1:lampung:padi$/);
+  assert.equal(event.quantityUnit, 'legacy_monthly_demand_index');
+  assert.equal(event.quantityUnitStatus, 'unverified_game_index_unit');
+  assert.equal(event.cashCurrency, null);
+  assert.equal(event.cashUnit, 'legacy_treasury_unit_unverified');
+  assert.equal(event.fiscalPostingStatus, 'not_posted_read_only_audit_event');
+  assert.equal(event.sourceRecordId, null);
+  assert.equal(event.stockMovements[0].from, 'regional_market_inventory');
+  assert.equal(event.stockMovements[0].to, 'government_reserve');
+  assert.ok(event.quantity > 0);
+  assert.ok(event.cashAmount > 0);
+  assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
+  assert.equal(state.government.treasury, event.treasuryAfter + (state.government.treasury - event.treasuryAfter));
+});
+
+test('reserve release is traced as an internal stock transfer with zero treasury movement', () => {
+  vm.runInContext("S = { name: 'government-release-audit-test' }", context);
+  const api = context.AgroNationalEconomy;
+  const state = api.ensure();
+  state.eventChancePerProvinceMonthly = 0;
+  state.government.procurementShare = 0;
+  const lampung = state.provinces.lampung;
+  lampung.reserve.padi = 100000;
+  lampung.inventory.padi = 0;
+  lampung.priceIndex.padi = 2;
+  api.updateDay(1);
+  const event = api.governmentTransactionSnapshot().find(row =>
+    row.eventType === 'reserve_release' && row.provinceId === 'lampung' && row.commodityId === 'padi'
+  );
+  assert.ok(event);
+  assert.ok(event.quantity > 0);
+  assert.equal(event.cashAmount, 0);
+  assert.equal(event.treasuryBefore, event.treasuryAfter);
+  assert.equal(event.stockMovements[0].from, 'government_reserve');
+  assert.equal(event.stockMovements[0].to, 'regional_market_inventory');
+  assert.equal(event.fiscalPostingStatus, 'not_posted_read_only_audit_event');
+});
+
+test('import events preserve province allocations and separate unverified cash from physical stock units', () => {
+  vm.runInContext("S = { name: 'government-import-audit-test' }", context);
+  const api = context.AgroNationalEconomy;
+  const state = api.ensure();
+  state.eventChancePerProvinceMonthly = 0;
+  state.government.procurementShare = 0;
+  state.government.releaseShare = 0;
+  for (const province of api.provinces) {
+    const p = state.provinces[province.id];
+    p.reserve.padi = 0;
+    p.inventory.padi = 0;
+    p.production.padi = 0;
+  }
+  api.updateDay(1);
+  const event = api.governmentTransactionSnapshot().find(row =>
+    row.eventType === 'import' && row.commodityId === 'padi'
+  );
+  assert.ok(event);
+  assert.ok(event.quantity > 0);
+  assert.ok(event.cashAmount > 0);
+  assert.equal(event.cashCurrency, null);
+  assert.equal(event.quantityUnitStatus, 'unverified_game_index_unit');
+  assert.equal(event.stockMovements[0].from, 'external_import_source_unverified');
+  assert.equal(event.stockMovements[0].to, 'regional_market_inventory');
+  assert.equal(event.allocations.reduce((sum, row) => sum + row.quantity, 0), event.quantity);
+  assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
+});
+
+test('government transaction snapshot is defensive and daily replay does not duplicate event IDs', () => {
+  vm.runInContext("S = { name: 'government-event-idempotency-test' }", context);
+  const api = context.AgroNationalEconomy;
+  api.ensure().eventChancePerProvinceMonthly = 0;
+  api.updateDay(1);
+  const first = api.governmentTransactionSnapshot();
+  assert.ok(first.length > 0);
+  first[0].eventId = 'tampered';
+  assert.notEqual(api.governmentTransactionSnapshot()[0].eventId, 'tampered');
+  const count = api.governmentTransactionSnapshot().length;
+  api.updateDay(1);
+  assert.equal(api.governmentTransactionSnapshot().length, count);
+  assert.equal(new Set(api.governmentTransactionSnapshot().map(row => row.eventId)).size, count);
+});
+
