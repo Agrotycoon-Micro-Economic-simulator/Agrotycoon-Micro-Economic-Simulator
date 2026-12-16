@@ -109,11 +109,11 @@ The 223-page `data game.docx` contains draft tax, corruption, tender, coin-sink 
 js/government_fiscal_adapter.js is loaded after js/national_economy.js in index.html. It exposes buildReconciliationReport(), inspectRuntime() and assertActivationReady().
 
 The adapter is deliberately read-only:
-- It reads the legacy treasury amount and province reserve quantities by commodity.
-- It never sums quantities across different commodity units.
-- It may compare a supplied fiscal-ledger cash snapshot with the legacy treasury, but that comparison is diagnostic only.
-- It does not instantiate a ledger, post journals, debit legacy cash, move inventory, or alter save state.
-- Opening cash remains owner_approval_required; reserve quantities with no cost-lot provenance remain missing_cost_basis.
-- Activation is always blocked in this version because the opening treasury source/approval, minor-unit policy, historical procurement/import event lineage, and reserve release/distribution postings are not yet reconciled.
+- It reads the legacy treasury amount and province reserve fields; it never posts journals, debits cash, moves stock or alters save state.
+- **The legacy reserve field is not a verified physical inventory quantity.** In national_economy.js it is initialized from monthlyDemand × 0.25 and is updated by procurement/release formulas using the same demand-index scale. Its physical unit, conversion to kg/ton/other units, and cost-lot provenance are not established. The adapter therefore labels it legacy_monthly_demand_index / unverified_game_index_unit, reports physicalQuantityVerified=false and costValuationEligible=false, and never sums across commodities into a total.
+- Reserve index values must not be capitalized as inventory assets or treated as a physical lot balance until a versioned unit/stock contract and conversion lineage exist.
+- The legacy treasury source and currency are not owner-approved/verified. Cash comparison is disabled unless both legacyCurrency and fiscalSnapshot.currency are explicitly supplied and equal. A currency mismatch or missing currency yields cashDelta=null.
+- Opening cash remains owner_approval_required. The adapter does not create an opening ledger event.
+- Activation remains blocked by opening treasury approval, currency/minor-unit policy, procurement/import event lineage, reserve unit/lot lineage and reserve release/distribution postings.
 
-Regression coverage: tests/government-fiscal-adapter.test.js verifies aggregation, fractional cash visibility, diagnostic cash deltas, valuation blockers, invalid quantity rejection, and non-mutation. The adapter is not a fiscal source of truth and must not be used to represent a completed integration.
+Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter is diagnostic only and is not a fiscal source of truth.
