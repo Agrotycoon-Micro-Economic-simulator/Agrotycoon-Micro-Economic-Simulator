@@ -3,9 +3,9 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: 88674c7165f7aeb9144725e1bf769afb23f8eb6c
 updated_at: 2026-12-16
-last_ci_verified_commit: 42053bf8cddaf85b18e96be8d2915c09a00f780c
-last_ci_run_id: 49808952577
-last_ci_result: latest_attempt_failed_on_exact_sha_80c624a_due_contra_revenue_balance_sign; previous_success_42053bf_retained
+last_ci_verified_commit: e01b11e60202f186210fd62e858a3219f01fd297
+last_ci_run_id: 49816915071
+last_ci_result: success_on_exact_workflow_source_test_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-16-88674c7.md
 ---
 
