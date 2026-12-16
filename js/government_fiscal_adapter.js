@@ -7,6 +7,50 @@
   function fail(code,message){const error=new Error(message);error.code=code;throw error;}
   function finiteNonNegative(value){return typeof value==="number"&&Number.isFinite(value)&&value>=0;}
 
+  function summarizeOperationalTransactions(national){
+    const government=national&&national.government||{};
+    const available=Array.isArray(government.transactionEvents);
+    const events=available?government.transactionEvents:[];
+    const ids=new Set(),countsByType={},quantityIndexByType={},cashAmountByType={};
+    let invalidCount=0,duplicateEventIds=0,missingSourceRecordCount=0,unpostedFiscalEventCount=0;
+    events.forEach(event=>{
+      if(!event||typeof event!=="object"||typeof event.eventId!=="string"||!event.eventId.trim()||
+        !Number.isSafeInteger(event.eventDay)||event.eventDay<1||
+        !["procurement","reserve_release","import"].includes(event.eventType)||
+        typeof event.commodityId!=="string"||!event.commodityId||
+        !finiteNonNegative(event.quantity)||event.quantity<=0||
+        event.quantityUnit!=="legacy_monthly_demand_index"||
+        event.quantityUnitStatus!=="unverified_game_index_unit"||
+        !finiteNonNegative(event.cashAmount)||
+        !finiteNonNegative(event.treasuryBefore)||!finiteNonNegative(event.treasuryAfter)||
+        !Array.isArray(event.stockMovements)){
+        invalidCount++;return;
+      }
+      if(ids.has(event.eventId))duplicateEventIds++;
+      ids.add(event.eventId);
+      const expectedCashDelta=event.eventType==="reserve_release"?0:event.cashAmount;
+      if(Math.abs((event.treasuryBefore-event.treasuryAfter)-expectedCashDelta)>0.0001)invalidCount++;
+      if(event.eventType==="import"){
+        if(!Array.isArray(event.allocations)||Math.abs(event.allocations.reduce((sum,row)=>sum+(row&&finiteNonNegative(row.quantity)?row.quantity:0),0)-event.quantity)>0.000001)invalidCount++;
+      }
+      countsByType[event.eventType]=(countsByType[event.eventType]||0)+1;
+      quantityIndexByType[event.eventType]=(quantityIndexByType[event.eventType]||0)+event.quantity;
+      cashAmountByType[event.eventType]=(cashAmountByType[event.eventType]||0)+event.cashAmount;
+      if(event.sourceRecordId==null)missingSourceRecordCount++;
+      if(event.fiscalPostingStatus==="not_posted_read_only_audit_event")unpostedFiscalEventCount++;
+    });
+    return {
+      available,eventCount:events.length,countsByType,quantityIndexByType,cashAmountByType,
+      uniqueEventIdCount:ids.size,duplicateEventIds,invalidCount,missingSourceRecordCount,
+      unpostedFiscalEventCount,
+      quantityUnit:"legacy_monthly_demand_index",
+      quantityUnitStatus:"unverified_game_index_unit",
+      currency:null,currencyStatus:"legacy_treasury_currency_unverified",
+      sourceLineageStatus:missingSourceRecordCount?"missing_supplier_invoice_import_declaration_or_source_record":"not_verified",
+      integrityStatus:invalidCount||duplicateEventIds?"invalid":"structurally_valid_legacy_trace"
+    };
+  }
+
   function buildReconciliationReport(input){
     const x=input||{};
     const national=x.nationalSnapshot;
@@ -27,7 +71,7 @@
         quantitiesByCommodity[commodityId]=(quantitiesByCommodity[commodityId]||0)+quantity;
       });
     });
-    const fiscal=x.fiscalSnapshot||null;
+    const operationalTransactions=summarizeOperationalTransactions(national);\n    const fiscal=x.fiscalSnapshot||null;
     const fiscalTreasury=fiscal&&finiteNonNegative(fiscal.treasury)?fiscal.treasury:null;
     const legacyCurrency=typeof x.legacyCurrency==="string"&&x.legacyCurrency.trim()?x.legacyCurrency.trim():null;
     const fiscalCurrency=fiscal&&typeof fiscal.currency==="string"&&fiscal.currency.trim()?fiscal.currency.trim():null;
@@ -46,7 +90,7 @@
       "legacy_procurement_and_import_events_not_yet_eventized",
       "reserve_release_and_distribution_postings_not_supported"
     ];
-    if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");
+    if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");\n    if(!operationalTransactions.available)blockers.push("legacy_government_transaction_trace_not_available");\n    if(operationalTransactions.invalidCount||operationalTransactions.duplicateEventIds)blockers.push("legacy_transaction_trace_integrity_failed");
     if(fiscalTreasury!==null&&!currenciesMatch) blockers.push("cash_comparison_blocked_until_currencies_are_verified_and_match");
     const reconciliationStatus=fiscalTreasury===null?"fiscal_ledger_snapshot_not_supplied":
       !currenciesMatch?"cash_comparison_blocked_currency_unverified":
@@ -65,7 +109,7 @@
       fiscalTreasury:{amount:fiscalTreasury,currency:fiscalCurrency},
       cashComparison:{status:fiscalTreasury===null?"not_requested":!currenciesMatch?"blocked_currency_unverified":"comparable"},
       cashDelta,
-      reserveInventory:{
+      operationalTransactions:Object.freeze(operationalTransactions),\n      reserveInventory:{
         measurementBasis:"legacy_monthly_demand_index",
         unit:"unverified_game_index_unit",
         physicalQuantityVerified:false,
@@ -105,7 +149,7 @@
     return true;
   }
 
-  const api=Object.freeze({version:"1.1.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
+  const api=Object.freeze({version:"1.2.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
   root.AgroGovernmentFiscalAdapter=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
