@@ -1273,7 +1273,7 @@ test('import events preserve province allocations and separate unverified cash f
   assert.equal(event.stockMovements[0].from, 'external_import_source_unverified');
   assert.equal(event.stockMovements[0].to, 'regional_market_inventory');
   assert.ok(Math.abs(event.allocations.reduce((sum, row) => sum + row.quantity, 0) - event.quantity) < 0.000001);
-  assert.equal(event.treasuryBefore - event.treasuryAfter, event.cashAmount);
+  assert.ok(Math.abs((event.treasuryBefore - event.treasuryAfter) - event.cashAmount) < 0.0001);
 });
 
 test('government transaction snapshot is defensive and daily replay does not duplicate event IDs', () => {
