@@ -700,11 +700,6 @@
   if(!Array.isArray(g.transactionEvents))g.transactionEvents=[];
   const eventId=String(record.eventId||"");
   if(!eventId)throw new Error("Government transaction requires a stable eventId.");
-  const prior=g.transactionEvents.find(item=>item.eventId===eventId);
-  if(prior){
-   if(JSON.stringify(prior)!==JSON.stringify(record))throw new Error("Government transaction idempotency conflict: "+eventId);
-   return prior;
-  }
   const event=Object.assign({
    eventId,eventDay:s.dayProcessed+1,
    quantityUnit:"legacy_monthly_demand_index",
@@ -715,6 +710,11 @@
    approvalStatus:"legacy_experimental",
    sourceRecordId:null
   },record);
+  const prior=g.transactionEvents.find(item=>item.eventId===eventId);
+  if(prior){
+   if(JSON.stringify(prior)!==JSON.stringify(event))throw new Error("Government transaction idempotency conflict: "+eventId);
+   return prior;
+  }
   g.transactionEvents.push(event);
   return event;
  }
