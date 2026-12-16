@@ -89,6 +89,8 @@
       this.events=[];
       this.eventMap=new Map();
       this.taxAssessments=new Map();
+      this.taxCollectedByAssessment=new Map();
+      this.taxRefundedByAssessment=new Map();
       this.closedPeriods=new Set();
       if(options.openingTreasury!=null&&options.openingTreasury!==0){
         if(!integerPositive(options.openingTreasury)) throw new FiscalError("INVALID_OPENING_TREASURY","Opening treasury must be a positive integer.");
@@ -147,7 +149,13 @@
       if(eventType==="tax_collected"){
         const related=String(x.relatedEventId||"");
         const outstanding=this.taxAssessments.get(related)||0;
-        if(!related||amount>outstanding) throw new FiscalError("TAX_RECEIVABLE_EXCEEDED","Tax collection exceeds or lacks a related tax assessment.");
+        if(!related||!this.taxAssessments.has(related)||amount>outstanding) throw new FiscalError("TAX_RECEIVABLE_EXCEEDED","Tax collection exceeds or lacks a related tax assessment.");
+      }
+      if(eventType==="tax_refunded"){
+        const related=String(x.relatedEventId||"");
+        const collected=this.taxCollectedByAssessment.get(related)||0;
+        const refunded=this.taxRefundedByAssessment.get(related)||0;
+        if(!related||!this.taxAssessments.has(related)||amount>collected-refunded) throw new FiscalError("TAX_REFUND_EXCEEDS_COLLECTED","Tax refund exceeds or lacks collected tax for the related assessment.");
       }
       if(eventType==="debt_principal_repaid"&&amount>this.ledger.accountBalance("2100")){
         throw new FiscalError("DEBT_REPAYMENT_EXCEEDED","Principal repayment exceeds outstanding government debt.");
@@ -182,6 +190,11 @@
       if(eventType==="tax_collected"){
         const related=String(x.relatedEventId);
         this.taxAssessments.set(related,(this.taxAssessments.get(related)||0)-amount);
+        this.taxCollectedByAssessment.set(related,(this.taxCollectedByAssessment.get(related)||0)+amount);
+      }
+      if(eventType==="tax_refunded"){
+        const related=String(x.relatedEventId);
+        this.taxRefundedByAssessment.set(related,(this.taxRefundedByAssessment.get(related)||0)+amount);
       }
       return clone(record);
     }
@@ -196,6 +209,10 @@
 
     collectTax(input){
       return this.postEvent(Object.assign({},input,{eventType:"tax_collected"}));
+    }
+
+    refundTax(input){
+      return this.postEvent(Object.assign({},input,{eventType:"tax_refunded"}));
     }
 
     closePeriod(period){
@@ -244,6 +261,7 @@
         governmentDebt:this.ledger.accountBalance("2100"),
         interestPayable:this.ledger.accountBalance("2300"),
         taxRevenue:this.ledger.accountBalance("4020"),
+        taxRefunds:this.ledger.accountBalance("4050"),
         tariffRevenue:this.ledger.accountBalance("4030"),
         nonTaxRevenue:this.ledger.accountBalance("4040"),
         subsidyExpense:this.ledger.accountBalance("5100"),

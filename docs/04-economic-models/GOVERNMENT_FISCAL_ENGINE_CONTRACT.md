@@ -39,7 +39,7 @@ The approval marker is retained in the event record. Every event also requires a
 | `tax_collected` | Government cash | Tax receivable | Settles an existing assessment; cannot exceed outstanding receivable |
 | `tariff_collected` | Government cash | Tariff revenue | Import tariff receipt |
 | `non_tax_revenue` | Government cash | Non-tax revenue | Other public revenue |
-| `tax_refunded` | Tax refund contra-revenue | Government cash | Cash refund |
+| `tax_refunded` | Tax refund contra-revenue | Government cash | Cash refund; must reference an existing assessment and cannot exceed tax actually collected less prior refunds |
 | `subsidy_paid` | Subsidy expense | Government cash | Transfer/subsidy outflow |
 | `procurement_paid` | Food reserve inventory | Government cash | Procurement capitalizes stock; it is not immediately an expense |
 | `import_paid` | Imported inventory | Government cash | Imported stock is recorded as an asset |
@@ -60,7 +60,7 @@ Procurement and imports increase inventory assets. A later reserve release, sale
 - Currency amounts are positive safe integers in the ledger's configured currency.
 - Every posted journal balances debit and credit.
 - Cash outflows cannot exceed treasury cash.
-- Tax collection must reference an existing tax assessment and cannot exceed its outstanding balance.
+- Tax collection must reference an existing tax assessment and cannot exceed its outstanding balance.\n- Tax refunds must reference an existing assessment and cannot exceed cash tax collections already settled against that assessment, net of prior refunds. Assessment alone is not refund authority; refunds cannot exceed cash actually received.
 - Debt principal repayment cannot exceed outstanding debt.
 - Interest settlement cannot exceed accrued interest payable.
 - Inventory loss cannot exceed government reserve stock.
@@ -82,7 +82,7 @@ Procurement and imports increase inventory assets. A later reserve release, sale
 The current test suite covers:
 - Explicit opening treasury and balanced balance sheet.
 - Explicit tax base/rate/policy/approval and decision ID.
-- Tax assessment vs tax collection without double-counting revenue.
+- Tax assessment vs tax collection without double-counting revenue.\n- Tax refund lineage, collected-cash ceiling, contra-revenue journal, and save/restore replay.
 - Receivable bounds and source lineage.
 - Experimental vs owner-approved runtime eligibility.
 - Procurement/import inventory capitalization.
@@ -94,7 +94,7 @@ The current test suite covers:
 
 Remaining work:
 1. Verify the standalone tests on exact branch SHA and CI; the current 15-test suite includes a JSON save/restore round-trip.
-2. Add tax refunds with assessment/collection lineage and reserve-release sale/distribution events.
+2. Add reserve-release sale/distribution events only after physical quantity and lot cost-basis contracts are verified.
 3. Build the approved-policy registry and tax-base calculators by actor/transaction/profit/income.
 4. Integrate fiscal event posting into the existing national government treasury without double posting.
 5. Add consolidated government balance sheet, revenue/expenditure report, budget balance, deficit/debt and regional transfers.

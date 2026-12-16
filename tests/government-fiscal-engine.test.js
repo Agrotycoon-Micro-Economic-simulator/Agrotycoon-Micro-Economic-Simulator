@@ -165,6 +165,41 @@ test("inventory losses cannot exceed government reserve stock",()=>{
   assert.equal(gov.snapshot().balanceSheet.balanced,true);
 });
 
+
+test("tax refunds require collected-tax lineage and cannot exceed net collections",()=>{
+  const gov=ledger();
+  gov.assessTax({
+    eventId:"tax-refund-assess-001",period:"2026-12",date:"2026-12-06",
+    baseAmount:10000,rate:0.1,policyId:"POL-TAX-REFUND",sourceRecordId:"SRC-TAX-REFUND-BASE",
+    approvalStatus:"owner_approved",decisionId:"D-TAX-REFUND"
+  });
+  assert.throws(()=>gov.refundTax({
+    eventId:"tax-refund-before-collection",period:"2026-12",date:"2026-12-07",
+    amount:1,relatedEventId:"tax-refund-assess-001",policyId:"POL-TAX-REFUND",
+    sourceRecordId:"SRC-TAX-REFUND-1",approvalStatus:"owner_approved",decisionId:"D-TAX-REFUND"
+  }),error=>error.code==="TAX_REFUND_EXCEEDS_COLLECTED");
+  gov.collectTax({
+    eventId:"tax-refund-collect-001",period:"2026-12",date:"2026-12-07",
+    amount:600,relatedEventId:"tax-refund-assess-001",policyId:"POL-TAX-COLLECT",
+    sourceRecordId:"SRC-TAX-REFUND-RECEIPT",approvalStatus:"owner_approved",decisionId:"D-TAX-COLLECT"
+  });
+  gov.refundTax({
+    eventId:"tax-refund-post-001",period:"2026-12",date:"2026-12-08",
+    amount:400,relatedEventId:"tax-refund-assess-001",policyId:"POL-TAX-REFUND",
+    sourceRecordId:"SRC-TAX-REFUND-PAYMENT",approvalStatus:"owner_approved",decisionId:"D-TAX-REFUND"
+  });
+  assert.equal(gov.snapshot().treasury,100200);
+  assert.equal(gov.snapshot().taxReceivable,400);
+  assert.equal(gov.snapshot().taxRevenue,1000);
+  assert.equal(gov.snapshot().taxRefunds,400);
+  assert.equal(gov.snapshot().balanceSheet.balanced,true);
+  assert.throws(()=>gov.refundTax({
+    eventId:"tax-refund-over-001",period:"2026-12",date:"2026-12-09",
+    amount:201,relatedEventId:"tax-refund-assess-001",policyId:"POL-TAX-REFUND",
+    sourceRecordId:"SRC-TAX-REFUND-OVER",approvalStatus:"owner_approved",decisionId:"D-TAX-REFUND"
+  }),error=>error.code==="TAX_REFUND_EXCEEDS_COLLECTED");
+});
+
 test("serialized fiscal ledger restores journals, tax receivables and closed periods",()=>{
   const gov=ledger();
   gov.assessTax({
@@ -176,6 +211,11 @@ test("serialized fiscal ledger restores journals, tax receivables and closed per
     eventId:"persist-tax-collect-001",period:"2026-12",date:"2026-12-07",
     amount:400,relatedEventId:"persist-tax-assess-001",policyId:"POL-TAX-COLLECT-PERSIST",
     sourceRecordId:"SRC-TAX-RECEIPT-PERSIST",approvalStatus:"owner_approved",decisionId:"D-TAX-COLLECT-PERSIST"
+  });
+  gov.refundTax({
+    eventId:"persist-tax-refund-001",period:"2026-12",date:"2026-12-08",
+    amount:100,relatedEventId:"persist-tax-assess-001",policyId:"POL-TAX-REFUND-PERSIST",
+    sourceRecordId:"SRC-TAX-REFUND-PERSIST",approvalStatus:"owner_approved",decisionId:"D-TAX-REFUND-PERSIST"
   });
   gov.postEvent(event({
     eventId:"persist-procurement-001",eventType:"procurement_paid",amount:2500,
