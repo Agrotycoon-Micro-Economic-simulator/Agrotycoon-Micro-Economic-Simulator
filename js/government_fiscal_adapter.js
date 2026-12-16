@@ -1,4 +1,5 @@
 /* Read-only bridge between the legacy national government state and the fiscal ledger.
+ * Legacy reserve values are demand-index units, not verified physical inventory units.
  * This module deliberately does not post journals or mutate game state. */
 (function(root){
   "use strict";
@@ -13,64 +14,82 @@
     if(!national||!national.government||!finiteNonNegative(national.government.treasury)){
       fail("INVALID_NATIONAL_SNAPSHOT","A national snapshot with a non-negative legacy treasury is required.");
     }
-    const quantitiesByCommodity={};
+    const quantitiesByCommodity={},provinceIds=new Set();
     provinces.forEach(province=>{
-      if(!province||typeof province.id!=="string"||!province.reserve||typeof province.reserve!=="object"){
+      if(!province||typeof province.id!=="string"||!province.id.trim()||!province.reserve||typeof province.reserve!=="object"||Array.isArray(province.reserve)){
         fail("INVALID_PROVINCE_SNAPSHOT","Every province snapshot must include an id and reserve map.");
       }
+      if(provinceIds.has(province.id)) fail("DUPLICATE_PROVINCE_SNAPSHOT","Province snapshot IDs must be unique: "+province.id);
+      provinceIds.add(province.id);
       Object.keys(province.reserve).forEach(commodityId=>{
         const quantity=province.reserve[commodityId];
-        if(!finiteNonNegative(quantity)) fail("INVALID_RESERVE_QUANTITY","Reserve quantity must be finite and non-negative: "+province.id+"/"+commodityId);
+        if(!finiteNonNegative(quantity)) fail("INVALID_RESERVE_QUANTITY","Legacy reserve index must be finite and non-negative: "+province.id+"/"+commodityId);
         quantitiesByCommodity[commodityId]=(quantitiesByCommodity[commodityId]||0)+quantity;
       });
     });
     const fiscal=x.fiscalSnapshot||null;
     const fiscalTreasury=fiscal&&finiteNonNegative(fiscal.treasury)?fiscal.treasury:null;
+    const legacyCurrency=typeof x.legacyCurrency==="string"&&x.legacyCurrency.trim()?x.legacyCurrency.trim():null;
+    const fiscalCurrency=fiscal&&typeof fiscal.currency==="string"&&fiscal.currency.trim()?fiscal.currency.trim():null;
+    const currenciesMatch=!!legacyCurrency&&!!fiscalCurrency&&legacyCurrency===fiscalCurrency;
+    const cashDelta=fiscalTreasury!==null&&currenciesMatch?fiscalTreasury-national.government.treasury:null;
     const reserveLines=Object.keys(quantitiesByCommodity).sort().map(commodityId=>({
-      commodityId,quantity:quantitiesByCommodity[commodityId],
-      valuationStatus:quantitiesByCommodity[commodityId]>0?"missing_cost_basis":"no_opening_stock"
+      commodityId,legacyIndexAmount:quantitiesByCommodity[commodityId],
+      physicalQuantityVerified:false,
+      valuationStatus:quantitiesByCommodity[commodityId]>0?"not_valued_unit_and_cost_basis_unverified":"no_positive_legacy_reserve_index"
     }));
-    const hasOpeningStock=reserveLines.some(row=>row.quantity>0);
-    const cashDelta=fiscalTreasury===null?null:fiscalTreasury-national.government.treasury;
+    const hasPositiveReserve=reserveLines.some(row=>row.legacyIndexAmount>0);
     const blockers=[
       "legacy_opening_treasury_requires_owner_source_and_approval",
+      "legacy_treasury_currency_not_verified",
       "currency_minor_unit_and_fractional_cost_policy_not_approved",
       "legacy_procurement_and_import_events_not_yet_eventized",
       "reserve_release_and_distribution_postings_not_supported"
     ];
-    if(hasOpeningStock) blockers.splice(1,0,"opening_reserve_lots_have_no_verified_cost_basis");
+    if(hasPositiveReserve) blockers.splice(3,0,"legacy_reserve_unit_and_lot_lineage_not_defined");
+    if(fiscalTreasury!==null&&!currenciesMatch) blockers.push("cash_comparison_blocked_until_currencies_are_verified_and_match");
+    const reconciliationStatus=fiscalTreasury===null?"fiscal_ledger_snapshot_not_supplied":
+      !currenciesMatch?"cash_comparison_blocked_currency_unverified":
+      cashDelta!==0?"cash_difference_detected":"cash_balanced_but_reserve_semantics_unreconciled";
     return Object.freeze({
-      schemaVersion:1,
+      schemaVersion:2,
       mode:"read_only_reconciliation",
       activationReady:false,
       legacyTreasury:{
         amount:national.government.treasury,
+        currency:legacyCurrency,
         source:"AgroNationalEconomy.snapshot().government.treasury",
         approvalStatus:"owner_approval_required",
         fractionalAmountPresent:!Number.isInteger(national.government.treasury)
       },
-      fiscalTreasury:{amount:fiscalTreasury,currency:fiscal&&fiscal.currency||null},
+      fiscalTreasury:{amount:fiscalTreasury,currency:fiscalCurrency},
+      cashComparison:{status:fiscalTreasury===null?"not_requested":!currenciesMatch?"blocked_currency_unverified":"comparable"},
       cashDelta,
       reserveInventory:{
+        measurementBasis:"legacy_monthly_demand_index",
+        unit:"unverified_game_index_unit",
+        physicalQuantityVerified:false,
+        costValuationEligible:false,
         quantitiesByCommodity:Object.freeze(Object.assign({},quantitiesByCommodity)),
         lines:Object.freeze(reserveLines),
         totalQuantity:null,
-        valuationStatus:hasOpeningStock?"missing_cost_basis":"no_opening_stock"
+        valuationStatus:hasPositiveReserve?"not_valued_unit_and_cost_basis_unverified":"no_positive_legacy_reserve_index"
       },
-      reconciliationStatus:fiscalTreasury===null?"fiscal_ledger_snapshot_not_supplied":cashDelta===0?"cash_balanced_but_inventory_unreconciled":"cash_difference_detected",
+      reconciliationStatus,
       blockers:Object.freeze(blockers)
     });
   }
 
   function inspectRuntime(options){
     const api=root.AgroNationalEconomy;
-    if(!api||typeof api.snapshot!=="function"||typeof api.provinceSnapshot!=="function"){
-      fail("NATIONAL_ECONOMY_UNAVAILABLE","AgroNationalEconomy must be loaded before inspecting fiscal reconciliation.");
+    if(!api||typeof api.snapshot!=="function"||typeof api.provinceSnapshot!=="function"||!Array.isArray(api.provinces)){
+      fail("NATIONAL_ECONOMY_UNAVAILABLE","AgroNationalEconomy with snapshot, provinceSnapshot and provinces must be loaded before inspection.");
     }
     const nationalSnapshot=api.snapshot();
-    const provinceSnapshots=api.provinces.map(province=>api.provinceSnapshot(province.id));
+    const provinceSnapshots=api.provinces.map(province=>province&&api.provinceSnapshot(province.id));
     return buildReconciliationReport({
       nationalSnapshot,provinceSnapshots,
+      legacyCurrency:options&&options.legacyCurrency,
       fiscalSnapshot:options&&options.fiscalSnapshot||null
     });
   }
@@ -86,7 +105,7 @@
     return true;
   }
 
-  const api=Object.freeze({version:"1.0.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
+  const api=Object.freeze({version:"1.1.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
   root.AgroGovernmentFiscalAdapter=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
