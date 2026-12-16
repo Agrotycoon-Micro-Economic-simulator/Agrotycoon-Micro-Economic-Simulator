@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 5528694b202479097875bdff9d0590974d905248
+baseline_head: 303ce66fb18358b4bcd160b236eb38e3fc158019
 updated_at: 2026-12-16
 last_ci_verified_commit: 42053bf8cddaf85b18e96be8d2915c09a00f780c
 last_ci_run_id: 49808952577
 last_ci_result: success_on_exact_workflow_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: pending_2026-12-16_government_trace_reports
+latest_commit_report: docs/01-governance/commit-reports/2026-12-16-303ce66.md
 ---
 
 # STATUS — current work snapshot
@@ -15,7 +15,7 @@ latest_commit_report: pending_2026-12-16_government_trace_reports
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `5528694b202479097875bdff9d0590974d905248`; transaction trace implementation and exact CI evidence are recorded in the 2026-12-16 handoff/report batch.
+- Live HEAD before this update: `303ce66fb18358b4bcd160b236eb38e3fc158019`; all 20 commits in this work batch now have individual commit reports.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
