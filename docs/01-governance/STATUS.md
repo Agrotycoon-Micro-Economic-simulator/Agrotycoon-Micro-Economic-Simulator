@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 23722434e109973fa02c3e54f6748b7dfbdac5e4
+baseline_head: 5528694b202479097875bdff9d0590974d905248
 updated_at: 2026-12-16
-last_ci_verified_commit: 4b8ff429707ddb91ccded722ab1723d85b27ad9d
-last_ci_run_id: 49804371414
+last_ci_verified_commit: 42053bf8cddaf85b18e96be8d2915c09a00f780c
+last_ci_run_id: 49808952577
 last_ci_result: success_on_exact_workflow_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: docs/01-governance/commit-reports/2026-12-16-2372243.md
+latest_commit_report: pending_2026-12-16_government_trace_reports
 ---
 
 # STATUS — current work snapshot
@@ -15,16 +15,16 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-16-2372243.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `fe9de108dd846eaf1f908ea79c3726068f04835a`; all source/test changes and their CI evidence are recorded in the 2026-12-16 commit reports.
+- Live HEAD before this update: `5528694b202479097875bdff9d0590974d905248`; transaction trace implementation and exact CI evidence are recorded in the 2026-12-16 handoff/report batch.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
-- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.1, ten adapter tests and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
+- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
 - Handoff remains first-read instruction. It is not a substitute for domain documents.
 - DOCX-to-engine mapping: `docs/03-economic-translation/DOCX_TO_ENGINE_CROSSWALK.md` v2; maps selected ranges of the 223-page data-game blueprint, but is not a full 223-page audit or runtime approval.
 - Library source audit correction: `data game.docx` is 223 pages, not 17. The previous 100% audit claim was invalid; AT-001 has been reopened at 65%. `harga komoditi.docx` is 45 pages; `data peternakan dan pertanian.docx` is 17 pages and has its separate 20-group page audit.
 - Selected source staging: `data/library_staging/data_game_blueprint_records.json` contains 34 records from inspected data-game pages. All are `pending` and `research_only`; no values were promoted to runtime. One game-time conversion conflict is retained.
 - Inflation measurement: `js/inflation_engine.js` calculates Laspeyres CPI headline/core and PPI input indices plus exact-period MoM/YoY; contract: `docs/04-economic-models/INFLATION_INDEX_ENGINE_CONTRACT.md`. Every basket row requires source/observation IDs and explicit approval state. It has no default basket, no imputation and no market-price mutation. No approved basket or market adapter exists yet.
-- Fiscal reconciliation adapter v1.1: `js/government_fiscal_adapter.js` is loaded after `js/national_economy.js`; legacy reserve values are explicitly classified as `legacy_monthly_demand_index` / `unverified_game_index_unit`, not physical inventory, and cannot be valued as stock. Cash comparison requires explicit matching currency codes. The adapter is read-only and never posts or mutates. Ten adapter regressions are explicitly invoked by the workflow; exact SHA `4b8ff429707ddb91ccded722ab1723d85b27ad9d` passed run `49804371414`, including adapter tests, browser smoke and E2E. Remaining blockers: opening treasury source/approval, verified currency/minor unit, reserve physical unit/lot lineage, procurement/import event lineage, and reserve release/distribution postings.
+- Fiscal reconciliation adapter v1.2: `js/government_fiscal_adapter.js` is loaded after `js/national_economy.js`; it classifies legacy reserves as unverified demand-index units, summarizes the compact operational trace, and detects invalid/duplicate event records. Cash comparison requires explicit matching currency codes. The adapter is read-only and never posts or mutates. Twelve adapter regressions are explicitly invoked by the workflow. Exact source/test/workflow SHA `42053bf8cddaf85b18e96be8d2915c09a00f780c` passed run `49808952577`, including adapter tests, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery tests. Remaining blockers: opening treasury source/approval, verified currency/minor unit, reserve physical unit/lot cost basis, supplier invoice/import declaration and approved policy lineage, and fiscal release/distribution postings.
 - Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented.
 - Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
 - Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
@@ -42,15 +42,15 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-16-2372243.md
 - Governance, handoff, status, source audit, link repair and commit-report trail.
 
 ## CI and tests
-- Last successful full targeted workflow: run `49804371414` on exact workflow/source/test SHA `4b8ff429707ddb91ccded722ab1723d85b27ad9d`; conclusion `success`.
-- All 14 workflow steps succeeded, including the market/NPC/accounting suite, Library staging validator, inflation engine, government fiscal engine, four source/benchmark guards, all standalone regression scripts, Playwright installation, browser smoke and E2E.
-- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The read-only fiscal adapter suite now has ten regression tests and is explicitly invoked by the targeted workflow.
+- Last successful full targeted workflow: run `49808952577` on exact workflow/source/test SHA `42053bf8cddaf85b18e96be8d2915c09a00f780c`; conclusion `success`.
+- All 15 workflow steps succeeded, including the market/NPC/accounting suite, Library staging validator, inflation engine, government fiscal engine, 12-test adapter suite, four source/benchmark guards, all standalone regression scripts, Playwright installation, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery.
+- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The read-only fiscal adapter suite now has 12 regression tests and is explicitly invoked by the targeted workflow. The national economy suite adds four transaction-trace tests; compact tuple persistence resolved the localStorage quota failure observed on SHA `5a2eac2`.
 - Earlier full successful runs: `48602905683` on `a532e657841f1d3718fc91be79abe1734f897c42` and `48603000189` on `8a048ac74433aa44186f6cf18165af8fb90ebd88`.
-- The current branch HEAD after `4b8ff429707ddb91ccded722ab1723d85b27ad9d` contains documentation-only descendants; the workflow path filter excludes docs-only commits. Adapter code, its ten tests, and workflow wiring are green at the exact tested SHA; later documentation-only descendants are not separately run.
+- The current branch HEAD after `42053bf8cddaf85b18e96be8d2915c09a00f780c` contains documentation-only descendants; the workflow path filter excludes docs-only commits. Government transaction tracing, compact persistence, adapter v1.2, all 12 adapter tests and national economy regressions are green at the exact tested SHA; later documentation-only descendants are not separately run.
 - Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
 
 ## Active priority
-1. AT-030/AT-031: preserve reserve values as unverified demand-index units until physical-unit and lot lineage are designed; then resolve opening cash approval, currency precision, procurement/import event lineage and release/distribution postings before enabling a single fiscal source of truth. Do not mark the legacy opening treasury as owner-approved.
+1. AT-030/AT-031: use compact government operational transaction trace as a diagnostic only; resolve opening cash approval, currency precision, supplier/import source lineage, reserve physical unit and lot cost basis, and fiscal release/distribution postings before enabling a single fiscal source of truth. Do not mark the legacy opening treasury as owner-approved.
 2. AT-029: build approved regional CPI/PPI baskets and a price-observation adapter; connect index history without overwriting the national economy commodity coverage index.
 3. AT-005/AT-014/AT-015: trace runtime call paths from source data to quote, order execution, stock movement, settlement and save/load.
 4. AT-002/AT-003/AT-004/AT-006: finish primary-source extraction and translate research into approved game parameters and Tier 1–4 economics; preserve NULL and owner approval gates.
