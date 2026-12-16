@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: d00aa783c2272ea74a1e4a0341453af89461b042
+baseline_head: 9c3c61d8dc74dbf8b5835f0bfa23ba978d38434a
 updated_at: 2026-12-16
 last_ci_verified_commit: 42053bf8cddaf85b18e96be8d2915c09a00f780c
 last_ci_run_id: 49808952577
 last_ci_result: success_on_exact_workflow_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: docs/01-governance/commit-reports/2026-12-16-d00aa78.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-16-9c3c61d.md
 ---
 
 # STATUS — current work snapshot
@@ -28,7 +28,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-16-d00aa78.md
 - Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented.
 - Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
 - Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
-- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. All 34 live staging records were structurally checked against required fields/enums with zero structural errors; they remain `pending` + `research_only`. The earlier failure `48601911301` on SHA `671f3c72` was caused by a fixture whose row-level observations remained `preview`; fixture correction is in `a532e657`. Full GitHub Actions runs `48602905683` on `a532e657` and `48603000189` on `8a048ac` both succeeded. Most recent source/test/workflow run `49804371414` on exact SHA `4b8ff429707ddb91ccded722ab1723d85b27ad9d` succeeded; it includes the ten-test fiscal adapter suite, market/NPC/accounting, staging, inflation, fiscal (15 tests), benchmark guards, standalone regressions, browser smoke and E2E. Current branch HEAD after that SHA contains only documentation/report commits; the path-filtered workflow did not run on those docs-only descendants. Do not claim exact current-HEAD CI.
+- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. All 34 live staging records were structurally checked against required fields/enums with zero structural errors; they remain `pending` + `research_only`. The earlier failure `48601911301` on SHA `671f3c72` was caused by a fixture whose row-level observations remained `preview`; fixture correction is in `a532e657`. Earlier full runs `48602905683` on `a532e657` and `48603000189` on `8a048ac` succeeded. The latest full run is `49808952577` on exact source/test/workflow SHA `42053bf8cddaf85b18e96be8d2915c09a00f780c`; it passed all 15 workflow steps, including adapter v1.2 (12 tests), national economy transaction trace tests, browser smoke, gameplay/finance E2E and save migration/recovery. Later commits are documentation/report-only and were not rerun due workflow path filters; do not claim exact current-HEAD CI.
 
 ## Major workstreams discovered in commit history
 - 60-item commodity catalogue, production-tier taxonomy, physical data, storage/spoilage, harvest and processing.
