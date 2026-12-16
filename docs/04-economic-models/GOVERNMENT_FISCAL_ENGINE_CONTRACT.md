@@ -133,7 +133,7 @@ Measurement and accounting boundary:
 - Supplier invoice, import declaration, source record, approved policy and decision ID are not available in the legacy runtime. `sourceRecordId=null` and `sourceStatus` explain the missing provenance.
 - Every record is marked `fiscalPostingStatus=not_posted_read_only_audit_event`. These events do not post to `GovernmentFiscalLedger`, do not create inventory asset values and do not alter existing cash/stock calculations.
 - IDs are deterministic by operation/day/commodity/province. Repeated IDs with changed payloads are rejected; identical payloads return the prior event. `updateDay` day guard prevents normal daily replay from producing duplicate operations.
-- The event array remains inside the existing serialized game state. The snapshot API returns a JSON defensive copy.
+- The event trace is persisted inside the existing game state as compact positional tuples to limit localStorage growth; `governmentTransactionSnapshot()` and the national snapshot expand it into named fields and return defensive copies. This compact representation does not change the unverified unit/currency status or make events fiscal postings.
 
 Regression coverage in `tests/national-economy.test.js` verifies procurement, reserve release, import allocations, explicit unverified units/currency, zero-cash stock transfers, treasury deltas, defensive snapshots and duplicate-free daily replay.
 
