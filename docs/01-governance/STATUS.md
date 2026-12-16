@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: be3904e4d888c2ebbe25f05a986136c7c47a3f98
-updated_at: 2026-12-11
-last_ci_verified_commit: 5abf020ee50d52a84be6339f0d1b33cf206ed5ee
-last_ci_run_id: 48778539190
-last_ci_result: success_on_exact_source_test_sha_docs_only_descendants_not_rerun
-latest_commit_report: docs/01-governance/commit-reports/2026-12-11-4715ffd.md
+baseline_head: b15b822c452a92ff2f0c943b4ff04345465aa4ab
+updated_at: 2026-12-16
+last_ci_verified_commit: 4b8ff429707ddb91ccded722ab1723d85b27ad9d
+last_ci_run_id: 49804371414
+last_ci_result: success_on_exact_workflow_source_test_sha_docs_only_descendants_not_rerun
+latest_commit_report: pending_2026-12-16_fiscal_adapter_reports
 ---
 
 # STATUS — current work snapshot
@@ -15,7 +15,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-11-4715ffd.md
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Live HEAD before this update: `1a26addc37568f64b8a79e230a5f497d02af2817`.
+- Live HEAD before this update: `06f8215662129d36381cc83be8ba3cc0d32a73f3`; fiscal adapter correction commits are recorded in the 2026-12-16 commit reports.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 30% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, 15 regression tests and contract; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -41,15 +41,15 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-11-4715ffd.md
 - Governance, handoff, status, source audit, link repair and commit-report trail.
 
 ## CI and tests
-- Last successful full targeted workflow: run `48778539190` on exact source/test SHA `5abf020ee50d52a84be6339f0d1b33cf206ed5ee`; conclusion `success`.
+- Last successful full targeted workflow: run `49804371414` on exact workflow/source/test SHA `4b8ff429707ddb91ccded722ab1723d85b27ad9d`; conclusion `success`.
 - All 14 workflow steps succeeded, including the market/NPC/accounting suite, Library staging validator, inflation engine, government fiscal engine, four source/benchmark guards, all standalone regression scripts, Playwright installation, browser smoke and E2E.
-- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The new read-only fiscal adapter suite adds seven standalone regression tests.
+- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The read-only fiscal adapter suite now has ten regression tests and is explicitly invoked by the targeted workflow.
 - Earlier full successful runs: `48602905683` on `a532e657841f1d3718fc91be79abe1734f897c42` and `48603000189` on `8a048ac74433aa44186f6cf18165af8fb90ebd88`.
-- The current branch HEAD after `5abf020ee50d52a84be6339f0d1b33cf206ed5ee` contains only documentation and commit-report changes; the workflow path filter excludes docs-only commits. Thus adapter code/test content at the last tested SHA is green, but the latest exact HEAD has not separately run Actions.
+- The current branch HEAD after `4b8ff429707ddb91ccded722ab1723d85b27ad9d` contains documentation-only descendants; the workflow path filter excludes docs-only commits. Adapter code, its ten tests, and workflow wiring are green at the exact tested SHA; later documentation-only descendants are not separately run.
 - Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
 
 ## Active priority
-1. AT-030/AT-031: use the new read-only reconciliation report to establish treasury/reserve baseline; then resolve opening cash approval, currency precision, reserve-lot valuation, procurement/import event lineage and release/distribution postings before enabling a single fiscal source of truth. Do not mark the legacy opening treasury as owner-approved.
+1. AT-030/AT-031: preserve reserve values as unverified demand-index units until physical-unit and lot lineage are designed; then resolve opening cash approval, currency precision, procurement/import event lineage and release/distribution postings before enabling a single fiscal source of truth. Do not mark the legacy opening treasury as owner-approved.
 2. AT-029: build approved regional CPI/PPI baskets and a price-observation adapter; connect index history without overwriting the national economy commodity coverage index.
 3. AT-005/AT-014/AT-015: trace runtime call paths from source data to quote, order execution, stock movement, settlement and save/load.
 4. AT-002/AT-003/AT-004/AT-006: finish primary-source extraction and translate research into approved game parameters and Tier 1–4 economics; preserve NULL and owner approval gates.
