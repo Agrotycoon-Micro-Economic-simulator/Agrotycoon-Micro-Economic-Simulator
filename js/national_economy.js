@@ -695,6 +695,30 @@
   provinceRecords.forEach(meta=>{const signal=signals[meta.id];signal.producerSensitivity=signal.producerCount?signal.producerSensitivity/signal.producerCount:0.5;signal.buyerSensitivity=signal.buyerCount?signal.buyerSensitivity/signal.buyerCount:0.5;signal.logisticsSkill=signal.logisticsCount?signal.logisticsSkill/signal.logisticsCount:1;signal.supplyFactor=clamp(1+(signal.producerSensitivity-0.5)*0.06,0.95,1.08);signal.demandFactor=clamp(1-(signal.buyerSensitivity-0.5)*0.04,0.95,1.05);signal.logisticsFactor=clamp(1+signal.logisticsSkill*0.04,1.02,1.08);});
   s.national.agentActionCounts=actionCounts;s.national.activeAgentDecisionDay=day;return signals;
  }
+ function expandGovernmentTransaction(row){
+  if(!Array.isArray(row))return row;
+  return {
+   eventId:row[0],eventType:row[1],eventDay:row[2],provinceId:row[3],commodityId:row[4],
+   quantity:row[5],unitPrice:row[6],cashAmount:row[7],treasuryBefore:row[8],treasuryAfter:row[9],
+   allocations:Array.isArray(row[10])?row[10].map(item=>({provinceId:item[0],quantity:item[1]})):undefined,
+   stockMovements:Array.isArray(row[11])?row[11].map(item=>({from:item[0],to:item[1],quantity:item[2],quantityUnit:item[3]})):[],
+   sourceStatus:row[12],quantityUnit:"legacy_monthly_demand_index",
+   quantityUnitStatus:"unverified_game_index_unit",cashCurrency:null,
+   cashUnit:"legacy_treasury_unit_unverified",
+   fiscalPostingStatus:"not_posted_read_only_audit_event",
+   approvalStatus:"legacy_experimental",sourceRecordId:null
+  };
+ }
+ function compactGovernmentTransaction(event){
+  return [
+   event.eventId,event.eventType,event.eventDay,event.provinceId||null,event.commodityId,
+   event.quantity,event.unitPrice==null?null:event.unitPrice,event.cashAmount,
+   event.treasuryBefore,event.treasuryAfter,
+   Array.isArray(event.allocations)?event.allocations.map(item=>[item.provinceId,item.quantity]):null,
+   (event.stockMovements||[]).map(item=>[item.from,item.to,item.quantity,item.quantityUnit]),
+   event.sourceStatus||null
+  ];
+ }
  function recordGovernmentTransaction(s,record){
   const g=s.government;
   if(!Array.isArray(g.transactionEvents))g.transactionEvents=[];
@@ -710,12 +734,13 @@
    approvalStatus:"legacy_experimental",
    sourceRecordId:null
   },record);
-  const prior=g.transactionEvents.find(item=>item.eventId===eventId);
-  if(prior){
+  const priorRow=g.transactionEvents.find(item=>expandGovernmentTransaction(item).eventId===eventId);
+  if(priorRow){
+   const prior=expandGovernmentTransaction(priorRow);
    if(JSON.stringify(prior)!==JSON.stringify(event))throw new Error("Government transaction idempotency conflict: "+eventId);
    return prior;
   }
-  g.transactionEvents.push(event);
+  g.transactionEvents.push(compactGovernmentTransaction(event));
   return event;
  }
  function runDaily(s,day){const items=catalog(),g=s.government,agentSignals=evaluateAgents(s,day,items);let totalDemand=0,totalSupply=0,totalPhysicalDemandKg=0;provinceRecords.forEach(meta=>{const p=s.provinces[meta.id],signal=agentSignals[meta.id];p.logisticsDisruption=Math.max(0,p.logisticsDisruption-0.002);p.dailyPhysicalDemand=p.dailyPhysicalDemand||{};Object.keys(p.dailyPhysicalDemand).forEach(id=>{delete p.dailyPhysicalDemand[id];});p.dailyPhysicalSupply=p.dailyPhysicalSupply||{};p.dailyPhysicalSupplyStatus=p.dailyPhysicalSupplyStatus||{};items.forEach(item=>{p.dailyPhysicalSupply[item.id]=null;p.dailyPhysicalSupplyStatus[item.id]=p.commodityPhysicalCoverage?.[item.id]?.dailySupplyStatus||"official_monthly_supply_data_pending";});const physicalIds=new Set([...Object.keys(p.physicalDemand||{}),...Object.keys(p.regionalPhysicalDemand||{}),...Object.keys(p.totalMarketDemand2025||{})]);physicalIds.forEach(id=>{const record=(p.totalMarketDemand2025&&p.totalMarketDemand2025[id])||(p.regionalPhysicalDemand&&p.regionalPhysicalDemand[id])||(p.physicalDemand&&p.physicalDemand[id]);if(!record||record.unit!=="kg"||String(record.status||"").includes("conversion_pending")||!Number.isFinite(record.annualTotalKg||record.annualTotal)||Number(record.annualTotalKg||record.annualTotal)<=0)return;const annualKg=Number(record.annualTotalKg||record.annualTotal),coefficients=BAPANAS_MONTHLY_DEMAND_2025.records[id]?.coefficients,monthIndex=Math.floor((Math.max(1,Math.floor(Number(day)||1))-1)/30)%12,monthShare=coefficients?coefficients[monthIndex]:1/12,dailyKg=annualKg*monthShare/30;p.dailyPhysicalDemand[id]=dailyKg;totalPhysicalDemandKg+=dailyKg;});items.forEach(item=>{const id=item.id,localIndex=p.priceIndex[id]||1,consumptionPressure=p.consumptionPressure[id]||1,seasonalFactor=seasonalDemandFactor(id,day),monthlyDemand=(p.demand[id]||0)*seasonalFactor,demand=monthlyDemand/30*signal.demandFactor*consumptionPressure*clamp(1-(localIndex-1)*0.05,0.85,1.05);let effect=p.activeEffects[id];if(effect&&effect.daysRemaining>0){effect.daysRemaining--;if(effect.daysRemaining===0)delete p.activeEffects[id];}const loss=effect?effect.productionLoss:0;const supplyResponse=clamp(1+(localIndex-1)*0.08*signal.producerSensitivity,0.85,1.2);const production=(p.production[id]||0)*(1-loss)*supplyResponse*signal.supplyFactor;p.dailyProduction=p.dailyProduction||{};p.dailyDemand=p.dailyDemand||{};p.dailyProduction[id]=production;p.dailyDemand[id]=demand;p.inventory[id]=Math.max(0,(p.inventory[id]||0)+production-demand);p.unmetDemand[id]=Math.max(0,demand-p.inventory[id]);totalDemand+=demand;totalSupply+=production;const cover=demand>0?p.inventory[id]/demand:30;const disruption=(p.logisticsDisruption||0)/signal.logisticsFactor;const elasticity=item.marketElasticity||0.08;const index=clamp(Math.pow(15/Math.max(0.25,cover),clamp(0.45+elasticity*0.6,0.45,0.65))+disruption*0.9,0.55,4.0);p.priceIndex[id]=index;});});s.national.totalDemandIndex=totalDemand;s.national.totalSupplyIndex=totalSupply;s.national.coverageRatio=totalDemand>0?totalSupply/totalDemand:1;s.national.dailyPhysicalDemandKg=totalPhysicalDemandKg;s.national.physicalDemandUnit="kg/day";s.national.physicalDemandLedgerStatus="household_and_verified_total_use_reference_only_not_yet_order_book_settled";
@@ -1124,7 +1149,7 @@
   const items=catalog(),ids=provinceId?[String(provinceId)]:provinceRecords.map(p=>p.id);
   return {commodityCount:items.length,provinceIds:ids,coverage:ids.map(id=>{const p=s.provinces[id];return p?{provinceId:id,commodities:items.map(item=>Object.assign({},p.commodityPhysicalCoverage?.[item.id]||{commodityId:item.id,name:item.name,qualityStatus:"coverage_not_initialized"}))}:null;}).filter(Boolean)};
  }
- function governmentTransactionSnapshot(){const s=ensure();return s?JSON.parse(JSON.stringify(s.government.transactionEvents||[])):[];}
+ function governmentTransactionSnapshot(){const s=ensure();return s?(s.government.transactionEvents||[]).map(row=>JSON.parse(JSON.stringify(expandGovernmentTransaction(row)))):[];}
  function snapshot(){const s=ensure();return {countryName:COUNTRY_NAME,population:POPULATION,provinceCount:provinceRecords.length,administrativeTotals:Object.assign({},NATIONAL_ADMIN),bpsAdministrativeReference:Object.assign({},BPS_ADMIN_REFERENCE),activeAgentCount:s.activeAgents.length,activeAgentCap:s.agentCap,government:Object.assign({},s.government,{transactionEvents:governmentTransactionSnapshot()}),national:Object.assign({},s.national),calibrationStatus:s.calibrationStatus,regionalPriceReference2025:s.regionalPriceReference2025||null,administrativeMasterLoaded:!!adminMasterCache,provinces:provinceRecords.map(p=>({id:p.id,name:p.name,population:s.provinces[p.id].population,regencies:p.regencyCount,cities:p.cityCount,districts:p.districtCount,desa:p.desaCount,kelurahan:p.kelurahanCount,uptSpt:p.uptSptCount,villageKelurahan:p.villageKelurahanCount}))};}
  root.AgroNationalEconomy={version:VERSION,runtimeDataRegistry,runtimeDataUsageAudit,maizeProjectionRuntimeData,applyMaizeTotalDemandProjection,applyLivestockPopulationReference,applyPoultryPopulationReference,applyLivestockProductionReference,applyAquacultureProductionReference,applyAquacultureProvincialProductionReference,countryName:COUNTRY_NAME,population:POPULATION,provinces:provinceRecords,nationalAdminTotals:NATIONAL_ADMIN,bpsAdminReference:BPS_ADMIN_REFERENCE,sources:SOURCES,podesMix:PODES_MIX,physicalDemandAnchors2025:PHYSICAL_DEMAND_ANCHORS_2025,bpsKabkotaPopulation2025:BPS_KABKOTA_POPULATION_2025,bpsKabkotaSimulationPopulation2025:getBpsDkiLocalityGamePopulation2025(),bapanasMonthlyDemand2025:BAPANAS_MONTHLY_DEMAND_2025,seasonalDemandCoefficient,seasonalDemandFactor,bapanasNationalConsumption2025:BAPANAS_NATIONAL_CONSUMPTION_2025,bapanasConsumptionModel2025:BAPANAS_CONSUMPTION_MODEL_2025,bapanasProvincialConsumption2025Partial:BAPANAS_PROVINCIAL_CONSUMPTION_2025_PARTIAL,bapanasKabupatenKotaConsumption2025Partial:BAPANAS_KABKOTA_CONSUMPTION_2025_PARTIAL,applyProvincialConsumptionRecords,applyKabupatenKotaConsumptionRecords,localityConsumptionSnapshot,quoteLocality,physicalDemandSnapshot,physicalDemandCapacityReference,commodityPhysicalCoverageSnapshot,regionalConsumerPriceReference,applyRegionalConsumerPriceReference,nonHouseholdConsumptionSource:SOURCES.nonHouseholdConsumption,ensure,applyDisaster,applyNationalEmergency,marketEmergencySnapshot,endNationalEmergency,generateMonthlyEvents,updateDay,provinceSnapshot,getLocalityAggregate,getLocalityAggregateAsync,searchLocalities,loadAdministrativeMaster,quote,snapshot,governmentTransactionSnapshot,activeAgentTarget,applyOrderBookFills};
 })(typeof window!=="undefined"?window:globalThis);
