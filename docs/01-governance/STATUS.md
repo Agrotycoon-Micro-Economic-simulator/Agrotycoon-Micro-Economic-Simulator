@@ -6,7 +6,7 @@ updated_at: 2026-12-20
 last_ci_verified_commit: e3fbe8b68aeb78a1a2235563898da9d2614469e3
 last_ci_run_id: 50610423456
 last_ci_result: success_on_exact_sha_e3fbe8b; adapter_v1_3_nominal_amount_integrity_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-20-1668acf.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-20-8058cac.md
 ---
 
 # STATUS — current work snapshot
