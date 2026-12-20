@@ -19,8 +19,8 @@ latest_ci_attempt_result: success_exact_sha_1807447
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Current verified source/test checkpoint: `e3fbe8b68aeb78a1a2235563898da9d2614469e3`; targeted workflow run `50610423456` succeeded on this exact SHA.
-- Live HEAD before this status pointer refresh: `f1874ce3220e1a483f11fd51787f196366b2735a`; current branch descendants are documentation/report-only and do not change the verified source/test SHA.
+- Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
+- Live HEAD at this supplier/import source-lineage audit start: `ea82f453bd92e6bff6eb81e0830edfc998c61d73`; this audit and later report/status commits are documentation-only.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -81,7 +81,7 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Live branch HEAD before this documentation checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`. This source/test checkpoint is not CI-verified; no workflow run was returned for the exact SHA.
 - Commodity-unit audit: 60 catalogue IDs and 60 quantity contracts; 58 market-unit references; missing transaction-unit references are `stroberi` and `kapas`; 51 mass-unit notations normalize exactly to kg and seven are non-mass. These are reference/notation results only. Physical inventory conversion remains disabled for all 60.
 - National reserve remains a demand-index stock (`monthlyDemand × 0.25` opening seed); no physical unit, source-backed opening stock, or cost-lot lineage is available. Fiscal posting remains disabled.
-- Storage-lot audit found missing unit cost could fall back to zero when aggregate quantity/cost was unavailable. The source/test checkpoint adds a guard (`lot_unit_cost_unavailable`) and preserves null cost during legacy migration when no positive aggregate basis exists. Two tests added; exact-SHA CI pending.
+- Storage-lot audit found missing unit cost could fall back to zero when aggregate quantity/cost was unavailable. The source/test checkpoint adds a guard (`lot_unit_cost_unavailable`) and preserves null cost during legacy migration when no positive aggregate basis exists. Two tests added; exact-SHA CI passed on `1807447f555f83a49d01c39334f40b71d854d53e` (run `50611334272`).
 - Audit detail: `docs/04-economic-models/PHYSICAL_INVENTORY_UNIT_AND_LOT_COST_AUDIT.md`. TODO percentages unchanged: AT-006 15%, AT-030 40%, AT-031 32%.
 - The first API-created code commit `9b014707d070905cbb2e50c2d672b241c4dd768c` was mistakenly created without the existing base tree. The complete repository tree was restored in `1807447f555f83a49d01c39334f40b71d854d53e`; root/docs/js/tests/index files were rechecked. No force-push or history rewrite was performed. The incident and correction are recorded in commit reports.
 
@@ -92,3 +92,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - All 18 workflow steps succeeded: Node market/NPC/inventory accounting suites, Library staging, inflation, government fiscal ledger and adapter, commodity benchmark guards, standalone Node regressions, Playwright installation, browser smoke and E2E.
 - This run verifies the storage missing-cost guard and its two new regression cases. It does not apply to the earlier incomplete-tree SHA `9b014707d070905cbb2e50c2d672b241c4dd768c` or to later documentation-only descendants.
 - Latest full source/test CI checkpoint is now `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. Fiscal posting remains disabled.
+
+
+## Supplier procurement and import source-lineage audit — 2026-12-20
+
+- Repository data tree contains administrative_regions/ and library_staging/; no supplier invoice, purchase-order/contract, goods-receipt, PIB/import declaration, or source-document register was found in audited paths. This is a repository coverage finding only; it does not establish that external owner records do not exist.
+- Runtime trace uses legacy nominal game-price formulas for domestic procurement and imports. Expanded events set sourceRecordId=null; compact persisted tuples omit the source-document reference. No source evidence is currently linked to these transactions.
+- Official controls and matching requirements are recorded in GOVERNMENT_PROCUREMENT_IMPORT_SOURCE_LINEAGE_AUDIT.md using LKPP Perpres 46/2025 consolidated text, DJBC PMK 81/2026 supporting-document guidance, and DJBC customs-value guidance.
+- No supplier identity, invoice, PIB, FX rate, freight, customs charge or landed cost was invented. Runtime formulas, stock movement and fiscal posting remain unchanged. Exact code/test CI remains 1807447f555f83a49d01c39334f40b71d854d53e / run 50611334272; this documentation audit is not a new runtime CI claim.

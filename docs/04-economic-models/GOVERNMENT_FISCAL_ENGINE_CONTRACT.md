@@ -186,3 +186,44 @@ This check validates only internal arithmetic consistency. It does **not** valid
 - Operational events retain `sourceRecordId=null`; the source status explicitly identifies missing supplier invoices or import declarations. Currency and minor-unit policy remain unverified.
 
 Therefore the validated product is a **nominal legacy game amount**, not an invoice-backed acquisition cost, inventory asset value, FIFO/weighted-average cost, or HPP. No fiscal posting is enabled. Regression suite: 16 adapter tests; exact source/test SHA `e3fbe8b68aeb78a1a2235563898da9d2614469e3` passed workflow run `50610423456`. The immediately preceding source-only commit's run `50610411581` failed because the pre-existing fixtures did not yet include the newly checked unit price; the follow-up test commit corrected the fixtures and verified the final combined SHA.
+
+
+## 13. Supplier procurement and import source-document lineage gate
+
+The operational transaction trace is not a supplier subledger. It must not be promoted to invoice-backed inventory or fiscal posting while source documents and stock receipt evidence are absent.
+
+### 13.1 Domestic government procurement
+
+The consolidated Perpres 46/2025 text defines procurement as running from needs identification through handover. Article 28 recognizes multiple applicable contract forms: proof of purchase/payment, receipt, work order, agreement, and order evidence, with value/type bands. Articles 57–58 cover inspection and formal handover. Preserve the actual applicable document form; do not require a long-form agreement for every purchase.
+
+A future domestic purchase record must link the government event and source IDs; procurement method and applicable contract/order; supplier identity; commodity/product form/grade; transaction unit, quantity and unit price; invoice/receipt/payment evidence with dates, currency and amounts; goods receipt/inspection and handover evidence; accepted/rejected/short quantities; and advance, retention, payment and settlement references. Payment is not proof of physical receipt. HPS, market quotes, public statistics and game prices are not executed supplier transactions.
+
+### 13.2 Imports
+
+DJBC's current FAQ for PMK 81/2026 identifies invoice, packing list and bill of lading/airway bill (or other transport document) as mandatory Dokumen Pelengkap Pabean for PIB submission. Lartas documents apply conditionally. Conditional/supporting evidence includes exemption/facility decisions, origin evidence (SKA/COO or DAB), purchase order/sales contract, payment evidence, freight/insurance, product-identification records and excise documents where applicable. The FAQ notes AEO/MITA and specified-goods timing exceptions.
+
+A future import record must separately link importer/PPJK, exporter/supplier, shipment, invoice lines, packing list, BL/AWB, PIB registration/clearance, HS code, origin, exchange-rate basis, customs assessment, conditional permits/facilities, freight, insurance, port/handling, customs duties/taxes, domestic onward freight, physical receipt/inspection and payment settlement.
+
+DJBC describes customs value for import-duty calculation as transaction value using CIF when the transaction-value requirements are met; alternative valuation methods apply hierarchically when transaction value cannot be used. Customs value is not the same field as commercial invoice total or accounting landed acquisition cost. Preserve them separately. Accounting treatment of recoverable taxes and cost allocation still requires an approved accounting policy and transaction evidence.
+
+### 13.3 Matching controls
+
+Domestic chain: contract/order → supplier billing/receipt → goods receipt/inspection/handover → payment/settlement.
+
+Import chain: PO/sales contract → invoice → packing list → BL/AWB → PIB/customs assessment/clearance → freight/insurance/other cost evidence → physical receipt/inspection → payment/settlement.
+
+Match document ID/date/issuer, counterparty, product form/grade, quantity/unit, currency, amount, date and delivery/receipt state. Missing mandatory documents, duplicate references, inconsistent line items or unsupported unit conversions leave the source unverified and block acquisition-cost posting. Preserve partial payments, advances, credit terms, partial shipments and short receipts as separate linked events.
+
+### 13.4 Current runtime boundary
+
+As of the 2026-12-20 audit, no supplier procurement/invoice/receiving register or PIB/import-document register was found in the audited repository data tree. In national_economy.js, expanded events assign sourceRecordId=null and compact event tuples omit a source-document reference. Current procurement/import prices are legacy nominal game formulas; the adapter's quantity × unitPrice = cashAmount check validates arithmetic only.
+
+No actual supplier, invoice, PIB, FX rate, freight, customs charge or landed cost was supplied. Do not create placeholder source records, synthetic suppliers or guessed amounts. Do not value reserve inventory, assign HPP or enable fiscal posting until verified documents, physical units, cost provenance, currency/minor-unit policy and owner approvals are available. The owner es-kelapa benchmark remains immutable.
+
+### 13.5 Official references checked 2026-12-20
+
+- LKPP, consolidated Perpres 46/2025: https://jdih.lkpp.go.id/admin/uploads/documents/Konsolidasi%20Nomor%2046%20Tahun%202025_2780_1.pdf
+- DJBC, FAQ Dokumen Pelengkap Pabean under PMK 81/2026: https://www.beacukai.go.id/faq-pengeluaran-barang-impor-untuk-dipakai
+- DJBC, FAQ Nilai Pabean: https://beacukai.go.id/faq-impor-nilai-pabean-untuk-penghitungan-bea-masuk
+
+These sources establish document/control expectations; they do not supply actual transaction records for Agrotycoon.

@@ -209,3 +209,13 @@ Arsip hanya untuk penelusuran sejarah. Jika ada konflik, gunakan instruksi owner
 ## CI result update — 2026-12-20
 
 The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` passed GitHub Actions run `50611334272` (18/18 workflow steps). This includes the two new storage lot-cost regressions, government fiscal adapter, standalone regressions, browser smoke and E2E. Later documentation-only commits are not separately claimed as tested. Fiscal posting remains disabled.
+
+
+## 2026-12-20 — supplier procurement/import source-lineage checkpoint
+
+- Live HEAD at audit start: ea82f453bd92e6bff6eb81e0830edfc998c61d73. Read first-read handoff, STATUS, DECISIONS, TODO and fiscal/economic contracts.
+- Government trace has no source-document linkage: sourceRecordId is hard-coded null when expanded and omitted from compact persisted tuples. Domestic price remains legacy game price × regional index; import price remains legacy game price × 1.15. These are nominal game values, not supplier costs.
+- Repository data tree contains administrative_regions/ and library_staging/ only; no supplier/PO/invoice/receiving/PIB/import source register was found in audited paths. This does not rule out external owner files.
+- Official document controls and matching chain are in GOVERNMENT_PROCUREMENT_IMPORT_SOURCE_LINEAGE_AUDIT.md. No actual document records or amounts were invented; no runtime, prices, stocks or fiscal posting changed.
+- Next: obtain actual owner-approved supplier/import records or source datasets. Only then define the source registry and backward-compatible transaction-trace migration. Separate invoice value, customs value and landed acquisition cost. Fiscal posting remains disabled.
+- Exact code/test CI checkpoint remains 1807447f555f83a49d01c39334f40b71d854d53e, run 50611334272; this audit is documentation/research-only.
