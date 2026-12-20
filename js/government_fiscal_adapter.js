@@ -51,6 +51,73 @@
     };
   }
 
+  function buildReserveQuantityRollForward(national,provinces,operationalTransactions){
+    const events=national&&national.government&&Array.isArray(national.government.transactionEvents)
+      ?national.government.transactionEvents:[];
+    const rows=new Map();
+    const keyOf=(provinceId,commodityId)=>String(provinceId)+"|"+String(commodityId);
+    const ensureRow=(provinceId,commodityId)=>{
+      const key=keyOf(provinceId,commodityId);
+      if(!rows.has(key))rows.set(key,{
+        provinceId:String(provinceId),commodityId:String(commodityId),
+        tracedProcurementIndex:0,tracedReleaseIndex:0,closingReserveIndex:null,
+        traceEventCount:0,unattributedQuantityResidual:null,status:"closing_reserve_snapshot_missing"
+      });
+      return rows.get(key);
+    };
+    events.forEach(event=>{
+      if(!event||!["procurement","reserve_release"].includes(event.eventType))return;
+      if(typeof event.provinceId!=="string"||!event.provinceId||typeof event.commodityId!=="string"||!event.commodityId)return;
+      const row=ensureRow(event.provinceId,event.commodityId);
+      if(event.eventType==="procurement")row.tracedProcurementIndex+=event.quantity;
+      else row.tracedReleaseIndex+=event.quantity;
+      row.traceEventCount++;
+    });
+    (Array.isArray(provinces)?provinces:[]).forEach(province=>{
+      if(!province||typeof province.id!=="string"||!province.reserve||typeof province.reserve!=="object")return;
+      Object.keys(province.reserve).forEach(commodityId=>{
+        ensureRow(province.id,commodityId).closingReserveIndex=province.reserve[commodityId];
+      });
+    });
+    const traceBlocked=!!(operationalTransactions&&(
+      operationalTransactions.invalidCount||operationalTransactions.duplicateEventIds
+    ));
+    const output=Array.from(rows.values()).sort((a,b)=>
+      a.provinceId.localeCompare(b.provinceId)||a.commodityId.localeCompare(b.commodityId)
+    );
+    let negativeResidualCount=0,missingClosingCount=0,unattributedResidualCount=0;
+    output.forEach(row=>{
+      if(traceBlocked){row.status="blocked_invalid_or_duplicate_trace";return;}
+      if(row.closingReserveIndex===null){missingClosingCount++;row.status="closing_reserve_snapshot_missing";return;}
+      const residual=row.closingReserveIndex-row.tracedProcurementIndex+row.tracedReleaseIndex;
+      row.unattributedQuantityResidual=Math.abs(residual)<0.000001?0:residual;
+      if(residual < -0.000001){
+        negativeResidualCount++;
+        row.status="negative_residual_trace_or_history_incomplete";
+      }else if(row.traceEventCount===0){
+        unattributedResidualCount++;
+        row.status="no_reserve_trace_for_current_balance";
+      }else{
+        unattributedResidualCount++;
+        row.status="unattributed_residual_not_source_verified";
+      }
+    });
+    return {
+      measurementBasis:"legacy_monthly_demand_index",
+      unit:"unverified_game_index_unit",
+      physicalQuantityVerified:false,
+      costValuationEligible:false,
+      formula:"closing_reserve_index - traced_procurement_index + traced_release_index",
+      rows,
+      rowCount:output.length,
+      negativeResidualCount,
+      missingClosingCount,
+      unattributedResidualCount,
+      integrityStatus:traceBlocked?"blocked_invalid_or_duplicate_trace":"read_only_quantity_residuals_only",
+      interpretation:"Residual is an unattributed quantity in the legacy index scale. It is not proof of opening stock, physical quantity, a source lot, FIFO cost, or an asset value. Historical transactions before trace coverage may be included."
+    };
+  }
+
   function buildReconciliationReport(input){
     const x=input||{};
     const national=x.nationalSnapshot;
@@ -71,7 +138,7 @@
         quantitiesByCommodity[commodityId]=(quantitiesByCommodity[commodityId]||0)+quantity;
       });
     });
-    const operationalTransactions=summarizeOperationalTransactions(national);
+    const operationalTransactions=summarizeOperationalTransactions(national);\n    const reserveQuantityRollForward=buildReserveQuantityRollForward(national,provinces,operationalTransactions);
     const fiscal=x.fiscalSnapshot||null;
     const fiscalTreasury=fiscal&&finiteNonNegative(fiscal.treasury)?fiscal.treasury:null;
     const legacyCurrency=typeof x.legacyCurrency==="string"&&x.legacyCurrency.trim()?x.legacyCurrency.trim():null;
@@ -112,7 +179,7 @@
       fiscalTreasury:{amount:fiscalTreasury,currency:fiscalCurrency},
       cashComparison:{status:fiscalTreasury===null?"not_requested":!currenciesMatch?"blocked_currency_unverified":"comparable"},
       cashDelta,
-      operationalTransactions:Object.freeze(operationalTransactions),
+      operationalTransactions:Object.freeze(operationalTransactions),\n      reserveQuantityRollForward:Object.freeze(reserveQuantityRollForward),
       reserveInventory:{
         measurementBasis:"legacy_monthly_demand_index",
         unit:"unverified_game_index_unit",
@@ -153,7 +220,7 @@
     return true;
   }
 
-  const api=Object.freeze({version:"1.2.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
+  const api=Object.freeze({version:"1.3.0",buildReconciliationReport,inspectRuntime,assertActivationReady});
   root.AgroGovernmentFiscalAdapter=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
