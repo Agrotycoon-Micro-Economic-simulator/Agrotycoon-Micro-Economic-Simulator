@@ -116,7 +116,7 @@ The adapter is deliberately read-only:
 - Opening cash remains owner_approval_required. The adapter does not create an opening ledger event.
 - Activation remains blocked by opening treasury approval, currency/minor-unit policy, supplier invoice/import declaration and approved policy lineage, reserve physical unit/lot cost basis, and fiscal release/distribution postings. The operational transaction trace exists but is not source evidence or fiscal posting.
 
-Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter v1.2 summarizes the operational transaction trace and reports duplicate/invalid event integrity; it remains diagnostic only and is not a fiscal source of truth.
+Regression coverage: tests/government-fiscal-adapter.test.js verifies index-only reserve classification, currency-safe cash comparison, duplicate province rejection, invalid-value rejection, runtime inspection, non-mutation and activation blockers. The adapter v1.3 summarizes the operational transaction trace, validates stock-movement direction/quantity/unit, and reports a read-only reserve quantity roll-forward; it remains diagnostic only and is not a fiscal source of truth.
 
 ## 10. Legacy government operational transaction trace
 
@@ -138,3 +138,30 @@ Measurement and accounting boundary:
 Regression coverage in `tests/national-economy.test.js` verifies procurement, reserve release, import allocations, explicit unverified units/currency, zero-cash stock transfers, treasury deltas, defensive snapshots and duplicate-free daily replay.
 
 This is an operational trace only. It is not a fiscal ledger, verified inventory subledger, supplier registry, import customs record, or approved transaction source. Do not activate fiscal posting until the source documents, physical stock units, cost basis, currency policy and owner approvals are established.
+
+
+## 11. Read-only reserve quantity roll-forward (adapter v1.3)
+
+The adapter now exposes `reserveQuantityRollForward`, grouped by province and commodity. It compares the current reserve index with the procurement and release events present in the operational trace:
+
+```
+unattributed residual
+  = closing reserve index
+  - traced procurement index
+  + traced reserve-release index
+```
+
+Interpretation and limits:
+
+- Every quantity remains in `legacy_monthly_demand_index` / `unverified_game_index_unit`. This is not kg, tonnes, or another physical unit.
+- The residual is **unattributed**, not a verified opening balance. It may contain initial seeded reserve, transactions from before trace coverage, or other legacy history not represented in the trace.
+- Missing closing reserve snapshots remain unknown; they are never coerced to zero.
+- Invalid/duplicate transaction traces or mismatched stock-movement direction, quantity, or unit block the roll-forward.
+- A negative residual is surfaced as a trace/history-incomplete condition; it is not repaired or imputed.
+- Results are per province and commodity. The adapter does not sum unlike commodity indices into a total.
+- No procurement lot is assigned to a release. No FIFO, weighted-average, or other cost formula is inferred.
+- No inventory asset, HPP, expense, sale, distribution, or fiscal journal is created. Fiscal activation remains blocked until physical units, source lineage, cost basis, currency policy, and owner approvals are verified.
+
+The roll-forward is an audit diagnostic only. It does not mutate `national_economy.js`, alter reserve quantities, or change gameplay cash/stock formulas.
+
+Regression coverage in `tests/government-fiscal-adapter.test.js` covers the unattributed residual calculation, missing closing quantity preservation, and blocking on an invalid stock-movement direction. Exact-SHA CI for adapter v1.3 is pending.
