@@ -1,0 +1,181 @@
+# BPS Import HS8 Crosswalk — Owner 60 Commodities
+
+Status: **classification intake v0.1; research-only; not an approved tariff classification, price dataset, or runtime input.**  
+Branch: `feat/production-tier-taxonomy`  
+Checkpoint: 2026-12-20
+
+## 1. Purpose and boundary
+
+This crosswalk connects the owner-defined 60 commodity rows to Indonesia's import-statistics classification so that BPS import evidence can later be extracted without conflating different product forms, production stages, or units.
+
+It is a research-index layer only:
+
+- It does not create supplier identities, invoices, PIB transaction records, purchase costs, or landed-cost lots.
+- It does not turn CIF unit values into domestic market prices or game prices.
+- It does not change any commodity catalogue ID, quantity contract, engine formula, price band, or the immutable owner coconut/es-kelapa benchmark.
+- An HS8 code is not assigned merely because its description contains a similar word. Product form, processing, live/processed status, species, grade, composition, and intended use may change classification.
+- Multiple HS8 codes can legitimately map to one owner commodity when the owner row covers a multi-stage chain. Those stages must remain separate evidence records.
+
+## 2. Source and classification rules
+
+### 2.1 BPS import evidence
+
+1. BPS, *Statistik Perdagangan Luar Negeri Indonesia Impor 2025*, catalogue 8202027, publication 06100.26023, released 2026-08-04. BPS reports total 2025 imports of USD 241,362.6 million. This is a national aggregate only; it is not a 60-commodity extraction.
+   - https://www.bps.go.id/id/publication/2026/08/04/29900d4157c9ba7ad7fc72ea/statistik-perdagangan-luar-negeri-indonesia-impor-2025
+2. BPS SIRUSA, *Statistik Perdagangan Luar Negeri*, metadata:
+   - https://sirusa.web.bps.go.id/metadata/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
+   - Declared dimensions include transaction year/month, HS code, country of origin, unit type, quantity per unit, total CIF USD for imports, net weight kg, and customs office.
+   - BPS defines the unit value as aggregated CIF value converted using the monthly mid-rate divided by aggregated quantity, grouped by HS8, unit, origin and month. It is therefore a statistical unit value, not a supplier invoice price.
+   - Source records originate from customs PIB declarations, but public aggregate tables do not expose the underlying supplier-level invoice/document lineage.
+3. BPS National Export-Import Data portal:
+   - https://www.bps.go.id/id/exim
+   - Portal provides filters for import/export, aggregation, HS type/code, year, port, origin country and month. Current portal period is time-dependent; every extraction must record the actual selected year/month and retrieval timestamp.
+4. BPS *Statistik Perdagangan Luar Negeri Indonesia Impor 2025* must be used for the 2025 annual series where its table granularity supports the selected code. The publication headline total is not a substitute for a commodity-level table.
+
+### 2.2 HS/AHTN/BTKI classification
+
+1. DJBC, BTKI 2022 reference:
+   - https://www.beacukai.go.id/btki-dan-tarif
+   - BTKI applies HS 2022 and AHTN 2022; the Indonesian/AHTN tariff line extends to 8 digits. The HS international structure is harmonized to 6 digits.
+2. Legal base: PMK 26/PMK.010/2022 and its subsequent amendments. JDIH Kemenkeu records a fourth amendment, PMK 68/2026, dated 2026-10-09. The current tariff line and legal vintage must be rechecked before customs use:
+   - https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022/view
+3. This research crosswalk uses chapter/heading candidates to guide retrieval. It does not determine a binding customs classification. Final HS8 confirmation requires the current BTKI/INSW tariff-line description and the actual item specification.
+
+### 2.3 Evidence and extraction schema
+
+For each BPS observation, retain at minimum:
+
+`source_id, publisher, publication_id, table/page, source_url, retrieval_timestamp, reference_year, reference_month, hs_vintage, hs8, hs_description, commodity_owner_id, product_form, market_stage, origin_country, customs_office, unit_type, quantity, net_weight_kg, cif_usd, unit_value_basis, reconciliation_status, evidence_class`.
+
+Keep `quantity`, `unit_type`, `net_weight_kg`, `cif_usd`, and derived unit value as separate fields. Never divide CIF by net kg and then overwrite the declared-unit price. A unit-value calculation is valid only when denominator, quantity and unit match and are non-zero. Preserve NULL where BPS does not publish a field or the mapping is unresolved.
+
+## 3. Owner 60-row classification crosswalk
+
+Status meanings:
+- `HS8_CANDIDATE`: one or more 8-digit candidates are directly supported by a retrieved official classification/source description, but owner-product matching and BPS extraction still require validation.
+- `CHAPTER_ONLY`: likely HS chapter(s) are identified; no HS8 line is approved.
+- `MULTI_STAGE_UNRESOLVED`: the owner row spans live/raw/processed outputs; split nodes before assigning HS8.
+- `SPECIFICATION_REQUIRED`: product form, cultivar/species, grade, moisture, composition or processing is too vague for safe HS8 mapping.
+
+| # | Owner commodity | Likely HS chapter(s) | HS8 candidate(s) from verified description | Classification issue / next action | Status |
+|---:|---|---|---|---|---|
+| 1 | Kelapa Super | 08; possibly 15 for derived oil | — | Owner grade is not a customs tariff distinction by itself. Separate fresh whole nut, dried/copra, kernel and oil; do not use HS code to alter owner benchmark. | SPECIFICATION_REQUIRED |
+| 2 | Kelapa Biasa | 08; possibly 15 for derived oil | — | Same product-form split as #1; do not assume grade is separately coded. | SPECIFICATION_REQUIRED |
+| 3 | Padi | 10; 11 for milled products | — | Separate paddy for sowing, other paddy, husked, milled and broken rice. Owner node is farm-stage paddy; do not include milled rice imports in the same series. | MULTI_STAGE_UNRESOLVED |
+| 4 | Jagung | 10; 11/23 for processed/feed products | — | Separate seed maize, dry grain, sweet corn/cob and feed/industrial preparations. | SPECIFICATION_REQUIRED |
+| 5 | Cabai Rawit | 07; 09/20 for dried or prepared forms | — | Need fresh vs dried, whole vs crushed, and species/variety distinction. HS headings may group chili/pimento types not equivalent to the owner cultivar. | SPECIFICATION_REQUIRED |
+| 6 | Bawang Merah | 07; 20 for prepared/pickled forms | 07031021; 07031029 | Bapanas NBM HS2022 guide distinguishes shallot bulbs for cultivation (07031021) and other shallots (07031029). Keep seed/planting material separate from marketable fresh bulbs. | HS8_CANDIDATE |
+| 7 | Kentang | 07; 20 for prepared products | — | Separate seed potatoes, fresh/chilled potatoes, frozen and processed forms; require current BTKI tariff-line check. | SPECIFICATION_REQUIRED |
+| 8 | Tomat | 07; 20 for prepared products | 07020000 | Bapanas NBM HS2022 guide identifies fresh or chilled tomatoes. Processed tomato/paste/powder codes must remain separate from fresh tomatoes. | HS8_CANDIDATE |
+| 9 | Ketela Rambat | 07; 11/20 for flour/prepared forms | — | Separate fresh tubers, dried slices, starch/flour and prepared foods. | SPECIFICATION_REQUIRED |
+| 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | — | Separate fresh cassava, dried cassava, starch, flour and processed food. | SPECIFICATION_REQUIRED |
+| 11 | Pisang | 08; 20 for prepared forms | — | Fresh vs dried/processed; cultivar may not be distinguished in tariff lines. | SPECIFICATION_REQUIRED |
+| 12 | Mangga | 08; 20 for prepared forms | — | Fresh/dried/frozen/prepared forms; verify tariff-line split and whether mango is separately coded from guava/mangosteen at the relevant level. | SPECIFICATION_REQUIRED |
+| 13 | Kedelai | 12; 23 for oilcake/feed; 11 for flour | — | Separate seed for sowing, other soybeans, crushed meal, flour and prepared products. | SPECIFICATION_REQUIRED |
+| 14 | Pepaya | 08; 20 for prepared forms | — | Fresh vs dried/frozen/prepared forms. | SPECIFICATION_REQUIRED |
+| 15 | Kacang Tanah | 12; 20 for prepared forms | — | Separate seed for sowing, in-shell, shelled, roasted and processed. | SPECIFICATION_REQUIRED |
+| 16 | Kubis/Kol | 07; 20 for prepared forms | — | Need fresh/chilled vs dried/preserved; confirm cabbage subgroup in current BTKI. | SPECIFICATION_REQUIRED |
+| 17 | Wortel | 07; 20 for prepared forms | — | Separate fresh/chilled, dried, frozen and prepared forms. | SPECIFICATION_REQUIRED |
+| 18 | Buncis | 07 if fresh; 07/12 if dried legume | — | Owner means green bean vegetable; do not map to dried beans solely from the English word “bean”. Confirm fresh pod/shelled/dried form. | SPECIFICATION_REQUIRED |
+| 19 | Timun | 07; 20 for prepared forms | — | Fresh/chilled vs pickled/preserved; verify tariff line. | SPECIFICATION_REQUIRED |
+| 20 | Jambu Biji | 08; 20 for prepared forms | — | Fresh guava vs dried/pulp/juice; ensure not merged with mango/mangosteen tariff subheading without description check. | SPECIFICATION_REQUIRED |
+| 21 | Bawang Putih | 07; 20 for prepared forms | 07032010; 07032090; 07129010 | Bapanas NBM HS2022 guide identifies garlic bulbs for cultivation (07032010), other fresh/chilled garlic (07032090), and dried garlic (07129010). Keep planting, fresh and dried forms separate. | HS8_CANDIDATE |
+| 22 | Porang | 07; 11/12 for dried flour or plant extracts | — | Need corm fresh/dried, chips, glucomannan flour and extract nodes. Do not assume one HS8 code covers the value chain. | MULTI_STAGE_UNRESOLVED |
+| 23 | Jahe Merah | 09; 12/13 for other forms/extracts | — | HS may not distinguish red ginger cultivar. Separate fresh, dried, crushed/ground and extract; species/variety match is unresolved. | SPECIFICATION_REQUIRED |
+| 24 | Pisang Cavendish | 08; 20 for prepared forms | — | Cavendish cultivar/export grade may not have a distinct HS8 line. Keep separate from generic banana owner row in game data; customs mapping may be shared only after description confirmation. | SPECIFICATION_REQUIRED |
+| 25 | Ayam Petelur | 01 live birds; 04 eggs; 02 meat | — | Multi-output farm. Separate live layer hens, eggs and spent-hen meat. Do not use egg HS codes as a proxy for live bird imports. | MULTI_STAGE_UNRESOLVED |
+| 26 | Ayam Pedaging | 01 live birds; 02 meat; 04 eggs if relevant | — | Separate live chicks/broilers, frozen/fresh poultry meat and offal; distinguish DOC from mature live birds if tariff lines permit. | MULTI_STAGE_UNRESOLVED |
+| 27 | Sapi Potong | 01 live bovine; 02 beef | — | Separate live cattle, fresh/chilled beef and frozen beef. Owner model must state breeding/fattening vs meat output. | MULTI_STAGE_UNRESOLVED |
+| 28 | Sapi Perah | 01 live bovine; 04 milk/dairy | — | Separate live dairy cattle, raw milk and processed dairy products. | MULTI_STAGE_UNRESOLVED |
+| 29 | Kambing | 01 live goats; 02 goat meat | — | Separate live animals from fresh/chilled/frozen meat; species/age/condition may affect tariff detail. | MULTI_STAGE_UNRESOLVED |
+| 30 | Lele | 03; 16 for prepared fish | — | Need species confirmation, live/fresh/chilled/frozen/fillet/prepared stage. | SPECIFICATION_REQUIRED |
+| 31 | Udang | 03; 16 for prepared products | — | Confirm vannamei vs other shrimp species; separate live/fresh/frozen/shelled/prepared forms. | SPECIFICATION_REQUIRED |
+| 32 | Nila | 03; 16 for prepared fish | — | Need live/fresh/chilled/frozen/fillet/prepared stage and product form. | SPECIFICATION_REQUIRED |
+| 33 | Telur Bebek | 04; 01/02 for live duck/meat nodes | — | Owner row is duck eggs, not live ducks. Determine eggs in shell, preserved/cooked or processed. | SPECIFICATION_REQUIRED |
+| 34 | Ikan Tuna | 03; 16 for prepared tuna | — | Separate species (e.g. albacore/skipjack/yellowfin where relevant), fresh/chilled, frozen, fillet and canned/prepared. | SPECIFICATION_REQUIRED |
+| 35 | Ikan Bandeng | 03; 16 for prepared fish | — | Need live/fresh/chilled/frozen/fillet/prepared stage; aquaculture origin does not by itself determine HS. | SPECIFICATION_REQUIRED |
+| 36 | Ayam Kampung (Daging) | 01 live poultry; 02 poultry meat | — | Owner node is village-chicken meat. Separate live bird, fresh/chilled/frozen meat and prepared product; do not alias broiler meat without evidence. | MULTI_STAGE_UNRESOLVED |
+| 37 | Kopi Robusta | 09 | — | Separate green unroasted, roasted, decaffeinated and extract. HS8 may not distinguish Robusta from Arabica; cultivar remains an owner/game dimension. | SPECIFICATION_REQUIRED |
+| 38 | Kopi Arabika | 09 | — | Same tariff-form split as #37; do not treat cultivar-specific game IDs as distinct HS8 codes unless BTKI provides that split. | SPECIFICATION_REQUIRED |
+| 39 | Kakao | 18; 18/19 for downstream preparations | 18010010; 18010090 | BTKI Chapter 18 identifies fermented cocoa beans (1801.00.10) and other cocoa beans (1801.00.90). Wet beans, fermented/dried beans, cocoa paste and powder require separate nodes. | HS8_CANDIDATE |
+| 40 | Sawit (TBS) | 12 for oil-palm seed/fruit headings; 15 for extracted oils | — | Owner item is fresh fruit bunch (FFB/TBS), not crude palm oil or palm kernel. Confirm exact tariff treatment for bunches before extracting; do not substitute CPO import series. | SPECIFICATION_REQUIRED |
+| 41 | Cengkeh | 09; 33 for essential oil | — | Whole cloves vs crushed/ground cloves and clove oil must be separated. | SPECIFICATION_REQUIRED |
+| 42 | Pala (Biji) | 09; 33 for essential oil | — | Separate nutmeg seed vs mace; whole vs crushed/ground; fresh vs dried. | SPECIFICATION_REQUIRED |
+| 43 | Vanili Kering | 09; 33 for extracts | — | Need cured/dried whole pods vs crushed/ground vanilla and extracts. | SPECIFICATION_REQUIRED |
+| 44 | Tebu | 12; 17 for sugar; 23 for bagasse/feed | — | Owner item is sugarcane stalk at farm stage. Do not substitute raw/refined sugar imports. | SPECIFICATION_REQUIRED |
+| 45 | Teh Pucuk Basah | 09; 21 for prepared extracts | — | Fresh plucked leaf is not automatically equivalent to manufactured green/black tea under HS 0902. Confirm classification treatment for fresh leaf. | SPECIFICATION_REQUIRED |
+| 46 | Lada Putih | 09 | — | Separate white pepper from black pepper only if tariff description provides the split; also distinguish whole vs crushed/ground. | SPECIFICATION_REQUIRED |
+| 47 | Lada Hitam | 09 | — | Same HS heading family may cover black/white pepper at 8-digit level; verify exact current BTKI line and processing form. | SPECIFICATION_REQUIRED |
+| 48 | Karet (Lateks) | 40; 40/40 for processed rubber | — | Owner node is natural latex. Separate latex from smoked sheets, technically specified natural rubber, crumb rubber and manufactured rubber. | SPECIFICATION_REQUIRED |
+| 49 | Cokelat Olahan | 18 | 18061000; 18062010; 18062090; 18063100; 18063200; 18069010; 18069030; 18069040; 18069090 | BTKI Chapter 18 separates sweetened cocoa powder and chocolate/other cocoa food preparations by form, filling, pack size and composition. Owner product needs recipe/composition and package-size specification before selecting a single code. | HS8_CANDIDATE |
+| 50 | Gula Aren (Cair) | 17; possibly 13 for sap/extract intermediates | — | Liquid palm sugar concentration/composition and preparation state are needed. Do not assume it is chemically or commercially equivalent to cane sugar or molasses. | SPECIFICATION_REQUIRED |
+| 51 | Bijih Besi | 26; 72 for downstream iron/steel | — | Separate iron ore/concentrate by agglomeration, grade and moisture from direct-reduced iron, pig iron and steel. Chapter 72 is not the ore series. | SPECIFICATION_REQUIRED |
+| 52 | Batu Bara | 27 | — | Need coal type, rank, calorific value, ash/sulfur, coking/non-coking and agglomerated status. Do not map coal-derived coke or briquettes into raw coal. | SPECIFICATION_REQUIRED |
+| 53 | Emas | 26 for ores/concentrates; 71 for bullion/refined gold | — | Owner label is ambiguous across ore, doré and refined bullion. Split upstream ore/concentrate from metal before HS8 extraction. | MULTI_STAGE_UNRESOLVED |
+| 54 | Nikel | 26 for ores/concentrates; 75 for nickel metal/intermediates | 75011000; 75012000; 75021000; 75022000 | BTKI Chapter 75 identifies nickel mattes, nickel oxide sinters/intermediates and unwrought nickel/alloys. These are not nickel ore; ore requires a separate Chapter 26 mapping. | MULTI_STAGE_UNRESOLVED |
+| 55 | Bauksit | 26; 28 for alumina/chemical intermediates; 76 for aluminium | — | Owner row is bauxite ore. Separate bauxite ore from alumina and aluminium metal; grade, moisture and alumina/silica ratio are essential. | SPECIFICATION_REQUIRED |
+| 56 | Gas Alam Cair (LNG) | 27 | — | Confirm liquefied natural gas vs other gaseous hydrocarbons; do not mix LNG with pipeline natural gas or LPG. | SPECIFICATION_REQUIRED |
+| 57 | Minyak Mentah | 27 | — | Separate crude petroleum from condensate, refined petroleum products and bituminous materials. Confirm API/sulfur and tariff description. | SPECIFICATION_REQUIRED |
+| 58 | Plastik (Bahan Baku) | 39 | — | “Plastic raw material” is not one HS item. Split polymer resin by chemistry and primary form (PE, PP, PVC, PET, PS, etc.); exclude finished plastic articles. | SPECIFICATION_REQUIRED |
+| 59 | Semen | 25 | 25231010; 25231090; 25232100; 25232910; 25232990; 25233000; 25239000 | BTKI Chapter 25 distinguishes clinker, white/other Portland cement, aluminous cement and other hydraulic cement. Product specification is needed to choose the matching line. | HS8_CANDIDATE |
+| 60 | Tembaga | 26 for ores/concentrates; 74 for copper metal | 74010010; 74010020; 74020010; 74020090; 74031100; 74031200; 74031300; 74031900 | BTKI Chapter 74 identifies copper mattes/cement copper, unrefined copper/anodes and refined unwrought copper/cathodes. These are separate downstream forms; copper ore/concentrate is a Chapter 26 node. | MULTI_STAGE_UNRESOLVED |
+
+## 4. Coverage snapshot — first pass
+
+- Owner rows indexed: **60/60**.
+- Rows with a directly retrieved HS8 candidate set: **7/60** (#6, #8, #21, #39, #49, #54, #59, #60 = 8/60; see correction below).
+- Rows with chapter-level candidates only or a multi-stage chapter map: remaining **52/60**.
+- BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
+- HS8 code-to-owner match approved for customs use: **0/60**.
+- Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
+
+**Count correction:** the directly retrieved HS8 candidate rows are eight rows: #6, #8, #21, #39, #49, #54, #59 and #60. This is a candidate-coverage count, not a validated one-code-per-commodity match. Rows #54 and #60 are explicitly multi-stage and their listed Chapter 75/74 codes do not cover the upstream ore node.
+
+The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
+
+## 5. Extraction protocol for BPS 2025
+
+For each candidate HS8 code, retrieve import observations for reference year 2025 and retain:
+
+1. All months January–December where available; do not combine monthly records before checking code/unit/origin consistency.
+2. Origin country and customs office as separate dimensions.
+3. Declared quantity and declared unit, plus net weight kg.
+4. CIF USD as the published import value; do not label it FOB or domestic purchase price.
+5. Unit value only when the published denominator matches; independently recompute as a QA field, never overwrite the source field.
+6. Missing months, zero denominators, confidential/suppressed values, code-vintage breaks and revision flags.
+7. HS8 description and source vintage from the current BTKI/INSW reference.
+
+Aggregation must be performed only after product form, HS vintage, unit, origin and period are reconciled. If multiple HS8 codes represent one owner commodity, report each code separately first and aggregate only under an explicit, documented inclusion rule. Do not count both raw input and processed output as the same physical supply.
+
+## 6. Reconciliation and promotion gates
+
+A row can move from candidate to validated only after:
+- current BTKI/INSW tariff description has been checked;
+- owner commodity product form and stage are explicit;
+- code/unit/description are consistent with the BPS 2025 table;
+- HS vintage and any tariff-line amendments are documented;
+- multi-stage outputs are separated into process nodes;
+- monthly totals reconcile with BPS annual/table totals where both exist;
+- the BPS aggregate evidence is stored separately from supplier-level source documents.
+
+BPS aggregate trade observations may inform import dependence, external supply exposure, origin concentration, trade seasonality and research-level import unit-value ranges. They do **not** establish the landed acquisition cost of an individual company. Customs valuation, freight, insurance, import duties/taxes and transaction-specific supporting documents remain separate evidence requirements.
+
+No game price or game import-cost parameter is approved by this file. Any later research-to-game translation must follow the existing economic data translation protocol and owner approval gates.
+
+## 7. Official references
+
+- BPS, *Statistik Perdagangan Luar Negeri Indonesia Impor 2025*: https://www.bps.go.id/id/publication/2026/08/04/29900d4157c9ba7ad7fc72ea/statistik-perdagangan-luar-negeri-indonesia-impor-2025
+- BPS SIRUSA metadata, *Statistik Perdagangan Luar Negeri*: https://sirusa.web.bps.go.id/metadata/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
+- BPS National Export-Import Data: https://www.bps.go.id/id/exim
+- DJBC, BTKI 2022 overview and tariff-line chapters: https://www.beacukai.go.id/btki-dan-tarif
+- JDIH Kemenkeu, PMK 26/PMK.010/2022 and amendment history: https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022/view
+- Bapanas, *Panduan NBM Nasional 2023*, HS2022 mapping for tomato, shallot and garlic: https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1726675143.pdf
+
+## 8. Next actions
+
+1. Obtain the full current BTKI/INSW HS8 descriptions for chapters 1–4, 7–12, 15, 17–18, 25–27, 39–40, 71–72, 74–76 and validate all candidate lines.
+2. Split owner rows that span multiple physical product stages into explicit research nodes without changing owner catalogue IDs.
+3. Query BPS import 2025 for each validated HS8 code; capture the actual table/query export, unit and origin dimensions.
+4. Reconcile BPS annual book totals against monthly portal extracts before publishing any commodity totals.
+5. Keep unresolved mappings as NULL / `butuh_riset_lanjutan`; do not use chapter-level totals as if they were commodity-specific.
+6. Only after aggregate import evidence is stable, connect it to AT-033's external-trade research model; no supplier cost or fiscal posting until transaction documents exist.
