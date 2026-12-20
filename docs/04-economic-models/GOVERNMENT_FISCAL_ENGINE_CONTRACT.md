@@ -165,3 +165,24 @@ Interpretation and limits:
 The roll-forward is an audit diagnostic only. It does not mutate `national_economy.js`, alter reserve quantities, or change gameplay cash/stock formulas.
 
 Regression coverage in `tests/government-fiscal-adapter.test.js` covers the unattributed residual calculation, missing closing quantity preservation, and blocking on an invalid stock-movement direction. Exact-SHA CI for adapter v1.3 is pending.
+
+
+## 12. Nominal procurement/import amount integrity (adapter v1.3 follow-up)
+
+The operational trace now has an additional arithmetic integrity check for `procurement` and `import` events:
+
+```text
+nominal cash amount = quantity index × recorded unitPrice
+```
+
+The adapter requires a positive finite `unitPrice` and checks that `cashAmount` matches the product within a small floating-point tolerance. Mismatches (including missing/invalid unit price) increment `nominalValueMismatchCount`, increment overall `invalidCount`, and block trace-dependent reserve quantity reconciliation. This complements the existing treasury-before/after delta and stock-movement direction/quantity/unit checks.
+
+This check validates only internal arithmetic consistency. It does **not** validate the economic reasonableness or real-world provenance of `unitPrice`:
+
+- Domestic procurement derives its nominal unit price from the legacy game market/base price multiplied by the province price index, with a floor of one legacy treasury unit.
+- Import derives its nominal unit price from the legacy game market/base price multiplied by 1.15, with the same floor.
+- The initial reserve is seeded from `monthlyDemand × 0.25`; it is not a documented supplier purchase.
+- Reserve release moves stock from government reserve to regional market inventory without cash settlement or an assigned acquisition lot.
+- Operational events retain `sourceRecordId=null`; the source status explicitly identifies missing supplier invoices or import declarations. Currency and minor-unit policy remain unverified.
+
+Therefore the validated product is a **nominal legacy game amount**, not an invoice-backed acquisition cost, inventory asset value, FIFO/weighted-average cost, or HPP. No fiscal posting is enabled. Regression suite: 16 adapter tests; exact source/test SHA `e3fbe8b68aeb78a1a2235563898da9d2614469e3` passed workflow run `50610423456`. The immediately preceding source-only commit's run `50610411581` failed because the pre-existing fixtures did not yet include the newly checked unit price; the follow-up test commit corrected the fixtures and verified the final combined SHA.
