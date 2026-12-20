@@ -12,7 +12,7 @@
     const available=Array.isArray(government.transactionEvents);
     const events=available?government.transactionEvents:[];
     const ids=new Set(),countsByType={},quantityIndexByType={},cashAmountByType={};
-    let stockMovementMismatchCount=0;
+    let stockMovementMismatchCount=0,nominalValueMismatchCount=0;
     let invalidCount=0,duplicateEventIds=0,missingSourceRecordCount=0,unpostedFiscalEventCount=0;
     events.forEach(event=>{
       if(!event||typeof event!=="object"||typeof event.eventId!=="string"||!event.eventId.trim()||
@@ -32,6 +32,12 @@
       ids.add(event.eventId);
       const expectedCashDelta=event.eventType==="reserve_release"?0:event.cashAmount;
       if(Math.abs((event.treasuryBefore-event.treasuryAfter)-expectedCashDelta)>0.0001)invalidCount++;
+      if(["procurement","import"].includes(event.eventType)){
+        const expectedNominal=event.quantity*event.unitPrice;
+        const tolerance=Math.max(0.000001,Math.abs(expectedNominal)*1e-9);
+        if(!finiteNonNegative(event.unitPrice)||event.unitPrice<=0||!Number.isFinite(expectedNominal)||
+          Math.abs(event.cashAmount-expectedNominal)>tolerance){invalidCount++;nominalValueMismatchCount++;}
+      }
       const expectedMovement={
         procurement:["regional_market_inventory","government_reserve"],
         reserve_release:["government_reserve","regional_market_inventory"],
@@ -52,7 +58,7 @@
     });
     return {
       available,eventCount:events.length,countsByType,quantityIndexByType,cashAmountByType,
-      uniqueEventIdCount:ids.size,duplicateEventIds,invalidCount,stockMovementMismatchCount,missingSourceRecordCount,
+      uniqueEventIdCount:ids.size,duplicateEventIds,invalidCount,stockMovementMismatchCount,nominalValueMismatchCount,missingSourceRecordCount,
       unpostedFiscalEventCount,
       quantityUnit:"legacy_monthly_demand_index",
       quantityUnitStatus:"unverified_game_index_unit",
@@ -174,7 +180,7 @@
     if(!operationalTransactions.available)blockers.push("legacy_government_transaction_trace_not_available");
     if(operationalTransactions.invalidCount||operationalTransactions.duplicateEventIds)blockers.push("legacy_transaction_trace_integrity_failed");
     if(reserveQuantityRollForward.negativeResidualCount)blockers.push("reserve_quantity_roll_forward_negative_residual_trace_or_history_incomplete");
-    if(reserveQuantityRollForward.negativeResidualCount)blockers.push("reserve_quantity_roll_forward_negative_residual_trace_or_history_incomplete");
+
     if(fiscalTreasury!==null&&!currenciesMatch) blockers.push("cash_comparison_blocked_until_currencies_are_verified_and_match");
     const reconciliationStatus=fiscalTreasury===null?"fiscal_ledger_snapshot_not_supplied":
       !currenciesMatch?"cash_comparison_blocked_currency_unverified":
