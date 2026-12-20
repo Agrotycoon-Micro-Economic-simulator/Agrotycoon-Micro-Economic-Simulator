@@ -164,7 +164,7 @@ Interpretation and limits:
 
 The roll-forward is an audit diagnostic only. It does not mutate `national_economy.js`, alter reserve quantities, or change gameplay cash/stock formulas.
 
-Regression coverage in `tests/government-fiscal-adapter.test.js` covers the unattributed residual calculation, missing closing quantity preservation, and blocking on an invalid stock-movement direction. Exact-SHA CI for adapter v1.3 is pending.
+Regression coverage in `tests/government-fiscal-adapter.test.js` covers the unattributed residual calculation, missing closing quantity preservation, and blocking on an invalid stock-movement direction. Exact source/test SHA 1807447f555f83a49d01c39334f40b71d854d53e passed GitHub Actions run 50611334272 (18/18 workflow steps), including the adapter regression suite; this later run also verifies the storage missing-cost guard. Documentation-only descendants are not separately tested.
 
 
 ## 12. Nominal procurement/import amount integrity (adapter v1.3 follow-up)
