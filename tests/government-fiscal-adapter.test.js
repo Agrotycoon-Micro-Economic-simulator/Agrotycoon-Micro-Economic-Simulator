@@ -170,7 +170,7 @@ test("operational transaction trace is summarized without treating legacy values
 test("duplicate or arithmetically inconsistent operational transaction events block trace integrity",()=>{
   const event={
     eventId:"government:import:1:padi",eventType:"import",eventDay:1,commodityId:"padi",
-    quantity:10,quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    quantity:10,quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",unitPrice:10,
     cashAmount:100,cashCurrency:null,treasuryBefore:1000,treasuryAfter:850,
     allocations:[{provinceId:"lampung",quantity:10}],
     stockMovements:[{from:"external_import_source_unverified",to:"regional_market_inventory",quantity:10,quantityUnit:"legacy_monthly_demand_index"}],
@@ -192,7 +192,7 @@ test("reserve quantity roll-forward exposes only an unattributed legacy-index re
   const procurement={
     eventId:"government:procurement:10:lampung:padi",eventType:"procurement",eventDay:10,
     provinceId:"lampung",commodityId:"padi",quantity:12.5,
-    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",unitPrice:100,
     cashAmount:1250,treasuryBefore:100000,treasuryAfter:98750,
     stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:12.5,quantityUnit:"legacy_monthly_demand_index"}]
   };
@@ -255,5 +255,32 @@ test("invalid stock movement direction blocks reserve quantity roll-forward",()=
   assert.equal(report.operationalTransactions.integrityStatus,"invalid");
   assert.equal(report.reserveQuantityRollForward.integrityStatus,"blocked_invalid_or_duplicate_trace");
   assert.equal(report.reserveQuantityRollForward.rows[0].unattributedQuantityResidual,null);
+  assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
+});
+
+
+test("procurement and import traces require nominal cash to equal quantity times unit price",()=>{
+  const procurement={
+    eventId:"government:procurement:20:lampung:padi",eventType:"procurement",eventDay:20,
+    provinceId:"lampung",commodityId:"padi",quantity:2,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    unitPrice:50,cashAmount:99,treasuryBefore:1000,treasuryAfter:901,
+    stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:2,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const imported={
+    eventId:"government:import:20:padi",eventType:"import",eventDay:20,
+    commodityId:"padi",quantity:3,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:30,treasuryBefore:901,treasuryAfter:871,
+    allocations:[{provinceId:"lampung",quantity:3}],
+    stockMovements:[{from:"external_import_source_unverified",to:"regional_market_inventory",quantity:3,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:871,transactionEvents:[procurement,imported]}},
+    provinceSnapshots:[{id:"lampung",reserve:{padi:10}}]
+  }));
+  assert.equal(report.operationalTransactions.nominalValueMismatchCount,2);
+  assert.equal(report.operationalTransactions.invalidCount,2);
+  assert.equal(report.operationalTransactions.integrityStatus,"invalid");
   assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
 });
