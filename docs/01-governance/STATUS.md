@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 7bc5477f2f7458f0f993c0a653c0424226e56353
+baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-20
 last_ci_verified_commit: e3fbe8b68aeb78a1a2235563898da9d2614469e3
 last_ci_run_id: 50610423456
 last_ci_result: success_on_exact_sha_e3fbe8b; adapter_v1_3_nominal_amount_integrity_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-20-e663633.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-20-1668acf.md
 ---
 
 # STATUS — current work snapshot
@@ -20,7 +20,7 @@ latest_ci_attempt_result: success_exact_sha
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
 - Current verified source/test checkpoint: `e3fbe8b68aeb78a1a2235563898da9d2614469e3`; targeted workflow run `50610423456` succeeded on this exact SHA.
-- Live HEAD before this status pointer refresh: `7bc5477f2f7458f0f993c0a653c0424226e56353`; current branch descendants are documentation/report-only and do not change the verified source/test SHA.
+- Live HEAD before this status pointer refresh: `f1874ce3220e1a483f11fd51787f196366b2735a`; current branch descendants are documentation/report-only and do not change the verified source/test SHA.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
