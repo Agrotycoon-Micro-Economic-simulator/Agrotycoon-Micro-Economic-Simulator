@@ -6,7 +6,7 @@ updated_at: 2026-12-20
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-20-99e9411.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-20-f030ab6.md
 ---
 
 # STATUS — current work snapshot
@@ -116,3 +116,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Current branch HEAD at this status update: `99e94114724e7f647c810434e7ddbf1b9e917ac5` (documentation-only; includes the 60-row BPS import HS8 crosswalk, TODO/README/handoff updates, and the report for its preceding crosswalk-creation commit).
 - Current task progress is unchanged: AT-033 20%; AT-030 40%; AT-031 32%. The BPS crosswalk has 60 owner rows, eight HS8 candidate rows, zero commodity-level BPS 2025 observations extracted, and zero customs-approved owner mappings.
 - Last source/test CI checkpoint remains `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; this does not test documentation changes. No runtime changes were made.
+
+
+## Reported documentation checkpoint — 2026-12-20
+
+- Reported documentation HEAD: `f030ab6396460571c8c6ed588e61e3043cde33f1` (parent `99e94114724e7f647c810434e7ddbf1b9e917ac5`); commit report: `docs/01-governance/commit-reports/2026-12-20-f030ab6.md`.
+- Crosswalk coverage: 60 owner rows; eight rows contain directly retrieved HS8 candidate sets (six candidate-only rows and two multi-stage rows with partial downstream candidates); zero BPS 2025 commodity-level observations extracted; zero customs-approved owner mappings.
+- AT-033 remains 20%. No runtime data or code changed. Last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / run `50611334272`; documentation commits are not covered by that run.
