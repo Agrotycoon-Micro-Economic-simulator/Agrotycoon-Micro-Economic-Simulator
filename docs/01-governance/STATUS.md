@@ -100,3 +100,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Runtime trace uses legacy nominal game-price formulas for domestic procurement and imports. Expanded events set sourceRecordId=null; compact persisted tuples omit the source-document reference. No source evidence is currently linked to these transactions.
 - Official controls and matching requirements are recorded in GOVERNMENT_PROCUREMENT_IMPORT_SOURCE_LINEAGE_AUDIT.md using LKPP Perpres 46/2025 consolidated text, DJBC PMK 81/2026 supporting-document guidance, and DJBC customs-value guidance.
 - No supplier identity, invoice, PIB, FX rate, freight, customs charge or landed cost was invented. Runtime formulas, stock movement and fiscal posting remain unchanged. Exact code/test CI remains 1807447f555f83a49d01c39334f40b71d854d53e / run 50611334272; this documentation audit is not a new runtime CI claim.
+
+
+## BPS import HS8 crosswalk — first pass — 2026-12-20
+
+- Added `docs/02-research/official-statistics/BPS_IMPORT_HS8_COMMODITY_CROSSWALK.md`, indexing all 60 owner commodity rows against likely BTKI/HS chapters and recording HS8 candidates only where a directly retrieved official description supports them.
+- Eight rows have candidate HS8 sets; the remaining rows are chapter-only, multi-stage or specification-required. This is not an approved customs classification and does not yet provide commodity-level BPS import statistics.
+- BPS 2025 publication metadata and BPS SIRUSA variable definitions were verified. The BPS aggregate unit value remains distinct from supplier invoice cost; quantity, declared unit, net kg, CIF USD, origin and period must be retained separately.
+- No engine, runtime dataset, game price, owner coconut benchmark, supplier source record or fiscal posting changed. AT-033 remains 20%; AT-002/AT-003 unchanged.
+- Exact source links and the next extraction protocol are in the crosswalk. No runtime CI is claimed for this documentation-only research pass.

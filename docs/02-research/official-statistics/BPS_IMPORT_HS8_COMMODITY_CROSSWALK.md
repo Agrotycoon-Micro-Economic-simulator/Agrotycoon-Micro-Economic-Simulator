@@ -123,13 +123,13 @@ Status meanings:
 ## 4. Coverage snapshot — first pass
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved HS8 candidate set: **7/60** (#6, #8, #21, #39, #49, #54, #59, #60 = 8/60; see correction below).
+- Rows with a directly retrieved HS8 candidate set: **8/60** (#6, #8, #21, #39, #49, #54, #59, #60).
 - Rows with chapter-level candidates only or a multi-stage chapter map: remaining **52/60**.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-**Count correction:** the directly retrieved HS8 candidate rows are eight rows: #6, #8, #21, #39, #49, #54, #59 and #60. This is a candidate-coverage count, not a validated one-code-per-commodity match. Rows #54 and #60 are explicitly multi-stage and their listed Chapter 75/74 codes do not cover the upstream ore node.
+The eight candidate rows are not validated one-code-per-commodity matches. Rows #54 and #60 are explicitly multi-stage; their listed Chapter 75/74 codes do not cover the upstream ore nodes.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
