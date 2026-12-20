@@ -3,7 +3,7 @@
 **Checkpoint:** 2026-12-20  
 **Branch:** `feat/production-tier-taxonomy`  
 **Audited source state:** pre-change HEAD `aa96d8d30de5017d64ade0c5ffd61b62a2c14fb8`  
-**Follow-up source/test state:** `1807447f555f83a49d01c39334f40b71d854d53e` (CI pending)
+**Follow-up source/test state:** `1807447f555f83a49d01c39334f40b71d854d53e` (CI passed; run `50611334272`)
 
 ## 1. Scope and result
 
@@ -85,4 +85,4 @@ Two regression cases were added to `tests/commodity-storage.test.js`: unavailabl
 5. Define lot cost provenance and opening-stock treatment, including explicit zero-cost cases, before inventory asset/HPP posting.
 6. Reconcile government reserve stock movements with physical units and acquisition lots before reserve release/distribution accounting.
 
-**Verification status:** the source/test change is present on complete branch tree `1807447f555f83a49d01c39334f40b71d854d53e`. GitHub Actions did not return a run for this exact SHA during the audit. The previous green run `50610423456` applies only to `e3fbe8b68aeb78a1a2235563898da9d2614469e3`; it does not verify this change.
+**Verification status:** the source/test change is present on complete branch tree `1807447f555f83a49d01c39334f40b71d854d53e`. GitHub Actions run `50611334272` passed on this exact SHA. All 18 workflow steps succeeded, including storage/market/NPC/accounting, government fiscal ledger and adapter, standalone regressions, browser smoke and E2E. The earlier run `50610423456` remains scoped to `e3fbe8b68aeb78a1a2235563898da9d2614469e3`.

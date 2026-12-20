@@ -3,19 +3,19 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-20
-last_ci_verified_commit: e3fbe8b68aeb78a1a2235563898da9d2614469e3
-last_ci_run_id: 50610423456
-last_ci_result: success_on_exact_sha_e3fbe8b; adapter_v1_3_nominal_amount_integrity_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-20-8058cac.md
+last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
+last_ci_run_id: 50611334272
+last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-20-7d9addf.md
 ---
 
 # STATUS — current work snapshot
 
 **Mandatory reading order:** first read `AGENT_HANDOFF.md` in full; then this STATUS; then `DECISIONS.md`; then `TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
-latest_ci_attempt_commit: e3fbe8b68aeb78a1a2235563898da9d2614469e3
-latest_ci_attempt_run_id: 50610423456
-latest_ci_attempt_result: success_exact_sha
+latest_ci_attempt_commit: 1807447f555f83a49d01c39334f40b71d854d53e
+latest_ci_attempt_run_id: 50611334272
+latest_ci_attempt_result: success_exact_sha_1807447
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
@@ -84,3 +84,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Storage-lot audit found missing unit cost could fall back to zero when aggregate quantity/cost was unavailable. The source/test checkpoint adds a guard (`lot_unit_cost_unavailable`) and preserves null cost during legacy migration when no positive aggregate basis exists. Two tests added; exact-SHA CI pending.
 - Audit detail: `docs/04-economic-models/PHYSICAL_INVENTORY_UNIT_AND_LOT_COST_AUDIT.md`. TODO percentages unchanged: AT-006 15%, AT-030 40%, AT-031 32%.
 - The first API-created code commit `9b014707d070905cbb2e50c2d672b241c4dd768c` was mistakenly created without the existing base tree. The complete repository tree was restored in `1807447f555f83a49d01c39334f40b71d854d53e`; root/docs/js/tests/index files were rechecked. No force-push or history rewrite was performed. The incident and correction are recorded in commit reports.
+
+
+## Exact-SHA CI follow-up — 2026-12-20
+
+- GitHub Actions run `50611334272` completed successfully on exact complete-tree source/test SHA `1807447f555f83a49d01c39334f40b71d854d53e` (event: push; conclusion: success).
+- All 18 workflow steps succeeded: Node market/NPC/inventory accounting suites, Library staging, inflation, government fiscal ledger and adapter, commodity benchmark guards, standalone Node regressions, Playwright installation, browser smoke and E2E.
+- This run verifies the storage missing-cost guard and its two new regression cases. It does not apply to the earlier incomplete-tree SHA `9b014707d070905cbb2e50c2d672b241c4dd768c` or to later documentation-only descendants.
+- Latest full source/test CI checkpoint is now `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. Fiscal posting remains disabled.
