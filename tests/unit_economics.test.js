@@ -1,0 +1,193 @@
+// Run with: node tests/unit_economics.test.js
+const assert = require("node:assert/strict");
+const economics = require("../js/unit_economics.js");
+
+const gameEvidence = { kind: "game_parameter", sourceUrl: "js/data.js", period: "current game config", geography: "game scenario" };
+const scenario = {
+  id: "coconut-ice-buy-from-farmer",
+  name: "Stand es kelapa membeli kelapa",
+  currency: "IDR",
+  sellPricePerUnit: 5000,
+  sellPriceEvidence: gameEvidence,
+  plannedSalesUnitsPerMonth: 1000,
+  salesVolumeEvidence: gameEvidence,
+  wasteRate: 0,
+  wasteEvidence: gameEvidence,
+  inputs: [{
+    id: "coconut",
+    quantityPerOutput: 0.25,
+    sourcingMode: "buy",
+    purchasePricePerUnit: 3500,
+    quantityEvidence: gameEvidence,
+    purchasePriceEvidence: gameEvidence
+  }],
+  variableCosts: [{ id: "ice-sugar-cup", costPerProducedUnit: 1300, evidence: gameEvidence }],
+  fixedCostsMonthly: [{ id: "home-stand", amountPerMonth: 0, evidence: gameEvidence }],
+  capex: [{ id: "economical-stand-kit", amount: 160000, usefulLifeMonths: 24, evidence: gameEvidence }]
+};
+
+{
+  const result = economics.calculate(scenario);
+  assert.equal(result.ok, true);
+  assert.equal(result.complete, true);
+  assert.equal(result.evidenceStatus, "assumption-containing", "game parameters are not mistaken for official data");
+  assert.equal(result.metrics.revenueMonthly, 5000000);
+  assert.equal(result.metrics.integratedInputCostMonthly, 875000);
+  assert.equal(result.metrics.otherVariableCostMonthly, 1300000);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2825000);
+  assert.equal(result.metrics.integratedChainAccountingProfitMonthly, 2818333.3333333335);
+  assert.equal(result.metrics.capexInitialCashOutflow, 160000);
+  assert.equal(result.inputBreakdown[0].standCashCost, 875000);
+}
+
+{
+  const own = structuredClone(scenario);
+  own.id = "coconut-ice-integrated";
+  own.name = "Stand es kelapa terintegrasi dengan kebun";
+  own.inputs[0] = {
+    id: "coconut",
+    quantityPerOutput: 0.25,
+    sourcingMode: "own",
+    ownProductionCostPerUnit: 1000,
+    marketOpportunityPricePerUnit: 3500,
+    quantityEvidence: { kind: "experimental_assumption", sourceUrl: "test fixture", period: "test only" },
+    ownProductionCostEvidence: { kind: "experimental_assumption", sourceUrl: "test fixture", period: "test only" },
+    marketOpportunityPriceEvidence: { kind: "experimental_assumption", sourceUrl: "test fixture", period: "test only" }
+  };
+  const result = economics.calculate(own);
+  assert.equal(result.ok, true);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 3700000,
+    "stand-only view excludes upstream cash cost");
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 3450000,
+    "integrated chain counts the upstream production cost exactly once");
+  assert.equal(result.metrics.opportunityAdjustedProfitMonthly, 2818333.3333333335,
+    "opportunity-adjusted result values own fruit at its external sale alternative");
+  assert.equal(result.inputBreakdown[0].standCashCost, 0);
+  assert.equal(result.inputBreakdown[0].integratedChainCost, 250000);
+  assert.equal(result.inputBreakdown[0].opportunityValue, 875000);
+}
+
+{
+  const integrated = structuredClone(scenario);
+  integrated.id = "coconut-chain-scope-test";
+  integrated.inputs[0] = {
+    id: "coconut", quantityPerOutput: 0.25, sourcingMode: "own",
+    ownProductionCostPerUnit: 1000, marketOpportunityPricePerUnit: 3500, quantityEvidence: gameEvidence, ownProductionCostEvidence: gameEvidence, marketOpportunityPriceEvidence: gameEvidence
+  };
+  integrated.fixedCostsMonthly.push({ id: "orchard-maintenance", amountPerMonth: 100000, scope: "upstream", evidence: gameEvidence });
+  integrated.capex.push({ id: "orchard-assets", amount: 1200000, usefulLifeMonths: 12, scope: "upstream", evidence: gameEvidence });
+  const result = economics.calculate(integrated);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 3700000, "stand-only cash result excludes upstream fixed costs");
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 3350000, "integrated result includes upstream fixed costs");
+  assert.equal(result.metrics.fixedCostMonthly, 100000);
+  assert.equal(result.metrics.standFixedCostMonthly, 0);
+  assert.equal(result.metrics.depreciationMonthly, 106666.66666666667);
+  assert.equal(result.metrics.standDepreciationMonthly, 6666.666666666667);
+  assert.equal(result.metrics.standCapexInitialCashOutflow, 160000);
+  assert.equal(result.metrics.capexInitialCashOutflow, 1360000);
+}
+
+{
+  const incomplete = structuredClone(scenario);
+  incomplete.inputs[0].purchasePricePerUnit = null;
+  const result = economics.calculate(incomplete);
+  assert.equal(result.ok, false);
+  assert.equal(result.complete, false);
+  assert.equal(result.metrics, null, "unknown costs are not silently treated as zero");
+  assert.ok(result.errors.some(error => error.includes("purchasePricePerUnit")));
+}
+
+{
+  const missingProvenance = structuredClone(scenario);
+  delete missingProvenance.sellPriceEvidence;
+  const result = economics.calculate(missingProvenance);
+  assert.equal(result.ok, true, "complete numeric inputs can be calculated");
+  assert.equal(result.evidenceStatus, "incomplete-provenance", "missing price provenance must be visible");
+}
+
+{
+  const invalid = structuredClone(scenario);
+  invalid.wasteRate = 1;
+  assert.equal(economics.validateScenario(invalid).ok, false);
+}
+
+{
+  assert.equal(economics.evidenceStatus({ kind: "official_observation", sourceUrl: "https://example.test/data", period: "2025-01" }), "source-backed");
+  assert.equal(economics.evidenceStatus(gameEvidence), "assumption");
+  assert.equal(economics.evidenceStatus(null), "unknown");
+}
+
+
+
+{
+  const legacy = structuredClone(scenario);
+  legacy.inputs[0].quantityUnit = "unconverted_simulation_market_units";
+  legacy.inputs[0].quantityCalibrationStatus = "legacy_index_to_physical_unit_conversion_pending";
+  legacy.inputs[0].quantityScaleStatus = "unconverted_legacy_simulation_index";
+  const result = economics.calculate(legacy);
+  assert.equal(result.ok, true);
+  assert.equal(result.inputBreakdown[0].quantityContract.status, "legacy_quantity_contract");
+  assert.equal(result.inputBreakdown[0].quantityContract.physicalConversionEnabled, false);
+}
+
+{
+  const physicalWithoutFactor = structuredClone(scenario);
+  physicalWithoutFactor.inputs[0].quantityUnit = "kg";
+  physicalWithoutFactor.inputs[0].quantityCalibrationStatus = "verified_candidate";
+  physicalWithoutFactor.inputs[0].quantityScaleStatus = "physical";
+  const result = economics.calculate(physicalWithoutFactor);
+  assert.equal(result.ok, false);
+  assert.equal(result.complete, false);
+  assert.ok(result.errors.some(error => error.includes("physical quantity execution requires a verified conversion factor")));
+}
+
+
+{
+  const freight = structuredClone(scenario);
+  freight.id = "freight-cost-integrated-into-hpp";
+  freight.salesUnit = "kg";
+  freight.logisticsCosts = [{
+    id: "farm-to-wholesale-freight",
+    costPerSaleableUnit: 115.2,
+    allocatedSaleableUnitsMonthly: 1000,
+    allocationUnit: "kg",
+    scope: "stand",
+    evidence: gameEvidence
+  }];
+  const result = economics.calculate(freight);
+  assert.equal(result.ok, true);
+  assert.equal(result.metrics.logisticsCostMonthly, 115200);
+  assert.equal(result.metrics.standLogisticsCostMonthly, 115200);
+  assert.ok(Math.abs(result.metrics.hppPerSaleableUnit - 2296.866666666667) < 1e-9);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2709800);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2709800);
+  assert.equal(result.logisticsBreakdown[0].monthlyCost, 115200);
+
+  const mismatchedUnit = structuredClone(freight);
+  mismatchedUnit.salesUnit = "butir";
+  assert.equal(economics.validateScenario(mismatchedUnit).ok, false);
+
+  const overAllocated = structuredClone(freight);
+  overAllocated.logisticsCosts[0].allocatedSaleableUnitsMonthly = 1001;
+  assert.equal(economics.validateScenario(overAllocated).ok, false);
+}
+
+{
+  const upstreamFreight = structuredClone(scenario);
+  upstreamFreight.salesUnit = "kg";
+  upstreamFreight.logisticsCosts = [{
+    id: "farm-input-delivery",
+    costPerSaleableUnit: 50,
+    allocatedSaleableUnitsMonthly: 1000,
+    allocationUnit: "kg",
+    scope: "upstream",
+    evidence: gameEvidence
+  }];
+  const result = economics.calculate(upstreamFreight);
+  assert.equal(result.metrics.logisticsCostMonthly, 50000);
+  assert.equal(result.metrics.standLogisticsCostMonthly, 0);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2775000);
+  assert.equal(result.metrics.standOnlyOperatingCashProfitMonthly, 2825000);
+}
+
+console.log("PASS: unit economics quantity-contract guard prevents unverified physical conversion.");
