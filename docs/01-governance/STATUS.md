@@ -74,3 +74,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Each commit report is concise: full SHA/parent, scope, task delta, tests, exact-SHA CI, blocker and next task IDs.
 - If SHA is only known after commit creation, the next commit adds its report.
 - Every revision to a completed task adds a permanent revision log in TODO.
+
+
+## Physical-unit and lot-cost audit — 2026-12-20
+
+- Live branch HEAD before this documentation checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`. This source/test checkpoint is not CI-verified; no workflow run was returned for the exact SHA.
+- Commodity-unit audit: 60 catalogue IDs and 60 quantity contracts; 58 market-unit references; missing transaction-unit references are `stroberi` and `kapas`; 51 mass-unit notations normalize exactly to kg and seven are non-mass. These are reference/notation results only. Physical inventory conversion remains disabled for all 60.
+- National reserve remains a demand-index stock (`monthlyDemand × 0.25` opening seed); no physical unit, source-backed opening stock, or cost-lot lineage is available. Fiscal posting remains disabled.
+- Storage-lot audit found missing unit cost could fall back to zero when aggregate quantity/cost was unavailable. The source/test checkpoint adds a guard (`lot_unit_cost_unavailable`) and preserves null cost during legacy migration when no positive aggregate basis exists. Two tests added; exact-SHA CI pending.
+- Audit detail: `docs/04-economic-models/PHYSICAL_INVENTORY_UNIT_AND_LOT_COST_AUDIT.md`. TODO percentages unchanged: AT-006 15%, AT-030 40%, AT-031 32%.
+- The first API-created code commit `9b014707d070905cbb2e50c2d672b241c4dd768c` was mistakenly created without the existing base tree. The complete repository tree was restored in `1807447f555f83a49d01c39334f40b71d854d53e`; root/docs/js/tests/index files were rechecked. No force-push or history rewrite was performed. The incident and correction are recorded in commit reports.

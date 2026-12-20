@@ -194,3 +194,13 @@ Handoff append-only lama disimpan tanpa perubahan di:
 `docs/handoff/archive/AGENT_HANDOFF_legacy_2026-12-10.md`.
 
 Arsip hanya untuk penelusuran sejarah. Jika ada konflik, gunakan instruksi owner terbaru, DECISIONS, STATUS, dan kode/kontrak aktif; jangan menghidupkan kembali angka lama yang sudah superseded.
+
+
+## 2026-12-20 — physical-unit and lot-cost checkpoint
+
+- 60 catalogue IDs / 60 quantity contracts; 58 market-unit references; `stroberi` and `kapas` lack producer transaction-unit references. 51 references allow exact mass notation normalization, seven are non-mass. No legacy inventory conversion is enabled (0/60). Administrative unit evidence for stroberi/kapas remains excluded.
+- Government reserve is still a demand index seeded from `monthlyDemand × 0.25`; no physical quantity or source-backed cost basis exists. No reserve capitalization or fiscal posting.
+- Storage-lot cost guard added: missing unit cost now blocks consumption when no positive aggregate cost basis exists; legacy opening-stock migration preserves null instead of inventing zero. Two tests added. Explicit zero remains representable but needs separate provenance policy.
+- Implementation checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; exact-SHA CI pending. See `docs/04-economic-models/PHYSICAL_INVENTORY_UNIT_AND_LOT_COST_AUDIT.md`.
+- API tree incident/correction: `9b014707d070905cbb2e50c2d672b241c4dd768c` briefly had an incomplete tree because the existing base tree was omitted; `1807447f555f83a49d01c39334f40b71d854d53e` restored the complete tracked repository and retained the intended two-file change. No force-push/history rewrite was performed. Verify current tree before further writes.
+
