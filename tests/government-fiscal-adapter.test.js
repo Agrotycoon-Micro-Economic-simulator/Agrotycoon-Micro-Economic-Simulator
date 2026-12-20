@@ -186,3 +186,74 @@ test("duplicate or arithmetically inconsistent operational transaction events bl
   assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
 });
 
+
+
+test("reserve quantity roll-forward exposes only an unattributed legacy-index residual",()=>{
+  const procurement={
+    eventId:"government:procurement:10:lampung:padi",eventType:"procurement",eventDay:10,
+    provinceId:"lampung",commodityId:"padi",quantity:12.5,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:1250,treasuryBefore:100000,treasuryAfter:98750,
+    stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:12.5,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const release={
+    eventId:"government:reserve-release:11:lampung:padi",eventType:"reserve_release",eventDay:11,
+    provinceId:"lampung",commodityId:"padi",quantity:3,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:0,treasuryBefore:98750,treasuryAfter:98750,
+    stockMovements:[{from:"government_reserve",to:"regional_market_inventory",quantity:3,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:98750,transactionEvents:[procurement,release]}},
+    provinceSnapshots:[{id:"lampung",reserve:{padi:109.5}}]
+  }));
+  const row=report.reserveQuantityRollForward.rows.find(item=>item.provinceId==="lampung"&&item.commodityId==="padi");
+  assert.ok(row);
+  assert.equal(row.tracedProcurementIndex,12.5);
+  assert.equal(row.tracedReleaseIndex,3);
+  assert.equal(row.closingReserveIndex,109.5);
+  assert.equal(row.unattributedQuantityResidual,100);
+  assert.equal(row.status,"unattributed_residual_not_source_verified");
+  assert.equal(report.reserveQuantityRollForward.unit,"unverified_game_index_unit");
+  assert.equal(report.reserveQuantityRollForward.physicalQuantityVerified,false);
+  assert.equal(report.reserveQuantityRollForward.costValuationEligible,false);
+  assert.equal(report.reserveQuantityRollForward.rows.length,1);
+});
+
+test("reserve quantity roll-forward preserves missing closing stock as unknown",()=>{
+  const event={
+    eventId:"government:reserve-release:12:lampung:padi",eventType:"reserve_release",eventDay:12,
+    provinceId:"lampung",commodityId:"padi",quantity:2,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:0,treasuryBefore:1000,treasuryAfter:1000,
+    stockMovements:[{from:"government_reserve",to:"regional_market_inventory",quantity:2,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:1000,transactionEvents:[event]}},
+    provinceSnapshots:[{id:"lampung",reserve:{}}]
+  }));
+  const row=report.reserveQuantityRollForward.rows[0];
+  assert.equal(row.closingReserveIndex,null);
+  assert.equal(row.unattributedQuantityResidual,null);
+  assert.equal(row.status,"closing_reserve_snapshot_missing");
+  assert.equal(report.reserveQuantityRollForward.missingClosingCount,1);
+});
+
+test("invalid stock movement direction blocks reserve quantity roll-forward",()=>{
+  const event={
+    eventId:"government:reserve-release:13:lampung:padi",eventType:"reserve_release",eventDay:13,
+    provinceId:"lampung",commodityId:"padi",quantity:2,
+    quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",
+    cashAmount:0,treasuryBefore:1000,treasuryAfter:1000,
+    stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:2,quantityUnit:"legacy_monthly_demand_index"}]
+  };
+  const report=buildReconciliationReport(input({
+    nationalSnapshot:{government:{treasury:1000,transactionEvents:[event]}},
+    provinceSnapshots:[{id:"lampung",reserve:{padi:5}}]
+  }));
+  assert.equal(report.operationalTransactions.stockMovementMismatchCount,1);
+  assert.equal(report.operationalTransactions.integrityStatus,"invalid");
+  assert.equal(report.reserveQuantityRollForward.integrityStatus,"blocked_invalid_or_duplicate_trace");
+  assert.equal(report.reserveQuantityRollForward.rows[0].unattributedQuantityResidual,null);
+  assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
+});
