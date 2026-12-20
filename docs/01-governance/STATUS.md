@@ -6,7 +6,7 @@ updated_at: 2026-12-20
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-20-365b447.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-20-99e9411.md
 ---
 
 # STATUS — current work snapshot
@@ -109,3 +109,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - BPS 2025 publication metadata and BPS SIRUSA variable definitions were verified. The BPS aggregate unit value remains distinct from supplier invoice cost; quantity, declared unit, net kg, CIF USD, origin and period must be retained separately.
 - No engine, runtime dataset, game price, owner coconut benchmark, supplier source record or fiscal posting changed. AT-033 remains 20%; AT-002/AT-003 unchanged.
 - Exact source links and the next extraction protocol are in the crosswalk. No runtime CI is claimed for this documentation-only research pass.
+
+
+## Documentation commit checkpoint — 2026-12-20
+
+- Current branch HEAD at this status update: `99e94114724e7f647c810434e7ddbf1b9e917ac5` (documentation-only; includes the 60-row BPS import HS8 crosswalk, TODO/README/handoff updates, and the report for its preceding crosswalk-creation commit).
+- Current task progress is unchanged: AT-033 20%; AT-030 40%; AT-031 32%. The BPS crosswalk has 60 owner rows, eight HS8 candidate rows, zero commodity-level BPS 2025 observations extracted, and zero customs-approved owner mappings.
+- Last source/test CI checkpoint remains `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; this does not test documentation changes. No runtime changes were made.
