@@ -299,6 +299,29 @@ test('null, undefined, and empty lot unit costs fall back to aggregate average c
  }
 });
 
+test('missing lot cost cannot silently fall back to zero when aggregate cost basis is unavailable',()=>{
+ for(const aggregate of [{quantity:0,cost:0},{quantity:2,cost:0}]){
+  const state={day:3,landSystem:{inventory:{tomat:aggregate.quantity},inventoryCost:{tomat:aggregate.cost},storageLots:[
+   {id:'missing-cost',commodityId:'tomat',quantity:2,unitCost:null,receivedDay:1,ageDays:1,ageKnown:true,form:'whole_fresh',storageType:'ambient',temperatureC:20,relativeHumidityPct:85,quantityUnit:'unconverted_simulation_market_units',quantityCalibrationStatus:'legacy_index_to_physical_unit_conversion_pending',quantityScaleStatus:'unconverted_legacy_simulation_index'}
+  ]}};
+  const before=JSON.stringify(state.landSystem.storageLots);
+  const plan=storage.planLotConsumption(state,'tomat',1);
+  assert.equal(plan.ok,false);
+  assert.equal(plan.reason,'lot_unit_cost_unavailable');
+  assert.deepEqual(Array.from(plan.lotIds),['missing-cost']);
+  assert.equal(JSON.stringify(state.landSystem.storageLots),before);
+ }
+});
+
+test('legacy opening stock with no positive aggregate cost retains missing cost instead of inventing zero',()=>{
+ for(const inventoryCost of [{},{tomat:0}]){
+  const state={day:10,landSystem:{inventory:{tomat:4},inventoryCost,storageLots:[]}};
+  const book=storage.ensureLotBook(state);
+  assert.equal(book.lots.length,1);
+  assert.equal(book.lots[0].unitCost,null);
+ }
+});
+
 test('storage receipt preserves missing unit cost and rejects invalid or negative explicit costs',()=>{
  const state={day:3,landSystem:{inventory:{},inventoryCost:{},storageLots:[]}};
  const missing=storage.receiveLot(state,{commodityId:'tomat',quantity:2});
