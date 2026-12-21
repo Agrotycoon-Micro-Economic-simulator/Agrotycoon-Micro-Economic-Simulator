@@ -225,22 +225,22 @@ The complete screening extract also retains HS2 chapters 05, 13 and 16, and sele
 
 ### 9.2 Selected HS6 observations and owner mapping
 
-| HS6 | Product line | 2025 value (USD mn) | Share (%) | Owner relation |
-|---:|---|---:|---:|---|
-| 710812 | Unwrought non-monetary gold | 4,875.6 | 7.16 | Emas; refined-metal node only, not ore |
-| 270112 | Bituminous coal, non-agglomerated | 2,627.1 | 3.86 | Batu Bara; one coal type |
-| 260111 | Iron ore/concentrate, non-agglomerated | 1,278.7 | 1.88 | Bijih Besi; upstream ore node |
-| 260400 | Nickel ores and concentrates | 746.6 | 1.10 | Nikel; upstream ore node |
-| 120190 | Soybeans other than seed | 1,187.1 | 1.74 | Kedelai; non-seed beans |
-| 230400 | Soybean oilcake/residues | 2,236.9 | 3.29 | Related downstream co-product/feed input, not raw soybeans |
-| 170114 | Raw cane sugar, solid | 1,843.7 | 2.71 | Related processed output of Tebu, not sugarcane stalk |
-| 180100 | Cocoa beans, whole/broken, raw/roasted | 1,729.0 | 2.54 | Kakao; bean stage |
-| 740311 | Refined copper cathodes | 1,044.5 | 1.53 | Tembaga; refined-metal downstream node |
-| 390210 | Polypropylene in primary forms | 913.6 | 1.34 | Plastik; PP resin only |
-| 020230 | Frozen boneless bovine meat | 761.7 | 1.12 | Sapi Potong; meat output, not live cattle |
-| 100199 | Non-durum wheat/meslin, not seed | 3,281.9 | 4.82 | Negative control: not Padi/rice |
+| HS6 | Product line | 2025 value (USD mn) | Owner relation |
+|---:|---|---:|---|
+| 710812 | Unwrought non-monetary gold | 4,875.6 | Emas; refined-metal node only, not ore |
+| 270112 | Bituminous coal, non-agglomerated | 2,627.1 | Batu Bara; one coal type |
+| 260111 | Iron ore/concentrate, non-agglomerated | 1,278.7 | Bijih Besi; upstream ore node |
+| 260400 | Nickel ores and concentrates | 746.6 | Nikel; upstream ore node |
+| 120190 | Soybeans other than seed | 1,187.1 | Kedelai; non-seed beans |
+| 230400 | Soybean oilcake/residues | 2,236.9 | Related downstream co-product/feed input, not raw soybeans |
+| 170114 | Raw cane sugar, solid | 1,843.7 | Related processed output of Tebu, not sugarcane stalk |
+| 180100 | Cocoa beans, whole/broken, raw/roasted | 1,729.0 | Kakao; bean stage |
+| 740311 | Refined copper cathodes | 1,044.5 | Tembaga; refined-metal downstream node |
+| 390210 | Polypropylene in primary forms | 913.6 | Plastik; PP resin only |
+| 020230 | Frozen boneless bovine meat | 761.7 | Sapi Potong; meat output, not live cattle |
+| 100199 | Non-durum wheat/meslin, not seed | 3,281.9 | Negative control: not Padi/rice |
 
-The HS6 table is a selected ranked list on the source page; absence of a commodity from this list does not mean zero imports. HS6 values are not HS8 data, and the source does not publish quantity/weight alongside these displayed value lines. Do not derive a unit price from them.
+The HS6 source table also displays a `Peran (%)` field, but the denominator cannot be reconciled to the page's stated 2025 non-migas total from the published page metadata. Therefore, HS6 share values are deliberately omitted from the CSV and this crosswalk. The HS6 table is a selected ranked list; absence of a commodity from this list does not mean zero imports. HS6 values are not HS8 data, and the source does not publish quantity/weight alongside these displayed value lines. Do not derive a unit price from them.
 
 ### 9.3 Reconciliation boundaries
 

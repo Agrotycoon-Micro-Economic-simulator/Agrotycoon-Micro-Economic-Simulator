@@ -234,3 +234,5 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Current source branch work adds a 2025 Kemendag/BPS-derived import screening CSV: 28 revised HS2 non-migas chapter totals and 12 selected HS6 ranked lines. The CSV distinguishes HS2 revised-series vintage from selected HS6 table vintage.
 - The selected HS6 rows are limited product forms; examples include bituminous coal, iron ore, nickel ore, raw soybeans, soybean oilcake, raw cane sugar, cocoa beans, copper cathodes, PP resin, frozen boneless beef and unwrought gold. They are screening observations, not complete commodity trade series.
 - Current task state unchanged: AT-033 20%, no BPS HS8/month/origin/quantity/net kg extract, no price/cost/runtime/fiscal promotion. See crosswalk Section 9 and the CSV.
+
+- HS6 share QA correction: the Kemendag page's displayed `Peran (%)` denominator is not reconciled to the published non-migas total. HS6 shares are therefore NULL/omitted in the CSV; only HS2 shares are retained where their denominator reconciles. No value totals were changed.

@@ -138,3 +138,9 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Verified source dataset: 28 HS2 chapter values from the revised 2025 non-migas table and 12 selected HS6 values from the separate ranked HS6 table. CSV vintage fields now distinguish the two table scopes correctly.
 - Documentation/reporting commit `557c4e850f9a16017ca3b5797856a268af56e2da` finalized the first screening extract; it is documentation-only. The next commit adds its report and validates the CSV vintage labels.
 - No direct BPS HS8 observations, quantity/weight or unit prices are present. AT-033 remains 20%; last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / `50611334272`.
+
+
+## HS6 share-denominator QA — 2026-12-21
+
+- QA found that the HS6 table's displayed `Peran (%)` values cannot be reconciled to the page's stated 2025 non-migas total. Those percentages have been removed from the HS6 CSV rows and crosswalk table; the CSV field is now `source_reported_share_percent`, populated for HS2 only where the denominator is the published non-migas total and blank for HS6.
+- HS6 USD-million values remain as displayed. No numeric import value was altered; only unsupported share interpretation was removed. No task progress/runtime value changed.
