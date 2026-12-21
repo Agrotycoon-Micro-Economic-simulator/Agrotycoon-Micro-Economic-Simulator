@@ -1,146 +1,41 @@
----
-doc: STATUS
-branch: feat/production-tier-taxonomy
-baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
-updated_at: 2026-12-21
-last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
-last_ci_run_id: 50611334272
-last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-21-557c4e8.md
----
-
-# STATUS — current work snapshot
-
-**Mandatory reading order:** first read `AGENT_HANDOFF.md` in full; then this STATUS; then `DECISIONS.md`; then `TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
-
-latest_ci_attempt_commit: 1807447f555f83a49d01c39334f40b71d854d53e
-latest_ci_attempt_run_id: 50611334272
-latest_ci_attempt_result: success_exact_sha_1807447
-
-## Repository state
-- Active branch: `feat/production-tier-taxonomy`.
-- Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
-- Live HEAD at this supplier/import source-lineage audit start: `ea82f453bd92e6bff6eb81e0830edfc998c61d73`; this audit and later report/status commits are documentation-only.
-- Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
-- The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
-- Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
-- Handoff remains first-read instruction. It is not a substitute for domain documents.
-- DOCX-to-engine mapping: `docs/03-economic-translation/DOCX_TO_ENGINE_CROSSWALK.md` v2; maps selected ranges of the 223-page data-game blueprint, but is not a full 223-page audit or runtime approval.
-- Library source audit correction: `data game.docx` is 223 pages, not 17. The previous 100% audit claim was invalid; AT-001 has been reopened at 65%. `harga komoditi.docx` is 45 pages; `data peternakan dan pertanian.docx` is 17 pages and has its separate 20-group page audit.
-- Selected source staging: `data/library_staging/data_game_blueprint_records.json` contains 34 records from inspected data-game pages. All are `pending` and `research_only`; no values were promoted to runtime. One game-time conversion conflict is retained.
-- Inflation measurement: `js/inflation_engine.js` calculates Laspeyres CPI headline/core and PPI input indices plus exact-period MoM/YoY; contract: `docs/04-economic-models/INFLATION_INDEX_ENGINE_CONTRACT.md`. Every basket row requires source/observation IDs and explicit approval state. It has no default basket, no imputation and no market-price mutation. No approved basket or market adapter exists yet.
-- Fiscal reconciliation adapter v1.3: `js/government_fiscal_adapter.js` is loaded after `js/national_economy.js`; it classifies legacy reserves as unverified demand-index units, summarizes the compact operational trace, and detects invalid/duplicate event records. Cash comparison requires explicit matching currency codes. The adapter is read-only and never posts or mutates. The current branch contains 16 adapter regression tests; exact source/test SHA `e3fbe8b68aeb78a1a2235563898da9d2614469e3` passed run `50610423456`. Earlier adapter v1.2 baseline SHA `42053bf8cddaf85b18e96be8d2915c09a00f780c` passed run `49808952577`, including browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery. This run does not verify adapter v1.3. Remaining blockers: opening treasury source/approval, verified currency/minor unit, reserve physical unit/lot cost basis, supplier invoice/import declaration and approved policy lineage, and fiscal release/distribution postings.
-- Accounting core: contra-account statement signs are corrected and verified on exact SHA `e01b11e60202f186210fd62e858a3219f01fd297`, run `49816915071`; contra-revenue reduces revenue and contra-assets reduce assets while `accountBalance()` remains a positive magnitude API.
-- Fiscal ledger: `js/government_fiscal_engine.js` uses the shared `AccountingLedger` for tax assessment/collection, tariff/non-tax revenue, subsidy, procurement/import inventory, infrastructure, transfer, interest, debt and inventory loss. It now has versioned `serialize()`/`restore()` that replays journals and closed periods. Contract: `docs/04-economic-models/GOVERNMENT_FISCAL_ENGINE_CONTRACT.md`. It remains standalone and is not integrated with `national_economy.js` treasury/reserve flows; no default tax rate or opening balance is invented. Tax refund posting now requires a related assessment and is capped by collected tax less prior refunds; this is ledger-level control only, not activation of a real tax-refund policy.
-- Existing national price state: `js/national_economy.js` priceIndex is driven by inventory coverage/supply-demand and regional population weighting; it is not CPI. Government reserve/procurement/release/import logic exists, but a full fiscal revenue/tax/subsidy/deficit/debt ledger is not yet proven.
-- Existing policy layer: `js/background_economy.js` applies default tax/subsidy/tariff/interest/logistics/reserve values as supply multipliers for NPC flows; it does not post corresponding fiscal cashflows or journals. These defaults are not evidence-backed approved fiscal rates.
-- Staging gate: `data/library_staging/record.schema.json` + `js/library_staging_validator.js` + `tests/library-staging-validator.test.js`, wired into `.github/workflows/targeted-regression.yml`. It requires provenance/approval for promotion and rejects runtime nulls and unresolved arithmetic conflicts. All 34 live staging records were structurally checked against required fields/enums with zero structural errors; they remain `pending` + `research_only`. The earlier failure `48601911301` on SHA `671f3c72` was caused by a fixture whose row-level observations remained `preview`; fixture correction is in `a532e657`. Earlier full runs `48602905683` on `a532e657` and `48603000189` on `8a048ac` succeeded. The latest full run before the current source/test change is `49808952577` on exact source/test/workflow SHA `42053bf8cddaf85b18e96be8d2915c09a00f780c`; it passed all 15 workflow steps, including adapter v1.2 (12 tests), national economy transaction trace tests, browser smoke, gameplay/finance E2E and save migration/recovery. Later commits are documentation/report-only and were not rerun due workflow path filters; do not claim exact current-HEAD CI.
-
-## Major workstreams discovered in commit history
-- 60-item commodity catalogue, production-tier taxonomy, physical data, storage/spoilage, harvest and processing.
-- Official research intake: BPS, Kementan, Bapanas, Ditjen PKH, ESDM and company reports; source provenance, unit/form/stage separation and reconciliation.
-- Evidence crosswalk and research-to-game price translation; regional price corridors and market clearing.
-- National population (200m aggregate), administrative hierarchy/locality consumption, regional production/supply/demand and disaster shocks.
-- NPC representative agents, persistent orders, local order-book matching, player reservations, FIFO settlement and transaction-to-price flow.
-- Government reserves, imports, emergency override, logistics/freight/toll and regional distribution.
-- Player/company accounting, inventory/COGS/WIP, payroll, loans, cashflow, unit economics and coconut owner benchmark.
-- UI/onboarding/progression/staff/land/market/accounting views; monetization/competitor research; localization and release readiness.
-- Governance, handoff, status, source audit, link repair and commit-report trail.
-
-## CI and tests
-- Last successful full targeted workflow: run `50610423456` on exact source/test/workflow SHA `e3fbe8b68aeb78a1a2235563898da9d2614469e3`; conclusion `success`. This verifies adapter v1.3 nominal arithmetic integrity in addition to prior fiscal-ledger regressions.
-- All 18 reported workflow steps succeeded, including market/NPC/accounting, Library staging, inflation, government fiscal engine, 12-test adapter suite, four source/benchmark guards, standalone regressions, Playwright installation, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery.
-- The fiscal suite includes 15 tests after the JSON serialize/restore regression was added. The read-only fiscal adapter suite had 12 regression tests at the last verified SHA; the current branch has 15 after adding reserve quantity roll-forward, missing-closing-quantity, and stock-movement-integrity cases. These three additions are not yet CI-verified. The national economy suite adds four transaction-trace tests; compact tuple persistence resolved the localStorage quota failure observed on SHA `5a2eac2`.
-- Earlier full successful runs: `48602905683` on `a532e657841f1d3718fc91be79abe1734f897c42` and `48603000189` on `8a048ac74433aa44186f6cf18165af8fb90ebd88`.
-- The current implementation checkpoint `e3fbe8b68aeb78a1a2235563898da9d2614469e3` passed the full targeted workflow `50610423456`. Later governance/documentation commits are docs-only descendants and are not separately run; the exact tested source/test SHA remains explicitly recorded.
-- Exact-source test evidence must remain tied to its SHA. Never transfer a pass to a later code/test change without a new run. See AT-010.
-
-## Active priority
-1. AT-030/AT-031: use compact government operational trace and adapter v1.3 quantity residuals as diagnostics only; resolve opening cash approval, currency precision, supplier/import source lineage, physical reserve units and lot cost basis, and fiscal release/distribution postings before enabling a single fiscal source of truth. Adapter v1.3 has 16 tests; exact-SHA CI passed on `e3fbe8b68aeb78a1a2235563898da9d2614469e3` (run `50610423456`). Procurement/import nominal amount consistency is checked, but unit price remains a legacy game value without supplier/invoice provenance. Do not mark the legacy opening treasury as owner-approved.
-2. AT-029: build approved regional CPI/PPI baskets and a price-observation adapter; connect index history without overwriting the national economy commodity coverage index.
-3. AT-005/AT-014/AT-015: trace runtime call paths from source data to quote, order execution, stock movement, settlement and save/load.
-4. AT-002/AT-003/AT-004/AT-006: finish primary-source extraction and translate research into approved game parameters and Tier 1–4 economics; preserve NULL and owner approval gates.
-5. AT-001/AT-027/AT-035: audit all 223 pages of data game, 45 pages of harga komoditi and 17 pages of agriculture/livestock; stage source-row records and build the importer/compiler/approval pipeline.
-6. AT-028–AT-034 and AT-036/AT-038: complete price, inflation, government, fiscal, monetary, trade, macro, labor and economic-calendar engines in dependency order.
-7. AT-007/AT-016/AT-017/AT-018/AT-019/AT-020/AT-021/AT-022: close national/regional, NPC, reserve, logistics, accounting, unit economics, evidence and persistence gates.
-8. AT-010: run full workflow again on the next source/test change; current last-tested source/test SHA is green, latest docs-only HEAD is not separately run.
-9. AT-037 and AT-023–AT-025 remain deferred until economic gates pass; AT-009/AT-026 remain governance follow-ups.
-
-## Binding gates
-Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. D-009 requires owner approval before operational fallback/proxy/imputation/interpolation/estimate/synthetic values. Es-kelapa benchmark is immutable under D-001. `peta.html` and `js/map_engine.js` are out of active scope. Do not claim 60/60 complete economic models or runtime approval without code/test proof.
-
-## Reporting
-- TODO is the only progress register.
-- Each commit report is concise: full SHA/parent, scope, task delta, tests, exact-SHA CI, blocker and next task IDs.
-- If SHA is only known after commit creation, the next commit adds its report.
-- Every revision to a completed task adds a permanent revision log in TODO.
-
-
-## Physical-unit and lot-cost audit — 2026-12-20
-
-- Live branch HEAD before this documentation checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`. This source/test checkpoint is not CI-verified; no workflow run was returned for the exact SHA.
-- Commodity-unit audit: 60 catalogue IDs and 60 quantity contracts; 58 market-unit references; missing transaction-unit references are `stroberi` and `kapas`; 51 mass-unit notations normalize exactly to kg and seven are non-mass. These are reference/notation results only. Physical inventory conversion remains disabled for all 60.
-- National reserve remains a demand-index stock (`monthlyDemand × 0.25` opening seed); no physical unit, source-backed opening stock, or cost-lot lineage is available. Fiscal posting remains disabled.
-- Storage-lot audit found missing unit cost could fall back to zero when aggregate quantity/cost was unavailable. The source/test checkpoint adds a guard (`lot_unit_cost_unavailable`) and preserves null cost during legacy migration when no positive aggregate basis exists. Two tests added; exact-SHA CI passed on `1807447f555f83a49d01c39334f40b71d854d53e` (run `50611334272`).
-- Audit detail: `docs/04-economic-models/PHYSICAL_INVENTORY_UNIT_AND_LOT_COST_AUDIT.md`. TODO percentages unchanged: AT-006 15%, AT-030 40%, AT-031 32%.
-- The first API-created code commit `9b014707d070905cbb2e50c2d672b241c4dd768c` was mistakenly created without the existing base tree. The complete repository tree was restored in `1807447f555f83a49d01c39334f40b71d854d53e`; root/docs/js/tests/index files were rechecked. No force-push or history rewrite was performed. The incident and correction are recorded in commit reports.
-
-
-## Exact-SHA CI follow-up — 2026-12-20
-
-- GitHub Actions run `50611334272` completed successfully on exact complete-tree source/test SHA `1807447f555f83a49d01c39334f40b71d854d53e` (event: push; conclusion: success).
-- All 18 workflow steps succeeded: Node market/NPC/inventory accounting suites, Library staging, inflation, government fiscal ledger and adapter, commodity benchmark guards, standalone Node regressions, Playwright installation, browser smoke and E2E.
-- This run verifies the storage missing-cost guard and its two new regression cases. It does not apply to the earlier incomplete-tree SHA `9b014707d070905cbb2e50c2d672b241c4dd768c` or to later documentation-only descendants.
-- Latest full source/test CI checkpoint is now `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. Fiscal posting remains disabled.
-
-
-## Supplier procurement and import source-lineage audit — 2026-12-20
-
-- Repository data tree contains administrative_regions/ and library_staging/; no supplier invoice, purchase-order/contract, goods-receipt, PIB/import declaration, or source-document register was found in audited paths. This is a repository coverage finding only; it does not establish that external owner records do not exist.
-- Runtime trace uses legacy nominal game-price formulas for domestic procurement and imports. Expanded events set sourceRecordId=null; compact persisted tuples omit the source-document reference. No source evidence is currently linked to these transactions.
-- Official controls and matching requirements are recorded in GOVERNMENT_PROCUREMENT_IMPORT_SOURCE_LINEAGE_AUDIT.md using LKPP Perpres 46/2025 consolidated text, DJBC PMK 81/2026 supporting-document guidance, and DJBC customs-value guidance.
-- No supplier identity, invoice, PIB, FX rate, freight, customs charge or landed cost was invented. Runtime formulas, stock movement and fiscal posting remain unchanged. Exact code/test CI remains 1807447f555f83a49d01c39334f40b71d854d53e / run 50611334272; this documentation audit is not a new runtime CI claim.
-
-
-## BPS import HS8 crosswalk — first pass — 2026-12-20
-
-- Added `docs/02-research/official-statistics/BPS_IMPORT_HS8_COMMODITY_CROSSWALK.md`, indexing all 60 owner commodity rows against likely BTKI/HS chapters and recording HS8 candidates only where a directly retrieved official description supports them.
-- Eight rows have candidate HS8 sets; the remaining rows are chapter-only, multi-stage or specification-required. This is not an approved customs classification and does not yet provide commodity-level BPS import statistics.
-- BPS 2025 publication metadata and BPS SIRUSA variable definitions were verified. The BPS aggregate unit value remains distinct from supplier invoice cost; quantity, declared unit, net kg, CIF USD, origin and period must be retained separately.
-- No engine, runtime dataset, game price, owner coconut benchmark, supplier source record or fiscal posting changed. AT-033 remains 20%; AT-002/AT-003 unchanged.
-- Exact source links and the next extraction protocol are in the crosswalk. No runtime CI is claimed for this documentation-only research pass.
-
-
-## Documentation commit checkpoint — 2026-12-20
-
-- Current branch HEAD at this status update: `99e94114724e7f647c810434e7ddbf1b9e917ac5` (documentation-only; includes the 60-row BPS import HS8 crosswalk, TODO/README/handoff updates, and the report for its preceding crosswalk-creation commit).
-- Current task progress is unchanged: AT-033 20%; AT-030 40%; AT-031 32%. The BPS crosswalk has 60 owner rows, eight HS8 candidate rows, zero commodity-level BPS 2025 observations extracted, and zero customs-approved owner mappings.
-- Last source/test CI checkpoint remains `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; this does not test documentation changes. No runtime changes were made.
-
-
-## Reported documentation checkpoint — 2026-12-20
-
-- Reported documentation HEAD: `f030ab6396460571c8c6ed588e61e3043cde33f1` (parent `99e94114724e7f647c810434e7ddbf1b9e917ac5`); commit report: `docs/01-governance/commit-reports/2026-12-20-f030ab6.md`.
-- Crosswalk coverage: 60 owner rows; eight rows contain directly retrieved HS8 candidate sets (six candidate-only rows and two multi-stage rows with partial downstream candidates); zero BPS 2025 commodity-level observations extracted; zero customs-approved owner mappings.
-- AT-033 remains 20%. No runtime data or code changed. Last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / run `50611334272`; documentation commits are not covered by that run.
-
-
-## 2025 trade screening evidence — 2026-12-21
-
-- Added `KEMENDAG_BPS_DERIVED_IMPORT_SCREENING_2025.csv` and sections 9–10 of the BPS import crosswalk. Source is Kemendag Satu Data, whose page attributes the series to BPS processed by Pusdatin Kemendag.
-- Transcribed 28 relevant HS2 annual non-migas values plus 12 selected HS6 lines (including negative control wheat) for 2025. HS2 non-migas total on the source page: USD 208,627.4 million; values are USD million. HS6 is a selected/ranked display, not an exhaustive HS6 dataset and contains no quantity/weight.
-- Specific screening lines include HS6 270112 bituminous coal USD 2,627.1m; 260111 iron ore USD 1,278.7m; 260400 nickel ore USD 746.6m; 740311 copper cathodes USD 1,044.5m; 180100 cocoa beans USD 1,729.0m; and 390210 PP resin USD 913.6m.
-- No BPS HS8/month/origin/quantity/net-weight extraction yet; no unit values or game/supplier prices derived. AT-033 remains 20%; no runtime, fiscal, price, stock or es-kelapa data changed.
-
-
-## 2025 trade-screening provenance correction — 2026-12-21
-
-- Verified source dataset: 28 HS2 chapter values from the revised 2025 non-migas table and 12 selected HS6 values from the separate ranked HS6 table. CSV vintage fields now distinguish the two table scopes correctly.
-- Documentation/reporting commit `557c4e850f9a16017ca3b5797856a268af56e2da` finalized the first screening extract; it is documentation-only. The next commit adds its report and validates the CSV vintage labels.
-- No direct BPS HS8 observations, quantity/weight or unit prices are present. AT-033 remains 20%; last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / `50611334272`.
-
-
-## HS6 share-denominator QA — 2026-12-21
-
-- QA found that the HS6 table's displayed `Peran (%)` values cannot be reconciled to the page's stated 2025 non-migas total. Those percentages have been removed from the HS6 CSV rows and crosswalk table; the CSV field is now `source_reported_share_percent`, populated for HS2 only where the denominator is the published non-migas total and blank for HS6.
-- HS6 USD-million values remain as displayed. No numeric import value was altered; only unsupported share interpretation was removed. No task progress/runtime value changed.
+"source_dataset","hs_level","hs_code","source_description","reference_year","import_value_usd_million","source_reported_share_percent","owner_mapping_note","mapping_status","source_vintage"
+"HS2","01","Binatang hidup","2025","665.2","0.32","all live animals; includes more than owner species","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","02","Daging dan sisa daging yang dapat dimakan","2025","1073.4","0.51","all edible meat/offal; species and product forms mixed","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","03","Ikan dan krustasea, moluska serta invertebrata air lainnya","2025","480.3","0.23","all aquatic species and forms; not a specific owner fish","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","04","Produk susu","2025","1629.4","0.78","dairy and eggs; not a species-specific egg series","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","05","Produk hewani, tidak dirinci atau termasuk dalam pos lain","2025","114.4","0.05","other animal products","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","07","Sayuran dan akar serta bonggol tertentu yang dapat dimakan","2025","970.0","0.46","all vegetables and roots; not commodity-specific","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","08","Buah dan buah bertempurung yang dapat dimakan","2025","2029.1","0.97","all edible fruits/nuts; not commodity-specific","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","09","Kopi, teh, mate dan rempah-rempah","2025","391.1","0.19","multiple products; does not isolate coffee, tea or individual spices","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","10","Serealia","2025","3748.9","1.80","all cereals; wheat and rice must not be conflated","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","11","Produk industri penggilingan","2025","258.9","0.12","milling products; not a single grain or root commodity","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","12","Biji dan buah mengandung minyak","2025","1612.2","0.77","multiple oilseeds and oil fruits","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","13","Lak, getah, dan damar","2025","89.2","0.04","mixed natural gums/resins; not a specific plant commodity","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","15","Lemak dan minyak hewani, nabati atau mikroba serta produk disosiasinya","2025","305.4","0.15","processed oils/fats; not raw FFB/TBS","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","16","Olahan dari daging, ikan, krustasea, moluska atau invertebrata air lainnya","2025","92.6","0.04","processed products; not raw fish/meat","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","17","Gula dan kembang gula","2025","2365.7","1.13","includes many sugar/confectionery products; not raw sugarcane","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","18","Kakao dan olahan kakao","2025","2153.7","1.03","cocoa beans and processed cocoa products aggregated at chapter level","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","20","Olahan dari sayuran, buah, biji/kacang atau bagian lain dari tanaman","2025","330.9","0.16","processed products, not fresh produce","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","23","Residu dan sisa dari industri makanan","2025","3427.0","1.64","includes feed residues and other by-products; multiple commodity origins","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","25","Garam","2025","2679.2","1.28","source page label is Garam; HS25 is broader and includes sulphur, earths/stone and cement-related products","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","26","Bijih logam, terak dan abu","2025","2982.3","1.43","multiple ores; not a specific ore commodity","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","27","Bahan bakar mineral, minyak mineral dan produk sulingannya","2025","4034.6","1.93","mixed mineral fuels; do not proxy LNG/crude oil/coal separately","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","39","Plastik dan barang daripadanya","2025","10426.5","5.00","polymers and finished plastic articles mixed","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","40","Karet dan barang daripadanya","2025","2713.3","1.30","natural/synthetic rubber and articles mixed","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","71","Mutiara alam atau mutiara budidaya, batu mulia atau batu semi mulia, logam mulia dan barang daripadanya","2025","5161.2","2.47","gold is only one subset; includes other precious stones/metals/articles","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","72","Besi dan baja","2025","9527.3","4.57","iron/steel products, not iron ore","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","74","Tembaga dan barang daripadanya","2025","1896.3","0.91","multiple copper forms; ores are HS26","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","75","Nikel dan barang daripadanya","2025","104.5","0.05","nickel products; ore is HS26","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS2","76","Aluminium dan barang daripadanya","2025","2531.4","1.21","aluminium products; not bauxite ore","screening_only","Kemendag Satu Data; BPS-derived; 2025^r revised HS2 values, USD million"
+"HS6","710812","Metals; gold, non-monetary, unwrought (but not powder)","2025","4875.6","","owner row #53 Emas: unwrought non-monetary gold metal only; not ore/doré unless classification confirms","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","270112","Coal; bituminous, whether or not pulverised, but not agglomerated","2025","2627.1","","owner row #52 Batu Bara: bituminous non-agglomerated coal only; not all coal types","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","260111","Iron ores and concentrates; non-agglomerated","2025","1278.7","","owner row #51 Bijih Besi: non-agglomerated iron ore/concentrate only","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","260400","Nickel ores and concentrates","2025","746.6","","owner row #54 Nikel: upstream ore/concentrate line; validate current BTKI line before approval","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","120190","Soya beans; other than seed, whether or not broken","2025","1187.1","","owner row #13 Kedelai: non-seed soybeans only","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","230400","Oil-cake and other solid residues resulting from extraction of soya-bean oil","2025","2236.9","","related downstream soybean co-product/feed input; not raw soybean imports","selected_HS6_related","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","170114","Cane sugar, raw, in solid form","2025","1843.7","","related processed output of owner row #44 Tebu; not sugarcane stalk imports","selected_HS6_related","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","180100","Cocoa beans; whole or broken, raw or roasted","2025","1729.0","","owner row #39 Kakao: bean stage; confirm fermented/dried status and BTKI subline","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","740311","Copper; refined, unwrought, cathodes and sections of cathodes","2025","1044.5","","owner row #60 Tembaga: refined-metal downstream node; not ore or all copper products","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","390210","Propylene, other olefin polymers; polypropylene in primary forms","2025","913.6","","owner row #58 Plastik: PP resin only; not generic plastic raw material or finished articles","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","020230","Meat; of bovine animals, boneless cuts, frozen","2025","761.7","","owner row #27 Sapi Potong: frozen boneless beef output; not live cattle or all beef","selected_HS6","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"
+"HS6","100199","Cereals; wheat and meslin, other than durum wheat, other than seed","2025","3281.9","","negative control for owner row #3 Padi: wheat is not paddy/rice; do not map as owner commodity","negative_control","Kemendag Satu Data; BPS-derived; selected 2025 HS6 values, USD million"

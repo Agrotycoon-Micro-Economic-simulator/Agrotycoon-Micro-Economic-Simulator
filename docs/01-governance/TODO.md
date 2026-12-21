@@ -139,3 +139,5 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - Reporting correction — 2026-12-21: CSV source-vintage labels were separated by table: HS2 rows identify the revised `2025^r` non-migas series, while HS6 rows identify the selected 2025 ranked table. This is metadata correction only; no values changed.
 
 - 2026-12-21 — AT-002 evidence QA: HS6 `Peran (%)` denominator on the Kemendag page could not be reconciled to the published non-migas total. Removed HS6 share percentages from the extract; retained the HS6 value series and left share NULL. HS2 shares remain because they reconcile to the stated non-migas total. This is a provenance/interpretation correction, not new commodity coverage; AT-033 remains 20%.
+
+- CSV QA correction: HS6 rows retain their full owner-mapping notes; only the unverified share field is blank. The source-reported share field is retained for HS2 rows only.

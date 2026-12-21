@@ -236,3 +236,5 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Current task state unchanged: AT-033 20%, no BPS HS8/month/origin/quantity/net kg extract, no price/cost/runtime/fiscal promotion. See crosswalk Section 9 and the CSV.
 
 - HS6 share QA correction: the Kemendag page's displayed `Peran (%)` denominator is not reconciled to the published non-migas total. HS6 shares are therefore NULL/omitted in the CSV; only HS2 shares are retained where their denominator reconciles. No value totals were changed.
+
+- CSV row-integrity correction: rebuilt the 40-row extract to preserve all owner-mapping notes and source-vintage fields while withholding HS6 share values. HS2 values/shares and HS6 values are unchanged.
