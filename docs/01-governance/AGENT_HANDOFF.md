@@ -238,3 +238,11 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - HS6 share QA correction: the Kemendag page's displayed `Peran (%)` denominator is not reconciled to the published non-migas total. HS6 shares are therefore NULL/omitted in the CSV; only HS2 shares are retained where their denominator reconciles. No value totals were changed.
 
 - CSV row-integrity correction: rebuilt the 40-row extract to preserve all owner-mapping notes and source-vintage fields while withholding HS6 share values. HS2 values/shares and HS6 values are unchanged.
+
+
+## 2026-12-21 — BPS 2025 extraction-access gate
+
+- Verified BPS SIRUSA activity 77198 for the 2025 administrative compilation: HS8 under BTKI 2022, year/month, origin, unit, quantity, CIF USD, net kg, rupiah unit value and KPPBC are the declared variables.
+- Access is not fully open: the activity metadata marks a public digital product, but CIF variable metadata marks that variable not publicly accessible; microdata is unavailable. BPS EXIM portal offers explicit HS type/year/code/country/month filters. Official WebAPI requires an API key; do not commit or paste credentials.
+- Third-party documentation of the legacy `dataexim` API is treated as discovery only, not a verified current contract. No script or endpoint integration is approved yet.
+- Direct BPS HS8 data remains 0 observations; AT-033 20%. No engine, price, cost, fiscal or es-kelapa changes.

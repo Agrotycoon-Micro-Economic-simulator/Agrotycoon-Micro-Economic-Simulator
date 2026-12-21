@@ -257,3 +257,54 @@ The HS6 source table also displays a `Peran (%)` field, but the denominator cann
 3. Reconcile the HS8 annual aggregation against the BPS annual publication and the Kemendag HS2/HS6 values, allowing for scope and revision differences.
 4. Keep raw commodity, intermediate product, co-product and processed output in separate physical-flow nodes. Never sum them as if they were identical supply.
 5. AT-033 remains unchanged until commodity-level observations and external-trade model evidence have been extracted and validated.
+
+
+## 11. BPS 2025 activity metadata and extraction-access gate
+
+The 2025 BPS activity record is now the controlling metadata reference for the import extraction design:
+
+- BPS SIRUSA activity: **Kompilasi Produk Administrasi Ekspor dan Impor 2025**, activity ID **77198**, Directorate of Price Statistics:
+  https://sirusa.web.bps.go.id/sirusa/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
+- BPS identifies the activity as an administrative-data compilation sourced from customs export/import declarations (PEB/PIB), with national coverage and quarterly dissemination/collection design.
+- The 12 declared variables include transaction year/month, HS code, import origin, unit type, quantity per declared unit, CIF USD, net weight kg, unit value in rupiah, and customs office (KPPBC). HS code is described as 8 digits under BTKI 2022.
+- The BPS metadata defines import unit value as monthly CIF converted using the monthly mid-rate and divided by aggregate quantity, grouped by HS8, declared unit, origin and month. Preserve the original CIF USD, FX basis, declared quantity/unit, net kg and derived rupiah unit value separately.
+- The activity metadata marks a public digital output as available and microdata as unavailable. However, the separate metadata page for the CIF variable marks that variable as not publicly accessible. Therefore, do **not** assume all 12 raw variables or transaction-level aggregates can be downloaded publicly. Access must be verified field by field and at the actual output level.
+
+### 11.1 Public portal route
+
+BPS National Export-Import Data portal:
+- https://www.bps.go.id/en/exim
+- The visible query form provides Import/Export selection, aggregation, HS type, year, HS code, port, country/territory and month, plus a table-generation and download action.
+- For this project, the intended query is Import → full HS code/HS8 → year 2025 → validated candidate HS8 codes; retain all months and origin countries. Add port only as a separate dimension, not as a substitute for origin.
+- The portal currently publishes national HS2 monthly summary as a default view. That default view is not the requested HS8 result. A downloadable HS8 table must be generated from explicit filters and inspected before claiming extraction.
+
+### 11.2 API route and credential boundary
+
+- BPS WebAPI documentation: https://webapi.bps.go.id/documentation/
+- The official WebAPI documentation requires an API key for programmatic requests. Do not place a key in source files, commits, issue comments, or chat messages.
+- A legacy third-party API reference describes a `dataexim` endpoint with import/export, monthly/annual period, HS type, year, HS code, country and port fields. It is useful as a discovery clue only; its current endpoint contract, 2025 availability, returned dimensions and compatibility with activity 77198 have **not** been independently verified against the current official OpenAPI specification.
+- No API client or extraction script is approved until the current official endpoint schema and access level are verified. If API access is used, the key must be supplied through a protected secret (e.g. `BPS_API_KEY`) and never committed.
+
+### 11.3 Extraction acceptance checklist
+
+An extraction is accepted only if its downloaded/API payload contains and validates:
+1. HS8 code and source description with BTKI 2022 vintage;
+2. transaction year and month;
+3. import origin country;
+4. declared unit and quantity per unit;
+5. CIF USD;
+6. net weight kg;
+7. unit-value currency and FX method, if supplied;
+8. customs office when supplied;
+9. source retrieval timestamp, query filters, table/file identity and completeness status.
+
+If the public export omits declared quantity/unit or CIF, retain only the fields actually supplied and mark the missing variables NULL. Do not substitute HS2 totals, HS6 selected values, net weight alone, or a third-party API schema for missing BPS 2025 variables. No unit price is calculated unless the exact denominator/unit and source FX basis are present.
+
+### 11.4 Current extraction status
+
+- BPS 2025 activity metadata verified: **yes**.
+- 2025 public portal query for all approved HS8 codes executed: **no**.
+- Direct BPS 2025 HS8 observations stored: **0**.
+- Public access to the full raw CIF/quantity/unit variable set verified: **no**.
+- BPS API key or protected credential supplied: **no**.
+- AT-033 progress remains **20%**. The access and endpoint gate is a blocker, not a reason to fabricate values or promote secondary HS2/HS6 screening data.

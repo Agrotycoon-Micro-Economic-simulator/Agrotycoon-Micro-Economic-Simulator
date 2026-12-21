@@ -150,3 +150,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 - Screening CSV schema is now verified at 10 columns per row: 28 HS2 records and 12 selected HS6 records. HS2 rows carry level `2` and the revised 2025^r source vintage; HS6 rows carry level `6`, complete owner notes/status/vintage, and NULL source-reported share.
 - Full row validation found 0 malformed rows, 0 missing HS2 shares/notes/vintage labels, and 0 HS6 rows with a non-NULL share or missing metadata. No numeric values changed.
+
+
+## BPS 2025 extraction-access gate — 2026-12-21
+
+- Verified BPS SIRUSA activity ID 77198, *Kompilasi Produk Administrasi Ekspor dan Impor 2025*: 12 variables include year/month, HS8 (BTKI 2022), origin, unit, quantity, CIF USD, net kg, unit value (Rupiah) and KPPBC. The activity describes customs PEB/PIB administrative compilation and national scope.
+- Access caveat: activity metadata marks a public digital product available and microdata unavailable; the separate CIF variable metadata marks that variable not publicly accessible. Full raw field access is therefore not confirmed.
+- BPS public EXIM portal exposes filters for import/export, aggregation, HS type, year, HS code, port, country and month, but no filtered HS8 2025 query has been executed in this pass. Official WebAPI requires an API key; no credential supplied. Legacy third-party `dataexim` schema is discovery-only, not approved.
+- No BPS HS8 observations extracted. AT-033 remains 20%; no runtime, prices, supplier costs, fiscal posting or es-kelapa benchmark changed. See crosswalk Section 11.
