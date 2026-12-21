@@ -248,3 +248,6 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Direct BPS HS8 data remains 0 observations; AT-033 20%. No engine, price, cost, fiscal or es-kelapa changes.
 
 - Current BPS access gate and source references are in crosswalk Section 11. Latest research commit before report sync: `d1eab8d1876dc5f582c518b15cb9f9d156eabc49`; report: `docs/01-governance/commit-reports/2026-12-21-bps-access-gate.md`.
+
+
+- 2026-12-21 BTKI follow-up: verified live branch HEAD `2c573a29a22b8ed9765d527e7e5e592311bba7db` before edits. Crosswalk commit `385d6beea0b3fa3a12f77416eba895376a68a2fb` checks DJBC BTKI 2022 mineral/energy/polymer tariff lines and corrects PP 390210 HS6 to HS8 descendants 39021030/40/90. Candidate/partial mapping coverage is 15/60; not owner-approved. No BPS HS8 data or runtime/price/fiscal changes. AT-033 remains 20%. Read the latest commit report and crosswalk Section 12 before continuing.
