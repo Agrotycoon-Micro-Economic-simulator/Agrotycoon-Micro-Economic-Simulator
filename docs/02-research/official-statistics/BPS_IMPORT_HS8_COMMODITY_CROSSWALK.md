@@ -179,3 +179,81 @@ No game price or game import-cost parameter is approved by this file. Any later 
 4. Reconcile BPS annual book totals against monthly portal extracts before publishing any commodity totals.
 5. Keep unresolved mappings as NULL / `butuh_riset_lanjutan`; do not use chapter-level totals as if they were commodity-specific.
 6. Only after aggregate import evidence is stable, connect it to AT-033's external-trade research model; no supplier cost or fiscal posting until transaction documents exist.
+
+
+## 9. 2025 import-value screening layer — Kemendag Satu Data (BPS-derived)
+
+A second, separate screening layer was added after the first-pass HS8 crosswalk. The source is the Ministry of Trade's *Perkembangan Impor Non Migas (Komoditi)* page, whose source note states: Badan Pusat Statistik, processed by Pusdatin Kemendag. Values are displayed in **USD million**. The HS2 table marks 2025 as revised (`2025^r`); the page also displays selected HS6 lines. Source page:
+
+- https://satudata.kemendag.go.id/data-informasi/perdagangan-luar-negeri/impor-non-migas-komoditi
+- Table scope: HS2 annual non-oil-and-gas import value for 2021–2025; selected HS6 commodity lines for 2021–2025. The HS6 table is a selected/ranked display, not a complete HS6 census.
+- Machine-readable transcription: `KEMENDAG_BPS_DERIVED_IMPORT_SCREENING_2025.csv`.
+
+### 9.1 Chapter-level screening values
+
+The page reports 2025 non-oil-and-gas imports of **USD 208,627.4 million**. Selected chapter totals relevant to the 60-owner commodity domain are below. Values are USD million; share is the page's share of total non-oil-and-gas imports.
+
+| HS2 | Description as displayed | 2025 value (USD mn) | Share (%) | Coverage limitation |
+|---:|---|---:|---:|---|
+| 01 | Live animals | 665.2 | 0.32 | All species |
+| 02 | Edible meat/offal | 1,073.4 | 0.51 | All species and forms |
+| 03 | Fish/crustaceans/molluscs | 480.3 | 0.23 | All aquatic species/forms |
+| 04 | Dairy products | 1,629.4 | 0.78 | Dairy and eggs combined |
+| 07 | Vegetables and roots | 970.0 | 0.46 | Multiple vegetables |
+| 08 | Edible fruits/nuts | 2,029.1 | 0.97 | Multiple fruits |
+| 09 | Coffee, tea, mate and spices | 391.1 | 0.19 | Several owner commodities combined |
+| 10 | Cereals | 3,748.9 | 1.80 | Wheat is not paddy/rice |
+| 11 | Milling products | 258.9 | 0.12 | Multiple grain/root products |
+| 12 | Oilseeds/oil fruits | 1,612.2 | 0.77 | Multiple oilseeds |
+| 15 | Animal/vegetable/microbial fats and oils | 305.4 | 0.15 | Processed oils, not raw TBS |
+| 17 | Sugars and confectionery | 2,365.7 | 1.13 | Not equivalent to sugarcane stalk |
+| 18 | Cocoa and cocoa preparations | 2,153.7 | 1.03 | Beans and processed cocoa combined |
+| 20 | Prepared vegetables/fruits/nuts | 330.9 | 0.16 | Processed products |
+| 23 | Food-industry residues | 3,427.0 | 1.64 | Includes several feed/by-product streams |
+| 25 | Source label: Salt | 2,679.2 | 1.28 | HS25 is broader than salt; includes mineral/stone/cement headings |
+| 26 | Ores, slag and ash | 2,982.3 | 1.43 | Multiple ore types |
+| 27 | Mineral fuels/oils/distillation products | 4,034.6 | 1.93 | Coal, petroleum products and other fuels mixed |
+| 39 | Plastics and articles | 10,426.5 | 5.00 | Resin and finished articles mixed |
+| 40 | Rubber and articles | 2,713.3 | 1.30 | Multiple rubber forms |
+| 71 | Precious stones/metals and articles | 5,161.2 | 2.47 | Gold is only a subset |
+| 72 | Iron and steel | 9,527.3 | 4.57 | Not iron ore |
+| 74 | Copper and articles | 1,896.3 | 0.91 | Multiple copper forms |
+| 75 | Nickel and articles | 104.5 | 0.05 | Nickel products; ore is HS26 |
+| 76 | Aluminium and articles | 2,531.4 | 1.21 | Not bauxite ore |
+
+The complete screening extract also retains HS2 chapters 05, 13 and 16, and selected HS6 observations in the CSV. No HS2 aggregate is treated as a commodity-specific owner value. The table is useful for screening which trade families deserve deeper HS6/HS8 extraction, not for estimating an individual commodity's import volume or price.
+
+### 9.2 Selected HS6 observations and owner mapping
+
+| HS6 | Product line | 2025 value (USD mn) | Share (%) | Owner relation |
+|---:|---|---:|---:|---|
+| 710812 | Unwrought non-monetary gold | 4,875.6 | 7.16 | Emas; refined-metal node only, not ore |
+| 270112 | Bituminous coal, non-agglomerated | 2,627.1 | 3.86 | Batu Bara; one coal type |
+| 260111 | Iron ore/concentrate, non-agglomerated | 1,278.7 | 1.88 | Bijih Besi; upstream ore node |
+| 260400 | Nickel ores and concentrates | 746.6 | 1.10 | Nikel; upstream ore node |
+| 120190 | Soybeans other than seed | 1,187.1 | 1.74 | Kedelai; non-seed beans |
+| 230400 | Soybean oilcake/residues | 2,236.9 | 3.29 | Related downstream co-product/feed input, not raw soybeans |
+| 170114 | Raw cane sugar, solid | 1,843.7 | 2.71 | Related processed output of Tebu, not sugarcane stalk |
+| 180100 | Cocoa beans, whole/broken, raw/roasted | 1,729.0 | 2.54 | Kakao; bean stage |
+| 740311 | Refined copper cathodes | 1,044.5 | 1.53 | Tembaga; refined-metal downstream node |
+| 390210 | Polypropylene in primary forms | 913.6 | 1.34 | Plastik; PP resin only |
+| 020230 | Frozen boneless bovine meat | 761.7 | 1.12 | Sapi Potong; meat output, not live cattle |
+| 100199 | Non-durum wheat/meslin, not seed | 3,281.9 | 4.82 | Negative control: not Padi/rice |
+
+The HS6 table is a selected ranked list on the source page; absence of a commodity from this list does not mean zero imports. HS6 values are not HS8 data, and the source does not publish quantity/weight alongside these displayed value lines. Do not derive a unit price from them.
+
+### 9.3 Reconciliation boundaries
+
+- This is **Kemendag's BPS-derived secondary presentation**, not a direct BPS HS8 extract. The source attribution is explicitly recorded in the source note.
+- The HS2 2025 total is **non-migas only** and must not be compared as if it were the same scope as the BPS annual all-import total (which includes migas). Reconcile publication vintage, revision, commodity scope and period before any totals comparison.
+- The page marks the HS2 2025 series as revised. Preserve this vintage and retrieval date; do not silently overwrite earlier BPS totals.
+- HS2 chapter totals overlap multiple owner rows and product stages. HS6 selected lines are more specific but still not exhaustive and do not provide physical quantity/weight on this page.
+- The CSV is a screening dataset only. It does not authorize a supplier-cost estimate, CIF unit value, domestic price, game price, import cap, reserve valuation, or fiscal posting.
+
+## 10. Next extraction gate
+
+1. Use the selected HS6 lines to prioritize current BTKI/INSW HS8 validation for iron ore, nickel ore, coal, soybeans, cocoa beans, copper cathodes, PP resin, frozen beef and unwrought gold.
+2. Extract complete BPS HS8 observations by 2025 month/origin/unit/quantity/net kg/CIF; the selected HS6 page is only a screening reference.
+3. Reconcile the HS8 annual aggregation against the BPS annual publication and the Kemendag HS2/HS6 values, allowing for scope and revision differences.
+4. Keep raw commodity, intermediate product, co-product and processed output in separate physical-flow nodes. Never sum them as if they were identical supply.
+5. AT-033 remains unchanged until commodity-level observations and external-trade model evidence have been extracted and validated.

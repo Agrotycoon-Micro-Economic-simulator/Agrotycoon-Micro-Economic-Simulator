@@ -123,3 +123,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Reported documentation HEAD: `f030ab6396460571c8c6ed588e61e3043cde33f1` (parent `99e94114724e7f647c810434e7ddbf1b9e917ac5`); commit report: `docs/01-governance/commit-reports/2026-12-20-f030ab6.md`.
 - Crosswalk coverage: 60 owner rows; eight rows contain directly retrieved HS8 candidate sets (six candidate-only rows and two multi-stage rows with partial downstream candidates); zero BPS 2025 commodity-level observations extracted; zero customs-approved owner mappings.
 - AT-033 remains 20%. No runtime data or code changed. Last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / run `50611334272`; documentation commits are not covered by that run.
+
+
+## 2025 trade screening evidence — 2026-12-21
+
+- Added `KEMENDAG_BPS_DERIVED_IMPORT_SCREENING_2025.csv` and sections 9–10 of the BPS import crosswalk. Source is Kemendag Satu Data, whose page attributes the series to BPS processed by Pusdatin Kemendag.
+- Transcribed 28 relevant HS2 annual non-migas values plus 12 selected HS6 lines (including negative control wheat) for 2025. HS2 non-migas total on the source page: USD 208,627.4 million; values are USD million. HS6 is a selected/ranked display, not an exhaustive HS6 dataset and contains no quantity/weight.
+- Specific screening lines include HS6 270112 bituminous coal USD 2,627.1m; 260111 iron ore USD 1,278.7m; 260400 nickel ore USD 746.6m; 740311 copper cathodes USD 1,044.5m; 180100 cocoa beans USD 1,729.0m; and 390210 PP resin USD 913.6m.
+- No BPS HS8/month/origin/quantity/net-weight extraction yet; no unit values or game/supplier prices derived. AT-033 remains 20%; no runtime, fiscal, price, stock or es-kelapa data changed.

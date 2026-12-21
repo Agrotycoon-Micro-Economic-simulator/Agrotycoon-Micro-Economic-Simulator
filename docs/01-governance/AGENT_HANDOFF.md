@@ -219,3 +219,11 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Official document controls and matching chain are in GOVERNMENT_PROCUREMENT_IMPORT_SOURCE_LINEAGE_AUDIT.md. No actual document records or amounts were invented; no runtime, prices, stocks or fiscal posting changed.
 - Next: obtain actual owner-approved supplier/import records or source datasets. Only then define the source registry and backward-compatible transaction-trace migration. Separate invoice value, customs value and landed acquisition cost. Fiscal posting remains disabled.
 - Exact code/test CI checkpoint remains 1807447f555f83a49d01c39334f40b71d854d53e, run 50611334272; this audit is documentation/research-only.
+
+
+## 2026-12-21 — 2025 import trade-screening layer
+
+- Re-verified branch HEAD `1d192eab58f6f78ceaa106cd85bb3c6afe5f05cd`, recent commit list, AGENT_HANDOFF, STATUS, DECISIONS, TODO and the 60-row BPS HS8 crosswalk before continuing.
+- Added a secondary screening layer from Kemendag Satu Data, explicitly sourced on-page to BPS and processed by Pusdatin Kemendag. It contains 28 relevant HS2 2025 non-migas values and 12 selected HS6 lines. Values are USD million; selected HS6 table is not exhaustive and does not publish quantity/weight.
+- The extract helps prioritize detailed HS8 validation for coal, iron ore, nickel ore, soybean, cocoa, copper cathode, PP resin, frozen beef and unwrought gold. It is not a direct BPS HS8 dataset and not supplier-level transaction evidence.
+- AT-033 remains 20%; no game-price/price-band, supplier cost, CIF unit value, runtime stock, fiscal journal or es-kelapa benchmark changed. Next: validate current BTKI/INSW tariff lines and obtain BPS HS8 data with monthly/origin/unit/quantity/net kg/CIF dimensions.
