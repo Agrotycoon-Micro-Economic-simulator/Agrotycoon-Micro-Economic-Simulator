@@ -109,27 +109,27 @@ Status meanings:
 | 48 | Karet (Lateks) | 40; 40/40 for processed rubber | — | Owner node is natural latex. Separate latex from smoked sheets, technically specified natural rubber, crumb rubber and manufactured rubber. | SPECIFICATION_REQUIRED |
 | 49 | Cokelat Olahan | 18 | 18061000; 18062010; 18062090; 18063100; 18063200; 18069010; 18069030; 18069040; 18069090 | BTKI Chapter 18 separates sweetened cocoa powder and chocolate/other cocoa food preparations by form, filling, pack size and composition. Owner product needs recipe/composition and package-size specification before selecting a single code. | HS8_CANDIDATE |
 | 50 | Gula Aren (Cair) | 17; possibly 13 for sap/extract intermediates | — | Liquid palm sugar concentration/composition and preparation state are needed. Do not assume it is chemically or commercially equivalent to cane sugar or molasses. | SPECIFICATION_REQUIRED |
-| 51 | Bijih Besi | 26; 72 for downstream iron/steel | — | Separate iron ore/concentrate by agglomeration, grade and moisture from direct-reduced iron, pig iron and steel. Chapter 72 is not the ore series. | SPECIFICATION_REQUIRED |
-| 52 | Batu Bara | 27 | — | Need coal type, rank, calorific value, ash/sulfur, coking/non-coking and agglomerated status. Do not map coal-derived coke or briquettes into raw coal. | SPECIFICATION_REQUIRED |
-| 53 | Emas | 26 for ores/concentrates; 71 for bullion/refined gold | — | Owner label is ambiguous across ore, doré and refined bullion. Split upstream ore/concentrate from metal before HS8 extraction. | MULTI_STAGE_UNRESOLVED |
-| 54 | Nikel | 26 for ores/concentrates; 75 for nickel metal/intermediates | 75011000; 75012000; 75021000; 75022000 | BTKI Chapter 75 identifies nickel mattes, nickel oxide sinters/intermediates and unwrought nickel/alloys. These are not nickel ore; ore requires a separate Chapter 26 mapping. | MULTI_STAGE_UNRESOLVED |
-| 55 | Bauksit | 26; 28 for alumina/chemical intermediates; 76 for aluminium | — | Owner row is bauxite ore. Separate bauxite ore from alumina and aluminium metal; grade, moisture and alumina/silica ratio are essential. | SPECIFICATION_REQUIRED |
-| 56 | Gas Alam Cair (LNG) | 27 | — | Confirm liquefied natural gas vs other gaseous hydrocarbons; do not mix LNG with pipeline natural gas or LPG. | SPECIFICATION_REQUIRED |
-| 57 | Minyak Mentah | 27 | — | Separate crude petroleum from condensate, refined petroleum products and bituminous materials. Confirm API/sulfur and tariff description. | SPECIFICATION_REQUIRED |
-| 58 | Plastik (Bahan Baku) | 39 | — | “Plastic raw material” is not one HS item. Split polymer resin by chemistry and primary form (PE, PP, PVC, PET, PS, etc.); exclude finished plastic articles. | SPECIFICATION_REQUIRED |
+| 51 | Bijih Besi | 26; 72 for downstream iron/steel | 26011110; 26011190; 26011210; 26011290 | BTKI Chapter 26: non-agglomerated ore is split into hematite (26011110) and other (26011190); agglomerated ore is split the same way (26011210/26011290). The selected BPS-derived HS6 line 260111 covers only non-agglomerated ore. Require agglomeration and mineral-grade evidence; do not mix direct-reduced iron, pig iron or steel. | SPECIFICATION_REQUIRED |
+| 52 | Batu Bara | 27 | 27011100; 27011210; 27011290; 27011900; 27012000 | BTKI Chapter 27 separates anthracite (27011100), bituminous coal (coking 27011210; other 27011290), other coal (27011900) and coal briquettes (27012000). The selected HS6 screening line 270112 is only bituminous coal, not all coal. Require rank, coking status and agglomeration; keep coke/lignite separate. | SPECIFICATION_REQUIRED |
+| 53 | Emas | 26 for ores/concentrates; 71 for bullion/refined gold | 26169000 (precious-metal ore, residual heading); 71081210; 71081290 | BTKI Chapter 26 places non-silver precious-metal ores in 26169000, a residual class that is not gold-exclusive. Chapter 71 separates unwrought gold into lumps/ingots/cast bars (71081210) and other unwrought forms (71081290). The selected HS6 710812 line is bullion-stage only. Split ore, doré and refined bullion; owner product specification remains mandatory. | MULTI_STAGE_UNRESOLVED |
+| 54 | Nikel | 26 for ores/concentrates; 75 for nickel metal/intermediates | 26040000 (ore); 75011000; 75012000; 75021000; 75022000 | BTKI Chapter 26 identifies nickel ores/concentrates at 26040000. Chapter 75 separately identifies nickel mattes (75011000), nickel oxide sinters/other intermediates (75012000), unwrought non-alloy nickel (75021000) and nickel alloys (75022000). These are distinct physical stages and must not be combined as one supply series. | MULTI_STAGE_UNRESOLVED |
+| 55 | Bauksit | 26; 28 for alumina/chemical intermediates; 76 for aluminium | 26060000 (aluminium ores/concentrates) | BTKI Chapter 26 identifies aluminium ores/concentrates at 26060000; this tariff description is broader than bauxite alone. Owner node is bauxite ore, so mineralogical identity, grade, moisture and alumina/silica ratio must be checked. Keep alumina and aluminium metal in separate downstream nodes. | SPECIFICATION_REQUIRED |
+| 56 | Gas Alam Cair (LNG) | 27 | 27111100 (natural gas, liquefied subheading) | BTKI Chapter 27 places natural gas in the 2711.11 line under petroleum gases and other gaseous hydrocarbons. Confirm the physical state and declaration description are liquefied natural gas; do not mix with pipeline natural gas or LPG. | SPECIFICATION_REQUIRED |
+| 57 | Minyak Mentah | 27 | 27090010 (crude petroleum oils); 27090020 (condensates) | BTKI Chapter 27 separates crude petroleum oils (27090010) from condensates (27090020). Owner row must exclude condensate, refined petroleum products and bituminous materials unless separately modelled; record API gravity and sulfur as product specifications. | SPECIFICATION_REQUIRED |
+| 58 | Plastik (Bahan Baku) | 39 | Partial: 39021030; 39021040; 39021090 (polypropylene only) | BTKI Chapter 39 splits polypropylene in primary forms into dispersion (39021030), granules/pellets/beads/flakes/chips (39021040) and other forms (39021090). The selected HS6 390210 import line is therefore a family, not a single BTKI 8-digit tariff line. This does not classify PE, PVC, PET, PS or other polymers; split each polymer chemistry and primary form before owner mapping. | SPECIFICATION_REQUIRED |
 | 59 | Semen | 25 | 25231010; 25231090; 25232100; 25232910; 25232990; 25233000; 25239000 | BTKI Chapter 25 distinguishes clinker, white/other Portland cement, aluminous cement and other hydraulic cement. Product specification is needed to choose the matching line. | HS8_CANDIDATE |
-| 60 | Tembaga | 26 for ores/concentrates; 74 for copper metal | 74010010; 74010020; 74020010; 74020090; 74031100; 74031200; 74031300; 74031900 | BTKI Chapter 74 identifies copper mattes/cement copper, unrefined copper/anodes and refined unwrought copper/cathodes. These are separate downstream forms; copper ore/concentrate is a Chapter 26 node. | MULTI_STAGE_UNRESOLVED |
+| 60 | Tembaga | 26 for ores/concentrates; 74 for copper metal | 26030000 (ore/concentrates); 74010010; 74010020; 74020010; 74020090; 74031100; 74031200; 74031300; 74031900 | BTKI Chapter 26 identifies copper ores/concentrates at 26030000. Chapter 74 separately identifies copper mattes/cement copper, blister/unrefined copper/anodes and refined unwrought copper/cathodes. Keep ore, matte, anode and cathode as separate physical stages. | MULTI_STAGE_UNRESOLVED |
 
 ## 4. Coverage snapshot — first pass
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved HS8 candidate set: **8/60** (#6, #8, #21, #39, #49, #54, #59, #60).
+- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **15/60** (#6, #8, #21, #39, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
 - Rows with chapter-level candidates only or a multi-stage chapter map: remaining **52/60**.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-The eight candidate rows are not validated one-code-per-commodity matches. Rows #54 and #60 are explicitly multi-stage; their listed Chapter 75/74 codes do not cover the upstream ore nodes.
+The 15 candidate rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
@@ -308,3 +308,42 @@ If the public export omits declared quantity/unit or CIF, retain only the fields
 - Public access to the full raw CIF/quantity/unit variable set verified: **no**.
 - BPS API key or protected credential supplied: **no**.
 - AT-033 progress remains **20%**. The access and endpoint gate is a blocker, not a reason to fabricate values or promote secondary HS2/HS6 screening data.
+
+
+## 12. Direct BTKI 2022 tariff-line verification — 2026-12-21
+
+This pass checked the official DJBC BTKI 2022 chapter files linked from the DJBC BTKI index. It expands the candidate set for the mineral/energy and polymer rows and corrects a false assumption that HS6 polypropylene 390210 is one complete HS8 line.
+
+### 12.1 Verified tariff-line descriptions
+
+| Owner row | BTKI 2022 code(s) | Official description boundary | Mapping decision |
+|---:|---|---|---|
+| 51 Bijih Besi | 26011110 / 26011190; 26011210 / 26011290 | Non-agglomerated and agglomerated iron ores/concentrates, each split into hematite and other | Candidate set only; grade and agglomeration must be known. HS6 260111 is only non-agglomerated ore. |
+| 52 Batu Bara | 27011100; 27011210 / 27011290; 27011900; 27012000 | Anthracite; bituminous coking/other coal; other coal; coal briquettes | Candidate set only; coal rank, coking status and physical form must be known. HS6 270112 covers bituminous coal only. |
+| 53 Emas | 26169000; 71081210 / 71081290 | Residual non-silver precious-metal ores; unwrought gold in lumps/ingots/cast bars vs other unwrought forms | Multi-stage candidate only. 26169000 is not gold-exclusive; HS6 710812 is bullion-stage only. |
+| 54 Nikel | 26040000; 75011000; 75012000; 75021000; 75022000 | Nickel ore/concentrates; nickel matte; oxide sinter/other intermediates; unwrought non-alloy/alloy nickel | Distinct stages; never combine as a single physical commodity observation. |
+| 55 Bauksit | 26060000 | Aluminium ores and concentrates | Broader than bauxite alone; require mineralogical confirmation. |
+| 56 Gas Alam Cair (LNG) | 27111100 | Natural gas in the liquefied-gas tariff subheading | Verify the declaration is LNG; exclude pipeline gas and LPG. |
+| 57 Minyak Mentah | 27090010; 27090020 | Crude petroleum oils vs condensates | Keep condensate separate from crude oil. |
+| 58 Plastik (Bahan Baku) | 39021030; 39021040; 39021090 | Polypropylene dispersion; granules/pellets/beads/flakes/chips; other primary forms | Partial PP-only mapping; not a mapping for all plastic resins. |
+| 60 Tembaga | 26030000; 74010010 / 74010020; 74020010 / 74020090; 74031100 / 74031200 / 74031300 / 74031900 | Copper ores/concentrates; matte/cement copper; blister/unrefined copper/anodes; refined unwrought copper/cathodes and related forms | Distinct stages; do not aggregate as one physical commodity. |
+
+### 12.2 Official chapter references used
+
+- DJBC BTKI 2022 index and legal/vintage overview: https://www.beacukai.go.id/btki-dan-tarif
+- Chapter 18 (cocoa beans and cocoa preparations): https://repository.beacukai.go.id/download/2022/03/8d7f8ea7c4bf75b2f414dc852c040263-chapter-18.pdf
+- Chapter 25 (cement and mineral products): https://repository.beacukai.go.id/download/2022/03/69abce74ef82333f866e8e571612a9a4-chapter-25.pdf
+- Chapter 26 (ores, slag and ash): https://repository.beacukai.go.id/download/2022/03/d658a04397029b16695b3e224c19e6ac-chapter-26.pdf
+- Chapter 27 (coal, crude petroleum and natural gas): https://repository.beacukai.go.id/download/2022/03/7a6705be33e256967f1ac1e42195500f-chapter-27.pdf
+- Chapter 39 (plastics and articles): https://repository.beacukai.go.id/download/2022/03/fe0d53bc4778251a1a3d590151a51eed-chapter-39.pdf
+- Chapter 71 (precious metals and gold): https://repository.beacukai.go.id/download/2022/03/390ad1738903f52e5e803f606449e957-chapter-71.pdf
+- Chapter 74 (copper and articles): https://repository.beacukai.go.id/download/2022/03/7c000e46067caeddd4ab8b24f6af96b3-chapter-74.pdf
+- Chapter 75 (nickel and articles): https://repository.beacukai.go.id/download/2022/03/f909310e2fea220aa6468cb6f5fef1da-chapter-75.pdf
+
+### 12.3 Interpretation and remaining gates
+
+- These files establish tariff descriptions, not the owner commodity's actual grade, composition, product form or customs declaration. A tariff-line candidate is not a customs ruling.
+- The HS6 screening rows for iron ore (260111), bituminous coal (270112), nickel ore (260400), gold (710812), copper cathodes (740311) and polypropylene (390210) must be expanded to their valid BTKI 8-digit descendants before BPS HS8 extraction. Do not copy HS6 amounts into every child code.
+- The selected HS6 import values remain aggregate screening evidence only. They cannot be split among HS8 children without a source HS8 table.
+- No BPS 2025 HS8 records were extracted in this verification pass. No supplier cost, CIF unit value, domestic price, game price, price bound, runtime data or fiscal value was created.
+- Rows #1–#50 and the remaining owner catalogue still require specification and tariff-line work; this is a targeted mineral/energy/polymer verification pass, not a completed 60-row classification.
