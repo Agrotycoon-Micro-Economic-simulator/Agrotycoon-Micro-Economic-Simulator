@@ -6,7 +6,7 @@ updated_at: 2026-12-21
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-21-c86d3f7.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-21-bps-access-gate.md
 ---
 
 # STATUS — current work snapshot
@@ -158,3 +158,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Access caveat: activity metadata marks a public digital product available and microdata unavailable; the separate CIF variable metadata marks that variable not publicly accessible. Full raw field access is therefore not confirmed.
 - BPS public EXIM portal exposes filters for import/export, aggregation, HS type, year, HS code, port, country and month, but no filtered HS8 2025 query has been executed in this pass. Official WebAPI requires an API key; no credential supplied. Legacy third-party `dataexim` schema is discovery-only, not approved.
 - No BPS HS8 observations extracted. AT-033 remains 20%; no runtime, prices, supplier costs, fiscal posting or es-kelapa benchmark changed. See crosswalk Section 11.
+
+
+## Current BPS access-gate checkpoint — 2026-12-21
+
+- Current branch HEAD before this report-sync commit: `d1eab8d1876dc5f582c518b15cb9f9d156eabc49` (documentation/research only).
+- Latest commit report: `docs/01-governance/commit-reports/2026-12-21-bps-access-gate.md`.
+- Crosswalk now includes 60 owner commodity rows, 28 HS2 screening rows and 12 selected HS6 screening rows, plus BPS 2025 activity 77198 metadata/access rules. Direct BPS HS8 observations remain 0; AT-033 remains 20%.
+- Latest source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; documentation commits are not separately tested.

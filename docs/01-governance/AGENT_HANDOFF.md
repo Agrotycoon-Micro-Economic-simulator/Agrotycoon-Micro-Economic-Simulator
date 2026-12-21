@@ -246,3 +246,5 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Access is not fully open: the activity metadata marks a public digital product, but CIF variable metadata marks that variable not publicly accessible; microdata is unavailable. BPS EXIM portal offers explicit HS type/year/code/country/month filters. Official WebAPI requires an API key; do not commit or paste credentials.
 - Third-party documentation of the legacy `dataexim` API is treated as discovery only, not a verified current contract. No script or endpoint integration is approved yet.
 - Direct BPS HS8 data remains 0 observations; AT-033 20%. No engine, price, cost, fiscal or es-kelapa changes.
+
+- Current BPS access gate and source references are in crosswalk Section 11. Latest research commit before report sync: `d1eab8d1876dc5f582c518b15cb9f9d156eabc49`; report: `docs/01-governance/commit-reports/2026-12-21-bps-access-gate.md`.

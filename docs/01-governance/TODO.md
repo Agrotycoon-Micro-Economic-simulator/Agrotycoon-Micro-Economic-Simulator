@@ -143,3 +143,5 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - CSV QA correction: HS6 rows retain their full owner-mapping notes; only the unverified share field is blank. The source-reported share field is retained for HS2 rows only.
 
 - 2026-12-21 — AT-002/AT-033: verified BPS 2025 administrative compilation metadata (activity 77198) and the 12-field data model. Public digital output is marked available, but the CIF variable metadata says not publicly accessible; raw field access is unresolved. BPS EXIM portal filters include HS type/year/code/origin/month; official WebAPI requires a key. No query/extraction executed, no API key supplied, no BPS HS8 records stored. AT-033 remains 20%.
+
+- BPS 2025 access-gate commit trail: `d1eab8d1876dc5f582c518b15cb9f9d156eabc49` adds activity 77198 metadata and portal/API access controls; the follow-up report-sync commit adds the exact report and updates STATUS. No data extraction or runtime integration occurred.
