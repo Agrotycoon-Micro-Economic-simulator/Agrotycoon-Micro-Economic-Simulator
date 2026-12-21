@@ -1,6 +1,6 @@
 # Commit report — Kemendag/BPS-derived 2025 screening layer
 
-- Commit SHA: pending until Git object is created; report is added in the follow-up documentation commit.
+- Commit SHA: `9a457e7f0a6cac42a9a1d806496ab36f4a4b4f4a`.
 - Parent: `1d192eab58f6f78ceaa106cd85bb3c6afe5f05cd`.
 - Scope: transcribed the Kemendag Satu Data 2025 non-migas HS2 values and selected HS6 values into `KEMENDAG_BPS_DERIVED_IMPORT_SCREENING_2025.csv`; appended scope-aware interpretation and next gates to the 60-row import crosswalk; synchronized README, TODO, STATUS, AGENT_HANDOFF and monthly handoff.
 - Evidence: source page attributes values to BPS, processed by Pusdatin Kemendag. 28 relevant HS2 rows and 12 selected HS6 lines are recorded in the CSV. Values are USD million; HS2 is non-migas and HS6 is a selected/ranked display, not exhaustive.
