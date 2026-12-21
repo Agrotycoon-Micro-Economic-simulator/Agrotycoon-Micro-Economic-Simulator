@@ -6,7 +6,7 @@ updated_at: 2026-12-21
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-21-kemendag-screening.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-21-557c4e8.md
 ---
 
 # STATUS — current work snapshot
@@ -131,3 +131,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Transcribed 28 relevant HS2 annual non-migas values plus 12 selected HS6 lines (including negative control wheat) for 2025. HS2 non-migas total on the source page: USD 208,627.4 million; values are USD million. HS6 is a selected/ranked display, not an exhaustive HS6 dataset and contains no quantity/weight.
 - Specific screening lines include HS6 270112 bituminous coal USD 2,627.1m; 260111 iron ore USD 1,278.7m; 260400 nickel ore USD 746.6m; 740311 copper cathodes USD 1,044.5m; 180100 cocoa beans USD 1,729.0m; and 390210 PP resin USD 913.6m.
 - No BPS HS8/month/origin/quantity/net-weight extraction yet; no unit values or game/supplier prices derived. AT-033 remains 20%; no runtime, fiscal, price, stock or es-kelapa data changed.
+
+
+## 2025 trade-screening provenance correction — 2026-12-21
+
+- Verified source dataset: 28 HS2 chapter values from the revised 2025 non-migas table and 12 selected HS6 values from the separate ranked HS6 table. CSV vintage fields now distinguish the two table scopes correctly.
+- Documentation/reporting commit `557c4e850f9a16017ca3b5797856a268af56e2da` finalized the first screening extract; it is documentation-only. The next commit adds its report and validates the CSV vintage labels.
+- No direct BPS HS8 observations, quantity/weight or unit prices are present. AT-033 remains 20%; last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e` / `50611334272`.

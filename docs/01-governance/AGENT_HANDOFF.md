@@ -227,3 +227,10 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Added a secondary screening layer from Kemendag Satu Data, explicitly sourced on-page to BPS and processed by Pusdatin Kemendag. It contains 28 relevant HS2 2025 non-migas values and 12 selected HS6 lines. Values are USD million; selected HS6 table is not exhaustive and does not publish quantity/weight.
 - The extract helps prioritize detailed HS8 validation for coal, iron ore, nickel ore, soybean, cocoa, copper cathode, PP resin, frozen beef and unwrought gold. It is not a direct BPS HS8 dataset and not supplier-level transaction evidence.
 - AT-033 remains 20%; no game-price/price-band, supplier cost, CIF unit value, runtime stock, fiscal journal or es-kelapa benchmark changed. Next: validate current BTKI/INSW tariff lines and obtain BPS HS8 data with monthly/origin/unit/quantity/net kg/CIF dimensions.
+
+
+## 2026-12-21 — trade screening report handoff
+
+- Current source branch work adds a 2025 Kemendag/BPS-derived import screening CSV: 28 revised HS2 non-migas chapter totals and 12 selected HS6 ranked lines. The CSV distinguishes HS2 revised-series vintage from selected HS6 table vintage.
+- The selected HS6 rows are limited product forms; examples include bituminous coal, iron ore, nickel ore, raw soybeans, soybean oilcake, raw cane sugar, cocoa beans, copper cathodes, PP resin, frozen boneless beef and unwrought gold. They are screening observations, not complete commodity trade series.
+- Current task state unchanged: AT-033 20%, no BPS HS8/month/origin/quantity/net kg extract, no price/cost/runtime/fiscal promotion. See crosswalk Section 9 and the CSV.
