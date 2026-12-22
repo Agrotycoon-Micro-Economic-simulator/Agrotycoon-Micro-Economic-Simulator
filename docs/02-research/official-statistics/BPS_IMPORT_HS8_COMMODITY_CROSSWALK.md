@@ -124,7 +124,7 @@ Status meanings:
 
 - Owner rows indexed: **60/60**.
 - Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **15/60** (#6, #8, #21, #39, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
-- Rows with chapter-level candidates only or a multi-stage chapter map: remaining **52/60**.
+- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **45/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
@@ -347,3 +347,43 @@ This pass checked the official DJBC BTKI 2022 chapter files linked from the DJBC
 - The selected HS6 import values remain aggregate screening evidence only. They cannot be split among HS8 children without a source HS8 table.
 - No BPS 2025 HS8 records were extracted in this verification pass. No supplier cost, CIF unit value, domestic price, game price, price bound, runtime data or fiscal value was created.
 - Rows #1–#50 and the remaining owner catalogue still require specification and tariff-line work; this is a targeted mineral/energy/polymer verification pass, not a completed 60-row classification.
+
+
+## 13. Coverage arithmetic and branch-state verification — 2026-12-23
+
+### 13.1 Coverage arithmetic correction
+
+The Section 4 first-pass coverage line previously stated that 52/60 rows remained after reporting 15/60 candidate/partial rows. That was an arithmetic inconsistency. The correct complement is:
+
+- Owner catalogue rows: 60.
+- Rows with directly checked HS8 candidate or partial stage set: 15.
+- Rows without such a candidate/partial set: **45**.
+- Owner-approved customs mappings: 0.
+- Direct BPS 2025 HS8 observations: 0.
+
+The corrected 45/60 complement does not mean all 45 are merely chapter-only; some still require product-stage separation or owner specification. The row-level table remains authoritative.
+
+### 13.2 Current official BTKI source index
+
+The current DJBC BTKI page links the official BTKI 2022 chapter files. The following chapter files were opened as official classification references for the next pass; no additional HS8 owner mapping is claimed from a file unless its tariff-line text is explicitly transcribed and checked:
+
+- Chapter 7 — edible vegetables and certain roots/tubers: https://repository.beacukai.go.id/download/2022/03/2a3a7583178b15d5830bf605d4955a43-chapter-7-(converted).pdf
+- Chapter 8 — edible fruit and nuts: https://repository.beacukai.go.id/download/2022/03/50b27c9d70bb6199637193f22bd480dc-chapter-8-(converted).pdf
+- Chapter 9 — coffee, tea and spices: https://repository.beacukai.go.id/download/2022/03/e9e7bdb771c932d68ac3c2aaa665b8a7-chapter-9-(converted).pdf
+- Chapter 10 — cereals: https://repository.beacukai.go.id/download/2022/03/550b2e47a2e3e77e6aa4ee643d723a30-chapter-10-(converted).pdf
+- Chapter 11 — milling products, starches and gluten: https://repository.beacukai.go.id/download/2022/03/6e0e3730d4753db460e9553536ca2597-chapter-11-(converted).pdf
+- Chapter 12 — oil seeds and oleaginous fruits: https://repository.beacukai.go.id/download/2022/03/92d403524ee502a33a6fcb49f9df6491-chapter-12-(converted).pdf
+- Chapter 15 — animal/vegetable/microbial fats and oils: https://repository.beacukai.go.id/download/2022/03/f4a8bb00cddbcdb9635466f4c0be05d7-chapter-15-(converted).pdf
+
+The current DJBC BTKI index states BTKI 2022 is the classification system effective from 1 April 2022 and points to PMK 26/PMK.010/2022 and later amendments. For the 2025 BPS extraction, retain the BTKI 2022 classification vintage; do not silently replace it with a later tariff-rate schedule. Any post-2022 nomenclature amendment must be checked against the applicable legal text and the HS vintage actually used by BPS.
+
+### 13.3 Branch verification
+
+- Active branch: `feat/production-tier-taxonomy`.
+- Branch HEAD before this documentation correction: `8a9f71673f0ed913207e422822dc79c16c9b7f89`.
+- The branch compared identical to that SHA; no unseen commits were present on the active branch at verification time.
+- The repository-wide recent-commit search also returned changes outside this feature-branch tip, including transient deletion/restoration commits for NPC-order files. Those were not treated as active-branch changes and were not modified in this pass.
+
+### 13.4 Work boundary
+
+No HS8 code was added by arithmetic correction. No BPS observation, unit value, import quantity, supplier cost, domestic/game price, price bound, inventory value, fiscal posting, runtime code or es-kelapa benchmark was changed. AT-033 remains 20%.
