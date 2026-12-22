@@ -69,20 +69,20 @@ Status meanings:
 | 8 | Tomat | 07; 20 for prepared products | 07020000 | Bapanas NBM HS2022 guide identifies fresh or chilled tomatoes. Processed tomato/paste/powder codes must remain separate from fresh tomatoes. | HS8_CANDIDATE |
 | 9 | Ketela Rambat | 07; 11/20 for flour/prepared forms | — | Separate fresh tubers, dried slices, starch/flour and prepared foods. | SPECIFICATION_REQUIRED |
 | 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | — | Separate fresh cassava, dried cassava, starch, flour and processed food. | SPECIFICATION_REQUIRED |
-| 11 | Pisang | 08; 20 for prepared forms | — | Fresh vs dried/processed; cultivar may not be distinguished in tariff lines. | SPECIFICATION_REQUIRED |
-| 12 | Mangga | 08; 20 for prepared forms | — | Fresh/dried/frozen/prepared forms; verify tariff-line split and whether mango is separately coded from guava/mangosteen at the relevant level. | SPECIFICATION_REQUIRED |
-| 13 | Kedelai | 12; 23 for oilcake/feed; 11 for flour | — | Separate seed for sowing, other soybeans, crushed meal, flour and prepared products. | SPECIFICATION_REQUIRED |
-| 14 | Pepaya | 08; 20 for prepared forms | — | Fresh vs dried/frozen/prepared forms. | SPECIFICATION_REQUIRED |
-| 15 | Kacang Tanah | 12; 20 for prepared forms | — | Separate seed for sowing, in-shell, shelled, roasted and processed. | SPECIFICATION_REQUIRED |
+| 11 | Pisang | 08; 20 for prepared forms | Partial family: 08031010; 08031020; 08039010; 08039020; 08039030; 08039090 | BTKI Chapter 8 distinguishes plantains (fresh/dried) and other bananas, including Lady's finger, Cavendish, chestnut banana and other. Owner row is generic; choose code only after product/cultivar and fresh/dried form are stated. Do not combine tariff lines by default. | SPECIFICATION_REQUIRED |
+| 12 | Mangga | 08; 20 for prepared forms | 08045021 (fresh mango); 08045022 (dried mango) | BTKI Chapter 8 lists guavas, mangoes and mangosteens in the 0804.50 family; fresh and dried mango are separately identified. Owner node requires fresh/dried form; do not include guava or mangosteen. | SPECIFICATION_REQUIRED |
+| 13 | Kedelai | 12; 23 for oilcake/feed; 11 for flour | 12011000 (seed); 12019000 (other soybeans) | BTKI Chapter 12 separates soybean seed from other soybeans. The selected BPS-derived HS6 120190 line maps to the 12019000 tariff family, but the displayed value remains value-only screening evidence without quantity/weight. Keep soybean meal/oilcake and flour as separate downstream nodes. | SPECIFICATION_REQUIRED |
+| 14 | Pepaya | 08; 20 for prepared forms | 08072000 (fresh papayas) | BTKI Chapter 8 lists fresh melons and papayas under 0807.20. Keep dried, frozen and prepared papaya outside this fresh-fruit line. | HS8_CANDIDATE |
+| 15 | Kacang Tanah | 12; 20 for prepared forms | 12023000 (seed); 12024100 (in shell); 12024200 (shelled) | BTKI Chapter 12 separates groundnut seed from other groundnuts, then distinguishes in-shell and shelled forms. Roasted/cooked or prepared peanuts require separate classification. | SPECIFICATION_REQUIRED |
 | 16 | Kubis/Kol | 07; 20 for prepared forms | — | Need fresh/chilled vs dried/preserved; confirm cabbage subgroup in current BTKI. | SPECIFICATION_REQUIRED |
 | 17 | Wortel | 07; 20 for prepared forms | — | Separate fresh/chilled, dried, frozen and prepared forms. | SPECIFICATION_REQUIRED |
 | 18 | Buncis | 07 if fresh; 07/12 if dried legume | — | Owner means green bean vegetable; do not map to dried beans solely from the English word “bean”. Confirm fresh pod/shelled/dried form. | SPECIFICATION_REQUIRED |
 | 19 | Timun | 07; 20 for prepared forms | — | Fresh/chilled vs pickled/preserved; verify tariff line. | SPECIFICATION_REQUIRED |
-| 20 | Jambu Biji | 08; 20 for prepared forms | — | Fresh guava vs dried/pulp/juice; ensure not merged with mango/mangosteen tariff subheading without description check. | SPECIFICATION_REQUIRED |
+| 20 | Jambu Biji | 08; 20 for prepared forms | 08045010 (guavas) | BTKI Chapter 8 identifies guavas within the 0804.50 family, separately from mangoes/mangosteens. This candidate is for fresh/dried guava in the tariff description; owner market stage and physical form still need to be fixed. | HS8_CANDIDATE |
 | 21 | Bawang Putih | 07; 20 for prepared forms | 07032010; 07032090; 07129010 | Bapanas NBM HS2022 guide identifies garlic bulbs for cultivation (07032010), other fresh/chilled garlic (07032090), and dried garlic (07129010). Keep planting, fresh and dried forms separate. | HS8_CANDIDATE |
 | 22 | Porang | 07; 11/12 for dried flour or plant extracts | — | Need corm fresh/dried, chips, glucomannan flour and extract nodes. Do not assume one HS8 code covers the value chain. | MULTI_STAGE_UNRESOLVED |
-| 23 | Jahe Merah | 09; 12/13 for other forms/extracts | — | HS may not distinguish red ginger cultivar. Separate fresh, dried, crushed/ground and extract; species/variety match is unresolved. | SPECIFICATION_REQUIRED |
-| 24 | Pisang Cavendish | 08; 20 for prepared forms | — | Cavendish cultivar/export grade may not have a distinct HS8 line. Keep separate from generic banana owner row in game data; customs mapping may be shared only after description confirmation. | SPECIFICATION_REQUIRED |
+| 23 | Jahe Merah | 09; 12/13 for other forms/extracts | 09101100 (neither crushed nor ground); 09101200 (crushed/ground) | BTKI Chapter 9 identifies ginger under 0910.11/0910.12 by physical form, but does not distinguish the owner cultivar label “jahe merah” in the tariff description. Confirm species/product identity and fresh/dried condition; extracts remain separate. | SPECIFICATION_REQUIRED |
+| 24 | Pisang Cavendish | 08; 20 for prepared forms | 08039020 (Cavendish banana, Musa acuminata) | BTKI Chapter 8 explicitly names Cavendish banana under 0803.90.20. Keep this owner row distinct from generic banana row #11; fresh/dried product form must still match the tariff description. | HS8_CANDIDATE |
 | 25 | Ayam Petelur | 01 live birds; 04 eggs; 02 meat | — | Multi-output farm. Separate live layer hens, eggs and spent-hen meat. Do not use egg HS codes as a proxy for live bird imports. | MULTI_STAGE_UNRESOLVED |
 | 26 | Ayam Pedaging | 01 live birds; 02 meat; 04 eggs if relevant | — | Separate live chicks/broilers, frozen/fresh poultry meat and offal; distinguish DOC from mature live birds if tariff lines permit. | MULTI_STAGE_UNRESOLVED |
 | 27 | Sapi Potong | 01 live bovine; 02 beef | — | Separate live cattle, fresh/chilled beef and frozen beef. Owner model must state breeding/fattening vs meat output. | MULTI_STAGE_UNRESOLVED |
@@ -98,14 +98,14 @@ Status meanings:
 | 37 | Kopi Robusta | 09 | — | Separate green unroasted, roasted, decaffeinated and extract. HS8 may not distinguish Robusta from Arabica; cultivar remains an owner/game dimension. | SPECIFICATION_REQUIRED |
 | 38 | Kopi Arabika | 09 | — | Same tariff-form split as #37; do not treat cultivar-specific game IDs as distinct HS8 codes unless BTKI provides that split. | SPECIFICATION_REQUIRED |
 | 39 | Kakao | 18; 18/19 for downstream preparations | 18010010; 18010090 | BTKI Chapter 18 identifies fermented cocoa beans (1801.00.10) and other cocoa beans (1801.00.90). Wet beans, fermented/dried beans, cocoa paste and powder require separate nodes. | HS8_CANDIDATE |
-| 40 | Sawit (TBS) | 12 for oil-palm seed/fruit headings; 15 for extracted oils | — | Owner item is fresh fruit bunch (FFB/TBS), not crude palm oil or palm kernel. Confirm exact tariff treatment for bunches before extracting; do not substitute CPO import series. | SPECIFICATION_REQUIRED |
-| 41 | Cengkeh | 09; 33 for essential oil | — | Whole cloves vs crushed/ground cloves and clove oil must be separated. | SPECIFICATION_REQUIRED |
-| 42 | Pala (Biji) | 09; 33 for essential oil | — | Separate nutmeg seed vs mace; whole vs crushed/ground; fresh vs dried. | SPECIFICATION_REQUIRED |
-| 43 | Vanili Kering | 09; 33 for extracts | — | Need cured/dried whole pods vs crushed/ground vanilla and extracts. | SPECIFICATION_REQUIRED |
-| 44 | Tebu | 12; 17 for sugar; 23 for bagasse/feed | — | Owner item is sugarcane stalk at farm stage. Do not substitute raw/refined sugar imports. | SPECIFICATION_REQUIRED |
+| 40 | Sawit (TBS) | 12 for oil-palm seed/fruit headings; 15 for extracted oils | 12079950 (fresh fruit bunches of oil palm) | BTKI Chapter 12 explicitly lists fresh oil-palm fruit bunches under 1207.99.50. This is the closest exact tariff description for owner TBS; keep palm kernel, CPO and other processed oil products in separate nodes. | HS8_CANDIDATE |
+| 41 | Cengkeh | 09; 33 for essential oil | 09071000 (whole); 09072000 (crushed/ground) | BTKI Chapter 9 separates cloves by whole vs crushed/ground form. Clove essential oil remains a separate downstream product. | SPECIFICATION_REQUIRED |
+| 42 | Pala (Biji) | 09; 33 for essential oil | 09081100 (nutmeg, neither crushed nor ground); 09081200 (crushed/ground) | BTKI Chapter 9 separates nutmeg by whole vs crushed/ground form. Mace is separately classified under the same heading family and must not be included in the owner’s nutmeg-seed series. | SPECIFICATION_REQUIRED |
+| 43 | Vanili Kering | 09; 33 for extracts | 09051000 (neither crushed nor ground); 09052000 (crushed/ground) | BTKI Chapter 9 separates vanilla by whole vs crushed/ground form. The owner label says dried vanilla; confirm cured/dried whole pods before selecting 09051000. Vanilla extracts remain separate. | SPECIFICATION_REQUIRED |
+| 44 | Tebu | 12; 17 for sugar; 23 for bagasse/feed | 12129310 (sugar cane suitable for planting); 12129390 (other sugar cane) | BTKI Chapter 12 explicitly classifies sugar cane in 1212.93 and distinguishes planting-suitable from other cane. Owner farm-stage cane should map to the non-planting line only when its declared product matches; sugar and bagasse remain downstream co-products. | SPECIFICATION_REQUIRED |
 | 45 | Teh Pucuk Basah | 09; 21 for prepared extracts | — | Fresh plucked leaf is not automatically equivalent to manufactured green/black tea under HS 0902. Confirm classification treatment for fresh leaf. | SPECIFICATION_REQUIRED |
-| 46 | Lada Putih | 09 | — | Separate white pepper from black pepper only if tariff description provides the split; also distinguish whole vs crushed/ground. | SPECIFICATION_REQUIRED |
-| 47 | Lada Hitam | 09 | — | Same HS heading family may cover black/white pepper at 8-digit level; verify exact current BTKI line and processing form. | SPECIFICATION_REQUIRED |
+| 46 | Lada Putih | 09 | 09041110 (whole white pepper); 09041210 (crushed/ground white pepper) | BTKI Chapter 9 explicitly distinguishes white pepper from black pepper and separates whole from crushed/ground forms. Confirm owner commodity is Piper white pepper, not other pepper species. | SPECIFICATION_REQUIRED |
+| 47 | Lada Hitam | 09 | 09041120 (whole black pepper); 09041220 (crushed/ground black pepper) | BTKI Chapter 9 explicitly distinguishes black pepper from white pepper and separates whole from crushed/ground forms. Confirm owner commodity is Piper black pepper; extracts remain separate. | SPECIFICATION_REQUIRED |
 | 48 | Karet (Lateks) | 40; 40/40 for processed rubber | — | Owner node is natural latex. Separate latex from smoked sheets, technically specified natural rubber, crumb rubber and manufactured rubber. | SPECIFICATION_REQUIRED |
 | 49 | Cokelat Olahan | 18 | 18061000; 18062010; 18062090; 18063100; 18063200; 18069010; 18069030; 18069040; 18069090 | BTKI Chapter 18 separates sweetened cocoa powder and chocolate/other cocoa food preparations by form, filling, pack size and composition. Owner product needs recipe/composition and package-size specification before selecting a single code. | HS8_CANDIDATE |
 | 50 | Gula Aren (Cair) | 17; possibly 13 for sap/extract intermediates | — | Liquid palm sugar concentration/composition and preparation state are needed. Do not assume it is chemically or commercially equivalent to cane sugar or molasses. | SPECIFICATION_REQUIRED |
@@ -123,13 +123,13 @@ Status meanings:
 ## 4. Coverage snapshot — first pass
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **15/60** (#6, #8, #21, #39, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
-- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **45/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
+- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **30/60** (#6, #8, #11, #12, #13, #14, #15, #20, #21, #23, #24, #39, #40, #41, #42, #43, #44, #46, #47, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
+- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **30/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-The 15 candidate rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
+The 30 candidate/partial rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
@@ -387,3 +387,42 @@ The current DJBC BTKI index states BTKI 2022 is the classification system effect
 ### 13.4 Work boundary
 
 No HS8 code was added by arithmetic correction. No BPS observation, unit value, import quantity, supplier cost, domestic/game price, price bound, inventory value, fiscal posting, runtime code or es-kelapa benchmark was changed. AT-033 remains 20%.
+
+
+## 14. BTKI Chapter 8, 9 and 12 owner-row verification — 2026-12-23
+
+This pass visually checked the tariff-line tables in the official DJBC BTKI 2022 Chapter 8, Chapter 9 and Chapter 12 PDFs linked from the DJBC BTKI index. The following are candidate/partial mappings only; the tariff description does not replace owner product specifications or customs review.
+
+| Owner row | BTKI 2022 code(s) | Description checked | Mapping boundary |
+|---:|---|---|---|
+| 11 Pisang | 08031010; 08031020; 08039010; 08039020; 08039030; 08039090 | Plantains fresh/dried; other bananas including Lady's finger, Cavendish, chestnut and other | Generic owner row; require cultivar and fresh/dried form. |
+| 12 Mangga | 08045021; 08045022 | Mango fresh; mango dried | Exclude guava and mangosteen, which share the broader 0804.50 family. |
+| 13 Kedelai | 12011000; 12019000 | Soybean seed; other soybeans | Selected BPS-derived HS6 120190 is the other-soybean family; value-only screening remains non-unit evidence. |
+| 14 Pepaya | 08072000 | Papayas, fresh | Dried/frozen/prepared papaya is separate. |
+| 15 Kacang Tanah | 12023000; 12024100; 12024200 | Groundnut seed; other groundnuts in-shell/shelled | Roasted/cooked/prepared peanut is separate. |
+| 20 Jambu Biji | 08045010 | Guavas | Shared broader heading with mango/mangosteen; guava tariff line separately identified. |
+| 23 Jahe Merah | 09101100; 09101200 | Ginger, neither crushed/ground; crushed/ground | BTKI does not distinguish the red-ginger cultivar label. |
+| 24 Pisang Cavendish | 08039020 | Cavendish banana (Musa acuminata) | Explicit named tariff line; keep separate from generic banana owner row. |
+| 40 Sawit (TBS) | 12079950 | Fresh fruit bunches of oil palm | Exact TBS description; do not substitute CPO or palm kernel. |
+| 41 Cengkeh | 09071000; 09072000 | Cloves, whole; crushed/ground | Clove oil is a separate downstream product. |
+| 42 Pala (Biji) | 09081100; 09081200 | Nutmeg, neither crushed/ground; crushed/ground | Mace is separate and excluded from the owner nutmeg-seed node. |
+| 43 Vanili Kering | 09051000; 09052000 | Vanilla, neither crushed/ground; crushed/ground | Confirm cured/dried pod condition; extracts separate. |
+| 44 Tebu | 12129310; 12129390 | Sugar cane suitable for planting; other sugar cane | Owner farm-stage cane must not be replaced with sugar or bagasse. |
+| 46 Lada Putih | 09041110; 09041210 | White pepper, whole; crushed/ground | Confirm Piper white pepper. |
+| 47 Lada Hitam | 09041120; 09041220 | Black pepper, whole; crushed/ground | Confirm Piper black pepper. |
+
+### 14.1 Official sources
+
+- DJBC BTKI 2022 index: https://www.beacukai.go.id/btki-dan-tarif
+- Chapter 8 — fruit and nuts: https://repository.beacukai.go.id/download/2022/03/50b27c9d70bb6199637193f22bd480dc-chapter-8-(converted).pdf
+- Chapter 9 — coffee, tea and spices: https://repository.beacukai.go.id/download/2022/03/e9e7bdb771c932d68ac3c2aaa665b8a7-chapter-9-(converted).pdf
+- Chapter 12 — oil seeds, oleaginous fruits and other plant products: https://repository.beacukai.go.id/download/2022/03/92d403524ee502a33a6fcb49f9df6491-chapter-12-(converted).pdf
+
+### 14.2 Limits and exclusions
+
+- Codes are transcribed from BTKI 2022 tariff descriptions; they are not binding customs rulings or owner-approved product mappings.
+- No code was assigned to row #45 (Teh Pucuk Basah): fresh plucked leaf is not automatically equivalent to manufactured tea under heading 0902. Classification of fresh leaf requires further research.
+- Rows #1–#2 (Kelapa Super/Biasa) remain unresolved because commercial grade labels do not themselves establish the tariff's fresh/young/dried/shelled form.
+- No new BPS import observation, quantity, weight, CIF, unit value, supplier cost or game price was generated.
+- Coverage after this pass: **30/60** rows have candidate/partial HS8 tariff-line sets; **30/60** do not. Customs-approved owner mappings remain 0/60; direct BPS 2025 HS8 observations remain 0.
+
