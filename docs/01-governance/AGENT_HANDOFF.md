@@ -254,3 +254,6 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 
 
 - 2026-12-23 crosswalk QA: corrected the Section 4 arithmetic. 15/60 owner rows have directly checked candidate/partial HS8 sets, therefore 45/60 rows remain without such a set (not 52/60). Added DJBC official BTKI 2022 chapter file links for chapters 7–12 and 15; no new codes were assigned from those links. Pre-edit branch HEAD was `8a9f71673f0ed913207e422822dc79c16c9b7f89`; crosswalk correction commit `d1fa8f75614973b0d80e022390a7e20fa9cc2f93`. AT-033 remains 20%, direct BPS HS8 records 0. See latest commit report and crosswalk Section 13.
+
+
+- 2026-12-23 BTKI produce/spice pass: after verifying branch state, visually checked official DJBC BTKI 2022 Chapter 8, 9 and 12 tables. Crosswalk now has candidate/partial HS8 sets for 30/60 owner rows (up from 15/60); owner table remains 60 rows. New mappings/detail for banana/cavendish, mango, soybean, papaya, peanut, guava, ginger, oil-palm FFB/TBS, clove, nutmeg, vanilla, sugarcane and white/black pepper. Keep all product-form and owner-specification gates. #45 fresh tea leaf and #1–#2 coconut commercial grades remain unresolved. Commit `6af0cfdb6cae952f1f18b35b1f45433cde06815a`; AT-033 20%, direct BPS HS8 0, owner-approved mappings 0/60. Read crosswalk Section 14 and latest report.
