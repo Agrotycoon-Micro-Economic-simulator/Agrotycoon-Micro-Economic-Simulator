@@ -6,7 +6,7 @@ updated_at: 2026-12-21
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-23-crosswalk-coverage-correction.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-23-btki-produce-spice-verification.md
 ---
 
 # STATUS — current work snapshot
@@ -184,3 +184,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Added official DJBC BTKI chapter 7–12 and 15 file links as sources for the next classification pass; no new HS8 mapping claimed from those links.
 - AT-033 remains 20%; BPS HS8 observations remain 0. No runtime, game-price, supplier-cost, fiscal or es-kelapa change.
 - Crosswalk correction commit: `d1fa8f75614973b0d80e022390a7e20fa9cc2f93`. Documentation-only; no new runtime CI.
+
+
+## BTKI produce, spice and plantation tariff-line verification — 2026-12-23
+
+- Starting branch HEAD for this research pass: `d1fa8f75614973b0d80e022390a7e20fa9cc2f93` after the crosswalk coverage arithmetic correction; active branch remained `feat/production-tier-taxonomy`.
+- Direct visual transcription from DJBC BTKI 2022 Chapter 8, 9 and 12 expanded candidate/partial HS8 coverage to 30/60 owner rows. Newly detailed rows: #11–#15, #20, #23–#24, #40–#44, #46–#47.
+- Exact stage boundaries preserved: Cavendish 08039020; fresh oil-palm fruit bunch 12079950; sugar cane 12129310/12129390; whole/crushed pepper and spices split by tariff lines. Generic banana, ginger cultivar and other product-stage gates remain unresolved where necessary.
+- Row #45 fresh tea leaf and rows #1–#2 coconut commercial grades were not assigned HS8 codes. Customs-approved owner mappings remain 0/60; BPS 2025 HS8 observations remain 0.
+- AT-033 remains 20%; no runtime, game-price, supplier-cost, fiscal or es-kelapa change. Crosswalk commit: `6af0cfdb6cae952f1f18b35b1f45433cde06815a`. Documentation-only; no runtime CI.
