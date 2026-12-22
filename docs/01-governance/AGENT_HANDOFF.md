@@ -251,3 +251,6 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 
 
 - 2026-12-21 BTKI follow-up: verified live branch HEAD `2c573a29a22b8ed9765d527e7e5e592311bba7db` before edits. Crosswalk commit `385d6beea0b3fa3a12f77416eba895376a68a2fb` checks DJBC BTKI 2022 mineral/energy/polymer tariff lines and corrects PP 390210 HS6 to HS8 descendants 39021030/40/90. Candidate/partial mapping coverage is 15/60; not owner-approved. No BPS HS8 data or runtime/price/fiscal changes. AT-033 remains 20%. Read the latest commit report and crosswalk Section 12 before continuing.
+
+
+- 2026-12-23 crosswalk QA: corrected the Section 4 arithmetic. 15/60 owner rows have directly checked candidate/partial HS8 sets, therefore 45/60 rows remain without such a set (not 52/60). Added DJBC official BTKI 2022 chapter file links for chapters 7–12 and 15; no new codes were assigned from those links. Pre-edit branch HEAD was `8a9f71673f0ed913207e422822dc79c16c9b7f89`; crosswalk correction commit `d1fa8f75614973b0d80e022390a7e20fa9cc2f93`. AT-033 remains 20%, direct BPS HS8 records 0. See latest commit report and crosswalk Section 13.
