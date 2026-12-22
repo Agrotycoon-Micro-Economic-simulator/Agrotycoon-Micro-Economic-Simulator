@@ -6,7 +6,7 @@ updated_at: 2026-12-21
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-21-btki-verification.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-23-crosswalk-coverage-correction.md
 ---
 
 # STATUS — current work snapshot
@@ -175,3 +175,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Direct DJBC BTKI 2022 checks expanded tariff-line candidate/partial sets for owner rows #51–#58 and #60; crosswalk candidate/partial row coverage is 15/60. This is not owner-approved classification.
 - AT-033 remains 20%; BPS 2025 HS8 observations remain 0; no runtime, game-price, supplier-cost, fiscal or es-kelapa change.
 - Last source/test CI remains `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. Documentation changes have no new runtime CI.
+
+
+## HS8 crosswalk coverage arithmetic correction — 2026-12-23
+
+- Verified active branch `feat/production-tier-taxonomy` was at `8a9f71673f0ed913207e422822dc79c16c9b7f89` before this pass; branch compared identical to that SHA.
+- Corrected crosswalk Section 4: 15/60 rows have candidate/partial HS8 tariff-line sets; the complement is 45/60, not 52/60. The 60-row owner table is unchanged.
+- Added official DJBC BTKI chapter 7–12 and 15 file links as sources for the next classification pass; no new HS8 mapping claimed from those links.
+- AT-033 remains 20%; BPS HS8 observations remain 0. No runtime, game-price, supplier-cost, fiscal or es-kelapa change.
+- Crosswalk correction commit: `d1fa8f75614973b0d80e022390a7e20fa9cc2f93`. Documentation-only; no new runtime CI.
