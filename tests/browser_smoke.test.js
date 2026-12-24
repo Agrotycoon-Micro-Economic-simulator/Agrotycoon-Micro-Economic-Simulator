@@ -100,6 +100,39 @@ async function main() {
       assert.ok(pageErrors.length === 0, `no uncaught browser exceptions after opening ${href}: ${pageErrors.join("; ")}`);
     }
 
+    await page.goto(baseUrl + "/stock.html", { waitUntil: "load" });
+    assert.equal(await page.locator("#procurement-form").isVisible(), true, "stock page exposes the procurement form");
+    await page.locator('[name="purchaseId"]').fill("PO-BROWSER-001");
+    await page.locator('[name="supplierId"]').fill("SUP-BROWSER-001");
+    await page.locator('[name="supplierName"]').fill("Supplier Test");
+    await page.locator('[name="invoiceRef"]').fill("INV-BROWSER-001");
+    await page.locator('[name="commodityId"]').selectOption("jagung");
+    await page.locator('[name="quantity"]').fill("10");
+    await page.locator('[name="unitPrice"]').fill("5000");
+    await page.locator('[name="freightCost"]').fill("10000");
+    await page.locator('[name="handlingCost"]').fill("5000");
+    await page.locator('[name="paymentMode"]').selectOption("cash");
+    await page.locator('#procurement-form button[type="submit"]').click();
+    assert.match(await page.locator("#procurement-message").innerText(), /Penerimaan berhasil/,
+      "cash procurement confirms receipt");
+    let savedProcurement = await page.evaluate(() => {
+      for (const key of Object.keys(localStorage)) {
+        try { const value = JSON.parse(localStorage.getItem(key)); if (value && Array.isArray(value.procurementTransactions)) return value; } catch {}
+      }
+      return null;
+    });
+    assert.ok(savedProcurement, "procurement transaction is persisted in the game save");
+    assert.equal(savedProcurement.gold, 4935000, "cash purchase reduces player cash by landed cost");
+    assert.equal(savedProcurement.landSystem.inventory.jagung, 10, "received stock is reflected in aggregate inventory");
+    assert.equal(savedProcurement.landSystem.inventoryCost.jagung, 65000, "landed cost is capitalized into inventory");
+    assert.equal(savedProcurement.ledger.length > 0, true, "inventory receipt posts a journal row");
+    await page.reload({ waitUntil: "load" });
+    assert.match(await page.locator("#procurement-history").innerText(), /PO-BROWSER-001/,
+      "purchase receipt history survives reload");
+    assert.equal(await page.locator("#procurement-history tr").count(), 1,
+      "reload does not duplicate the receipt");
+    assert.ok(pageErrors.length === 0, `no uncaught browser exceptions on procurement page: ${pageErrors.join("; ")}`);
+
     console.log(`PASS: browser smoke test covers onboarding/save-load plus all ${menuLinks.length} pages linked in the hamburger menu.`);
   } finally {
     if (browser) await browser.close();
