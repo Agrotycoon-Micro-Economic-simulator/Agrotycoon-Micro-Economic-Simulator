@@ -119,7 +119,7 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 
 - Initial workflow run 51583432668 targeted commit a57c8d23bcc92c780cfb8fdef4b696b6812c425c and failed in the new registry test step because the schema/registry files had not yet been added to that earlier commit. The schema and empty registry were then added at 5d77cc4 and the schema was corrected at 7daf4cd to allow its governance notes field.
 - Workflow path filters now include `data/production/**` and the registry contract document, so future changes to production registry data re-run the relevant CI suite.
-- A fresh run was triggered on exact workflow/source/test SHA 571772a6369e35c9a48c86229154353c64336f9c; it has progressed past Node regression tests and is in the Playwright/Chromium install stage at the time of this handoff. Final result is pending and must be checked before claiming success.
+- A fresh run completed successfully on exact workflow/source/test SHA 571772a6369e35c9a48c86229154353c64336f9c (run 51583617341; 18/18 steps, including registry schema guard, government/fiscal regressions, browser smoke and E2E).
 - No production runtime or approved recipe rows were added; AT-039 remains 20%.
 
 

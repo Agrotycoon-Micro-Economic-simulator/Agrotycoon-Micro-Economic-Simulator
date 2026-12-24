@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
-last_ci_run_id: 51579152584
-last_ci_result: success_on_exact_sha_fdf94fb; supplier_receipt_and_persistent_double_entry_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-7daf4cd.md
+last_ci_verified_commit: 571772a6369e35c9a48c86229154353c64336f9c
+last_ci_run_id: 51583617341
+last_ci_result: success_on_exact_sha_571772a; registry_schema_guard_supplier_receipt_persistent_double_entry_government_fiscal_browser_and_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-5c4d854.md
 ---
 
 # STATUS — current work snapshot
