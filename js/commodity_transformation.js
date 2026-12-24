@@ -32,8 +32,9 @@
         const mix = input.sourcingMix;
         if (!mix || !["externalShare", "internalShare", "affiliateShare"].every(key => isNonNegativeNumber(mix[key]))) {
           errors.push(prefix + ".sourcingMix requires externalShare, internalShare and affiliateShare");
-        } else if (Math.abs(mix.externalShare + mix.internalShare + mix.affiliateShare - 1) > 1e-9) {
-          errors.push(prefix + ".sourcingMix shares must sum to 1");
+        } else {
+          if (Math.abs(mix.externalShare + mix.internalShare + mix.affiliateShare - 1) > 1e-9) errors.push(prefix + ".sourcingMix shares must sum to 1");
+          if (mix.affiliateShare > 0 && (typeof input.affiliateBusinessId !== "string" || !input.affiliateBusinessId.trim())) errors.push(prefix + ".affiliateBusinessId is required when affiliateShare is positive");
         }
       }
     });
