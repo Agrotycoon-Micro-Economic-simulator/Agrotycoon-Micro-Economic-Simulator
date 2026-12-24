@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
 last_ci_run_id: 51579152584
 last_ci_result: success_on_exact_sha_fdf94fb; supplier_receipt_and_persistent_double_entry_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-fdf94fb.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-ebdea37.md
 ---
 
 # STATUS — current work snapshot
@@ -348,3 +348,6 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Quantity remains unconverted_simulation_market_units; no physical unit conversion or real-world price was invented. Positive legacy inventory quantity with unknown cost blocks procurement valuation.
 - Tests: procurement-transactions.test.js, accounting-core.test.js, browser smoke coverage for 60 selector options, cash/credit receipts, save/load, AP and accounting report. Intermediate failures were fixed before final passing SHA.
 - AT-039 is 20%; AT-006 remains 15%; AT-008 remains 50%. Still open: supplier settlement/market linkage, internal production batches, affiliate stock transfer/consolidation, WIP, asset lifecycle and all-60 process model completion. See TODO AT-039 and AGENT_HANDOFF.
+
+
+- Governance synchronization commit: ebdea374f3a67149a3a7ed992b669905cc16d32e. It updates TODO/STATUS/AGENT_HANDOFF/monthly handoff and the sourcing contract, and adds individual reports for eight procurement/accounting implementation and QA commits. Documentation-only; source/test checkpoint remains fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f, run 51579152584 success.
