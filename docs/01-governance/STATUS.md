@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-porang-specific-classification.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-fresh-tea-classification-gate.md
 ---
 
 # STATUS — current work snapshot
@@ -250,3 +250,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Candidate/partial tariff-line coverage: **59/60**. Owner-approved mappings: 0/60. Direct BPS 2025 HS8 observations: 0. AT-033 remains 20%.
 - Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. This research/documentation-only pass has no CI run and does not inherit that pass.
 - No runtime, game-price/bounds, supplier-cost, inventory, fiscal or es-kelapa values changed.
+
+
+## Fresh tea leaf classification gate — 2026-12-24
+
+- ISO 20715:2023 defines fresh tea leaf as plucked tender leaves, buds and shoots and defines tea as products processed from those leaves. BPS SIRUSA 2025 separately records tea production as pucuk teh basah or teh kering.
+- BTKI 2022 heading 09.02 describes tea products, including green tea lines split by leaf/other presentation. No specific Indonesian HS8 line for raw fresh plucked tea shoots has been established. Do not assign 0902 descendants by analogy.
+- Crosswalk Section 19 records the distinction and evidence. #45 Teh Pucuk Basah remains the only owner row without a directly checked candidate/partial HS8 set.
+- Candidate/partial tariff-line coverage remains 59/60. Owner-approved mappings 0/60; direct BPS 2025 HS8 observations 0; AT-033 20%.
+- No production value, HS8 trade observation, game price, supplier cost, runtime or fiscal value changed. Research/documentation only; no CI run.
