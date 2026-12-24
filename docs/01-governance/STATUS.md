@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter8-9-17-40.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-porang-specific-classification.md
 ---
 
 # STATUS — current work snapshot
@@ -240,3 +240,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Remaining rows without a directly checked HS8 candidate/partial set: **2/60** (#22 Porang; #45 Teh Pucuk Basah). Owner-approved mappings remain 0/60; direct BPS 2025 HS8 observations remain 0; AT-033 remains 20%.
 - Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. This documentation-only pass has no CI run and does not inherit that pass.
 - No tariff rates, BPS observations, game prices/bounds, runtime values, supplier costs, inventory valuation, fiscal postings or es-kelapa benchmark changed.
+
+
+## Porang-specific classification follow-up — 2026-12-24
+
+- Branch checkpoint before this pass: `20b49e278c573370a08e38d48617b777ff3f4354`, the Chapter 8/9/17/40 report commit; the feature branch was verified against it before this follow-up.
+- Permendag Nomor 8 Tahun 2025 Annex II explicitly names Amorphophallus muelleri and enumerates porang tuber forms. Row #22 now has a partial raw-tuber candidate set: ex 07149099 (fresh/chilled) and ex 07149091 (frozen). The ex qualifier is a subset marker; BPS HS8 totals under those lines cannot be attributed entirely to porang.
+- Dried corm chips and glucomannan flour/extract remain unresolved; no generic 11062090/13023990 assignment. Fresh tea leaf #45 remains without a directly checked candidate/partial HS8 set.
+- Candidate/partial tariff-line coverage: **59/60**. Owner-approved mappings: 0/60. Direct BPS 2025 HS8 observations: 0. AT-033 remains 20%.
+- Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. This research/documentation-only pass has no CI run and does not inherit that pass.
+- No runtime, game-price/bounds, supplier-cost, inventory, fiscal or es-kelapa values changed.
