@@ -434,3 +434,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - The 10 kg / 100 fish / 50 portions statement implies about 200 g raw fish per portion, but that is a derived interpretation, not cooked serving weight. Preserve it as a candidate denominator only.
 - Runtime test file: `tests/production-recipe-registry-runtime.test.js`; workflow runs it with the schema test. Tests cover load, source classification, duplicate IDs, missing evidence references and blocked conflicts.
 - Registry currently contains 9 source records and 0 recipe rows. No numeric recipe, feed, yield, machine or cost assumptions promoted. Keep AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active. Verify exact source/test SHA CI before treating this bridge as verified.
+
+
+## 2026-12-24 — exact CI verification for registry runtime bridge
+
+- Exact source/test SHA `0f5dfc96c2bcfefba96f3b398878c26946aaffcf` passed GitHub Actions run `51589488239` (all workflow steps succeeded, including recipe registry schema/runtime tests, standalone Node regressions, browser smoke and E2E). The preceding `a3a7b7d3f213c642483fd169dca205ea33709511` failed because a schema test still expected 8 source records after the academic source raised the count to 9; the correction is included in `0f5dfc9`.
+- Registry: 9 source records, 0 recipes. `js/production_recipe_registry.js` remains read-only and fail-closed. No recipe execution, physical conversion, FCR, yield, substitution ratio, or machine cost is approved.
+- AT-005 55%; AT-006 15%; AT-021 65%; AT-039 20%. D-001 immutable; D-009 active. This CI pass does not itself justify a task-percentage increase.
+- Next technical audit: enumerate all callers of `consumeLots`/`planLotConsumption`; define a transaction coordinator only after ensuring FIFO lot quantities, aggregate `landSystem.inventory`, aggregate `inventoryCost`, WIP valuation and journal posting can commit/rollback as one idempotent unit. No production recipe row is available yet, so do not activate production.

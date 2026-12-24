@@ -3,13 +3,22 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 99b079446b1457c1c73f62c2763b1abac9d21fcd
-last_ci_run_id: 51586288939
-last_ci_result: success_on_exact_sha_99b0794; multi_source_recipe_evidence_owner_benchmark_pecel_lele_sources_supplier_receipt_government_fiscal_browser_and_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-99b0794.md
+last_ci_verified_commit: 0f5dfc96c2bcfefba96f3b398878c26946aaffcf
+last_ci_run_id: 51589488239
+last_ci_result: success_on_exact_sha_0f5dfc9; registry_schema_and_runtime_bridge_plus_full_regression_browser_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-0f5dfc9.md
 ---
 
 # STATUS — current work snapshot
+
+## Latest verified checkpoint — 2026-12-24
+
+- Live branch HEAD at source/test verification: `0f5dfc96c2bcfefba96f3b398878c26946aaffcf`.
+- GitHub Actions run `51589488239` completed `success` on that exact SHA; all workflow steps passed, including registry schema/runtime tests, standalone Node regressions, browser smoke and E2E. URL: https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-Simulator/actions/runs/51589488239.
+- The preceding source/test commit `a3a7b7d3f213c642483fd169dca205ea33709511` had run `51589323535` fail because the source-count assertion was stale (expected 8 rather than 9). Correction commit `0f5dfc9` updates the assertion and is the exact SHA verified by the successful run.
+- Registry contains 9 source records and 0 recipes. Runtime bridge is read-only/fail-closed; production execution and physical conversion remain blocked. No task percentage or owner design decision changed.
+- Docs-only commits after `0f5dfc9`, if any, are not covered by this source/test run.
+
 
 ## 2026-12-24 — recipe/BOM registry foundation
 
