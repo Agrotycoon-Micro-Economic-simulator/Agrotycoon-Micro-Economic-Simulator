@@ -2,7 +2,7 @@
 
 Status: schema and empty registry foundation; no recipe is approved for production execution.
 Date: 2026-12-24
-Schema: `data/production/recipe-registry.schema.json`
+Schema: `data/production/recipe-registry.schema.json` (v1.2.0)
 Registry: `data/production/recipe-registry.json`
 
 ## 1. Purpose and ownership
@@ -43,7 +43,7 @@ CAPEX acquisition is not production OPEX. Asset acquisition, installation, commi
 
 ## 6. Evidence, approval and D-009
 
-Each input, output, cost line and recipe has evidence lineage. Official, audited and peer-reviewed evidence requires a source locator. Derived values require source record IDs and formula. Scenario assumptions and unverified secondary data may be retained for research/scenario analysis but cannot be silently promoted to operational production values.
+Each input, output, cost line and recipe has evidence lineage. Every evidence object must identify both `sourceRecordIds` and exact `claimIds`; each claim ID must belong to one of the referenced source records. Runtime eligibility additionally requires each cited claim to be `owner_approved` and its source record to be `corroborated` or `owner_confirmed`. Official, audited and peer-reviewed evidence requires a source locator. Derived values require source record IDs and formula. Scenario assumptions and unverified secondary data may be retained for research/scenario analysis but cannot be silently promoted to operational production values.
 
 Unknown quantities/costs are null, not zero. A schema-valid record is not automatically approved. Operational promotion requires explicit owner approval and decision ID under D-009, all required evidence and compatible product forms/units, complete cost and allocation schedules, storage identity, regression coverage and a separate runtime integration gate. No interpolation, proxy, synthetic data or assumed production ratios are allowed without approval.
 
@@ -59,7 +59,7 @@ Use the source according to the claim it can actually support:
 - Media and secondary websites may support claims within their scope, with provenance and corroboration recorded.
 - Gameplay/reference videos can inform design and mechanics, but figures explicitly labelled illustrative are not empirical business observations and cannot become runtime economics.
 
-Each source record stores source type, title, creator/publisher, source locator or Library file ID, publication/access dates, context, verification status and claim-level locators. Each claim has a claim type, faithful statement, locator, review status and operational eligibility. Preserve unknown dates and metadata as null; do not fabricate URLs, authors or publication dates.
+Each source record stores source type, title, creator/publisher, source locator or Library file ID, publication/access dates, context, verification status and claim-level locators. Each claim has a claim type, faithful statement, locator, review status and operational eligibility. Recipe evidence must cite the exact claim IDs, not merely the source record, and the runtime validator checks that each claim belongs to a cited source. Preserve unknown dates and metadata as null; do not fabricate URLs, authors or publication dates.
 
 A source can be valid for one claim and invalid for another. A recipe video may substantiate a visible ingredient sequence but not actual purchase cost, labor cost, monthly profit or a stable yield. A menu price is an asking/advertised price, not proof of realized revenue. Corroboration should compare independent sources and matching product forms, units, portion sizes, regions and periods. Reposts of the same source are not independent corroboration.
 
@@ -104,3 +104,11 @@ The initial `recipes` array is empty. No production recipe is implied by the pre
 Schema tests verify versioned structure, current quantity gate, empty staging state and mandatory fields. Future registry rows must add dedicated evidence and recipe tests. AT-039 remains 20% until actual runtime production functionality passes exact-SHA CI; schema design alone does not increase implementation percentage.
 
 Next runtime slice after approved recipe rows: idempotent material issue to WIP with FIFO preflight, aggregate inventory/cost reconciliation, persistent double-entry journals and atomic rollback. Continue supplier settlement, affiliate transfer/consolidation, asset lifecycle and government/fiscal/macro integration in parallel under their existing TODO tasks.
+
+
+## 12. Registry schema v1.2.0 — exact claim lineage
+
+- Every recipe/input/output/cost evidence item carries both `sourceRecordIds` and `claimIds`.
+- A claim reference must exist and be owned by one of the same evidence item's cited source records. A source-only citation is insufficient for recipe runtime eligibility.
+- A recipe can be marked runtime-eligible only when each cited claim is `owner_approved`, each source record is `corroborated` or `owner_confirmed`, recipe approval/status/gate are owner-approved/runtime-integrated, and evidence status is verified/owner-approved.
+- This claim gate is independent of quantity calibration. Even a fully owner-approved recipe remains non-executable while the registry quantity contract is `unconverted_simulation_market_units`.

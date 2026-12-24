@@ -12,19 +12,19 @@
     if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
       return { ok:false, errors:["registry must be an object"], warnings, sourceCount:0, recipeCount:0, runtimeEligibleRecipeIds:[], executionBlocked:true };
     }
-    if (registry.schemaVersion !== "1.1.0") errors.push("unsupported schemaVersion");
+    if (registry.schemaVersion !== "1.2.0") errors.push("unsupported schemaVersion");
     if (!nonEmpty(registry.registryId)) errors.push("registryId is required");
     if (registry.quantityContract !== "unconverted_simulation_market_units") errors.push("unsupported registry quantityContract");
     if (!Array.isArray(registry.sourceRecords)) errors.push("sourceRecords must be an array");
     if (!Array.isArray(registry.recipes)) errors.push("recipes must be an array");
-    const sourceIds = new Set(), claimIds = new Set();
+    const sourceIds = new Set(), claimIds = new Set(), claimOwners = new Map(), claimsById = new Map(), sourceById = new Map();
     const sources = Array.isArray(registry.sourceRecords) ? registry.sourceRecords : [];
     sources.forEach((source,i) => {
       const p="sourceRecords["+i+"]";
       if (!source || typeof source!=="object") { errors.push(p+" must be an object"); return; }
       if (!nonEmpty(source.sourceRecordId)) errors.push(p+".sourceRecordId is required");
       else if (sourceIds.has(source.sourceRecordId)) errors.push(p+" duplicates sourceRecordId "+source.sourceRecordId);
-      else sourceIds.add(source.sourceRecordId);
+      else { sourceIds.add(source.sourceRecordId); sourceById.set(source.sourceRecordId, source); }
       if (!SOURCE_TYPES.has(source.sourceType)) errors.push(p+".sourceType is unsupported");
       if (!nonEmpty(source.title)) errors.push(p+".title is required");
       if (!nonEmpty(source.sourceContext)) errors.push(p+".sourceContext is required");
@@ -36,7 +36,7 @@
         if (!claim || typeof claim!=="object") { errors.push(cp+" must be an object"); return; }
         if (!nonEmpty(claim.claimId)) errors.push(cp+".claimId is required");
         else if (claimIds.has(claim.claimId)) errors.push(cp+" duplicates claimId "+claim.claimId);
-        else claimIds.add(claim.claimId);
+        else { claimIds.add(claim.claimId); claimOwners.set(claim.claimId, source.sourceRecordId); claimsById.set(claim.claimId, claim); }
         if (!nonEmpty(claim.claimType) || !nonEmpty(claim.statement)) errors.push(cp+" requires claimType and statement");
         if (!CLAIM_STATUSES.has(claim.status)) errors.push(cp+".status is unsupported");
         if (!ELIGIBILITY.has(claim.operationalEligibility)) errors.push(cp+".operationalEligibility is unsupported");
@@ -62,10 +62,20 @@
         const ep=p+".evidence["+j+"]";
         if (!e||!Array.isArray(e.sourceRecordIds)||e.sourceRecordIds.length===0) errors.push(ep+".sourceRecordIds must be non-empty");
         else e.sourceRecordIds.forEach(id=>{if(!sourceIds.has(id))errors.push(ep+" references unknown sourceRecordId "+id);});
+        if (!e||!Array.isArray(e.claimIds)||e.claimIds.length===0) errors.push(ep+".claimIds must be non-empty");
+        else e.claimIds.forEach(id=>{
+          if(!claimIds.has(id)) errors.push(ep+" references unknown claimId "+id);
+          else if(!Array.isArray(e.sourceRecordIds)||!e.sourceRecordIds.includes(claimOwners.get(id))) errors.push(ep+" claimId "+id+" is not owned by a referenced sourceRecordId");
+        });
         if (e&&e.status==="conflict") errors.push(ep+" cannot be promoted while evidence status is conflict");
       });
       if (!RUNTIME_GATES.has(recipe.runtimeGate)) errors.push(p+".runtimeGate is unsupported");
-      const approved=recipe.status==="runtime_integrated"&&recipe.approvalStatus==="owner_approved"&&recipe.runtimeGate==="runtime_integrated"&&Array.isArray(recipe.evidence)&&recipe.evidence.length>0&&recipe.evidence.every(e=>e&&["verified","owner_approved"].includes(e.status));
+      const approved=recipe.status==="runtime_integrated"&&recipe.approvalStatus==="owner_approved"&&recipe.runtimeGate==="runtime_integrated"&&Array.isArray(recipe.evidence)&&recipe.evidence.length>0&&recipe.evidence.every(e=>
+        e&&["verified","owner_approved"].includes(e.status)&&Array.isArray(e.claimIds)&&e.claimIds.length>0&&e.claimIds.every(id=>{
+          const claim=claimsById.get(id), owner=claimOwners.get(id), source=sourceById.get(owner);
+          return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus);
+        })
+      );
       if (approved) runtimeEligibleRecipeIds.push(recipe.recipeId);
     });
     if (registry.status==="staging_blocked"&&runtimeEligibleRecipeIds.length) errors.push("staging_blocked registry cannot contain runtime-eligible recipes");

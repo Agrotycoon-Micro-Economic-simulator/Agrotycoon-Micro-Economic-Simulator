@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1.1",
+  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1.2",
   "title": "Agrotycoon Production Recipe/BOM Registry",
-  "description": "Canonical evidence-gated process definition. Schema validity is not permission to execute production.",
+  "description": "Canonical evidence-gated process definition with claim-level lineage. Schema validity is not permission to execute production.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "registryId": {
       "type": "string",
@@ -60,7 +60,8 @@
         "sourceRecordIds",
         "period",
         "geography",
-        "status"
+        "status",
+        "claimIds"
       ],
       "properties": {
         "evidenceClass": {
@@ -122,6 +123,14 @@
             "string",
             "null"
           ]
+        },
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       }
     },

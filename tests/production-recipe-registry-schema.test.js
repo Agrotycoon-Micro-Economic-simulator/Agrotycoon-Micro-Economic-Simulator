@@ -9,8 +9,8 @@ const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/production/rec
 
 test('production recipe registry is versioned and keeps physical conversion blocked', () => {
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
-  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.1');
-  assert.equal(registry.schemaVersion, '1.1.0');
+  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.2');
+  assert.equal(registry.schemaVersion, '1.2.0');
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
@@ -48,7 +48,7 @@ test('schema makes unknown quantities and cost values explicit nulls and require
   assert.ok(schema.$defs.input.properties.qtyPerBatch.type.includes('null'));
   assert.ok(schema.$defs.output.properties.qtyPerBatch.type.includes('null'));
   assert.ok(schema.$defs.costLine.properties.amountPerBatch.type.includes('null'));
-  for (const key of ['evidenceClass', 'sourceRecordIds', 'period', 'geography', 'status']) assert.ok(schema.$defs.evidence.required.includes(key));
+  for (const key of ['evidenceClass', 'sourceRecordIds', 'claimIds', 'period', 'geography', 'status']) assert.ok(schema.$defs.evidence.required.includes(key));
   assert.equal(schema.required.includes('sourceRecords'), true);
   for (const sourceType of ['video_library', 'owner_business_record', 'online_video', 'recipe_website', 'online_media', 'commercial_menu', 'supplier_quote', 'field_observation']) assert.ok(schema.$defs.sourceRecord.properties.sourceType.enum.includes(sourceType));
 });
