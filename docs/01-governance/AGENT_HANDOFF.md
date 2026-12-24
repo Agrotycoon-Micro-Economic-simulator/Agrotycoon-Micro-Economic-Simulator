@@ -267,3 +267,14 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Preserve existing engine ownership. No parallel production, accounting, market or fiscal engine. Trace actual callers and save compatibility before changes.
 - Keep source observations, scenario assumptions, approved game parameters and runtime state distinct. D-009 approval remains mandatory for operational fallback/proxy/imputation/synthetic values. D-001 coconut benchmark remains immutable.
 - Known gaps: production tier file is taxonomy, not recipe runtime; government fiscal ledger remains separate from national treasury/reserve flows; background policy multipliers lack matching fiscal journals; inflation has no approved basket/market adapter; server-authoritative market feed and internal-transfer elimination need proof.
+
+
+## Business sourcing and capital investment directive (2026-12-24)
+
+- Read `docs/04-economic-models/BUSINESS_SOURCING_MAKE_OR_BUY_AND_CAPITAL_CONTRACT.md` before changing procurement, production recipes, unit economics, fixed assets, depreciation, financing or company accounting.
+- Every input/process must allow external purchase, own production, affiliate transfer and hybrid sourcing where physically valid. A Tier 4 business buying 100% of inputs externally is a valid business model; vertical integration is optional, can be gradual and can be reversed.
+- Own production is never free. Include upstream materials, labor/payroll, utilities, process loss, quality, logistics, fixed costs, maintenance, capacity utilization, working capital and depreciation. Machine purchase is capex/fixed asset; do not expense full capex immediately. Loan principal is not expense; interest is.
+- Use the existing `AgroUnitEconomics` buy/own, opportunity-cost, capex and depreciation capability and `AccountingLedger` fixed-asset/liability/journal primitives where appropriate. Trace caller paths before adding or extending modules; no parallel engine.
+- Internal affiliate transfers move inventory and retain segment values but must be eliminated in consolidated revenue/cost. Reconcile lot quantities, carrying values, WIP and depreciation exactly once.
+- Do not invent supplier prices, machine prices, useful lives, yields, FCR, maggot substitution, conversion ratios, or tax/finance parameters. Preserve NULL and gate runtime until evidence/owner approval under D-009.
+- AT-039 is new and starts at 0%; AT-006 remains 15%. The new contract is not evidence of completed runtime integration.
