@@ -3,23 +3,23 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
-last_ci_run_id: 50611334272
-last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-master-integration-pass.md
+last_ci_verified_commit: 88fc5b5a783615637ae115344f59583c3bce6bc1
+last_ci_run_id: 51576168607
+last_ci_result: success_on_exact_sha_88fc5b5; sourcing_and_recipe_allocation_regressions_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-88fc5b5.md
 ---
 
 # STATUS — current work snapshot
 
 **Mandatory reading order:** first read `docs/01-governance/AGENT_HANDOFF.md` in full; then this STATUS; then `docs/01-governance/DECISIONS.md`; then `docs/01-governance/TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
-latest_ci_attempt_commit: 1807447f555f83a49d01c39334f40b71d854d53e
-latest_ci_attempt_run_id: 50611334272
-latest_ci_attempt_result: success_exact_sha_1807447
+latest_ci_attempt_commit: 88fc5b5a783615637ae115344f59583c3bce6bc1
+latest_ci_attempt_run_id: 51576168607
+latest_ci_attempt_result: success_exact_sha_88fc5b5
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
+- Current verified source/test checkpoint: `88fc5b5a783615637ae115344f59583c3bce6bc1`; targeted workflow run `51576168607` succeeded on this exact SHA. It includes the first sourcing/make-or-buy calculation and recipe-allocation regressions, all standalone Node suites, Library validation, inflation/fiscal and benchmark guards, browser smoke, and browser/E2E. Later governance-only commits are not covered by this run.
 - Live branch HEAD before the current tier-network documentation pass was `9f3c3d1e0a7217c420e72af92f26a674ac5b1265`; the feature branch matched that SHA. Current docs commits are recorded in the latest commit report.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
@@ -319,3 +319,15 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 
 - Master system-to-game integration pass (2026-12-24): TODO/STATUS/AGENT_HANDOFF/monthly handoff synchronized; see `docs/01-governance/commit-reports/2026-12-24-master-integration-pass.md`. Runtime unchanged; AT-034 remains 10%, AT-030 40%, AT-031 32%, AT-039 0%. Government/fiscal integration is still gated; adapter remains read-only. No CI run for documentation-only commits.
+
+
+## 2026-12-24 — runtime sourcing checkpoint
+
+- Code/test HEAD verified by CI: `88fc5b5a783615637ae115344f59583c3bce6bc1`, run `51576168607`, success. This is the source/test checkpoint, not a claim that the later documentation commits are CI-verified.
+- Added canonical sourcing modes to existing `js/unit_economics.js`: `buy_external`, `make_internal`, `transfer_affiliate`, `hybrid`; legacy `buy`/`own` remain aliases. Affiliate transfer price is separated from actual affiliate production cost for integrated-chain economics. Hybrid shares must sum to 1; missing cost/evidence blocks calculation.
+- Extended existing `js/commodity_transformation.js` to expose per-input sourcing mode, affiliate identity and external/internal/affiliate quantity allocation in the production plan. Execution still requires received stock. This is not yet supplier PO/receipt, own-production batch posting, intercompany inventory transfer or accounting posting.
+- Tests added: `tests/unit_economics.test.js`, `tests/commodity_transformation.test.js`. All standalone Node tests and all browser/E2E steps passed in run `51576168607`.
+- Four code/test commits have individual reports. TODO AT-039 is 10% (narrow calculation/planning slice only); AT-006 remains 15%; AT-034 remains 10%; AT-030 remains 40%; AT-031 remains 32%. No 60/60 commodity chain is complete.
+- Not yet proven: UI sourcing editor/save path, supplier and purchase order lifecycle, stock lot receipts, WIP, maggot/pellet/kangkung production batches, asset register/depreciation, payroll allocation, affiliate journals and consolidated elimination. See AGENT_HANDOFF sourcing checkpoint and TODO AT-039 for next actions.
+- No numeric supplier price, machine price/useful life, FCR, maggot yield/substitution, pellet recipe, tax rate or other unapproved game parameter was added. NULL remains blocked. D-001 coconut benchmark unchanged.
+- Governance updates after the tested source SHA: TODO commit `9f94f0f4f69ff7c9518238ba9debaf846f9d83d3`; AGENT_HANDOFF commit `6019ef427046bbcd81d1666f699e352f7d6e6f49`; monthly handoff commit `67e363603669f728b1cbb56b2a52dc61280a8ab1`. These are documentation-only; the branch must be fetched live for current HEAD.
