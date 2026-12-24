@@ -105,7 +105,7 @@ Status meanings:
 | 42 | Pala (Biji) | 09; 33 for essential oil | 09081100 (nutmeg, neither crushed nor ground); 09081200 (crushed/ground) | BTKI Chapter 9 separates nutmeg by whole vs crushed/ground form. Mace is separately classified under the same heading family and must not be included in the owner’s nutmeg-seed series. | SPECIFICATION_REQUIRED |
 | 43 | Vanili Kering | 09; 33 for extracts | 09051000 (neither crushed nor ground); 09052000 (crushed/ground) | BTKI Chapter 9 separates vanilla by whole vs crushed/ground form. The owner label says dried vanilla; confirm cured/dried whole pods before selecting 09051000. Vanilla extracts remain separate. | SPECIFICATION_REQUIRED |
 | 44 | Tebu | 12; 17 for sugar; 23 for bagasse/feed | 12129310 (sugar cane suitable for planting); 12129390 (other sugar cane) | BTKI Chapter 12 explicitly classifies sugar cane in 1212.93 and distinguishes planting-suitable from other cane. Owner farm-stage cane should map to the non-planting line only when its declared product matches; sugar and bagasse remain downstream co-products. | SPECIFICATION_REQUIRED |
-| 45 | Teh Pucuk Basah | 09; 21 for prepared extracts | — | Fresh plucked leaf is not automatically equivalent to manufactured green/black tea under HS 0902. Confirm classification treatment for fresh leaf. | SPECIFICATION_REQUIRED |
+| 45 | Teh Pucuk Basah | 09 only for processed tea stages; fresh leaf unresolved | — | ISO 20715:2023 distinguishes fresh tea leaf (plucked tender leaves/buds/shoots) from tea products made by characteristic processing. BPS SIRUSA 2025 separately records tea production as pucuk teh basah or teh kering. BTKI 0902 describes tea products; do not map fresh leaf to 0902.10/0902.20 leaves without a customs basis. | FRESH_LEAF_CLASSIFICATION_UNRESOLVED |
 | 46 | Lada Putih | 09 | 09041110 (whole white pepper); 09041210 (crushed/ground white pepper) | BTKI Chapter 9 explicitly distinguishes white pepper from black pepper and separates whole from crushed/ground forms. Confirm owner commodity is Piper white pepper, not other pepper species. | SPECIFICATION_REQUIRED |
 | 47 | Lada Hitam | 09 | 09041120 (whole black pepper); 09041220 (crushed/ground black pepper) | BTKI Chapter 9 explicitly distinguishes black pepper from white pepper and separates whole from crushed/ground forms. Confirm owner commodity is Piper black pepper; extracts remain separate. | SPECIFICATION_REQUIRED |
 | 48 | Karet (Lateks) | 40 | 40011011; 40011019; 40011021; 40011029 (natural rubber latex, by ammonia concentration and centrifuged-concentrate status) | BTKI 2022 explicitly classifies natural rubber latex under 4001.10 and separates ammonia content above/below 0.5% by volume and centrifuged concentrate vs other latex. Require both attributes; do not substitute smoked sheets (4001.21), TSNR (4001.22), cup lump or crumb rubber. | SPECIFICATION_REQUIRED |
@@ -596,3 +596,28 @@ The regulation does **not** establish a specific code for the owner's downstream
 Official source:
 - Permendag Nomor 8 Tahun 2025, Annex II, pages 12–13, Agriculture sector, Amorphophallus muelleri product list: https://repository.beacukai.go.id/peraturan/2025/03/3a050e9d8da9be6556312c154cd0986d-permendag-8-tahun-2025.pdf
 - BTKI 2022 Chapter 11 (general tuber flour residuals): https://repository.beacukai.go.id/download/2022/03/6e0e3730d4753db460e9553536ca2597-chapter-11-%28converted%29.pdf
+
+
+## 19. Fresh tea leaf (#45) remains distinct from manufactured tea
+
+The owner row is **Teh Pucuk Basah**, not dried/processed green tea or black tea. The distinction is supported by two independent product-stage sources:
+
+- **ISO 20715:2023, Tea — Classification of tea types**, defines “fresh tea leaf” as material plucked from tender leaves, buds and shoots of *Camellia sinensis*. It separately defines “tea” as products processed by characteristic techniques using fresh tea leaves. This establishes a product-stage boundary; it is not itself a customs tariff ruling.
+- **BPS SIRUSA 2025** activity metadata for plantation statistics describes tea production output in two forms: “pucuk teh basah” or “teh kering”. This confirms that BPS agricultural-production statistics treat fresh plucked shoots and dried tea as distinct output forms.
+- **BTKI 2022 heading 09.02** describes “tea, whether or not flavoured”. The specific lines include green tea not fermented in immediate packings (0902.10) and other green tea (0902.20), with leaf/other splits. These are descriptions of tea products; they do not explicitly identify raw fresh plucked leaves as a separate tariff line.
+
+Therefore, no HS8 code is assigned to #45 in this crosswalk. Do not force 0902.10.10, 0902.20.10 or another 0902 descendant onto fresh tea shoots solely because the row contains the word “tea”. A customs classification ruling or an explicit Indonesian tariff description for raw fresh tea leaves is still required.
+
+BPS's fresh-tea production indicator may support domestic production/yield research, but it does not resolve import HS8 classification or make 0902 trade data a proxy for fresh leaf production.
+
+### 19.1 Coverage remains unchanged
+
+- Candidate/partial HS8 coverage remains **59/60**.
+- The sole row without a directly checked candidate/partial HS8 set remains **#45 Teh Pucuk Basah**.
+- Owner-approved mappings remain **0/60**; direct BPS 2025 HS8 observations remain **0**; AT-033 remains **20%**.
+- No tea production values, HS8 trade observations, game prices, supplier costs or runtime parameters were added.
+
+Sources:
+- ISO 20715:2023, Tea — Classification of tea types: https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A20715%3Aed-1%3Av1%3Aen
+- BPS SIRUSA 2025, plantation company monthly data collection, tea production indicator: https://sirusa.web.bps.go.id/metadata/kegiatan/3116d320-4e66-7212-67a3-6d93e9d9ed68
+- PMK 26/PMK.010/2022, BTKI 2022 heading 09.02: https://peraturan.bpk.go.id/Home/Download/209374/26_PMK.010_2022.pdf
