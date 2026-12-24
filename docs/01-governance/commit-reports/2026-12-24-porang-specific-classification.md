@@ -5,6 +5,7 @@
 - TODO update: `ffa0b7ecd13fab921cf2b90e25f2d28326a6a51d` (parent `cc6d8ea008110e0809617078cf4d78e55f5ac15f`); updates AT-033 evidence and records the 58/60 → 59/60 delta.
 - STATUS update: `e156520829089241485d33e1ece68ceeeba64468` (parent `ffa0b7ecd13fab921cf2b90e25f2d28326a6a51d`); records current coverage and the remaining fresh-tea blocker.
 - Monthly handoff update: `d34a44a2f37281888543d55a3b946798e082d356` (parent `e156520829089241485d33e1ece68ceeeba64468`); appends the porang research checkpoint.
+- TODO blocker-count correction: `3f2cfac77457d7185e08b87b32f944064bcc429f` (parent `f93f9e25cedca28fe1f9a0d72cb88e251849cda7`); corrects the AT-033 narrative so #22 is partial at raw-tuber stage and only #45 remains without a directly checked candidate/partial HS8 set.
 - All commits are on `feat/production-tier-taxonomy`; no other branch was modified.
 
 ## Research result
