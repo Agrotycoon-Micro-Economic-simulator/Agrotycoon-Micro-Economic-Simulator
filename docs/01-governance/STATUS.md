@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 0f5dfc96c2bcfefba96f3b398878c26946aaffcf
 last_ci_run_id: 51589488239
 last_ci_result: success_on_exact_sha_0f5dfc9; registry_schema_and_runtime_bridge_plus_full_regression_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-0f5dfc9.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-8cad213.md
 ---
 
 # STATUS — current work snapshot
@@ -425,3 +425,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - This legacy executor is not connected to the new recipe registry. It reads `COMMODITY_ECONOMICS[*].processed` fields (`inputKg`, `outputQty`, `price`, `otherCost`) and does not meet the new evidence-approved BOM, multi-input sourcing, full cost schedule, WIP lifecycle, co-product allocation, CAPEX/depreciation, affiliate consolidation or registry approval requirements. The registry remains 9 source records / 0 recipes and read-only/fail-closed.
 - `AgroCommodityStorage.consumeLots()` mutates lot quantities only. Existing callers in `land.js` separately update aggregate inventory and inventoryCost inside their transaction boundary; standalone callers must not assume aggregate reconciliation. This is a caller contract, not a defect in the current callers.
 - No code/runtime promotion was made during this audit. Preserve legacy save/runtime behavior while designing a versioned, gated registry adapter. AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active. Source/test CI remains verified on exact SHA `0f5dfc96c2bcfefba96f3b398878c26946aaffcf`, run `51589488239`; this documentation-only audit correction is not covered by that run.
+
+
+## Legacy processed configuration inventory — 2026-12-24
+
+- `js/commodities.js` currently defines three `processed` configuration entries: kelapa, cabai_merah and jagung. `js/land.js::processCommodity()` explicitly excludes kelapa, so the two non-coconut legacy routes are sambal cabai kemasan 250 g and jagung bakar. The kelapa `processed` object is not a route through this executor and must not override D-001.
+- The two active legacy rows encode `inputKg`, `outputQty`, `price`, `otherCost`, product form/tier and route ID. They are legacy game configuration, not claim-level evidence records in the new registry. Preserve their current behavior while tracing provenance and seeking owner approval; do not silently copy them into recipe-registry.json.
+- Next adapter must distinguish a legacy compatibility path from an evidence-approved registry recipe, and must reject unsupported units, missing process evidence, unresolved conflicts, unapproved costs and any attempt to activate physical conversions while quantity calibration remains pending.

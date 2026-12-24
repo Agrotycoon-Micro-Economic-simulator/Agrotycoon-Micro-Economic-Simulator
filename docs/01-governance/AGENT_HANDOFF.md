@@ -450,3 +450,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - It is not the new registry-driven production system. It reads legacy `COMMODITY_ECONOMICS[*].processed` parameters (`inputKg`, `outputQty`, `price`, `otherCost`) and does not cover evidence-approved BOMs, multiple independently sourced inputs, complete labor/utilities/overhead schedule, WIP stages, co-product allocation, CAPEX/depreciation, affiliate transfer/consolidation or registry approval.
 - `consumeLots()` mutates FIFO lots only. Existing `land.js` callers separately update aggregate inventory and inventoryCost within snapshot/rollback transactions. Preserve this boundary and test all callers before refactoring.
 - Next: inventory the legacy processed rows and all callers; design a versioned adapter from approved registry records into runtime without silently promoting existing legacy numbers. Keep 9 sources / 0 registry recipes, D-009 gates, and task percentages unchanged. Exact CI success remains on source/test SHA `0f5dfc96c2bcfefba96f3b398878c26946aaffcf`, run `51589488239`; this handoff/doc update is docs-only.
+
+
+## 2026-12-24 — legacy processed-row inventory
+
+- `js/commodities.js` contains three `processed` objects: kelapa, cabai_merah and jagung. `js/land.js::processCommodity()` explicitly blocks kelapa; its active legacy routes are sambal cabai kemasan 250 g and jagung bakar.
+- These two active rows contain legacy game parameters (`inputKg`, `outputQty`, `price`, `otherCost`, tier and route metadata) and are not claim-level evidence records in `data/production/recipe-registry.json`. Do not automatically convert them into approved BOMs. Trace provenance and request owner approval before any parameter promotion or behavior change.
+- The kelapa processed config is not an authorized substitute for D-001's es kelapa benchmark. Keep the executor exclusion unchanged.
+- A future registry adapter must keep legacy compatibility separate from approved registry recipes, preserve existing save/runtime behavior, and enforce evidence, owner approval, product form, quantity and cost gates.
