@@ -247,3 +247,17 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   assert.equal(result.ok, false, "missing affiliate production cost blocks consolidated economics");
   assert.equal(result.metrics, null);
 }
+
+{
+  const missingAffiliateIdentity = structuredClone(scenario);
+  missingAffiliateIdentity.inputs[0] = {
+    id: "hybrid-feed", quantityPerOutput: 1, sourcingMode: "hybrid",
+    sourcingMix: { externalShare: 0.5, internalShare: 0, affiliateShare: 0.5 },
+    purchasePricePerUnit: 1000, transferPricePerUnit: 1100,
+    affiliateProductionCostPerUnit: 900, quantityEvidence: gameEvidence,
+    purchasePriceEvidence: gameEvidence, transferPriceEvidence: gameEvidence,
+    affiliateProductionCostEvidence: gameEvidence
+  };
+  assert.equal(economics.validateScenario(missingAffiliateIdentity).ok, false,
+    "affiliate share requires an explicit source business identity");
+}
