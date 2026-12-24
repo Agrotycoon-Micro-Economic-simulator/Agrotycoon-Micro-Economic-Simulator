@@ -2,7 +2,7 @@
 
 Status: **classification intake v0.1; research-only; not an approved tariff classification, price dataset, or runtime input.**  
 Branch: `feat/production-tier-taxonomy`  
-Checkpoint: 2026-12-20
+Checkpoint: 2026-12-24
 
 ## 1. Purpose and boundary
 
@@ -63,21 +63,21 @@ Status meanings:
 | 2 | Kelapa Biasa | 08; possibly 15 for derived oil | — | Same product-form split as #1; do not assume grade is separately coded. | SPECIFICATION_REQUIRED |
 | 3 | Padi | 10; 11 for milled products | — | Separate paddy for sowing, other paddy, husked, milled and broken rice. Owner node is farm-stage paddy; do not include milled rice imports in the same series. | MULTI_STAGE_UNRESOLVED |
 | 4 | Jagung | 10; 11/23 for processed/feed products | — | Separate seed maize, dry grain, sweet corn/cob and feed/industrial preparations. | SPECIFICATION_REQUIRED |
-| 5 | Cabai Rawit | 07; 09/20 for dried or prepared forms | — | Need fresh vs dried, whole vs crushed, and species/variety distinction. HS headings may group chili/pimento types not equivalent to the owner cultivar. | SPECIFICATION_REQUIRED |
+| 5 | Cabai Rawit | 07; 09/20 for dried or prepared forms | 07096010 (fresh chillies, genus Capsicum) | BTKI Chapter 7 lists chillies of genus Capsicum under 0709.60.10. Candidate applies only to fresh/chilled chilli; confirm botanical identity of the owner’s rawit variety and keep dried/crushed products in their separate headings. | SPECIFICATION_REQUIRED |
 | 6 | Bawang Merah | 07; 20 for prepared/pickled forms | 07031021; 07031029 | Bapanas NBM HS2022 guide distinguishes shallot bulbs for cultivation (07031021) and other shallots (07031029). Keep seed/planting material separate from marketable fresh bulbs. | HS8_CANDIDATE |
-| 7 | Kentang | 07; 20 for prepared products | — | Separate seed potatoes, fresh/chilled potatoes, frozen and processed forms; require current BTKI tariff-line check. | SPECIFICATION_REQUIRED |
+| 7 | Kentang | 07; 20 for prepared products | 07011000 (seed); 07019010 (chipping potatoes); 07019090 (other fresh/chilled potatoes); 07101000 (frozen) | BTKI Chapter 7 explicitly separates seed, chipping, other fresh/chilled and frozen potatoes. Owner farm-stage commodity must select the matching marketable product form; processed potato products remain separate. | SPECIFICATION_REQUIRED |
 | 8 | Tomat | 07; 20 for prepared products | 07020000 | Bapanas NBM HS2022 guide identifies fresh or chilled tomatoes. Processed tomato/paste/powder codes must remain separate from fresh tomatoes. | HS8_CANDIDATE |
-| 9 | Ketela Rambat | 07; 11/20 for flour/prepared forms | — | Separate fresh tubers, dried slices, starch/flour and prepared foods. | SPECIFICATION_REQUIRED |
-| 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | — | Separate fresh cassava, dried cassava, starch, flour and processed food. | SPECIFICATION_REQUIRED |
+| 9 | Ketela Rambat | 07; 11/20 for flour/prepared forms | 07142010 (frozen sweet potatoes); 07142090 (other sweet potatoes) | BTKI Chapter 7 names sweet potatoes under 0714.20 and separates frozen from other forms. Keep starch/flour and prepared products in downstream headings; confirm whether owner row is specifically Ipomoea batatas. | SPECIFICATION_REQUIRED |
+| 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | 07141011; 07141019; 07141091; 07141099 (cassava, form-specific lines) | BTKI Chapter 7 identifies cassava under 0714.10 and distinguishes dried chips, frozen and other tariff lines. Confirm the precise physical form and the full tariff-line scope before selecting one code; starch/flour and prepared products remain separate downstream nodes. | SPECIFICATION_REQUIRED |
 | 11 | Pisang | 08; 20 for prepared forms | Partial family: 08031010; 08031020; 08039010; 08039020; 08039030; 08039090 | BTKI Chapter 8 distinguishes plantains (fresh/dried) and other bananas, including Lady's finger, Cavendish, chestnut banana and other. Owner row is generic; choose code only after product/cultivar and fresh/dried form are stated. Do not combine tariff lines by default. | SPECIFICATION_REQUIRED |
 | 12 | Mangga | 08; 20 for prepared forms | 08045021 (fresh mango); 08045022 (dried mango) | BTKI Chapter 8 lists guavas, mangoes and mangosteens in the 0804.50 family; fresh and dried mango are separately identified. Owner node requires fresh/dried form; do not include guava or mangosteen. | SPECIFICATION_REQUIRED |
 | 13 | Kedelai | 12; 23 for oilcake/feed; 11 for flour | 12011000 (seed); 12019000 (other soybeans) | BTKI Chapter 12 separates soybean seed from other soybeans. The selected BPS-derived HS6 120190 line maps to the 12019000 tariff family, but the displayed value remains value-only screening evidence without quantity/weight. Keep soybean meal/oilcake and flour as separate downstream nodes. | SPECIFICATION_REQUIRED |
 | 14 | Pepaya | 08; 20 for prepared forms | 08072000 (fresh papayas) | BTKI Chapter 8 lists fresh melons and papayas under 0807.20. Keep dried, frozen and prepared papaya outside this fresh-fruit line. | HS8_CANDIDATE |
 | 15 | Kacang Tanah | 12; 20 for prepared forms | 12023000 (seed); 12024100 (in shell); 12024200 (shelled) | BTKI Chapter 12 separates groundnut seed from other groundnuts, then distinguishes in-shell and shelled forms. Roasted/cooked or prepared peanuts require separate classification. | SPECIFICATION_REQUIRED |
-| 16 | Kubis/Kol | 07; 20 for prepared forms | — | Need fresh/chilled vs dried/preserved; confirm cabbage subgroup in current BTKI. | SPECIFICATION_REQUIRED |
-| 17 | Wortel | 07; 20 for prepared forms | — | Separate fresh/chilled, dried, frozen and prepared forms. | SPECIFICATION_REQUIRED |
-| 18 | Buncis | 07 if fresh; 07/12 if dried legume | — | Owner means green bean vegetable; do not map to dried beans solely from the English word “bean”. Confirm fresh pod/shelled/dried form. | SPECIFICATION_REQUIRED |
-| 19 | Timun | 07; 20 for prepared forms | — | Fresh/chilled vs pickled/preserved; verify tariff line. | SPECIFICATION_REQUIRED |
+| 16 | Kubis/Kol | 07; 20 for prepared forms | 07049010 (round/drumhead cabbage); 07049030 (other cabbage) | BTKI Chapter 7 distinguishes round/drumhead cabbage from other cabbage under 0704.90. Confirm cultivar/type; Chinese mustard is separately classified and must not be merged into the owner cabbage row. | SPECIFICATION_REQUIRED |
+| 17 | Wortel | 07; 20 for prepared forms | 07061010 (fresh/chilled carrots) | BTKI Chapter 7 expressly identifies carrots under 0706.10.10. Candidate is limited to fresh/chilled carrots; dried, frozen and prepared products remain separate. | HS8_CANDIDATE |
+| 18 | Buncis | 07 if fresh; 07/12 if dried legume | Partial: 07082010 (French beans); 07082020 (long beans); 07082090 (other fresh leguminous vegetables) | BTKI Chapter 7 lists fresh leguminous vegetables under 0708.20 and separates French beans, long beans and other. “Buncis” ordinarily refers to French bean, but the owner’s botanical species and market form must be confirmed; dried shelled beans belong to Chapter 7.13 and are not interchangeable. | SPECIFICATION_REQUIRED |
+| 19 | Timun | 07; 20 for prepared forms | 07070000 (fresh/chilled cucumbers and gherkins) | BTKI Chapter 7 expressly identifies cucumbers and gherkins under 0707.00.00. Provisionally preserved cucumbers and prepared pickles must be classified separately. | HS8_CANDIDATE |
 | 20 | Jambu Biji | 08; 20 for prepared forms | 08045010 (guavas) | BTKI Chapter 8 identifies guavas within the 0804.50 family, separately from mangoes/mangosteens. This candidate is for fresh/dried guava in the tariff description; owner market stage and physical form still need to be fixed. | HS8_CANDIDATE |
 | 21 | Bawang Putih | 07; 20 for prepared forms | 07032010; 07032090; 07129010 | Bapanas NBM HS2022 guide identifies garlic bulbs for cultivation (07032010), other fresh/chilled garlic (07032090), and dried garlic (07129010). Keep planting, fresh and dried forms separate. | HS8_CANDIDATE |
 | 22 | Porang | 07; 11/12 for dried flour or plant extracts | — | Need corm fresh/dried, chips, glucomannan flour and extract nodes. Do not assume one HS8 code covers the value chain. | MULTI_STAGE_UNRESOLVED |
@@ -123,13 +123,13 @@ Status meanings:
 ## 4. Coverage snapshot — first pass
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **30/60** (#6, #8, #11, #12, #13, #14, #15, #20, #21, #23, #24, #39, #40, #41, #42, #43, #44, #46, #47, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
-- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **30/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
+- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **38/60** (#5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #23, #24, #39, #40, #41, #42, #43, #44, #46, #47, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
+- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **22/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-The 30 candidate/partial rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
+The 38 candidate/partial rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
@@ -168,6 +168,7 @@ No game price or game import-cost parameter is approved by this file. Any later 
 - BPS SIRUSA metadata, *Statistik Perdagangan Luar Negeri*: https://sirusa.web.bps.go.id/metadata/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
 - BPS National Export-Import Data: https://www.bps.go.id/id/exim
 - DJBC, BTKI 2022 overview and tariff-line chapters: https://www.beacukai.go.id/btki-dan-tarif
+- DJBC repository, official BTKI 2022 Chapter 7 table (vegetables, roots and tubers): https://repository.beacukai.go.id/download/2022/03/2a3a7583178b15d5830bf605d4955a43-chapter-7-%28converted%29.pdf
 - JDIH Kemenkeu, PMK 26/PMK.010/2022 and amendment history: https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022/view
 - Bapanas, *Panduan NBM Nasional 2023*, HS2022 mapping for tomato, shallot and garlic: https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1726675143.pdf
 
