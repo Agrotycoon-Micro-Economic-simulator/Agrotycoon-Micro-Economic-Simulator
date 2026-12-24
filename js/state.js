@@ -14,7 +14,7 @@ function defaultState(){
   stats:{es:0,whole:0,tengkulak:0,rotten:0,missedDays:0,lostSales:0},
   livingStock:{rice:2,lauk:0,oil:0,mie:0,tempe:0,sayur:0,egg:0},
   livingUseDays:{rice:0,egg:0,oil:0,mie:0,tempe:0,sayur:0,lauk:0},
-  unlockedAchievements:[],employees:[],finance:{debt:0,payablesPayroll:0},
+  unlockedAchievements:[],employees:[],finance:{debt:0,payablesPayroll:0,payablesTrade:0},
   landSystem:null,marketPrices:{},marketTransactions:[],marketPolicies:{productionTax:0.05,inputSubsidy:0,importTariff:0.05,interestRate:0.08,logisticsEfficiency:1,foodReserveDemand:0.05},marketLastTick:null
  };
 }
@@ -82,6 +82,7 @@ function loadSaved(){
    if(!S.finance)S.finance={debt:0,payablesPayroll:0};
    if(!Number.isFinite(S.finance.debt))S.finance.debt=0;
    if(!Number.isFinite(S.finance.payablesPayroll))S.finance.payablesPayroll=0;
+   if(!Number.isFinite(S.finance.payablesTrade))S.finance.payablesTrade=0;
    if(!Number.isFinite(S.quarterOpenedDay))S.quarterOpenedDay=null;
    if(!S.purchases)S.purchases={seedlingMonth:0,externalCoconutMonth:0};
    if(!S.landSystem)S.landSystem=null;
