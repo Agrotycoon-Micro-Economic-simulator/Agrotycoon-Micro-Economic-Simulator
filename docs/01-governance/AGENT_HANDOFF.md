@@ -425,3 +425,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Source variation must remain explicit. Do not merge different marinades/sambal recipes or infer a canonical BOM by averaging. A recipe must be tested/standardized for a specific business and serving specification before operational promotion.
 - Latest source/test CI checkpoint before this intake: dfbe6c787f672eb01f6f8b305e9d7b025f8a8010, run 51585960452 success 18/18. Re-run exact-SHA CI for the new source records and tests.
 - Recipe registry currently has 8 source records but 0 recipe rows. AT-039 20%; AT-006 15%; D-001 immutable; D-009 active.
+
+
+## 2026-12-24 — recipe registry runtime bridge checkpoint
+
+- `js/production_recipe_registry.js` is a read-only browser/Node registry loader and fail-closed validator. It is loaded after `js/commodity_transformation.js` in `index.html`; browser mode fetches `../data/production/recipe-registry.json` relative to the script URL. It validates registry/source/claim IDs, source type/status enums, conflict claims (must remain blocked), recipe evidence source references and approval/runtime gate consistency. It does not execute production or map the v1.1 recipe schema into the legacy transformation planner.
+- `ACADEMIC-OPS-001` is a single-business academic case study from ITERA (Pecel Lele Berkah, Bandar Lampung). It reports 10 kg lele / 100 fish / 50 portions per day in December 2024, with reported revenue; it separately compares four-week 2024 vs 2025 revenue after a location change. Every claim is research-only. Do not generalize this case to all warungs or convert it into a recipe/HPP default.
+- The 10 kg / 100 fish / 50 portions statement implies about 200 g raw fish per portion, but that is a derived interpretation, not cooked serving weight. Preserve it as a candidate denominator only.
+- Runtime test file: `tests/production-recipe-registry-runtime.test.js`; workflow runs it with the schema test. Tests cover load, source classification, duplicate IDs, missing evidence references and blocked conflicts.
+- Registry currently contains 9 source records and 0 recipe rows. No numeric recipe, feed, yield, machine or cost assumptions promoted. Keep AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active. Verify exact source/test SHA CI before treating this bridge as verified.

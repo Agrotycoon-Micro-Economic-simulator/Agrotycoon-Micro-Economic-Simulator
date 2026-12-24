@@ -400,3 +400,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Recipe evidence registry now contains 8 source records: Library gameplay video, owner-confirmed D-001 business record, and six public non-government recipe/video/media sources. Source families represented: video_library, owner_business_record, online_video, recipe_website and online_media.
 - Pecel lele source records cover 1 kg, 500 g and 5 kg catfish batch contexts, ingredient/marinade/process claims, a 30–40-portion sambal claim, and one six-portion household cost report. All web recipe claims remain research-only; household costs are not commercial HPP. Variants are not averaged or promoted to one canonical BOM.
 - Registry contains 0 recipe rows. AT-001 65%, AT-021 65%, AT-039 20%; AT-006 remains 15%. D-001 immutable; D-009 active. Latest source/test SHA is CI-verified; subsequent documentation-only commits are not.
+
+
+## 2026-12-24 — read-only recipe registry runtime bridge
+
+- Added `js/production_recipe_registry.js` and loaded it after `commodity_transformation.js` in `index.html`. It fetches the versioned registry, validates provenance/source IDs/claim eligibility/recipe evidence references, and fails closed. It is deliberately read-only; it does not execute batches or translate recipe quantities into physical units.
+- Added `ACADEMIC-OPS-001`, an ITERA Industrial Engineering final project on Pecel Lele Berkah. The thesis reports a December 2024 lele throughput baseline of 10 kg / 100 fish / 50 portions per day, plus 31-day revenue and a separate 28-day 2024-vs-2025 revenue comparison after location change. All source claims remain `research_only`; no universal recipe, current price or HPP is inferred.
+- Added runtime tests for valid loading, academic source classification, duplicate IDs, broken evidence references and conflict-claim blocking. Exact-SHA CI is pending.
+- Registry now has 9 source records and 0 recipes. No production runtime values promoted. AT-005 55%; AT-006 15%; AT-021 65%; AT-039 20%; D-001 immutable; D-009 active.

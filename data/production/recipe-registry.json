@@ -11,7 +11,8 @@
     "Source records accept government and non-government evidence, including owner business records, Library videos, online videos, recipe websites, media, menus, marketplace listings, supplier quotes and field observations. Source type does not by itself establish truth or operational approval.",
     "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values.",
     "OWNER-BIZ-001 records the owner-confirmed immutable D-001 coconut/warung benchmark as first-class evidence. Preserve its scope and all-in selling-price boundary; the harvest-wage arithmetic conflict remains blocked.",
-    "Added six public recipe/video/media sources for pecel lele and sambal. These are research candidates only; recipe quantities and yields differ by source and scale. The Cookpad Rp36,000 cost is a 2021 household cook's self-reported estimate, not a current commercial shop cost. No recipe row is promoted to runtime."
+    "Added six public recipe/video/media sources for pecel lele and sambal. These are research candidates only; recipe quantities and yields differ by source and scale. The Cookpad Rp36,000 cost is a 2021 household cook's self-reported estimate, not a current commercial shop cost. No recipe row is promoted to runtime.",
+    "ACADEMIC-OPS-001 is a single-case academic business study for Pecel Lele Berkah, Bandar Lampung. It provides shop-scale throughput and sales context, but is not an audited universal recipe, current price list, or standard HPP. Preserve the 2024 calendar-month and 2024/2025 28-day comparison bases separately; do not extrapolate to other shops or regions."
   ],
   "sourceRecords": [
     {
@@ -329,6 +330,52 @@
           "claimType": "ingredient",
           "statement": "Artikel merangkum marinasi bawang putih, kunyit, jahe, lada putih, ketumbar, garam, penyedap dan air; lauk tambahan tempe, tahu, nasi, timun, kemangi dan jeruk limau; sambal menggunakan bawang merah, bawang putih, kemiri, cabai rawit, terasi dan tomat.",
           "locator": "JawaPos — bahan dan rahasia sambal.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-OPS-001",
+      "sourceType": "academic_publication",
+      "title": "Perancangan Strategi Pengembangan Usaha Pecel Lele Berkah Berdasarkan Analisis Kelayakan Bisnis Menggunakan Metode AHP",
+      "creatorPublisher": "Jeremia Yose Sijabat — Institut Teknologi Sumatera, Program Studi Teknik Industri",
+      "sourceLocator": "https://repo.itera.ac.id/assets/file_upload/SB2610230026/120190191_18.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2026-09-21",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-OPS-001-C01",
+          "claimType": "quantity",
+          "statement": "Pada Desember 2024, Pecel Lele Berkah menggunakan rata-rata 10 kg lele atau sekitar 100 ekor per hari dan mengolahnya menjadi 50 porsi; basis observasi ini sekitar 200 g lele mentah per porsi, bukan berat sajian matang.",
+          "locator": "PDF halaman tercetak 5–6; bagian data penjualan Desember 2024.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-OPS-001-C02",
+          "claimType": "revenue",
+          "statement": "Dokumen melaporkan 50 porsi lele per hari menghasilkan pendapatan Rp750.000; akumulasi 31 hari dilaporkan 310 kg lele, 3.100 ekor, 1.550 porsi dan Rp23.250.000 pendapatan.",
+          "locator": "PDF halaman tercetak 5–6; data penjualan Desember 2024.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-OPS-001-C03",
+          "claimType": "revenue",
+          "statement": "Untuk perbandingan empat minggu atau 28 hari, dokumen mencatat omzet Rp41.160.000 pada Desember 2024 dan Rp34.980.000 pada Desember 2025 setelah perpindahan lokasi, turun Rp6.180.000 atau sekitar 15,01%.",
+          "locator": "PDF halaman tercetak 7–8; grafik dan uraian perbandingan omzet.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-OPS-001-C04",
+          "claimType": "business_model",
+          "statement": "Penelitian menghubungkan perubahan kinerja usaha dengan perpindahan lokasi sekitar 96,09 meter dan menilai faktor lokasi, promosi, harga serta produk melalui AHP dan Voice of Customer.",
+          "locator": "PDF abstrak dan halaman tercetak 5, 8; hasil AHP/VoC pada abstrak.",
           "status": "observed",
           "operationalEligibility": "research_only"
         }
