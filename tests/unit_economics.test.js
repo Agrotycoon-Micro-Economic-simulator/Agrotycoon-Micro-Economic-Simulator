@@ -191,3 +191,59 @@ const scenario = {
 }
 
 console.log("PASS: unit economics quantity-contract guard prevents unverified physical conversion.");
+
+
+// Sourcing modes used by the business chain: affiliate transfers are priced
+// in the receiving unit P&L but consolidated at the affiliate's production cost.
+{
+  const affiliate = structuredClone(scenario);
+  affiliate.id = "affiliate-transfer-input";
+  affiliate.inputs[0] = {
+    id: "pellet", quantityPerOutput: 0.25, sourcingMode: "transfer_affiliate",
+    affiliateBusinessId: "group-feed-mill", transferPricePerUnit: 1200,
+    affiliateProductionCostPerUnit: 900, quantityEvidence: gameEvidence,
+    transferPriceEvidence: gameEvidence, affiliateProductionCostEvidence: gameEvidence
+  };
+  const result = economics.calculate(affiliate);
+  assert.equal(result.ok, true);
+  assert.equal(result.inputBreakdown[0].sourcingMode, "transfer_affiliate");
+  assert.equal(result.inputBreakdown[0].standCashCost, 300000);
+  assert.equal(result.inputBreakdown[0].integratedChainCost, 225000,
+    "consolidated chain uses actual affiliate production cost, not internal transfer revenue");
+}
+
+{
+  const hybrid = structuredClone(scenario);
+  hybrid.id = "hybrid-pellet-maggot-feed";
+  hybrid.inputs[0] = {
+    id: "feed", quantityPerOutput: 0.25, sourcingMode: "hybrid",
+    sourcingMix: { externalShare: 0.4, internalShare: 0.4, affiliateShare: 0.2 },
+    purchasePricePerUnit: 2000, ownProductionCostPerUnit: 900,
+    marketOpportunityPricePerUnit: 1800, transferPricePerUnit: 1500,
+    affiliateProductionCostPerUnit: 1000, affiliateBusinessId: "group-feed-mill",
+    quantityEvidence: gameEvidence, purchasePriceEvidence: gameEvidence,
+    ownProductionCostEvidence: gameEvidence, marketOpportunityPriceEvidence: gameEvidence,
+    transferPriceEvidence: gameEvidence, affiliateProductionCostEvidence: gameEvidence
+  };
+  const result = economics.calculate(hybrid);
+  assert.equal(result.ok, true);
+  assert.equal(result.inputBreakdown[0].standCashCost, 275000);
+  assert.equal(result.inputBreakdown[0].integratedChainCost, 340000);
+  assert.equal(result.inputBreakdown[0].opportunityValue, 430000);
+  const invalidMix = structuredClone(hybrid);
+  invalidMix.inputs[0].sourcingMix.affiliateShare = 0.3;
+  assert.equal(economics.validateScenario(invalidMix).ok, false, "hybrid sourcing shares must sum to one");
+}
+
+{
+  const unknownAffiliate = structuredClone(scenario);
+  unknownAffiliate.inputs[0] = {
+    id: "internal-feed", quantityPerOutput: 1, sourcingMode: "transfer_affiliate",
+    affiliateBusinessId: "feed-mill", transferPricePerUnit: 1000,
+    affiliateProductionCostPerUnit: null, quantityEvidence: gameEvidence,
+    transferPriceEvidence: gameEvidence, affiliateProductionCostEvidence: gameEvidence
+  };
+  const result = economics.calculate(unknownAffiliate);
+  assert.equal(result.ok, false, "missing affiliate production cost blocks consolidated economics");
+  assert.equal(result.metrics, null);
+}
