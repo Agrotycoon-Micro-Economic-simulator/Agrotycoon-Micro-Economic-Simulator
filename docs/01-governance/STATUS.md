@@ -6,10 +6,19 @@ updated_at: 2026-12-24
 last_ci_verified_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
 last_ci_run_id: 51579152584
 last_ci_result: success_on_exact_sha_fdf94fb; supplier_receipt_and_persistent_double_entry_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-ebdea37.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-e6a5eb9.md
 ---
 
 # STATUS — current work snapshot
+
+## Verified state and execution boundary — 2026-12-24
+
+- Live branch HEAD at this audit: `4c24d551f03f62ca51bf1448b36a7779cf764888`. The individual report for the preceding docs-only commit `e6a5eb9f3fad5633cb1b6d92414f9f45017dbd9f` is `docs/01-governance/commit-reports/2026-12-24-e6a5eb9.md`.
+- Latest source/test checkpoint remains `fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f`; Actions run `51579152584` passed on that exact SHA (18/18 steps). Neither `e6a5eb9` nor the report commit `4c24d551f03f62ca51bf1448b36a7779cf764888` is source/test CI-verified; both are documentation-only.
+- Production readiness audit: `js/commodity_transformation.js` exposes recipe validation/planning, not a production executor. The plan's `totalCost` currently covers recipe cost lines only and excludes material consumption valuation. `js/commodity_storage.js` exposes FIFO lot-consumption planning and mutation, but `consumeLots()` does not reconcile aggregate `landSystem.inventory` or `inventoryCost`; callers must do so transactionally.
+- No canonical production-recipe/BOM registry or production batch executor was found in the audited repository tree. The 60-item storage catalogue is not proof of recipe coverage; intermediate products must have explicit inventory identity/profile before they can be produced or stored. Do not invent maggot/pellet recipes, yields, conversion ratios, FCR, prices, or machine assumptions.
+- Therefore make-internal production is still blocked at the data/contract integration boundary. Next step is to define and validate the recipe registry contract against existing tier/network documents, then implement an idempotent material-issue-to-WIP transaction only after output identities, quantities, valuation and conversion-cost treatment are explicit. Keep external purchase, affiliate transfer/consolidation, fixed assets, payroll and government/fiscal/macro tasks in AT-039 and their existing task IDs.
+
 
 **Mandatory reading order:** first read `docs/01-governance/AGENT_HANDOFF.md` in full; then this STATUS; then `docs/01-governance/DECISIONS.md`; then `docs/01-governance/TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 

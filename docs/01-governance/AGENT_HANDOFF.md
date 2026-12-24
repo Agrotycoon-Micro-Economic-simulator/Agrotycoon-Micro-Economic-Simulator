@@ -150,6 +150,17 @@ Dokumen domain existing yang harus dipertahankan dan dirujuk, bukan diduplikasi:
 
 Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan, dan status kerja; dokumen domain menyimpan spesifikasi dan bukti rinci. Buka arsip legacy hanya jika membutuhkan jejak historis atau alasan keputusan lama.
 
+
+## 2026-12-24 — next engineering boundary: production recipe registry and WIP
+
+- The supplier procurement receipt flow is implemented and verified on exact source/test SHA `fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f` (Actions run `51579152584`, success 18/18). The current branch HEAD is documentation-only and must not be described as CI-verified.
+- The existing transformation module is a planner, not an executor. It computes input/output quantities and sourcing splits; its `totalCost` covers only declared recipe costs, not consumed material cost. The storage module can plan FIFO consumption and mutate lots, but the mutation function does not update aggregate stock quantity/cost.
+- Repository tree audit found no canonical recipe/BOM registry and no production batch executor. A 60-item storage catalogue does not mean 60 production recipes exist. Do not create invented recipe data for catfish feed, maggot, pellet, kangkung or warung.
+- Before runtime execution: define a versioned recipe/BOM registry contract; identify every input/output commodity and its registered storage profile; keep quantity units on the existing unconverted simulation-unit contract unless separately approved; require complete evidence for quantities/costs and explicit allocation shares for multiple outputs/by-products; define conversion-cost settlement and WIP completion semantics.
+- First runtime transaction after that gate: idempotent material issue into WIP. It must aggregate repeated input IDs, preflight FIFO plans for all inputs before mutation, reject unknown lot/aggregate cost, reconcile both lots and aggregate inventory/cost, post balanced Dr WIP / Cr raw-material journals, persist batch/idempotency state, and rollback on any failure. It must not create finished goods until conversion costs and output allocation are complete.
+- Follow-on sequence: conversion-cost settlement → WIP completion and finished lots → affiliate transfer with both-entity journals and consolidation elimination → fixed assets/CAPEX/depreciation/maintenance → payroll/utilities/working capital → business P&L. Continue supplier settlement/market linkage and government/fiscal/CPI/PPI/macro integration in parallel under TODO.
+- Detailed audit is recorded in TODO AT-039 and STATUS. Unknown FCR, maggot yield/substitution, pellet formulation, physical conversion, machine price/useful life and other parameters remain NULL/blocked.
+
 ## 10. Handoff dan pelaporan
 
 ### 10.1 Protokol wajib untuk chat/agent baru
