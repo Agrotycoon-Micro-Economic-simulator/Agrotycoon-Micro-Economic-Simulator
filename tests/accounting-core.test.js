@@ -137,3 +137,26 @@ test("contra accounts carry negative statement balances for contra assets and re
   assert.equal(ledger.balanceSheet().assets, 800);
   assert.equal(ledger.balanceSheet().balanced, true);
 });
+
+test("accounting ledger snapshot restores journals, idempotency and closed periods", () => {
+  const ledger = seedLedger();
+  ledger.post({
+    id: "snapshot-purchase", idempotencyKey: "snapshot:purchase:1", period: "2026-12",
+    date: "2026-12-02", description: "Pembelian persediaan", source: "procurement",
+    lines: [{ accountCode: "1200", debit: 250000 }, { accountCode: "1000", credit: 250000 }]
+  });
+  ledger.closePeriod("2026-11");
+  const restored = AccountingLedger.fromSnapshot(ledger.toSnapshot());
+  assert.equal(restored.journals.length, 2);
+  assert.equal(restored.accountBalance("1200"), 250000);
+  assert.equal(restored.post({
+    id: "snapshot-purchase", idempotencyKey: "snapshot:purchase:1", period: "2026-12",
+    date: "2026-12-02", description: "Pembelian persediaan",
+    lines: [{ accountCode: "1200", debit: 250000 }, { accountCode: "1000", credit: 250000 }]
+  }).id, "snapshot-purchase");
+  assert.throws(() => restored.post({
+    id: "closed-period-journal", period: "2026-11", date: "2026-11-30",
+    description: "Tidak boleh posting", lines: [{ accountCode: "1000", debit: 1 }, { accountCode: "4000", credit: 1 }]
+  }), error => error.code === "PERIOD_CLOSED");
+  assert.equal(restored.audit().journalsBalanced, true);
+});

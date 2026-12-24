@@ -163,4 +163,13 @@ if(!S || S.ledger.length === 0){
  }
  h+='</div>';
 }
+if(S.accountingLedger&&typeof AgroAccountingCore!=="undefined"){
+ try{
+  const structuredLedger=AgroAccountingCore.AccountingLedger.fromSnapshot(S.accountingLedger);
+  const audit=structuredLedger.audit();
+  h+='<div class="panel"><h3>📚 Ledger Double-Entry Terstruktur</h3><p>Jurnal tersimpan: '+audit.journalCount+' · Debit: '+rp(audit.totalDebit)+' · Kredit: '+rp(audit.totalCredit)+' · Seimbang: '+(audit.journalsBalanced&&audit.trialBalanceBalanced?'Ya':'Tidak')+'</p><div class="scroll"><table><tr><th>Periode</th><th>Tanggal simulasi</th><th>Entitas</th><th>Transaksi</th><th>Debit</th><th>Kredit</th></tr>';
+  structuredLedger.journals.slice(-100).reverse().forEach(j=>{const debits=j.lines.filter(l=>l.debit>0).map(l=>l.accountName+' '+rp(l.debit)).join(' / ');const credits=j.lines.filter(l=>l.credit>0).map(l=>l.accountName+' '+rp(l.credit)).join(' / ');h+='<tr><td>'+accEscape(j.period)+'</td><td>'+accEscape(j.date)+'</td><td>'+accEscape(j.entityId)+'</td><td>'+accEscape(j.description)+'</td><td>'+accEscape(debits)+'</td><td>'+accEscape(credits)+'</td></tr>';});
+  h+='</table><p class="accounting-note">Ledger ini menyimpan transaksi double-entry baru yang telah terhubung ke Accounting Core. Jurnal historis pada S.ledger belum otomatis dimigrasikan ke ledger terstruktur.</p></div></div>';
+ }catch(error){h+='<div class="panel"><p class="accounting-note">Ledger terstruktur tidak dapat dipulihkan: '+accEscape(error.message)+'</p></div>';}
+}
 accDiv.innerHTML=h;

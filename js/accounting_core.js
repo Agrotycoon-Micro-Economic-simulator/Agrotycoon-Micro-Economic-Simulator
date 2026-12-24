@@ -188,6 +188,36 @@
       return this.journals.filter(journal => (!period || journal.period === period) && (!entityId || journal.entityId === entityId));
     }
 
+    toSnapshot() {
+      return {
+        currency: this.currency,
+        accounts: Array.from(this.accounts.values()).map(account => clone(account)),
+        journals: this.journals.map(journal => clone(journal)),
+        closedPeriods: Array.from(this.closedPeriods)
+      };
+    }
+
+    static fromSnapshot(snapshot = {}) {
+      if (!snapshot || typeof snapshot !== "object" || !Array.isArray(snapshot.journals || [])) {
+        throw new AccountingError("INVALID_SNAPSHOT", "Snapshot ledger tidak valid.");
+      }
+      const accounts = Array.isArray(snapshot.accounts) && snapshot.accounts.length ? snapshot.accounts : undefined;
+      const ledger = new AccountingLedger({ currency: snapshot.currency || "IDR", accounts });
+      (snapshot.journals || []).forEach(journal => {
+        if (!journal || !Array.isArray(journal.lines)) throw new AccountingError("INVALID_SNAPSHOT", "Jurnal dalam snapshot tidak valid.");
+        ledger.post({
+          id: journal.id, period: journal.period, date: journal.date, description: journal.description,
+          entityId: journal.entityId, source: journal.source, sourceTransactionId: journal.sourceTransactionId,
+          idempotencyKey: journal.idempotencyKey,
+          lines: journal.lines.map(line => ({
+            accountCode: line.accountCode, debit: line.debit, credit: line.credit, memo: line.memo
+          }))
+        });
+      });
+      (Array.isArray(snapshot.closedPeriods) ? snapshot.closedPeriods : []).forEach(period => ledger.closePeriod(period));
+      return ledger;
+    }
+
     audit(options = {}) {
       const journals = this._select(options);
       const unbalanced = journals.filter(journal => journal.totalDebit !== journal.totalCredit);
