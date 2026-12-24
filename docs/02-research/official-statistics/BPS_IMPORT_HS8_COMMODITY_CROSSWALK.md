@@ -621,3 +621,52 @@ Sources:
 - ISO 20715:2023, Tea — Classification of tea types: https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A20715%3Aed-1%3Av1%3Aen
 - BPS SIRUSA 2025, plantation company monthly data collection, tea production indicator: https://sirusa.web.bps.go.id/metadata/kegiatan/3116d320-4e66-7212-67a3-6d93e9d9ed68
 - PMK 26/PMK.010/2022, BTKI 2022 heading 09.02: https://peraturan.bpk.go.id/Home/Download/209374/26_PMK.010_2022.pdf
+
+
+## 20. BPS 2025 public products and WebAPI commercial-use gate (2026-12-24)
+
+This update separates the public annual/monthly dissemination products from the restricted 2025 IHPI administrative-variable records and from the credentialed WebAPI route.
+
+### 20.1 Public annual and monthly products located
+
+| Product | Official metadata | What it can establish | What it does not establish from the accessible abstract/metadata |
+|---|---|---|---|
+| *Statistik Perdagangan Luar Negeri Indonesia Impor 2025* | Catalogue 8202027; Publication 06100.26023; released/revised 4 Aug 2026; 27.71 MB | Annual national import control total: USD 241,362.6 million, comprising oil/gas USD 32,735.2 million and non-oil/gas USD 208,627.4 million. | The accessible abstract does not expose the HS8-by-origin/month/unit/quantity/CIF rows or a machine-readable table schema. Do not count this as HS8 extraction. |
+| *Statistik Perdagangan Luar Negeri Bulanan Impor Desember 2025* | Catalogue 8202040; Publication 06100.26006; released 27 Feb 2026; 4.77 MB | December 2025 national monthly control: import value USD 23,834.1 million and volume 24,662.5 thousand tonnes; headline origin/port context. | The accessible abstract does not expose commodity HS8 lines or the declared-unit/quantity/CIF field set. Do not infer HS8 data from headline aggregates. |
+| BPS PPID 2025 public-information register | Permanent softcopy entries include monthly import bulletins (verified examples: Jan, May, Jun and Jul 2025) | Confirms the existence of public monthly import bulletin products. | The register is an inventory of publications, not a data extract or proof of HS8 granularity. The complete set of monthly bulletins and their exact table contents still requires retrieval and inspection. |
+
+The 2025 annual import publication is suitable as a **national annual reconciliation control**, not as a substitute for commodity-level observations. The December 2025 bulletin is a **monthly national control**, not a commodity-level observation. The source's public abstract and the metadata record are insufficient to populate owner commodity HS8 rows.
+
+### 20.2 Official WebAPI capability and legal-use gate
+
+- Current BPS WebAPI documentation describes read-only JSON/GET services and explicitly lists foreign trade among the available service categories. This establishes that a foreign-trade API service exists in the current WebAPI product description; it does **not** establish the current endpoint path, exact parameters, 2025 availability, returned HS granularity or access to the activity-77198 restricted variables.
+- BPS requires user/application registration and an API credential. Tokens are unique and confidential; they must not be pasted into chat, source files, public repository content, issue comments or documentation.
+- BPS's current WebAPI Terms state that commercial use is allowed only after BPS approval or under a cooperation agreement/other BPS-determined terms. WebAPI access is described as free only for use that complies with its terms; this is not blanket permission for a commercial game.
+- The Terms also prohibit scraping/harvesting/polling patterns that burden the service and prohibit circumventing rate limits or access controls. Do not reverse-engineer or automate an undocumented endpoint as a workaround.
+- Therefore, **do not implement or call the WebAPI for Agrotycoon until the owner confirms the commercial-use approval/agreement requirement with BPS and supplies an approved credential through a protected execution secret**. Never request the key in chat. If BPS does not approve the API use, continue with public portal/publication routes or an explicit BPS data-access request.
+
+### 20.3 Controlled public-portal query constraint
+
+The current public BPS EXIM page warns that selecting more than five HS codes can cause the browser to crash or fail due to processing load. The controlled query plan therefore remains batches of at most five candidate HS8 codes, with year 2025, import direction, all available months and origins, and port as a separate optional dimension. This is a portal stability constraint, not a guarantee that every filter combination or variable is available.
+
+The public portal's currently indexed default view is national HS2 monthly summary. That default view is not an HS8 query result. An actual explicit query, generated table, downloaded file and schema inspection are still required before storing observations.
+
+### 20.4 Updated gate state
+
+- 2025 annual import publication metadata: **verified**; annual national total available in the abstract.
+- December 2025 monthly import bulletin metadata: **verified**; monthly national headline total available in the abstract.
+- Monthly import bulletin public softcopy entries: **verified for selected months only**; complete month coverage and HS8 table scope not yet inspected.
+- Official WebAPI foreign-trade service category: **verified as a current service category**.
+- Exact current official foreign-trade endpoint schema and 2025 HS8 response: **not verified**.
+- WebAPI commercial-use approval/agreement for Agrotycoon: **not obtained / not confirmed**.
+- Public EXIM HS8 query/download and downloaded schema: **not executed/inspected in this environment**.
+- Direct BPS 2025 HS8 observations stored: **0**; owner-approved customs mappings: **0/60**; AT-033 remains **20%**.
+- No BPS annual/monthly national control total is assigned to an individual owner commodity. No HS2/HS6 or annual total is converted into HS8 quantity, CIF, unit value or supplier cost.
+
+Official sources:
+- BPS, *Statistik Perdagangan Luar Negeri Indonesia Impor 2025*: https://www.bps.go.id/id/publication/2026/08/04/29900d4157c9ba7ad7fc72ea/statistik-perdagangan-luar-negeri-indonesia-impor-2025
+- BPS, *Statistik Perdagangan Luar Negeri Bulanan Impor Desember 2025*: https://www.bps.go.id/id/publication/2026/02/27/38b35e15d88b99f68d6960d6/statistik-perdagangan-luar-negeri-bulanan-impor-desember-2025.html
+- BPS PPID, *Daftar Informasi Publik 2025*: https://ppid.bps.go.id/upload/doc/Daftar_Informasi_Publik_2025_1754747157.pdf
+- BPS WebAPI documentation: https://webapi.bps.go.id/documentation/
+- BPS WebAPI developer and Terms of Use: https://webapi.bps.go.id/developer/
+- BPS National Export-Import Data portal: https://www.bps.go.id/en/exim
