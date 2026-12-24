@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter1-4.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-hs8-access-audit.md
 ---
 
 # STATUS — current work snapshot
@@ -20,7 +20,7 @@ latest_ci_attempt_result: success_exact_sha_1807447
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
 - Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
-- Live HEAD at this supplier/import source-lineage audit start: `ea82f453bd92e6bff6eb81e0830edfc998c61d73`; this audit and later report/status commits are documentation-only.
+- Live HEAD at the start of the 2026-12-24 BPS access follow-up: `38714c162f2e25de8464af3f0a19c9b4e8b6cbed` (confirmed identical to `feat/production-tier-taxonomy`). The BPS access follow-up is documentation/research-only.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -220,3 +220,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Owner-approved mappings remain 0/60; direct BPS 2025 HS8 observations remain 0. AT-033 remains 20%.
 - No import quantities, net weights, CIF, unit values, tariff rates, supplier costs, game prices, runtime state, fiscal postings or es-kelapa benchmark changed. Research/documentation only; no CI run is claimed.
 - Latest report: `docs/01-governance/commit-reports/2026-12-24-btki-chapter1-4.md`.
+
+
+## BPS 2025 HS8 access follow-up — 2026-12-24
+
+- Branch checkpoint before this documentation follow-up: `38714c162f2e25de8464af3f0a19c9b4e8b6cbed`; GitHub compare against `feat/production-tier-taxonomy` returned identical (ahead 0 / behind 0).
+- Refined BPS metadata interpretation: activity 77198 is the 2025 IHPI compilation; its HS8, origin, unit, quantity, net-weight, CIF and unit-value variable pages are access-limited. Activity 51257 is a separate 2023 monthly import-statistics metadata record with HS8/BTKI 2022 and public digital softcopy but no microdata.
+- BPS EXIM portal filters and public 2025 monthly import bulletin records establish a plausible public retrieval route, but no explicit 2025 HS8 query/download has been executed or inspected. Full HS8 + origin + declared unit/quantity + net kg + CIF access remains unverified.
+- Direct BPS 2025 HS8 observations: 0. Owner-approved mappings: 0/60. Candidate/partial tariff-line coverage remains 52/60; remaining rows 8/60. AT-033 remains 20%.
+- Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. The docs-only follow-up has no CI run and does not inherit that pass.
+- No runtime, game-price/floor-ceiling, inflation, government, supplier-cost, inventory, fiscal or es-kelapa values changed.
