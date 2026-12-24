@@ -278,3 +278,12 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Internal affiliate transfers move inventory and retain segment values but must be eliminated in consolidated revenue/cost. Reconcile lot quantities, carrying values, WIP and depreciation exactly once.
 - Do not invent supplier prices, machine prices, useful lives, yields, FCR, maggot substitution, conversion ratios, or tax/finance parameters. Preserve NULL and gate runtime until evidence/owner approval under D-009.
 - AT-039 is new and starts at 0%; AT-006 remains 15%. The new contract is not evidence of completed runtime integration.
+
+
+## Current continuation directive — 2026-12-24
+
+- Owner requests progressive integration of all documented systems into the existing game, followed by gradual engine/game refinement. Treat this as implementation work, not permission to replace engines or alter the roadmap.
+- Read TODO AT-034 and the integration contracts before runtime edits. Preserve the dependency order recorded there. Extend existing domain owners only after tracing callers, save contracts and tests.
+- Government is a first-class dependency: national reserve/procurement/import, standalone fiscal ledger, read-only adapter, background policy multipliers, inflation measurement and market transmission must be reconciled before fiscal/policy activation. Never treat the adapter as a posting bridge or policy multiplier as a fiscal journal.
+- Keep all pending data/parameters NULL or blocked. D-001 coconut benchmark immutable; D-009 approval required for operational fallback/proxy/imputation/synthetic values. Keep 200m population aggregated; preserve NPC visibility/streaming decisions. Do not touch `main`, `peta.html` or `js/map_engine.js`.
+- The latest documented integration pass is a documentation-only TODO/STATUS/handoff synchronization; no runtime implementation or CI claim is implied. Verify live feature-branch HEAD before each subsequent write and continue by mapping actual callers/tests for sourcing, inventory/WIP, assets/depreciation, payroll, fiscal treasury, CPI/PPI and consolidated reporting.
