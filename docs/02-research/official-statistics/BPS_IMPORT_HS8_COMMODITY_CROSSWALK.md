@@ -313,6 +313,59 @@ If the public export omits declared quantity/unit or CIF, retain only the fields
 - AT-033 progress remains **20%**. The access and endpoint gate is a blocker, not a reason to fabricate values or promote secondary HS2/HS6 screening data.
 
 
+### 11.5 Distinguish the 2025 IHPI compilation from the monthly import-statistics product
+
+A second metadata check shows that activity 77198 must not be treated as proof that the full raw 2025 import table is publicly downloadable:
+
+- Activity **77198** is administered by BPS Directorate of Price Statistics and is designed to produce the International Trade Price Index (IHPI), not simply the monthly import-statistics dissemination product. Its metadata describes an internal/webconsole source and quarterly dissemination design, national presentation, 12 variables, public digital output marked available, and microdata marked unavailable.
+- The metadata lists HS8/BTKI 2022, year/month, import origin, declared unit, quantity, CIF USD, net kg, unit value in rupiah and KPPBC. However, the linked variable records for the HS code (#279282), origin (#294198), declared unit (#294201), quantity (#294202), net weight (#294204), CIF (#294205) and unit value (#294207) are individually marked **Akses Terbatas**. Their presence in the schema is not evidence that their observation values are open data.
+- The activity page also states the source is customs PEB/PIB administration and the acquisition system is internal/webconsole. Therefore, the public-digital flag must not be interpreted as public access to the underlying HS8-origin-month-unit-CIF dataset.
+
+A separate BPS SIRUSA record provides useful context but is not a substitute for 2025 access verification:
+
+- Activity **51257**, *Kompilasi Produk Administrasi Data Statistik Impor 2023*, belongs to Directorate of Distribution Statistics. It describes monthly import compilation from PIB/related customs declarations, HS 2022 eight-digit classification, CIF, net weight, origin, port, currency and transport dimensions; its result is marked digital softcopy available and microdata unavailable.
+- This 2023 metadata establishes that BPS's monthly import-statistics process has an HS8 data model. It does **not** establish that the same public fields, granularity, or download route are available for reference year 2025.
+
+BPS public dissemination evidence for 2025:
+
+- The BPS National Export-Import Data portal exposes Import/Export, aggregation, HS type, year, HS code, port, country/territory and month filters, with a table-generation and download action. The portal's default displayed monthly summary is HS2; it is not an HS8 extraction.
+- BPS's 2025 public-information register lists monthly import bulletins as permanent softcopy records for at least April, May, June, July, August and September 2025. This confirms that public monthly bulletin products exist, but the register alone does not prove that they contain a complete HS8-by-origin dataset or the 12 IHPI variables.
+- The 2025 annual import publication released 4 August 2026 reports national totals and country-level context. Its public abstract is not a substitute for commodity-level HS8 records.
+
+### 11.6 Updated access conclusion and next test
+
+Current evidence supports three distinct access classes:
+
+1. **Publicly visible aggregate products:** BPS EXIM portal and monthly/annual publication records exist. Explicit HS8 query/download output has not yet been captured and schema-checked.
+2. **Public metadata, restricted observation variables:** activity 77198 documents the required 2025 IHPI fields, but the linked HS8, origin, unit, quantity, net-weight, CIF and unit-value variables are marked access-limited in SIRUSA.
+3. **Credentialed API route:** official BPS WebAPI documentation is JSON/GET based and requires an API key. The current official import endpoint/schema and its ability to return the requested 2025 HS8 dimensions have not been verified. Do not use an undocumented third-party `dataexim` endpoint as a production source.
+
+Next controlled retrieval attempt:
+- Use the BPS EXIM portal with **Import → HS type/HS8 → year 2025**, then query validated candidate HS8 codes in batches of no more than five codes, retaining all available months and origins. Keep port as a separate dimension.
+- Download and inspect the actual result, recording query filters, timestamp, file/table identity, HS vintage, columns, suppression markers and completeness. Do not claim the 12-variable set unless the downloaded output contains it.
+- If the portal omits declared quantity/unit, CIF or origin, preserve those fields as NULL and separately request the relevant public aggregate or access route from BPS. The WebAPI route requires a protected credential; never place an API key in source, commit, issue or chat.
+- Only after an actual file or API payload is obtained should any row enter the raw BPS observation store. No unit-value derivation is permitted without matching quantity/unit and currency/FX basis.
+
+Official references:
+- BPS SIRUSA activity 77198 (2025 IHPI compilation): https://sirusa.bps.go.id/sirusa/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
+- BPS restricted CIF variable #294205: https://sirusa.bps.go.id/metadata/variabel/a06e018f-ac5a-f9bf-d6d8-498e272ae37f
+- BPS restricted net-weight variable #294204: https://sirusa.bps.go.id/metadata/variabel/393e54f0-7b68-0fd7-bf3e-61fabc3e0a03
+- BPS SIRUSA activity 51257 (2023 monthly import-statistics compilation): https://sirusa.bps.go.id/metadata/kegiatan/3328f241-382b-62a0-a2f8-3cc93ce825fc
+- BPS National Export-Import Data: https://www.bps.go.id/en/exim
+- BPS 2025 public-information register (monthly import bulletins): https://ppid.bps.go.id/upload/doc/Daftar_Informasi_Publik_2025_1754747157.pdf
+- BPS 2025 annual import publication: https://www.bps.go.id/id/publication/2026/08/04/29900d4157c9ba7ad7fc72ea/statistik-perdagangan-luar-negeri-indonesia-impor-2025
+- BPS WebAPI documentation: https://webapi.bps.go.id/documentation/
+
+### 11.7 Updated extraction status
+
+- BPS 2025 HS8 classification metadata verified: **yes** (BTKI 2022, eight-digit HS).
+- Public 2025 monthly import bulletin products listed by BPS: **yes** (at least April–September 2025 in the public-information register).
+- Public EXIM portal HS8 query/download executed and inspected: **no**.
+- Direct BPS 2025 HS8 observations stored: **0**.
+- Public access to the full HS8 + origin + declared unit/quantity + net kg + CIF variable set: **not verified; linked IHPI variables are access-limited**.
+- Official API key supplied or current import endpoint schema verified: **no**.
+- Customs-approved owner mappings: **0/60**. AT-033 remains **20%**. No runtime, game-price, supplier-cost or fiscal promotion.
+
 ## 12. Direct BTKI 2022 tariff-line verification — 2026-12-21
 
 This pass checked the official DJBC BTKI 2022 chapter files linked from the DJBC BTKI index. It expands the candidate set for the mineral/energy and polymer rows and corrects a false assumption that HS6 polypropylene 390210 is one complete HS8 line.
