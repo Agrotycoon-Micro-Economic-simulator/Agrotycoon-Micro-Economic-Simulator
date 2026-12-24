@@ -91,3 +91,31 @@ assert.equal(contractPlan.inputRequirements[0].quantityContract.referenceProduct
 assert.equal(contractPlan.inputRequirements[0].quantityContract.quantityUnit, "unconverted_simulation_market_units");
 assert.equal(contractPlan.outputs[0].quantityContract.conversionStatus, "pending_registry_reference");
 global.AgroCommodityUnits = previousUnits;
+
+
+// Recipe-level sourcing choices are explicit and produce comparable source quantities.
+{
+  const sourcedRecipe = structuredClone(recipe);
+  sourcedRecipe.id = "sourcing-hybrid-feed";
+  sourcedRecipe.inputs[0] = {
+    commodityId: "pellet", qtyPerBatch: 10, unit: "kg", sourcingMode: "hybrid",
+    sourcingMix: { externalShare: 0.5, internalShare: 0.3, affiliateShare: 0.2 },
+    affiliateBusinessId: "feed-mill"
+  };
+  const sourcedPlan = engine.planProduction(sourcedRecipe, 2, { pellet: 20 });
+  assert.equal(sourcedPlan.ok, true);
+  assert.deepEqual(sourcedPlan.sourcingPlan[0].quantities, { external: 10, internal: 6, affiliate: 4 });
+  assert.equal(sourcedPlan.sourcingPlan[0].affiliateBusinessId, "feed-mill");
+  assert.equal(sourcedPlan.canExecute, true, "all source quantities must be received into stock before production execution");
+
+  const affiliateRecipe = structuredClone(sourcedRecipe);
+  affiliateRecipe.inputs[0] = {
+    commodityId: "pellet", qtyPerBatch: 10, unit: "kg",
+    sourcingMode: "transfer_affiliate", affiliateBusinessId: "feed-mill"
+  };
+  assert.equal(engine.planProduction(affiliateRecipe, 1, { pellet: 10 }).sourcingPlan[0].quantities.affiliate, 10);
+
+  const invalidMix = structuredClone(sourcedRecipe);
+  invalidMix.inputs[0].sourcingMix.affiliateShare = 0.3;
+  assert.equal(engine.validateRecipe(invalidMix).ok, false, "hybrid shares must sum to one");
+}
