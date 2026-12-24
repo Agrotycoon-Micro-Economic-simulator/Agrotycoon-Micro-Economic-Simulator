@@ -397,3 +397,14 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 ### Progress and boundaries
 - AT-039: 20% (external purchase/receipt/valuation/accounting slice only); AT-006: 15%; AT-008: 50%; AT-030: 40%; AT-031: 32%; AT-034: 10%.
 - No supplier quote prices, real-world price defaults, VAT rates, machine price/useful life, FCR, maggot yield/substitution or crop yields were invented. D-001 coconut benchmark remains immutable. D-009 NULL/approval gates remain active.
+
+
+## 2026-12-24 — multi-source evidence rule for recipes and downstream retail
+
+- Do not restrict recipe/processed-product research to government sources. BPS and official data mainly support raw-material, farmgate, wholesale, trade and macro observations; downstream products require evidence that actually describes processing, retail portions, packaging, recipe methods and shop operations.
+- Accepted source types include owner trading/business records, Library video, YouTube/online video, recipe and food-business websites, online media, commercial menus, marketplace listings, supplier quotes, field observations and academic sources. Assess each source by claim scope, traceability, date/context, product form, unit, denominator, corroboration and approval—not by government status alone.
+- A source may support one claim but not another. Video-visible ingredients/method do not prove hidden labor/cost/profit; a menu/listing price is not a completed sale; a recipe demonstration is not automatically a standardized recipe. Preserve missing values as NULL.
+- Recipe registry v1.1.0: data/production/recipe-registry.schema.json and data/production/recipe-registry.json now include source records and claim-level provenance. The accepted source taxonomy includes owner records, videos, recipe sites, media, menus, marketplace listings, suppliers, field observation, academia and official statistics.
+- Library video LIB-VIDEO-001 has been inspected. It is a gameplay/design illustration and explicitly says 'Ilustrasi, bukan data asli'. Its figures are research-only; the daily warung calculation (30 × Rp16,000 = Rp480,000; ×30 = Rp14.4m) conflicts with the monthly warung panel Rp24m. Keep this as a blocked source conflict, not a game parameter or empirical benchmark.
+- Standardized recipe promotion requires exact ingredient quantities/forms, method, equipment, measured finished yield, portion size and costing provenance. A recipe demonstration can be a candidate source, but must be tested and standardized before runtime approval. Keep D-009 and owner approval gates.
+- AT-001 remains 65%; AT-021 65%; AT-039 20%. No recipe rows, yields, FCR, substitution ratios, machine prices or operational costs were invented.

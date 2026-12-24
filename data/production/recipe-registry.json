@@ -71,6 +71,22 @@
           "locator": "Rangkaian visual video.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C07",
+          "claimType": "revenue",
+          "statement": "Panel omzet 1 bulan (30 hari) menampilkan warung pecel lele Rp24.000.000, cah kangkung Rp6.000.000, sisa lele ke pengepul Rp6.000.000, total Rp36.000.000.",
+          "locator": "Panel 'Omzet 1 Bulan (30 Hari)'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C08",
+          "claimType": "revenue",
+          "statement": "Terdapat ketidakcocokan internal: panel harian 30 porsi × Rp16.000 = Rp480.000; dikalikan 30 hari menjadi Rp14.400.000, bukan Rp24.000.000 seperti panel omzet bulanan warung. Video tidak menjelaskan penjualan tambahan atau perbedaan basis hitung.",
+          "locator": "Perbandingan panel 'Warung Sehari' dengan panel 'Omzet 1 Bulan (30 Hari)'.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
         }
       ]
     }

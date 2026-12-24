@@ -19,7 +19,8 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.sourceRecords[0].sourceContext, 'gameplay_reference');
   assert.equal(registry.sourceRecords[0].verificationStatus, 'reviewed_unverified');
   assert.ok(registry.sourceRecords[0].claims.some((claim) => claim.claimType === 'disclaimer' && claim.operationalEligibility === 'blocked'));
-  assert.ok(registry.sourceRecords[0].claims.filter((claim) => claim.claimType !== 'disclaimer').every((claim) => claim.operationalEligibility === 'research_only'));
+  assert.ok(registry.sourceRecords[0].claims.filter((claim) => claim.claimType !== 'disclaimer' && claim.status !== 'conflict').every((claim) => claim.operationalEligibility === 'research_only'));
+  assert.ok(registry.sourceRecords[0].claims.some((claim) => claim.status === 'conflict' && claim.operationalEligibility === 'blocked'));
 });
 
 test('recipe schema requires chain, actor, product form, process, inputs, outputs, costs and evidence', () => {

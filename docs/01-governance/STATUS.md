@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 571772a6369e35c9a48c86229154353c64336f9c
-last_ci_run_id: 51583617341
-last_ci_result: success_on_exact_sha_571772a; registry_schema_guard_supplier_receipt_persistent_double_entry_government_fiscal_browser_and_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-909866d.md
+last_ci_verified_commit: 08d4be6828e06e06dac30eb3da8354efe3067ff6
+last_ci_run_id: 51585242493
+last_ci_result: success_on_exact_sha_08d4be6; multi_source_recipe_evidence_registry_guard_supplier_receipt_government_fiscal_browser_and_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-08d4be6.md
 ---
 
 # STATUS — current work snapshot
@@ -368,3 +368,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 
 - Governance synchronization commit: ebdea374f3a67149a3a7ed992b669905cc16d32e. It updates TODO/STATUS/AGENT_HANDOFF/monthly handoff and the sourcing contract, and adds individual reports for eight procurement/accounting implementation and QA commits. Documentation-only; source/test checkpoint remains fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f, run 51579152584 success.
+
+
+## 2026-12-24 — multi-source recipe evidence registry
+
+- Exact source/test SHA '08d4be6828e06e06dac30eb3da8354efe3067ff6'; GitHub Actions run '51585242493'; success, 18/18 steps. This is the exact SHA verified by CI before the current documentation/data follow-up.
+- Recipe registry schema upgraded to v1.1.0 with source records and claim-level provenance. Accepted source families include owner business records, Library/public videos, recipe websites, online media, menus, marketplace listings, supplier quotations, field observations, academic work and official statistics.
+- Inspected Library MP4 'LIB-VIDEO-001'. It is a gameplay/design reference, not empirical business data: visible panels explicitly state 'Ilustrasi, bukan data asli'. Its figures remain research-only; an arithmetic inconsistency between the daily warung panel and monthly warung omzet is recorded as a blocked conflict.
+- No recipe rows or operational numeric parameters were promoted. AT-001 remains 65%, AT-021 remains 65%, AT-039 remains 20%. D-001 and D-009 unchanged.
