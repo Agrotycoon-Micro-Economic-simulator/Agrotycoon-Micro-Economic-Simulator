@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-integrated-chain-crosswalk-todo.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-integrated-chain-status-handoff.md
 ---
 
 # STATUS — current work snapshot
@@ -288,3 +288,5 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 
 - Latest integrated-chain design checkpoint: `docs/03-economic-translation/INTEGRATED_CATFISH_MAGGOT_KANGKUNG_CHAIN.md`; Library video is illustrative only. Crosswalk Section 23 and AT-006/AT-008 now include maggot pellet substitution, maggot production cost, kangkung production, warung BOM, internal transfers and consolidated eliminations. AT-006 remains 15%; AT-008 remains 50%. No runtime values changed.
+
+- Latest governance report records the integrated-chain STATUS/handoff synchronization: `docs/01-governance/commit-reports/2026-12-24-integrated-chain-status-handoff.md`.
