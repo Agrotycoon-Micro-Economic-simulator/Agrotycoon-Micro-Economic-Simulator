@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-integrated-chain-final-pointer.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-integrated-tier-network-contract.md
 ---
 
 # STATUS — current work snapshot
@@ -20,7 +20,7 @@ latest_ci_attempt_result: success_exact_sha_1807447
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
 - Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
-- Live HEAD verified before the 2026-12-24 SIRUSA methodology follow-up: `8fce818dff7d5bc548b6d7a86642fbc2999860f5` (confirmed identical to `feat/production-tier-taxonomy`). The current follow-up is documentation/research-only.
+- Live branch HEAD before the current tier-network documentation pass was `9f3c3d1e0a7217c420e72af92f26a674ac5b1265`; the feature branch matched that SHA. Current docs commits are recorded in the latest commit report.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -290,3 +290,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Latest integrated-chain design checkpoint: `docs/03-economic-translation/INTEGRATED_CATFISH_MAGGOT_KANGKUNG_CHAIN.md`; Library video is illustrative only. Crosswalk Section 23 and AT-006/AT-008 now include maggot pellet substitution, maggot production cost, kangkung production, warung BOM, internal transfers and consolidated eliminations. AT-006 remains 15%; AT-008 remains 50%. No runtime values changed.
 
 - Latest governance report records the integrated-chain STATUS/handoff synchronization: `docs/01-governance/commit-reports/2026-12-24-integrated-chain-status-handoff.md`.
+
+
+## 2026-12-24 — integrated tier network contract
+
+- Added `docs/04-economic-models/INTEGRATED_TIER_NETWORK_AND_CROSS_ENGINE_CONTRACT.md` for all 60 commodity value chains and cross-engine event integration.
+- Tier belongs to process nodes; commodities may participate in multiple chains. Internal transfer prices are segment-only and eliminated from consolidated statements. High profitability is pursued through value-add and coordination, not forced positive margins at every node.
+- TODO AT-006 remains 15%; AT-034 remains 10%. No runtime code, data, prices, yields, substitution ratios, taxes, fiscal posting or scheduler behavior changed. Documentation-only; no CI run.
+- Next: trace actual recipe/transformation callers, inventory transfer, payroll, company accounting, national market feed, government fiscal posting and inflation transmission before minimal compatible implementation.
