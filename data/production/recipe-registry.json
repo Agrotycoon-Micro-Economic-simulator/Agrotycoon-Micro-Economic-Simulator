@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "agrotycoon-production-recipe-bom",
+  "status": "staging_blocked",
+  "quantityContract": "unconverted_simulation_market_units",
+  "recipes": [],
+  "notes": [
+    "No operational recipe is registered in this initial registry.",
+    "Empty recipes array is intentional; do not add estimated or synthetic production data.",
+    "Promotion requires D-009-compliant evidence and owner approval, registered commodity/product-form identities, quantity compatibility, cost completeness, co-product allocation, tests and explicit runtime gate."
+  ]
+}
