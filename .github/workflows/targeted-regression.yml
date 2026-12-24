@@ -57,6 +57,7 @@ jobs:
         run: |
           set -e
           node tests/accounting_ledger.test.js
+          node tests/accounting-core.test.js
           node tests/commodity_tier_chain.test.js
           node tests/commodity_transformation.test.js
           node tests/commodity-processing-runtime.test.js
