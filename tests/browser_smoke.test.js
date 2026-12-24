@@ -102,6 +102,7 @@ async function main() {
 
     await page.goto(baseUrl + "/stock.html", { waitUntil: "load" });
     assert.equal(await page.locator("#procurement-form").isVisible(), true, "stock page exposes the procurement form");
+    assert.equal(await page.locator("#procurement-commodity option").count(), 60, "procurement selector exposes all 60 storage catalog commodities");
     await page.locator('[name="purchaseId"]').fill("PO-BROWSER-001");
     await page.locator('[name="supplierId"]').fill("SUP-BROWSER-001");
     await page.locator('[name="supplierName"]').fill("Supplier Test");
