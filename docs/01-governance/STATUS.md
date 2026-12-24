@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-public-api-access-gate.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-exim-page-surface-check.md
 ---
 
 # STATUS — current work snapshot
@@ -279,3 +279,5 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Crosswalk Section 21 and TODO AT-033 record this result. Direct BPS 2025 HS8 observations remain 0; AT-033 remains 20%; no HS2 values were assigned to owner commodities.
 - No game price/bounds, supplier cost, runtime stock, fiscal posting or es-kelapa benchmark changed. Documentation/research only; no CI run.
 - Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; it does not verify this documentation update.
+
+- Latest research follow-up report: `docs/01-governance/commit-reports/2026-12-24-bps-exim-page-surface-check.md`; this page-surface audit is documentation-only and does not change the exact-SHA CI checkpoint.
