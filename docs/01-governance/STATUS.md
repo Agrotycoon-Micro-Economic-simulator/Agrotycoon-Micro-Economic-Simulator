@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-fresh-tea-classification-gate.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-public-api-access-gate.md
 ---
 
 # STATUS — current work snapshot
@@ -259,3 +259,14 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Crosswalk Section 19 records the distinction and evidence. #45 Teh Pucuk Basah remains the only owner row without a directly checked candidate/partial HS8 set.
 - Candidate/partial tariff-line coverage remains 59/60. Owner-approved mappings 0/60; direct BPS 2025 HS8 observations 0; AT-033 20%.
 - No production value, HS8 trade observation, game price, supplier cost, runtime or fiscal value changed. Research/documentation only; no CI run.
+
+
+## BPS 2025 public-product and WebAPI access refinement — 2026-12-24
+
+- Feature branch checkpoint before this STATUS/report sync: `bb8f9ac9de855b685030a097bd5616109a50d54a`; branch was verified identical to the prior report HEAD `059d7f179f2bd7e0414b38aa9c0be87791f63671` before the work.
+- BPS 2025 annual import publication metadata and December 2025 monthly import bulletin metadata are now documented as national reconciliation controls only; their accessible abstracts do not provide owner-commodity HS8 rows or the required data schema.
+- BPS PPID 2025 register confirms selected monthly import bulletin softcopy entries. It does not prove the content of the underlying tables or HS8 coverage.
+- Current official BPS WebAPI documentation lists foreign trade as a service category, but the exact current endpoint/response schema and 2025 HS8 availability remain unverified. BPS Terms require approval/agreement for commercial use; no API call or client is implemented. API keys remain protected credentials and must never be placed in chat or repository files.
+- BPS EXIM portal warns against selecting more than five HS codes per query. The next public-portal test must use batches of at most five candidate HS8 codes and inspect the downloaded output.
+- Crosswalk Section 20 and TODO AT-033 record the new evidence and gate. AT-033 remains **20%**; direct BPS 2025 HS8 observations **0**; owner-approved HS8 mappings **0/60**.
+- No price bounds, game prices, supplier costs, runtime stock, fiscal postings or es-kelapa benchmark changed. Documentation/research only; no CI run.
