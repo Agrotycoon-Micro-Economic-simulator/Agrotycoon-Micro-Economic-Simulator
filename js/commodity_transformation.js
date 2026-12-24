@@ -26,6 +26,16 @@
       if (!input || !input.commodityId || !input.unit) errors.push(prefix + " requires commodityId and unit");
       if (input && input.qtyPerBatch !== null && !isNonNegativeNumber(input.qtyPerBatch)) errors.push(prefix + ".qtyPerBatch must be a non-negative number or null");
       if (input && input.qtyPerBatch == null) missing.push(prefix + ".qtyPerBatch");
+      if (input && input.sourcingMode != null && !["buy_external", "make_internal", "transfer_affiliate", "hybrid"].includes(input.sourcingMode)) errors.push(prefix + ".sourcingMode is not supported");
+      if (input && input.sourcingMode === "transfer_affiliate" && (typeof input.affiliateBusinessId !== "string" || !input.affiliateBusinessId.trim())) errors.push(prefix + ".affiliateBusinessId is required for affiliate transfer");
+      if (input && input.sourcingMode === "hybrid") {
+        const mix = input.sourcingMix;
+        if (!mix || !["externalShare", "internalShare", "affiliateShare"].every(key => isNonNegativeNumber(mix[key]))) {
+          errors.push(prefix + ".sourcingMix requires externalShare, internalShare and affiliateShare");
+        } else if (Math.abs(mix.externalShare + mix.internalShare + mix.affiliateShare - 1) > 1e-9) {
+          errors.push(prefix + ".sourcingMix shares must sum to 1");
+        }
+      }
     });
 
     (Array.isArray(recipe.outputs) ? recipe.outputs : []).forEach((output, index) => {
@@ -100,12 +110,27 @@
       return { ok: false, complete: false, errors: ["batchCount exceeds recipe capacityBatches"], missing: validation.missing };
     }
 
-    const inputRequirements = recipe.inputs.map((input) => ({
-      commodityId: input.commodityId,
-      unit: input.unit,
-      quantity: input.qtyPerBatch == null ? null : input.qtyPerBatch * batchCount,
-      quantityContract: quantityContractFor(input.commodityId, input.unit, input.quantityUnit)
-    }));
+    const inputRequirements = recipe.inputs.map((input) => {
+      const quantity = input.qtyPerBatch == null ? null : input.qtyPerBatch * batchCount;
+      const mode = input.sourcingMode || "buy_external";
+      const mix = mode === "hybrid" ? input.sourcingMix : null;
+      const externalShare = mix ? mix.externalShare : mode === "buy_external" ? 1 : 0;
+      const internalShare = mix ? mix.internalShare : mode === "make_internal" ? 1 : 0;
+      const affiliateShare = mix ? mix.affiliateShare : mode === "transfer_affiliate" ? 1 : 0;
+      return {
+        commodityId: input.commodityId,
+        unit: input.unit,
+        quantity,
+        sourcingMode: mode,
+        affiliateBusinessId: input.affiliateBusinessId || null,
+        sourcingQuantities: quantity == null ? { external: null, internal: null, affiliate: null } : {
+          external: quantity * externalShare,
+          internal: quantity * internalShare,
+          affiliate: quantity * affiliateShare
+        },
+        quantityContract: quantityContractFor(input.commodityId, input.unit, input.quantityUnit)
+      };
+    });
     const outputPlan = recipe.outputs.map((output) => ({
       commodityId: output.commodityId,
       unit: output.unit,
@@ -152,6 +177,13 @@
       quantityUnit: "unconverted_simulation_market_units",
       quantityScaleStatus: "unconverted_legacy_simulation_index",
       inputRequirements,
+      sourcingPlan: inputRequirements.map(item => ({
+        commodityId: item.commodityId,
+        unit: item.unit,
+        sourcingMode: item.sourcingMode,
+        affiliateBusinessId: item.affiliateBusinessId,
+        quantities: item.sourcingQuantities
+      })),
       outputs: outputPlan,
       shortages,
       inventoryChecked,
