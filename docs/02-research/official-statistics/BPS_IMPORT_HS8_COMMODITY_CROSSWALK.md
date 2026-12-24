@@ -82,7 +82,7 @@ Status meanings:
 | 19 | Timun | 07; 20 for prepared forms | 07070000 (fresh/chilled cucumbers and gherkins) | BTKI Chapter 7 expressly identifies cucumbers and gherkins under 0707.00.00. Provisionally preserved cucumbers and prepared pickles must be classified separately. | HS8_CANDIDATE |
 | 20 | Jambu Biji | 08; 20 for prepared forms | 08045010 (guavas) | BTKI Chapter 8 identifies guavas within the 0804.50 family, separately from mangoes/mangosteens. This candidate is for fresh/dried guava in the tariff description; owner market stage and physical form still need to be fixed. | HS8_CANDIDATE |
 | 21 | Bawang Putih | 07; 20 for prepared forms | 07032010; 07032090; 07129010 | Bapanas NBM HS2022 guide identifies garlic bulbs for cultivation (07032010), other fresh/chilled garlic (07032090), and dried garlic (07129010). Keep planting, fresh and dried forms separate. | HS8_CANDIDATE |
-| 22 | Porang | 07; 11/12 for dried flour or plant extracts | — | Need corm fresh/dried, chips, glucomannan flour and extract nodes. Do not assume one HS8 code covers the value chain. | MULTI_STAGE_UNRESOLVED |
+| 22 | Porang | 06; 07; 11/13 for flour or extract stages (conditional) | 07149099 (ex: porang tubers, fresh/chilled); 07149091 (ex: porang tubers, frozen) | Permendag 8/2025 explicitly lists Amorphophallus muelleri tubers and their condition-specific tariff lines. The ex qualifier means only the described porang subset within a broader tariff line. Dried corm chips, flour and extracted glucomannan remain separate unresolved stages; generic 11062090 or 13023990 must not be promoted without product composition/process and a specific classification basis. | PARTIAL_STAGE_MAPPING |
 | 23 | Jahe Merah | 09; 12/13 for other forms/extracts | 09101100 (neither crushed nor ground); 09101200 (crushed/ground) | BTKI Chapter 9 identifies ginger under 0910.11/0910.12 by physical form, but does not distinguish the owner cultivar label “jahe merah” in the tariff description. Confirm species/product identity and fresh/dried condition; extracts remain separate. | SPECIFICATION_REQUIRED |
 | 24 | Pisang Cavendish | 08; 20 for prepared forms | 08039020 (Cavendish banana, Musa acuminata) | BTKI Chapter 8 explicitly names Cavendish banana under 0803.90.20. Keep this owner row distinct from generic banana row #11; fresh/dried product form must still match the tariff description. | HS8_CANDIDATE |
 | 25 | Ayam Petelur | 01 live birds; 04 eggs; 02 meat | 01051190; 01059491; 01059499 (live fowls, weight/stage-specific); 04072100 (fresh hen eggs) | PMK 26/PMK.010/2022 distinguishes live Gallus domesticus chicks up to 185 g and other live fowls by weight, and fresh eggs of Gallus domesticus. Layer hens, table eggs and spent-hen meat are separate outputs; spent-hen meat follows poultry-meat headings only when that product is traded. | MULTI_STAGE_UNRESOLVED |
@@ -125,13 +125,13 @@ Status meanings:
 ## 4. Coverage snapshot — current verified crosswalk
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **58/60** (#1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #46, #47, #48, #49, #50, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
-- Rows without a directly retrieved HS8 candidate/partial tariff-line set: **2/60** (#22 Porang and #45 Teh Pucuk Basah). Both retain product-specification/classification blockers.
+- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **59/60** (#1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39, #40, #41, #42, #43, #44, #46, #47, #48, #49, #50, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
+- Rows without a directly retrieved HS8 candidate/partial tariff-line set: **1/60** (#45 Teh Pucuk Basah). Fresh plucked leaves remain distinct from manufactured green/black tea; no HS8 code is assigned.
 - BPS 2025 commodity-level import observations extracted: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-The 58 candidate/partial rows are not validated one-code-per-commodity matches. Several contain conditional product-form, species, composition or multi-stage alternatives; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, #58 covers polypropylene only, and coconut/coffee/latex/palm-sugar candidates require the exact form stated in the row. Owner specifications and product-stage splits remain required.
+The 59 candidate/partial rows are not validated one-code-per-commodity matches. Several contain conditional product-form, species, composition or multi-stage alternatives; #22 covers only the explicitly described fresh/chilled and frozen porang tuber subsets, not dried chips or glucomannan; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, #58 covers polypropylene only, and coconut/coffee/latex/palm-sugar candidates require the exact form stated in the row. Owner specifications and product-stage splits remain required.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
@@ -567,3 +567,32 @@ Sources:
 - DJBC BTKI 2022 Chapter 40 table: https://repository.beacukai.go.id/download/2022/03/a81ee0ea78c86940cd23317d089976d1-chapter-40.pdf
 - DJBC BTKI 2022 index and legal/vintage overview: https://www.beacukai.go.id/btki-dan-tarif
 
+
+
+## 18. Porang tuber-specific regulatory classification evidence (2026-12-24)
+
+A specific official product list was found in **Permendag Nomor 8 Tahun 2025**, Annex II, Agriculture sector, which explicitly identifies *Tanaman Porang (Amorphophallus muelleri)* and separately enumerates plant parts and conditions. Relevant entries:
+
+| Product form explicitly named | Tariff line in the regulation | Scope and limitation |
+|---|---|---|
+| Dormant porang tuber | ex 0601.10.00 | Dormant tuber; not the harvested non-growing commodity stage. |
+| Sprouting porang tuber with/without roots | ex 0601.20.90 | Growing tuber; separate biological state. |
+| Porang tuber, not growing/flowering, with skin, sliced or not, frozen | ex 0714.90.91 | Specific porang subset within the broader tariff line. |
+| Porang tuber, not growing/flowering, with skin, sliced or not, fresh/chilled | ex 0714.90.99 | Specific porang subset within the broader tariff line. |
+| Porang root | ex 1404.90.99 | Root is not interchangeable with the tuber/corm. |
+| Porang plant, whole | ex 0602.90.90 | Whole live plant; separate from harvested tuber. |
+
+This is stronger than a generic residual-heading inference: the regulation names the species and product form beside the ex code. It supports a **partial-stage candidate set** for the owner row #22 at the raw tuber stage. The ex qualifier is essential: it means the named porang goods are a subset of the tariff line, not that every item reported under 0714.90.99 or 0714.90.91 is porang. BPS HS8 trade totals at those codes may therefore include other roots/tubers and cannot be attributed wholly to porang.
+
+The regulation does **not** establish a specific code for the owner's downstream dried corm chips or glucomannan flour/extract. BTKI 2022 1106.20.90 is a broad residual for flour/meal/powder of sago or roots/tubers of 0714; 1302.39.90 is a broad residual under vegetable mucilages/thickeners. Neither is assigned to porang glucomannan in this crosswalk without composition, extraction process, product function and a product-specific classification basis. Retain those downstream nodes as unresolved.
+
+### 18.1 Updated coverage and controls
+
+- Candidate/partial tariff-line coverage increases **58/60 → 59/60**. The sole owner row without a directly checked candidate/partial HS8 line is #45 Teh Pucuk Basah.
+- #22 status changes only from wholly unresolved to **partial raw-tuber-stage mapping**. Dried chips and glucomannan remain open.
+- Owner-approved mappings remain **0/60**; direct BPS 2025 HS8 observations remain **0**; AT-033 remains **20%**.
+- No porang code is promoted to runtime, import valuation, game price or supplier cost. No BPS aggregate under 0714.90.91/99 is labelled as porang-specific without a product-specific split.
+
+Official source:
+- Permendag Nomor 8 Tahun 2025, Annex II, pages 12–13, Agriculture sector, Amorphophallus muelleri product list: https://repository.beacukai.go.id/peraturan/2025/03/3a050e9d8da9be6556312c154cd0986d-permendag-8-tahun-2025.pdf
+- BTKI 2022 Chapter 11 (general tuber flour residuals): https://repository.beacukai.go.id/download/2022/03/6e0e3730d4753db460e9553536ca2597-chapter-11-%28converted%29.pdf
