@@ -60,6 +60,7 @@ jobs:
           node tests/accounting-core.test.js
           node tests/commodity_tier_chain.test.js
           node tests/commodity_transformation.test.js
+          node --test tests/production-recipe-registry-schema.test.js
           node tests/commodity-processing-runtime.test.js
           node tests/commodity-harvest-quantity.test.js
           node tests/day-storage-writeoff.test.js

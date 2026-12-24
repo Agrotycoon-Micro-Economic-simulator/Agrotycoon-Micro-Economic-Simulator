@@ -6,10 +6,18 @@ updated_at: 2026-12-24
 last_ci_verified_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
 last_ci_run_id: 51579152584
 last_ci_result: success_on_exact_sha_fdf94fb; supplier_receipt_and_persistent_double_entry_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-1be7e5d.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-REGISTRY.md
 ---
 
 # STATUS — current work snapshot
+
+## 2026-12-24 — recipe/BOM registry foundation
+
+- Base HEAD for this change: 0f36282a5f4f7989242a2d4011a159d04c15cc67. Added versioned schema and empty blocked registry; contract documents process identity, evidence, sourcing, output allocation, cost and D-009 gates.
+- No recipe rows, numeric process assumptions or runtime production executor were added. AT-039 remains 20%.
+- Added targeted Node schema-guard test to CI. Verify its result against the exact source/test SHA; this commit is not yet CI-verified.
+- Quantity contract remains unconverted simulation units. Existing transformation planner excludes FIFO material cost from `totalCost`; storage lot mutation does not reconcile aggregate inventory/cost.
+
 
 ## Verified state and execution boundary — 2026-12-24
 

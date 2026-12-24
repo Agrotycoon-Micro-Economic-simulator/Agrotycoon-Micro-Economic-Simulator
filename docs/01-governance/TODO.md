@@ -115,6 +115,16 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 
 ## Log perubahan ruang lingkup
 
+## 2026-12-24 — versioned production recipe/BOM registry foundation
+
+- Added `data/production/recipe-registry.schema.json` (JSON Schema 2020-12) and intentionally empty `data/production/recipe-registry.json`. Registry status is `staging_blocked`; no recipe row or production numeric parameter was invented.
+- Added `docs/04-economic-models/PRODUCTION_RECIPE_BOM_REGISTRY_CONTRACT.md` defining recipe/process/actor/product-form identity, four sourcing modes, affiliate identity, hybrid share conservation, primary/by-product/waste classification, explicit cost allocation, evidence lineage, D-009 approval and runtime promotion gates.
+- Schema permits unknown quantities and costs as null, requires evidence lineage, and only permits `unconverted_simulation_market_units`. Descriptive labels such as kg/butir/porsi do not activate physical conversion.
+- Mapped registry fields to existing `commodity_transformation.js` planner without replacing it. Planner remains non-executor; material FIFO cost is not included in its current `totalCost`. Future loader must preserve record IDs/approval provenance when adapting evidence.
+- Added `tests/production-recipe-registry-schema.test.js` and registered it in targeted-regression workflow. Tests protect schema identity, empty blocked registry, required process fields, sourcing modes, output roles, null handling and evidence requirements. This is a structural schema guard, not full JSON Schema conformance and not production execution.
+- AT-039 remains 20%; no runtime executor or approved recipe rows were added. No change to AT-006, government/fiscal/macro percentages, D-001 or D-009.
+
+
 ## 2026-12-24 — production execution readiness audit
 
 - Audited live branch source and tree after the supplier procurement slice. `commodity_transformation.js` validates and plans recipes but does not mutate inventory or post production journals. Its `totalCost` is recipe cost-line total and does not include FIFO material consumption cost.

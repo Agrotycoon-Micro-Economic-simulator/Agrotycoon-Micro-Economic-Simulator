@@ -161,6 +161,15 @@ Jangan menyalin isi dokumen domain ke handoff. Handoff menetapkan aturan, urutan
 - Follow-on sequence: conversion-cost settlement → WIP completion and finished lots → affiliate transfer with both-entity journals and consolidation elimination → fixed assets/CAPEX/depreciation/maintenance → payroll/utilities/working capital → business P&L. Continue supplier settlement/market linkage and government/fiscal/CPI/PPI/macro integration in parallel under TODO.
 - Detailed audit is recorded in TODO AT-039 and STATUS. Unknown FCR, maggot yield/substitution, pellet formulation, physical conversion, machine price/useful life and other parameters remain NULL/blocked.
 
+## 2026-12-24 — recipe/BOM registry schema and next runtime gate
+
+- Canonical schema: `data/production/recipe-registry.schema.json`; empty blocked registry: `data/production/recipe-registry.json`; contract: `docs/04-economic-models/PRODUCTION_RECIPE_BOM_REGISTRY_CONTRACT.md`.
+- Registry is intentionally empty and has `status=staging_blocked`. Do not add recipes from illustrative video values, unapproved docx proposals, or invented FCR/yield/substitution/machine data. Null is not zero. D-009 applies to every operational parameter.
+- Schema requires stable recipe revision, chain/node/actor/product-form/process IDs, input/output/cost rows, evidence lineage, source mode, output role and approval. Quantity contract remains `unconverted_simulation_market_units`; unit labels do not enable physical conversion.
+- A future runtime adapter must preserve evidence record IDs and approvals while mapping to existing `AgroCommodityTransformation.validateRecipe/planProduction`. Do not duplicate the transformation or accounting engine.
+- Next runtime work after approved recipe records: material issue to WIP with aggregated duplicate inputs, all-input FIFO preflight, lot + aggregate inventory/cost reconciliation, unknown-cost blocking, idempotent Dr WIP / Cr raw-material journal, save/load and atomic rollback. No output lot until conversion costs and co-product allocation are explicit.
+- AT-039 stays 20%. Schema and docs are foundations, not production runtime completion. Government/fiscal/macro integration remains parallel.
+
 ## 10. Handoff dan pelaporan
 
 ### 10.1 Protokol wajib untuk chat/agent baru

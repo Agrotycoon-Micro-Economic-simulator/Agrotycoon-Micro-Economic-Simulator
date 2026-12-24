@@ -1,0 +1,35 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'data/production/recipe-registry.schema.json'), 'utf8'));
+const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/production/recipe-registry.json'), 'utf8'));
+
+test('production recipe registry is versioned and keeps physical conversion blocked', () => {
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1');
+  assert.equal(registry.schemaVersion, '1.0.0');
+  assert.equal(registry.status, 'staging_blocked');
+  assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
+  assert.deepEqual(registry.recipes, []);
+});
+
+test('recipe schema requires chain, actor, product form, process, inputs, outputs, costs and evidence', () => {
+  const recipe = schema.$defs.recipe;
+  for (const key of ['recipeId', 'revision', 'chainId', 'nodeId', 'actorId', 'productionTier', 'processId', 'productFormId', 'quantityContract', 'inputs', 'outputs', 'costLines', 'evidence']) {
+    assert.ok(recipe.required.includes(key), 'missing required recipe field: ' + key);
+  }
+  assert.deepEqual(schema.$defs.input.properties.sourcingMode.enum, ['buy_external', 'make_internal', 'transfer_affiliate', 'hybrid']);
+  assert.deepEqual(schema.$defs.output.properties.role.enum, ['primary', 'byproduct', 'waste']);
+  assert.equal(schema.$defs.input.properties.quantityContract.const, 'unconverted_simulation_market_units');
+  assert.equal(schema.$defs.output.properties.quantityContract.const, 'unconverted_simulation_market_units');
+});
+
+test('schema makes unknown quantities and cost values explicit nulls and requires evidence lineage', () => {
+  assert.ok(schema.$defs.input.properties.qtyPerBatch.type.includes('null'));
+  assert.ok(schema.$defs.output.properties.qtyPerBatch.type.includes('null'));
+  assert.ok(schema.$defs.costLine.properties.amountPerBatch.type.includes('null'));
+  for (const key of ['evidenceClass', 'sourceRecordIds', 'period', 'geography', 'status']) assert.ok(schema.$defs.evidence.required.includes(key));
+});
