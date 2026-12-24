@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "registryId": "agrotycoon-production-recipe-bom",
   "status": "staging_blocked",
   "quantityContract": "unconverted_simulation_market_units",
@@ -7,6 +7,72 @@
   "notes": [
     "No operational recipe is registered in this initial registry.",
     "Empty recipes array is intentional; do not add estimated or synthetic production data.",
-    "Promotion requires D-009-compliant evidence and owner approval, registered commodity/product-form identities, quantity compatibility, cost completeness, co-product allocation, tests and explicit runtime gate."
+    "Promotion requires D-009-compliant evidence and owner approval, registered commodity/product-form identities, quantity compatibility, cost completeness, co-product allocation, tests and explicit runtime gate.",
+    "Source records accept government and non-government evidence, including owner business records, Library videos, online videos, recipe websites, media, menus, marketplace listings, supplier quotes and field observations. Source type does not by itself establish truth or operational approval.",
+    "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values."
+  ],
+  "sourceRecords": [
+    {
+      "sourceRecordId": "LIB-VIDEO-001",
+      "sourceType": "video_library",
+      "title": "Video Library — ilustrasi peternakan lele, warung pecel lele, dan maggot",
+      "creatorPublisher": "TikTok @perspektifkuy (watermark pada video)",
+      "sourceLocator": "ChatGPT Library:/0abfe7da0cf7a141f5aed27eae5dbcf0.mp4",
+      "libraryFileId": "file_000000006c1092119e7e61c0e1379d67",
+      "publishedAt": null,
+      "accessedAt": "2026-12-24",
+      "sourceContext": "gameplay_reference",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "LIB-VIDEO-001-C01",
+          "claimType": "disclaimer",
+          "statement": "Video secara eksplisit menandai angka yang ditampilkan sebagai 'Ilustrasi, bukan data asli'.",
+          "locator": "Panel modal awal dan panel finansial.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C02",
+          "claimType": "game_mechanic",
+          "statement": "Visualisasi memodelkan peternakan lele dengan lima kolam terpal dan angka modal awal Rp6.000.000.",
+          "locator": "Panel 'Modal awal' — lima kolam terpal.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C03",
+          "claimType": "revenue",
+          "statement": "Panel warung menampilkan 30 porsi × Rp16.000 = Rp480.000 per hari.",
+          "locator": "Panel 'Warung sehari'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C04",
+          "claimType": "cost",
+          "statement": "Panel panen menampilkan hasil Rp10.000.000, pakan Rp6.500.000, bibit Rp1.500.000, dan sisa Rp2.000.000 untuk tiga bulan.",
+          "locator": "Panel 'Sisa sekali panen'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C05",
+          "claimType": "cost",
+          "statement": "Panel belanja pelet menyebut penghematan Rp1.500.000 per bulan dengan penggunaan maggot.",
+          "locator": "Panel 'Belanja pelet'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "LIB-VIDEO-001-C06",
+          "claimType": "business_model",
+          "statement": "Video menggambarkan hubungan usaha pembesaran lele, penggunaan maggot sebagai pakan, penjualan ke warung pecel lele, dan penjualan sisa hasil ke pengepul.",
+          "locator": "Rangkaian visual video.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    }
   ]
 }

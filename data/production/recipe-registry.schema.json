@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1",
+  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1.1",
   "title": "Agrotycoon Production Recipe/BOM Registry",
   "description": "Canonical evidence-gated process definition. Schema validity is not permission to execute production.",
   "type": "object",
@@ -10,11 +10,12 @@
     "registryId",
     "status",
     "quantityContract",
-    "recipes"
+    "recipes",
+    "sourceRecords"
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "registryId": {
       "type": "string",
@@ -41,6 +42,12 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "sourceRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceRecord"
       }
     }
   },
@@ -494,6 +501,166 @@
           "items": {
             "$ref": "#/$defs/evidence"
           }
+        }
+      }
+    },
+    "sourceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceRecordId",
+        "sourceType",
+        "title",
+        "sourceContext",
+        "verificationStatus",
+        "accessedAt",
+        "claims"
+      ],
+      "properties": {
+        "sourceRecordId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceType": {
+          "enum": [
+            "official_statistics",
+            "owner_business_record",
+            "video_library",
+            "online_video",
+            "recipe_website",
+            "online_media",
+            "commercial_menu",
+            "marketplace_listing",
+            "supplier_quote",
+            "field_observation",
+            "academic_publication",
+            "gameplay_reference",
+            "derived_source",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creatorPublisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sourceLocator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "libraryFileId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publishedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accessedAt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceContext": {
+          "enum": [
+            "real_world_business_observation",
+            "instructional_recipe",
+            "commercial_menu_listing",
+            "market_price_observation",
+            "gameplay_reference",
+            "marketing_claim",
+            "official_statistic",
+            "academic_study",
+            "other"
+          ]
+        },
+        "verificationStatus": {
+          "enum": [
+            "not_reviewed",
+            "reviewed_unverified",
+            "corroborated",
+            "owner_confirmed",
+            "rejected"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceClaim"
+          }
+        }
+      }
+    },
+    "sourceClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "claimType",
+        "statement",
+        "locator",
+        "status",
+        "operationalEligibility"
+      ],
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claimType": {
+          "enum": [
+            "ingredient",
+            "quantity",
+            "yield",
+            "portion",
+            "process",
+            "equipment",
+            "price",
+            "revenue",
+            "cost",
+            "capacity",
+            "business_model",
+            "game_mechanic",
+            "disclaimer",
+            "other"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "transcribed",
+            "corroborated",
+            "conflict",
+            "not_verifiable"
+          ]
+        },
+        "operationalEligibility": {
+          "enum": [
+            "blocked",
+            "research_only",
+            "candidate",
+            "owner_approved"
+          ]
         }
       }
     }

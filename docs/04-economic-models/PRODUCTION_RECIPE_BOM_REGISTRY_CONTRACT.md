@@ -47,6 +47,26 @@ Each input, output, cost line and recipe has evidence lineage. Official, audited
 
 Unknown quantities/costs are null, not zero. A schema-valid record is not automatically approved. Operational promotion requires explicit owner approval and decision ID under D-009, all required evidence and compatible product forms/units, complete cost and allocation schedules, storage identity, regression coverage and a separate runtime integration gate. No interpolation, proxy, synthetic data or assumed production ratios are allowed without approval.
 
+### 6.1 Source diversity and source-record governance
+
+Government publication is not a prerequisite for evidence validity. The registry accepts official statistics, owner business records, Library videos, public online videos, recipe websites, online media, commercial menus, marketplace listings, supplier quotations, field observations, academic publications and derived records. Each source is classified by both its source type and its context; these are not interchangeable with evidence quality or approval status.
+
+Use the source according to the claim it can actually support:
+- Official statistics are useful for raw-material, farmgate, wholesale, trade, regional and macro observations where their unit, coverage and period match.
+- Owner business records and direct shop observations can support actual retail prices, portions, recipes, packaging, labor, operating costs, sales volumes and margins for the observed business and period.
+- Recipe demonstrations and food-business videos can support observed ingredient lists, preparation sequence, equipment, batch basis and displayed yield. A demonstration is not automatically a standardized commercial recipe; quantities, finished yield and portion size must be checked.
+- Menus and marketplace listings can support advertised product/price observations, not realized sales or profitability unless transaction evidence exists.
+- Media and secondary websites may support claims within their scope, with provenance and corroboration recorded.
+- Gameplay/reference videos can inform design and mechanics, but figures explicitly labelled illustrative are not empirical business observations and cannot become runtime economics.
+
+Each source record stores source type, title, creator/publisher, source locator or Library file ID, publication/access dates, context, verification status and claim-level locators. Each claim has a claim type, faithful statement, locator, review status and operational eligibility. Preserve unknown dates and metadata as null; do not fabricate URLs, authors or publication dates.
+
+A source can be valid for one claim and invalid for another. A recipe video may substantiate a visible ingredient sequence but not actual purchase cost, labor cost, monthly profit or a stable yield. A menu price is an asking/advertised price, not proof of realized revenue. Corroboration should compare independent sources and matching product forms, units, portion sizes, regions and periods. Reposts of the same source are not independent corroboration.
+
+Owner business records are first-class evidence. Preserve the original transaction/observation, date, location, product form, quantity/portion, included costs and whether the amount is purchase price, selling price, revenue, cost or profit. Do not replace an owner benchmark with national averages. D-001 coconut benchmark remains immutable.
+
+The initial Library video `LIB-VIDEO-001` is explicitly classified as `gameplay_reference`: its visible panels say “Ilustrasi, bukan data asli”. Its figures are retained as observed design claims only, with runtime eligibility blocked/research-only. This classification does not impose the same restriction on other videos that document real recipes or actual business operations.
+
 ## 7. Quantity contract
 
 The initial registry only permits `unconverted_simulation_market_units`. A displayed unit such as kg, butir, liter or porsi is descriptive metadata until a verified conversion contract is approved. The schema intentionally does not enable physical conversion. No wet maggot-to-pellet 1:1 conversion, FCR, substrate yield, crop yield, machine capacity or similar number is preloaded.
