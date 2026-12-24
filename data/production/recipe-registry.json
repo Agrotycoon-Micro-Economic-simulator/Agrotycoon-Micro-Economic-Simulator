@@ -9,7 +9,8 @@
     "Empty recipes array is intentional; do not add estimated or synthetic production data.",
     "Promotion requires D-009-compliant evidence and owner approval, registered commodity/product-form identities, quantity compatibility, cost completeness, co-product allocation, tests and explicit runtime gate.",
     "Source records accept government and non-government evidence, including owner business records, Library videos, online videos, recipe websites, media, menus, marketplace listings, supplier quotes and field observations. Source type does not by itself establish truth or operational approval.",
-    "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values."
+    "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values.",
+    "OWNER-BIZ-001 records the owner-confirmed immutable D-001 coconut/warung benchmark as first-class evidence. Preserve its scope and all-in selling-price boundary; the harvest-wage arithmetic conflict remains blocked."
   ],
   "sourceRecords": [
     {
@@ -85,6 +86,60 @@
           "claimType": "revenue",
           "statement": "Terdapat ketidakcocokan internal: panel harian 30 porsi × Rp16.000 = Rp480.000; dikalikan 30 hari menjadi Rp14.400.000, bukan Rp24.000.000 seperti panel omzet bulanan warung. Video tidak menjelaskan penjualan tambahan atau perbedaan basis hitung.",
           "locator": "Perbandingan panel 'Warung Sehari' dengan panel 'Omzet 1 Bulan (30 Hari)'.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "OWNER-BIZ-001",
+      "sourceType": "owner_business_record",
+      "title": "Benchmark dagangan nyata es kelapa dan kelapa obat — D-001",
+      "creatorPublisher": "Owner-supplied business data",
+      "sourceLocator": "docs/ES_KELAPA_OWNER_BENCHMARK.md (decision D-001)",
+      "libraryFileId": null,
+      "publishedAt": null,
+      "accessedAt": "2026-12-24",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "owner_confirmed",
+      "claims": [
+        {
+          "claimId": "OWNER-BIZ-001-C01",
+          "claimType": "price",
+          "statement": "Kelapa obat utuh dijual langsung kepada konsumen seharga Rp13.000 per butir.",
+          "locator": "D-001 — kelapa obat utuh.",
+          "status": "observed",
+          "operationalEligibility": "owner_approved"
+        },
+        {
+          "claimId": "OWNER-BIZ-001-C02",
+          "claimType": "price",
+          "statement": "Es kelapa dijual Rp5.000 per gelas; satu kelapa menghasilkan empat gelas.",
+          "locator": "D-001 — es kelapa, harga dan yield.",
+          "status": "observed",
+          "operationalEligibility": "owner_approved"
+        },
+        {
+          "claimId": "OWNER-BIZ-001-C03",
+          "claimType": "cost",
+          "statement": "Harga Rp5.000 per gelas adalah harga all-in yang sudah mencakup cup/plastik, gula merah, es, tenaga kerja dan komponen terkait; biaya tersebut tidak boleh ditambahkan lagi di atas harga jual.",
+          "locator": "D-001 — batas all-in harga jual.",
+          "status": "observed",
+          "operationalEligibility": "owner_approved"
+        },
+        {
+          "claimId": "OWNER-BIZ-001-C04",
+          "claimType": "cost",
+          "statement": "Upah panen Rp500 per butir adalah komponen HPP terpisah.",
+          "locator": "D-001 — upah panen.",
+          "status": "observed",
+          "operationalEligibility": "owner_approved"
+        },
+        {
+          "claimId": "OWNER-BIZ-001-C05",
+          "claimType": "cost",
+          "statement": "Terdapat konflik yang belum diselesaikan: 200 butir × Rp500 = Rp100.000, sedangkan contoh dokumen menyebut Rp50.000.",
+          "locator": "D-001 — catatan konflik aritmetika upah panen.",
           "status": "conflict",
           "operationalEligibility": "blocked"
         }

@@ -408,3 +408,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Library video LIB-VIDEO-001 has been inspected. It is a gameplay/design illustration and explicitly says 'Ilustrasi, bukan data asli'. Its figures are research-only; the daily warung calculation (30 × Rp16,000 = Rp480,000; ×30 = Rp14.4m) conflicts with the monthly warung panel Rp24m. Keep this as a blocked source conflict, not a game parameter or empirical benchmark.
 - Standardized recipe promotion requires exact ingredient quantities/forms, method, equipment, measured finished yield, portion size and costing provenance. A recipe demonstration can be a candidate source, but must be tested and standardized before runtime approval. Keep D-009 and owner approval gates.
 - AT-001 remains 65%; AT-021 65%; AT-039 20%. No recipe rows, yields, FCR, substitution ratios, machine prices or operational costs were invented.
+
+
+## 2026-12-24 — owner business records are first-class evidence
+
+- Owner trading/business records are a first-class source type, not merely design notes. D-001 is represented as source record OWNER-BIZ-001 in data/production/recipe-registry.json and points to docs/ES_KELAPA_OWNER_BENCHMARK.md.
+- Preserve D-001 exactly: kelapa obat Rp13,000/butir; es kelapa Rp5,000/gelas; 1 coconut → 4 glasses; Rp5,000 is all-in including cup/plastic, palm sugar, ice, labor and related components; harvest wage Rp500/butir remains a separate HPP component.
+- The discrepancy 200 × Rp500 = Rp100,000 versus Rp50,000 in the document remains an explicit blocked conflict. Do not reconcile by guessing, and do not recalibrate the benchmark using BPS or other national averages.
+- Source record status is owner_confirmed, but this does not mean every conflicting subclaim is approved. Claim-level eligibility is separate; the wage discrepancy stays blocked. Recipe array remains empty.
