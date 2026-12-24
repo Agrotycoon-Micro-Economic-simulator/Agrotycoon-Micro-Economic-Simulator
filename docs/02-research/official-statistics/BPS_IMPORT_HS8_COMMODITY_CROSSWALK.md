@@ -37,6 +37,8 @@ It is a research-index layer only:
 1. DJBC, BTKI 2022 reference:
    - https://www.beacukai.go.id/btki-dan-tarif
    - BTKI applies HS 2022 and AHTN 2022; the Indonesian/AHTN tariff line extends to 8 digits. The HS international structure is harmonized to 6 digits.
+   - Official Chapter 11 tariff-line table (milling products, tuber flours and starches): https://repository.beacukai.go.id/download/2022/03/6e0e3730d4753db460e9553536ca2597-chapter-11-%28converted%29.pdf
+   - PMK 26/PMK.010/2022 official classification/tariff annex (Chapter 10 cereal and rice lines): https://peraturan.bpk.go.id/Home/Download/209374/26_PMK.010_2022.pdf
 2. Legal base: PMK 26/PMK.010/2022 and its subsequent amendments. JDIH Kemenkeu records a fourth amendment, PMK 68/2026, dated 2026-10-09. The current tariff line and legal vintage must be rechecked before customs use:
    - https://jdih.kemenkeu.go.id/dok/26-pmk-010-2022/view
 3. This research crosswalk uses chapter/heading candidates to guide retrieval. It does not determine a binding customs classification. Final HS8 confirmation requires the current BTKI/INSW tariff-line description and the actual item specification.
@@ -61,14 +63,14 @@ Status meanings:
 |---:|---|---|---|---|---|
 | 1 | Kelapa Super | 08; possibly 15 for derived oil | — | Owner grade is not a customs tariff distinction by itself. Separate fresh whole nut, dried/copra, kernel and oil; do not use HS code to alter owner benchmark. | SPECIFICATION_REQUIRED |
 | 2 | Kelapa Biasa | 08; possibly 15 for derived oil | — | Same product-form split as #1; do not assume grade is separately coded. | SPECIFICATION_REQUIRED |
-| 3 | Padi | 10; 11 for milled products | — | Separate paddy for sowing, other paddy, husked, milled and broken rice. Owner node is farm-stage paddy; do not include milled rice imports in the same series. | MULTI_STAGE_UNRESOLVED |
-| 4 | Jagung | 10; 11/23 for processed/feed products | — | Separate seed maize, dry grain, sweet corn/cob and feed/industrial preparations. | SPECIFICATION_REQUIRED |
+| 3 | Padi | 10; 11 for milled products | 10061010 (paddy suitable for sowing); 10061090 (other paddy in husk) | PMK 26/PMK.010/2022 Chapter 10 explicitly separates paddy suitable for sowing from other paddy under 1006.10. Owner farm-stage paddy can use 10061090 only when the imported product is paddy in husk and not seed. Husked/brown rice, milled rice, parboiled rice and broken rice remain separate 1006 tariff lines; rice flour is a Chapter 11 downstream product. | MULTI_STAGE_UNRESOLVED |
+| 4 | Jagung | 10; 11/23 for processed/feed products | 10051000 (seed); 10059010 (popcorn); 10059091 (other, fit for human consumption); 10059099 (other) | PMK 26/PMK.010/2022 Chapter 10 distinguishes seed, popcorn, maize fit for human consumption and other maize. Sweet corn is excluded from heading 1005 and belongs to Chapter 7. Maize flour, groats/meal, worked grains and starch are separate Chapter 11 outputs (11020020; 11031300; 11041910/11042300; 11081200). Owner mapping remains conditional on grain form and intended use. | SPECIFICATION_REQUIRED |
 | 5 | Cabai Rawit | 07; 09/20 for dried or prepared forms | 07096010 (fresh chillies, genus Capsicum) | BTKI Chapter 7 lists chillies of genus Capsicum under 0709.60.10. Candidate applies only to fresh/chilled chilli; confirm botanical identity of the owner’s rawit variety and keep dried/crushed products in their separate headings. | SPECIFICATION_REQUIRED |
 | 6 | Bawang Merah | 07; 20 for prepared/pickled forms | 07031021; 07031029 | Bapanas NBM HS2022 guide distinguishes shallot bulbs for cultivation (07031021) and other shallots (07031029). Keep seed/planting material separate from marketable fresh bulbs. | HS8_CANDIDATE |
 | 7 | Kentang | 07; 20 for prepared products | 07011000 (seed); 07019010 (chipping potatoes); 07019090 (other fresh/chilled potatoes); 07101000 (frozen) | BTKI Chapter 7 explicitly separates seed, chipping, other fresh/chilled and frozen potatoes. Owner farm-stage commodity must select the matching marketable product form; processed potato products remain separate. | SPECIFICATION_REQUIRED |
 | 8 | Tomat | 07; 20 for prepared products | 07020000 | Bapanas NBM HS2022 guide identifies fresh or chilled tomatoes. Processed tomato/paste/powder codes must remain separate from fresh tomatoes. | HS8_CANDIDATE |
 | 9 | Ketela Rambat | 07; 11/20 for flour/prepared forms | 07142010 (frozen sweet potatoes); 07142090 (other sweet potatoes) | BTKI Chapter 7 names sweet potatoes under 0714.20 and separates frozen from other forms. Keep starch/flour and prepared products in downstream headings; confirm whether owner row is specifically Ipomoea batatas. | SPECIFICATION_REQUIRED |
-| 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | 07141011; 07141019; 07141091; 07141099 (cassava, form-specific lines) | BTKI Chapter 7 identifies cassava under 0714.10 and distinguishes dried chips, frozen and other tariff lines. Confirm the precise physical form and the full tariff-line scope before selecting one code; starch/flour and prepared products remain separate downstream nodes. | SPECIFICATION_REQUIRED |
+| 10 | Singkong | 07; 11/19/20 for starch/flour/prepared forms | 07141011; 07141019; 07141091; 07141099 (cassava, form-specific lines); 11062010 (cassava flour/meal/powder); 11081400 (cassava starch) | BTKI Chapter 7 identifies cassava under 0714.10 and separates physical forms. Chapter 11 explicitly identifies cassava flour/meal/powder at 1106.20.10 and cassava starch at 1108.14.00. These are downstream products, not interchangeable with raw tubers or chips. Select the line only when the actual processed product and stage match. | SPECIFICATION_REQUIRED |
 | 11 | Pisang | 08; 20 for prepared forms | Partial family: 08031010; 08031020; 08039010; 08039020; 08039030; 08039090 | BTKI Chapter 8 distinguishes plantains (fresh/dried) and other bananas, including Lady's finger, Cavendish, chestnut banana and other. Owner row is generic; choose code only after product/cultivar and fresh/dried form are stated. Do not combine tariff lines by default. | SPECIFICATION_REQUIRED |
 | 12 | Mangga | 08; 20 for prepared forms | 08045021 (fresh mango); 08045022 (dried mango) | BTKI Chapter 8 lists guavas, mangoes and mangosteens in the 0804.50 family; fresh and dried mango are separately identified. Owner node requires fresh/dried form; do not include guava or mangosteen. | SPECIFICATION_REQUIRED |
 | 13 | Kedelai | 12; 23 for oilcake/feed; 11 for flour | 12011000 (seed); 12019000 (other soybeans) | BTKI Chapter 12 separates soybean seed from other soybeans. The selected BPS-derived HS6 120190 line maps to the 12019000 tariff family, but the displayed value remains value-only screening evidence without quantity/weight. Keep soybean meal/oilcake and flour as separate downstream nodes. | SPECIFICATION_REQUIRED |
@@ -123,13 +125,13 @@ Status meanings:
 ## 4. Coverage snapshot — first pass
 
 - Owner rows indexed: **60/60**.
-- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **38/60** (#5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #23, #24, #39, #40, #41, #42, #43, #44, #46, #47, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
-- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **22/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
+- Rows with a directly retrieved BTKI 8-digit candidate or partial product-stage set: **40/60** (#3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #16, #17, #18, #19, #20, #21, #23, #24, #39, #40, #41, #42, #43, #44, #46, #47, #49, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60). This is classification coverage only, not owner approval or BPS extraction coverage.
+- Rows without a directly retrieved HS8 candidate/partial tariff-line set: remaining **20/60**. Some of these rows have chapter-level candidates; others still require product-stage/specification work.
 - BPS 2025 commodity-level import observations extracted in this pass: **0/60**.
 - HS8 code-to-owner match approved for customs use: **0/60**.
 - Game price, game bounds, runtime stock, fiscal value or supplier acquisition cost promoted from this crosswalk: **0**.
 
-The 38 candidate/partial rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
+The 40 candidate/partial rows are not validated one-code-per-commodity matches. Several contain alternative or partial stage codes; #53 has a residual precious-metal ore code, #54 and #60 span upstream ore and downstream metal, and #58 covers polypropylene only. Owner specifications and product-stage splits remain required.
 
 The table is intentionally incomplete at HS8 rather than filled with unsupported guesses. This is the correct state under the no-imputation rule.
 
@@ -427,3 +429,28 @@ This pass visually checked the tariff-line tables in the official DJBC BTKI 2022
 - No new BPS import observation, quantity, weight, CIF, unit value, supplier cost or game price was generated.
 - Coverage after this pass: **30/60** rows have candidate/partial HS8 tariff-line sets; **30/60** do not. Customs-approved owner mappings remain 0/60; direct BPS 2025 HS8 observations remain 0.
 
+
+
+## 15. Direct BTKI 2022 tariff-line verification — Chapters 10–11 (2026-12-24)
+
+This pass checked Chapter 10 in the official PMK 26/PMK.010/2022 classification annex and Chapter 11 in the DJBC-hosted BTKI 2022 tariff-line table. The HS8 lines below are research retrieval candidates, not approved owner mappings. The tariff-rate column in PMK is not imported into the trade dataset; rates must be checked against the effective legal amendment and preferential regime for the actual transaction.
+
+| Owner row | BTKI 2022 code(s) | Official description boundary | Mapping decision |
+|---|---|---|---|
+| #3 Padi | 10061010; 10061090 | Paddy in husk: suitable for sowing; other | The farm-stage paddy node is closest to 10061090 only when it is non-seed paddy in husk. Seed paddy remains separate. Husked/brown rice (10062010/10062090), semi/wholly milled rice (10063030/40/50/60/70/91/99) and broken rice (10064010/90) are separate trade records, not substitutes for paddy. Rice flour is downstream Chapter 11 (11029010). |
+| #4 Jagung | 10051000; 10059010; 10059091; 10059099 | Maize seed; popcorn; other maize fit for human consumption; other maize | The row spans seed, grain and use-specific lines. Sweet corn is explicitly excluded from heading 1005 and belongs to Chapter 7. Processed maize outputs are separate: flour 11020020; groats 11031300; rolled/other worked maize 11041910/11042300; maize starch 11081200. Do not combine these as one raw-grain observation. |
+| #10 Singkong | 07141011/19/91/99; 11062010; 11081400 | Cassava forms in Chapter 7; cassava flour/meal/powder; cassava starch | Chapter 11 explicitly names cassava flour/meal/powder at 11062010 and cassava starch at 11081400. These are downstream products, not interchangeable with raw roots, dried chips or frozen cassava. |
+| #22 Porang | No owner-specific HS8 assigned | Generic Chapter 11 headings include 11062090 (other root/tuber flour/meal/powder) and 11081990 (other starches) | These residual descriptions do not prove porang corm, chips, glucomannan flour or purified glucomannan classification. Require composition, processing/extraction specification and a binding/current tariff interpretation; do not assign cassava/sago codes by analogy. |
+
+### 15.1 Classification controls
+
+- PMK 26/PMK.010/2022 states that HS6 structure derives from WCO and 8-digit tariff lines from AHTN; Chapter headings alone do not determine legal classification. Apply heading text, Section/Chapter Notes and the General Rules for Interpretation.
+- Chapter 10 note excludes sweet corn from heading 1005. Rice remains in heading 1006 across husked, milled, parboiled and broken forms; do not shift rice merely because it has undergone milling.
+- Chapter 11 distinguishes cereal flour, groats/meal, worked grains, root/tuber flour and starch. Product chemistry and processing stage are required; “flour” or “starch” in a commercial name alone is insufficient.
+- Coverage after this pass: **40/60** owner rows have candidate/partial HS8 sets; **20/60** do not. This is a retrieval coverage count only. Owner-approved mappings remain **0/60** and direct BPS 2025 HS8 observations remain **0**.
+- No tariff rates, import quantities, net weights, CIF values, unit values, supplier costs, game prices or runtime values were generated in this pass.
+
+Sources:
+- PMK 26/PMK.010/2022, official BPK legal repository, Chapter 10 classification annex and Chapter 11 tariff annex: https://peraturan.bpk.go.id/Home/Download/209374/26_PMK.010_2022.pdf
+- DJBC BTKI 2022 Chapter 11 table: https://repository.beacukai.go.id/download/2022/03/6e0e3730d4753db460e9553536ca2597-chapter-11-%28converted%29.pdf
+- DJBC BTKI 2022 index and legal/vintage overview: https://www.beacukai.go.id/btki-dan-tarif
