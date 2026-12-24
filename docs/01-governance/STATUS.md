@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-hs8-access-audit.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter8-9-17-40.md
 ---
 
 # STATUS — current work snapshot
@@ -230,3 +230,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Direct BPS 2025 HS8 observations: 0. Owner-approved mappings: 0/60. Candidate/partial tariff-line coverage remains 52/60; remaining rows 8/60. AT-033 remains 20%.
 - Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. The docs-only follow-up has no CI run and does not inherit that pass.
 - No runtime, game-price/floor-ceiling, inflation, government, supplier-cost, inventory, fiscal or es-kelapa values changed.
+
+
+## BTKI Chapters 8, 9, 17 and 40 follow-up — 2026-12-24
+
+- Branch checkpoint before this pass: `2c71976b446cdb563173f35ccf2b0786a6b69311`, the BPS access-audit report commit; active branch was verified against that checkpoint.
+- Official PMK 26/PMK.010/2022 and DJBC BTKI 2022 tariff descriptions were checked for coconut, coffee, palm sugar and natural rubber latex. Candidate/partial coverage increased from 52/60 to **58/60**.
+- Newly covered owner rows: #1–#2 coconut (conditional physical-form alternatives, not grade-specific); #37 Robusta green coffee 09011130; #38 Arabica green coffee 09011120; #48 natural rubber latex 40011011/19/21/29 conditional on ammonia content and centrifuged status; #50 palm sugar 17029059 / sugar syrup 17029091, with coconut-sap sugar 17029051 excluded from aren by analogy.
+- Remaining rows without a directly checked HS8 candidate/partial set: **2/60** (#22 Porang; #45 Teh Pucuk Basah). Owner-approved mappings remain 0/60; direct BPS 2025 HS8 observations remain 0; AT-033 remains 20%.
+- Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`. This documentation-only pass has no CI run and does not inherit that pass.
+- No tariff rates, BPS observations, game prices/bounds, runtime values, supplier costs, inventory valuation, fiscal postings or es-kelapa benchmark changed.
