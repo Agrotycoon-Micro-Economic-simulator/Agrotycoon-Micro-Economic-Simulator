@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-sirusa-unit-value-methodology.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-status-head-correction.md
 ---
 
 # STATUS — current work snapshot
@@ -283,3 +283,5 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Latest research follow-up report: `docs/01-governance/commit-reports/2026-12-24-bps-exim-page-surface-check.md`; this page-surface audit is documentation-only and does not change the exact-SHA CI checkpoint.
 
 - Latest research follow-up report: `docs/01-governance/commit-reports/2026-12-24-bps-sirusa-unit-value-methodology.md`; methodology documentation only, no new source/test CI claim.
+
+- Latest governance correction report: `docs/01-governance/commit-reports/2026-12-24-status-head-correction.md`; no task progress or runtime state changed.
