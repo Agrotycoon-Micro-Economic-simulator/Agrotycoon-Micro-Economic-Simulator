@@ -693,3 +693,63 @@ This observation is a check of the page's publicly indexed rendered content. It 
 
 Source:
 - BPS, Data Ekspor Impor: https://www.bps.go.id/assets/exim (publicly indexed page content checked 2026-12-24).
+
+
+## 22. BPS SIRUSA 2025 IHPI: public methodology, restricted micro-variables, and aggregate controls
+
+A direct read of the current BPS SIRUSA metadata pages adds a stronger methodological description for the 2025 import-price source family. This section distinguishes **public indicator methodology** from **restricted underlying HS8 micro-variables**.
+
+### 22.1 What BPS publicly documents
+
+BPS SIRUSA activity **77198**, *Kompilasi Produk Administrasi Ekspor dan Impor 2025*, identifies a 2025 administrative compilation managed by Direktorat Statistik Harga. The metadata states:
+
+- The source records are secondary administrative data from PEB/PIB customs declarations obtained through DJBC and accessed through an internal/webconsole channel.
+- The declared dimensions include transaction year and month, BTKI 2022 HS8, import origin, declared unit, quantity by declared unit, CIF in USD, net weight in kg, rupiah unit value, and KPPBC.
+- CIF is aggregated by HS code, declared unit, origin and transaction month. Net weight is aggregated by HS code, unit, origin and month.
+- BPS defines unit value for each HS8 as the aggregated CIF value converted using the transaction-month middle exchange rate and divided by the aggregated declared-unit quantity, grouped by HS8, declared unit, origin and month.
+- Activity frequency is quarterly, the coverage is national, and the public-product inventory marks digital softcopy as available but microdata as unavailable.
+
+The public metadata does **not** make the underlying fields public. Directly opened SIRUSA variable pages mark all of the following as **Akses Terbatas**: HS8 code (#279282), declared unit (#294201), quantity per unit (#294202), CIF USD (#294205), net weight kg (#294204), and rupiah unit value (#294207). Therefore, “digital softcopy available” must not be interpreted as public access to the HS8-origin-month micro-variable table or to the raw PEB/PIB records.
+
+### 22.2 Official BPS import-price methodology
+
+BPS's public indicator metadata for **Indeks Harga Impor (IHM)** (indicator #139255) documents a multi-stage method:
+
+1. Calculate monthly unit prices for each HS8 commodity by declared unit and origin using a geometric mean.
+2. Aggregate monthly unit prices by HS8 and declared unit, also using a geometric mean.
+3. Calculate quarterly average prices by HS8 and declared unit using a geometric mean.
+4. Calculate quarterly price relatives for each HS8/unit series.
+5. Aggregate price relatives at commodity level.
+6. Aggregate CIF weights hierarchically from HS8 to HS2.
+7. Calculate the quarterly IHM.
+
+The documented monthly import unit-value concept is:
+
+`unit_value_Rp_per_declared_unit = (CIF_USD × transaction_month_middle_exchange_rate_Rp_per_USD) / quantity_in_the_same_declared_unit`
+
+This is a **statistical unit value**, not an observed retail price, domestic producer price, supplier invoice price, landed acquisition lot cost, or game price. It must not be converted into Rp/kg unless the declared unit is kg or an independently sourced, valid conversion is available. Do not combine incompatible units, origins, grades, or tariff vintages without the official aggregation method and evidence.
+
+### 22.3 Public 2025 aggregate controls found
+
+- The public SIRUSA indicator metadata states that the general IHM (2023=100) in **2025 Q1 was 111.31**, meaning the aggregate import-price index stood 11.31 index points above the 2023 base.
+- BPS's 2025 Q2 press release reports general IHM growth of **+0.11% quarter-on-quarter** and **+4.30% year-on-year**; non-oil/gas IHM grew **+0.54% q-o-q** and **+7.94% y-o-y**.
+- BPS's 2025 Q4 release reports general IHM **−0.11% q-o-q** and **+3.65% y-o-y**; non-oil/gas IHM **+2.08% q-o-q** and **+6.22% y-o-y**.
+
+These are national aggregate controls only. The publicly listed IHM breakdown is national and by oil/gas, non-oil/gas and HS2 groups; it is not a direct 60-owner-commodity HS8 dataset. The published Q2/Q4 rates cannot be distributed to owner rows, regions, declared units or supplier costs. No per-commodity observation is created from these aggregate indices.
+
+### 22.4 Crosswalk and game-data implications
+
+- Keep the 2025 IHM series as a **macro-level import-price validation/control source**, separate from HS8 trade quantity/value records.
+- If public EXIM or a separately authorized BPS product later supplies HS8 rows, preserve each observation's HS8 vintage, transaction month, origin, declared unit, quantity, CIF, net kg and currency conversion basis.
+- Keep declared-unit unit value and net-kg unit value as distinct metrics. Do not silently substitute one for the other.
+- Do not infer supplier acquisition costs, domestic wholesale/retail prices, transport/customs charges, regional price spreads, or game floor/ceiling from IHM.
+- No 2025 BPS HS8 observation is added by this methodology pass. Direct BPS 2025 HS8 observations remain **0**; owner-approved customs mappings remain **0/60**; AT-033 remains **20%**.
+
+Official BPS sources:
+- SIRUSA activity 77198: https://sirusa.bps.go.id/metadata/kegiatan/81bf66bf-3a8d-7dac-2997-4fa9a918e470
+- SIRUSA IHM indicator #139255: https://sirusa.bps.go.id/metadata/indikator/f742a761-2b8b-968e-9d6e-bd969b910066
+- SIRUSA variable #294207 (unit value, restricted): https://sirusa.bps.go.id/metadata/variabel/a84d3c29-7b8d-48ac-8fdf-b369bbff5502
+- SIRUSA variable #294205 (CIF, restricted): https://sirusa.bps.go.id/metadata/variabel/a06e018f-ac5a-f9bf-d6d8-498e272ae37f
+- SIRUSA variable #294204 (net weight, restricted): https://sirusa.bps.go.id/metadata/variabel/393e54f0-7b68-0fd7-bf3e-61fabc3e0a03
+- BPS, IHM Q2-2025 press release: https://www.bps.go.id/id/pressrelease/2025/09/01/2490/indeks-harga-ekspor-dan-impor-indonesia-triwulan-ii-2025-masing-masing-naik-sebesar-0-96-persen-dan-0-11-persen-dari-triwulan-sebelumnya-.html
+- BPS, IHM Q4-2025 press release: https://www.bps.go.id/id/pressrelease/2026/03/02/2555/perkembangan-indeks-harga-perdagangan-internasional.html
