@@ -35,6 +35,13 @@
       "items": {
         "$ref": "#/$defs/recipe"
       }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     }
   },
   "$defs": {
