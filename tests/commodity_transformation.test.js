@@ -119,3 +119,13 @@ global.AgroCommodityUnits = previousUnits;
   invalidMix.inputs[0].sourcingMix.affiliateShare = 0.3;
   assert.equal(engine.validateRecipe(invalidMix).ok, false, "hybrid shares must sum to one");
 }
+
+{
+  const missingAffiliateIdentity = structuredClone(recipe);
+  missingAffiliateIdentity.inputs[0] = {
+    commodityId: "pellet", qtyPerBatch: 1, unit: "kg", sourcingMode: "hybrid",
+    sourcingMix: { externalShare: 0.5, internalShare: 0, affiliateShare: 0.5 }
+  };
+  assert.equal(engine.validateRecipe(missingAffiliateIdentity).ok, false,
+    "hybrid affiliate allocation requires an affiliate business identity");
+}
