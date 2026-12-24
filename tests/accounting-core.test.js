@@ -85,7 +85,7 @@ test("enforces idempotency, duplicate IDs and closed-period controls", () => {
   ledger.post(journal);
   assert.equal(ledger.post(journal).id, "sale-idem");
   assert.throws(() => ledger.post({ ...journal, id: "sale-idem-2" }), error => error.code === "IDEMPOTENCY_CONFLICT");
-  assert.throws(() => ledger.post(journal), error => error.code === "DUPLICATE_JOURNAL");
+  assert.throws(() => ledger.post({ ...journal, idempotencyKey: null }), error => error.code === "DUPLICATE_JOURNAL");
   ledger.closePeriod("2026-12");
   assert.throws(() => ledger.post({
     id: "late", period: "2026-12", date: "2026-12-31", description: "Late",
