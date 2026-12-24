@@ -286,4 +286,48 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 - Read TODO AT-034 and the integration contracts before runtime edits. Preserve the dependency order recorded there. Extend existing domain owners only after tracing callers, save contracts and tests.
 - Government is a first-class dependency: national reserve/procurement/import, standalone fiscal ledger, read-only adapter, background policy multipliers, inflation measurement and market transmission must be reconciled before fiscal/policy activation. Never treat the adapter as a posting bridge or policy multiplier as a fiscal journal.
 - Keep all pending data/parameters NULL or blocked. D-001 coconut benchmark immutable; D-009 approval required for operational fallback/proxy/imputation/synthetic values. Keep 200m population aggregated; preserve NPC visibility/streaming decisions. Do not touch `main`, `peta.html` or `js/map_engine.js`.
-- The latest documented integration pass is a documentation-only TODO/STATUS/handoff synchronization; no runtime implementation or CI claim is implied. Verify live feature-branch HEAD before each subsequent write and continue by mapping actual callers/tests for sourcing, inventory/WIP, assets/depreciation, payroll, fiscal treasury, CPI/PPI and consolidated reporting.
+- The earlier master integration pass was documentation-only. A subsequent runtime sourcing slice is now implemented and exact-SHA verified: see the `2026-12-24 — verified sourcing runtime slice` checkpoint below and TODO AT-039. Current branch HEAD must still be fetched live before every write; the latest code/test CI checkpoint is `88fc5b5a783615637ae115344f59583c3bce6bc1`, run `51576168607` (success).
+
+
+## 2026-12-24 — verified sourcing runtime slice
+
+### Repository checkpoint
+- Repository: `Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-Simulator`
+- Branch: `feat/production-tier-taxonomy`
+- Runtime implementation commits, in order:
+  1. `374cfd79f806bb6f313ef75185a390d2e1092047` — `js/unit_economics.js`: canonical sourcing modes and affiliate/hybrid cost treatment.
+  2. `39c08a532c4d4914789b3a8f44a3cc3892301dce` — `tests/unit_economics.test.js`: affiliate/hybrid economics regressions.
+  3. `2633e49deaaaae21b891e62892577560a3fc3462` — `js/commodity_transformation.js`: recipe source allocations and source-specific plan quantities.
+  4. `88fc5b5a783615637ae115344f59583c3bce6bc1` — `tests/commodity_transformation.test.js`: recipe source allocation and stock-gate regressions.
+- Exact code/test HEAD: `88fc5b5a783615637ae115344f59583c3bce6bc1`.
+- Exact-SHA GitHub Actions run: `51576168607`, conclusion **success**. All standalone Node regression suites, benchmark guards, Library validation, inflation/fiscal tests, browser smoke and browser E2E passed. Do not attribute this CI result to later documentation-only commits; those commits are not independently workflow-verified.
+- One commit report exists for each of the four implementation/test commits in `docs/01-governance/commit-reports/2026-12-24-*.md`.
+
+### What is now implemented
+- Existing `AgroUnitEconomics` accepts canonical modes `buy_external`, `make_internal`, `transfer_affiliate`, and `hybrid`; legacy `buy` and `own` inputs remain compatible aliases.
+- Hybrid source shares `externalShare`, `internalShare`, `affiliateShare` must be explicit non-negative values summing to exactly 1 (within numeric tolerance). Required source costs/evidence remain required; unknown affiliate production cost blocks consolidated calculation.
+- Affiliate unit economics distinguishes the receiving business's transfer-price cost from the affiliate's underlying production cost. This provides a segment-vs-integrated-chain calculation primitive; it does **not** yet post an intercompany journal or eliminate it from a consolidated ledger.
+- Existing `AgroCommodityTransformation` recipe planning accepts source mode per input, affiliate business ID, and hybrid allocation. The plan exposes quantities by external/internal/affiliate source. Execution still requires full required input quantities to be received into inventory first.
+- Both modules are already loaded by `index.html`. However, this audit did not find proven live callers connecting these APIs to player-facing business configuration, supplier PO/receiving, production batch posting, inventory lot/WIP, or accounting journals. Script inclusion is not proof of end-to-end game integration.
+
+### What is not implemented yet (do not claim complete)
+- No supplier catalogue/quote, purchase order, goods receipt, invoice/landed-cost posting or supplier payable lifecycle.
+- No runtime batch orchestration for buying pellets, cultivating BSF maggot, manufacturing pellets, growing kangkung, or producing catfish/warung BOM outputs.
+- No automatic affiliate inventory transfer, source-side/destination-side double-entry posting, or consolidated intercompany elimination.
+- No fixed-asset acquisition/installation/commissioning/available-for-use schedule, residual value, depreciation posting, maintenance/downtime allocation, or disposal workflow connected to production.
+- No end-to-end working-capital, payroll/utilities, WIP, finished-lot, market settlement and consolidated group P&L flow for this chain.
+- No player-facing make-or-buy/hybrid sourcing editor or save/load workflow for sourcing decisions has been proven.
+- No validated FCR, maggot yield, nutrient substitution, pellet recipe, machine price/useful life, kangkung yield or other missing game parameters were added. Keep them NULL/blocked under D-009.
+
+### Mandatory next execution steps for a new chat/agent
+1. Fetch live branch HEAD and commits; never assume the code checkpoint above is still HEAD. Read this handoff, STATUS, DECISIONS and TODO.
+2. Read `BUSINESS_SOURCING_MAKE_OR_BUY_AND_CAPITAL_CONTRACT.md`, `INTEGRATED_TIER_NETWORK_AND_CROSS_ENGINE_CONTRACT.md`, and `INTEGRATED_CATFISH_MAGGOT_KANGKUNG_CHAIN.md`.
+3. Trace actual runtime callers and state/save schemas for `commodity_transformation.js`, `unit_economics.js`, `commodity_storage.js`, `accounting_core.js`, `finance.js`, payroll, market settlement and UI. Identify where production recipes, stock lots, purchase events and business entities are stored before editing.
+4. Implement supplier procurement → receipt → stock-lot valuation as the first end-to-end transaction. It must be idempotent, unit-gated and journal-balanced; preserve NULL cost rather than zero fallback.
+5. Implement make-internal batch output and affiliate transfer through the same inventory/WIP and accounting owners. Internal transfer is stock movement plus segment records; group statements eliminate internal sales/purchases and retain actual upstream cost once.
+6. Extend asset purchase/depreciation/loan/payroll integration and only then wire the player-facing sourcing controls/read models. Keep all sourcing decisions persistent and reversible.
+7. Generalize the validated recipe/process contract to all 60 commodities, preserving product forms, physical units, evidence and owner approval gates. Do not mark 60/60 complete based on shared engine capability alone.
+8. Continue AT-030/031/034 in parallel: reconcile national reserves/procurement/imports with fiscal journals; background policy effects with tax/subsidy/interest ledger events; CPI/PPI with approved baskets and market transmission. No fiscal/policy activation until balanced journal and source/approval gates pass.
+9. Update TODO, STATUS, monthly handoff and per-commit reports for every material change. Re-run exact-SHA CI after source/test changes; documentation descendants are not automatically CI-verified.
+
+AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 remains 15%. AT-034 remains 10%; government and inflation/fiscal gates remain as recorded in TODO. D-001 coconut benchmark remains immutable. D-009 remains active.
