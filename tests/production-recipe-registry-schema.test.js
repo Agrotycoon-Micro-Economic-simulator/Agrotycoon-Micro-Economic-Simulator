@@ -14,7 +14,8 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 8);
+  assert.equal(registry.sourceRecords.length, 9);
+  assert.ok(registry.sourceRecords.some((source) => source.sourceRecordId === 'ACADEMIC-OPS-001' && source.sourceType === 'academic_publication'));
   assert.equal(registry.sourceRecords[0].sourceType, 'video_library');
   assert.equal(registry.sourceRecords[0].sourceContext, 'gameplay_reference');
   assert.equal(registry.sourceRecords[0].verificationStatus, 'reviewed_unverified');
