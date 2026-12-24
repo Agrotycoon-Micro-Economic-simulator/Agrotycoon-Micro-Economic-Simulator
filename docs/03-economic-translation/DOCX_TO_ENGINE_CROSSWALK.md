@@ -149,3 +149,37 @@ This is a dependency order, not a promise that each stage is already implemented
 ## 8. Acceptance criteria for this crosswalk
 
 This v1 crosswalk is complete only for the **domain mapping layer** when every relevant Library page/table has a stable record ID, actor/product form, target engine/schema, source locator, evidence class, approval state and test mapping. This document does not satisfy that page-level extraction gate by itself. The full AT-027/AT-035 tasks also require machine-readable staging records, runtime consumer tracing, approved game parameters and passing tests.
+
+
+## 23. Integrated catfish–BSF maggot–kangkung–warung chain (Library video + owner clarification)
+
+**Design translation:** `docs/03-economic-translation/INTEGRATED_CATFISH_MAGGOT_KANGKUNG_CHAIN.md`.
+
+The video is an illustrative business scenario, and the owner explicitly clarifies that in-house maggot production reduces purchased pellet demand and that maggot production cost must itself be counted. Kangkung is a production line within the same integrated concept, not merely a retail-side revenue item.
+
+Map the system as linked production and business nodes:
+- catfish grow-out and harvest;
+- BSF substrate preparation → larvae → feed ingredient, with residue/frass tracked as a separate by-product;
+- bought pellet + own-produced maggot in a nutritionally specified ration;
+- kangkung cultivation, optionally connected to measured pond-water nutrient treatment;
+- fish/kangkung transfer to an own warung or external sale;
+- menu BOM, portion sales, payroll, inventory, cost allocation and consolidated accounting.
+
+Existing engine ownership:
+- `js/production_tiers.js` for actor/tier classification;
+- existing recipe/transformation route for physical input/output and by-product mass balance;
+- `js/unit_economics.js` for buy-vs-own input cost, integrated chain cost, opportunity value, fixed/variable cost and capex/depreciation;
+- existing inventory/storage and `js/accounting_core.js` for batch stock, internal transfers and consolidated reporting;
+- market engine for external market transactions only.
+
+Do not create a parallel calculator or production engine. `js/unit_economics.js` already distinguishes purchased from own-produced inputs and rejects unverified physical quantity conversion. AT-005 must verify recipe/inventory/accounting callers before runtime integration.
+
+Evidence boundary:
+- video values are explicitly labelled illustrative and remain `scenario_assumption`;
+- video panels contain separate financial scenarios: Rp30m monthly receipts in one panel and Rp36m in a later panel; first-cycle feed Rp6.5m plus seed Rp1.5m also differs from a later monthly panel showing feed+seed Rp6.5m. Do not reconcile or merge these without source/owner clarification;
+- the video provides no quantitative maggot substrate/yield, pellet substitution ratio, FCR, fish stocking biomass, kangkung crop yield or menu BOM;
+- published BSF/catfish and aquaponic studies establish that these processes are technically studied, but their experimental ratios are not universal game parameters.
+
+Critical accounting rule: internal fish/maggot/kangkung transfers are not external sales. Consolidated statements eliminate internal revenue and corresponding internal purchase/COGS; segment statements may retain transfer values with explicit elimination. Fish nutrient effluent does not automatically satisfy kangkung nutrient demand; any aquaponic coupling needs measured flow, water quality and nutrient balance.
+
+AT-006/AT-008 acceptance must cover mass balance, nutritional feed substitution, maggot production cost, kangkung crop cost/yield, menu BOM, inventory transfer, cost allocation, capex/depreciation, payroll and consolidated eliminations. No progress percentage or runtime parameter is changed by this design intake.
