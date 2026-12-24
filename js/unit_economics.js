@@ -29,14 +29,38 @@
     return "assumption-containing";
   }
 
+  function normalizeSourcingMode(mode) {
+    return ({ buy: "buy_external", own: "make_internal" })[mode] || mode;
+  }
+
   function inputEvidenceStatuses(input) {
+    const mode = normalizeSourcingMode(input.sourcingMode);
     const statuses = [evidenceStatus(input.quantityEvidence)];
-    if (input.sourcingMode === "buy") statuses.push(evidenceStatus(input.purchasePriceEvidence));
-    if (input.sourcingMode === "own") {
-      statuses.push(evidenceStatus(input.ownProductionCostEvidence));
-      statuses.push(evidenceStatus(input.marketOpportunityPriceEvidence));
+    if (mode === "buy_external") statuses.push(evidenceStatus(input.purchasePriceEvidence));
+    if (mode === "make_internal") statuses.push(evidenceStatus(input.ownProductionCostEvidence), evidenceStatus(input.marketOpportunityPriceEvidence));
+    if (mode === "transfer_affiliate") statuses.push(evidenceStatus(input.transferPriceEvidence), evidenceStatus(input.affiliateProductionCostEvidence));
+    if (mode === "hybrid") {
+      const mix = input.sourcingMix || {};
+      if (mix.externalShare > 0) statuses.push(evidenceStatus(input.purchasePriceEvidence));
+      if (mix.internalShare > 0) statuses.push(evidenceStatus(input.ownProductionCostEvidence), evidenceStatus(input.marketOpportunityPriceEvidence));
+      if (mix.affiliateShare > 0) statuses.push(evidenceStatus(input.transferPriceEvidence), evidenceStatus(input.affiliateProductionCostEvidence));
     }
     return statuses;
+  }
+
+  function sourcingCostComponents(input) {
+    const mode = normalizeSourcingMode(input.sourcingMode);
+    if (mode === "buy_external") return { mode, standUnitCost: input.purchasePricePerUnit, integratedUnitCost: input.purchasePricePerUnit, opportunityUnitCost: input.purchasePricePerUnit };
+    if (mode === "make_internal") return { mode, standUnitCost: 0, integratedUnitCost: input.ownProductionCostPerUnit, opportunityUnitCost: input.marketOpportunityPricePerUnit };
+    if (mode === "transfer_affiliate") return { mode, standUnitCost: input.transferPricePerUnit, integratedUnitCost: input.affiliateProductionCostPerUnit, opportunityUnitCost: input.affiliateProductionCostPerUnit };
+    const mix = input.sourcingMix || {};
+    const external = mix.externalShare || 0, internal = mix.internalShare || 0, affiliate = mix.affiliateShare || 0;
+    return {
+      mode,
+      standUnitCost: external * input.purchasePricePerUnit + affiliate * input.transferPricePerUnit,
+      integratedUnitCost: external * input.purchasePricePerUnit + internal * input.ownProductionCostPerUnit + affiliate * input.affiliateProductionCostPerUnit,
+      opportunityUnitCost: external * input.purchasePricePerUnit + internal * input.marketOpportunityPricePerUnit + affiliate * input.affiliateProductionCostPerUnit
+    };
   }
 
   function quantityContractForInput(input) {
@@ -92,9 +116,27 @@
     if (Array.isArray(scenario.inputs)) scenario.inputs.forEach((input, i) => {
       if (!input || typeof input.id !== "string" || !input.id.trim()) errors.push("inputs[" + i + "].id wajib diisi");
       if (!finiteNonNegative(input.quantityPerOutput)) errors.push("inputs[" + i + "].quantityPerOutput wajib >= 0");
-      if (!["buy", "own"].includes(input.sourcingMode)) errors.push("inputs[" + i + "].sourcingMode wajib buy atau own");
-      if (input.sourcingMode === "buy" && !finiteNonNegative(input.purchasePricePerUnit)) errors.push("inputs[" + i + "].purchasePricePerUnit belum diketahui");
-      if (input.sourcingMode === "own" && !finiteNonNegative(input.ownProductionCostPerUnit)) errors.push("inputs[" + i + "].ownProductionCostPerUnit belum diketahui");
+      const mode = normalizeSourcingMode(input.sourcingMode);
+      if (!["buy_external", "make_internal", "transfer_affiliate", "hybrid"].includes(mode)) errors.push("inputs[" + i + "].sourcingMode tidak dikenal");
+      if (mode === "buy_external" && !finiteNonNegative(input.purchasePricePerUnit)) errors.push("inputs[" + i + "].purchasePricePerUnit belum diketahui");
+      if (mode === "make_internal" && !finiteNonNegative(input.ownProductionCostPerUnit)) errors.push("inputs[" + i + "].ownProductionCostPerUnit belum diketahui");
+      if (mode === "make_internal" && !finiteNonNegative(input.marketOpportunityPricePerUnit)) errors.push("inputs[" + i + "].marketOpportunityPricePerUnit belum diketahui");
+      if (mode === "transfer_affiliate") {
+        if (typeof input.affiliateBusinessId !== "string" || !input.affiliateBusinessId.trim()) errors.push("inputs[" + i + "].affiliateBusinessId wajib diisi");
+        if (!finiteNonNegative(input.transferPricePerUnit)) errors.push("inputs[" + i + "].transferPricePerUnit belum diketahui");
+        if (!finiteNonNegative(input.affiliateProductionCostPerUnit)) errors.push("inputs[" + i + "].affiliateProductionCostPerUnit wajib untuk konsolidasi");
+      }
+      if (mode === "hybrid") {
+        const mix = input.sourcingMix;
+        if (!mix || !["externalShare", "internalShare", "affiliateShare"].every(key => finiteNonNegative(mix[key]))) {
+          errors.push("inputs[" + i + "].sourcingMix wajib memuat externalShare, internalShare, affiliateShare");
+        } else {
+          if (Math.abs(mix.externalShare + mix.internalShare + mix.affiliateShare - 1) > 1e-9) errors.push("inputs[" + i + "].sourcingMix harus berjumlah 1");
+          if (mix.externalShare > 0 && !finiteNonNegative(input.purchasePricePerUnit)) errors.push("inputs[" + i + "].purchasePricePerUnit belum diketahui");
+          if (mix.internalShare > 0 && (!finiteNonNegative(input.ownProductionCostPerUnit) || !finiteNonNegative(input.marketOpportunityPricePerUnit))) errors.push("inputs[" + i + "] biaya produksi internal dan harga peluang belum diketahui");
+          if (mix.affiliateShare > 0 && (!finiteNonNegative(input.transferPricePerUnit) || !finiteNonNegative(input.affiliateProductionCostPerUnit))) errors.push("inputs[" + i + "] harga transfer dan biaya produksi afiliasi wajib diketahui");
+        }
+      }
       const quantityContract = quantityContractForInput(input);
       const quantityContractErrorMessage = quantityContractError(quantityContract);
       if (quantityContractErrorMessage) errors.push("inputs[" + i + "] " + quantityContractErrorMessage);
@@ -146,26 +188,13 @@
 
     for (const input of scenario.inputs) {
       const qty = input.quantityPerOutput * productionUnits;
-      let standUnitCost;
-      let integratedUnitCost;
-      let opportunityUnitCost;
-      if (input.sourcingMode === "buy") {
-        standUnitCost = input.purchasePricePerUnit;
-        integratedUnitCost = input.purchasePricePerUnit;
-        opportunityUnitCost = input.purchasePricePerUnit;
-      } else {
-        // Stand-only cash view excludes upstream costs; the integrated chain
-        // counts actual production cost once, and the opportunity view uses
-        // the observed/declared external selling value.
-        standUnitCost = 0;
-        integratedUnitCost = input.ownProductionCostPerUnit;
-        opportunityUnitCost = input.marketOpportunityPricePerUnit;
-      }
+      const components = sourcingCostComponents(input);
+      const { standUnitCost, integratedUnitCost, opportunityUnitCost } = components;
       standInputCost += qty * standUnitCost;
       integratedInputCost += qty * integratedUnitCost;
       opportunityInputCost += qty * opportunityUnitCost;
       inputBreakdown.push({
-        id: input.id, sourcingMode: input.sourcingMode, totalQuantity: qty,
+        id: input.id, sourcingMode: components.mode, legacySourcingMode: input.sourcingMode, totalQuantity: qty,
         quantityContract: quantityContractForInput(input),
         standCashCost: qty * standUnitCost,
         integratedChainCost: qty * integratedUnitCost,
@@ -251,6 +280,6 @@
     };
   }
 
-  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses });
+  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents });
   if (typeof module !== "undefined" && module.exports) module.exports = root.AgroUnitEconomics;
 })(typeof window !== "undefined" ? window : globalThis);
