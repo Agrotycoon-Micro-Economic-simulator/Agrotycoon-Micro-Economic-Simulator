@@ -257,3 +257,13 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 
 
 - 2026-12-23 BTKI produce/spice pass: after verifying branch state, visually checked official DJBC BTKI 2022 Chapter 8, 9 and 12 tables. Crosswalk now has candidate/partial HS8 sets for 30/60 owner rows (up from 15/60); owner table remains 60 rows. New mappings/detail for banana/cavendish, mango, soybean, papaya, peanut, guava, ginger, oil-palm FFB/TBS, clove, nutmeg, vanilla, sugarcane and white/black pepper. Keep all product-form and owner-specification gates. #45 fresh tea leaf and #1–#2 coconut commercial grades remain unresolved. Commit `6af0cfdb6cae952f1f18b35b1f45433cde06815a`; AT-033 20%, direct BPS HS8 0, owner-approved mappings 0/60. Read crosswalk Section 14 and latest report.
+
+
+## Current tier-network integration directive (2026-12-24)
+
+- Read `docs/04-economic-models/INTEGRATED_TIER_NETWORK_AND_CROSS_ENGINE_CONTRACT.md` before modifying production, accounting, government, market or inflation code.
+- Treat all 60 commodities as a connected graph of applicable process nodes; do not force each commodity through all four tiers if the real chain does not contain those processes. A commodity may appear in multiple chains and product forms.
+- Pursue substantial value creation through value-add, circular inputs, capacity coordination and downstream access. Never hard-code guaranteed profit or force every tier to be profitable. Report tier segment economics and consolidated economics separately; eliminate internal transfer revenue/cost from consolidated statements.
+- Preserve existing engine ownership. No parallel production, accounting, market or fiscal engine. Trace actual callers and save compatibility before changes.
+- Keep source observations, scenario assumptions, approved game parameters and runtime state distinct. D-009 approval remains mandatory for operational fallback/proxy/imputation/synthetic values. D-001 coconut benchmark remains immutable.
+- Known gaps: production tier file is taxonomy, not recipe runtime; government fiscal ledger remains separate from national treasury/reserve flows; background policy multipliers lack matching fiscal journals; inflation has no approved basket/market adapter; server-authoritative market feed and internal-transfer elimination need proof.
