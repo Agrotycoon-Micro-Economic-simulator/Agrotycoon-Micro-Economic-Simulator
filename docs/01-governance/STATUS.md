@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-sourcing-capital-final-pointer.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-master-integration-pass.md
 ---
 
 # STATUS — current work snapshot
@@ -316,3 +316,6 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Government boundary: national reserve/procurement/import remains in `national_economy.js`; `government_fiscal_engine.js` remains standalone; `government_fiscal_adapter.js` remains read-only; `background_economy.js` policy multipliers do not post fiscal journals. Fiscal activation remains blocked by opening treasury approval, currency/minor unit, physical reserve units and lot cost, supplier/import lineage, policy approval and double-posting reconciliation.
 - Other integration gaps: inflation has no approved CPI/PPI basket/market adapter; sourcing has buy/own foundations but affiliate/hybrid callers are unproven; accounting primitives do not prove asset register, depreciation schedule, WIP and consolidated elimination are wired.
 - No runtime code/data/price/tax/yield/ratio changes. No tests or CI run in this docs-only pass. Exact source/test CI remains `50611334272` on `1807447f555f83a49d01c39334f40b71d854d53e`; later docs-only commits are not covered by that run.
+
+
+- Master system-to-game integration pass (2026-12-24): TODO/STATUS/AGENT_HANDOFF/monthly handoff synchronized; see `docs/01-governance/commit-reports/2026-12-24-master-integration-pass.md`. Runtime unchanged; AT-034 remains 10%, AT-030 40%, AT-031 32%, AT-039 0%. Government/fiscal integration is still gated; adapter remains read-only. No CI run for documentation-only commits.
