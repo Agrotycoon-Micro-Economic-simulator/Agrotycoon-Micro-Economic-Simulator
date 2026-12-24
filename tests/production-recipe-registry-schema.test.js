@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 2);
+  assert.equal(registry.sourceRecords.length, 8);
   assert.equal(registry.sourceRecords[0].sourceType, 'video_library');
   assert.equal(registry.sourceRecords[0].sourceContext, 'gameplay_reference');
   assert.equal(registry.sourceRecords[0].verificationStatus, 'reviewed_unverified');
@@ -26,6 +26,10 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.sourceRecords[1].verificationStatus, 'owner_confirmed');
   assert.ok(registry.sourceRecords[1].claims.some((claim) => claim.claimId === 'OWNER-BIZ-001-C03' && claim.operationalEligibility === 'owner_approved'));
   assert.ok(registry.sourceRecords[1].claims.some((claim) => claim.status === 'conflict' && claim.operationalEligibility === 'blocked'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'online_video'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'recipe_website'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'online_media'));
+  assert.ok(registry.sourceRecords.filter((source) => source.sourceRecordId.startsWith('WEB-RECIPE-')).every((source) => source.verificationStatus === 'reviewed_unverified' && source.claims.every((claim) => claim.operationalEligibility === 'research_only')));
 });
 
 test('recipe schema requires chain, actor, product form, process, inputs, outputs, costs and evidence', () => {

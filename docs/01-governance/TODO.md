@@ -286,3 +286,10 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - Added OWNER-BIZ-001 to the recipe evidence registry as an owner-confirmed real-world business record referencing D-001. It records kelapa obat Rp13,000/butir; es kelapa Rp5,000/gelas; one coconut → four glasses; the all-in retail-price boundary; and harvest wage Rp500/butir as a separate HPP component.
 - Preserved the unresolved arithmetic conflict: 200 butir × Rp500 = Rp100,000 versus the document example Rp50,000. The conflict is blocked; no silent correction or recalibration was made.
 - Registry recipe array remains empty. Owner source admission does not create a production recipe or alter game runtime. AT-001 65%, AT-021 65%, AT-039 20%; D-001 immutable and D-009 active.
+
+
+## 2026-12-24 — non-government pecel lele recipe source intake
+
+- Added six claim-level source records: two YouTube cooking demonstrations, two Cookpad recipe records (including a self-reported former warung operator's 5 kg seasoning formula), and two online-media summaries. They cover catfish batch ingredients, marinades, frying, sambal, portions and one household cost example.
+- Sources disagree in formulation, quantity and yield; preserve each source separately. Do not average recipes into one synthetic BOM. Household cost reports are historical and not commercial operating cost. Recipe/video evidence is research-only until product form, quantity basis, measured yield, portions, equipment and full cost are verified.
+- D-001 owner benchmark remains separately owner-confirmed. Recipe array remains empty; no FCR, maggot substitution, production yield, cost or game-price value was promoted. AT-001 65%, AT-021 65%, AT-039 20%.

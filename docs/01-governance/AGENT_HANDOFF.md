@@ -416,3 +416,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Preserve D-001 exactly: kelapa obat Rp13,000/butir; es kelapa Rp5,000/gelas; 1 coconut → 4 glasses; Rp5,000 is all-in including cup/plastic, palm sugar, ice, labor and related components; harvest wage Rp500/butir remains a separate HPP component.
 - The discrepancy 200 × Rp500 = Rp100,000 versus Rp50,000 in the document remains an explicit blocked conflict. Do not reconcile by guessing, and do not recalibrate the benchmark using BPS or other national averages.
 - Source record status is owner_confirmed, but this does not mean every conflicting subclaim is approved. Claim-level eligibility is separate; the wage discrepancy stays blocked. Recipe array remains empty.
+
+
+## 2026-12-24 — pecel lele recipe source intake checkpoint
+
+- Six non-government public source records are in data/production/recipe-registry.json: WEB-RECIPE-001/002 are YouTube cooking videos; WEB-RECIPE-003/004 are Cookpad recipes; WEB-RECIPE-005/006 are online-media summaries. They record ingredient/process/yield/cost claims and locators, all research-only.
+- WEB-RECIPE-003 is a self-reported former warung operator's seasoning formula for 5 kg lele; treat as a useful business-practice lead, not audited company data. WEB-RECIPE-004's Rp36,000 cost is a 2021 household cooking estimate, not a current commercial HPP.
+- Source variation must remain explicit. Do not merge different marinades/sambal recipes or infer a canonical BOM by averaging. A recipe must be tested/standardized for a specific business and serving specification before operational promotion.
+- Latest source/test CI checkpoint before this intake: dfbe6c787f672eb01f6f8b305e9d7b025f8a8010, run 51585960452 success 18/18. Re-run exact-SHA CI for the new source records and tests.
+- Recipe registry currently has 8 source records but 0 recipe rows. AT-039 20%; AT-006 15%; D-001 immutable; D-009 active.

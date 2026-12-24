@@ -10,7 +10,8 @@
     "Promotion requires D-009-compliant evidence and owner approval, registered commodity/product-form identities, quantity compatibility, cost completeness, co-product allocation, tests and explicit runtime gate.",
     "Source records accept government and non-government evidence, including owner business records, Library videos, online videos, recipe websites, media, menus, marketplace listings, supplier quotes and field observations. Source type does not by itself establish truth or operational approval.",
     "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values.",
-    "OWNER-BIZ-001 records the owner-confirmed immutable D-001 coconut/warung benchmark as first-class evidence. Preserve its scope and all-in selling-price boundary; the harvest-wage arithmetic conflict remains blocked."
+    "OWNER-BIZ-001 records the owner-confirmed immutable D-001 coconut/warung benchmark as first-class evidence. Preserve its scope and all-in selling-price boundary; the harvest-wage arithmetic conflict remains blocked.",
+    "Added six public recipe/video/media sources for pecel lele and sambal. These are research candidates only; recipe quantities and yields differ by source and scale. The Cookpad Rp36,000 cost is a 2021 household cook's self-reported estimate, not a current commercial shop cost. No recipe row is promoted to runtime."
   ],
   "sourceRecords": [
     {
@@ -142,6 +143,194 @@
           "locator": "D-001 — catatan konflik aritmetika upah panen.",
           "status": "conflict",
           "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-001",
+      "sourceType": "online_video",
+      "title": "Pecel Lele ala Warung Tenda Pinggir Jalan — Ceceromed Kitchen",
+      "creatorPublisher": "Ceceromed Kitchen (YouTube, verified channel)",
+      "sourceLocator": "https://www.youtube.com/watch?v=11h9kMoH0Xs",
+      "libraryFileId": null,
+      "publishedAt": "2024-03-09",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-001-C01",
+          "claimType": "ingredient",
+          "statement": "Demonstrasi menggunakan 1 kg lele, 2 sdm air jeruk nipis, satu bungkus bumbu marinasi dan 1/2 sdm garam; jumlah porsi akhir tidak dinyatakan pada deskripsi.",
+          "locator": "Deskripsi YouTube — bahan pecel lele.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-001-C02",
+          "claimType": "ingredient",
+          "statement": "Sambal menggunakan kemiri, bawang merah, bawang putih, tomat, cabai rawit, terasi, garam, gula, MSG dan jeruk limau; lalapan berupa timun, kol dan kemangi.",
+          "locator": "Deskripsi YouTube — bahan sambal dan lalapan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-002",
+      "sourceType": "online_video",
+      "title": "Pecel Lele — Sajian Sedap",
+      "creatorPublisher": "Sajian Sedap (YouTube, verified channel)",
+      "sourceLocator": "https://www.youtube.com/watch?v=WXidlpFgO34",
+      "libraryFileId": null,
+      "publishedAt": "2022-06-17",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-002-C01",
+          "claimType": "ingredient",
+          "statement": "Deskripsi resep mencantumkan 500 g lele, 75 g tepung terigu, 500 ml minyak, jeruk nipis, garam, lada, ketumbar dan kunyit; sambal terdiri dari terasi, kemiri, tomat, cabai, bawang merah, bawang putih, garam, gula dan kaldu.",
+          "locator": "Deskripsi YouTube — ingredients.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-002-C02",
+          "claimType": "process",
+          "statement": "Proses yang ditampilkan meliputi marinasi, pelapisan tepung, penggorengan, pembuatan sambal dan penyajian dengan nasi serta lalapan; deskripsi tidak menyebut jumlah porsi.",
+          "locator": "Timestamp video 00:21–03:43 dan deskripsi langkah.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-003",
+      "sourceType": "recipe_website",
+      "title": "Bumbu Ikan Pecel Lele — resep bumbu usaha 5 kg",
+      "creatorPublisher": "KiLes (@mama_aurora), Cookpad",
+      "sourceLocator": "https://cookpad.com/id/resep/11777237",
+      "libraryFileId": null,
+      "publishedAt": "2020-03-16",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-003-C01",
+          "claimType": "ingredient",
+          "statement": "Penulis menyatakan resep bumbu andalan jualannya disiapkan untuk 5 kg lele; takaran mencakup 3 jeruk nipis, 60 g garam, 20 g ketumbar, 500 ml air, 50 g bawang putih dan 30 g kunyit.",
+          "locator": "Cookpad — deskripsi penulis dan daftar bahan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-003-C02",
+          "claimType": "process",
+          "statement": "Lele dibersihkan, dicampur bumbu dan direndam 30–60 menit sebelum disimpan dingin atau digoreng.",
+          "locator": "Cookpad — langkah pembuatan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-004",
+      "sourceType": "recipe_website",
+      "title": "Pecel Lele — Mama Fathan",
+      "creatorPublisher": "Mama Fathan (@mamafathan), Cookpad, Jakarta Selatan",
+      "sourceLocator": "https://cookpad.com/id/resep/15667224",
+      "libraryFileId": null,
+      "publishedAt": "2021-11-06",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-004-C01",
+          "claimType": "yield",
+          "statement": "Resep menyebut 6 ekor lele untuk hasil 6 porsi.",
+          "locator": "Cookpad — pengantar dan bahan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-004-C02",
+          "claimType": "cost",
+          "statement": "Penulis melaporkan biaya rumah tangga Rp36.000: lele Rp20.000, minyak Rp8.000, sambal Rp5.000 dan lalapan Rp3.000; bukan catatan biaya usaha yang diaudit dan tidak memuat tenaga kerja, gas, kemasan atau biaya tetap.",
+          "locator": "Cookpad — rincian biaya pada 6 November 2021.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-004-C03",
+          "claimType": "ingredient",
+          "statement": "Bumbu marinasi menggunakan bawang putih bubuk, garam, ketumbar dan kunyit; sambal menggunakan cabai rawit, bawang putih, kaldu bubuk dan minyak.",
+          "locator": "Cookpad — daftar bahan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-005",
+      "sourceType": "online_media",
+      "title": "Resep Sambal Lamongan Kacang Tanah — 30–40 porsi",
+      "creatorPublisher": "Kabar Priangan, merangkum kanal YouTube Cak Parmin",
+      "sourceLocator": "https://kabarpriangan.pikiran-rakyat.com/gaya-hidup/pr-1487513383/resep-sambal-lamongan-kacang-tanah-andalan-warung-pecel-lele-pedasnya-bikin-merem-melek?page=all",
+      "libraryFileId": null,
+      "publishedAt": null,
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-005-C01",
+          "claimType": "yield",
+          "statement": "Artikel menyebut resep sambal ditujukan untuk 30–40 porsi.",
+          "locator": "Kabar Priangan — keterangan hasil resep.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-005-C02",
+          "claimType": "ingredient",
+          "statement": "Takaran yang dicantumkan meliputi 80–100 g kacang tanah, 250 g cabai rawit merah, 200 g bawang merah, 6–7 siung bawang putih, 1.800 g tomat, 4 bungkus terasi, garam, gula merah dan penyedap.",
+          "locator": "Kabar Priangan — daftar bahan sambal.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WEB-RECIPE-006",
+      "sourceType": "online_media",
+      "title": "Resep Pecel Lele Lamongan ala Chef Devina Hermawan",
+      "creatorPublisher": "Nola Amalia Rosyada, JawaPos.com; merangkum video TikTok Chef Devina",
+      "sourceLocator": "https://www.jawapos.com/kuliner/2508200513/resep-pecel-lele-lamongan-ala-chef-devina-hermawan-praktis-dan-lezat",
+      "libraryFileId": null,
+      "publishedAt": "2025-08-20",
+      "accessedAt": "2026-12-24",
+      "sourceContext": "instructional_recipe",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "WEB-RECIPE-006-C01",
+          "claimType": "yield",
+          "statement": "Artikel menyebut takaran resep untuk lima porsi dengan bahan utama 1 kg lele.",
+          "locator": "JawaPos — bagian Bahan-bahan Lengkap.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WEB-RECIPE-006-C02",
+          "claimType": "ingredient",
+          "statement": "Artikel merangkum marinasi bawang putih, kunyit, jahe, lada putih, ketumbar, garam, penyedap dan air; lauk tambahan tempe, tahu, nasi, timun, kemangi dan jeruk limau; sambal menggunakan bawang merah, bawang putih, kemiri, cabai rawit, terasi dan tomat.",
+          "locator": "JawaPos — bahan dan rahasia sambal.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
         }
       ]
     }
