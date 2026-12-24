@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-integrated-tier-network-final-pointer.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-sourcing-capital-final-pointer.md
 ---
 
 # STATUS — current work snapshot
@@ -298,3 +298,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Tier belongs to process nodes; commodities may participate in multiple chains. Internal transfer prices are segment-only and eliminated from consolidated statements. High profitability is pursued through value-add and coordination, not forced positive margins at every node.
 - TODO AT-006 remains 15%; AT-034 remains 10%. No runtime code, data, prices, yields, substitution ratios, taxes, fiscal posting or scheduler behavior changed. Documentation-only; no CI run.
 - Next: trace actual recipe/transformation callers, inventory transfer, payroll, company accounting, national market feed, government fiscal posting and inflation transmission before minimal compatible implementation.
+
+
+## 2026-12-24 — sourcing and capital ownership options
+
+- Added `docs/04-economic-models/BUSINESS_SOURCING_MAKE_OR_BUY_AND_CAPITAL_CONTRACT.md` for per-input external purchase, own production, affiliate transfer and hybrid sourcing across all applicable commodity chains.
+- Explicitly supports Tier 4-only external procurement businesses and gradual/reversible vertical integration. Own production must include full upstream costs, opportunity cost, working capital, fixed assets, machinery capex, depreciation, maintenance, labor, utilities, losses and logistics.
+- Existing `js/unit_economics.js` has buy/own, opportunity cost, fixed/variable costs, capex and depreciation calculations; `js/accounting_core.js` has fixed-asset, accumulated-depreciation, loan and double-entry primitives. Their complete runtime caller wiring remains unverified.
+- TODO AT-006 remains 15%; new AT-039 starts at 0%. No runtime code or numeric game parameters changed. Documentation-only; no CI run.
+- Next: trace procurement/recipe, asset register/depreciation schedule, payroll, inventory/WIP and consolidation call paths before compatible implementation.
