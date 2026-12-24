@@ -134,6 +134,7 @@
           if (Math.abs(mix.externalShare + mix.internalShare + mix.affiliateShare - 1) > 1e-9) errors.push("inputs[" + i + "].sourcingMix harus berjumlah 1");
           if (mix.externalShare > 0 && !finiteNonNegative(input.purchasePricePerUnit)) errors.push("inputs[" + i + "].purchasePricePerUnit belum diketahui");
           if (mix.internalShare > 0 && (!finiteNonNegative(input.ownProductionCostPerUnit) || !finiteNonNegative(input.marketOpportunityPricePerUnit))) errors.push("inputs[" + i + "] biaya produksi internal dan harga peluang belum diketahui");
+          if (mix.affiliateShare > 0 && (typeof input.affiliateBusinessId !== "string" || !input.affiliateBusinessId.trim())) errors.push("inputs[" + i + "].affiliateBusinessId wajib diisi untuk sourcing afiliasi");
           if (mix.affiliateShare > 0 && (!finiteNonNegative(input.transferPricePerUnit) || !finiteNonNegative(input.affiliateProductionCostPerUnit))) errors.push("inputs[" + i + "] harga transfer dan biaya produksi afiliasi wajib diketahui");
         }
       }
