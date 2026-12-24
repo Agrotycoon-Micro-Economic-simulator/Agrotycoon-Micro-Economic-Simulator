@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
-updated_at: 2026-12-21
+updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-23-btki-produce-spice-verification.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter7-crosswalk.md
 ---
 
 # STATUS — current work snapshot
@@ -193,3 +193,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Exact stage boundaries preserved: Cavendish 08039020; fresh oil-palm fruit bunch 12079950; sugar cane 12129310/12129390; whole/crushed pepper and spices split by tariff lines. Generic banana, ginger cultivar and other product-stage gates remain unresolved where necessary.
 - Row #45 fresh tea leaf and rows #1–#2 coconut commercial grades were not assigned HS8 codes. Customs-approved owner mappings remain 0/60; BPS 2025 HS8 observations remain 0.
 - AT-033 remains 20%; no runtime, game-price, supplier-cost, fiscal or es-kelapa change. Crosswalk commit: `6af0cfdb6cae952f1f18b35b1f45433cde06815a`. Documentation-only; no runtime CI.
+
+
+## BTKI Chapter 7 crosswalk expansion — 2026-12-24
+
+- DJBC-hosted BTKI 2022 Chapter 7 tariff table was checked directly. Crosswalk candidate/partial HS8 coverage increased from 30/60 to **38/60** owner rows through additional form-specific candidates for chilli, potato, sweet potato, cassava, cabbage, carrot, beans and cucumber.
+- Rows requiring botanical/product-form confirmation remain `SPECIFICATION_REQUIRED`; candidate codes are research retrieval keys, not customs approvals. Fresh/chilled, frozen, preserved, dried and processed products remain separate.
+- No BPS 2025 HS8/month/origin/quantity/net-weight observations were extracted; owner-approved customs mappings remain 0/60. AT-033 remains 20%.
+- No runtime code, game price/bounds, supplier cost, inventory valuation, fiscal posting or immutable es-kelapa benchmark changed. Documentation-only; no runtime CI run or claim.
+- Latest research report: `docs/01-governance/commit-reports/2026-12-24-btki-chapter7-crosswalk.md`.
