@@ -442,3 +442,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Registry: 9 source records, 0 recipes. `js/production_recipe_registry.js` remains read-only and fail-closed. No recipe execution, physical conversion, FCR, yield, substitution ratio, or machine cost is approved.
 - AT-005 55%; AT-006 15%; AT-021 65%; AT-039 20%. D-001 immutable; D-009 active. This CI pass does not itself justify a task-percentage increase.
 - Next technical audit: enumerate all callers of `consumeLots`/`planLotConsumption`; define a transaction coordinator only after ensuring FIFO lot quantities, aggregate `landSystem.inventory`, aggregate `inventoryCost`, WIP valuation and journal posting can commit/rollback as one idempotent unit. No production recipe row is available yet, so do not activate production.
+
+
+## 2026-12-24 — correction: existing legacy production transaction
+
+- Do not state that the repository has no production transaction. `js/land.js::processCommodity()` is a limited legacy transaction: it preflights FIFO input stock/cost, computes configured conversion cost, snapshots state, consumes lots, updates aggregate raw inventory/cost, receives finished goods and finished lots, and restores the pre-transaction snapshot on failure. Its tests are in `tests/commodity-processing-runtime.test.js`.
+- It is not the new registry-driven production system. It reads legacy `COMMODITY_ECONOMICS[*].processed` parameters (`inputKg`, `outputQty`, `price`, `otherCost`) and does not cover evidence-approved BOMs, multiple independently sourced inputs, complete labor/utilities/overhead schedule, WIP stages, co-product allocation, CAPEX/depreciation, affiliate transfer/consolidation or registry approval.
+- `consumeLots()` mutates FIFO lots only. Existing `land.js` callers separately update aggregate inventory and inventoryCost within snapshot/rollback transactions. Preserve this boundary and test all callers before refactoring.
+- Next: inventory the legacy processed rows and all callers; design a versioned adapter from approved registry records into runtime without silently promoting existing legacy numbers. Keep 9 sources / 0 registry recipes, D-009 gates, and task percentages unchanged. Exact CI success remains on source/test SHA `0f5dfc96c2bcfefba96f3b398878c26946aaffcf`, run `51589488239`; this handoff/doc update is docs-only.
