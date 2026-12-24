@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 last_ci_run_id: 50611334272
 last_ci_result: success_on_exact_sha_1807447; storage_missing_cost_guard_and_unit_gates_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter10-11.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-btki-chapter1-4.md
 ---
 
 # STATUS — current work snapshot
@@ -211,3 +211,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Owner-approved mappings remain 0/60; direct BPS 2025 HS8 observations remain 0. AT-033 remains 20%.
 - No tariff rate, import quantity, net weight, CIF, unit value, supplier cost, game price, runtime state, fiscal posting or es-kelapa benchmark was changed. Documentation/research only; no CI run is claimed.
 - Latest report: `docs/01-governance/commit-reports/2026-12-24-btki-chapter10-11.md`.
+
+
+## BTKI Chapters 1–4 crosswalk expansion — 2026-12-24
+
+- Official PMK 26/PMK.010/2022 classification annex checked for live animals, meat, fish, eggs and milk. Candidate/partial HS8 coverage increased from 40/60 to **52/60** owner rows (#25–#36 added).
+- Species and product-stage boundaries retained: live poultry vs meat vs eggs; live cattle/goats vs meat; raw milk by fat/form; catfish/tilapia by species and temperature; shrimp by species/presentation; tuna by species; milkfish frozen line only. Owner mappings remain unapproved pending exact item specification.
+- Owner-approved mappings remain 0/60; direct BPS 2025 HS8 observations remain 0. AT-033 remains 20%.
+- No import quantities, net weights, CIF, unit values, tariff rates, supplier costs, game prices, runtime state, fiscal postings or es-kelapa benchmark changed. Research/documentation only; no CI run is claimed.
+- Latest report: `docs/01-governance/commit-reports/2026-12-24-btki-chapter1-4.md`.
