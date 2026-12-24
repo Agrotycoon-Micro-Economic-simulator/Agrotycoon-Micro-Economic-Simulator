@@ -307,3 +307,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Existing `js/unit_economics.js` has buy/own, opportunity cost, fixed/variable costs, capex and depreciation calculations; `js/accounting_core.js` has fixed-asset, accumulated-depreciation, loan and double-entry primitives. Their complete runtime caller wiring remains unverified.
 - TODO AT-006 remains 15%; new AT-039 starts at 0%. No runtime code or numeric game parameters changed. Documentation-only; no CI run.
 - Next: trace procurement/recipe, asset register/depreciation schedule, payroll, inventory/WIP and consolidation call paths before compatible implementation.
+
+
+## Master system-to-game integration pass — 2026-12-24
+
+- Governance checkpoint: TODO integration sequence synchronized in commit `37e6855bdb53a3dbc36c9510692c9c6497d8ab3a`; existing task IDs and percentages retained. This is a documentation/dependency pass, not runtime completion.
+- Integration order is AT-034: commodity identity/evidence/units → process recipes/mass balance → sourcing/procurement/inventory/WIP → labor/payroll/logistics → unit economics/assets/company accounting → market settlement → government/trade/fiscal → CPI/PPI/monetary transmission → macro reconciliation → scheduler/save/replay → existing UI read models.
+- Government boundary: national reserve/procurement/import remains in `national_economy.js`; `government_fiscal_engine.js` remains standalone; `government_fiscal_adapter.js` remains read-only; `background_economy.js` policy multipliers do not post fiscal journals. Fiscal activation remains blocked by opening treasury approval, currency/minor unit, physical reserve units and lot cost, supplier/import lineage, policy approval and double-posting reconciliation.
+- Other integration gaps: inflation has no approved CPI/PPI basket/market adapter; sourcing has buy/own foundations but affiliate/hybrid callers are unproven; accounting primitives do not prove asset register, depreciation schedule, WIP and consolidated elimination are wired.
+- No runtime code/data/price/tax/yield/ratio changes. No tests or CI run in this docs-only pass. Exact source/test CI remains `50611334272` on `1807447f555f83a49d01c39334f40b71d854d53e`; later docs-only commits are not covered by that run.
