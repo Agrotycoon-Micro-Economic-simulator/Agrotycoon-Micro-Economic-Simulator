@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: 571772a6369e35c9a48c86229154353c64336f9c
 last_ci_run_id: 51583617341
 last_ci_result: success_on_exact_sha_571772a; registry_schema_guard_supplier_receipt_persistent_double_entry_government_fiscal_browser_and_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-5c4d854.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-909866d.md
 ---
 
 # STATUS — current work snapshot
