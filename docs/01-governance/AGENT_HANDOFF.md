@@ -340,3 +340,40 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Four follow-up code/test commits: `cb28fc6e832b9771f4421f41d740d653edc6449f`, `49e6c5a8bfd27f0273448152fbbd418b531a580a`, `5feeda0bdcb8ef689e49d301e87a40ec36e66caf`, `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`. Individual commit reports are added in the same governance synchronization commit as this handoff update.
 - Exact-SHA CI: run `51576858895` succeeded on `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`. All 15 workflow steps completed successfully, including all standalone Node regression tests, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery.
 - AT-039 remains 10%; this is a correctness hardening within the initial sourcing calculation/planning slice, not a new completion claim. Continue with PO/receipt → stock lots → own production batches/affiliate transfers → WIP/accounting → asset lifecycle/consolidation → game read models, and government/fiscal/macro in parallel as documented above.
+
+
+## 2026-12-24 — supplier procurement and persistent accounting runtime checkpoint
+
+### Verified source/test checkpoint
+- Repository: Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-Simulator; branch feat/production-tier-taxonomy.
+- Exact code/test SHA: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f.
+- GitHub Actions run: 51579152584, conclusion SUCCESS, 18/18 workflow steps. This exact run includes all Node regressions, Library validation, inflation/fiscal and benchmark guards, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery. Later docs-only commits do not inherit exact-SHA CI verification.
+- Implementation commits: d354246a52892ca54d7844f08db092ca09dab6b4 (procurement runtime/UI/tests); f5e5aa691c63236a217e0117a5a709ae4a35cdbf (inventory table refresh); 7f6620684bbe3f3ffcbae29d4e8c36ff4be5a5e8 (browser cash receipt test); 01949f3fd24f0694d2a9ded25a2bb010d047a139 (Accounting Core snapshot and report); bc6658bc514f61338576b4474a8e4a7d2ae49f6d (workflow registration); cd81614f83f7e5478bad34b39ccc5e9878e48a19 (browser credit/AP/accounting test); 4914705e309680b9e1b74b5838238956d6974a22 (idempotency test semantics); fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f (selector fix + 60-choice assertion). Per-commit reports are added in the same governance synchronization commit.
+
+### Runtime API and behavior
+- New orchestration module: js/procurement_transactions.js. It deliberately reuses AgroCommodityStorage and AgroAccountingCore.AccountingLedger; it is not a duplicate stock/accounting engine.
+- API: AgroProcurementTransactions.purchase(state, input, dependencies?). Required input: purchaseId, supplierId, invoiceRef, commodityId, positive quantity, integer non-negative unitPrice, freightCost, handlingCost, and paymentMode = cash or supplier_credit. Optional: supplierName, businessId, day, form, storageType.
+- Formula: goodsCost = quantity × unitPrice; landedCost = goodsCost + freightCost + handlingCost; landedUnitCost = landedCost / quantity. Amounts are integer IDR and must remain safe integers. Current quantity contract rejects kg and other physical-unit claims; it persists unconverted_simulation_market_units until conversion is authorized.
+- Stock: creates lot lot-<purchaseId> using AgroCommodityStorage.receiveLot, updates landSystem.inventory and inventoryCost, and records procurementTransactions. Unknown historical cost for positive opening quantity blocks receipt. A failed operation restores state snapshot. Same purchase ID + same payload is an idempotent replay; changed payload returns idempotency_conflict.
+- Accounting: AccountingLedger.toSnapshot() / fromSnapshot() persist chart, journals, idempotency keys and closed periods. New purchase journal: Dr 1200 (raw material inventory); Cr 1000 (cash) or 2000 (trade payable). Period/date labels are game-month-N and game-day-N; entity is input.businessId or player-company. A compatibility mirror is written to legacy S.ledger; historical journals are not automatically migrated.
+- Finance: state.finance.payablesTrade is initialized/migrated and included in finance.totalDebt(). UI: stock.html has procurement form/history; selector derives from AgroCommodityStorage.catalogIds and browser test asserts 60 options. akuntansi.html loads Accounting Core and js/akuntansi.js renders persistent structured journals.
+
+### Intermediate QA failures — preserve this context
+- Runs 51578453625, 51578804167, and 51579017180 failed in browser smoke because the commodity selector had no options. Final fix derives choices from the storage registry; exact SHA fdf94fb asserts 60 options and passes.
+- Runs 51578848007 and 51578922146 failed in the new Accounting Core test: test incorrectly expected an identical journal with the same idempotency key to throw duplicate-ID. The ledger correctly treated it as an idempotent replay. Test now removes idempotency key for duplicate journal ID; replay and duplicate-ID semantics are separately tested.
+- Do not describe failed intermediate runs as final state; final exact-SHA run 51579152584 is green.
+
+### Mandatory next implementation sequence
+1. Read this handoff, STATUS, DECISIONS, TODO, then sourcing/tier/catfish contracts. Fetch live HEAD and recent commits before editing.
+2. Extend procurement: supplier registry/quotes, payment terms, due dates, settlement of payablesTrade, invoice validation and source/region identity. Link purchase events to market/national economy only after tracing canonical transaction schema; do not double-count demand or create parallel market transactions.
+3. Add own-production batch execution using existing recipe planner and stock-lot consumption: reserve/consume inputs, create WIP, post labor/utilities/other variable costs, complete outputs/byproducts, and reconcile physical mass and valuation. Start with lele–maggot–pellet–kangkung–warung. Unknown FCR, yields, maggot substitution, recipes and machine costs remain blocked/NULL.
+4. Add affiliate inventory transfer with source and destination entity journals, stock custody movement, transfer price vs underlying cost, idempotency and consolidated elimination. Do not count internal transfers as group revenue or group cost twice.
+5. Connect fixed-asset acquisition/installation/commissioning/available-for-use, useful life/residual value, depreciation, maintenance/downtime, loan principal/interest and shared-asset allocation. Use existing Accounting Core accounts; do not expense CAPEX immediately or treat principal as expense.
+6. Add persistent sourcing decisions and business IDs to save schema and player UI; retain Tier 4 full external sourcing and hybrid choices.
+7. Generalize validated process/BOM/sourcing records to all 60 commodities. A 60-option selector is not evidence that 60 process models are complete.
+8. Continue government/fiscal and macro integration in parallel: link government procurement/reserve release/imports to balanced fiscal journals; link policy tax/subsidy/tariff/interest to event provenance; connect CPI/PPI only with approved baskets/observations. No fiscal or policy activation without gates.
+9. Update TODO, STATUS, monthly handoff and individual commit reports for every material commit; run exact-SHA CI after code/test changes. Keep AT-039 at 20% until further acceptance gates pass.
+
+### Progress and boundaries
+- AT-039: 20% (external purchase/receipt/valuation/accounting slice only); AT-006: 15%; AT-008: 50%; AT-030: 40%; AT-031: 32%; AT-034: 10%.
+- No supplier quote prices, real-world price defaults, VAT rates, machine price/useful life, FCR, maggot yield/substitution or crop yields were invented. D-001 coconut benchmark remains immutable. D-009 NULL/approval gates remain active.

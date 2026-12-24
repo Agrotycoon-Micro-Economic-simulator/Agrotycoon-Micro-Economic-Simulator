@@ -1,6 +1,6 @@
 # Business Sourcing, Make-or-Buy and Capital Investment Contract
 
-Status: design/acceptance contract; runtime integration not yet claimed.
+Status: design/acceptance contract with partial runtime implementation for external procurement receipts; remaining make/internal, affiliate, asset and consolidated flows are not complete.
 Date: 2026-12-24
 Owner requirement: every business can choose external procurement, own production, or a mixed sourcing strategy for each input and process.
 
@@ -149,3 +149,19 @@ The exact caller paths for recipe/BOM, inventory valuation, payroll, asset regis
 - docs/03-economic-translation/INTEGRATED_CATFISH_MAGGOT_KANGKUNG_CHAIN.md
 - docs/01-governance/DECISIONS.md, especially D-001, D-002, D-003 and D-009.
 - js/unit_economics.js, js/accounting_core.js, inventory/storage, production and market modules.
+
+
+## 12. Runtime implementation checkpoint — 2026-12-24
+
+The first external-procurement receipt path is implemented through js/procurement_transactions.js, reusing existing js/commodity_storage.js and js/accounting_core.js owners.
+
+- Required transaction identity: purchase ID, supplier ID, invoice/bukti reference, commodity ID. Required economics: positive quantity and integer IDR unit price, freight total and handling total. Payment mode: cash or supplier credit.
+- Landed cost: quantity × purchase unit price + freight + handling. A supplier receipt creates a storage lot, updates aggregate inventory quantity and inventory cost, and persists procurement provenance. If pre-existing stock has positive quantity but unknown aggregate valuation, receipt is blocked; unknown value is not converted to zero.
+- Cash purchase reduces player cash and posts Dr 1200 / Cr 1000. Supplier-credit purchase leaves cash unchanged, increases trade payable, and posts Dr 1200 / Cr 2000. Supplier payable is included in current finance debt summary.
+- Existing AccountingLedger supports toSnapshot() and fromSnapshot(); procurement journals persist in state.accountingLedger, with a compatibility mirror in legacy state.ledger. Legacy historical journals are not automatically migrated. The accounting page renders the structured ledger.
+- Purchase ID is the idempotency key. Replaying identical payload does not duplicate stock/journal; changing payload under the same ID is rejected. Transaction state rolls back if lot receipt or ledger posting fails.
+- UI exists on stock.html and selects the 60 IDs from the storage registry. This does not imply that 60 process/BOMs or physical-unit conversions are complete.
+- Quantity remains unconverted_simulation_market_units; kg/butir conversion is not enabled. Tax/VAT, import duties, supplier market settlement and fiscal posting are not yet part of this receipt slice.
+- Verified exact source/test SHA: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f; GitHub Actions run 51579152584, success, 18/18 steps.
+
+Acceptance still outstanding: supplier registry/quotes/settlement; market/national-economy integration; make-internal batch execution and WIP; affiliate stock transfer and consolidated elimination; CAPEX/asset lifecycle/depreciation; full payroll/utilities/working-capital; persistent business-level sourcing decisions; and validated process/BOM integration for all 60 commodities.

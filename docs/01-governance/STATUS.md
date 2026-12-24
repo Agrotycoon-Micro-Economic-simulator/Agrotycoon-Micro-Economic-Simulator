@@ -3,23 +3,23 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 02ee7c9cc04173bfec72566fd962efd9dbcbf7e5
-last_ci_run_id: 51576858895
-last_ci_result: success_on_exact_sha_02ee7c9; hybrid_affiliate_identity_guard_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-02ee7c9.md
+last_ci_verified_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
+last_ci_run_id: 51579152584
+last_ci_result: success_on_exact_sha_fdf94fb; supplier_receipt_and_persistent_double_entry_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-fdf94fb.md
 ---
 
 # STATUS — current work snapshot
 
 **Mandatory reading order:** first read `docs/01-governance/AGENT_HANDOFF.md` in full; then this STATUS; then `docs/01-governance/DECISIONS.md`; then `docs/01-governance/TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
-latest_ci_attempt_commit: 02ee7c9cc04173bfec72566fd962efd9dbcbf7e5
-latest_ci_attempt_run_id: 51576858895
-latest_ci_attempt_result: success_exact_sha_02ee7c9
+latest_ci_attempt_commit: fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f
+latest_ci_attempt_run_id: 51579152584
+latest_ci_attempt_result: success_exact_sha_fdf94fb
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Current verified source/test checkpoint: `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`; targeted workflow run `51576858895` succeeded on this exact SHA. It includes the first sourcing/make-or-buy calculation and recipe-allocation regressions, all standalone Node suites, Library validation, inflation/fiscal and benchmark guards, browser smoke, and browser/E2E. Later governance-only commits are not covered by this run.
+- Current verified source/test checkpoint: `fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f`; targeted workflow run `51579152584` succeeded on this exact SHA (18/18 steps). It includes supplier procurement/receipt, lot and aggregate inventory valuation, cash/supplier-credit journals, persistent Accounting Core snapshot/restore, stock and accounting-page UI, Node regressions, browser smoke and E2E. Later governance-only commits are not covered by this run.
 - Live branch HEAD before the current tier-network documentation pass was `9f3c3d1e0a7217c420e72af92f26a674ac5b1265`; the feature branch matched that SHA. Current docs commits are recorded in the latest commit report.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
@@ -338,3 +338,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Follow-up QA requires `affiliateBusinessId` whenever hybrid sourcing has a positive affiliate share. The requirement is enforced in both the unit-economics validator and recipe validator.
 - Added missing-identity regressions to both existing test suites. Exact source/test SHA `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5` passed run `51576858895`, including all Node and browser/E2E steps.
 - AT-039 remains 10%. No runtime supplier procurement, inventory transfer, WIP, asset lifecycle, consolidation, UI or all-60 model integration is claimed. The full next-agent execution sequence remains in AGENT_HANDOFF.
+
+
+## 2026-12-24 — procurement and persistent Accounting Core runtime checkpoint
+
+- Exact source/test HEAD fdf94fbd3a52c06f786dcc5c5e84c8f65ff2012f; GitHub Actions run 51579152584; conclusion success; 18/18 steps passed. Workflow: https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-Simulator/actions/runs/51579152584.
+- Procurement flow is live on stock.html: supplier ID and invoice reference, commodity, quantity, integer IDR unit price, freight and handling, cash or supplier credit. It calculates landed cost, receives a storage lot, updates aggregate inventory/valuation, writes idempotent purchase history and journals, and persists via the existing save flow.
+- Existing AccountingLedger now supports toSnapshot() and fromSnapshot(); procurement posts a balanced journal into persistent S.accountingLedger (Dr 1200; Cr 1000 cash or 2000 trade payable). Legacy S.ledger is a compatibility/reporting mirror. akuntansi.html renders the structured ledger; finance.totalDebt() includes payablesTrade.
+- Quantity remains unconverted_simulation_market_units; no physical unit conversion or real-world price was invented. Positive legacy inventory quantity with unknown cost blocks procurement valuation.
+- Tests: procurement-transactions.test.js, accounting-core.test.js, browser smoke coverage for 60 selector options, cash/credit receipts, save/load, AP and accounting report. Intermediate failures were fixed before final passing SHA.
+- AT-039 is 20%; AT-006 remains 15%; AT-008 remains 50%. Still open: supplier settlement/market linkage, internal production batches, affiliate stock transfer/consolidation, WIP, asset lifecycle and all-60 process model completion. See TODO AT-039 and AGENT_HANDOFF.
