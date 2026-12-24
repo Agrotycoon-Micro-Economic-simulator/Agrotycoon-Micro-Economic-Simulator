@@ -132,6 +132,36 @@ async function main() {
     assert.equal(await page.locator("#procurement-history tr").count(), 1,
       "reload does not duplicate the receipt");
     assert.ok(pageErrors.length === 0, `no uncaught browser exceptions on procurement page: ${pageErrors.join("; ")}`);
+    await page.locator('[name="purchaseId"]').fill("PO-BROWSER-002");
+    await page.locator('[name="supplierId"]').fill("SUP-BROWSER-002");
+    await page.locator('[name="invoiceRef"]').fill("INV-BROWSER-002");
+    await page.locator('[name="commodityId"]').selectOption("lele");
+    await page.locator('[name="quantity"]').fill("2");
+    await page.locator('[name="unitPrice"]').fill("10000");
+    await page.locator('[name="freightCost"]').fill("0");
+    await page.locator('[name="handlingCost"]').fill("0");
+    await page.locator('[name="paymentMode"]').selectOption("supplier_credit");
+    await page.locator('#procurement-form button[type="submit"]').click();
+    assert.match(await page.locator("#procurement-message").innerText(), /Penerimaan berhasil/,
+      "supplier-credit procurement confirms receipt");
+    savedProcurement = await page.evaluate(() => {
+      for (const key of Object.keys(localStorage)) {
+        try { const value = JSON.parse(localStorage.getItem(key)); if (value && Array.isArray(value.procurementTransactions)) return value; } catch {}
+      }
+      return null;
+    });
+    assert.equal(savedProcurement.gold, 4935000, "supplier credit does not reduce cash");
+    assert.equal(savedProcurement.finance.payablesTrade, 20000, "supplier credit increases trade payables");
+    assert.equal(savedProcurement.accountingLedger.journals.length, 2, "both receipts persist in the double-entry ledger");
+    assert.equal(savedProcurement.accountingLedger.journals[1].lines[1].accountCode, "2000",
+      "supplier credit is credited to trade payables");
+    await page.goto(baseUrl + "/akuntansi.html", { waitUntil: "load" });
+    assert.match(await page.locator("#acc").innerText(), /Ledger Double-Entry Terstruktur/,
+      "accounting page exposes the persistent accounting-core ledger");
+    assert.match(await page.locator("#acc").innerText(), /Penerimaan pembelian lele/,
+      "accounting page renders the supplier-credit procurement journal");
+    assert.ok(pageErrors.length === 0, `no uncaught browser exceptions on accounting page: ${pageErrors.join("; ")}`);
+
 
     console.log(`PASS: browser smoke test covers onboarding/save-load plus all ${menuLinks.length} pages linked in the hamburger menu.`);
   } finally {
