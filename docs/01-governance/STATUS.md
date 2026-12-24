@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: dfbe6c787f672eb01f6f8b305e9d7b025f8a8010
-last_ci_run_id: 51585960452
-last_ci_result: success_on_exact_sha_dfbe6c7; multi_source_recipe_evidence_owner_benchmark_registry_guard_supplier_receipt_government_fiscal_browser_and_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-dfbe6c7.md
+last_ci_verified_commit: 99b079446b1457c1c73f62c2763b1abac9d21fcd
+last_ci_run_id: 51586288939
+last_ci_result: success_on_exact_sha_99b0794; multi_source_recipe_evidence_owner_benchmark_pecel_lele_sources_supplier_receipt_government_fiscal_browser_and_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-99b0794.md
 ---
 
 # STATUS — current work snapshot
@@ -392,3 +392,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Added owner-confirmed D-001 source record OWNER-BIZ-001 without changing its values. Added six non-government recipe/video/media sources for pecel lele and sambal (YouTube, Cookpad and online media) with source-specific claims, dates, locators and research-only eligibility.
 - Source variation is preserved rather than averaged: recipes differ in catfish batch size, spice formulation, sambal quantity and stated yield. One household cost example is explicitly not treated as current commercial unit cost. No recipe row or runtime parameter was promoted.
 - Current registry: 8 source records, 0 recipe records. AT-001 65%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active.
+
+
+## 2026-12-24 — pecel lele recipe/video source intake verified
+
+- Exact source/test SHA '99b079446b1457c1c73f62c2763b1abac9d21fcd'; GitHub Actions run '51586288939'; success, 18/18 steps.
+- Recipe evidence registry now contains 8 source records: Library gameplay video, owner-confirmed D-001 business record, and six public non-government recipe/video/media sources. Source families represented: video_library, owner_business_record, online_video, recipe_website and online_media.
+- Pecel lele source records cover 1 kg, 500 g and 5 kg catfish batch contexts, ingredient/marinade/process claims, a 30–40-portion sambal claim, and one six-portion household cost report. All web recipe claims remain research-only; household costs are not commercial HPP. Variants are not averaged or promoted to one canonical BOM.
+- Registry contains 0 recipe rows. AT-001 65%, AT-021 65%, AT-039 20%; AT-006 remains 15%. D-001 immutable; D-009 active. Latest source/test SHA is CI-verified; subsequent documentation-only commits are not.
