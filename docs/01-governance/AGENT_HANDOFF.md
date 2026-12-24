@@ -331,3 +331,12 @@ The complete source/test tree at `1807447f555f83a49d01c39334f40b71d854d53e` pass
 9. Update TODO, STATUS, monthly handoff and per-commit reports for every material change. Re-run exact-SHA CI after source/test changes; documentation descendants are not automatically CI-verified.
 
 AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 remains 15%. AT-034 remains 10%; government and inflation/fiscal gates remain as recorded in TODO. D-001 coconut benchmark remains immutable. D-009 remains active.
+
+
+## 2026-12-24 — hybrid sourcing identity QA follow-up
+
+- Found and fixed a validation gap: a hybrid input could have `affiliateShare > 0` without identifying the affiliate business. Both `AgroUnitEconomics.validateScenario` and `AgroCommodityTransformation.validateRecipe` now require a non-empty `affiliateBusinessId` whenever affiliate share is positive.
+- Added test cases for the invalid missing-identity state in `tests/unit_economics.test.js` and `tests/commodity_transformation.test.js`. Existing valid hybrid examples retain explicit affiliate identity and share sum = 1.
+- Four follow-up code/test commits: `cb28fc6e832b9771f4421f41d740d653edc6449f`, `49e6c5a8bfd27f0273448152fbbd418b531a580a`, `5feeda0bdcb8ef689e49d301e87a40ec36e66caf`, `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`. Individual commit reports are added in the same governance synchronization commit as this handoff update.
+- Exact-SHA CI: run `51576858895` succeeded on `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`. All 15 workflow steps completed successfully, including all standalone Node regression tests, browser smoke, gameplay E2E, finance/payroll E2E and save migration/recovery.
+- AT-039 remains 10%; this is a correctness hardening within the initial sourcing calculation/planning slice, not a new completion claim. Continue with PO/receipt → stock lots → own production batches/affiliate transfers → WIP/accounting → asset lifecycle/consolidation → game read models, and government/fiscal/macro in parallel as documented above.

@@ -3,23 +3,23 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 88fc5b5a783615637ae115344f59583c3bce6bc1
-last_ci_run_id: 51576168607
-last_ci_result: success_on_exact_sha_88fc5b5; sourcing_and_recipe_allocation_regressions_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-88fc5b5.md
+last_ci_verified_commit: 02ee7c9cc04173bfec72566fd962efd9dbcbf7e5
+last_ci_run_id: 51576858895
+last_ci_result: success_on_exact_sha_02ee7c9; hybrid_affiliate_identity_guard_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-02ee7c9.md
 ---
 
 # STATUS — current work snapshot
 
 **Mandatory reading order:** first read `docs/01-governance/AGENT_HANDOFF.md` in full; then this STATUS; then `docs/01-governance/DECISIONS.md`; then `docs/01-governance/TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
-latest_ci_attempt_commit: 88fc5b5a783615637ae115344f59583c3bce6bc1
-latest_ci_attempt_run_id: 51576168607
-latest_ci_attempt_result: success_exact_sha_88fc5b5
+latest_ci_attempt_commit: 02ee7c9cc04173bfec72566fd962efd9dbcbf7e5
+latest_ci_attempt_run_id: 51576858895
+latest_ci_attempt_result: success_exact_sha_02ee7c9
 
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
-- Current verified source/test checkpoint: `88fc5b5a783615637ae115344f59583c3bce6bc1`; targeted workflow run `51576168607` succeeded on this exact SHA. It includes the first sourcing/make-or-buy calculation and recipe-allocation regressions, all standalone Node suites, Library validation, inflation/fiscal and benchmark guards, browser smoke, and browser/E2E. Later governance-only commits are not covered by this run.
+- Current verified source/test checkpoint: `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5`; targeted workflow run `51576858895` succeeded on this exact SHA. It includes the first sourcing/make-or-buy calculation and recipe-allocation regressions, all standalone Node suites, Library validation, inflation/fiscal and benchmark guards, browser smoke, and browser/E2E. Later governance-only commits are not covered by this run.
 - Live branch HEAD before the current tier-network documentation pass was `9f3c3d1e0a7217c420e72af92f26a674ac5b1265`; the feature branch matched that SHA. Current docs commits are recorded in the latest commit report.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
@@ -331,3 +331,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Not yet proven: UI sourcing editor/save path, supplier and purchase order lifecycle, stock lot receipts, WIP, maggot/pellet/kangkung production batches, asset register/depreciation, payroll allocation, affiliate journals and consolidated elimination. See AGENT_HANDOFF sourcing checkpoint and TODO AT-039 for next actions.
 - No numeric supplier price, machine price/useful life, FCR, maggot yield/substitution, pellet recipe, tax rate or other unapproved game parameter was added. NULL remains blocked. D-001 coconut benchmark unchanged.
 - Governance updates after the tested source SHA: TODO commit `9f94f0f4f69ff7c9518238ba9debaf846f9d83d3`; AGENT_HANDOFF commit `6019ef427046bbcd81d1666f699e352f7d6e6f49`; monthly handoff commit `67e363603669f728b1cbb56b2a52dc61280a8ab1`. These are documentation-only; the branch must be fetched live for current HEAD.
+
+
+## 2026-12-24 — hybrid affiliate identity guard
+
+- Follow-up QA requires `affiliateBusinessId` whenever hybrid sourcing has a positive affiliate share. The requirement is enforced in both the unit-economics validator and recipe validator.
+- Added missing-identity regressions to both existing test suites. Exact source/test SHA `02ee7c9cc04173bfec72566fd962efd9dbcbf7e5` passed run `51576858895`, including all Node and browser/E2E steps.
+- AT-039 remains 10%. No runtime supplier procurement, inventory transfer, WIP, asset lifecycle, consolidation, UI or all-60 model integration is claimed. The full next-agent execution sequence remains in AGENT_HANDOFF.
