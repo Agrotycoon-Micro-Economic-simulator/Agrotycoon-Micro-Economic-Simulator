@@ -670,3 +670,26 @@ Official sources:
 - BPS WebAPI documentation: https://webapi.bps.go.id/documentation/
 - BPS WebAPI developer and Terms of Use: https://webapi.bps.go.id/developer/
 - BPS National Export-Import Data portal: https://www.bps.go.id/en/exim
+
+
+## 21. Public BPS EXIM page surface check (2026-12-24)
+
+A fresh read of the official BPS EXIM page through its publicly indexed page content confirms the currently displayed surface is a **July 2026** period snapshot, not a 2025 query result. The page displays:
+
+- National monthly totals for January–July 2026, with export/import value (USD) and weight (kg).
+- A national **HS 2-digit** table for July 2026, with chapter description, export/import value (USD) and weight (kg).
+- Query controls for direction, aggregation, HS type, year, HS code, port, origin country and month.
+- A warning that selecting more than five HS codes may cause browser failure/crash.
+
+This observation is a check of the page's publicly indexed rendered content. It is **not** an execution of the query form for year 2025, is not a generated HS8 result, and does not expose a downloadable result schema. The portal's indexed July 2026 HS2 table must not be copied into 2025 records or used to populate individual owner commodities.
+
+### 21.1 Data-use boundary
+
+- The visible HS2 table can serve only as a page-surface capability/example and a chapter-level aggregate for its stated period (July 2026); it is outside the current 2025 target series.
+- Its chapter totals cannot be allocated to any of the 60 owner commodities.
+- The displayed chapter-level values/weights do not provide declared HS8 product units, origin-level observations, monthly 2025 series, CIF-by-unit rows, or supplier invoice evidence.
+- No numeric observation is added to the 2025 BPS HS8 staging set. Direct BPS 2025 HS8 observations remain **0**.
+- The public query form still requires an interactive browser session to select the 2025 period and a batch of no more than five candidate HS8 codes, generate the table, and inspect the actual result schema. If the interactive form cannot be used in this environment, retain the blocker and do not simulate a successful query.
+
+Source:
+- BPS, Data Ekspor Impor: https://www.bps.go.id/assets/exim (publicly indexed page content checked 2026-12-24).

@@ -11,7 +11,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-24-bps-public-ap
 
 # STATUS — current work snapshot
 
-**Mandatory reading order:** first read `AGENT_HANDOFF.md` in full; then this STATUS; then `DECISIONS.md`; then `TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
+**Mandatory reading order:** first read `docs/01-governance/AGENT_HANDOFF.md` in full; then this STATUS; then `docs/01-governance/DECISIONS.md`; then `docs/01-governance/TODO.md`; then relevant domain README/contracts/evidence. Verify live branch HEAD before every write.
 
 latest_ci_attempt_commit: 1807447f555f83a49d01c39334f40b71d854d53e
 latest_ci_attempt_run_id: 50611334272
@@ -20,7 +20,7 @@ latest_ci_attempt_result: success_exact_sha_1807447
 ## Repository state
 - Active branch: `feat/production-tier-taxonomy`.
 - Current verified source/test checkpoint: `1807447f555f83a49d01c39334f40b71d854d53e`; targeted workflow run `50611334272` succeeded on this exact SHA (18/18 steps, including storage lot-cost regressions).
-- Live HEAD at the start of the 2026-12-24 BPS access follow-up: `38714c162f2e25de8464af3f0a19c9b4e8b6cbed` (confirmed identical to `feat/production-tier-taxonomy`). The BPS access follow-up is documentation/research-only.
+- Live HEAD verified before this follow-up: `e6e9fe4a817a236f0fa4d6199d4917452b50c379` (confirmed identical to `feat/production-tier-taxonomy`). The current follow-up is documentation/research-only.
 - Audit coverage: 2,324 commits in this branch history, from initial commit `ec8fff03d2c653044b4fa136880ab5f52dca2926` (2026-10-15) through audit checkpoint `2026-12-10`; subsequent commits are recorded in per-commit reports. History was fetched in 24 pages (23 × 100 + 24).
 - The task register was reconstructed from commit history, current handoff/status/decisions, domain contracts, source registers, runtime module/test inventory. Task percentages are a documented baseline estimate; exact-HEAD tests have not been run during this audit.
 - Canonical task register: `docs/01-governance/TODO.md`. It includes AT-001–AT-026 reconstructed from repository history and AT-027–AT-038 planned engine/data-translation work. AT-001 is reopened at 65% after correcting `data game.docx` to 223 pages; AT-027 is 30% after crosswalk v2 and 34 staged blueprint records; AT-029 is 30% after the CPI/PPI measurement engine, provenance gate and contract; AT-031 is 32% after the standalone double-entry government fiscal ledger, versioned JSON serialization/restore, read-only adapter v1.2, 12 adapter tests, and a compact operational trace for procurement/release/import; fiscal posting remains disabled; AT-035 is 30% after schema, validator, regression assertion and the 34-record staging set. TODO is both historical register and forward roadmap.
@@ -270,3 +270,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - BPS EXIM portal warns against selecting more than five HS codes per query. The next public-portal test must use batches of at most five candidate HS8 codes and inspect the downloaded output.
 - Crosswalk Section 20 and TODO AT-033 record the new evidence and gate. AT-033 remains **20%**; direct BPS 2025 HS8 observations **0**; owner-approved HS8 mappings **0/60**.
 - No price bounds, game prices, supplier costs, runtime stock, fiscal postings or es-kelapa benchmark changed. Documentation/research only; no CI run.
+
+
+## BPS EXIM page-surface check — 2026-12-24
+
+- Latest verified branch HEAD before this documentation update: e6e9fe4a817a236f0fa4d6199d4917452b50c379; active branch feat/production-tier-taxonomy.
+- The publicly indexed BPS EXIM page currently renders a July 2026 national monthly table and a July 2026 HS2 chapter table. Query controls exist for year, HS type/code, origin, port and month; the page warns against selecting more than five HS codes. This is not an executed 2025 HS8 query and does not expose the generated result schema.
+- Crosswalk Section 21 and TODO AT-033 record this result. Direct BPS 2025 HS8 observations remain 0; AT-033 remains 20%; no HS2 values were assigned to owner commodities.
+- No game price/bounds, supplier cost, runtime stock, fiscal posting or es-kelapa benchmark changed. Documentation/research only; no CI run.
+- Last verified source/test CI remains exact SHA `1807447f555f83a49d01c39334f40b71d854d53e`, run `50611334272`; it does not verify this documentation update.
