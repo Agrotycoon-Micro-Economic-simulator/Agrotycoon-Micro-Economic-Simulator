@@ -73,6 +73,49 @@
     });
   }
 
+  function previewPublishedCostPerDenominatorHead(profile) {
+    if(!profile||typeof profile!=="object"||typeof profile.sourceId!=="string"||!profile.sourceId.trim()||
+       !Number.isFinite(profile.denominatorHeads)||profile.denominatorHeads<=0||
+       !profile.values||typeof profile.values!=="object") {
+      throw new Error("A source-backed denominator-head cost profile is required.");
+    }
+    const moneyScale=profile.sourceMoneyUnit==="thousand IDR"?1000:profile.sourceMoneyUnit==="IDR"?1:null;
+    if(moneyScale===null)throw new Error("Unsupported source money unit for per-head preview.");
+    const perHead={};
+    for(const [key,value] of Object.entries(profile.values)){
+      if(value===null){perHead[key]=null;continue;}
+      if(typeof value!=="number"||!Number.isFinite(value)||value<0)throw new Error("Invalid source monetary value for "+key);
+      perHead[key]=Number(((value*moneyScale)/profile.denominatorHeads).toFixed(6));
+    }
+    const production=profile.values.productionValue;
+    const cost=profile.values.productionCost;
+    const income=profile.values.publishedIncome;
+    const arithmeticDifference=Number.isFinite(production)&&Number.isFinite(cost)&&Number.isFinite(income)
+      ?Number((income-(production-cost)).toFixed(6)):null;
+    return Object.freeze({
+      status:"derived_cost_per_reported_denominator_head_preview",
+      evidenceClass:"derived_from_source",
+      sourceId:profile.sourceId,
+      sourceLocator:profile.sourceLocator||null,
+      referencePeriod:profile.referencePeriod||null,
+      denominator:profile.denominator||null,
+      denominatorHeads:profile.denominatorHeads,
+      sourceMoneyUnit:profile.sourceMoneyUnit,
+      currency:"IDR",
+      sourceValues:Object.freeze(Object.assign({},profile.values)),
+      perDenominatorHeadRp:Object.freeze(perHead),
+      sourceIncomeArithmeticDifference:arithmeticDifference,
+      arithmeticStatus:arithmeticDifference===null?"not_reconcilable_from_source_fields":
+        Math.abs(arithmeticDifference)<=0.01?"reconciles_within_source_rounding":"source_reported_income_mismatch_review_required",
+      runtimeEligible:false,
+      runtimeCostApplied:false,
+      hppEligible:false,
+      perCycleCostEligible:false,
+      physicalOutputDenominatorAvailable:false,
+      note:"Derived nominal amount per reported denominator head for the source reference period. This is not per production cycle, per kg, or an approved game/HPP parameter."
+    });
+  }
+
   function previewPublishedCostShareIndex(profile) {
     if (!profile || typeof profile !== "object" || !profile.costSharesPct ||
         typeof profile.sourceId !== "string" || !profile.sourceId.trim()) {
@@ -377,6 +420,6 @@
     };
   }
 
-  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure, previewPublishedCostShareIndex });
+  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure, previewPublishedCostShareIndex, previewPublishedCostPerDenominatorHead });
   if (typeof module !== "undefined" && module.exports) module.exports = root.AgroUnitEconomics;
 })(typeof window !== "undefined" ? window : globalThis);
