@@ -783,7 +783,7 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 ## Latest work checkpoint — BPS dairy enterprise reference year 2025
 
-- Latest code/test candidate: `0134d79eb00099e73598893f3cf6cf08e91fdb8f`; targeted regression run `51785372960` was queued/in progress when this handoff was written. Do not claim CI success until the exact SHA concludes successfully.
+- Latest verified code/test SHA: `7169face89f00e64482731e520de76a336730627`; exact-SHA run `51786256037` passed all configured steps, including browser smoke and E2E.
 - New primary source: BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Publication 05100.26016, Catalogue 5303008, Volume 26. Integrated 2025 enterprise observations to the existing livestock module and `sapi_perah` crosswalk row; registry now 45 sources / 0 recipes.
 - Preserve 34 active + 1 inactive (35 enumerated) separately from legal-form table 34; preserve published financial rounding and provincial reconciliation exceptions. All claims research_only; no runtime price/HPP/recipe/yield/FCR promotion.
 - Continue: verify exact-SHA CI, then extract the remaining 2025 large/small livestock enterprise tables via alternative official BPS access; maintain source scope separation and no invented values.
@@ -796,3 +796,6 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Registry: 45 source records / 0 recipes. BPS dairy enterprise 2025 integrated to `sapi_perah`; BPS large/small livestock 2025 legal-form and investment-status tables remain research-only.
 - Latest commit report: `docs/01-governance/commit-reports/2026-12-25-bps-dairy-enterprise-2025-ci.md`.
 - Continue 2025 large/small livestock full-table extraction using official BPS source routes; the 14.79 MB publication PDF remains inaccessible through current public mirrors. Do not infer costs/workers/population from the 200-company table.
+
+
+- BPS digital library access note: official softcopy access is listed as requiring a PST/SSO BPS account. Full large/small livestock 2025 tables remain pending; do not infer them from the 200-company legal-form/capital tables.

@@ -66,7 +66,16 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Definisi pengeluaran pakan mengacu pada nilai pakan yang dibeli dan benar-benar digunakan/diberikan ke ternak selama tahun referensi, bukan sekadar pembelian stok. Data mikro tercatat tidak tersedia untuk publik.
 - Diintegrasikan sebagai metadata metodologi pada modul livestock dan global crosswalk. Semua klaim research_only; tidak ada promosi harga/HPP/runtime.
 
-## 2F. BPS enterprise sapi perah — tahun referensi 2025\n\n- Publikasi primer BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Volume 26, Publikasi 05100.26016, Katalog 5303008; observasi 2025, dikumpulkan 2026. PDF lengkap berhasil diakses melalui salinan mirror yang memuat imprint/hak cipta BPS dan dicocokkan dengan halaman publikasi resmi BPS.\n- Tabel 3.1 membedakan 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); tabel badan hukum mencatat 34 aktif. Jangan menyamakan kedua denominator. Kegiatan utama: 1 pembibitan, 27 budidaya, 6 pengumpulan; 7 perusahaan juga mengumpulkan susu.\n- 1.816 pekerja; stok 38.060 ekor (36.886 betina); produksi susu 169.204.116 liter; produktivitas 26,53 liter/betina produktif/hari; durasi 280,65 hari. Alokasi produksi: 127.162.953 L dijual, 31.792.388 L diolah sendiri, sisanya untuk anak ternak, gratis, rusak/dibuang.\n- Penerimaan Rp2.057.038,74 juta; biaya Rp876.060,51 juta; laba terbitan Rp1.180.978,22 juta. Biaya pakan Rp606.160,24 juta (69,19%); upah Rp92.707,77 juta (10,58%). Selisih aritmetika laba Rp0,01 juta dan gap rekonsiliasi agregat-provinsi dipertahankan.\n- Modul existing dan crosswalk global diperbarui; bukti ditempelkan pada baris `sapi_perah`. Registry menjadi 45 sumber / 0 resep. Semua klaim research_only; tidak ada harga susu, HPP, resep, yield, FCR, atau runtime yang dipromosikan.\n- Exact-SHA workflow run `51786256037` lulus pada code/test SHA `7169face89f00e64482731e520de76a336730627`; semua langkah terkonfigurasi lulus, termasuk seluruh Node regression, registry validation, browser smoke dan E2E.\n\n## 3. Kondisi data dan engine
+## 2F. BPS enterprise sapi perah — tahun referensi 2025
+
+- Publikasi primer BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Volume 26, Publikasi 05100.26016, Katalog 5303008; observasi 2025, dikumpulkan 2026. PDF lengkap berhasil diakses melalui salinan mirror yang memuat imprint/hak cipta BPS dan dicocokkan dengan halaman publikasi resmi BPS.
+- Tabel 3.1 membedakan 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); tabel badan hukum mencatat 34 aktif; tabel status permodalan mencatat 190 PMDN dan 10 PMA (total 200). Jangan menyamakan kedua denominator. Kegiatan utama: 1 pembibitan, 27 budidaya, 6 pengumpulan; 7 perusahaan juga mengumpulkan susu.
+- 1.816 pekerja; stok 38.060 ekor (36.886 betina); produksi susu 169.204.116 liter; produktivitas 26,53 liter/betina produktif/hari; durasi 280,65 hari. Alokasi produksi: 127.162.953 L dijual, 31.792.388 L diolah sendiri, sisanya untuk anak ternak, gratis, rusak/dibuang.
+- Penerimaan Rp2.057.038,74 juta; biaya Rp876.060,51 juta; laba terbitan Rp1.180.978,22 juta. Biaya pakan Rp606.160,24 juta (69,19%); upah Rp92.707,77 juta (10,58%). Selisih aritmetika laba Rp0,01 juta dan gap rekonsiliasi agregat-provinsi dipertahankan.
+- Modul existing dan crosswalk global diperbarui; bukti ditempelkan pada baris `sapi_perah`. Registry menjadi 45 sumber / 0 resep. Semua klaim research_only; tidak ada harga susu, HPP, resep, yield, FCR, atau runtime yang dipromosikan.
+- Exact-SHA workflow run `51786256037` lulus pada code/test SHA `7169face89f00e64482731e520de76a336730627`; semua langkah terkonfigurasi lulus, termasuk seluruh Node regression, registry validation, browser smoke dan E2E.
+
+## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
@@ -141,5 +150,5 @@ STATUS ini adalah pintu masuk ringkas; histori dan detail implementasi dipertaha
 - Tabel 3.8: pakan hijauan 528.772,38; konsentrat 908.761,52; pakan lain 247.993,39 juta rupiah.
 - Tabel 3.6–3.7: 5.717 pekerja (4.499 tetap, 1.218 honorer); upah total 340.798,14 juta rupiah.
 - Diintegrasikan sebagai konteks agregat nasional ke modul livestock existing dan global crosswalk; tidak dipetakan ke komoditas karena tidak ada unit cost spesifik komoditas. Semua klaim research_only; tidak ada HPP/recipe/yield/harga/runtime.
-- Data 2023 provisional, ringkasan 2024, dan legal-form count 2025 tidak dijadikan satu tren pertumbuhan tanpa rekonsiliasi denominator/cakupan. Ekstraksi publikasi penuh 2025 masih terbuka.
+- Data 2023 provisional, ringkasan 2024, dan legal-form count 2025 tidak dijadikan satu tren pertumbuhan tanpa rekonsiliasi denominator/cakupan. Ekstraksi publikasi penuh ternak besar/kecil 2025 masih terbuka; perpustakaan digital BPS menyatakan akses softcopy melalui akun PST/SSO BPS, sedangkan mirror publik yang ditemukan belum dapat dibuka. Jangan mengisi tabel biaya, tenaga kerja, atau populasi dari tabel jumlah perusahaan.
 

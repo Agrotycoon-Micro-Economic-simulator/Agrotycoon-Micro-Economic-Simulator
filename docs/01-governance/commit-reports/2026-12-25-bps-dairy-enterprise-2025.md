@@ -3,7 +3,7 @@
 - Date: 2026-12-25
 - Branch: `feat/production-tier-taxonomy`
 - Code/test commit: `0134d79eb00099e73598893f3cf6cf08e91fdb8f`
-- Parent: `0134d79eb00099e73598893f3cf6cf08e91fdb8f`
+- Parent: `53ada2c3e529b683c7e579052c27fc70698d8ab0`
 - Scope: integrate BPS Dairy Cattle Establishment Statistics 2025 into existing livestock evidence module, global commodity crosswalk, regression tests and production research registry.
 - Source: BPS Publication 05100.26016, Catalogue 5303008, Volume 26; reference year 2025 / collection 2026. Official publication page and BPS-imprinted PDF mirror are recorded in the registry and commodity research register.
 - Data added: active/inactive/legal-form denominator separation; establishment activity; workforce; herd stock and female productivity groups; milk output and utilization; national revenue, cost components, reported cost shares, profit/loss; selected provincial productivity.
