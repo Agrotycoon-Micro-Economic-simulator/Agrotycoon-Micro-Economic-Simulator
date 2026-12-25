@@ -1137,7 +1137,7 @@ window.REAL_ECONOMIC_DATA={
    catalogue:"7103012",
    publicationNumber:"06200.25011",
    releaseDate:"2025-04-22",
-   url:"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html",
+   url:"https://www.bps.go.id/id/publication/2025/04/22/67c2e8e76bac46931c0a0f80/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html",
    extractionMirror:"https://assets.dataindonesia.id/2025/09/01/1756711285382-92-1.-statistik-harga-produsen-pertanian-subsektor-tanaman-pangan--hortikultura--dan-tanaman-perkebunan-rakyat-2024.pdf",
    qualityStatus:"official_bps_producer_price_annual_average"
   },
