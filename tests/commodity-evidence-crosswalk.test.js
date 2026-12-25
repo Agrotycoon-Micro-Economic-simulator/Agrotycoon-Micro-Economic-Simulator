@@ -858,8 +858,8 @@ test("crosswalk delegates multi-source game calibration to the existing translat
 test("annual production evidence is translated across crop, plantation, livestock and aquaculture catalog rows without daily-supply or farm-yield inference",()=>{
  const {api,realData}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
- assert.equal(snapshot.annualProductionEvidenceCommodityCount,52);
- assert.equal(snapshot.annualProductionEvidenceRecordCount,54);
+ assert.equal(snapshot.annualProductionEvidenceCommodityCount,59);
+ assert.equal(snapshot.annualProductionEvidenceRecordCount,61);
  const get=id=>snapshot.rows.find(row=>row.commodityId===id).annualProductionEvidence;
  const maize=get("jagung").find(x=>x.sourceKey==="maizeProduction2025");
  assert.equal(maize.referenceYear,2025);
@@ -893,6 +893,22 @@ test("annual production evidence is translated across crop, plantation, livestoc
  assert.equal(pepper.qualityStatus,"official_provisional_performance_report");
  const vanilla=get("vanili").find(x=>x.sourceKey==="plantationSpicesProduction2025Provisional");
  assert.equal(vanilla.translatedValue,1286);
+ const ginger=get("jahe").find(x=>x.sourceKey==="biofarmakaProduction2025");
+ assert.equal(ginger.translatedValue,168967637);
+ const turmeric=get("kunyit").find(x=>x.sourceKey==="biofarmakaProduction2025");
+ assert.equal(turmeric.translatedValue,147505182);
+ const galangal=get("lengkuas").find(x=>x.sourceKey==="biofarmakaProduction2025");
+ assert.equal(galangal.translatedValue,70885940);
+ const lemongrass=get("serai").find(x=>x.sourceKey==="biofarmakaProduction2025");
+ assert.equal(lemongrass.translatedValue,49205197);
+ const cotton=get("kapas").find(x=>x.sourceKey==="plantationSeasonalCropProduction2025Provisional");
+ assert.equal(cotton.translatedValue,73);
+ const tobacco=get("tembakau").find(x=>x.sourceKey==="plantationSeasonalCropProduction2025Provisional");
+ assert.equal(tobacco.translatedValue,331951);
+ const draftVannamei=get("udang_vaname").find(x=>x.sourceKey==="vannameiAquacultureProductionDraft2024");
+ assert.equal(draftVannamei.translatedValue,831000);
+ assert.equal(draftVannamei.qualityStatus,"draft_unvalidated_planning_series");
+ assert.equal(get("madu").length,0,"honey annual volume remains blocked until a primary comparable source and unit are validated");
  const tilapia=get("nila").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
  assert.equal(tilapia.translatedValue,1563327);
  const catfish=get("lele").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
