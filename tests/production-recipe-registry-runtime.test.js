@@ -13,13 +13,19 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,41);
+ assert.equal(result.sourceCount,42);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='KEMENTAN-RENSTRA-PKH-COST-2024'));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
+ const census=registry.sourceRecords.find(x=>x.sourceRecordId==='PUSDATIN-BPS-LIVESTOCK-CENSUS-2024');
+ assert.ok(census.claims.some(x=>x.claimId.endsWith('C08')&&x.statement.includes('35,69%')));
+ assert.ok(census.claims.some(x=>x.claimId.endsWith('C09')&&x.statement.includes('52,18%')));
+ assert.ok(census.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
+ assert.deepEqual(census.commodityIds,['sapi_potong','kambing','domba']);
  const costStructure=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-RENSTRA-PKH-COST-2024');
  assert.ok(costStructure.claims.some(x=>x.claimId.endsWith('C08')&&x.statement.includes('26,94%')));
  assert.ok(costStructure.claims.some(x=>x.claimId.endsWith('C09')&&x.statement.includes('72,75%')));

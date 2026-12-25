@@ -33,12 +33,43 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(api.getProfileForCommodity("domba").costSharesPct.feed,55.75);
   assert.equal(api.getProfileForCommodity("domba").conflictingNarrativeFeedSharePct,55.77);
   assert.equal(api.getProfileForCommodity("kambing").sourceShareSumPct,100.11);
+  const enterprise=api.enterpriseMetrics;
+  assert.deepEqual(JSON.parse(JSON.stringify(enterprise.establishments)),{active:212,inactive:15,total:227});
+  assert.equal(enterprise.cultivationCompanyCounts.sapi_potong,170);
+  assert.equal(enterprise.cultivationCompanyCounts.kambing,21);
+  assert.equal(enterprise.beefCattlePopulationEnd2024.head,168522);
+  assert.equal(enterprise.beefCattlePopulationEnd2024.yearOnYearGrowthPercent,8.76);
+  assert.equal(enterprise.workforce.total,6116);
+  assert.equal(enterprise.nationalCostSharesPct.feed,68.31);
+  assert.equal(enterprise.reportedValueOfAnnualLiveweightGainPerHeadRp.sapi,5276000);
+  assert.equal(enterprise.reportedValueOfAnnualLiveweightGainPerHeadRp.unassignedSpecies,1130000);
+  const beefEnterprise=api.getEnterpriseCensusEvidenceForCommodity("sapi_potong");
+  assert.equal(beefEnterprise.costProfile.sourceId,"PUSDATIN-BPS-LIVESTOCK-CENSUS-2024");
+  assert.equal(beefEnterprise.costProfile.mappingStatus,"contextual_category_match");
+  assert.equal(beefEnterprise.costProfile.runtimeEligible,false);
+  assert.equal(api.getEnterpriseCensusEvidenceForCommodity("sapi_perah"),null);
+  const goatEnterprise=api.getEnterpriseCensusEvidenceForCommodity("kambing");
+  assert.equal(goatEnterprise.costProfile.costSharesPct.labor,52.18);
+  assert.equal(api.getEnterpriseCensusEvidenceForCommodity("domba").costProfile,null);
+  const orphan=api.enterpriseMetrics.reportedValueOfAnnualLiveweightGainPerHeadRp.unassignedSpecies;
+  assert.equal(orphan,1130000);
+
 });
 
 test("crosswalk exposes cost structure as a separate research input, not a price or game parameter",()=>{
   const c=load(), cross=c.AgroCommodityEvidenceCrosswalk;
   assert.equal(cross.snapshot.livestockCostStructureProfileCount,8);
   assert.equal(cross.snapshot.livestockCostStructureMappedCommodityCount,6);
+  assert.equal(cross.snapshot.livestockEnterpriseCensusEvidenceCommodityCount,3);
+  assert.equal(cross.snapshot.livestockEnterpriseCostProfileMappedCommodityCount,2);
+  for(const id of ["sapi_potong","kambing","domba"]){
+    const row=cross.snapshot.rows.find(x=>x.commodityId===id);
+    assert.ok(row.livestockEnterpriseCensusEvidence,id);
+    assert.ok(row.sourceKeys.includes("livestockEnterpriseCensus2024"));
+    assert.equal(row.sourceKeyIntegrity,true);
+    assert.equal(row.livestockEnterpriseCensusEvidence.runtimeEligible,false);
+  }
+
   for(const id of ["sapi_potong","sapi_perah","kambing","domba","ayam_pedaging","bebek"]){
     const row=cross.snapshot.rows.find(x=>x.commodityId===id);
     assert.ok(row.livestockCostStructureEvidence,id);
@@ -66,4 +97,15 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   assert.equal(goat.normalizationApplied,false);
   assert.equal(api.getProfileForCommodity("sapi_potong").costSharesPct.docPurchase,null);
   assert.throws(()=>econ.allocatePublishedCostStructure(0,profile),/greater than zero/);
+  const enterpriseBeef=api.getEnterpriseCensusEvidenceForCommodity("sapi_potong").costProfile;
+  const beefAllocation=econ.allocatePublishedCostStructure(1000000,enterpriseBeef);
+  assert.equal(beefAllocation.lines.find(x=>x.component==="feedConcentrate").allocatedAmount,356900);
+  assert.equal(beefAllocation.lines.find(x=>x.component==="feedForage").allocatedAmount,209000);
+  assert.equal(beefAllocation.lines.find(x=>x.component==="labor").allocatedAmount,140100);
+  assert.equal(beefAllocation.runtimeEligible,false);
+  const enterpriseGoat=api.getEnterpriseCensusEvidenceForCommodity("kambing").costProfile;
+  const goatAllocation=econ.allocatePublishedCostStructure(1000000,enterpriseGoat);
+  assert.equal(goatAllocation.lines.find(x=>x.component==="labor").allocatedAmount,521800);
+  assert.equal(goatAllocation.observedShareTotalPercent,100);
+
 });

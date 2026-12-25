@@ -37,14 +37,78 @@
     ayam_pedaging:Object.freeze({sourceColumn:"Ayam Ras Pedaging",mappingStatus:"direct_category_match",costSharesPct:Object.freeze({feed:64.66,health:2.07,labor:3.11,fuelLubricants:0.79,electricityWater:1.67,land:0.95,livestockServices:0.06,docPurchase:25.38,otherExpenses:1.31}),reportedTotalPercent:100}),
     bebek:Object.freeze({sourceColumn:"Itik Petelur",mappingStatus:"product_form_and_production_system_variant",costSharesPct:Object.freeze({feed:79.57,health:2.04,labor:6.46,fuelLubricants:2.96,electricityWater:1.75,land:3.79,livestockServices:0.98,docPurchase:null,otherExpenses:2.45}),reportedTotalPercent:100,applicabilityWarning:"Owner inventory row is telur bebek; source column is laying-duck enterprise cost composition. Do not treat this as egg unit cost or as live-duck cost."})
   });
+  const enterpriseCensusSource=Object.freeze({
+    sourceId:"PUSDATIN-BPS-LIVESTOCK-CENSUS-2024",
+    publisher:"Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+    title:"Newsletter Pusdatin Edisi Februari 2026 — Hasil Sensus Statistik Perusahaan Ternak Besar dan Kecil (BPS)",
+    sourceUrl:"https://satudata.pertanian.go.id/assets/docs/publikasi/dcf20732d04e84b2cb9eaf15ddc3c617.pdf",
+    relatedPrimarySourceUrl:"https://www.bps.go.id/id/publication/2025/07/15/f1797c4fcfb64de54c578100/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2024.html",
+    sourceLocator:"Newsletter Pusdatin Edisi Februari 2026, halaman tercetak 6–7; bagian Hasil Sensus Statistik Perusahaan Ternak Besar dan Kecil — BPS.",
+    period:"2024",
+    collectionYear:"2025",
+    unit:"mixed_enterprise_counts_IDR_and_percent",
+    denominator:"Indonesian incorporated large/small livestock breeding and cultivation establishments covered by the BPS census",
+    evidenceClass:"official_statistic",
+    verificationStatus:"corroborated",
+    limitations:[
+      "This is an official Kementan Pusdatin summary of BPS enterprise-census results, not the full BPS microdata or a household-farm survey.",
+      "Company counts are activity counts; one company may operate more than one livestock species, so species counts must not be summed as unique establishments.",
+      "The source reports 212 active and 15 inactive establishments (227 total); the 212 target count and 227 total establishment count describe different statuses.",
+      "The monetary value of annual liveweight gain is reported in rupiah per head per year; it is not a physical liveweight gain in kg.",
+      "The final Rp1.13 million value in the source sentence has no explicit species label and is retained as unassigned, not attributed to sheep or another species.",
+      "Cost shares are enterprise-level composition references, not nominal HPP per head/kg/cycle, not all-farm averages, and not game prices.",
+      "Reported national revenue, expenditure and profit are rounded summaries; do not recompute margins from rounded totals."
+    ]
+  });
+  const enterpriseCostProfiles=Object.freeze({
+    sapi_potong:Object.freeze({
+      sourceColumn:"Perusahaan Peternakan Sapi (source wording)",
+      mappingStatus:"contextual_category_match",
+      applicabilityWarning:"The census category set lists beef cattle among large livestock and does not include dairy cattle; the source wording says 'sapi'. Treat as a contextual beef-cattle enterprise profile, not a dairy-cattle profile or generic all-cattle parameter.",
+      costSharesPct:Object.freeze({feedConcentrate:35.69,feedForage:20.90,labor:14.01,feedOther:13.06,fuelLubricants:1.90,electricityWater:1.14,medicines:4.93,otherExpenses:8.37}),
+      reportedTotalPercent:100
+    }),
+    kambing:Object.freeze({
+      sourceColumn:"Perusahaan Peternakan Kambing",
+      mappingStatus:"direct_category_match",
+      costSharesPct:Object.freeze({labor:52.18,feedConcentrate:15.32,feedForage:10.10,feedOther:17.08,fuelLubricants:1.92,electricityWater:1.63,medicines:1.21,otherExpenses:0.56}),
+      reportedTotalPercent:100
+    })
+  });
+  const enterpriseMetrics=Object.freeze({
+    establishments:Object.freeze({active:212,inactive:15,total:227}),
+    breedingCompanyCounts:Object.freeze({sapi_potong:25,kerbau:2,kambing:7,domba:13,babi:9}),
+    breedingPrimaryBusinessCompanies:18,
+    cultivationCompanyCounts:Object.freeze({sapi_potong:170,domba:29,babi:25,kambing:21,kerbau:8,kuda:4}),
+    workforce:Object.freeze({total:6116,permanent:4570,temporary:1546,permanentPercent:74.72,temporaryPercent:25.28,femalePercent:6.28,malePercent:93.72}),
+    beefCattlePopulationEnd2024:Object.freeze({head:168522,yearOnYearGrowthPercent:8.76,maleSharePercent:72.27}),
+    nationalEnterpriseFinance:Object.freeze({revenueRp:3530000000000,expenditureRp:2200000000000,profitRp:1330000000000,precision:"rounded_reported_trillion_IDR"}),
+    nationalCostSharesPct:Object.freeze({feed:68.31,wages:16.61,medicines:4.43,electricityWater:1.12,fuelLubricants:2.08,otherExpenses:7.44}),
+    reportedValueOfAnnualLiveweightGainPerHeadRp:Object.freeze({sapi:5276000,kambing:1202000,kerbau:5420000,kuda:3440000,babi:2500000,unassignedSpecies:1130000})
+  });
+  function getEnterpriseCensusEvidenceForCommodity(commodityId){
+    const count=enterpriseMetrics.cultivationCompanyCounts[commodityId];
+    const breeding=enterpriseMetrics.breedingCompanyCounts[commodityId];
+    if(count==null&&breeding==null&&!enterpriseCostProfiles[commodityId])return null;
+    const profile=enterpriseCostProfiles[commodityId]||null;
+    return Object.freeze({
+      commodityId,...enterpriseCensusSource,
+      cultivationCompanyCount:count==null?null:count,
+      breedingCompanyCount:breeding==null?null:breeding,
+      costProfile:profile?Object.freeze({...enterpriseCensusSource,...profile,commodityId,runtimeEligible:false,gamePriceTranslationAllowed:false}):null,
+      runtimeEligible:false,
+      gamePriceTranslationAllowed:false
+    });
+  }
   function getProfileForCommodity(commodityId){
     const p=profiles[commodityId];
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity});
+  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
+    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
   }
   root.AgroLivestockCostStructure=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;

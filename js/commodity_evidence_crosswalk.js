@@ -75,9 +75,9 @@
     tembakau:{keys:[],types:[],price:"no_comparable_price_observation"},
     ayam_pedaging:{keys:["livestockCostStructure2024","livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices","utpBroilerBenchmark2024","bpsLivestockFishProducerPriceExtremes2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","producer_price_observation","consumer_price_observation","annual_output","population","input_cost","farm_cost_benchmark","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"generic_live_chicken_price_subtype_gate",stage:["producer_live_weight","consumer_meat","producer"]},
     ayam_petelur:{keys:["livestockPrices2024","livestockProduction2025","poultryPopulation2025","feedPrices"],types:["producer_price_observation","consumer_price_observation","annual_output","population","input_cost"],price:"historical_egg_producer_and_consumer_price_series",stage:["producer","consumer"]},
-    bebek:{keys:["livestockCostStructure2024","livestockProduction2025","poultryPopulation2025","livestockBenchmarksUtp2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","annual_output","population","farm_cost_benchmark","full_provincial_producer_price_series_2020_2024"],price:"live_duck_price_anchor_magnitude_gate",stage:["producer_live_weight","producer"]},
-    kambing:{keys:["livestockCostStructure2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","annual_output","population","farm_cost_benchmark","full_provincial_producer_price_series_2020_2024"],price:"full_regional_liveweight_producer_price_series",stage:["producer_live_weight","producer"]},
-    sapi_potong:{keys:["livestockCostStructure2024","livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024","bpsLivestockFishProducerPriceExtremes2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_liveweight_producer_price_and_beef_consumer_series_separate_forms",stage:["producer_live_weight","consumer_beef","producer"]},
+    bebek:{keys:["livestockCostStructure2024","livestockProduction2025","poultryPopulation2025","livestockBenchmarksUtp2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","enterprise_census_summary_2024","annual_output","population","farm_cost_benchmark","full_provincial_producer_price_series_2020_2024"],price:"live_duck_price_anchor_magnitude_gate",stage:["producer_live_weight","producer"]},
+    kambing:{keys:["livestockCostStructure2024","livestockEnterpriseCensus2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","annual_output","population","farm_cost_benchmark","full_provincial_producer_price_series_2020_2024"],price:"full_regional_liveweight_producer_price_series",stage:["producer_live_weight","producer"]},
+    sapi_potong:{keys:["livestockCostStructure2024","livestockEnterpriseCensus2024","livestockPrices2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024","bpsLivestockFishProducerPriceExtremes2024","kementanProducerPrices2024"],types:["cost_structure_percentage_benchmark_2024","producer_price_observation","consumer_price_observation","annual_output","population","farm_cost_benchmark","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_liveweight_producer_price_and_beef_consumer_series_separate_forms",stage:["producer_live_weight","consumer_beef","producer"]},
     sapi_perah:{keys:["livestockCostStructure2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["cost_structure_percentage_benchmark_2024","annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     domba:{keys:["livestockCostStructure2024","livestockProduction2025","livestockPopulation2024","livestockBenchmarksUtp2024"],types:["cost_structure_percentage_benchmark_2024","annual_output","population","farm_cost_benchmark"],price:"no_comparable_price_observation"},
     lele:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps"],types:["national_output","provincial_output"],price:"no_comparable_price_observation"},
@@ -515,6 +515,9 @@
       const agronomyRegistry=unitApi&&unitApi.agronomyProductionUnitRegistry
         ?unitApi.agronomyProductionUnitRegistry:{};
       const agronomyEvidence=agronomyRegistry[item.id]||null;
+      const livestockEnterpriseCensusApi=root.AgroLivestockCostStructure||null;
+      const livestockEnterpriseCensusEvidence=livestockEnterpriseCensusApi&&typeof livestockEnterpriseCensusApi.getEnterpriseCensusEvidenceForCommodity==="function"
+        ?livestockEnterpriseCensusApi.getEnterpriseCensusEvidenceForCommodity(item.id):null;
       const livestockCostStructureApi=root.AgroLivestockCostStructure||null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
         ?livestockCostStructureApi.getProfileForCommodity(item.id):null;
@@ -539,6 +542,7 @@
         kementanRegionalPriceEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
+        livestockEnterpriseCensusEvidence:livestockEnterpriseCensusEvidence?Object.freeze(livestockEnterpriseCensusEvidence):null,
         translatedProducerGameBandPreview,
         regionalCostDriverEvidence,
         translatedGameBandPreview,
@@ -585,6 +589,8 @@
       utpCropBenchmarkRecordCount:Object.keys(utpCropRecords).length,
       livestockCostStructureProfileCount:Object.keys((root.REAL_ECONOMIC_DATA||{}).livestockCostStructure2024?.records||{}).length,
       livestockCostStructureMappedCommodityCount:rows.filter(row=>row.livestockCostStructureEvidence).length,
+      livestockEnterpriseCensusEvidenceCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence).length,
+      livestockEnterpriseCostProfileMappedCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence?.costProfile).length,
       utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
       unmappedUtpCropRecords:Object.freeze(unmappedUtpCropRecords),
       unmappedUtpCropRecordCount:unmappedUtpCropRecords.length,

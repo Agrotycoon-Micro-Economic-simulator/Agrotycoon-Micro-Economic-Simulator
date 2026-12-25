@@ -23,7 +23,8 @@
     "2026-12-25 BULOG/USDA update: added primary BULOG 30 Nov SPHP allocation/realization/price observations and USDA FAS GAIN ID2026-0049 sector context. Keep SPHP allocation vs realization, procurement vs distribution, upstream HPP vs downstream SPHP price, feedmill purchase vs farmgate, and actual vs forecast separate. USDA report contains internal comparison discrepancies for 2025 feedmill absorption and October farmgate corn price; claims marked conflict/research-only. No price, recipe, cost ratio, demand or fiscal value is promoted to runtime.",
     "2026-12-25 CI guard correction: USDA source claims marked conflict (C01 and C03) must use operationalEligibility=blocked under the existing registry conflict rule. All non-conflicting USDA claims remain research_only. No runtime guard or schema rule changed.",
     "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted.",
-    "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities."
+    "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities.",
+    "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned."
   ],
   "sourceRecords": [
     {
@@ -2065,6 +2066,106 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024",
+      "sourceType": "official_statistics",
+      "title": "Newsletter Pusdatin Februari 2026 — Hasil Sensus Statistik Perusahaan Ternak Besar dan Kecil (BPS), tahun data 2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian; merangkum sensus BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/dcf20732d04e84b2cb9eaf15ddc3c617.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2026-02",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C01",
+          "claimType": "capacity",
+          "statement": "Sensus BPS tahun 2025 mencakup perusahaan pembibitan dan budidaya ternak besar (sapi potong, kerbau, kuda) dan ternak kecil (kambing, domba, babi), dengan unit observasi perusahaan berbadan hukum di seluruh Indonesia; penyajian hingga tingkat provinsi.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6; bagian Hasil Sensus Statistik Perusahaan Ternak Besar dan Kecil.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C02",
+          "claimType": "capacity",
+          "statement": "Tahun data 2024: 212 perusahaan aktif dan 15 tidak aktif/tutup sementara, total 227 perusahaan; 209 perusahaan bergerak di budidaya, 18 perusahaan menjadikan pembibitan sebagai kegiatan utama.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C03",
+          "claimType": "capacity",
+          "statement": "Jumlah perusahaan yang berfokus pada budidaya: sapi potong 170, domba 29, babi 25, kambing 21, kerbau 8, kuda 4. Satu perusahaan dapat membudidayakan lebih dari satu jenis ternak; angka tidak boleh dijumlahkan sebagai perusahaan unik.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C04",
+          "claimType": "capacity",
+          "statement": "Populasi sapi potong pada perusahaan peternakan akhir 2024 sebesar 168.522 ekor, naik 8,76% dibanding 2023; proporsi sapi jantan 72,27%.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C05",
+          "claimType": "capacity",
+          "statement": "Perusahaan peternakan ternak besar dan kecil mempekerjakan 6.116 pekerja: 4.570 tetap dan 1.546 tidak tetap; 93,72% laki-laki dan 6,28% perempuan.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C06",
+          "claimType": "revenue",
+          "statement": "Ringkasan sementara BPS untuk perusahaan ternak besar/kecil tahun 2024 melaporkan penerimaan sekitar Rp3,53 triliun, pengeluaran sekitar Rp2,2 triliun, dan laba sekitar Rp1,33 triliun. Nilai disajikan dalam pembulatan triliun rupiah; jangan menganggapnya data per perusahaan atau menghitung margin presisi dari angka bulat ini.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C07",
+          "claimType": "cost",
+          "statement": "Komposisi pengeluaran nasional perusahaan ternak besar/kecil tahun 2024: pakan 68,31%; upah/gaji 16,61%; obat 4,43%; listrik/air 1,12%; BBM/pelumas 2,08%; lainnya 7,44%.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6; komponen pengeluaran nasional.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C08",
+          "claimType": "cost",
+          "statement": "Struktur ongkos perusahaan peternakan sapi tahun 2024: pakan konsentrat 35,69%; hijauan 20,90%; upah/gaji 14,01%; pakan lainnya 13,06%; BBM/pelumas 1,90%; listrik/air 1,14%; obat 4,93%; lainnya 8,37%.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6; struktur ongkos perusahaan peternakan sapi.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C09",
+          "claimType": "cost",
+          "statement": "Struktur ongkos perusahaan peternakan kambing tahun 2024: upah/gaji 52,18%; pakan konsentrat 15,32%; hijauan 10,10%; pakan lainnya 17,08%; BBM/pelumas 1,92%; listrik/air 1,63%; obat 1,21%; lainnya 0,56%.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6; struktur ongkos perusahaan kambing.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024-C10",
+          "claimType": "other",
+          "statement": "Sumber melaporkan nilai rata-rata pertambahan bobot per ekor per tahun dalam rupiah: sapi Rp5,276 juta, kambing Rp1,202 juta, kerbau Rp5,42 juta, kuda Rp3,44 juta, babi Rp2,50 juta. Kalimat sumber kemudian menyebut Rp1,13 juta tanpa label spesies eksplisit; nilai terakhir disimpan sebagai tidak teralokasi. Angka ini adalah nilai moneter, bukan pertambahan bobot fisik dalam kg.",
+          "locator": "Newsletter Pusdatin Februari 2026, halaman tercetak 6; paragraf nilai pertambahan bobot ternak.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sapi_potong",
+        "kambing",
+        "domba"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
