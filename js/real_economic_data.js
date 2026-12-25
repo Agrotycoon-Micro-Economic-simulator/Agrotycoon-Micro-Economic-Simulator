@@ -984,6 +984,60 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"annual_provincial_reference_only_no_daily_stock_or_harvest_curve",
   note:"All 38 BPS province rows are loaded. Provincial rounded rows do not sum exactly to published national totals: differences are preserved by commodity (thousand tonnes) and must not be silently redistributed. The table aggregates estate-crop production; product form/quality can differ (e.g. oil palm bunches versus crude palm oil). Do not inject into physical NPC inventory or daily supply until product-form and harvest-calendar conversions are validated."
  },
+ annualFruitProduction2025:{
+  geography:"Indonesia",
+  referenceYear:2025,
+  unit:"quintal/year",
+  conversion:{kgPerQuintal:100},
+  status:"official_bps_national_annual_fruit_production",
+  source:{
+   publisher:"Badan Pusat Statistik; source data BPS/Kementerian Pertanian Direktorat Jenderal Hortikultura",
+   title:"Produksi Tanaman Buah-Buahan dan Sayuran Tahunan Menurut Jenis Tanaman, 2025",
+   url:"https://www.bps.go.id/id/statistics-table/3/WXpSVU5uUTBOSEl5WVhGQmVESTVSVnBSVlhWeVVUMDkjMw%3D%3D/produksi-buahbuahan-dan-sayuran-tahunan-menurut-jenis-tanaman--2019.html",
+   lastUpdated:"2026-05-25",
+   sourceUnit:"kuintal (kw/qui)",
+   qualityStatus:"official_national_annual_production_table"
+  },
+  records:{
+   alpukat:{sourceCommodity:"Alpukat",productionQuintal:10696760.28,productionKg:1069676028},
+   durian:{sourceCommodity:"Durian",productionQuintal:17265042.41,productionKg:1726504241},
+   jeruk:{
+    sourceCommodity:"Jeruk Besar / Jeruk Siam-Keprok",
+    components:[
+     {sourceCommodity:"Jeruk Besar/Pomelo",productionQuintal:1066999.56,productionKg:106699956},
+     {sourceCommodity:"Jeruk Siam/Keprok/Tangerine",productionQuintal:23598265.96,productionKg:2359826596}
+    ],
+    productFormsKeptSeparate:true
+   },
+   mangga:{sourceCommodity:"Mangga",productionQuintal:30087287.84,productionKg:3008728784},
+   nanas:{sourceCommodity:"Nenas",productionQuintal:32146905.18,productionKg:3214690518},
+   pepaya:{sourceCommodity:"Pepaya",productionQuintal:12813072.37,productionKg:1281307237},
+   pisang:{sourceCommodity:"Pisang",productionQuintal:98174214.89,productionKg:9817421489}
+  },
+  runtimeUse:"national_annual_reference_only_no_daily_supply_or_per_tree_yield",
+  note:"Annual national output is not per-tree productivity or daily supply. Jeruk Besar/Pomelo and Jeruk Siam/Keprok remain separate product forms under the generic catalog row; do not collapse their quality/price distributions."
+ },
+ plantationSpicesProduction2025Provisional:{
+  geography:"Indonesia",
+  referenceYear:2025,
+  unit:"tonne/year",
+  status:"official_ministry_performance_report_provisional_output",
+  provisionalMarker:"* = angka sementara",
+  source:{
+   publisher:"Kementerian Pertanian, Direktorat Jenderal Perkebunan",
+   title:"Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025",
+   url:"https://ditjenbun.pertanian.go.id/template/uploads/2026/03/LAKIN-DITJENBUN-2025.pdf",
+   sourceLocator:"Tabel 9, printed page 61, Capaian Kinerja Direktorat Jenderal Perkebunan Tahun 2025",
+   releaseDate:"2026-03",
+   qualityStatus:"official_provisional_performance_report"
+  },
+  records:{
+   lada:{sourceCommodity:"Lada",productionTon:52943,productForm:"pepper; source report does not specify dried/black-white grade"},
+   vanili:{sourceCommodity:"Vanili",productionTon:1286,productForm:"vanilla; source report does not specify cured/green pod basis"}
+  },
+  runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
+  note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
+ },
  aquacultureProduction2024Validated:{
   geography:"Indonesia",
   referenceYear:2024,
