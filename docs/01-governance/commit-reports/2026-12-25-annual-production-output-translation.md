@@ -19,3 +19,11 @@
 
 ## Runtime boundaries
 No price, HPP, recipe, farm-level yield, FCR, daily supply, stock, cash, or runtime parameter is promoted. TODO percentages unchanged.
+
+## Addendum — honey secondary output candidate and 60/60 evidence coverage
+
+- Government UMKM portal article (27 Jan 2026) attributes national 2024 honey production of 18.43 thousand litres to BPS *Statistik Produksi Kehutanan*. Added as `honeyForestOutput2024Secondary`, retaining 18,430 litre/year.
+- This is not yet primary-source-verified. Whether the series covers forest-collected honey, managed apiary production, or both remains unresolved. No litre-to-kg conversion is allowed. Crosswalk marks `secondary_government_citation_scope_unresolved` and `runtimeEligible:false`.
+- Evidence coverage now 60/60 catalogue IDs, 62 annual production records; registry 53 sources / 0 recipes.
+- Honey extension code/test SHA `913bc6b5f6c3cef7c87d564f2a87de7753183689`; exact-SHA run `51801213078` was in progress at addendum creation.
+- Batch 3 prior SHA `f13edaeb145b813f8693965ccc93b22f93195334`, run `51800959921`, passed all 20 configured CI steps.
