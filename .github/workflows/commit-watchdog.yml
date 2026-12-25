@@ -71,6 +71,47 @@ jobs:
           fi
           exit "$status"
 
+      - name: Generate UI and product-design checklist
+        if: always()
+        shell: bash
+        run: |
+          ui_changed=false
+          while IFS= read -r file; do
+            case "$file" in
+              *.html|*.css|*.js)
+                ui_changed=true
+                ;;
+            esac
+          done < /tmp/changed-files.txt
+
+          cat > /tmp/supervisor-report.txt <<'EOF'
+          ## Supervisor checklist
+          - FarmVille-like production and village experience: verify
+          - Sim Companies-like economic chains: verify
+          - Strict government and fiscal boundary: verify
+          - Business education and tutorial coherence: verify
+          - Offline assistant behavior: verify
+          - Evidence and NULL handling: verify
+          - Accounting, inventory, save migration, and idempotency: verify
+          - Mobile, accessibility, navigation, and visual system: verify if UI changed
+          EOF
+
+          if [ "$ui_changed" = true ]; then
+            echo "- UI files changed: yes" >> /tmp/supervisor-report.txt
+          else
+            echo "- UI files changed: no" >> /tmp/supervisor-report.txt
+          fi
+
+          cat /tmp/supervisor-report.txt
+
+      - name: Upload supervisor checklist
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supervisor-checklist-${{ github.sha }}
+          path: /tmp/supervisor-report.txt
+          if-no-files-found: warn
+
       - name: Post commit review summary
         if: always()
         uses: actions/github-script@v7
@@ -78,6 +119,13 @@ jobs:
           script: |
             const syntax = '${{ steps.syntax.outcome }}';
             const tests = '${{ steps.tests.outcome }}';
+            const fs = require('fs');
+            let checklist = '';
+            try {
+              checklist = fs.readFileSync('/tmp/supervisor-report.txt', 'utf8').trim();
+            } catch (error) {
+              checklist = 'Checklist not available.';
+            }
             let verdict = 'REVIEW';
             if (syntax === 'success' && tests === 'success') verdict = 'PASS';
             if (syntax === 'failure' || tests === 'failure') verdict = 'NEEDS ATTENTION';
@@ -88,6 +136,8 @@ jobs:
               `- JavaScript syntax: **${syntax}**`,
               `- Applicable Node tests: **${tests}**`,
               `- Commit: ${context.sha}`,
+              '',
+              checklist,
               '',
               verdict === 'PASS'
                 ? 'Tidak ditemukan kegagalan otomatis pada syntax atau test yang dijalankan. Review ini tidak menggantikan code review manusia atau test browser.'
