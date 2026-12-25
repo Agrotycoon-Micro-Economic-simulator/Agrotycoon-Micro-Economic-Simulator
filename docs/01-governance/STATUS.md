@@ -565,3 +565,9 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Added regression tests for mixed official-statistic + owner-business evidence, game-parameter separation, comparability mismatch, missing source locator, invalid weights and unvalidated claims. Legacy price API remains unchanged.
 - Corrected the BPS livestock/fisheries producer-price source locator to the verified official BPS publication URL. Numeric table extraction remains pending; no price or game parameter is promoted.
 - Exact-SHA CI is pending.
+
+
+## 2026-12-25 — CI coverage correction for economic translator
+
+- Added `node --test tests/economic-price-translation.test.js` to the active targeted-regression workflow. The translator regression file existed but was not in the workflow's standalone test command list, so the new generic evidence-derived calibration tests would otherwise not run in CI.
+- Workflow source/test SHA will be checked after the push; no engine/data promotion beyond the calibration preview.

@@ -82,6 +82,7 @@ jobs:
           node tests/rice-national-demand.test.js
           node tests/maize-national-demand.test.js
           node tests/unit_economics.test.js
+          node --test tests/economic-price-translation.test.js
           node tests/procurement-transactions.test.js
           node tests/world_simulation.test.js
       - name: Install Playwright and Chromium for browser smoke and E2E tests

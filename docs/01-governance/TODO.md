@@ -433,3 +433,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 translator enhancement: AT-004/AT-035 now have an initial generic multi-source calibration function in the existing price translator, with strict normalized-comparability and explicit-weight contracts. This is a preview/calibration primitive only; it does not yet cover all non-price parameter families, crosswalk mapping, runtime integration or complete 60-commodity coverage. Do not increase task percentages.
+
+
+- CI acceptance addition: AT-010 must include `tests/economic-price-translation.test.js` in the mandatory workflow, not rely on a manually run or unreferenced test file. Verify exact SHA and the test step result.
