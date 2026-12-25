@@ -43,12 +43,17 @@ test("invoice quantity above received quantity is surfaced for review rather tha
  assert.equal(result.status,"blocked_document_reconciliation");
  assert.ok(result.warnings.includes("invoiced_quantity_exceeds_received_or_receipt_pending:corn|kg"));
 });
-test("line arithmetic, invoice-payment currency and overpayment mismatches block reconciliation",()=>{
- const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;r.documents[3].transactionData.currency="USD";r.documents[3].transactionData.totalAmount=700;
+test("invoice-payment currency mismatch and overpayment block reconciliation",()=>{
+ const r=fixture();r.documents[3].transactionData.currency="USD";r.documents[3].transactionData.totalAmount=700;
  const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
- assert.ok(result.errors.includes("document_line_sum_does_not_match_subtotal:INV-1"));
  assert.ok(result.errors.includes("payment_invoice_currency_mismatch"));
  assert.ok(result.errors.includes("payment_total_exceeds_invoice_total"));
+});
+test("invalid line arithmetic is rejected by the canonical registry validator",()=>{
+ const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.equal(result.status,"blocked_invalid_registry");
+ assert.ok(result.errors.includes("documents[2].transactionData.lineItems[0]_line_amount_mismatch"));
 });
 test("registry rejects malformed transaction line arithmetic and duplicate references",()=>{
  const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;
