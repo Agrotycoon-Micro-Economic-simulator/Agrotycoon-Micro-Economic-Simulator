@@ -323,3 +323,17 @@ Line arithmetic requires quantity × unit price = line amount within a narrow nu
 Partial receipts are reported as partial; invoices exceeding received quantities block reconciliation for review. Partial payments are reported as partially paid; payment totals exceeding invoice totals or invoice/payment currency mismatches block. Customs assessment currency remains a separate amount basis from commercial invoice currency; no FX is inferred. When event quantity unit and event cash currency have explicit verified statuses, receipt quantity and payment total are compared with the event. Legacy demand-index/cash values remain unmatchable.
 
 Any reversal reference currently blocks aggregation. Credit notes, returns, payment reversals, refunds, advances, foreign-exchange conversion, freight/insurance and landed-cost allocation require explicit event and accounting treatment before inclusion. Even a fully reconciled document chain does not itself authorize a fiscal journal or runtime posting.
+
+
+## 10. Original artifact byte-integrity intake boundary
+
+`js/government_artifact_integrity.js` provides a byte-level SHA-256 inspection helper for original transaction artifacts.
+
+- Input must be the original file bytes as a `Uint8Array`/Node `Buffer`; empty and non-byte inputs are blocked.
+- When an expected SHA-256 is supplied, the helper computes SHA-256 from the supplied bytes and returns either `hash_match_only` or `blocked_hash_mismatch`.
+- When no expected digest is supplied, it returns `hash_computed_unverified`; computing a digest alone is not evidence that the artifact is authentic or unchanged relative to an authoritative source.
+- The helper deliberately leaves issuer and counterparty identity statuses as `pending`. A matching hash proves byte equality against the supplied expected digest only; it does not authenticate the issuer, supplier, signature, document number, date, transaction, or legal validity.
+- This utility does not persist files, create registry records, assign document IDs, verify digital signatures, update transaction data, approve evidence, or mutate stock/cash/ledger/runtime state.
+- Registry promotion still requires independent source/issuer/counterparty verification, event/source lineage, document relationship checks, verifier metadata, and successful content reconciliation. The canonical production registry remains empty and `staging_blocked` until actual source artifacts are provided and verified.
+
+Acceptance coverage: exact digest match, digest mismatch, missing expected digest, empty/non-byte input, and malformed expected digest. The CI workflow runs `tests/government-artifact-integrity.test.js` as a dedicated regression step.
