@@ -4,6 +4,8 @@
  */
 (function(root){
   "use strict";
+  const approvalResolverApi=root.AgroOwnerApprovalResolver||(typeof module!=="undefined"&&module.exports?require("./owner_approval_resolver.js"):null);
+  const approvalResolver=approvalResolverApi&&typeof approvalResolverApi.createResolver==="function"?approvalResolverApi.createResolver():null;
 
   const INDEX_TYPES=Object.freeze({
     cpi_headline:"includedInHeadline",
@@ -66,14 +68,16 @@
     });
     const index=round6((currentExpenditure/baseExpenditure)*100);
     const allPricesApproved=input.basket.every(item=>item.priceObservationStatus==="approved");
-    const runtimeEligible=input.basketApprovalStatus==="owner_approved"&&input.priceObservationStatus==="approved"&&allPricesApproved;
+    const approvalDate=input.approvalDate||(/^\\d{4}-\\d{2}$/.test(input.currentPeriod)?input.currentPeriod+"-01":null);
+    const approvalResolution=approvalResolver?approvalResolver.resolveDecision({decisionId:input.decisionId,scope:{parameterId:"inflation_basket",basketId:input.basketId,regionId:input.regionId,indexType:input.indexType},asOf:approvalDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
+    const runtimeEligible=input.basketApprovalStatus==="owner_approved"&&input.priceObservationStatus==="approved"&&allPricesApproved&&approvalResolution.eligible===true;
     return Object.freeze({
       regionId:input.regionId,basketId:input.basketId,indexType:input.indexType,
       basePeriod:input.basePeriod,currentPeriod:input.currentPeriod,periodOrdinal:input.periodOrdinal,
       index,baseExpenditure:round6(baseExpenditure),currentExpenditure:round6(currentExpenditure),
       includedItemIds:Object.freeze(includedItemIds),excludedItemIds:Object.freeze(excludedItemIds),
       weights:Object.freeze(weights),basketApprovalStatus:input.basketApprovalStatus,
-      priceObservationStatus:input.priceObservationStatus,decisionId:input.decisionId||null,
+      priceObservationStatus:input.priceObservationStatus,decisionId:input.decisionId||null,approvalResolution,
       runtimeEligible,promotionStatus:runtimeEligible?"approved_measurement":"preview_only",
       method:"laspeyres_fixed_base_quantity",imputation:"none"
     });
