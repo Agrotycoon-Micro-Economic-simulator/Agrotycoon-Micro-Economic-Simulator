@@ -794,7 +794,7 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Branch `feat/production-tier-taxonomy`; verified code/test SHA `7169face89f00e64482731e520de76a336730627`.
 - Exact-SHA GitHub Actions run `51786256037`: success across all configured steps, including all standalone Node regression suites, source registry validation, browser smoke and E2E.
 - Registry: 45 source records / 0 recipes. BPS dairy enterprise 2025 integrated to `sapi_perah`; BPS large/small livestock 2025 legal-form and investment-status tables remain research-only.
-- Latest commit report: `docs/01-governance/commit-reports/2026-12-25-bps-dairy-enterprise-2025-ci.md`.
+- Latest commit report: `docs/01-governance/commit-reports/2026-12-25-bps-dairy-status-scope-correction.md`.
 - Continue 2025 large/small livestock full-table extraction using official BPS source routes; the 14.79 MB publication PDF remains inaccessible through current public mirrors. Do not infer costs/workers/population from the 200-company table.
 
 
