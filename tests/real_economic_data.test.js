@@ -9,6 +9,7 @@ const window = {};
 vm.runInNewContext(source, { window, Number, String, Object, Array, Math });
 const data = window.REAL_ECONOMIC_DATA;
 assert.ok(data, "economic data registry initializes");
+assert.equal(data.meta.curatedAt,"2026-12-25");
 assert.equal(data.coconutPrices.length, 46, "23 annual years x producer/consumer observations");
 assert.equal(data.sources.coconutOutlook.period, "2002-2024");
 assert.equal(data.sources.coconutOutlook.url, "https://satudata.pertanian.go.id/assets/docs/publikasi/OUTLOOK_KELAPA_2025_sign.pdf");

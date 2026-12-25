@@ -1,6 +1,6 @@
 /* Official-source economic data registry. Periods and scope are explicit; never treat stale periodic prices as today's prices. */
 window.REAL_ECONOMIC_DATA={
- meta:{schemaVersion:1,curatedAt:"2026-11-09"},
+ meta:{schemaVersion:1,curatedAt:"2026-12-25"},
  sources:{
   bpjt:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Trans Jawa",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",accessed:"2026-12-07"},
   bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-10"},
