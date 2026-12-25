@@ -82,6 +82,26 @@ test("BPS 2024 aquaculture producer prices are exposed for four fish without ove
    "patin monthly series was not transcribed; only the published annual average is included");
 });
 
+test("BPS 2024 horticulture producer price references retain original physical units",()=>{
+ const expected={
+  sawi:{value:857528,unit:"Rp/100 kg"},
+  alpukat:{value:1548425,unit:"Rp/100 kg"},
+  durian:{value:333870,unit:"Rp/10 buah"},
+  melon:{value:936665,unit:"Rp/100 kg"},
+  nanas:{value:118907,unit:"Rp/10 buah"}
+ };
+ for(const [id,expectedRow] of Object.entries(expected)){
+  const row=context.AgroMarketReferences.getObservations(id,"producer").find(x=>x.period==="2024"&&x.qualityStatus==="official_bps_producer_price_annual_average");
+  assert.ok(row,id);
+  assert.equal(row.value,expectedRow.value);
+  assert.equal(row.unit,expectedRow.unit);
+  assert.equal(row.evidenceStatus,"official_historical_observation");
+  assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer"),null);
+ }
+ assert.equal(context.AgroMarketReferences.getObservations("nanas","producer").find(x=>x.period==="2024").unit,"Rp/10 buah",
+  "pineapple quote per 10 fruits must not be converted to Rp/kg without fruit weight");
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);
