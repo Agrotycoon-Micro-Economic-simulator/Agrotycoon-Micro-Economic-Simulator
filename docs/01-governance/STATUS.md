@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba
-latest_ci_run_id: 51803376908
-latest_ci_result: success_exact_sha_all_configured_steps
+latest_code_test_sha: 6a1e1e46b657868fa9faab7186505e8212341482
+latest_ci_run_id: 51803910288
+latest_ci_result: in_progress_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
 
@@ -162,19 +162,19 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 
 ## 2N. Translasi harga produsen, grosir, dan koperasi
 
-- Crosswalk now exposes price evidence for 57/60 catalog IDs; remaining comparable price gaps are `serai`, `kapas`, and `madu`. `Sereh Wangi Minyak` is not mapped to culinary serai because the product form differs.
+- Crosswalk now exposes price evidence for 60/60 catalog IDs. The final three price references are local/event cases: cotton farmer in Gumesa Lombok Barat; culinary lemongrass retail in Panton Labu Aceh Timur during flood disruption; and Aceh Besar beekeeping producer prices for madu linot and forest honey. These are not national comparable series.
 - Added BPS 2024 aquaculture producer price references: lele Rp29.309/kg, nila Rp35.576/kg, gurami Rp50.700/kg, patin Rp27.227/kg. Monthly national rows were transcribed for lele, nila, gurami; patin annual average only.
 - Added BPS 2024 horticulture producer prices: sawi Rp857.528/100 kg, alpukat Rp1.548.425/100 kg, durian Rp333.870/10 buah, melon Rp936.665/100 kg, nanas Rp118.907/10 buah. Original unit retained.
 - Added Kramat Jati wholesale monthly series for jahe, kunyit and vanili; Ponorogo local producer prices for jahe, lengkuas, kunyit, tebu and Virginia/Javanese tobacco; Ditjen PKH cooperative raw-milk purchase prices (16 coops; reported annual average Rp7.783/litre); Ditjenbun dried green tea domestic-market price series 2020–2025; SIMPOni sheep liveweight producer price Rp50.000/kgBH for 19–23 Dec 2026; local oyster mushroom farm cases and BAZNAS strawberry farmer case.
 - All observations are added to the existing `AgroMarketReferences` bridge as historical observations. Default current quote does not consume them unless historical access is explicitly enabled. Stage/geography/product form remain separate; no conversion from Rp/10 fruit, Rp/100 kg, Rp/litre, or kgBH unless a validated denominator exists.
 - Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs and 63 records. No game price, HPP, floor/ceiling, recipe, yield, FCR, stock or runtime value is overwritten.
-- Code/test SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`; exact-SHA run `51803376908`: Node regression, Library staging, government/fiscal regressions, all standalone suites, and Playwright/Chromium installation passed; browser smoke/E2E passed. Exact-SHA CI success confirmed for all configured steps.
+- Code/test SHA `6a1e1e46b657868fa9faab7186505e8212341482`; exact-SHA run `51803910288` in progress. Previous price batch SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`, run `51803376908`, passed all configured steps.
 
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 64 source records; 0 recipes |
+| Research evidence registry | 67 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
