@@ -1,6 +1,6 @@
 # AGENT HANDOFF — Agrotycoon Micro-Economic Simulator
 
-> **DOKUMEN PERTAMA WAJIB DIBACA — jangan mulai dari file lain.** Dokumen ini adalah kontrak operasi lintas-sesi dan lintas-agent. Baca utuh sebelum membuka kode, menjalankan riset, mengedit file, atau membuat commit. Dokumen ini memuat identitas proyek, batas kewenangan, aturan sumber data, gate ekonomi, arsitektur konseptual, urutan kerja, protokol commit, dan rute dokumen. Setelah selesai membaca dokumen ini, baca berurutan `docs/01-governance/STATUS.md`, `docs/01-governance/DECISIONS.md`, dan `docs/01-governance/TODO.md`, lalu README folder domain dan kontrak domain yang relevan. Jika konteks chat terputus, ulangi urutan ini; jangan mengandalkan ringkasan chat atau ingatan agent.
+> **DOKUMEN PERTAMA WAJIB DIBACA — jangan mulai dari file lain.** Sebelum bekerja, baca `AGENTS.md` (kebijakan agent branch aktif) dan `.github/AGENT_SUPERVISOR.md` (rubrik pengawas), lalu baca dokumen ini secara utuh. Dokumen ini adalah kontrak operasi lintas-sesi dan lintas-agent. Setelah selesai, baca berurutan `docs/01-governance/STATUS.md`, `docs/01-governance/DECISIONS.md`, dan `docs/01-governance/TODO.md`, lalu README folder domain dan kontrak domain yang relevan. Jika konteks chat terputus, ulangi urutan ini; jangan mengandalkan ringkasan chat atau ingatan agent.
 
 ## 1. Aturan kerja yang tidak dapat dilanggar
 
@@ -501,3 +501,15 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - The route map remains staging-only; two legacy routes are inventoried, identity/recipe fields remain null, physical conversion remains disabled, and no executor is wired. Kelapa remains excluded by D-001.
 - AT-039 20%; AT-005 55%; AT-006 15%; AT-021 65%. No percentages changed. D-009 active.
 - Watchdog remains owner-reported as a read-only GitHub Copilot agent, but exact file path/repository/branch has not been identified in the accessible project trees. No Copilot review/check was present on inspected commit checks; no open or closed PRs were returned by the repository query. Do not claim the watchdog ran or did not exist; its execution remains unverified pending exact location/logs.
+
+
+## 11. Kebijakan agent branch aktif dan pengawasan arah kerja — 2026-12-25
+
+- Kebijakan pengawasan dari `main` telah dibaca: `AGENTS.md`, `.github/AGENT_SUPERVISOR.md`, dan `.github/workflows/commit-watchdog.yml` pada commit `19f2ece2001dae52d21e70f5275cab59421eaf20`.
+- Hasil pemeriksaan workflow tersebut: run `51709666257` berstatus `action_required`; ini bukan keberhasilan eksekusi atau verdict review. Workflow memiliki `contents: write`, lebih luas daripada kebutuhan watchdog advisory-only; jangan menyalin izin tersebut ke branch aktif.
+- Policy telah ditanam pada branch aktif melalui root `AGENTS.md` dan `.github/AGENT_SUPERVISOR.md`. Keduanya wajib dibaca setiap agent, termasuk ketika workflow Copilot di `main` belum disetujui atau tidak terpicu.
+- Urutan baca wajib sekarang: `AGENTS.md` → `.github/AGENT_SUPERVISOR.md` → handoff ini → STATUS → DECISIONS → TODO → kontrak/evidence domain terkait.
+- Pengawas aktif bersifat advisory-only: memeriksa arah produk, urutan TODO, bukti, ekonomi, akuntansi, sourcing, pemerintahan/fiskal, UI, test, dan exact-SHA CI. Ia tidak berwenang mengubah keputusan owner, angka, persentase, kode, data, merge, atau repository settings tanpa instruksi eksplisit.
+- Setiap perubahan material harus ditinjau dengan rubrik supervisor. Laporan harus membedakan verified, not verified, dan checklist-only. Status workflow `action_required`/queued/skipped/absent tidak boleh disebut PASS.
+- Pemeriksaan wajib memastikan pekerjaan pemerintah/fiskal/makro tetap paralel dan tidak tersisih oleh pekerjaan produksi. Semua gate D-001, D-009, NULL, sourcing, CAPEX/OPEX, pinjaman, konsolidasi, dan kompatibilitas save tetap mengikat.
+- Catatan watchdog historis yang menyatakan file belum ditemukan adalah benar pada saat pemeriksaan lama, tetapi telah disupersede oleh temuan commit `19f2ece` di `main` dan integrasi policy ke branch aktif ini.
