@@ -102,6 +102,37 @@ test("BPS 2024 horticulture producer price references retain original physical u
   "pineapple quote per 10 fruits must not be converted to Rp/kg without fruit weight");
 });
 
+test("regional and stage-specific price observations remain distinct and historical-only",()=>{
+ const ginger=context.AgroMarketReferences.getObservations("jahe","wholesale");
+ assert.equal(ginger.length,13);
+ assert.equal(ginger.find(x=>x.period==="2024-01").value,19589);
+ assert.equal(ginger.find(x=>x.period==="2024-12").value,22839);
+ assert.equal(ginger.find(x=>x.period==="2025-01").value,23839);
+ assert.equal(ginger[0].unit,"Rp/kg");
+ assert.equal(ginger[0].geography,"Pasar Induk Kramat Jati, Jakarta");
+ assert.equal(context.AgroMarketReferences.getStageQuote("jahe","wholesale"),null);
+ const turmeric=context.AgroMarketReferences.getObservations("kunyit","wholesale");
+ assert.equal(turmeric.find(x=>x.period==="2024-01").value,7011);
+ assert.equal(turmeric.find(x=>x.period==="2025-01").value,8484);
+ const vanilla=context.AgroMarketReferences.getObservations("vanili","wholesale");
+ assert.equal(vanilla.find(x=>x.period==="2024-01").value,494036);
+ assert.equal(vanilla.find(x=>x.period==="2024-12").value,448097);
+ const galangal=context.AgroMarketReferences.getObservations("lengkuas","producer").find(x=>x.period==="2024");
+ assert.equal(galangal.value,2500);
+ assert.equal(galangal.geography,"Kabupaten Ponorogo, Jawa Timur");
+ const sugarcane=context.AgroMarketReferences.getObservations("tebu","producer").find(x=>x.period==="2024");
+ assert.equal(sugarcane.value,630);
+ const tobacco=context.AgroMarketReferences.getObservations("tembakau","producer").filter(x=>x.period==="2024");
+ assert.equal(tobacco.length,2);
+ assert.deepEqual(tobacco.map(x=>x.value).sort((a,b)=>a-b),[53000,75000]);
+ const milk=context.AgroMarketReferences.getObservations("sapi_perah","producer");
+ assert.equal(milk.length,17);
+ assert.ok(milk.some(x=>x.value===7783&&x.unit==="Rp/litre"));
+ assert.ok(milk.some(x=>x.value===15000));
+ assert.ok(milk.some(x=>x.value===10000));
+ assert.equal(context.AgroMarketReferences.getStageQuote("sapi_perah","producer"),null);
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);
