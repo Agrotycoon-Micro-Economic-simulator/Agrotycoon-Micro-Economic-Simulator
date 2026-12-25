@@ -1254,7 +1254,7 @@
       "sourceType": "official_statistics",
       "title": "Agricultural Producer Price Statistics of Animal Husbandry and Fishery Subsector 2025",
       "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
-      "sourceLocator": "https://www.bps.go.id/en/publication/2026/04/24/471c9fc5982e7c8927c362f8/agricultural-producer-price-statistics-of-animal-husbandry-and-fishery-subsector-2025.html",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/04/24/471c9fc5982e7c8927c362f8/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2025.html",
       "libraryFileId": null,
       "publishedAt": "2026-04-24",
       "accessedAt": "2026-12-25",
@@ -1280,7 +1280,7 @@
           "claimId": "BPS-LIVESTOCK-PRODUCER-PRICE-2025-C01",
           "claimType": "price",
           "statement": "Publikasi menyajikan harga produsen subsektor peternakan/perikanan perdesaan selama 2025 berdasarkan survei bulanan di 38 provinsi.",
-          "locator": "BPS publication page, release 2026-04-24.",
+          "locator": "BPS Publication 7103013 / 06200.26009, released 2026-04-24; monthly Rural Price Survey across 38 provinces in 2025.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
         },
