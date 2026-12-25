@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
+baseline_head: 85b4d43201912819770f4e26262b44753db2b5a3
 updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-f15b41b.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-8cf42cf.md
 ---
 
 # STATUS — current work snapshot
@@ -502,3 +502,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Individual commit reports have been added for the active-branch supervision policy integration commits: `60dd902`, `c318147`, `f70eed2`, `40a1641`, `de71147`, and `b94fde0`.
 - Latest policy report: `docs/01-governance/commit-reports/2026-12-25-b94fde0.md`.
 - No runtime, economic data, owner decision, or task percentage changed. Exact code/test CI remains `d679267` / run `51712517501`; watchdog run `51709666257` remains `action_required`.
+
+
+## 2026-12-25 — AT-039 legacy route identity audit
+
+- Audit baseline HEAD: `9a775d7ff817cefeb0cd21cceb2e584a3cfb57fa`; branch `feat/production-tier-taxonomy`.
+- Added `docs/04-economic-models/LEGACY_PRODUCTION_ROUTE_IDENTITY_AUDIT.md`. Two legacy routes remain blocked with process/product-form/actor/recipe IDs null and physical conversion disabled; registry 9 sources / 0 recipes.
+- Identified Tier 4 semantic conflict between `js/production_tiers.js` and the integrated tier contract; no owner decision inferred. The old `processCommodity()` executor is not gated by the route resolver. Quantity labels remain unconverted simulation units.
+- Cabai regression fixture uses otherCost 2.500 / outputUnit unit, unlike live config 4.500 / kemasan; fixture pass does not verify live cost. No jagung case was found in the inspected runtime test file.
+- No runtime code, recipe, physical conversion, price, yield, task percentage or owner decision changed. AT-039 remains 20%; AT-005 55%; AT-006 15%; AT-008 50%; AT-021 65%.
+- Last source/test CI remains exact SHA `d679267badfa1a860552d92209dc438475fc2afb`, run `51712517501`, success. The audit/governance commits are documentation-only and are not covered by that CI run.
