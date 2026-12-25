@@ -769,15 +769,28 @@
     });
     const runtimeIds=new Set(rows.map(row=>row.commodityId));
     const utpCropRecords=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024?.records||{};
+    const unmappedUtpCropDataset=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024||{};
     const unmappedUtpCropRecords=Object.entries(utpCropRecords)
       .filter(([commodityId])=>!runtimeIds.has(commodityId))
-      .map(([commodityId,record])=>Object.freeze({commodityId,sourceKey:"utpCropBenchmarks2024",
-        sourceTable:record.table,productForm:record.productForm,denominator:record.denominator,
-        unitType:"UTP",period:"2024",runtimeMappingStatus:record.runtimeMappingStatus,
-        runtimePriceApplied:false,gamePriceTranslationAllowed:false,
-        blockingReason:"Source product form has no exact dedicated runtime ID; preserve as research-only and do not merge into a generic commodity.",
-        source:(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024.sourceUrl,
-        record:Object.freeze(record)}));
+      .map(([commodityId,record])=>{
+        const previewItem={id:commodityId,areaM2:4,yieldQty:null,yieldUnit:null};
+        const costScalePreview=buildUtpCostScalePreview(previewItem,record,unmappedUtpCropDataset);
+        const costCompositionPreview=record.costSharesPct&&root.AgroUnitEconomics&&
+          typeof root.AgroUnitEconomics.previewPublishedCostShareIndex==="function"
+          ?root.AgroUnitEconomics.previewPublishedCostShareIndex({
+            sourceId:unmappedUtpCropDataset.sourceRecordId||"BPS-SEP-2024-UTP-CROP-COST",
+            sourceLocator:"Table "+record.table+", printed page "+record.printedPage,
+            reportedTotalPercent:record.reportedTotalPercent,
+            costSharesPct:record.costSharesPct
+          }):null;
+        return Object.freeze({commodityId,sourceKey:"utpCropBenchmarks2024",
+          sourceTable:record.table,productForm:record.productForm,denominator:record.denominator,
+          unitType:"UTP",period:"2024",runtimeMappingStatus:record.runtimeMappingStatus,
+          runtimePriceApplied:false,gamePriceTranslationAllowed:false,runtimeEligible:false,
+          costScalePreview,costCompositionPreview,
+          blockingReason:"Source product form has no exact dedicated runtime ID; preserve as research-only and do not merge into a generic commodity.",
+          source:unmappedUtpCropDataset.sourceUrl,record:Object.freeze(record)});
+      });
     const unmappedResearchRecords=Object.entries((root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024?.records||{})
       .filter(([commodityId])=>!runtimeIds.has(commodityId))
       .map(([commodityId,record])=>Object.freeze({commodityId,sourceKey:"kementanProducerPrices2024",
