@@ -984,30 +984,32 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"annual_provincial_reference_only_no_daily_stock_or_harvest_curve",
   note:"All 38 BPS province rows are loaded. Provincial rounded rows do not sum exactly to published national totals: differences are preserved by commodity (thousand tonnes) and must not be silently redistributed. The table aggregates estate-crop production; product form/quality can differ (e.g. oil palm bunches versus crude palm oil). Do not inject into physical NPC inventory or daily supply until product-form and harvest-calendar conversions are validated."
  },
- honeyForestOutput2024Secondary:{
+ honeyForestOutput2024:{
   geography:"Indonesia",
   referenceYear:2024,
-  unit:"litre/year",
-  status:"secondary_government_citation_primary_bps_table_not_yet_retrieved",
+  status:"official_bps_nontimber_forest_product_output",
   source:{
-   publisher:"Kementerian UMKM Republik Indonesia, Biro DTI",
-   title:"Melihat Peluang Manisnya Berbisnis Madu",
-   url:"https://umkm.go.id/news/l6hrjoikt4b8nd8xa268hcku",
-   publicationDate:"2026-01-27",
-   citedPrimarySource:"Badan Pusat Statistik, Statistik Produksi Kehutanan",
-   qualityStatus:"secondary_government_citation_scope_unresolved"
+   publisher:"Badan Pusat Statistik",
+   title:"Statistik Produksi Kehutanan 2024",
+   catalogue:"5601005",
+   publicationNumber:"05200.25008",
+   releaseDate:"2025-07-31",
+   officialUrl:"https://www.bps.go.id/id/publication/2025/07/31/5d52b059fcdd4ee31622e83b/statistik-produksi-kehutanan-2024.html",
+   extractionReference:"Appendix 7 and Appendix 9, printed pages 48–51; searchable text mirror: https://id.scribd.com/document/932189277/Statistik-Produksi-Kehutanan-2024",
+   qualityStatus:"official_bps_nontimber_forest_product_table"
   },
   records:{
    madu:{
-    sourceCommodity:"Madu nasional; underlying BPS forest-production table scope not yet retrieved",
-    productionLitre:18430,
-    unit:"litre/year",
-    conversionToKg:null,
-    status:"research_candidate_scope_unresolved"
+    sourceCommodity:"Madu hasil hutan bukan kayu",
+    components:[
+     {productionValue:18437.59,unit:"litre/year",productForm:"forest-harvest honey, volume series"},
+     {productionValue:588.57,unit:"tonne/year",productForm:"forest-harvest honey, mass series"}
+    ],
+    productFormBasis:"BPS reports two distinct unit rows; they are preserved independently and are not converted or summed."
    }
   },
-  runtimeUse:"secondary_research_reference_only_no_litre_to_kg_conversion",
-  note:"Government portal article reports 18.43 thousand litres of national honey production in 2024 and attributes the figure to BPS forestry production. The primary BPS table and scope (forest-collected honey versus managed apiary output) have not yet been independently retrieved. Preserve litres; do not convert to kg or treat as farm-level apiary yield."
+  runtimeUse:"annual_forest_honey_reference_only_not_managed_apiary_yield",
+  note:"BPS forestry publication reports honey under non-timber forest products, with separate national totals in litres and tonnes. These are separate source rows and must not be added together or converted without an explicit product-density and scope basis. This is forest product collection, not proven managed-apiary output per colony."
  },
  biofarmakaProduction2025:{
   geography:"Indonesia",
