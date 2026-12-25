@@ -799,3 +799,13 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 
 - BPS digital library access note: official softcopy access is listed as requiring a PST/SSO BPS account. Full large/small livestock 2025 tables remain pending; do not infer them from the 200-company legal-form/capital tables.
+
+
+## Latest verified checkpoint — SIJAGUNG September 2026
+
+- Branch `feat/production-tier-taxonomy`; latest code/test SHA `487090fbe8a1d06e81eb8329e3935b3a3979665d`.
+- Exact-SHA CI run `51788759908` success; all configured steps passed, including Node regressions, source registry validation, browser smoke and E2E.
+- SIJAGUNG September 2026 feedmill procurement (corn KA 14%) integrated into `REAL_ECONOMIC_DATA.sijagungCornProcurement2026` and maize crosswalk. National 586,497.51 t / Rp7,191/kg; volume groups reconcile, weighted regional average differs from national by Rp5.70/kg and is retained as a conflict.
+- Registry 45 source records / 0 recipes; claims C05–C07 research_only and C08 blocked. No runtime promotion.
+- Latest commit report: `docs/01-governance/commit-reports/2026-12-25-sijagung-september-2026-integration.md`.
+- Continue the November 2026 SIJAGUNG report extraction only if source file access becomes available; do not infer from title.

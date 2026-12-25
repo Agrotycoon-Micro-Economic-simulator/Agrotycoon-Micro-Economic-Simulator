@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 7169face89f00e64482731e520de76a336730627
-latest_ci_run_id: 51786256037
+latest_code_test_sha: 487090fbe8a1d06e81eb8329e3935b3a3979665d
+latest_ci_run_id: 51788759908
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-dairy-status-scope-correction.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-sijagung-september-2026-integration.md
 ---
 
 # Agrotycoon — status snapshot
@@ -58,6 +58,15 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Exact-SHA CI run 51779087045 pada 808fd6de0df8706f1284523f31a794b8c21aa84c sukses; seluruh 20 langkah utama (termasuk suite standalone, browser smoke dan E2E) serta langkah setup/cleanup lulus.
 
 
+## 2D. BPS company-level livestock cost baseline 2023
+
+- Publikasi BPS *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023*, Volume 14 (2024), Nomor Publikasi 05200.2307, Katalog 5303007. Observasi tahun 2023, pengumpulan 2024; tabel biaya diberi status angka sementara/provisional.
+- Tabel 3.9: total pengeluaran nasional Rp2.473.816,46 juta. Komponen: upah 340.798,14; BBM/pelumas 36.195,65; listrik/air 22.776,34; pakan 1.685.527,29; obat 25.892,81; lainnya 362.626,24 (semua juta rupiah). Jumlah komponen Rp2.473.816,47 juta; selisih Rp0,01 juta terhadap total terbitan dipertahankan.
+- Tabel 3.8: pakan hijauan 528.772,38; konsentrat 908.761,52; pakan lain 247.993,39 juta rupiah.
+- Tabel 3.6–3.7: 5.717 pekerja (4.499 tetap, 1.218 honorer); upah total 340.798,14 juta rupiah.
+- Diintegrasikan sebagai konteks agregat nasional ke modul livestock existing dan global crosswalk; tidak dipetakan ke komoditas karena tidak ada unit cost spesifik komoditas. Semua klaim research_only; tidak ada HPP/recipe/yield/harga/runtime.
+- Data 2023 provisional, ringkasan 2024, dan legal-form count 2025 tidak dijadikan satu tren pertumbuhan tanpa rekonsiliasi denominator/cakupan. Ekstraksi publikasi penuh ternak besar/kecil 2025 masih terbuka; perpustakaan digital BPS menyatakan akses softcopy melalui akun PST/SSO BPS, sedangkan mirror publik yang ditemukan belum dapat dibuka. Jangan mengisi tabel biaya, tenaga kerja, atau populasi dari tabel jumlah perusahaan.
+
 ## 2E. Metadata metodologi BPS untuk sensus perusahaan tahun referensi 2024
 
 - Metadata primer SIRUSA BPS ID #79168 menjelaskan kegiatan tahun 2025 dengan periode referensi 2024; jangan salah menganggapnya metadata untuk publikasi tahun data 2025 yang dikumpulkan 2026.
@@ -82,6 +91,17 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Kategori "lainnya" yang ditampilkan sebagai dash tetap null. Tabel ini tidak membuktikan status aktif/tidak aktif, jumlah pekerja, populasi ternak, biaya, penerimaan, atau komposisi spesies.
 - Model dan registry existing diperbarui; seluruh klaim research_only. Registry 45 sumber / 0 resep. Publikasi lengkap 14,79 MB belum dapat diekstrak melalui mirror publik; akses softcopy perpustakaan BPS tercantum melalui akun PST/SSO.
  
+## 2H. SIJAGUNG — pembelian jagung pabrik pakan September 2026
+
+- Sumber: SIJAGUNG 2.0, laporan *Data Pembelian Pakan Jagung Nasional*, periode September 2026. Basis produk adalah jagung lokal pada kadar air 14%; tahap pasar adalah pembelian oleh pabrik pakan/feedmill, bukan harga farmgate, harga konsumen, atau harga pakan jadi.
+- Nasional: volume 586.497,51 ton; harga rata-rata yang dilaporkan Rp7.191/kg.
+- Kelompok wilayah: Sumatera 121.107,36 ton/Rp7.064 per kg; Jawa 372.846,44 ton/Rp7.229 per kg; Kalimantan 16.326,55 ton/Rp7.098 per kg; Sulawesi 76.217,16 ton/Rp7.183 per kg. Sembilan subkelompok sumber juga dicatat pada dataset; label gabungan provinsi tidak dipecah menjadi provinsi individual.
+- Audit volume: jumlah empat kelompok wilayah dan sembilan subkelompok sama dengan total nasional 586.497,51 ton.
+- Audit harga: rata-rata tertimbang sederhana dari empat kelompok wilayah sekitar Rp7.185,30/kg, berbeda sekitar Rp5,70/kg dari rata-rata nasional yang dilaporkan Rp7.191/kg. Perbedaan ditandai konflik; kedua angka dipertahankan tanpa imputasi atau koreksi.
+- Dataset dimasukkan sebagai `REAL_ECONOMIC_DATA.sijagungCornProcurement2026` dan diekspos pada Crosswalk jagung melalui `regionalCostDriverEvidence.cornFeedmillProcurement`. Source record SIJAGUNG yang sudah ada diperluas dengan klaim C05–C08; registry tetap 45 sumber / 0 resep.
+- C05–C07 research_only; C08 conflict/blocked. Tidak ada harga game, harga produsen jagung, HPP, formula pakan, volume produksi, atau parameter runtime yang dipromosikan. Harga pembelian feedmill tidak boleh dipakai sebagai harga petani.
+- Laporan SIJAGUNG untuk November 2026 yang ditautkan pada halaman landing masih belum dapat diekstrak; tidak ada angka yang diambil dari judul atau diasumsikan.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
@@ -148,14 +168,3 @@ Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi dan intake integ
 5. Kontrak domain dan research register yang relevan.
 
 STATUS ini adalah pintu masuk ringkas; histori dan detail implementasi dipertahankan di handoff bulanan, TODO, kontrak, audit, dan commit reports.
-
-
-## 2D. BPS company-level livestock cost baseline 2023
-
-- Publikasi BPS *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023*, Volume 14 (2024), Nomor Publikasi 05200.2307, Katalog 5303007. Observasi tahun 2023, pengumpulan 2024; tabel biaya diberi status angka sementara/provisional.
-- Tabel 3.9: total pengeluaran nasional Rp2.473.816,46 juta. Komponen: upah 340.798,14; BBM/pelumas 36.195,65; listrik/air 22.776,34; pakan 1.685.527,29; obat 25.892,81; lainnya 362.626,24 (semua juta rupiah). Jumlah komponen Rp2.473.816,47 juta; selisih Rp0,01 juta terhadap total terbitan dipertahankan.
-- Tabel 3.8: pakan hijauan 528.772,38; konsentrat 908.761,52; pakan lain 247.993,39 juta rupiah.
-- Tabel 3.6–3.7: 5.717 pekerja (4.499 tetap, 1.218 honorer); upah total 340.798,14 juta rupiah.
-- Diintegrasikan sebagai konteks agregat nasional ke modul livestock existing dan global crosswalk; tidak dipetakan ke komoditas karena tidak ada unit cost spesifik komoditas. Semua klaim research_only; tidak ada HPP/recipe/yield/harga/runtime.
-- Data 2023 provisional, ringkasan 2024, dan legal-form count 2025 tidak dijadikan satu tren pertumbuhan tanpa rekonsiliasi denominator/cakupan. Ekstraksi publikasi penuh ternak besar/kecil 2025 masih terbuka; perpustakaan digital BPS menyatakan akses softcopy melalui akun PST/SSO BPS, sedangkan mirror publik yang ditemukan belum dapat dibuka. Jangan mengisi tabel biaya, tenaga kerja, atau populasi dari tabel jumlah perusahaan.
-

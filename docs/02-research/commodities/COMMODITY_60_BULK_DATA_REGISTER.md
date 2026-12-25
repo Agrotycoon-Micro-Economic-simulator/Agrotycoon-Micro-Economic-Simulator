@@ -1399,3 +1399,22 @@ Integrated as `dairyEnterprise2025` in the existing livestock module and `REAL_E
 ### BPS 2025 enterprise capital-status table — supplementary observation
 
 The BPS 2025 large/small livestock enterprise publication is supplemented by the official table *Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Status Permodalan, 2025* (updated 15 July 2026): 190 domestic investment (PMDN), 10 foreign investment (PMA), total 200. The "other" category is displayed as a dash and stays null. These counts describe capital status only; they do not establish active status, activity type, species composition, or cost/production parameters. Research-only; no runtime promotion.
+
+
+### SIJAGUNG 2.0 — feedmill local-corn procurement, September 2026
+
+Source: [SIJAGUNG 2.0 — Data Pembelian](https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian), September 2026. Product basis: local corn standardized to 14% moisture. Market stage: feedmill procurement; not farmgate or consumer price.
+
+| Source region group | Purchase volume (tonnes) | Average purchase price (Rp/kg) |
+|---|---:|---:|
+| Sumatera | 121,107.36 | 7,064 |
+| Jawa | 372,846.44 | 7,229 |
+| Kalimantan | 16,326.55 | 7,098 |
+| Sulawesi | 76,217.16 | 7,183 |
+| National reported | 586,497.51 | 7,191 |
+
+Nine source subgroups are preserved in `REAL_ECONOMIC_DATA.sijagungCornProcurement2026`, including combined labels (Aceh + Sumatera Barat; DKI Jakarta + Banten; Kalimantan Barat + Kalimantan Selatan). Combined source regions must not be converted into province-specific values.
+
+**Arithmetic audit:** regional group volumes and nine subregion volumes each sum to 586,497.51 tonnes. The simple volume-weighted mean of the four regional average prices is Rp7,185.30/kg, Rp5.70/kg below the reported national Rp7,191/kg. The discrepancy is preserved; cause unknown. No national price is recalculated from rounded regional observations.
+
+The evidence is linked to the maize crosswalk as `feedmill_procurement`, not farmgate producer pricing. It remains research-only; no game price, HPP, or runtime input is activated.
