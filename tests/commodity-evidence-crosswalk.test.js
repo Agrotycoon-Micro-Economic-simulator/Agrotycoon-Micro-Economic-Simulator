@@ -859,7 +859,7 @@ test("annual production evidence is translated across crop, plantation, livestoc
  const {api,realData}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
  assert.equal(snapshot.annualProductionEvidenceCommodityCount,60);
- assert.equal(snapshot.annualProductionEvidenceRecordCount,62);
+ assert.equal(snapshot.annualProductionEvidenceRecordCount,63);
  const get=id=>snapshot.rows.find(row=>row.commodityId===id).annualProductionEvidence;
  const maize=get("jagung").find(x=>x.sourceKey==="maizeProduction2025");
  assert.equal(maize.referenceYear,2025);
@@ -908,12 +908,17 @@ test("annual production evidence is translated across crop, plantation, livestoc
  const draftVannamei=get("udang_vaname").find(x=>x.sourceKey==="vannameiAquacultureProductionDraft2024");
  assert.equal(draftVannamei.translatedValue,831000);
  assert.equal(draftVannamei.qualityStatus,"draft_unvalidated_planning_series");
- const honey=get("madu").find(x=>x.sourceKey==="honeyForestOutput2024Secondary");
- assert.equal(honey.translatedValue,18430);
- assert.equal(honey.translatedUnit,"litre/year");
- assert.equal(honey.qualityStatus,"secondary_government_citation_scope_unresolved");
- assert.equal(honey.runtimeEligible,false);
- assert.equal(honey.translationFormula,"identity_unit_preserving");
+ const honey=get("madu").filter(x=>x.sourceKey==="honeyForestOutput2024");
+ assert.equal(honey.length,2);
+ assert.equal(honey[0].translatedValue,18437.59);
+ assert.equal(honey[0].translatedUnit,"litre/year");
+ assert.equal(honey[1].translatedValue,588.57);
+ assert.equal(honey[1].translatedUnit,"tonne/year");
+ assert.equal(honey[0].qualityStatus,"official_bps_nontimber_forest_product_table");
+ assert.equal(honey[0].runtimeEligible,false);
+ assert.equal(honey[1].runtimeEligible,false);
+ assert.notEqual(honey[0].translatedUnit,honey[1].translatedUnit,
+   "BPS honey volume and mass rows remain separate; no conversion or summation");
  const tilapia=get("nila").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
  assert.equal(tilapia.translatedValue,1563327);
  const catfish=get("lele").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
