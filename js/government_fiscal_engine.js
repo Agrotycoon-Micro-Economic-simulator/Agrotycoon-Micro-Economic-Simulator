@@ -10,6 +10,8 @@
     (typeof module!=="undefined"&&module.exports?require("./accounting_core.js"):null);
   if(!accountingApi||!accountingApi.AccountingLedger) throw new Error("AgroAccountingCore must load before government fiscal engine");
   const {AccountingLedger}=accountingApi;
+  const approvalResolverApi=root.AgroOwnerApprovalResolver||(typeof module!=="undefined"&&module.exports?require("./owner_approval_resolver.js"):null);
+  const defaultApprovalResolver=approvalResolverApi&&typeof approvalResolverApi.createResolver==="function"?approvalResolverApi.createResolver():null;
   const clone=value=>JSON.parse(JSON.stringify(value));
   const nonBlank=value=>typeof value==="string"&&value.trim().length>0;
   const integerPositive=value=>Number.isSafeInteger(value)&&value>0;
@@ -75,10 +77,11 @@
     if(x.approvalStatus==="owner_approved"&&!nonBlank(x.decisionId)) throw new FiscalError("MISSING_DECISION_ID","Owner-approved tax requires decisionId.");
     const taxAmount=Math.round(x.baseAmount*x.rate);
     if(!integerPositive(taxAmount)) throw new FiscalError("TAX_ROUNDS_TO_ZERO","Calculated tax must be at least one minor currency unit.");
+    const approvalResolution=defaultApprovalResolver?defaultApprovalResolver.resolveDecision({decisionId:x.decisionId,scope:{parameterId:"tax_rate",policyId:x.policyId,baseAmount:x.baseAmount,rate:x.rate},asOf:x.effectiveDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
     return Object.freeze({
       baseAmount:x.baseAmount,rate:x.rate,taxAmount,policyId:x.policyId,
       approvalStatus:x.approvalStatus,decisionId:x.decisionId||null,
-      runtimeEligible:x.approvalStatus==="owner_approved"
+      approvalResolution,runtimeEligible:x.approvalStatus==="owner_approved"&&approvalResolution.eligible===true
     });
   }
 
@@ -86,6 +89,9 @@
     constructor(options={}){
       const accounts=options.accounts||defaultGovernmentAccounts();
       this.ledger=new AccountingLedger({currency:options.currency||"COIN",accounts});
+      this.approvalResolver=options.approvalResolver||defaultApprovalResolver;
+      this.evidenceRegistry=options.evidenceRegistry||null;
+      this.transactionEvidenceRegistry=options.transactionEvidenceRegistry||null;
       this.events=[];
       this.eventMap=new Map();
       this.taxAssessments=new Map();
@@ -131,10 +137,13 @@
         amount=expected;
       }
       if(!integerPositive(amount)) throw new FiscalError("INVALID_AMOUNT","Fiscal amount must be a positive integer in the ledger currency.");
+      const approvalResolution=this.approvalResolver?this.approvalResolver.resolveDecision({decisionId:x.decisionId,scope:{eventType,policyId:x.policyId,period,currency:this.ledger.currency,amount},asOf:x.date}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
+      const evidenceResolution=this.approvalResolver?this.approvalResolver.resolveEvidence({registry:this.evidenceRegistry,sourceRecordId:x.sourceRecordId,claimId:x.claimId}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
+      const transactionEvidenceResolution=this.approvalResolver?this.approvalResolver.resolveTransactionEvidence({registry:this.transactionEvidenceRegistry,eventType,eventId,sourceRecordId:x.sourceRecordId,documentIds:x.transactionDocumentIds}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
 
       const fingerprint=JSON.stringify({
         eventType,period,date,amount,policyId:x.policyId,sourceRecordId:x.sourceRecordId,
-        approvalStatus:x.approvalStatus,decisionId:x.decisionId||null,
+        approvalStatus:x.approvalStatus,decisionId:x.decisionId||null,claimId:x.claimId||null,transactionDocumentIds:x.transactionDocumentIds||[],
         relatedEventId:x.relatedEventId||null,baseAmount:x.baseAmount||null,rate:x.rate||null
       });
       const prior=this.eventMap.get(eventId);
@@ -179,9 +188,10 @@
       const record={
         eventId,eventType,period,date,amount,currency:this.ledger.currency,
         policyId:String(x.policyId),sourceRecordId:String(x.sourceRecordId),
-        approvalStatus:x.approvalStatus,decisionId:x.decisionId||null,
+        approvalStatus:x.approvalStatus,decisionId:x.decisionId||null,claimId:x.claimId||null,transactionDocumentIds:Array.isArray(x.transactionDocumentIds)?x.transactionDocumentIds.slice():[],
         relatedEventId:x.relatedEventId||null,baseAmount:x.baseAmount||null,rate:x.rate||null,
-        runtimeEligible:x.approvalStatus==="owner_approved",journalId:journal.id,
+        approvalResolution,evidenceResolution,transactionEvidenceResolution,
+        runtimeEligible:x.approvalStatus==="owner_approved"&&approvalResolution.eligible===true&&evidenceResolution.eligible===true&&transactionEvidenceResolution.eligible===true,journalId:journal.id,
         status:"posted"
       };
       this.events.push(record);
