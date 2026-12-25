@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapId": "agrotycoon-legacy-production-route-map",
+  "status": "staging_blocked",
+  "quantityContract": "unconverted_simulation_market_units",
+  "records": [
+    {
+      "legacyRouteId": "cabai-merah-to-sambal-250g",
+      "legacySourcePath": "js/commodities.js",
+      "legacySourceField": "COMMODITY_ECONOMICS.cabai_merah.processed",
+      "inputCommodityId": "cabai_merah",
+      "outputCommodityId": "sambal_cabai_250g",
+      "legacyOutputName": "Sambal kemasan 250 g",
+      "legacyDeclaredInputUnit": "kg",
+      "legacyDeclaredOutputUnit": "kemasan",
+      "inputTier": 1,
+      "outputTier": 4,
+      "processId": null,
+      "productFormId": null,
+      "actorId": null,
+      "recipeId": null,
+      "recipeRevision": null,
+      "quantityContract": "unconverted_simulation_market_units",
+      "physicalConversionEnabled": false,
+      "status": "blocked_missing_recipe_and_identity",
+      "notes": [
+        "Route ID, commodity IDs, tier and declared product name/unit transcribed from live legacy config.",
+        "Process, product-form and actor identity plus approved recipe binding are not established; remain null."
+      ]
+    },
+    {
+      "legacyRouteId": "jagung-kering-to-jagung-bakar",
+      "legacySourcePath": "js/commodities.js",
+      "legacySourceField": "COMMODITY_ECONOMICS.jagung.processed",
+      "inputCommodityId": "jagung",
+      "outputCommodityId": "jagung_bakar",
+      "legacyOutputName": "Jagung bakar",
+      "legacyDeclaredInputUnit": "kg pipilan kering",
+      "legacyDeclaredOutputUnit": "porsi",
+      "inputTier": 1,
+      "outputTier": 4,
+      "processId": null,
+      "productFormId": null,
+      "actorId": null,
+      "recipeId": null,
+      "recipeRevision": null,
+      "quantityContract": "unconverted_simulation_market_units",
+      "physicalConversionEnabled": false,
+      "status": "blocked_missing_recipe_and_identity",
+      "notes": [
+        "Route ID, commodity IDs, tier and declared product name/unit transcribed from live legacy config.",
+        "Process, product-form and actor identity plus approved recipe binding are not established; remain null."
+      ]
+    }
+  ],
+  "excludedLegacyItems": [
+    {
+      "commodityId": "kelapa",
+      "reason": "D-001 owner benchmark is immutable; legacy processed object is explicitly excluded from processCommodity().",
+      "decisionId": "D-001"
+    }
+  ],
+  "notes": [
+    "Staging-only inventory of legacy compatibility routes; not an approved BOM, recipe, or runtime mapping.",
+    "No recipe IDs, revisions, process IDs, product-form IDs, actor IDs, physical conversions, quantities, yields, prices or costs are inferred.",
+    "Resolver remains read-only and fail-closed until exact identity and owner-approved registry recipe revision are available."
+  ]
+}

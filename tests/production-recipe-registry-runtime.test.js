@@ -104,3 +104,25 @@ test('legacy route resolver requires exact route identity and keeps physical exe
  assert.deepEqual(api.resolveLegacyRoute({...route,processId:'different-process'},mapping).reasons,['legacy_recipe_identity_mismatch:processId']);
  assert.equal(JSON.stringify({inventory:{cabai_merah:12},cash:5000,ledger:[]}),before,'resolver must not mutate game inventory, cash or ledger');
 });
+
+
+test('legacy route map inventories only verified legacy identifiers and keeps every route blocked',()=>{
+ const map=JSON.parse(fs.readFileSync(path.join(root,'data/production/legacy-route-map.json'),'utf8'));
+ const result=api.validateLegacyRouteMap(map);
+ assert.equal(result.ok,true,result.errors.join('; '));
+ assert.equal(result.recordCount,2);
+ assert.deepEqual(map.records.map(x=>x.legacyRouteId).sort(),['cabai-merah-to-sambal-250g','jagung-kering-to-jagung-bakar']);
+ assert.ok(map.records.every(x=>x.recipeId===null&&x.recipeRevision===null&&x.processId===null&&x.productFormId===null&&x.actorId===null));
+ assert.ok(map.records.every(x=>x.physicalConversionEnabled===false&&x.status==='blocked_missing_recipe_and_identity'));
+ assert.equal(map.excludedLegacyItems.some(x=>x.commodityId==='kelapa'&&x.decisionId==='D-001'),true);
+});
+
+test('legacy route map rejects duplicate IDs, physical conversion, and partial recipe bindings',()=>{
+ const map=JSON.parse(fs.readFileSync(path.join(root,'data/production/legacy-route-map.json'),'utf8'));
+ const duplicate=structuredClone(map); duplicate.records.push(structuredClone(duplicate.records[0]));
+ assert.equal(api.validateLegacyRouteMap(duplicate).ok,false);
+ const physical=structuredClone(map); physical.records[0].physicalConversionEnabled=true;
+ assert.equal(api.validateLegacyRouteMap(physical).ok,false);
+ const partial=structuredClone(map); partial.records[0].recipeId='UNAPPROVED-RECIPE';
+ assert.equal(api.validateLegacyRouteMap(partial).ok,false);
+});

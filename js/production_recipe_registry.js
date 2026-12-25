@@ -145,7 +145,41 @@
     return {status:"resolved",executable:false,executionPerformed:false,reasons:[],recipeId:recipe.recipeId,revision:recipe.revision,legacyRouteId:route.routeId,inspectionOnly:true};
   }
 
-  const api=Object.freeze({validateRegistry,acceptRegistry,loadRegistry,getState,resolveLegacyRoute});
+  function validateLegacyRouteMap(routeMap) {
+    const errors=[];
+    if(!routeMap||typeof routeMap!=="object"||Array.isArray(routeMap)) return {ok:false,errors:["route map must be an object"],recordCount:0};
+    if(routeMap.schemaVersion!=="1.0.0") errors.push("unsupported legacy route map schemaVersion");
+    if(!nonEmpty(routeMap.mapId)) errors.push("mapId is required");
+    if(routeMap.status!=="staging_blocked") errors.push("route map must remain staging_blocked");
+    if(!Array.isArray(routeMap.records)) errors.push("records must be an array");
+    if(!Array.isArray(routeMap.excludedLegacyItems)) errors.push("excludedLegacyItems must be an array");
+    const seen=new Set(), records=Array.isArray(routeMap.records)?routeMap.records:[];
+    records.forEach((record,i)=>{
+      const p="records["+i+"]";
+      if(!record||typeof record!=="object"){errors.push(p+" must be an object");return;}
+      if(!nonEmpty(record.legacyRouteId)) errors.push(p+".legacyRouteId is required");
+      else if(seen.has(record.legacyRouteId)) errors.push(p+" duplicates legacyRouteId");
+      else seen.add(record.legacyRouteId);
+      for(const key of ["inputCommodityId","outputCommodityId","legacySourcePath","legacySourceField"]) if(!nonEmpty(record[key])) errors.push(p+"."+key+" is required");
+      if(!Number.isInteger(record.inputTier)||record.inputTier<1||record.inputTier>4) errors.push(p+".inputTier must be 1..4");
+      if(!Number.isInteger(record.outputTier)||record.outputTier<1||record.outputTier>4||record.outputTier<=record.inputTier) errors.push(p+".outputTier must be greater than inputTier and <= 4");
+      if(record.quantityContract!=="unconverted_simulation_market_units") errors.push(p+".quantityContract is unsupported");
+      if(record.physicalConversionEnabled!==false) errors.push(p+".physicalConversionEnabled must remain false");
+      if(record.status!=="blocked_missing_recipe_and_identity") errors.push(p+".status must remain blocked_missing_recipe_and_identity");
+      for(const key of ["processId","productFormId","actorId","recipeId"]) if(record[key]!==null && !nonEmpty(record[key])) errors.push(p+"."+key+" must be a non-empty string or null");
+      if(record.recipeRevision!==null && (!Number.isInteger(record.recipeRevision)||record.recipeRevision<1)) errors.push(p+".recipeRevision must be a positive integer or null");
+      if((record.recipeId===null)!==(record.recipeRevision===null)) errors.push(p+" recipeId and recipeRevision must be populated together or both null");
+      if(record.recipeId!==null) errors.push(p+" recipe binding cannot be promoted by this staging-only map");
+    });
+    const excluded=Array.isArray(routeMap.excludedLegacyItems)?routeMap.excludedLegacyItems:[];
+    excluded.forEach((item,i)=>{
+      if(!item||!nonEmpty(item.commodityId)||!nonEmpty(item.reason)||!nonEmpty(item.decisionId)) errors.push("excludedLegacyItems["+i+"] requires commodityId, reason and decisionId");
+      if(item&&seen.has(item.commodityId)) errors.push("excluded legacy item must not also appear as an active route");
+    });
+    return {ok:errors.length===0,errors,recordCount:records.length,excludedCount:excluded.length};
+  }
+
+  const api=Object.freeze({validateRegistry,validateLegacyRouteMap,acceptRegistry,loadRegistry,getState,resolveLegacyRoute});
   root.AgroProductionRecipeRegistry=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(root.document&&typeof root.fetch==="function"&&root.document.currentScript&&root.document.currentScript.src) {
