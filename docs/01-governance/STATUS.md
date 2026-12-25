@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 69d9c605f895ad90da0d31b37543e29a658b2931
-latest_ci_run_id: 51801393902
+latest_code_test_sha: e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba
+latest_ci_run_id: 51803376908
 latest_ci_result: in_progress_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-annual-production-output-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
 
 # Agrotycoon — status snapshot
@@ -159,11 +159,22 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Registry 52 sumber / 0 resep. Final candidate SHA `f13edaeb145b813f8693965ccc93b22f93195334`; exact-SHA run `51800959921` in progress. Earlier SHA `3eaf581b11b4f670c8dc1a6e622a8ba51fb67249` failed only because the runtime test still expected 49 sources after registry reached 52; test expectation corrected. Batch 2 SHA `a7f3cf478d059a56684fe766ae4526a06e8af73a`, run `51800747111`, lulus seluruh suite termasuk browser smoke/E2E.
 - Tidak ada HPP, harga, daily supply, farm-level yield, resep, FCR, stok atau runtime parameter yang dipromosikan.
 
+
+## 2N. Translasi harga produsen, grosir, dan koperasi
+
+- Crosswalk now exposes price evidence for 57/60 catalog IDs; remaining comparable price gaps are `serai`, `kapas`, and `madu`. `Sereh Wangi Minyak` is not mapped to culinary serai because the product form differs.
+- Added BPS 2024 aquaculture producer price references: lele Rp29.309/kg, nila Rp35.576/kg, gurami Rp50.700/kg, patin Rp27.227/kg. Monthly national rows were transcribed for lele, nila, gurami; patin annual average only.
+- Added BPS 2024 horticulture producer prices: sawi Rp857.528/100 kg, alpukat Rp1.548.425/100 kg, durian Rp333.870/10 buah, melon Rp936.665/100 kg, nanas Rp118.907/10 buah. Original unit retained.
+- Added Kramat Jati wholesale monthly series for jahe, kunyit and vanili; Ponorogo local producer prices for jahe, lengkuas, kunyit, tebu and Virginia/Javanese tobacco; Ditjen PKH cooperative raw-milk purchase prices (16 coops; reported annual average Rp7.783/litre); Ditjenbun dried green tea domestic-market price series 2020–2025; SIMPOni sheep liveweight producer price Rp50.000/kgBH for 19–23 Dec 2026; local oyster mushroom farm cases and BAZNAS strawberry farmer case.
+- All observations are added to the existing `AgroMarketReferences` bridge as historical observations. Default current quote does not consume them unless historical access is explicitly enabled. Stage/geography/product form remain separate; no conversion from Rp/10 fruit, Rp/100 kg, Rp/litre, or kgBH unless a validated denominator exists.
+- Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs and 63 records. No game price, HPP, floor/ceiling, recipe, yield, FCR, stock or runtime value is overwritten.
+- Code/test SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`; exact-SHA run `51803376908`: Node regression, Library staging, government/fiscal regressions, all standalone suites, and Playwright/Chromium installation passed; browser smoke/E2E still in progress at this update.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 53 source records; 0 recipes |
+| Research evidence registry | 64 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
