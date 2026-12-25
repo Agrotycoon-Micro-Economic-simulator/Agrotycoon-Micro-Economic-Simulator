@@ -1351,3 +1351,12 @@ The national enterprise summary reports approximately Rp3.53 trillion revenue, R
 - Existing crosswalk exposes enterprise census evidence for `sapi_potong`, `kambing`, and `domba`. Only cattle and goat have specific cost-share profiles; sheep has enterprise activity counts only.
 - Existing `AgroUnitEconomics.allocatePublishedCostStructure(totalProductionCost, profile)` can produce a transparent allocation preview against a separately sourced total. This is a derived calculation, not observed nominal HPP.
 - All claims remain research-only; no recipe, physical yield, FCR, unit conversion, game anchor, floor/ceiling, or runtime parameter is promoted. Recipe registry remains empty and staging-blocked.
+
+
+## 2026-12-25 — BPS 2025 large/small livestock establishment count translated into the existing evidence engine
+
+Official source: BPS, *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2025*, catalogue 5303007 / publication 05100.26017, released 15 July 2026. The publication reports company indicators for reference year 2025. The BPS statistical table **Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Badan Hukum/Usaha, 2025** reports 200 establishments: PT/CV/Firma 187, BUMN 3, cooperatives 2, and foundations 8. The table displays dash for individual and other legal forms; these remain null/not reported, not observed zero.
+
+The existing `AgroLivestockCostStructure` module now exposes this as `enterpriseCensus2025` and registers `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025`; the existing commodity crosswalk exposes the same source-backed object as a global enterprise-context indicator. This is intentionally not mapped to individual commodity unit economics: the table contains no species, active/inactive status, cultivation/breeding activity, per-head cost, physical output, yield, feed conversion, or price. Those fields remain null. The 2025 count is kept separate from the 2024 census and its cost profiles.
+
+All claims remain `research_only`; runtime eligibility and game-price translation are false. No recipe, HPP, yield, price floor/ceiling, game anchor, inventory quantity, or fiscal value is created.

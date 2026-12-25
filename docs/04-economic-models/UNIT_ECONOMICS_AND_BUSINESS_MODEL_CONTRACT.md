@@ -165,3 +165,8 @@ The national large/small livestock enterprise expenditure shares are feed 68.31%
 The existing `AgroUnitEconomics.allocatePublishedCostStructure` may be reused only when an independently sourced total production cost is supplied. It calculates component allocation previews; it does not establish the total cost, nominal HPP, unit cost, physical yield, or runtime eligibility. The census profile values are not automatically interchangeable with the SEP 2024 cost shares because the survey populations and cost categories differ. Preserve both series and their distinct denominators.
 
 Additional scope cautions: species activity counts overlap because a company may raise multiple species; rounded revenue/expenditure/profit totals must not be used for precise margin calculation; the reported rupiah value of annual liveweight gain is not kg; and the source's final Rp1.13 million figure has no explicit species label and remains unassigned.
+
+
+## BPS 2025 enterprise-count evidence boundary
+
+The BPS 2025 large/small livestock establishment table reports 200 incorporated establishments by legal form (PT/CV/Firma 187, BUMN 3, cooperative 2, foundation 8). This is a market-structure/context indicator only. It is not a sample of household farms, a count of active operators in the cited table, or a production denominator. Do not divide national costs, output, or revenue by this count to fabricate per-company or per-head unit economics. Missing activity/status/species fields remain null. The integrated engine exposes the count with `runtimeEligible:false` and `gamePriceTranslationAllowed:false`.

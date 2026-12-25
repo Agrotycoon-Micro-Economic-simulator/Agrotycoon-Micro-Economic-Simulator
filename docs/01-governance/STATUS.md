@@ -2,9 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: fbf459ac99811adc1fbb471d03f0a328474dea36
-latest_ci_run_id: 51777314371
-latest_ci_result: success_on_exact_sha_all_configured_steps
+latest_code_test_sha: 808fd6de0df8706f1284523f31a794b8c21aa84c
+latest_ci_run_id: null
+latest_ci_result: pending_exact_sha_workflow_run
+previous_verified_code_test_sha: fbf459ac99811adc1fbb471d03f0a328474dea36
+previous_verified_ci_run_id: 51777314371
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md
 ---
 
@@ -49,6 +51,15 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Profil kambing: upah 52,18%; konsentrat 15,32%; hijauan 10,10%; pakan lain 17,08%; BBM 1,92%; listrik/air 1,63%; obat 1,21%; lainnya 0,56%.
 - Nilai rupiah pertambahan bobot per ekor/tahun tidak diperlakukan sebagai pertambahan bobot fisik kg. Nilai Rp1,13 juta yang tidak diberi label spesies tetap unassigned.
 - Registry bertambah menjadi 42 source records; recipe tetap 0. Semua klaim tetap research_only. Allocator hanya menghasilkan preview turunan dan runtimeEligible:false.
+## 2C. Pembaruan jumlah perusahaan peternakan BPS tahun data 2025
+
+- Publikasi primer: BPS, *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2025*, rilis 15 Juli 2026; tabel resmi jumlah perusahaan menurut badan hukum/usaha.
+- Tabel mencatat 200 perusahaan: PT/CV/Firma 187, BUMN 3, koperasi 2, yayasan 8. Tanda pisah pada perorangan/lainnya dipertahankan sebagai null/tidak dilaporkan, bukan nol.
+- Dataset terpisah dari sensus 2024. Modul `AgroLivestockCostStructure.enterpriseCensus2025` dan `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025` mengekspose indikator konteks; crosswalk menyediakan ringkasan global.
+- Tabel ini tidak menyediakan status aktif, kegiatan budidaya/pembibitan, spesies, output, biaya per unit, yield atau harga. Field tersebut tetap null; tidak ada pembagian biaya/produksi dengan 200 untuk membuat unit economics.
+- Semua klaim tetap research_only; runtimeEligible:false; gamePriceTranslationAllowed:false. Tidak ada parameter harga/HPP/recipe/runtime yang dipromosikan.
+- Exact-SHA CI untuk 808fd6de0df8706f1284523f31a794b8c21aa84c belum muncul pada pemeriksaan workflow; checkpoint CI terakhir yang benar-benar terverifikasi tetap fbf459ac99811adc1fbb471d03f0a328474dea36 / run 51777314371.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |

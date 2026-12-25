@@ -755,3 +755,8 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Existing unit economics cost-share allocator is reused. No nominal HPP, recipe, yield kg, physical conversion, game anchor, game price, or runtime value was promoted.
 - Registry: 42 source records, 0 recipes. All new claims remain research_only. TODO percentages unchanged.
 - Read `docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md` before next work.
+
+
+## 2026-12-25 continuation — BPS 2025 enterprise-count boundary
+
+The latest integrated BPS 2025 enterprise-count table is a global context indicator only: 200 incorporated large/small livestock establishments (PT/CV/Firma 187, BUMN 3, cooperative 2, foundation 8). Dash categories remain null. It is separate from the 2024 enterprise census. The existing livestock evidence module and crosswalk expose this count, but status/activity/species/production/cost/yield fields are null unless separately sourced. Never derive unit costs by dividing by 200. Claims remain research_only and cannot activate runtime or game prices. Exact code/test SHA 808fd6de0df8706f1284523f31a794b8c21aa84c has no exact-SHA CI result returned yet; previous verified SHA is fbf459ac99811adc1fbb471d03f0a328474dea36.
