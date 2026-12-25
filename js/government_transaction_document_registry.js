@@ -53,6 +53,8 @@
     if(data===undefined)return;
     const p="documents["+index+"].transactionData";
     if(!data||typeof data!=="object"||Array.isArray(data)){errors.push(p+"_must_be_object");return;}
+    const allowedData=new Set(["documentNumber","counterpartyId","currency","subtotalAmount","taxAmount","totalAmount","lineItems","relatedDocumentIds","reversalOfDocumentId"]);
+    Object.keys(data).forEach(key=>{if(!allowedData.has(key))errors.push(p+"_unknown_property:"+key);});
     if(data.currency!==undefined&&!(typeof data.currency==="string"&&/^[A-Z]{3}$/.test(data.currency)))errors.push(p+"_invalid_currency");
     for(const field of ["subtotalAmount","taxAmount","totalAmount"]){
       if(data[field]!==undefined&&(!Number.isFinite(data[field])||data[field]<0))errors.push(p+"_invalid_"+field);
