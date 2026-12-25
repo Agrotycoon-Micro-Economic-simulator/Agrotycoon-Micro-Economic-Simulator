@@ -83,3 +83,21 @@ test("import chain reconciles invoice currency separately from customs assessmen
  assert.equal(result.paymentTotal,300);
  assert.equal(result.invoiceTotal,600);
 });
+
+test("verified event unit and currency must reconcile exactly to goods receipt and payment",()=>{
+ const verifiedEvent={...event,quantityUnit:"kg",quantityUnitStatus:"verified_physical_unit",cashCurrency:"IDR",cashCurrencyStatus:"verified_currency_code"};
+ const result=reconciliation.reconcileTransactionDocuments({event:verifiedEvent,registry:fixture()});
+ assert.equal(result.status,"document_chain_reconciled_activation_still_requires_owner_and_fiscal_gates");
+ assert.equal(result.paymentStatus,"partially_paid");
+ const mismatch=reconciliation.reconcileTransactionDocuments({event:{...verifiedEvent,cashAmount:301},registry:fixture()});
+ assert.ok(mismatch.errors.includes("event_cash_amount_does_not_match_payment_documents"));
+});
+test("unsupported reversal references cannot be silently included in procurement totals",()=>{
+ const r=fixture();r.documents[3].transactionData.reversalOfDocumentId="PAY-0";
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.ok(result.errors.includes("reversal_document_requires_separate_reversal_reconciliation:PAY-1"));
+});
+test("transaction data rejects unknown properties instead of silently ignoring them",()=>{
+ const r=fixture();r.documents[0].transactionData.syntheticApproval=true;
+ assert.ok(registryApi.validateRegistry(r).errors.includes("documents[0].transactionData_unknown_property:syntheticApproval"));
+});
