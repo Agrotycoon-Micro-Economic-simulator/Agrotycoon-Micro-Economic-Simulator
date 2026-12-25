@@ -277,6 +277,14 @@
       if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
         d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
     }
+    const honey=data.honeyForestOutput2024Secondary;
+    const honeyRecord=honey&&honey.records&&honey.records[commodityId];
+    if(honeyRecord&&Number.isFinite(honeyRecord.productionLitre))add({
+      sourceKey:"honeyForestOutput2024Secondary",publisher:honey.source.publisher,title:honey.source.title,
+      sourceUrl:honey.source.url,referenceYear:honey.referenceYear,sourceValue:honeyRecord.productionLitre,
+      sourceUnit:"litre/year",value:honeyRecord.productionLitre,unit:"litre/year",
+      productForm:honeyRecord.sourceCommodity,qualityStatus:honey.source.qualityStatus
+    });
     const biofarmaka=data.biofarmakaProduction2025;
     const bioRecord=biofarmaka&&biofarmaka.records&&biofarmaka.records[commodityId];
     if(bioRecord&&Number.isFinite(bioRecord.productionKg))add({
