@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df
-latest_ci_run_id: 51800579092
-latest_ci_result: pending_exact_sha_verification
+latest_code_test_sha: a7f3cf478d059a56684fe766ae4526a06e8af73a
+latest_ci_run_id: 51800747111
+latest_ci_result: in_progress_node_regression_passed_browser_e2e_pending
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-annual-production-output-translation.md
 ---
 
@@ -140,11 +140,20 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Registry 47 source records / 0 recipes. Semua preview `runtimeEligible:false`, `dailySupplyDerived:false`, `physicalFarmYieldDerived:false`. Tidak ada HPP, harga, resep, FCR, atau parameter Tier 1–4 runtime yang diaktifkan.
 - Candidate code/test SHA `5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df`; exact-SHA Actions run `51800579092` queued saat pembaruan ini. Run sebelumnya `51800433446` gagal karena source record baru memakai applicabilityScope dan claimType di luar enum schema; diperbaiki sesuai schema (`subsector_macro`, `other`) tanpa mengubah observasi.
 
+
+## 2L. Produksi buah tahunan dan rempah perkebunan
+
+- BPS national perennial-fruit production table 2025 now maps seven catalogue rows: alpukat, durian, mangga, nanas, pepaya, pisang and jeruk. Pomelo and siam/keprok oranges remain separate source-form records under the generic `jeruk` catalogue row. Source unit quintal/year is translated to kg/year using ×100.
+- Ditjenbun LAKIN 2025 Table 9 adds provisional output for lada 52.943 tonnes and vanili 1.286 tonnes. Product grade/cure basis is unspecified and source values remain provisional.
+- Together with the previous output sources, the Crosswalk now exposes annual output evidence for 52/60 catalogue IDs, 54 records. Eight IDs remain without exact annual output evidence; no zero values are invented.
+- Registry 49 sources / 0 recipes. Exact-SHA run `51800747111` on candidate `a7f3cf478d059a56684fe766ae4526a06e8af73a`: Node regression and all standalone suites passed; browser smoke/E2E still pending at this update.
+- No per-tree yield, per-cycle output, daily supply, inventory, price, HPP, FCR or runtime parameter is derived.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 47 source records; 0 recipes |
+| Research evidence registry | 49 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
