@@ -1,11 +1,11 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 8a1f3d27ff325b4068d1775bfa23f1b952f6c92e
+baseline_head: 1bb4cfd8b78ef70719d8106896209ea50035167c
 updated_at: 2026-12-25
-last_ci_verified_commit: 05611149690e97e0aff0f56882df0d074da9be6a
-last_ci_run_id: 51720063614
-last_ci_result: success_on_exact_sha_0561114; registry_v1_3_0_28_sources_0_recipes_read_only_query_and_source_corrections_verified
+last_ci_verified_commit: e2a10ad6316634d78dcbb218d6a40d12815ec55e
+last_ci_run_id: 51720500397
+last_ci_result: success_on_exact_sha_e2a10ad; registry_v1_3_0_28_sources_0_recipes_read_only_query_and_catfish_DOI_provenance_verified
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
 ---
 
@@ -17,6 +17,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evid
 - Added `docs/02-research/commodities/ACADEMIC_RESEARCH_REGISTER.md` and updated research README, registry contract, TODO and handoffs.
 - Local research includes sorghum pellet processing, fermented vegetable/fish waste broiler feed, infertile egg powder, village chicken feed efficiency, corn import policy/feed cost, livestock NTP/NTUP, catfish–maggot–pakcoy Budikdamber, BSF substrate yield, vannamei BSF meal and maggot oil for saline tilapia. International comparisons include BSFL tilapia, BSF fish meta-analysis, rice irrigation, maize nitrogen and malted sorghum broiler studies.
 - BPS 2025 livestock/fisheries producer-price publication is indexed as a source frame; numerical tables remain unextracted. SINTA's official journal profile confirms DOI 10.51852/bv40xe75 for the catfish–BSF Budikdamber paper; one ResearchGate copy has a secondary DOI typo, now resolved to the official SINTA/publisher metadata. The paper remains research-only pending full mass balance and HPP.
+- Latest targeted regression: run `51720500397` succeeded on exact data SHA `e2a10ad6316634d78dcbb218d6a40d12815ec55e` after correcting the catfish–maggot journal metadata to SINTA's canonical DOI. Earlier source correction runs remain listed below; documentation-only descendants are not covered.
 - All new claims remain `research_only` or `blocked`. Registry remains `staging_blocked`, `recipes: []`, quantity contract `unconverted_simulation_market_units`. No game prices, FCR defaults, yield parameters, BOM/HPP, CAPEX/OPEX, physical conversion, inventory, cash or journal posting was promoted.
 - Exact-SHA CI: run `51719590198` succeeded on `1da1fc365bd43db3e582e90a59211693ccbb4476`; run `51719485928` succeeded on `0c519a234d91600cf871df1fd9f733cae38b9034`; run `51719535697` succeeded on contract SHA `302899b4da07db7b2a7431a07c1a53b043b202fc`. Later documentation-only descendants are not covered by those exact-SHA runs.
 - Subsequent source corrections: BPS publication URL is now the exact official BPS page; corn policy study uses its official article URL because the journal page displays a truncated DOI; fermented-feed FCR denominators and process basis were clarified from the full paper. Runs `51719965592`, `51720016597`, and `51720063614` passed on exact SHAs `2834e12`, `95ba159`, and `0561114` respectively.
