@@ -257,3 +257,21 @@ A broader audit checked the existing canonical owner decision register and the r
 **Required source control:** source IDs and claim IDs must resolve to the canonical evidence registry, and transaction postings must additionally match actual documents/receipts/payments. A source locator or research observation alone is not proof that a purchase, stock movement, cash payment or fiscal liability occurred.
 
 **Current state:** recipe registry remains 40 source records / 0 recipes; fiscal adapter remains read-only; no price, tax, subsidy, reserve, debt, interest or inflation basket has been promoted. Do not increase AT-004/AT-005/AT-029/AT-030/AT-031/AT-035 percentages until resolver, source matching, tests and end-to-end consumers are implemented and verified.
+
+
+## 13.8 Shared owner approval and evidence resolver — implementation checkpoint 2026-12-25
+
+The first shared resolver implementation is now present in the existing system:
+
+- Canonical human-readable authority remains `docs/01-governance/DECISIONS.md`.
+- `scripts/generate-owner-decision-index.js` generates `js/owner_decision_index.generated.js` from the decision rows and any explicitly owner-authored runtime grant comments in DECISIONS.md. The generated artifact stores the source Git blob SHA; `tests/owner-approval-resolver.test.js` runs the generator in check mode to detect drift. The generated index is not a second decision authority.
+- Runtime grant syntax, if and only if explicitly authorized by the owner, is a single-line comment placed under the relevant decision: `<!-- runtime-approval: {"decisionId":"D-013","status":"approved","scope":{"parameterId":"...","unit":"..."},"effectiveFrom":"YYYY-MM-DD","effectiveTo":null} -->`. A revocation uses the same exact scope with `"status":"revoked"`; the latest matching grant in canonical document order controls. Agents must not create or infer grants. Scope key/value matching is exact; missing scope, unknown decision, inactive/superseded decision, invalid date, out-of-period grant or revoked grant fails closed.
+- `js/owner_approval_resolver.js` provides decision, source-claim and fiscal transaction-document resolution. Source IDs and claim IDs must match the same canonical source record; conflicts, research-only claims and gameplay-only references are not operational evidence. Transaction documents must resolve to verified records matching event ID and source record, with event-specific document types.
+- The existing price translator, inflation engine, fiscal ledger and recipe registry now consume the resolver for runtime eligibility. The crosswalk continues to use the existing translator; no replacement engine was introduced.
+- The current canonical register has no explicit runtime grants. Therefore D-001–D-012 remain design decisions, not blanket runtime permissions. Legacy non-empty approval strings and status flags no longer promote these four paths.
+- The fiscal transaction-document registry is not yet populated or wired from an authoritative operational document store. Fiscal event runtime eligibility therefore remains blocked even when a journal can be recorded for audit/testing. The government adapter remains read-only and `activationReady:false`.
+- Test-only approval fixtures are injected only into isolated registry tests. They do not enter the generated production decision index.
+
+Exact verification: Actions run `51747410743` passed on source/test SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`. This includes resolver, inflation, fiscal ledger/adapter, registry, standalone, browser smoke and E2E steps. Later documentation-only commits are not covered by that exact-SHA run.
+
+Remaining: populate and validate an authoritative transaction-document registry; wire canonical evidence and transaction registries into the existing fiscal integration path; validate every runtime caller and persistence path; add end-to-end tests for revoked/superseded approvals and transaction-document failures. No task percentage or runtime data was promoted.
