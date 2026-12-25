@@ -855,6 +855,48 @@ test("crosswalk delegates multi-source game calibration to the existing translat
  assert.equal(api.snapshot.translationReadyCount,0);
 });
 
+test("annual production evidence is translated across crop, plantation, livestock and aquaculture catalog rows without daily-supply or farm-yield inference",()=>{
+ const {api,realData}=loadRuntimeCrosswalk();
+ const snapshot=api.snapshot;
+ assert.ok(snapshot.annualProductionEvidenceCommodityCount>=30);
+ assert.ok(snapshot.annualProductionEvidenceRecordCount>=35);
+ const get=id=>snapshot.rows.find(row=>row.commodityId===id).annualProductionEvidence;
+ const maize=get("jagung").find(x=>x.sourceKey==="maizeProduction2025");
+ assert.equal(maize.referenceYear,2025);
+ assert.equal(maize.sourceValue,16160000);
+ assert.equal(maize.translatedValue,16160000);
+ assert.equal(maize.translatedUnit,"tonne/year at 14% moisture");
+ const shallot=get("bawang_merah").find(x=>x.sourceKey==="horticultureNationalProduction2025");
+ assert.equal(shallot.sourceValue,21861568.44);
+ assert.equal(shallot.translatedValue,2186156844);
+ assert.equal(shallot.translatedUnit,"kg/year");
+ const palm=get("kelapa_sawit").find(x=>x.sourceKey==="plantationProduction2024Partial");
+ assert.equal(palm.sourceValue,45436.2);
+ assert.equal(palm.translatedValue,45436200);
+ assert.equal(palm.translatedUnit,"tonne/year");
+ const cassava=get("ubi_kayu").find(x=>x.sourceKey==="secondaryCropProduction2024");
+ assert.equal(cassava.translatedValue,16706443);
+ const tilapia=get("nila").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
+ assert.equal(tilapia.translatedValue,1563327);
+ const catfish=get("lele").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
+ assert.equal(catfish.translatedValue,1158418);
+ const gourami=get("gurami").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
+ assert.equal(gourami.translatedValue,161402);
+ const pangasius=get("patin").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
+ assert.equal(pangasius.translatedValue,383209);
+ assert.equal(get("udang_vaname").some(x=>x.sourceKey==="aquacultureProduction2024Validated"),false,
+   "all-shrimp production cannot be assigned to vannamei without species-specific evidence");
+ for(const row of snapshot.rows){
+  for(const record of row.annualProductionEvidence){
+   assert.equal(record.runtimeEligible,false);
+   assert.equal(record.dailySupplyDerived,false);
+   assert.equal(record.physicalFarmYieldDerived,false);
+   assert.equal(record.evidenceClass,"derived_from_source");
+  }
+ }
+ assert.equal(realData.aquacultureProduction2024Validated.unmappedProducts.udang_all_species.catalogCommodityId,null);
+});
+
 test("BPS UTP production costs are normalized to the existing game land module without HPP or runtime promotion",()=>{
  const {api}=loadRuntimeCrosswalk();
  const byId=id=>api.snapshot.rows.find(row=>row.commodityId===id);
