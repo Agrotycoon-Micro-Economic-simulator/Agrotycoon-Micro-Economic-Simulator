@@ -7,7 +7,7 @@ This file is mandatory for every AI/coding agent working in this repository, inc
 1. The latest explicit owner instruction and approved decisions are authoritative. This policy does not grant an agent permission to reinterpret, shorten, supersede, or silently change them.
 2. Work only on the owner-designated active branch. Before every write, verify the branch ref and current HEAD; never write to `main`.
 3. The current active work branch is `feat/production-tier-taxonomy`, subject to live verification.
-4. Read `docs/01-governance/AGENT_HANDOFF.md` in full, then `docs/01-governance/STATUS.md`, `docs/01-governance/DECISIONS.md`, and `docs/01-governance/TODO.md`. Read the relevant domain contracts and evidence before implementation.
+4. Read `docs/01-governance/AGENT_HANDOFF.md` in full, then `docs/01-governance/STATUS.md`, `docs/01-governance/DECISIONS.md`, and `docs/01-governance/TODO.md`. **Also read `docs/01-governance/OWNER_RULES_RESEARCH_TO_GAME_TRANSLATION.md` in full in every chat/session before domain work.** Read the relevant domain contracts and evidence before implementation.
 5. TODO is the sole progress register. Do not silently change task IDs, percentages, priority, scope, or acceptance criteria. Record proposed changes separately and obtain owner approval.
 6. Do not replace existing engines with parallel engines. Inspect actual runtime call paths, APIs, persistence, tests, and save compatibility before modifying code.
 7. No merge, force-push, reset, history rewrite, branch deletion, or repository-settings change without explicit owner approval.
