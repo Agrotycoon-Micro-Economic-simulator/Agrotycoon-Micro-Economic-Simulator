@@ -1,6 +1,6 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const resolverApi=require("../js/owner_approval_resolver.js");
+const resolverApi=require("../js/owner_approval_resolver.js");\nconst transactionRegistryApi=require("../js/government_transaction_document_registry.js");
 const fs=require("node:fs");
 const path=require("node:path");
 const {execFileSync}=require("node:child_process");
@@ -56,5 +56,5 @@ test("fiscal transaction evidence requires registered, verified, event-matched s
   ]};
   const result=resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]});
   assert.equal(result.eligible,true);
-  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-2",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).eligible,false);
+  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-2",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).eligible,false);\n  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"import_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_mismatch_or_unverified");\n  const weak=JSON.parse(JSON.stringify(registry)); delete weak.documents[0].contentSha256;\n  assert.equal(resolver.resolveTransactionEvidence({registry:weak,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_registry_invalid");
 });

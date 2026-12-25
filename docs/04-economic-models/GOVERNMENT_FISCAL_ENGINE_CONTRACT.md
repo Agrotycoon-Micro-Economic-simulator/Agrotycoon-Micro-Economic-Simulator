@@ -275,3 +275,16 @@ The first shared resolver implementation is now present in the existing system:
 Exact verification: Actions run `51747410743` passed on source/test SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`. This includes resolver, inflation, fiscal ledger/adapter, registry, standalone, browser smoke and E2E steps. Later documentation-only commits are not covered by that exact-SHA run.
 
 Remaining: populate and validate an authoritative transaction-document registry; wire canonical evidence and transaction registries into the existing fiscal integration path; validate every runtime caller and persistence path; add end-to-end tests for revoked/superseded approvals and transaction-document failures. No task percentage or runtime data was promoted.
+
+
+## 13.9 Transaction-document registry foundation — 2026-12-25
+
+A dedicated evidence index has been added at `data/government/transaction-document-registry.json`, governed by `data/government/transaction-document-registry.schema.json` and checked by `js/government_transaction_document_registry.js`.
+
+- Canonical registry currently contains zero documents and remains `staging_blocked`. This is an explicit evidence-coverage result, not a missing value to fill with an estimate.
+- A verified document record must identify document type, fiscal event ID/type, canonical source record, document date, original-artifact locator, SHA-256 of the original artifact, verifier, verification timestamp and verification method.
+- The resolver rejects missing registry metadata, duplicate IDs, invalid statuses, event-type mismatch, event/source mismatch, missing required document classes, missing artifact hash/locator and unverified documents.
+- The validator does not authenticate a supplier, government agency, signature, or source system by itself. A verifier must inspect the original artifact and record the method; a hash proves file identity/integrity, not legal authenticity.
+- No supplier PO, invoice, goods receipt/BAST, payment proof, PIB, customs assessment, debt contract or treasury opening statement was fabricated or ingested. Public research and legacy gameplay transaction traces are not transaction documents.
+- The existing fiscal ledger remains auditable but non-runtime eligible when evidence is absent. The adapter remains read-only and no posting was activated.
+- Next: define a controlled evidence intake/verification workflow and connect the authoritative document store to national government transaction IDs; reconcile quantity, currency, amount, partial receipt/payment, reversals and duplicate prevention before considering activation.

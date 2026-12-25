@@ -1,7 +1,7 @@
 /* Shared fail-closed approval and evidence resolver. */
 (function(root){
   "use strict";
-  const indexDefault=root.AgroOwnerDecisionIndex||(typeof module!=="undefined"&&module.exports?require("./owner_decision_index.generated.js"):null);
+  const indexDefault=root.AgroOwnerDecisionIndex||(typeof module!=="undefined"&&module.exports?require("./owner_decision_index.generated.js"):null);\n  const transactionRegistryApi=root.AgroGovernmentTransactionDocumentRegistry||(typeof module!=="undefined"&&module.exports?require("./government_transaction_document_registry.js"):null);
   const nonBlank=value=>typeof value==="string"&&value.trim().length>0;
   const isoDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value);
   const denied=(code,details={})=>Object.freeze({eligible:false,status:"blocked",code,...details});
@@ -53,14 +53,14 @@
     };
     function resolveTransactionEvidence(request={}){
       const registry=request.registry;
-      if(!registry||!Array.isArray(registry.documents)) return denied("transaction_document_registry_unavailable");
+      if(!registry||!Array.isArray(registry.documents)) return denied("transaction_document_registry_unavailable");\n      if(!transactionRegistryApi||typeof transactionRegistryApi.validateRegistry!=="function") return denied("transaction_document_registry_validator_unavailable");\n      const registryValidation=transactionRegistryApi.validateRegistry(registry);\n      if(!registryValidation.valid) return denied("transaction_document_registry_invalid",{registryErrors:registryValidation.errors});
       const required=requiredDocuments[request.eventType];
       if(!required) return denied("transaction_document_requirements_undefined",{eventType:request.eventType||null});
       const supplied=Array.isArray(request.documentIds)?request.documentIds:[];
       if(!supplied.length||supplied.some(id=>!nonBlank(id))||new Set(supplied).size!==supplied.length) return denied("transaction_document_ids_missing_or_duplicate");
       const matched=supplied.map(id=>registry.documents.find(doc=>doc&&doc.documentId===id));
       if(matched.some(doc=>!doc)) return denied("transaction_document_not_found");
-      if(matched.some(doc=>doc.status!=="verified"||doc.eventId!==request.eventId||doc.sourceRecordId!==request.sourceRecordId)) return denied("transaction_document_mismatch_or_unverified");
+      if(matched.some(doc=>doc.status!=="verified"||doc.eventId!==request.eventId||doc.eventType!==request.eventType||doc.sourceRecordId!==request.sourceRecordId)) return denied("transaction_document_mismatch_or_unverified");
       const types=new Set(matched.map(doc=>doc.documentType));
       const missing=required.filter(type=>!types.has(type));
       if(missing.length) return denied("required_transaction_documents_missing",{missingDocumentTypes:missing});

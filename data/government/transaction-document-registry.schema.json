@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agrotycoon:government-transaction-document-registry:v1.0",
+  "title": "Agrotycoon Government Transaction Document Registry",
+  "description": "Evidence index for actual government transactions. Registry presence and schema validity do not prove authenticity; verified records require original-artifact locator, SHA-256, verifier and verification method. Empty registry remains blocked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "registryId",
+    "status",
+    "documents",
+    "notes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "registryId": {
+      "const": "government-transaction-documents"
+    },
+    "status": {
+      "enum": [
+        "staging_blocked",
+        "evidence_present"
+      ]
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentId",
+        "documentType",
+        "status",
+        "eventId",
+        "eventType",
+        "sourceRecordId"
+      ],
+      "properties": {
+        "documentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentType": {
+          "enum": [
+            "opening_balance_statement",
+            "tax_assessment",
+            "payment",
+            "refund_approval",
+            "customs_assessment",
+            "invoice",
+            "policy_award",
+            "beneficiary_claim",
+            "purchase_order",
+            "goods_receipt",
+            "commercial_invoice",
+            "customs_declaration",
+            "loan_contract",
+            "interest_schedule",
+            "debt_contract",
+            "disbursement",
+            "stocktake_report",
+            "loss_approval"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "verified",
+            "rejected"
+          ]
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "eventType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceRecordId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidenceLocator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "verifiedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verificationMethod": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "documentDate",
+              "evidenceLocator",
+              "contentSha256",
+              "verifiedBy",
+              "verifiedAt",
+              "verificationMethod"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

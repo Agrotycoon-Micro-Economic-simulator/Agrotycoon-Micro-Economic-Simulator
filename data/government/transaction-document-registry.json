@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "registryId": "government-transaction-documents",
+  "status": "staging_blocked",
+  "documents": [],
+  "notes": [
+    "No authoritative supplier, receipt, customs or payment artifacts have been ingested into this registry yet.",
+    "Do not create verified records from research prices, gameplay traces, public market quotes, or synthetic fixtures.",
+    "A verified record must reference the original artifact and preserve its SHA-256, event, source record, verifier and verification method."
+  ]
+}
