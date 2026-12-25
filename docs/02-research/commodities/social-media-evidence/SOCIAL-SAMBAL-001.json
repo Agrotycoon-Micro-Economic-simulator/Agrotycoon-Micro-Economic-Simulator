@@ -46,7 +46,7 @@
         "listed_price_idr": 40000
       }
     ],
-    "price_evidence_class": "current_platform_listing_not_transaction_ledger",
+    "price_evidence_class": "platform_listing_observed_on_access_date; underlying listing update timestamp not disclosed; not a transaction ledger",
     "game_price_eligibility": "research_only"
   },
   "business": {
@@ -169,17 +169,29 @@
     {
       "claim_id": "SOCIAL-SAMBAL-001-C07",
       "claim_type": "export_and_market_access",
-      "statement": "Kemenperin mencatat sejarah pemasaran SanRah Food melalui toko House Indonesia di Bremen pada 2016 dan MoU ekspor sambal dengan distributor Australia pada 2023; katalog ISEF 2023 dan media 2025 juga mencatat pasar ekspor dan pameran internasional.",
+      "statement": "Kemenperin's 2024 official industry profile documents SanRah Food's historical placement in House Indonesia Bremen (2016), later product development and a 2023 export MoU with an Australian distributor; the ISEF 2023 exhibitor catalogue independently lists the business and its export markets.",
       "locator": "Kemenperin GEMA 2024 lines 847–857; ISEF 2023 catalogue pp. 16; Bisnis.com 2025 report",
       "status": "corroborated_as_business_history",
       "evidence_class": "official_government_profile_plus_exhibitor_catalogue_and_business_press",
       "operational_eligibility": "research_only",
       "source_ids": [
         "KEMENPERIN-SANRAH-2024",
-        "ISEF-SANRAH-2023",
-        "BISNISCOM-SANRAH-2025"
+        "ISEF-SANRAH-2023"
       ],
       "limitations": "Historical export presence does not establish current recurring export volumes, export price, SKU-specific destination compliance or current contracts."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C08",
+      "claim_type": "historical_business_turnover",
+      "statement": "Kemenperin's 2024 profile quotes the owner saying monthly turnover reached Rp250,000,000 during the COVID-19 pandemic.",
+      "locator": "Kemenperin GEMA No. 85, Apr–Jun 2024, line 852",
+      "status": "observed_self_reported_historical_turnover_not_audited",
+      "evidence_class": "direct_owner_quote_in_official_government_profile",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "KEMENPERIN-SANRAH-2024"
+      ],
+      "limitations": "Historical peak-period gross turnover, not current sales, not profit, not sambal-only revenue, and not supported by financial statements or monthly transaction records."
     }
   ],
   "sources": [
