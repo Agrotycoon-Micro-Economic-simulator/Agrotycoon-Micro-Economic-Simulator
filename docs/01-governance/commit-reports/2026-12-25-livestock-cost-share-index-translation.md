@@ -27,4 +27,5 @@ Memperluas translasi data struktur biaya yang sudah tersimpan ke dalam `AgroUnit
 ## Verification
 - Candidate code/test SHA: `a7a6ff3400a96277a70f35ec834e49eeae3a0bc5`
 - GitHub Actions run: `51795877599`
-- Status at report creation: queued; no CI success claim is made here.
+- Initial run `51795877599` failed on an exact floating-point assertion (`100.11000000000001` versus `100.11`). The test was corrected to use a `1e-9` tolerance; no source value was rounded or changed.
+- Final exact-SHA run `51795999344` on `945d65d54e1e44def889ec3f832c4fdeb56271e8`: **success**, all 20 configured steps passed, including the livestock regression, standalone Node suites, browser smoke and E2E.
