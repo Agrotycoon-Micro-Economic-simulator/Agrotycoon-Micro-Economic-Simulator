@@ -9,8 +9,8 @@ const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/production/rec
 
 test('production recipe registry is versioned and keeps physical conversion blocked', () => {
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
-  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.3');
-  assert.equal(registry.schemaVersion, '1.3.0');
+  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.4');
+  assert.equal(registry.schemaVersion, '1.4.0');
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.3.0",
+  "schemaVersion": "1.4.0",
   "registryId": "agrotycoon-production-recipe-bom",
   "status": "staging_blocked",
   "quantityContract": "unconverted_simulation_market_units",

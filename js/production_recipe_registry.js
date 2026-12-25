@@ -8,7 +8,7 @@
   const VERIFICATION = new Set(["not_reviewed","reviewed_unverified","corroborated","owner_confirmed","rejected"]);
   const RUNTIME_GATES = new Set(["staging_blocked","blocked_missing_evidence","blocked_missing_conversion","approved_parameter","runtime_integrated"]);
   const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
-  const APPLICABILITY_SCOPES = new Set(["direct_observation","recipe_candidate","related_input","cross_species_reference","cross_region_reference","subsector_macro","national_price_frame","unverified_media_lead","unmapped"]);
+  const APPLICABILITY_SCOPES = new Set(["direct_observation","recipe_candidate","related_input","cross_species_reference","cross_region_reference","subsector_macro","individual_agricultural_holding_utp_own_harvest","national_price_frame","unverified_media_lead","unmapped"]);
 
   function validateRegistry(registry, options={}) {
     const resolver=options.approvalResolver||approvalResolver;

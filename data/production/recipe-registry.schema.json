@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1.3",
+  "$id": "urn:agrotycoon:production-recipe-bom-registry:v1.4",
   "title": "Agrotycoon Production Recipe/BOM Registry",
   "description": "Canonical evidence-gated process definition with claim-level lineage. Schema validity is not permission to execute production.",
   "type": "object",
@@ -626,7 +626,8 @@
             "subsector_macro",
             "national_price_frame",
             "unverified_media_lead",
-            "unmapped"
+            "unmapped",
+            "individual_agricultural_holding_utp_own_harvest"
           ]
         }
       }
