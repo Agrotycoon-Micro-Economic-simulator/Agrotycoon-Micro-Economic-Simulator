@@ -112,3 +112,21 @@ Official SIJAGUNG 2.0 table reports September 2026 local-corn purchases standard
 | **National total** | **586,497.51** | **7,191** |
 
 Source: https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian (accessed 25 December 2026). These are feedmill-reported purchases of local corn standardized to KA 14%, not farmgate prices, wholesale spot quotes, or finished-feed prices. Geography is grouped in the published table; do not disaggregate into provinces. Historical observations only; claims remain research-only.
+
+
+## Kebijakan HPP jagung dan SPHP pakan — 2026-12-25
+
+Satu sumber resmi Ditjen PKH dan dua instrumen kebijakan primer ditautkan dalam record `GOV-CORN-ABSORPTION-POLICY-2026`. Semua klaim tetap `research_only`.
+
+| Instrumen / indikator | Nilai yang dinyatakan | Basis mutu dan titik serah | Interpretasi yang diperbolehkan |
+|---|---:|---|---|
+| Inpres 3/2026 — HPP petani | Rp5.500/kg | Jagung pipilan kering, kadar air 18–20%, di tingkat petani | Harga pembelian pemerintah pada tingkat petani; bukan harga KA14 di gudang Bulog atau harga pabrik pakan. |
+| Kepbadan Bapanas 216/2025 — HPP gudang Bulog | Rp6.400/kg | Jagung pipilan kering, kadar air maks. 14%, aflatoksin maks. 50 ppb, di gudang Bulog | Harga untuk standar mutu dan titik serah gudang Bulog. Jangan menyebut selisih Rp900/kg sebagai margin atau biaya pengeringan tanpa data biaya, rendemen/susut, dan transaksi. |
+| Target pengadaan 2026 | Min. 1.000.000 ton | Pengadaan jagung pipilan kering dalam negeri | Target kebijakan, bukan realisasi pembelian. |
+| Alokasi SPHP jagung pakan 2026 | 391.900 ton | Alokasi program yang dilaporkan Ditjen PKH | Alokasi bukan realisasi. |
+| Realisasi SPHP sampai 27 Oktober 2026 | 216.800 ton | Dilaporkan Ditjen PKH | Realisasi kumulatif pada tanggal laporan, bukan total tahun final. |
+| Cakupan penerima | 11.646 peternak; 151 koperasi/asosiasi; 29 provinsi | Dilaporkan Ditjen PKH sampai 27 Oktober 2026 | Indikator cakupan program, bukan data penerimaan per peternak atau harga efektif. |
+
+**Sumber primer:** [Inpres Nomor 3 Tahun 2026 — JDIH Kementerian Pertanian](https://jdih.pertanian.go.id/peraturan/inpres-3-2026); [salinan Inpres di JDIH Setneg](https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+INPRES+Nomor+3+Tahun+2026.pdf&fl=P20531&l=uploads); [Keputusan Kepala Bapanas Nomor 216 Tahun 2025 — PDF resmi](https://badanpangan.go.id/storage/app/media/2025/JULI%202025/Kepbadan%20tentang%20Harga%20Pembelian%20Pemerintah%20Komoditas%20Jagung_0001.pdf); [publikasi Ditjen PKH, 28 Oktober 2026](https://ditjenpkh.pertanian.go.id/berita/pemerintah-jamin-serapan-jagung-petani/).
+
+**Batas penggunaan:** HPP adalah instrumen pembelian pemerintah, bukan otomatis harga pasar game. Jangan menyatukan kedua HPP menjadi satu titik harga, menghitung margin Rp900/kg, atau mengubahnya menjadi biaya subsidi/fiskal. Biaya pengeringan, susut kadar air, aflatoksin rejection, grading, handling, storage, freight, dan transaksi aktual masih memerlukan data tersendiri. Belum ada parameter harga, biaya, stok, volume runtime, subsidi, atau jurnal fiskal yang dipromosikan.

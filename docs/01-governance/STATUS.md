@@ -636,3 +636,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Extracted SIJAGUNG national feedmill purchase table: 586,497.51 tonnes of local corn KA 14%, national average Rp7,191/kg. Region groups: Sumatera 121,107.36 t / Rp7,064; Jawa 372,846.44 t / Rp7,229; Kalimantan 16,326.55 t / Rp7,098; Sulawesi 76,217.16 t / Rp7,183.
 - Feedmill purchase observations, not farmgate or finished-feed prices; regional grouping preserved. Claims research_only; no runtime calibration.
 - Prior run 51737867276 failed because runtime test expected 35 while registry held 36. Corrected stale expectation and added SIJAGUNG source assertion; no runtime gate weakened.
+
+
+## 2026-12-25 — kebijakan HPP jagung dan SPHP (riset saja)
+
+- Ditambahkan record resmi `GOV-CORN-ABSORPTION-POLICY-2026`; registry menjadi 37 source records / 0 recipes.
+- Inpres 3/2026: HPP Rp5.500/kg di tingkat petani pada kadar air 18–20%, target pengadaan domestik minimum 1 juta ton. Kepbadan Bapanas 216/2025: HPP Rp6.400/kg di gudang Bulog pada kadar air maksimum 14% dan aflatoksin maksimum 50 ppb.
+- Publikasi Ditjen PKH 28 Oktober 2026 melaporkan alokasi SPHP 391.900 ton dan realisasi 216.800 ton sampai 27 Oktober 2026, dengan cakupan 11.646 peternak melalui 151 koperasi/asosiasi di 29 provinsi.
+- HPP petani dan HPP gudang Bulog merupakan basis mutu/titik serah berbeda. Selisih nominal tidak dianggap margin atau biaya proses. Semua klaim `research_only`; registry tetap `staging_blocked`, recipes kosong. Tidak ada harga game, subsidi, biaya pengeringan, parameter produksi atau jurnal fiskal yang diaktifkan.
+- Dokumen hukum primer diverifikasi; integrasi ke adapter government/fiscal belum dilakukan dan memerlukan data realisasi transaksi, biaya, stok, penyaluran, serta rekonsiliasi akuntansi.

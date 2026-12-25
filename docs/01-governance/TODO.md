@@ -461,3 +461,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** SIJAGUNG September 2026 feedmill local-corn purchase table: 586,497.51 t at national average Rp7,191/kg, with grouped regional values recorded in the research register. Research-only; not farmgate or finished-feed price. Task percentages unchanged.
+
+
+- **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added `GOV-CORN-ABSORPTION-POLICY-2026` from Inpres 3/2026, Bapanas Decree 216/2025 and Ditjen PKH's 28 October 2026 report. Separately indexed farmer HPP Rp5,500/kg at moisture 18–20%, Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb, 2026 procurement target ≥1m tonnes, and SPHP allocation/realization/coverage metrics. HPPs are distinct quality/delivery-point observations; do not infer the Rp900/kg difference as processing cost or margin. All claims research-only; no runtime/game/fiscal promotion and no task percentage change.

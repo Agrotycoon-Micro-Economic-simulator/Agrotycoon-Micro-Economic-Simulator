@@ -604,3 +604,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Feedmill procurement, not farmgate or finished feed. Regional groups are not split into provinces.
 - Prior run 51737867276 failed because runtime test expected 35 after registry expanded to 36. Corrected expectation and added source-presence assertion. No runtime or gating logic changed.
 - Exact new commit CI must be checked independently.
+
+
+## Continuation checkpoint — official corn HPP / SPHP policy evidence
+
+- Verified branch base remains `2f9fb514febd750891987ed694fc20e12572ad2b` before this change.
+- Added `GOV-CORN-ABSORPTION-POLICY-2026` as source record 37. Primary instruments: Inpres 3/2026 (farmer HPP Rp5,500/kg at moisture 18–20%; 2026 procurement target ≥1m tonnes) and Bapanas Decree 216/2025 (Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb). Ditjen PKH report provides SPHP allocation 391.9k tonnes, realization 216.8k tonnes to 27 Oct 2026, and beneficiary coverage metrics.
+- Do not combine HPPs or treat the Rp900/kg difference as drying margin/cost. All five claims remain research-only; registry remains staging-blocked with 0 recipes. No game price, production parameter, subsidy posting or fiscal journal is activated.
+- Re-run exact-SHA CI after committing; update this checkpoint only with actual run/job results. Next research: extract SIJAGUNG November 2026 PDF and BPS KSA October 2026 tables, then inspect government/fiscal adapter call paths before any integration.

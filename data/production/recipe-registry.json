@@ -17,7 +17,8 @@
     "Social-media records SOCIAL-PINEAPPLE-001, SOCIAL-CABAI-001 and SOCIAL-SAMBAL-001 are loaded; claims remain research_only or blocked.",
     "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted.",
     "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending.",
-    "Added SIJAGUNG 2.0 official source lead for local corn procurement by feedmills. The landing page exposes metric definitions (KA 14% purchase volume, stock, average purchase price Rp/kg, production-coverage days, projection) and links a November 2026 absorption report; underlying report values have not yet been extracted. Keep research-only and do not infer missing numeric values."
+    "Added SIJAGUNG 2.0 official source lead for local corn procurement by feedmills. The landing page exposes metric definitions (KA 14% purchase volume, stock, average purchase price Rp/kg, production-coverage days, projection) and links a November 2026 absorption report; underlying report values have not yet been extracted. Keep research-only and do not infer missing numeric values.",
+    "2026-12-25 official corn procurement policy intake: Inpres 3/2026 farmer-level HPP Rp5,500/kg at moisture 18–20%, minimum 1 million tonnes procurement target; Bapanas Decree 216/2025 Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb; official SPHP allocation/realization figures. These are distinct policy/quality/delivery-point observations, all research_only; no conversion, market price, subsidy, fiscal posting or runtime parameter is activated."
   ],
   "sourceRecords": [
     {
@@ -1698,6 +1699,66 @@
           "locator": "Landing page news item, timestamp 2026-12-21 14:53:05 and linked PDF 'Data Serapan Jagung Lokal Oleh Pabrik Pakan Bulan November 2026 dan KSA BPS Oktober 2026'.",
           "status": "corroborated",
           "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "GOV-CORN-ABSORPTION-POLICY-2026",
+      "sourceType": "official_statistics",
+      "title": "Kebijakan pengadaan jagung domestik, HPP dan penyaluran SPHP tahun 2026",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan; Instruksi Presiden Republik Indonesia; Badan Pangan Nasional",
+      "sourceLocator": "https://ditjenpkh.pertanian.go.id/berita/pemerintah-jamin-serapan-jagung-petani/",
+      "libraryFileId": null,
+      "publishedAt": "2026-10-28",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C01",
+          "claimType": "price",
+          "statement": "Inpres Nomor 3 Tahun 2026 menetapkan HPP Rp5.500/kg untuk jagung pipilan kering di tingkat petani dengan kadar air 18–20%; pengadaan jagung domestik tahun 2026 ditargetkan paling sedikit 1.000.000 ton.",
+          "locator": "Inpres 3/2026, Diktum KEDUA angka 1 huruf a–b; salinan resmi JDIH Setneg dan metadata JDIH Kementerian Pertanian.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C02",
+          "claimType": "price",
+          "statement": "Keputusan Kepala Bapanas Nomor 216 Tahun 2025 menetapkan HPP Rp6.400/kg untuk jagung pipilan kering di gudang Perum BULOG dengan kadar air maksimal 14% dan aflatoksin maksimal 50 ppb. Ini merupakan titik mutu dan serah yang berbeda dari HPP tingkat petani Rp5.500/kg.",
+          "locator": "Kepbadan Bapanas 216/2025, Lampiran tabel HPP jagung; dokumen PDF resmi Badan Pangan Nasional.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C03",
+          "claimType": "capacity",
+          "statement": "Publikasi resmi Ditjen PKH melaporkan alokasi SPHP jagung pakan tahun 2026 sebesar 391.900 ton dan realisasi 216.800 ton sampai 27 Oktober 2026.",
+          "locator": "Berita Ditjen PKH, 28 Oktober 2026, bagian realisasi dan alokasi SPHP jagung pakan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C04",
+          "claimType": "quantity",
+          "statement": "Publikasi resmi Ditjen PKH melaporkan penyaluran SPHP yang telah menjangkau 11.646 peternak unggas melalui 151 koperasi/asosiasi di 29 provinsi sampai 27 Oktober 2026.",
+          "locator": "Berita Ditjen PKH, 28 Oktober 2026, bagian cakupan penerima SPHP.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C05",
+          "claimType": "business_model",
+          "statement": "Kebijakan menggambarkan Perum BULOG sebagai pelaksana pengadaan jagung domestik, pengolahan jagung berkadar air 18–20% menjadi standar cadangan pemerintah berkadar air maksimal 14% dan aflatoksin maksimal 50 ppb, serta pengelolaan cadangan/penyaluran SPHP. Rincian susut, biaya pengeringan, energi, penyimpanan, transportasi, dan biaya fiskal aktual belum tersedia pada sumber ini.",
+          "locator": "Inpres 3/2026 Diktum KEDUA angka 1–2; Kepbadan Bapanas 216/2025 Diktum KELIMA; publikasi Ditjen PKH 28 Oktober 2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
         }
       ]
     }
