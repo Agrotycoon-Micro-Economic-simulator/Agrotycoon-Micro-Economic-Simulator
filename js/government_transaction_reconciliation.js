@@ -93,8 +93,56 @@
     if(orderCurrencies.size>1||orderCurrencies.size&&invoiceCurrencies.size&&[...orderCurrencies][0]!==[...invoiceCurrencies][0])errors.push("purchase_order_invoice_currency_mismatch");
     if(paymentCurrencies.size>1)errors.push("multiple_payment_currencies_require_separate_reconciliation");
     if(invoiceCurrencies.size&&paymentCurrencies.size&&([...invoiceCurrencies][0]!==[...paymentCurrencies][0]))errors.push("payment_invoice_currency_mismatch");
+    // Compare supplier identity and effective unit prices across PO and billing.
+    // Missing identity/price evidence is surfaced as a warning, never inferred.
+    const purchaseOrders=byType("purchase_order");
+    invoicesMoney.forEach(invoice=>{
+      const linkedOrderIds=(invoice.transactionData.relatedDocumentIds||[]).filter(id=>purchaseOrderIds.has(id));
+      const linkedOrders=linkedOrderIds.map(id=>documentById.get(id)).filter(Boolean);
+      if(!linkedOrders.length)return;
+      linkedOrders.forEach(order=>{
+        const orderParty=order.transactionData.counterpartyId;
+        const invoiceParty=invoice.transactionData.counterpartyId;
+        if(nonBlank(orderParty)&&nonBlank(invoiceParty)&&orderParty!==invoiceParty)errors.push("purchase_order_invoice_counterparty_mismatch:"+order.documentId+":"+invoice.documentId);
+        else if(!nonBlank(orderParty)||!nonBlank(invoiceParty))warnings.push("counterparty_identity_unverified:"+order.documentId+":"+invoice.documentId);
+      });
+      const priceMap=docsFor=>{
+        const map=new Map();
+        docsFor.forEach(doc=>(doc.transactionData.lineItems||[]).forEach(line=>{
+          if(!line||!nonBlank(line.commodityId)||!nonBlank(line.quantityUnit)||!finiteNonNegative(line.quantity)||line.quantity<=0||!finiteNonNegative(line.unitPrice))return;
+          const key=line.commodityId+"|"+line.quantityUnit;
+          const row=map.get(key)||{quantity:0,amount:0};
+          row.quantity+=line.quantity;row.amount+=line.quantity*line.unitPrice;map.set(key,row);
+        }));
+        return map;
+      };
+      const invoicePrices=priceMap([invoice]);
+      linkedOrders.forEach(order=>{
+        const orderPrices=priceMap([order]);
+        invoicePrices.forEach((invoiceRow,key)=>{
+          const orderRow=orderPrices.get(key);
+          if(!orderRow){errors.push("invoice_line_not_found_in_purchase_order:"+invoice.documentId+":"+key);return;}
+          const orderUnitPrice=orderRow.amount/orderRow.quantity;
+          const invoiceUnitPrice=invoiceRow.amount/invoiceRow.quantity;
+          const tolerance=Math.max(0.000001,Math.abs(orderUnitPrice)*1e-9);
+          if(Math.abs(orderUnitPrice-invoiceUnitPrice)>tolerance)errors.push("purchase_order_invoice_unit_price_mismatch:"+order.documentId+":"+invoice.documentId+":"+key);
+        });
+      });
+    });
     const invoiceTotal=invoicesMoney.reduce((sum,doc)=>sum+(finiteNonNegative(doc.transactionData.totalAmount)?doc.transactionData.totalAmount:0),0);
     const paymentTotal=payments.reduce((sum,doc)=>sum+(finiteNonNegative(doc.transactionData.totalAmount)?doc.transactionData.totalAmount:0),0);
+    // A payment linked to multiple invoices needs explicit allocation amounts.
+    payments.forEach(payment=>{
+      const linked=(payment.transactionData.relatedDocumentIds||[]).filter(id=>invoiceIds.has(id));
+      if(linked.length>1)errors.push("payment_multi_invoice_allocation_requires_explicit_model:"+payment.documentId);
+    });
+    invoicesMoney.forEach(invoice=>{
+      const allocated=payments.filter(payment=>(payment.transactionData.relatedDocumentIds||[]).includes(invoice.documentId))
+        .reduce((sum,payment)=>sum+(finiteNonNegative(payment.transactionData.totalAmount)?payment.transactionData.totalAmount:0),0);
+      const invoiceAmount=invoice.transactionData.totalAmount;
+      if(finiteNonNegative(invoiceAmount)&&allocated-invoiceAmount>Math.max(0.000001,Math.abs(invoiceAmount)*1e-9))
+        errors.push("payment_allocation_exceeds_invoice:"+invoice.documentId);
+    });
     if(paymentTotal-invoiceTotal>Math.max(0.000001,Math.abs(invoiceTotal)*1e-9))errors.push("payment_total_exceeds_invoice_total");
     const eventUnitVerified=event.quantityUnitStatus==="verified_physical_unit"&&nonBlank(event.quantityUnit)&&event.quantityUnit!=="legacy_monthly_demand_index";
     const eventCurrencyVerified=event.cashCurrencyStatus==="verified_currency_code"&&nonBlank(event.cashCurrency)&&/^[A-Z]{3}$/.test(event.cashCurrency);
