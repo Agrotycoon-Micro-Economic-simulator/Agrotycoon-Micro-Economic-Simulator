@@ -6,7 +6,7 @@ updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-agent-supervisor.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-b94fde0.md
 ---
 
 # STATUS — current work snapshot
@@ -495,3 +495,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Main watchdog policy was read from commit `19f2ece2001dae52d21e70f5275cab59421eaf20`. Its Actions run `51709666257` has conclusion `action_required`; it is not a successful review. No claim of successful watchdog execution is made.
 - The active-branch supervisor is advisory-only and does not modify owner decisions, source, data, task progress, merge state, or repository settings. It requires exact-SHA test/CI evidence and explicitly tracks unverified/checklist-only items.
 - This governance change does not modify runtime, economic data, task percentages, or owner decisions. Latest code/test CI remains exact SHA `d679267badfa1a860552d92209dc438475fc2afb`, run `51712517501`; this documentation work is not CI-verified by that run.
+
+
+## Governance report index correction — 2026-12-25
+
+- Individual commit reports have been added for the active-branch supervision policy integration commits: `60dd902`, `c318147`, `f70eed2`, `40a1641`, `de71147`, and `b94fde0`.
+- Latest policy report: `docs/01-governance/commit-reports/2026-12-25-b94fde0.md`.
+- No runtime, economic data, owner decision, or task percentage changed. Exact code/test CI remains `d679267` / run `51712517501`; watchdog run `51709666257` remains `action_required`.
