@@ -1360,3 +1360,14 @@ Official source: BPS, *Statistik Perusahaan Peternakan Ternak Besar dan Ternak K
 The existing `AgroLivestockCostStructure` module now exposes this as `enterpriseCensus2025` and registers `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025`; the existing commodity crosswalk exposes the same source-backed object as a global enterprise-context indicator. This is intentionally not mapped to individual commodity unit economics: the table contains no species, active/inactive status, cultivation/breeding activity, per-head cost, physical output, yield, feed conversion, or price. Those fields remain null. The 2025 count is kept separate from the 2024 census and its cost profiles.
 
 All claims remain `research_only`; runtime eligibility and game-price translation are false. No recipe, HPP, yield, price floor/ceiling, game anchor, inventory quantity, or fiscal value is created.
+
+
+## 2023 — BPS company-level livestock operating-cost baseline (provisional)
+
+Primary publication: BPS, *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023*, Volume 14 (2024), publication number 05200.2307, catalogue 5303007. The PDF is BPS-branded and carries BPS copyright; the accessible copy used for this extraction is hosted by a secondary mirror. It describes complete enumeration of active incorporated large/small livestock enterprises; the 2023 table values are marked provisional.
+
+National expenditure, Table 3.9 (million rupiah): wages 340,798.14; fuel/lubricants 36,195.65; electricity/water 22,776.34; feed 1,685,527.29; medicines 25,892.81; other 362,626.24; reported total 2,473,816.46. The six component values add to 2,473,816.47, leaving a 0.01 million rupiah rounding discrepancy; both figures are retained. Table 3.8 splits feed into forage 528,772.38; concentrate 908,761.52; other feed 247,993.39 (million rupiah). Tables 3.6–3.7 report 5,717 workers (4,499 permanent, 1,218 non-permanent) and wage expenditure 340,798.14 million rupiah, split into permanent 262,250.04; non-permanent 33,334.38; daily workers 45,213.72.
+
+The existing livestock data module now exposes this as enterpriseCensus2023 and REAL_ECONOMIC_DATA.livestockEnterpriseCensus2023; the global commodity crosswalk snapshot exposes the same aggregate record. It is intentionally not mapped to any individual commodity because these are national enterprise aggregates, not species-specific per-head/per-kg costs. Derived percentages are ratios of the published amounts and remain research-only. No nominal HPP, recipe, physical yield, FCR, price band, game anchor or runtime value is created.
+
+Do not infer a direct 2023→2024→2025 enterprise-growth series: the 2023 table is provisional; the 2024 summary and 2025 legal-form table have distinct publication contexts and possibly different establishment/status denominators. The 2025 full tables remain pending extraction.
