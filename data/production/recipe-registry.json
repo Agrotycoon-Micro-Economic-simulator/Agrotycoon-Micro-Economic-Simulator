@@ -2870,6 +2870,130 @@
         "nanas"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "KEMENTAN-KRAMATJATI-WHOLESALE-PRICE-2024",
+      "sourceType": "official_statistics",
+      "title": "Statistik Terkini Ekonomi Pertanian — Januari 2025, Tabel 63",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+      "sourceLocator": "Table 63, printed pages 71–72; Kramat Jati central wholesale market, monthly average prices January–December 2024 and January 2025; source states Rp/kg and average of daily prices.",
+      "libraryFileId": null,
+      "publishedAt": "2025-02",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-KRAMATJATI-WHOLESALE-PRICE-2024-C01",
+          "claimType": "other",
+          "statement": "Harga grosir Pasar Induk Kramat Jati 2024 untuk jahe: Rp19.589/kg Januari, Rp22.839/kg Desember; Januari 2025 Rp23.839/kg. Tabel menyediakan rata-rata bulanan dari harga harian.",
+          "locator": "Pusdatin Kementan, Statistik Terkini Ekonomi Pertanian Januari 2025, Table 63, row Jahe.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-KRAMATJATI-WHOLESALE-PRICE-2024-C02",
+          "claimType": "other",
+          "statement": "Harga grosir Pasar Induk Kramat Jati 2024 untuk kunyit: Rp7.011/kg Januari, Rp8.268/kg Desember; Januari 2025 Rp8.484/kg.",
+          "locator": "Pusdatin Kementan, Statistik Terkini Ekonomi Pertanian Januari 2025, Table 63, row Kunyit.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-KRAMATJATI-WHOLESALE-PRICE-2024-C03",
+          "claimType": "scope_limitation",
+          "statement": "Harga vanili Pasar Induk Kramat Jati 2024 merupakan harga grosir; basis cured/green dan grade tidak dinyatakan. Tidak boleh dianggap harga petani atau dikonversi ke bentuk produk tertentu.",
+          "locator": "Pusdatin Kementan, Statistik Terkini Ekonomi Pertanian Januari 2025, Table 63, row Vanili.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jahe",
+        "kunyit",
+        "vanili"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "PONOROGO-LOCAL-PRODUCER-PRICE-2024",
+      "sourceType": "official_statistics",
+      "title": "Data Statistik Sektoral Kabupaten Ponorogo Tahun 2025 — Tabel 79 Harga Produsen Tanaman 2024",
+      "creatorPublisher": "Dinas Komunikasi, Informatika dan Statistik Kabupaten Ponorogo; data source Dinas Pertanian, Ketahanan Pangan dan Perikanan",
+      "sourceLocator": "Table 79, printed page 161; technical definition of producer price at printed page 142.",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-04",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "PONOROGO-LOCAL-PRODUCER-PRICE-2024-C01",
+          "claimType": "other",
+          "statement": "Harga produsen rata-rata Kabupaten Ponorogo 2024: jahe Rp8.000/kg, lengkuas Rp2.500/kg, kunyit Rp3.300/kg, dan tebu Rp630/kg.",
+          "locator": "Data Statistik Sektoral Kabupaten Ponorogo 2025, Table 79, printed page 161.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PONOROGO-LOCAL-PRODUCER-PRICE-2024-C02",
+          "claimType": "other",
+          "statement": "Harga produsen rata-rata Kabupaten Ponorogo 2024 untuk tembakau Virginia Rp53.000/kg dan tembakau Jawa Rp75.000/kg; dua bentuk produk disimpan terpisah.",
+          "locator": "Data Statistik Sektoral Kabupaten Ponorogo 2025, Table 79, printed page 161.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PONOROGO-LOCAL-PRODUCER-PRICE-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Harga produsen ini merupakan rata-rata tahunan lokal Kabupaten Ponorogo, bukan harga nasional; bentuk produk dan mutu yang tidak dinyatakan tetap tidak boleh ditebak.",
+          "locator": "Technical explanation, printed page 142; Table 79, printed page 161.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jahe",
+        "lengkuas",
+        "kunyit",
+        "tebu",
+        "tembakau"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "DITJENPKH-COOPERATIVE-MILK-PURCHASE-PRICE-2025",
+      "sourceType": "official_statistics",
+      "title": "Laporan Kinerja Direktorat Jenderal Peternakan dan Kesehatan Hewan Tahun 2025 — Harga Pembelian Susu dari Peternak",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+      "sourceLocator": "Lampiran 10, Tabel Ketersediaan Susu; 16 named cooperatives; annual reported average Rp7.783/litre and annual volume 4.761.912 litres.",
+      "libraryFileId": null,
+      "publishedAt": "2026-02-13",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "DITJENPKH-COOPERATIVE-MILK-PURCHASE-PRICE-2025-C01",
+          "claimType": "other",
+          "statement": "Laporan Kinerja Ditjen PKH 2025 mencatat harga pembelian susu dari peternak oleh 16 koperasi; rata-rata terlapor Rp7.783/liter dengan volume tahunan 4.761.912 liter.",
+          "locator": "Ditjen PKH LKj 2025, Appendix 10, Table Ketersediaan Susu.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DITJENPKH-COOPERATIVE-MILK-PURCHASE-PRICE-2025-C02",
+          "claimType": "scope_limitation",
+          "statement": "Harga koperasi spesifik bervariasi, termasuk observasi Rp15.000/liter dan Rp10.000/liter; nilai outlier dipertahankan, tidak dihapus atau dirata-ratakan ulang. Ini harga pembelian susu mentah dari peternak, bukan harga retail susu pasteurisasi.",
+          "locator": "Ditjen PKH LKj 2025, Appendix 10, Table Ketersediaan Susu.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sapi_perah"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
