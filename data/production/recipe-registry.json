@@ -18,7 +18,8 @@
     "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted.",
     "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending.",
     "Added SIJAGUNG 2.0 official source lead for local corn procurement by feedmills. The landing page exposes metric definitions (KA 14% purchase volume, stock, average purchase price Rp/kg, production-coverage days, projection) and links a November 2026 absorption report; underlying report values have not yet been extracted. Keep research-only and do not infer missing numeric values.",
-    "2026-12-25 official corn procurement policy intake: Inpres 3/2026 farmer-level HPP Rp5,500/kg at moisture 18–20%, minimum 1 million tonnes procurement target; Bapanas Decree 216/2025 Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb; official SPHP allocation/realization figures. These are distinct policy/quality/delivery-point observations, all research_only; no conversion, market price, subsidy, fiscal posting or runtime parameter is activated."
+    "2026-12-25 official corn procurement policy intake: Inpres 3/2026 farmer-level HPP Rp5,500/kg at moisture 18–20%, minimum 1 million tonnes procurement target; Bapanas Decree 216/2025 Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb; official SPHP allocation/realization figures. These are distinct policy/quality/delivery-point observations, all research_only; no conversion, market price, subsidy, fiscal posting or runtime parameter is activated.",
+    "2026-12-25 policy evidence refinement: Inpres 3/2026 also defines Bapanas budget/cost-structure/compensation responsibilities, APBN/APBD funding basis and BPS monthly KSA/conversion-survey data duties. Added BPS October 2026 KSA national corn supply record: October harvested area 195.09k ha, JPK KA14 production 1.28m t, Jan-Oct 14.43m t; Nov-Dec production potential 1.92m t. Keep actual/forecast, aggregate supply/feedmill procurement, and fiscal mandate/realized payments distinct. All claims research_only or blocked."
   ],
   "sourceRecords": [
     {
@@ -1759,6 +1760,80 @@
           "locator": "Inpres 3/2026 Diktum KEDUA angka 1–2; Kepbadan Bapanas 216/2025 Diktum KELIMA; publikasi Ditjen PKH 28 Oktober 2026.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C06",
+          "claimType": "cost",
+          "statement": "Inpres 3/2026 menugaskan Badan Pangan Nasional merencanakan dan mengusulkan anggaran pengadaan/pengelolaan/penyaluran Cadangan Jagung Pemerintah serta kompensasi termasuk margin penugasan; Bapanas menetapkan struktur biaya harga pembelian jagung pemerintah setelah koordinasi dengan Kementerian Keuangan dan mengatur mekanisme kompensasi/margin berdasarkan reviu pengawasan. Instrumen ini menjelaskan mandat fiskal, bukan nominal biaya atau pembayaran aktual.",
+          "locator": "Inpres 3/2026, Diktum KELIMA angka 17 huruf a, c, g–h; PDF JDIH Setneg.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C07",
+          "claimType": "cost",
+          "statement": "Inpres 3/2026 menyatakan pendanaan berasal dari APBN, APBD dan sumber sah lainnya; pendanaan/pembiayaan yang dikeluarkan Perum BULOG pada 2026 untuk penugasan termasuk dalam satu kesatuan pelaksanaan Inpres. Tidak ada nominal anggaran, nilai kompensasi, margin, atau realisasi pembayaran dalam klaim ini.",
+          "locator": "Inpres 3/2026, Diktum KETUJUH angka 1–3; PDF JDIH Setneg.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "GOV-CORN-ABSORPTION-POLICY-2026-C08",
+          "claimType": "quantity",
+          "statement": "Inpres 3/2026 menugaskan BPS menyediakan data produksi jagung berbasis KSA/metodologi statistik terkini kepada Perum BULOG secara bulanan serta melakukan survei konversi jagung minimal dua kali setahun di tingkat provinsi.",
+          "locator": "Inpres 3/2026, Diktum KELIMA angka 18; PDF JDIH Setneg.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "BPS-KSA-CORN-OCT-2026",
+      "sourceType": "official_statistics",
+      "title": "Luas Panen Jagung Oktober 2026 Menurun, Potensi Produksi November–Desember 2026 Diperkirakan 1,92 Juta Ton",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/id/pressrelease/2026/12/01/169191/luas-panen-jagung-oktober-2026-menurun-potensi-produksi-november-desember-2026-diperkirakan-1-92-juta-ton.html",
+      "libraryFileId": null,
+      "publishedAt": "2026-12-01",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung"
+      ],
+      "applicabilityScope": "raw_material_supply",
+      "claims": [
+        {
+          "claimId": "BPS-KSA-CORN-OCT-2026-C01",
+          "claimType": "quantity",
+          "statement": "BPS melaporkan luas panen jagung pipilan Oktober 2026 sebesar 195,09 ribu hektare dan produksi jagung pipilan kering kadar air 14% sebanyak 1,28 juta ton; produksi naik 0,58% dibanding Oktober 2025.",
+          "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; hasil KSA Oktober 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-KSA-CORN-OCT-2026-C02",
+          "claimType": "quantity",
+          "statement": "Produksi jagung pipilan kering KA 14% kumulatif Januari–Oktober 2026 diperkirakan 14,43 juta ton, naik 2,53% secara tahunan; luas panen kumulatif 2,43 juta hektare, naik 1,28%.",
+          "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; hasil KSA Oktober 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-KSA-CORN-OCT-2026-C03",
+          "claimType": "quantity",
+          "statement": "Potensi luas panen jagung pipilan November–Desember 2026 diperkirakan 0,28 juta hektare dan potensi produksi JPK KA 14% 1,92 juta ton; potensi produksi Januari 2027 diperkirakan 0,71 juta ton. Angka ini merupakan proyeksi, bukan realisasi.",
+          "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; potensi panen November–Desember 2026 dan Januari 2027.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-KSA-CORN-OCT-2026-C04",
+          "claimType": "disclaimer",
+          "statement": "Angka potensi panen bersifat dinamis dan dapat berubah mengikuti hasil amatan lapangan, serangan OPT, banjir, kekeringan, serta realisasi panen. Data produksi BPS adalah agregat produksi jagung JPK KA 14%, bukan volume jagung yang otomatis dibeli pabrik pakan.",
+          "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; catatan potensi KSA dan definisi komoditas.",
+          "status": "corroborated",
+          "operationalEligibility": "blocked"
         }
       ]
     }

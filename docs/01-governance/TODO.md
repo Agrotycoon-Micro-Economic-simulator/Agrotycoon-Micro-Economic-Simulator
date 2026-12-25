@@ -464,3 +464,7 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added `GOV-CORN-ABSORPTION-POLICY-2026` from Inpres 3/2026, Bapanas Decree 216/2025 and Ditjen PKH's 28 October 2026 report. Separately indexed farmer HPP Rp5,500/kg at moisture 18–20%, Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb, 2026 procurement target ≥1m tonnes, and SPHP allocation/realization/coverage metrics. HPPs are distinct quality/delivery-point observations; do not infer the Rp900/kg difference as processing cost or margin. All claims research-only; no runtime/game/fiscal promotion and no task percentage change.
+
+
+- **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** indexed BPS KSA October 2026 national corn release: October 195.09k ha harvested and 1.28m tonnes JPK KA14; Jan–Oct production 14.43m tonnes; Nov–Dec potential 1.92m tonnes and Jan 2027 potential 0.71m tonnes. Actual, cumulative, and potential figures are separately labeled. The full BPS PDF/provincial tables remain unaudited; source record reviewed_unverified and claims research-only. Do not equate aggregate production with feedmill purchases.
+- **Government/fiscal evidence delta:** Inpres 3/2026 assigns Bapanas budget proposal, cost-structure and compensation/margin responsibilities, APBN/APBD funding basis, and BPS monthly KSA/conversion-survey data duties. These are legal mandates, not realized budget/payment figures or ledger postings. No task percentage changed.

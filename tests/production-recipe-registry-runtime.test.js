@@ -9,7 +9,7 @@ const registry=JSON.parse(fs.readFileSync(path.join(root,'data/production/recipe
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,37);
+ assert.equal(result.sourceCount,38);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -27,6 +27,11 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C01')&&c.statement.includes('Rp5.500/kg')));
  assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C02')&&c.statement.includes('Rp6.400/kg')));
  assert.ok(governmentCorn.claims.every(c=>c.operationalEligibility==='research_only'));
+ assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C06')&&c.statement.includes('kompensasi')));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026'));
+ const bpsCorn=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
+ assert.ok(bpsCorn.claims.some(c=>c.claimId.endsWith('C03')&&c.statement.includes('proyeksi')));
+ assert.ok(bpsCorn.claims.every(c=>c.operationalEligibility==='research_only'||c.operationalEligibility==='blocked'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'));
  assert.ok(registry.sourceRecords.filter(x=>['SPORA-FEED-DASHBOARD-2026','JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'].includes(x.sourceRecordId)).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only'||c.operationalEligibility==='blocked')));
  assert.ok(registry.sourceRecords.filter(x=>x.sourceRecordId.startsWith('BPS-')||x.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only')));

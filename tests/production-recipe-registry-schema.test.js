@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 37);
+  assert.equal(registry.sourceRecords.length, 38);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
@@ -35,6 +35,14 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C01')&&claim.statement.includes('Rp5.500/kg')&&claim.operationalEligibility==='research_only'));
   assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C02')&&claim.statement.includes('Rp6.400/kg')&&claim.operationalEligibility==='research_only'));
   assert.ok(policy.claims.every(claim=>claim.operationalEligibility==='research_only'));
+  assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C06')&&claim.statement.includes('kompensasi')&&claim.operationalEligibility==='research_only'));
+  assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C07')&&claim.statement.includes('APBN, APBD')&&claim.operationalEligibility==='research_only'));
+  const bpsCorn=registry.sourceRecords.find(source=>source.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
+  assert.ok(bpsCorn);
+  assert.equal(bpsCorn.verificationStatus,'reviewed_unverified');
+  assert.ok(bpsCorn.claims.some(claim=>claim.claimId.endsWith('C01')&&claim.statement.includes('1,28 juta ton')&&claim.operationalEligibility==='research_only'));
+  assert.ok(bpsCorn.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.statement.includes('proyeksi')&&claim.operationalEligibility==='research_only'));
+  assert.ok(bpsCorn.claims.every(claim=>claim.operationalEligibility==='research_only'||claim.operationalEligibility==='blocked'));
   const spora=registry.sourceRecords.find(source=>source.sourceRecordId==='SPORA-FEED-DASHBOARD-2026');
   assert.ok(spora.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.operationalEligibility==='research_only'&&claim.statement.includes('tidak menyebut satuan')));
   assert.ok(spora.claims.some(claim=>claim.operationalEligibility==='blocked'));

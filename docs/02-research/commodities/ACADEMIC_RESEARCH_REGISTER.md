@@ -130,3 +130,21 @@ Satu sumber resmi Ditjen PKH dan dua instrumen kebijakan primer ditautkan dalam 
 **Sumber primer:** [Inpres Nomor 3 Tahun 2026 — JDIH Kementerian Pertanian](https://jdih.pertanian.go.id/peraturan/inpres-3-2026); [salinan Inpres di JDIH Setneg](https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+INPRES+Nomor+3+Tahun+2026.pdf&fl=P20531&l=uploads); [Keputusan Kepala Bapanas Nomor 216 Tahun 2025 — PDF resmi](https://badanpangan.go.id/storage/app/media/2025/JULI%202025/Kepbadan%20tentang%20Harga%20Pembelian%20Pemerintah%20Komoditas%20Jagung_0001.pdf); [publikasi Ditjen PKH, 28 Oktober 2026](https://ditjenpkh.pertanian.go.id/berita/pemerintah-jamin-serapan-jagung-petani/).
 
 **Batas penggunaan:** HPP adalah instrumen pembelian pemerintah, bukan otomatis harga pasar game. Jangan menyatukan kedua HPP menjadi satu titik harga, menghitung margin Rp900/kg, atau mengubahnya menjadi biaya subsidi/fiskal. Biaya pengeringan, susut kadar air, aflatoksin rejection, grading, handling, storage, freight, dan transaksi aktual masih memerlukan data tersendiri. Belum ada parameter harga, biaya, stok, volume runtime, subsidi, atau jurnal fiskal yang dipromosikan.
+
+
+## BPS KSA jagung — hasil amatan Oktober 2026 (rilis 1 Desember 2026)
+
+Record `BPS-KSA-CORN-OCT-2026` menambahkan data pasokan jagung nasional yang perlu dipisahkan dari pembelian feedmill SIJAGUNG:
+
+| Indikator | Nilai | Basis |
+|---|---:|---|
+| Luas panen jagung pipilan Oktober 2026 | 195,09 ribu ha | Hasil KSA Oktober 2026 |
+| Produksi JPK KA 14% Oktober 2026 | 1,28 juta ton | Estimasi produksi BPS; +0,58% YoY |
+| Produksi JPK KA 14% Januari–Oktober 2026 | 14,43 juta ton | Kumulatif; +2,53% YoY |
+| Luas panen Januari–Oktober 2026 | 2,43 juta ha | Kumulatif; +1,28% YoY |
+| Potensi produksi November–Desember 2026 | 1,92 juta ton | Proyeksi, bukan realisasi |
+| Potensi produksi Januari 2027 | 0,71 juta ton | Proyeksi, bukan realisasi |
+
+Sumber utama: [BPS, Berita Resmi Statistik 1 Desember 2026](https://www.bps.go.id/id/pressrelease/2026/12/01/169191/luas-panen-jagung-oktober-2026-menurun-potensi-produksi-november-desember-2026-diperkirakan-1-92-juta-ton.html). Hasil indeks resmi BPS telah menyediakan angka abstraksi; halaman rilis/PDF lengkap belum berhasil diambil untuk audit seluruh tabel provinsi. Karena itu status record `reviewed_unverified`, seluruh klaim tetap research-only.
+
+**Batas interpretasi:** BPS KSA adalah produksi agregat jagung pipilan kering KA 14%, bukan volume pembelian pabrik pakan. Angka potensi Nov–Des dan Januari 2027 bukan realisasi dan dapat berubah karena kondisi lapangan, OPT, banjir, kekeringan, dan jadwal panen. Jangan menjumlahkan angka potensi dengan realisasi tanpa memperhatikan basis periode dan pembaruan statistik.
