@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.3.0",
   "registryId": "agrotycoon-production-recipe-bom",
   "status": "staging_blocked",
   "quantityContract": "unconverted_simulation_market_units",
@@ -12,7 +12,10 @@
     "LIB-VIDEO-001 is a gameplay/design reference only: the video explicitly labels its financial figures as illustrations, not real data. Do not promote its amounts, yields, feed savings or business assumptions to empirical or runtime values.",
     "OWNER-BIZ-001 records the owner-confirmed immutable D-001 coconut/warung benchmark as first-class evidence. Preserve its scope and all-in selling-price boundary; the harvest-wage arithmetic conflict remains blocked.",
     "Added six public recipe/video/media sources for pecel lele and sambal. These are research candidates only; recipe quantities and yields differ by source and scale. The Cookpad Rp36,000 cost is a 2021 household cook's self-reported estimate, not a current commercial shop cost. No recipe row is promoted to runtime.",
-    "ACADEMIC-OPS-001 is a single-case academic business study for Pecel Lele Berkah, Bandar Lampung. It provides shop-scale throughput and sales context, but is not an audited universal recipe, current price list, or standard HPP. Preserve the 2024 calendar-month and 2024/2025 28-day comparison bases separately; do not extrapolate to other shops or regions."
+    "ACADEMIC-OPS-001 is a single-case academic business study for Pecel Lele Berkah, Bandar Lampung. It provides shop-scale throughput and sales context, but is not an audited universal recipe, current price list, or standard HPP. Preserve the 2024 calendar-month and 2024/2025 28-day comparison bases separately; do not extrapolate to other shops or regions.",
+    "Schema v1.3.0 adds commodityIds and applicabilityScope to evidence source records and a read-only runtime query API. Research metadata is not price or executable recipe data.",
+    "Social-media records SOCIAL-PINEAPPLE-001, SOCIAL-CABAI-001 and SOCIAL-SAMBAL-001 are loaded; claims remain research_only or blocked.",
+    "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted."
   ],
   "sourceRecords": [
     {
@@ -91,7 +94,12 @@
           "status": "conflict",
           "operationalEligibility": "blocked"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele",
+        "kangkung"
+      ],
+      "applicabilityScope": "unverified_media_lead"
     },
     {
       "sourceRecordId": "OWNER-BIZ-001",
@@ -145,7 +153,11 @@
           "status": "conflict",
           "operationalEligibility": "blocked"
         }
-      ]
+      ],
+      "commodityIds": [
+        "kelapa"
+      ],
+      "applicabilityScope": "direct_observation"
     },
     {
       "sourceRecordId": "WEB-RECIPE-001",
@@ -175,7 +187,12 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "WEB-RECIPE-002",
@@ -205,7 +222,12 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "WEB-RECIPE-003",
@@ -235,7 +257,12 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "WEB-RECIPE-004",
@@ -273,7 +300,11 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "WEB-RECIPE-005",
@@ -303,7 +334,11 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "WEB-RECIPE-006",
@@ -333,7 +368,12 @@
           "status": "observed",
           "operationalEligibility": "research_only"
         }
-      ]
+      ],
+      "commodityIds": [
+        "lele",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate"
     },
     {
       "sourceRecordId": "ACADEMIC-OPS-001",
@@ -377,6 +417,879 @@
           "statement": "Penelitian menghubungkan perubahan kinerja usaha dengan perpindahan lokasi sekitar 96,09 meter dan menilai faktor lokasi, promosi, harga serta produk melalui AHP dan Voice of Customer.",
           "locator": "PDF abstrak dan halaman tercetak 5, 8; hasil AHP/VoC pada abstrak.",
           "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "direct_observation"
+    },
+    {
+      "sourceRecordId": "SOCIAL-PINEAPPLE-001",
+      "sourceType": "online_video",
+      "title": "Animasi induksi pembungaan nanas — klaim asap dan ethylene",
+      "creatorPublisher": "Media sosial; sumber primer ditelusuri dalam SOCIAL-PINEAPPLE-001.json",
+      "sourceLocator": "https://www.youtube.com/watch?v=VIDEO_ID_PINEAPPLE",
+      "libraryFileId": null,
+      "publishedAt": "2026",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "nanas"
+      ],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "SOCIAL-PINEAPPLE-001-C01",
+          "claimType": "process",
+          "statement": "Animasi menggambarkan asap untuk menyeragamkan pembungaan; animasi hanya petunjuk penemuan.",
+          "locator": "Video animasi; locator video tercatat pada SOCIAL-PINEAPPLE-001.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-PINEAPPLE-001-C02",
+          "claimType": "process",
+          "statement": "Prinsip forcing pembungaan didukung pedoman Kementan dan literatur ethylene, tetapi tidak membenarkan pembakaran asap sebagai protokol komersial modern.",
+          "locator": "Kementan 2020; USDA 2023; UNISBA 2018; Unpad 2021.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "SOCIAL-CABAI-001",
+      "sourceType": "online_video",
+      "title": "Wawancara petani cabai rawit musim hujan — Agrotek",
+      "creatorPublisher": "Agrotek; wawancara petani Temanggung",
+      "sourceLocator": "https://www.youtube.com/watch?v=qYEvCAMnrCQ",
+      "libraryFileId": null,
+      "publishedAt": "2026-12-24",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "SOCIAL-CABAI-001-C01",
+          "claimType": "process",
+          "statement": "Bedengan sekitar 50 cm sebagian sesuai pedoman GAP musim hujan; kondisi lokasi tidak identik.",
+          "locator": "Transkrip 06:05–06:38; BBPP Lembang GAP cabai.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-CABAI-001-C02",
+          "claimType": "cost",
+          "statement": "Biaya sekitar Rp10 juta untuk 1.000 m² dan 2.000 tanaman adalah pengakuan narasumber tanpa RAB/invoice lengkap.",
+          "locator": "Transkrip 13:55–15:15.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-CABAI-001-C03",
+          "claimType": "yield",
+          "statement": "Target 500 g/tanaman adalah skenario narasumber, bukan hasil panen terukur.",
+          "locator": "Transkrip 15:15–16:03.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-CABAI-001-C04",
+          "claimType": "price",
+          "statement": "Harga Rp20.000/kg tidak memiliki tanggal, pasar, grade atau bukti transaksi.",
+          "locator": "Transkrip 15:31–15:48.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "SOCIAL-CABAI-001-C05",
+          "claimType": "yield",
+          "statement": "Umur petik perdana sekitar 90 hari adalah testimoni spesifik tanpa varietas/kondisi rinci.",
+          "locator": "Transkrip 13:05–13:38.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-CABAI-001-C06",
+          "claimType": "process",
+          "statement": "Interval semprot tiga hari dan sebab penyakit yang diklaim belum terbukti sebagai kaidah umum.",
+          "locator": "Transkrip 04:32–05:19 dan 07:42–09:37.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "SOCIAL-SAMBAL-001",
+      "sourceType": "online_video",
+      "title": "SanRah Food / Sambal Hj. Lina — demonstrasi usaha sambal kemasan",
+      "creatorPublisher": "Cerita Laris Manis; wawancara pemilik; cross-check Kemenperin/Pertamina/Tangsel",
+      "sourceLocator": "https://www.youtube.com/watch?v=KU0rDA0DgqE",
+      "libraryFileId": null,
+      "publishedAt": "2023-06-19",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "cabai_merah",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "recipe_candidate",
+      "claims": [
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C01",
+          "claimType": "ingredient",
+          "statement": "Sambal kecombrang menggunakan cabai merah, cabai rawit, kecombrang, bawang dan bumbu lain; bobot bahan tidak ditampilkan.",
+          "locator": "Transkrip 00:37–01:12.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C02",
+          "claimType": "process",
+          "statement": "Bahan dihaluskan terpisah, dicampur dan dimasak/digiling dengan mesin hampir tiga jam; basis batch 10 kg tidak jelas.",
+          "locator": "Transkrip 01:12–02:55; Kemenperin GEMA 2024.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C03",
+          "claimType": "process",
+          "statement": "Pemilik menyatakan memiliki SOP/resep tertulis, tetapi dokumen tidak diperlihatkan.",
+          "locator": "Transkrip 04:15–04:47.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C04",
+          "claimType": "capacity",
+          "statement": "Kapasitas 4.000–5.000 pcs/bulan adalah pernyataan pemilik, belum diverifikasi log produksi.",
+          "locator": "Transkrip 06:06–06:24.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C05",
+          "claimType": "price",
+          "statement": "Listing Pertamina SMEXPO mencantumkan sambal 135 g Rp30.000–Rp40.000; harga etalase bukan transaksi bersih.",
+          "locator": "Pertamina SMEXPO SanRah Food, snapshot 2026-12-25.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SOCIAL-SAMBAL-001-C06",
+          "claimType": "business_model",
+          "statement": "Profil Kemenperin 2024 melaporkan 21 varian dan enam pekerja; legalitas terkini belum diverifikasi satu per satu.",
+          "locator": "Kemenperin GEMA No.85, pp.38–40.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-SORGHUM-PELLET-2025",
+      "sourceType": "academic_publication",
+      "title": "Evaluation of Physical Quality Test, Proximate Test, and Production Performance Test of Sorghum and Corn Substitute Pellets with Enzymatic Treatment",
+      "creatorPublisher": "Mahanani & Khatifah — Jurnal Agripet",
+      "sourceLocator": "https://doi.org/10.17969/agripet.v25i2.43484",
+      "libraryFileId": null,
+      "publishedAt": "2025-10",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-SORGHUM-PELLET-2025-C01",
+          "claimType": "process",
+          "statement": "200 g tepung sorgum diberi cellulase 0,25–1%, 25 ml air, inkubasi 5 hari 27–30°C, lalu dikeringkan 60°C selama 1 jam.",
+          "locator": "Agripet 25(2), 2025, pp.140–142.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-SORGHUM-PELLET-2025-C02",
+          "claimType": "other",
+          "statement": "SE2 cellulase 0,50% menghasilkan protein kasar 19,97% dan serat kasar 1,12%, dibanding kontrol 11,33% dan 3,86%.",
+          "locator": "Agripet 25(2), 2025, Table 1 p.142.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-SORGHUM-PELLET-2025-C03",
+          "claimType": "disclaimer",
+          "statement": "P4 100% sorgum enzimatik terbaik pada uji fisik pellet; artikel bukan uji FCR broiler.",
+          "locator": "Agripet 25(2), 2025, abstract/methods.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-FERMENTED-WASTE-BROILER-2025",
+      "sourceType": "academic_publication",
+      "title": "Effect of Fermented Vegetable Waste Supplemented with Fish Flour Waste on Nutritional Quality and Performance of Broiler",
+      "creatorPublisher": "Nuraliah et al. — Jurnal Agripet",
+      "sourceLocator": "https://doi.org/10.17969/agripet.v25i2.42751",
+      "libraryFileId": null,
+      "publishedAt": "2025-10",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-FERMENTED-WASTE-BROILER-2025-C01",
+          "claimType": "process",
+          "statement": "Limbah sayur difermentasi anaerob 21 hari dengan dedak sebagai starter dan molases; tepung limbah ikan 0%, 5%, 10%, 15%.",
+          "locator": "Agripet 25(2), 2025, pp.167–173.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-FERMENTED-WASTE-BROILER-2025-C02",
+          "claimType": "yield",
+          "statement": "Perlakuan 10% tepung limbah ikan menghasilkan FCR 1,34±0,005; kontrol 1,50±0,009; perlakuan 5% 1,41±0,01; 15% 1,43±0,008 pada broiler umur 8–22 hari.",
+          "locator": "Agripet 25(2), 2025, Table 2 p.171.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-FERMENTED-WASTE-BROILER-2025-C03",
+          "claimType": "disclaimer",
+          "statement": "FCR berlaku pada umur dan rancangan uji; tidak ada HPP komersial atau biaya mesin.",
+          "locator": "Agripet 25(2), 2025, methods/results.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-IEP-BROILER-2025",
+      "sourceType": "academic_publication",
+      "title": "Infertile Egg Powder Improves Nutrient Digestibility and Broiler Performance",
+      "creatorPublisher": "Suprayogi, Ratriyanto & Irawan — Buletin Peternakan UGM",
+      "sourceLocator": "https://doi.org/10.21059/buletinpeternak.v49i3.108567",
+      "libraryFileId": null,
+      "publishedAt": "2025",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-IEP-BROILER-2025-C01",
+          "claimType": "quantity",
+          "statement": "196 broiler jantan; tepung telur infertil 0%, 4%, 6%, 8%; tujuh ulangan masing-masing tujuh ekor.",
+          "locator": "Buletin Peternakan 49(3), 2025, abstract/methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-IEP-BROILER-2025-C02",
+          "claimType": "yield",
+          "statement": "Suplementasi meningkatkan kecernaan dan pertambahan bobot harian serta menurunkan FCR; abstrak tidak memberi angka FCR.",
+          "locator": "Buletin Peternakan 49(3), 2025, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-IEP-BROILER-2025-C03",
+          "claimType": "disclaimer",
+          "statement": "Biaya pengumpulan telur infertil, pengeringan dan pasokan komersial belum tersedia.",
+          "locator": "Buletin Peternakan 49(3), 2025.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-INDIGENOUS-CHICKEN-2026",
+      "sourceType": "academic_publication",
+      "title": "Growth Performance and Production Efficiency of Indigenous Chickens in Different Dietary Protein Levels",
+      "creatorPublisher": "Rizkuna et al. — Jurnal Ilmu Peternakan Terapan",
+      "sourceLocator": "https://doi.org/10.25047/jipt.v9i2.6502",
+      "libraryFileId": null,
+      "publishedAt": "2026-03-30",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-INDIGENOUS-CHICKEN-2026-C01",
+          "claimType": "quantity",
+          "statement": "168 DOC ayam kampung dipelihara 10 minggu dengan empat pola protein dan enam ulangan.",
+          "locator": "JIPT 9(2), 2026, pp.110–122.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-INDIGENOUS-CHICKEN-2026-C02",
+          "claimType": "yield",
+          "statement": "T0 FCR 3,35 dan FE 37,20%; T2/T3 FCR 4,47 dan FE 25–28%.",
+          "locator": "JIPT 9(2), 2026, abstract/results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-INDIGENOUS-CHICKEN-2026-C03",
+          "claimType": "disclaimer",
+          "statement": "Subjek ayam kampung, bukan broiler komersial; hanya pembanding lintas jenis.",
+          "locator": "JIPT 9(2), 2026, abstract/methods.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-CORN-FEED-POLICY-2026",
+      "sourceType": "academic_publication",
+      "title": "Impact of Indonesia's Corn Import Restriction Policy on Feed Production Costs and Feed Price Dynamics",
+      "creatorPublisher": "Melviana et al. — Animal Production, Universitas Jenderal Soedirman",
+      "sourceLocator": "https://doi.org/10.20884/1.jap.453",
+      "libraryFileId": null,
+      "publishedAt": "2026-07-14",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-CORN-FEED-POLICY-2026-C01",
+          "claimType": "quantity",
+          "statement": "68 observasi bulanan Januari 2020–Agustus 2025 dari GPMT/BPS dan wawancara lima pemangku kepentingan.",
+          "locator": "Animal Production 28(2), 2026, abstract/issue metadata.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-FEED-POLICY-2026-C02",
+          "claimType": "cost",
+          "statement": "Studi melaporkan kenaikan biaya pakan Rp78,28/kg broiler dan Rp69,84/kg layer; full-text extraction pending.",
+          "locator": "Animal Production 28(2), 2026, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-FEED-POLICY-2026-C03",
+          "claimType": "disclaimer",
+          "statement": "Estimasi dampak kebijakan pada periode studi, bukan harga pakan saat ini atau HPP default.",
+          "locator": "Animal Production 28(2), 2026, abstract.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-LIVESTOCK-TERMS-TRADE-2026",
+      "sourceType": "academic_publication",
+      "title": "Input–output Cost Dynamics in Farmers’ and Agribusiness Terms of Trade, Indonesia Livestock",
+      "creatorPublisher": "Apedro & Herliani — Jurnal Ilmu Peternakan Terapan",
+      "sourceLocator": "https://doi.org/10.25047/jipt.v9i2.6404",
+      "libraryFileId": null,
+      "publishedAt": "2026-03-30",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging",
+        "ayam_petelur",
+        "bebek",
+        "kambing",
+        "sapi_potong",
+        "sapi_perah",
+        "domba"
+      ],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-LIVESTOCK-TERMS-TRADE-2026-C01",
+          "claimType": "quantity",
+          "statement": "72 data bulanan BPS 2019–2024 dianalisis dengan VAR.",
+          "locator": "JIPT 9(2), 2026, pp.100–109.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LIVESTOCK-TERMS-TRADE-2026-C02",
+          "claimType": "business_model",
+          "statement": "Tidak ada kointegrasi jangka panjang NTP/NTUP peternakan; dinamika jangka pendek tetap kuat.",
+          "locator": "JIPT 9(2), 2026, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LIVESTOCK-TERMS-TRADE-2026-C03",
+          "claimType": "other",
+          "statement": "Forecast studi memperkirakan perbaikan 2–3% pada awal 2025, bukan realisasi terbaru.",
+          "locator": "JIPT 9(2), 2026, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025",
+      "sourceType": "academic_publication",
+      "title": "Efektivitas Maggot (Hermetia illucens) sebagai Pakan Lele dengan Metode Budikdamber",
+      "creatorPublisher": "Kurniawan & Agustin — Jurnal Agroekoteknologi dan Agribisnis, Polbangtan Bogor",
+      "sourceLocator": "https://doi.org/10.51852/bv40xe75",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-31",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "lele",
+        "kangkung"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C01",
+          "claimType": "process",
+          "statement": "Studi Jakarta membandingkan substrat maggot ampas nasi, limbah sayur, ampas kelapa dan campuran; pakan lele pellet, maggot dan campuran 50:50.",
+          "locator": "JAA 9(2), 2025, pp.113–124; Garuda/SINTA and ResearchGate copy.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C02",
+          "claimType": "yield",
+          "statement": "Campuran substrat terbaik; substitusi pellet 50%/100% tidak mengubah signifikan panjang/bobot lele dan tidak menurunkan hasil pakcoy.",
+          "locator": "JAA 9(2), 2025, abstract/full-text copy.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C03",
+          "claimType": "disclaimer",
+          "statement": "DOI berbeda antara SINTA/GARUDA dan salinan ResearchGate; metadata penerbit perlu dikonfirmasi.",
+          "locator": "SINTA journal profile, GARUDA record, ResearchGate copy.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-BSFL-SUBSTRATE-2024",
+      "sourceType": "academic_publication",
+      "title": "Comparative Evaluation of Hermetia illucens Larvae Reared on Different Substrates",
+      "creatorPublisher": "Khasanah et al. — Buletin Peternakan UGM",
+      "sourceLocator": "https://doi.org/10.21059/buletinpeternak.v48i3.87557",
+      "libraryFileId": null,
+      "publishedAt": "2024",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele",
+        "nila",
+        "patin",
+        "udang_vaname"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-BSFL-SUBSTRATE-2024-C01",
+          "claimType": "process",
+          "statement": "Larva BSF umur 19 hari dibesarkan pada ampas tahu, Azolla atau kotoran ayam petelur.",
+          "locator": "Buletin Peternakan 48(3), 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSFL-SUBSTRATE-2024-C02",
+          "claimType": "yield",
+          "statement": "Ampas tahu menghasilkan bobot total larva 280,75±4,99 g; Azolla menghasilkan persentase protein lebih tinggi.",
+          "locator": "Buletin Peternakan 48(3), 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSFL-SUBSTRATE-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Tidak tersedia rasio limbah-ke-maggot universal tanpa basis massa, kadar air, telur awal dan biaya.",
+          "locator": "Buletin Peternakan 48(3), 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-SHRIMP-BSFL-2024",
+      "sourceType": "academic_publication",
+      "title": "Evaluation of BSF Larva Meal and Oil as Whiteleg Shrimp Feed",
+      "creatorPublisher": "Rizal, Astuti & Fahmi — Jurnal Perikanan UGM",
+      "sourceLocator": "https://doi.org/10.22146/jfs.97636",
+      "libraryFileId": null,
+      "publishedAt": "2024-12-30",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "udang_vaname"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-SHRIMP-BSFL-2024-C01",
+          "claimType": "quantity",
+          "statement": "Tiga kolam diameter 20 m, 72.000 PL-8 per kolam, kepadatan 229 ekor/m²; diet kontrol, BSF meal dan BSF meal+oil.",
+          "locator": "Jurnal Perikanan 26(2), 2024, pp.193–201.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-SHRIMP-BSFL-2024-C02",
+          "claimType": "yield",
+          "statement": "Penggantian 34% fish meal dengan BSF meal tidak mengubah pertumbuhan vaname; omega-3/6 turun pada diet BSF.",
+          "locator": "Jurnal Perikanan 26(2), 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-SHRIMP-BSFL-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Khusus udang vaname; bukan parameter lele/nila/ayam dan tidak memuat HPP lengkap.",
+          "locator": "Jurnal Perikanan 26(2), 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-MAGGOT-OIL-TILAPIA-2023",
+      "sourceType": "academic_publication",
+      "title": "The Use of Maggot Oil in Artificial Feeds on Saline Tilapia Performance",
+      "creatorPublisher": "Depik: Jurnal Ilmu-Ilmu Perairan, Pesisir dan Perikanan",
+      "sourceLocator": "https://doi.org/10.13170/depik.12.2.29962",
+      "libraryFileId": null,
+      "publishedAt": "2023",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "nila"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-OIL-TILAPIA-2023-C01",
+          "claimType": "quantity",
+          "statement": "Uji nila salin awal 1,4–1,9 g/ekor selama 30 hari; dosis minyak maggot 1,5/2/2,5 ml per 100 g pakan.",
+          "locator": "Depik 12(2), 2023, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-OIL-TILAPIA-2023-C02",
+          "claimType": "yield",
+          "statement": "Dosis 1,5 ml minyak maggot/100 g pakan melaporkan FCR 1,13±0,05 dan survival 100%.",
+          "locator": "Depik 12(2), 2023, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-OIL-TILAPIA-2023-C03",
+          "claimType": "disclaimer",
+          "statement": "Minyak maggot bukan tepung larva atau maggot segar; dosis tidak boleh disamakan.",
+          "locator": "Depik 12(2), 2023.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-INT-BSFL-TILAPIA-2025",
+      "sourceType": "academic_publication",
+      "title": "Complete Substitution of Fish Meal with Black Soldier Fly Larvae Meal in Oreochromis niloticus",
+      "creatorPublisher": "Vodounnou et al. — Aquaculture Science and Management",
+      "sourceLocator": "https://doi.org/10.1186/s44365-024-00004-0",
+      "libraryFileId": null,
+      "publishedAt": "2025-01-13",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "nila"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-INT-BSFL-TILAPIA-2025-C01",
+          "claimType": "process",
+          "statement": "Larva BSF diproduksi 15 hari menggunakan soy bran byproduct; dikeringkan 50°C selama 6 jam.",
+          "locator": "Aquaculture Science and Management 2(1), 2025, methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-BSFL-TILAPIA-2025-C02",
+          "claimType": "quantity",
+          "statement": "Uji 15 tangki, 50 larva/tangki, lima perlakuan, 28 hari; BSFL meal 0/40/50/60% plus pakan komersial.",
+          "locator": "Aquaculture Science and Management 2(1), 2025, methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-BSFL-TILAPIA-2025-C03",
+          "claimType": "yield",
+          "statement": "FCR 2,25±0,05 (T40) sampai 1,08±0,04 (T60); ECR T60 1,62±0,09.",
+          "locator": "Aquaculture Science and Management 2(1), 2025, abstract/results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-BSFL-TILAPIA-2025-C04",
+          "claimType": "disclaimer",
+          "statement": "Uji larva nila di Benin; ECR menghitung biaya pakan dengan asumsi biaya lain konstan, bukan HPP penuh.",
+          "locator": "Aquaculture Science and Management 2(1), 2025, cost analysis.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-INT-BSFL-META-FISH-2024",
+      "sourceType": "academic_publication",
+      "title": "Meta-analysis of Black Soldier Fly Meal on Fish Immune Response and Antioxidant Capacity",
+      "creatorPublisher": "Comparative Immunology Reports",
+      "sourceLocator": "https://doi.org/10.1016/j.cirep.2024.200162",
+      "libraryFileId": null,
+      "publishedAt": "2024-12",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "lele",
+        "nila",
+        "gurami",
+        "patin",
+        "udang_vaname"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-INT-BSFL-META-FISH-2024-C01",
+          "claimType": "quantity",
+          "statement": "Meta-analisis menggabungkan 38 studi BSF meal pada respons imun dan antioksidan ikan.",
+          "locator": "Comparative Immunology Reports 7, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-BSFL-META-FISH-2024-C02",
+          "claimType": "other",
+          "statement": "Efek bergantung tahap BSF, full-fat/defatted, jenis ikan dan dosis; dosis lebih tinggi dapat menurunkan sebagian respons imun/antioksidan.",
+          "locator": "Comparative Immunology Reports 7, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-BSFL-META-FISH-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Endpoint adalah imun/antioksidan, bukan FCR/yield universal.",
+          "locator": "Comparative Immunology Reports 7, 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-INT-RICE-META-2024",
+      "sourceType": "academic_publication",
+      "title": "Global Meta-analysis of Rice Yield and Water Productivity in Lowland Rice Systems",
+      "creatorPublisher": "Irrigation and Drainage",
+      "sourceLocator": "https://doi.org/10.1002/ird.3005",
+      "libraryFileId": null,
+      "publishedAt": "2024-08-08",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "padi"
+      ],
+      "applicabilityScope": "cross_region_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-INT-RICE-META-2024-C01",
+          "claimType": "quantity",
+          "statement": "Meta-analisis menyintesis 573 observasi dari 56 artikel dari 445 publikasi yang disaring.",
+          "locator": "Irrigation and Drainage, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-RICE-META-2024-C02",
+          "claimType": "yield",
+          "statement": "Hasil dan produktivitas air berbeda menurut metode irigasi, varietas, tanah dan manajemen; sistem aerobic menghasilkan hasil terendah dalam sintesis.",
+          "locator": "Irrigation and Drainage, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-RICE-META-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Sintesis global; tanah, iklim, varietas dan musim Indonesia perlu validasi.",
+          "locator": "Irrigation and Drainage, abstract.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-INT-MAIZE-N-META-2024",
+      "sourceType": "academic_publication",
+      "title": "Meta-analysis of Nitrogen Application Patterns for Maize in China's Loess Plateau",
+      "creatorPublisher": "Field Crops Research",
+      "sourceLocator": "https://doi.org/10.1016/j.fcr.2024.109599",
+      "libraryFileId": null,
+      "publishedAt": "2024-11-01",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung"
+      ],
+      "applicabilityScope": "cross_region_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-INT-MAIZE-N-META-2024-C01",
+          "claimType": "yield",
+          "statement": "Controlled-release urea dicampur urea biasa meningkatkan hasil jagung dan efisiensi air/nitrogen pada Loess Plateau.",
+          "locator": "Field Crops Research 318, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-MAIZE-N-META-2024-C02",
+          "claimType": "quantity",
+          "statement": "Pola optimum wilayah studi 165,2 kg N/ha dengan 65% urea; bukan rekomendasi Indonesia.",
+          "locator": "Field Crops Research 318, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-MAIZE-N-META-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Hasil Tiongkok tidak dipindahkan tanpa validasi tanah, iklim, varietas dan praktik Indonesia.",
+          "locator": "Field Crops Research 318, 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-INT-SORGHUM-BROILER-2024",
+      "sourceType": "academic_publication",
+      "title": "Malted Sorghum as a Maize Substitute in Broiler Diets",
+      "creatorPublisher": "Marekoa & Madibela — Italian Journal of Animal Science",
+      "sourceLocator": "https://doi.org/10.1080/1828051X.2024.2326307",
+      "libraryFileId": null,
+      "publishedAt": "2024-03-20",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "cross_region_reference",
+      "claims": [
+        {
+          "claimId": "JOURNAL-INT-SORGHUM-BROILER-2024-C01",
+          "claimType": "quantity",
+          "statement": "150 broiler Ross 308 umur dua minggu pada 15 pen; kontrol dibanding penggantian jagung penuh dengan sorgum malt merah/putih.",
+          "locator": "Italian Journal of Animal Science, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-SORGHUM-BROILER-2024-C02",
+          "claimType": "yield",
+          "statement": "Sorgum malt putih menunjukkan pertumbuhan dapat diterima; FCR terendah tetap pada kontrol di beberapa minggu pengukuran.",
+          "locator": "Italian Journal of Animal Science, 2024, abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-INT-SORGHUM-BROILER-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Breed, proses malt dan formulasi berbeda; bukan resep pakan broiler Indonesia.",
+          "locator": "Italian Journal of Animal Science, 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "BPS-LIVESTOCK-PRODUCER-PRICE-2025",
+      "sourceType": "official_statistics",
+      "title": "Agricultural Producer Price Statistics of Animal Husbandry and Fishery Subsector 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/04/24/471c9fc5982e7c8927c362f8/agricultural-producer-price-statistics-of-animal-husbandry-and-fishery-subsector-2025.html",
+      "libraryFileId": null,
+      "publishedAt": "2026-04-24",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging",
+        "ayam_petelur",
+        "bebek",
+        "kambing",
+        "sapi_potong",
+        "sapi_perah",
+        "domba",
+        "lele",
+        "nila",
+        "gurami",
+        "udang_vaname",
+        "patin"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "BPS-LIVESTOCK-PRODUCER-PRICE-2025-C01",
+          "claimType": "price",
+          "statement": "Publikasi menyajikan harga produsen subsektor peternakan/perikanan perdesaan selama 2025 berdasarkan survei bulanan di 38 provinsi.",
+          "locator": "BPS publication page, release 2026-04-24.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-PRODUCER-PRICE-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Angka tabel per komoditas, satuan, provinsi dan bulan belum diekstrak ke crosswalk numerik.",
+          "locator": "BPS publication page; numeric tables not yet ingested.",
+          "status": "corroborated",
           "operationalEligibility": "research_only"
         }
       ]
