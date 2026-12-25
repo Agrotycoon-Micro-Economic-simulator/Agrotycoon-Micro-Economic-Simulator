@@ -779,3 +779,11 @@ Exact-SHA GitHub Actions run `51781557958` passed on code/test SHA `22ef680ceb10
 ## BPS 2024 survey methodology boundary
 
 SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, not the methodology for the 2025 reference-year publication collected in 2026. It defines complete enumeration, enterprise unit, annual longitudinal panel, nationwide/provincial coverage and feed expense on a consumed/used basis. Public microdata are unavailable. Integrated as research-only metadata; registry 44 sources / 0 recipes. Code/test SHA `9eb105818cb3ca1cb9564ca011ea27729d593a07` passed exact-SHA GitHub Actions run `51782341363`, including standalone tests, browser smoke and E2E.
+
+
+## Latest work checkpoint — BPS dairy enterprise reference year 2025
+
+- Latest code/test candidate: `0134d79eb00099e73598893f3cf6cf08e91fdb8f`; targeted regression run `51785372960` was queued/in progress when this handoff was written. Do not claim CI success until the exact SHA concludes successfully.
+- New primary source: BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Publication 05100.26016, Catalogue 5303008, Volume 26. Integrated 2025 enterprise observations to the existing livestock module and `sapi_perah` crosswalk row; registry now 45 sources / 0 recipes.
+- Preserve 34 active + 1 inactive (35 enumerated) separately from legal-form table 34; preserve published financial rounding and provincial reconciliation exceptions. All claims research_only; no runtime price/HPP/recipe/yield/FCR promotion.
+- Continue: verify exact-SHA CI, then extract the remaining 2025 large/small livestock enterprise tables via alternative official BPS access; maintain source scope separation and no invented values.

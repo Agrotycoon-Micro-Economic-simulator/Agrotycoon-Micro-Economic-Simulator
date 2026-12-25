@@ -1376,3 +1376,21 @@ Do not infer a direct 2023→2024→2025 enterprise-growth series: the 2023 tabl
 ## BPS SIRUSA methodology for the 2024 enterprise reference period
 
 The official BPS SIRUSA activity metadata ID #79168 describes the 2025 annual complete enumeration with **reference period 2024**. It identifies an annual longitudinal-panel design, nationwide coverage, enterprise collection/analysis unit, and national/provincial publication levels. The metadata lists permanent and non-permanent workers, wages, livestock mutation, actual input use, other receipts, monetary value of weight gain, livestock population, feedlot activity and breeding activity. It also defines feed expense as the value of feed purchased and actually used/given to livestock during the reference year, not merely feed purchased into inventory. This is a methodology reference for the 2024 census only; it is not the methodology metadata for the 2025 reference-period publication collected in 2026. Public microdata are listed as unavailable.
+
+
+## 2026-12-25 — BPS dairy establishment statistics 2025 extracted and crosswalked
+
+Primary source: BPS, *Statistik Perusahaan Peternakan Sapi Perah 2025* (Dairy Cattle Establishment Statistics 2025), Volume 26, publication 05100.26016, catalogue 5303008. Reference year 2025; collected in 2026. Official BPS publication page: https://www.bps.go.id/id/publication/2026/06/19/c7e8552ffaafd8f38e089841/statistik-perusahaan-peternakan-sapi-perah-2025.html. PDF copy checked: https://cdn.gnfi.net/goodstats/uploads/publications/files/2026/06/19/statistik-perusahaan-peternakan-sapi-perah-2025-mSQKrvU35d.pdf (BPS imprint/copyright and publication number visible).
+
+### National observations captured
+
+- Establishments: Table 3.1 records 34 active + 1 inactive = 35 enumerated. Summary describes 34 active; main activity 1 breeding, 27 dairy farming, 6 milk collection; 7 also perform milk collection. Legal-form table reports 25 PT/CV/Firma, 5 cooperatives and 4 foundations (34). Keep different table denominators distinct.
+- Workforce: 1,816 (1,430 permanent; 386 non-permanent).
+- Herd on 31 Dec 2025: 38,060 heads (1,174 male; 36,886 female). Female groups: 15,125 not yet producing, 19,076 lactating, 2,642 dry, 43 no longer producing.
+- Milk: 169,204,116 L. Average output 26.53 L per productive female per day; average production duration 280.65 days/year. Utilization: sold 127,162,953 L; processed internally 31,792,388 L; calves 5,402,010 L; free distribution 1,604,431 L; damaged/discarded 3,242,334 L. The five uses reconcile exactly to total output. Do not treat total production as sales.
+- Revenue (million Rp): milk production 1,413,508.02; livestock weight-gain value 349,094.45; manure 237.28; services 2,480.92; resale profit 291,214.63; other 503.43; total 2,057,038.74.
+- Costs (million Rp): wages 92,707.77; fuel/lubricants 21,679.81; electricity/water 40,493.88; feed 606,160.24; medicines 29,597.99; other 85,420.82; total 876,060.51. Published shares: feed 69.19%, wages 10.58%, other 9.75%, electricity/water 4.62%, medicines 3.38%, fuel/lubricants 2.47%.
+- Published profit/loss Rp1,180,978.22 million; revenue less cost gives Rp1,180,978.23 million. Preserve Rp0.01 million rounding difference.
+- Province-level productivity is retained for Sumatera Utara, Sumatera Barat, Jawa Barat, Jawa Tengah and Jawa Timur. Do not interpolate other provinces. Milk utilization provincial rows and provincial finance aggregates do not reconcile to national totals in the extracted source view; keep national values and regional rows separate pending page-level reconciliation.
+
+Integrated as `dairyEnterprise2025` in the existing livestock module and `REAL_ECONOMIC_DATA.livestockDairyEnterprise2025`; exposed in the global crosswalk and mapped only to `sapi_perah`. Registry source `BPS-DAIRY-ENTERPRISE-STATISTICS-2025`, 45 source records / 0 recipes. All claims research_only; no game price, HPP, recipe, yield, FCR or runtime parameter promoted.

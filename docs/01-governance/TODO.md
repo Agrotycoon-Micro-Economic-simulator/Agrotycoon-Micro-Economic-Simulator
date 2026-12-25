@@ -547,3 +547,13 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-003 / AT-006 — 2026-12-25, BPS 2024 enterprise survey methodology:** menambahkan metadata primer SIRUSA BPS ID #79168 untuk kegiatan tahun 2025 dengan periode referensi 2024. Metadata mengunci metode pencacahan lengkap, unit analisis perusahaan, cakupan nasional/provinsi, desain longitudinal panel, definisi variabel mutasi/populasi/upah/pakan/penerimaan, dan perbedaan pengeluaran pakan yang benar-benar digunakan versus pembelian stok. Metadata ini tidak boleh dipakai sebagai metode tahun referensi 2025; mikrodata publik tidak tersedia. Semua klaim research_only; registry 44 sumber / 0 resep. Tidak mengubah persentase TODO atau runtime.
+
+
+## 2026-12-25 — BPS dairy enterprise 2025 extraction and existing-engine integration
+
+- AT-003 / AT-006 research intake: extracted BPS *Statistik Perusahaan Peternakan Sapi Perah 2025* (Volume 26, publication 05100.26016, catalogue 5303008), reference year 2025 / collection 2026.
+- Integrated to existing `AgroLivestockCostStructure`, `REAL_ECONOMIC_DATA.livestockDairyEnterprise2025`, and global crosswalk; mapped the research evidence to the exact `sapi_perah` commodity row. No new engine created.
+- Captured active/inactive and legal-form counts separately (34 active + 1 inactive = 35 enumerated; legal-form count 34), 1,816 workers, 38,060 cattle, female productivity groups, 169,204,116 litres and milk-use breakdown, enterprise revenue/cost/profit, and published cost shares.
+- Milk utilization components reconcile exactly to national production. Reported profit differs from revenue less cost by Rp0.01 million; the difference remains explicit. Provincial revenue/cost and milk-use reconciliation gaps remain open; no regional values are imputed.
+- Added source `BPS-DAIRY-ENTERPRISE-STATISTICS-2025`; registry 45 source records / 0 recipes. All claims research_only; no milk price, HPP, recipe, yield, FCR, feed substitution or runtime parameter promoted.
+- No TODO progress percentages changed. Exact-SHA CI is pending on code/test SHA `0134d79eb00099e73598893f3cf6cf08e91fdb8f`, run `51785372960`.
