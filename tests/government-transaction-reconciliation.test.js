@@ -101,3 +101,31 @@ test("transaction data rejects unknown properties instead of silently ignoring t
  const r=fixture();r.documents[0].transactionData.syntheticApproval=true;
  assert.ok(registryApi.validateRegistry(r).errors.includes("documents[0].transactionData_unknown_property:syntheticApproval"));
 });
+
+
+test("PO and invoice must agree on supplier identity and effective unit price",()=>{
+ const r=fixture();
+ r.documents[0].transactionData.counterpartyId="supplier-A";
+ r.documents[2].transactionData.counterpartyId="supplier-B";
+ r.documents[2].transactionData.lineItems[0].unitPrice=120;
+ r.documents[2].transactionData.lineItems[0].lineAmount=720;
+ r.documents[2].transactionData.subtotalAmount=720;
+ r.documents[2].transactionData.totalAmount=720;
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.ok(result.errors.includes("purchase_order_invoice_counterparty_mismatch:PO-1:INV-1"));
+ assert.ok(result.errors.includes("purchase_order_invoice_unit_price_mismatch:PO-1:INV-1:corn|kg"));
+});
+
+test("payment allocations are checked per invoice rather than only against the chain total",()=>{
+ const r=fixture();
+ const po=r.documents[0],grn=r.documents[1],invoice=r.documents[2],payment=r.documents[3];
+ po.transactionData.lineItems.push({commodityId:"rice",quantity:5,quantityUnit:"kg",unitPrice:100,lineAmount:500});
+ po.transactionData.subtotalAmount=1500;po.transactionData.totalAmount=1500;
+ grn.transactionData.lineItems.push({commodityId:"rice",quantity:5,quantityUnit:"kg"});
+ const invoice2=doc("INV-2","invoice",{currency:"IDR",subtotalAmount:500,taxAmount:0,totalAmount:500,lineItems:[{commodityId:"rice",quantity:5,quantityUnit:"kg",unitPrice:100,lineAmount:500}],relatedDocumentIds:["PO-1"]});
+ const payment2=doc("PAY-2","payment",{currency:"IDR",totalAmount:0,relatedDocumentIds:["INV-2"]});
+ payment.transactionData.totalAmount=650;
+ r.documents.push(invoice2,payment2);
+ const result=reconciliation.reconcileTransactionDocuments({event:{...event,transactionDocumentIds:[...event.transactionDocumentIds,"INV-2","PAY-2"]},registry:r});
+ assert.ok(result.errors.includes("payment_allocation_exceeds_invoice:INV-1"));
+});
