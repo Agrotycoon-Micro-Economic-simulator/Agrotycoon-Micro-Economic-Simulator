@@ -77,6 +77,17 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(census2023.derivedNationalCostSharesPct.roundedComponentSumPct,100.0001);
   assert.equal(census2023.runtimeEligible,false);
   assert.equal(census2023.gamePriceTranslationAllowed,false);
+  const method2024=api.enterpriseCensus2024Methodology;
+  assert.equal(method2024.activityYear,'2025');
+  assert.equal(method2024.referencePeriod,'2024');
+  assert.equal(method2024.enumerationMethod,'complete_enumeration');
+  assert.equal(method2024.collectionType,'longitudinal_panel');
+  assert.equal(method2024.collectionUnit,'enterprise');
+  assert.equal(method2024.analysisUnit,'enterprise');
+  assert.equal(method2024.microdataPubliclyAvailable,false);
+  assert.match(method2024.referenceVariables.feed,/actually used/);
+  assert.equal(method2024.runtimeEligible,false);
+  assert.equal(method2024.gamePriceTranslationAllowed,false);
 
 });
 
@@ -90,6 +101,8 @@ test("crosswalk exposes cost structure as a separate research input, not a price
   assert.equal(cross.snapshot.livestockEnterpriseCensus2025.runtimeEligible,false);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2023.nationalExpenditureMillionRp.reportedTotal,2473816.46);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2023.runtimeEligible,false);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2024Methodology.referencePeriod,'2024');
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2024Methodology.runtimeEligible,false);
   for(const id of ["sapi_potong","kambing","domba"]){
     const row=cross.snapshot.rows.find(x=>x.commodityId===id);
     assert.ok(row.livestockEnterpriseCensusEvidence,id);
