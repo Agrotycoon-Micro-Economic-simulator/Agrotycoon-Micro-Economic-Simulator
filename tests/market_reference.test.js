@@ -54,6 +54,24 @@ test("SIJAGUNG corn procurement is bridged as a distinct historical feedmill pur
  assert.equal(context.MARKET_ENGINE.getPrice("jagung"),5992,"feedmill quote must not overwrite the endogenous game price");
 });
 
+test("BPS 2024 aquaculture producer prices are exposed for four fish without overwriting endogenous game prices",()=>{
+ const expected={lele:29309,nila:35576,gurami:50700,patin:27227};
+ for(const [id,price] of Object.entries(expected)){
+  const rows=context.AgroMarketReferences.getObservations(id,"producer");
+  const row=rows.find(x=>x.period==="2024"&&x.qualityStatus==="official_bps_annual_average");
+  assert.ok(row,id);
+  assert.equal(row.value,price);
+  assert.equal(row.unit,"Rp/kg");
+  assert.equal(row.evidenceStatus,"official_historical_observation");
+  assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer"),null);
+  assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer",{includeHistorical:true}).value,price);
+  assert.equal(context.MARKET_ENGINE.getPrice(id),context.MARKET_ENGINE.byId[id].price,
+    "historical producer price must not replace endogenous game price");
+ }
+ const lele=context.AgroMarketReferences.getObservations("lele","producer").find(x=>x.period==="2024");
+ assert.equal(lele.sourceUrl,"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html");
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);
