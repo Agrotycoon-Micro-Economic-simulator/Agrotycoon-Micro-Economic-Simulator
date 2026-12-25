@@ -41,7 +41,7 @@ test("invoice quantity above received quantity is surfaced for review rather tha
  const r=fixture();r.documents[2].transactionData.lineItems[0].quantity=8;r.documents[2].transactionData.lineItems[0].lineAmount=800;r.documents[2].transactionData.subtotalAmount=800;r.documents[2].transactionData.totalAmount=800;
  const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
  assert.equal(result.status,"blocked_document_reconciliation");
- assert.ok(result.warnings.includes("invoiced_quantity_exceeds_received_or_receipt_pending:corn|kg"));
+ assert.ok(result.errors.includes("invoiced_quantity_exceeds_received_or_receipt_pending:corn|kg"));
 });
 test("invoice-payment currency mismatch and overpayment block reconciliation",()=>{
  const r=fixture();r.documents[3].transactionData.currency="USD";r.documents[3].transactionData.totalAmount=700;
