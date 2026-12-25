@@ -1,11 +1,11 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: b3c4f4bbf300ea97c3f50998dc3a788d253f8720
+baseline_head: f27a0a96320f7d38cdc1c4dd5661c9e6bb903ac0
 updated_at: 2026-12-25
-last_ci_verified_commit: 1da1fc365bd43db3e582e90a59211693ccbb4476
-last_ci_run_id: 51719590198
-last_ci_result: success_on_exact_sha_1da1fc3; registry_v1_3_0_28_sources_0_recipes_and_read_only_commodity_evidence_query_verified
+last_ci_verified_commit: 05611149690e97e0aff0f56882df0d074da9be6a
+last_ci_run_id: 51720063614
+last_ci_result: success_on_exact_sha_0561114; registry_v1_3_0_28_sources_0_recipes_read_only_query_and_source_corrections_verified
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
 ---
 
@@ -19,6 +19,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evid
 - BPS 2025 livestock/fisheries producer-price publication is indexed as a source frame; numerical tables remain unextracted. Catfish–BSF paper DOI metadata discrepancy remains blocked pending publisher confirmation.
 - All new claims remain `research_only` or `blocked`. Registry remains `staging_blocked`, `recipes: []`, quantity contract `unconverted_simulation_market_units`. No game prices, FCR defaults, yield parameters, BOM/HPP, CAPEX/OPEX, physical conversion, inventory, cash or journal posting was promoted.
 - Exact-SHA CI: run `51719590198` succeeded on `1da1fc365bd43db3e582e90a59211693ccbb4476`; run `51719485928` succeeded on `0c519a234d91600cf871df1fd9f733cae38b9034`; run `51719535697` succeeded on contract SHA `302899b4da07db7b2a7431a07c1a53b043b202fc`. Later documentation-only descendants are not covered by those exact-SHA runs.
+- Subsequent source corrections: BPS publication URL is now the exact official BPS page; corn policy study uses its official article URL because the journal page displays a truncated DOI; fermented-feed FCR denominators and process basis were clarified from the full paper. Runs `51719965592`, `51720016597`, and `51720063614` passed on exact SHAs `2834e12`, `95ba159`, and `0561114` respectively.
 - AT-021 remains 65%; AT-001 65%, AT-005 55%, AT-006 15%, AT-008 50%, AT-039 20% unchanged. D-001/D-009 unchanged; Tier 4 taxonomy conflict remains open.
 
 # STATUS — current work snapshot
