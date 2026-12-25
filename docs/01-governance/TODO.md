@@ -325,3 +325,9 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - No CI run is associated with code SHA `08cd40b`; do not mark it CI-verified. The previous exact verified code checkpoint remains `e15333b32ed0cfe46138496121f5f0c9a5312e9c` / run `51590881074`.
 - Watchdog inspection: repository tree contains no watchdog-specific file or workflow; `.github/workflows` contains only `targeted-regression.yml`. The latest 30 visible Actions runs contain only that workflow; commit `8653385` and `42be09b` have no push workflow run; commit `08cd40b` also has no associated push run at inspection. No commit comments or linked PR review were found for `8653385`. This establishes no repository-visible watchdog recommendation or execution evidence; an external watchdog outside this repository cannot be inspected from this GitHub evidence.
 - AT-039 remains 20%; AT-005 55%, AT-006 15%, AT-021 65%; D-001 immutable; D-009 active. No recipe rows, physical conversions, prices, yields or cost assumptions promoted.
+
+
+### CI correction — 2026-12-25 — `08cd40b`
+
+- Follow-up query initially found no run immediately after ref update; GitHub Actions subsequently created push run `51711211589` for exact source/test SHA `08cd40b5b05663f73a513c385a4426ab58ead4c8`. It completed `success`; `node-regression` and all regression/browser/E2E steps passed.
+- The earlier “no run at inspection” note above is superseded by this exact-SHA result. AT-039 remains 20%; no data/runtime recipe was promoted.

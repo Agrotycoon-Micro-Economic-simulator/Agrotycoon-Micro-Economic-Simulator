@@ -3,9 +3,9 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: e15333b32ed0cfe46138496121f5f0c9a5312e9c
-last_ci_run_id: 51590881074
-last_ci_result: success_on_exact_sha_e15333b; registry_schema_v1_2_claim_lineage_plus_full_regression_browser_e2e_verified
+last_ci_verified_commit: 08cd40b5b05663f73a513c385a4426ab58ead4c8
+last_ci_run_id: 51711211589
+last_ci_result: success_on_exact_sha_08cd40b; legacy_route_resolver_plus_full_regression_browser_e2e_verified
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-08cd40b.md
 ---
 
@@ -463,3 +463,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - No GitHub Actions run is associated with `08cd40b` at inspection. Latest exact CI-verified source/test SHA remains `e15333b32ed0cfe46138496121f5f0c9a5312e9c`, run `51590881074`; this new code commit is NOT CI-verified.
 - Watchdog audit: no watchdog-specific workflow/file was found in the repository. The only workflow under `.github/workflows` is `targeted-regression.yml`; no commit comment/PR review feedback was found for the previous documentation commits. No watchdog suggestion is evidenced. An external watchdog service/agent cannot be verified through repository data.
 - Task baselines unchanged: AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active. Government/fiscal/macro work remains parallel.
+
+
+## Exact CI verification — legacy route resolver — 2026-12-25
+
+- Code/test SHA `08cd40b5b05663f73a513c385a4426ab58ead4c8` passed GitHub Actions run `51711211589` (workflow `Targeted Regression Tests`, event `push`, branch `feat/production-tier-taxonomy`). Run conclusion: `success`; job `node-regression` completed successfully. All market/NPC/inventory, Library staging, inflation, government fiscal ledger/adapter, benchmark guards, standalone Node regressions, Playwright/Chromium installation, browser smoke and E2E steps passed.
+- Exact run URL: https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/51711211589.
+- This verifies the code/test commit `08cd40b`, not later documentation-only commits. Latest branch HEAD after governance sync is tracked separately below; do not call a docs-only descendant CI-tested.
+- Resolver remains inspection-only. Registry remains 9 sources / 0 recipes; no legacy route mapping, recipe, physical conversion or game parameter was promoted. Task percentages unchanged.
