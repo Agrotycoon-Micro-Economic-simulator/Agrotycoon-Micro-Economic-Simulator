@@ -295,7 +295,7 @@ test("transaction document IDs are counted as references but never assumed verif
     stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:2,quantityUnit:"legacy_monthly_demand_index"}],
     sourceRecordId:"SRC-REF-ONLY",transactionDocumentIds:["PO-REF-ONLY"],fiscalPostingStatus:"not_posted_read_only_audit_event"
   };
-  const report=api.buildReconciliationReport({
+  const report=buildReconciliationReport({
     nationalSnapshot:{government:{treasury:94,transactionEvents:[procurement]}},
     provinceSnapshots:[{id:"lampung",reserve:{padi:2}}]
   });
