@@ -142,6 +142,28 @@ test("crosswalk exposes cost structure as a separate research input, not a price
     assert.ok(!row.translatedGameBandPreview || row.translatedGameBandPreview.runtimePriceApplied===false);
   }
   assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="ayam_petelur").livestockCostStructureEvidence,null);
+  for(const id of ["sapi_potong","sapi_perah","kambing","domba","ayam_pedaging","bebek"]){
+    const row=cross.snapshot.rows.find(x=>x.commodityId===id);
+    assert.ok(row.livestockCostCompositionPreview,id);
+    assert.equal(row.livestockCostCompositionPreview.runtimeEligible,false);
+    assert.equal(row.livestockCostCompositionPreview.currency,null);
+    assert.equal(row.livestockCostCompositionPreview.nominalCost,null);
+    assert.equal(row.livestockCostCompositionPreview.indexBasisPoints,100);
+    assert.equal(row.livestockCostCompositionPreview.normalizationApplied,false);
+  }
+  const beefEnterprisePreview=cross.snapshot.rows.find(x=>x.commodityId==="sapi_potong").livestockEnterpriseCostCompositionPreview;
+  assert.equal(beefEnterprisePreview.lines.find(x=>x.component==="feedConcentrate").allocationIndexPoints,35.69);
+  assert.equal(beefEnterprisePreview.runtimeEligible,false);
+  const goatEnterprisePreview=cross.snapshot.rows.find(x=>x.commodityId==="kambing").livestockEnterpriseCostCompositionPreview;
+  assert.equal(goatEnterprisePreview.lines.find(x=>x.component==="labor").allocationIndexPoints,52.18);
+  const dairyEnterprisePreview=cross.snapshot.rows.find(x=>x.commodityId==="sapi_perah").dairyEnterpriseCostCompositionPreview;
+  assert.equal(dairyEnterprisePreview.sourceId,"BPS-DAIRY-ENTERPRISE-STATISTICS-2025");
+  assert.equal(dairyEnterprisePreview.observedShareTotalPercent,99.99);
+  assert.equal(dairyEnterprisePreview.reportedTotalPercent,99.99);
+  assert.equal(dairyEnterprisePreview.status,"derived_cost_share_index_preview");
+  assert.equal(dairyEnterprisePreview.currency,null);
+  assert.equal(dairyEnterprisePreview.nominalCost,null);
+  assert.equal(dairyEnterprisePreview.runtimeEligible,false);
 });
 
 test("cost-share allocator derives a transparent breakdown without normalizing or granting runtime",()=>{
@@ -171,5 +193,16 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   const goatAllocation=econ.allocatePublishedCostStructure(1000000,enterpriseGoat);
   assert.equal(goatAllocation.lines.find(x=>x.component==="labor").allocatedAmount,521800);
   assert.ok(Math.abs(goatAllocation.observedShareTotalPercent-100)<1e-9);
+  const indexPreview=econ.previewPublishedCostShareIndex(api.getProfileForCommodity("kambing"));
+  assert.equal(indexPreview.status,"source_share_sum_mismatch_review_required");
+  assert.equal(indexPreview.indexBasisPoints,100);
+  assert.equal(indexPreview.observedShareTotalPercent,100.11);
+  assert.equal(indexPreview.residualIndexPoints,-0.10999999999999943);
+  assert.equal(indexPreview.currency,null);
+  assert.equal(indexPreview.nominalCost,null);
+  assert.equal(indexPreview.normalizationApplied,false);
+  assert.equal(indexPreview.runtimeEligible,false);
+  assert.equal(indexPreview.lines.find(x=>x.component==="docPurchase").allocationIndexPoints,null);
+  assert.throws(()=>econ.previewPublishedCostShareIndex(null),/source-backed cost structure profile/);
 
 });
