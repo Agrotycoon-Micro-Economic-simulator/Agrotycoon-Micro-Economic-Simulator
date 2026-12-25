@@ -21,7 +21,7 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
  const methodology2024=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-METADATA-2024');
  assert.ok(methodology2024);
- assert.ok(methodology2024.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('penggunaan pakan')));
+ assert.ok(methodology2024.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('dibeli dan benar-benar digunakan')));
  assert.ok(methodology2024.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  const census2023=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023');
  assert.ok(census2023);
