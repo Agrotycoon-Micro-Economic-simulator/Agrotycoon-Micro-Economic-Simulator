@@ -68,7 +68,7 @@
     });
     const index=round6((currentExpenditure/baseExpenditure)*100);
     const allPricesApproved=input.basket.every(item=>item.priceObservationStatus==="approved");
-    const approvalDate=input.approvalDate||(/^\\d{4}-\\d{2}$/.test(input.currentPeriod)?input.currentPeriod+"-01":null);
+    const approvalDate=input.approvalDate||(/^\d{4}-\d{2}$/.test(input.currentPeriod)?input.currentPeriod+"-01":null);
     const approvalResolution=approvalResolver?approvalResolver.resolveDecision({decisionId:input.decisionId,scope:{parameterId:"inflation_basket",basketId:input.basketId,regionId:input.regionId,indexType:input.indexType},asOf:approvalDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
     const runtimeEligible=input.basketApprovalStatus==="owner_approved"&&input.priceObservationStatus==="approved"&&allPricesApproved&&approvalResolution.eligible===true;
     return Object.freeze({
