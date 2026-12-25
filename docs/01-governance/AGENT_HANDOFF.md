@@ -458,3 +458,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - These two active rows contain legacy game parameters (`inputKg`, `outputQty`, `price`, `otherCost`, tier and route metadata) and are not claim-level evidence records in `data/production/recipe-registry.json`. Do not automatically convert them into approved BOMs. Trace provenance and request owner approval before any parameter promotion or behavior change.
 - The kelapa processed config is not an authorized substitute for D-001's es kelapa benchmark. Keep the executor exclusion unchanged.
 - A future registry adapter must keep legacy compatibility separate from approved registry recipes, preserve existing save/runtime behavior, and enforce evidence, owner approval, product form, quantity and cost gates.
+
+
+## 2026-12-25 — registry v1.2.0 exact-SHA CI checkpoint
+
+- Exact source/test SHA `e15333b32ed0cfe46138496121f5f0c9a5312e9c` passed Actions run `51590881074` (all 17 workflow steps succeeded, including claim-lineage registry tests, standalone Node regressions, Playwright/Chromium, browser smoke and E2E). Docs-only commits after this SHA are not covered by that run.
+- Registry v1.2.0 requires exact `claimIds` on each evidence object and verifies source ownership. Runtime eligibility requires owner-approved claims and corroborated/owner-confirmed source records. Physical quantity conversion remains a separate block.
+- Registry: 9 sources / 0 recipes. No runtime promotion. AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active.
+- Next: map legacy processed configuration and all `processCommodity()` side effects; design a versioned compatibility adapter with tests before any registry integration. Keep fiscal/government/macro work parallel.

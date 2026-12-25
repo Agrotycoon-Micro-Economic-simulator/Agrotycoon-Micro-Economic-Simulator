@@ -310,3 +310,6 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 
 
 - 2026-12-24 — AT-005/AT-039 legacy recipe row inventory: `js/commodities.js` contains three `processed` entries (kelapa, cabai_merah, jagung); `js/land.js::processCommodity()` excludes kelapa, leaving two legacy routes (sambal cabai kemasan 250 g and jagung bakar). Their `inputKg`/`outputQty`/`price`/`otherCost` values are legacy game config, not evidence-linked recipe registry rows. Keep the kelapa exclusion to protect D-001. Do not promote the other two values without provenance review and owner approval. No runtime or progress percentage changed.
+
+
+- 2026-12-25 — AT-005/AT-039 registry evidence hardening verified: schema/runtime upgraded to v1.2.0 with exact claim-level lineage; a claim must exist and belong to a cited source, and runtime eligibility requires owner-approved claim status plus corroborated/owner-confirmed source. Exact source/test SHA `e15333b32ed0cfe46138496121f5f0c9a5312e9c` passed Actions run `51590881074` (17/17 workflow steps, including registry tests, standalone regressions, Playwright/browser smoke and E2E). Registry remains 9 sources / 0 recipes; quantity calibration remains blocked. No task percentages or production values changed.

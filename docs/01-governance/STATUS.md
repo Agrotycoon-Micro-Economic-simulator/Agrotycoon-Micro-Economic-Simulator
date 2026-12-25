@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-24
-last_ci_verified_commit: 0f5dfc96c2bcfefba96f3b398878c26946aaffcf
-last_ci_run_id: 51589488239
-last_ci_result: success_on_exact_sha_0f5dfc9; registry_schema_and_runtime_bridge_plus_full_regression_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-8cad213.md
+last_ci_verified_commit: e15333b32ed0cfe46138496121f5f0c9a5312e9c
+last_ci_run_id: 51590881074
+last_ci_result: success_on_exact_sha_e15333b; registry_schema_v1_2_claim_lineage_plus_full_regression_browser_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-24-e15333b.md
 ---
 
 # STATUS — current work snapshot
@@ -432,3 +432,16 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - `js/commodities.js` currently defines three `processed` configuration entries: kelapa, cabai_merah and jagung. `js/land.js::processCommodity()` explicitly excludes kelapa, so the two non-coconut legacy routes are sambal cabai kemasan 250 g and jagung bakar. The kelapa `processed` object is not a route through this executor and must not override D-001.
 - The two active legacy rows encode `inputKg`, `outputQty`, `price`, `otherCost`, product form/tier and route ID. They are legacy game configuration, not claim-level evidence records in the new registry. Preserve their current behavior while tracing provenance and seeking owner approval; do not silently copy them into recipe-registry.json.
 - Next adapter must distinguish a legacy compatibility path from an evidence-approved registry recipe, and must reject unsupported units, missing process evidence, unresolved conflicts, unapproved costs and any attempt to activate physical conversions while quantity calibration remains pending.
+
+
+## Latest verified checkpoint — registry schema v1.2.0 — 2026-12-25
+
+- Exact source/test SHA `e15333b32ed0cfe46138496121f5f0c9a5312e9c` passed GitHub Actions run `51590881074`: conclusion `success`; all 17 workflow steps passed, including registry schema/runtime tests, standalone Node regressions, Playwright/Chromium installation, browser smoke and E2E. URL: https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/51590881074.
+- Registry schema v1.2.0 now requires exact `claimIds` in every evidence object and validates that each claim belongs to one of the cited source records. Runtime eligibility additionally requires owner-approved claim eligibility and a corroborated/owner-confirmed source. Quantity calibration remains an independent execution block.
+- Current registry: 9 source records / 0 recipes. Loader remains read-only/fail-closed. No production parameter or physical conversion promoted.
+- Task baselines unchanged: AT-005 55%; AT-006 15%; AT-021 65%; AT-039 20%. D-001 immutable; D-009 active. This checkpoint verifies source/test SHA `e15333b`; subsequent documentation-only commits are not covered by this run.
+
+## Production legacy boundary — active next work
+
+- `js/land.js::processCommodity()` remains a narrow legacy transaction and is not the registry adapter. Legacy processed configuration includes three records (kelapa, cabai_merah, jagung); kelapa is explicitly excluded from this executor. Do not override D-001 or promote the two active legacy routes into evidence-approved BOMs without provenance and owner approval.
+- Next: map exact legacy configuration values and every caller/transaction side effect; design adapter contract and compatibility tests before wiring registry records to runtime. Preserve save behavior and existing transaction rollback. Keep government/fiscal/macro tasks parallel.
