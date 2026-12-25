@@ -2369,6 +2369,100 @@
         "sapi_perah"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-SEP-2024-UTP-CROP-COST",
+      "sourceType": "official_statistics",
+      "title": "Hasil Survei Ekonomi Pertanian (SEP) 2024 — Nilai dan Biaya Produksi Beberapa Komoditas Utama pada Subsektor Tanaman Pangan, Hortikultura, dan Perkebunan",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "BPS Catalogue 5101026, Publication 05100.25001, released 24 January 2025. Official publication page: https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian--sep--2024--nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html. Tables 2.1–2.7, printed pages 15–21, and Table 2.10, printed page 24.",
+      "libraryFileId": null,
+      "publishedAt": "2025-01-24",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C01",
+          "claimType": "cost",
+          "statement": "Tabel 2.1 mencatat UTP padi panen sendiri: nilai produksi Rp26.369.860/ha, biaya produksi Rp15.287.590/ha, pendapatan Rp11.082.110/ha, harga produsen Rp5.760/kg, biaya per satuan produksi Rp3.590/kg, dan produktivitas 46,35 kuintal/ha (4.635 kg/ha). Bentuk produk adalah gabah kering panen (GKP); jangan gabungkan dengan GKG atau beras.",
+          "locator": "BPS SEP 2024, Table 2.1, printed page 15; source values in thousand rupiah converted by ×1,000 to rupiah.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C02",
+          "claimType": "cost",
+          "statement": "Tabel 2.2 mencatat UTP jagung pipilan kering panen sendiri: nilai produksi Rp20.943.600/ha, biaya Rp11.486.060/ha, pendapatan Rp9.457.540/ha, harga produsen Rp4.970/kg, biaya per satuan produksi Rp3.130/kg, dan produktivitas 42,94 kuintal/ha (4.294 kg/ha). Kadar air dan grade pada tabel tidak dinyatakan cukup untuk disamakan dengan jagung KA 14% SIJAGUNG.",
+          "locator": "BPS SEP 2024, Table 2.2, printed page 16; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C03",
+          "claimType": "cost",
+          "statement": "Tabel 2.3 mencatat UTP bawang merah: umbi kering panen dengan daun, nilai produksi Rp141.997.490/ha, biaya Rp75.286.090/ha, pendapatan Rp66.711.410/ha, harga produsen Rp20.630/kg, biaya per satuan produksi Rp11.620/kg, dan produktivitas 0,73 kg/m² (7.300 kg/ha).",
+          "locator": "BPS SEP 2024, Table 2.3, printed page 17; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C04",
+          "claimType": "cost",
+          "statement": "Tabel 2.4 mencatat UTP cabai hijau segar: nilai produksi Rp96.295.280/ha, biaya Rp40.216.900/ha, pendapatan Rp56.078.370/ha, harga produsen Rp19.780/kg, biaya per satuan produksi Rp10.750/kg, dan produktivitas 0,52 kg/m² (5.200 kg/ha). Ini bukan cabai rawit atau cabai merah.",
+          "locator": "BPS SEP 2024, Table 2.4, printed page 18; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C05",
+          "claimType": "cost",
+          "statement": "Tabel 2.5 mencatat UTP cabai merah besar segar: nilai produksi Rp159.090.370/ha, biaya Rp60.775.690/ha, pendapatan Rp98.314.680/ha, harga produsen Rp27.810/kg, biaya per satuan produksi Rp13.340/kg, dan produktivitas 0,59 kg/m² (5.900 kg/ha). Jangan otomatis menyamakan cabai merah besar dengan cabai merah keriting atau ID generik cabai merah.",
+          "locator": "BPS SEP 2024, Table 2.5, printed page 19; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C06",
+          "claimType": "cost",
+          "statement": "Tabel 2.6 mencatat UTP cabai merah keriting segar: nilai produksi Rp135.680.790/ha, biaya Rp54.709.620/ha, pendapatan Rp80.971.170/ha, harga produsen Rp29.490/kg, biaya per satuan produksi Rp17.880/kg, dan produktivitas 0,48 kg/m² (4.800 kg/ha). Ini adalah bentuk/cultivar tersendiri dan tidak boleh digabung dengan cabai merah besar atau cabai merah generik.",
+          "locator": "BPS SEP 2024, Table 2.6, printed page 20; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C07",
+          "claimType": "cost",
+          "statement": "Tabel 2.7 mencatat UTP cabai rawit segar: nilai produksi Rp103.548.290/ha, biaya Rp34.607.540/ha, pendapatan Rp68.940.750/ha, harga produsen Rp28.350/kg, biaya per satuan produksi Rp15.730/kg, dan produktivitas 0,37 kg/m² (3.700 kg/ha).",
+          "locator": "BPS SEP 2024, Table 2.7, printed page 21; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C08",
+          "claimType": "cost",
+          "statement": "Tabel 2.10 mencatat UTP kelapa segar tanpa pemisahan kultivar, dengan denominator per 100 pohon: nilai produksi Rp12.788.560, biaya Rp4.642.550, pendapatan Rp8.146.040, harga produsen Rp2.650/kg, biaya per satuan produksi Rp1.110/kg, dan produktivitas 6.072,41 kg/100 pohon. Ini adalah referensi nasional UTP, bukan harga owner atau kalibrasi benchmark es kelapa.",
+          "locator": "BPS SEP 2024, Table 2.10, printed page 24; source values in thousand rupiah converted by ×1,000.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-SEP-2024-UTP-CROP-COST-C09",
+          "claimType": "disclaimer",
+          "statement": "Publikasi mencatat bahwa imputasi biaya/subsidi belum diperkirakan pada beberapa variabel pengeluaran. Harga per satuan produksi, biaya per satuan produksi, biaya agregat per hektare, dan produktivitas merupakan indikator yang dilaporkan terpisah; jangan mengganti biaya per kg terbitan dengan rasio biaya agregat/produktivitas agregat, dan jangan menganggapnya sebagai HPP lengkap atau resep runtime.",
+          "locator": "BPS SEP 2024, notes to Tables 2.1–2.7 and 2.10, printed pages 15–21 and 24.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "padi",
+        "jagung",
+        "bawang_merah",
+        "cabai_rawit",
+        "kelapa"
+      ],
+      "applicabilityScope": "individual_agricultural_holding_utp_own_harvest"
     }
   ]
 }

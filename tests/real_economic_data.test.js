@@ -29,6 +29,7 @@ console.log("PASS: official coconut price history, source provenance, units, cov
 const utp=data.utpCropBenchmarks2024;
 assert.equal(utp.publisher,"Badan Pusat Statistik");
 assert.equal(utp.catalogue,"5101026");
+assert.equal(utp.sourceRecordId,"BPS-SEP-2024-UTP-CROP-COST");
 assert.equal(utp.publication,"05100.25001");
 assert.equal(utp.period,"2024");
 assert.equal(utp.unitType,"UTP");
@@ -44,6 +45,10 @@ assert.equal(utp.records.bawang_merah.productivity.equivalentKgPerHa,7300);
 assert.equal(utp.records.cabai_rawit.table,"2.7");
 assert.equal(utp.records.cabai_rawit.costRpPerKg,15730);
 assert.equal(utp.records.cabai_rawit.costComponentsDifferenceFromReportedCostRp,10);
+assert.equal(utp.records.cabai_hijau.productivity.equivalentKgPerHa,5200);
+assert.equal(utp.records.cabai_hijau.costComponentsSumRp,40216900);
+assert.equal(utp.records.cabai_merah_keriting.productivity.equivalentKgPerHa,4800);
+for(const [id,row] of Object.entries(utp.records))assert.ok(row.sourceClaimId,id+" source claim lineage required");
 assert.equal(utp.records.kelapa.denominator,"per 100 pohon; UTP panen sendiri");
 assert.equal(utp.records.kelapa.productionCostRp,4642550);
 assert.equal(utp.records.kelapa.costComponentsDifferenceFromReportedCostRp,-10);

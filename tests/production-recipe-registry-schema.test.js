@@ -14,12 +14,20 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 45);
+  assert.equal(registry.sourceRecords.length, 46);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
+  const utp=registry.sourceRecords.find(source=>source.sourceRecordId==='BPS-SEP-2024-UTP-CROP-COST');
+  assert.ok(utp);
+  assert.equal(utp.applicabilityScope,'individual_agricultural_holding_utp_own_harvest');
+  assert.ok(utp.claims.some(claim=>claim.claimId.endsWith('C02')&&claim.statement.includes('Rp11.486.060/ha')&&claim.operationalEligibility==='research_only'));
+  assert.ok(utp.claims.some(claim=>claim.claimId.endsWith('C06')&&claim.statement.includes('0,48 kg/m²')&&claim.operationalEligibility==='research_only'));
+  assert.ok(utp.claims.some(claim=>claim.claimId.endsWith('C09')&&claim.statement.includes('imputasi biaya/subsidi')&&claim.operationalEligibility==='research_only'));
+  assert.ok(utp.claims.every(claim=>claim.operationalEligibility==='research_only'));
+
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-BSF-BROILER-IOFC-2026'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-BSF-FEED-FEASIBILITY-2026'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'SPORA-FEED-DASHBOARD-2026'));

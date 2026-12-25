@@ -871,6 +871,8 @@ test("BPS UTP production costs are normalized to the existing game land module w
   assert.ok(preview,item.id+" must expose normalized UTP cost preview");
   assert.equal(preview.gameAreaM2,4);
   assert.equal(preview.source.table,item.table);
+  assert.equal(preview.source.sourceRecordId,"BPS-SEP-2024-UTP-CROP-COST");
+  assert.ok(preview.source.sourceClaimId.startsWith("BPS-SEP-2024-UTP-CROP-COST-C"));
   assert.equal(preview.sourceYieldKgPerHa,item.sourceYield);
   assert.equal(preview.normalizedProductionCostPerGameAreaRp,item.cost);
   assert.equal(preview.normalizedYieldKgPerGameArea,item.yieldQty);

@@ -464,7 +464,7 @@
       String(record.runtimeMappingStatus||"").includes("moisture")?"product_form_or_quality_review_required":"product_form_review_required";
     return Object.freeze({
       status:"research_cost_normalized_to_existing_game_area_preview",
-      source:{publisher:dataset.publisher,title:dataset.title,url:dataset.sourceUrl,period:dataset.period,
+      source:{publisher:dataset.publisher,title:dataset.title,url:dataset.sourceUrl,sourceRecordId:dataset.sourceRecordId||null,sourceClaimId:record.sourceClaimId||null,period:dataset.period,
         geography:dataset.geography,unitType:dataset.unitType,table:record.table,printedPage:record.printedPage,
         productForm:record.productForm,denominator:record.denominator},
       gameAreaM2:areaM2,sourceAreaM2:10000,areaScaleFactor:scale,
@@ -591,7 +591,7 @@
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
         kementanRegionalPriceEvidence,
-        utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
+        utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
         livestockEnterpriseCensusEvidence:livestockEnterpriseCensusEvidence?Object.freeze(livestockEnterpriseCensusEvidence):null,

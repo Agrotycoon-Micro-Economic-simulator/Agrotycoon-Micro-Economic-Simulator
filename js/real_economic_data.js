@@ -15,7 +15,8 @@ window.REAL_ECONOMIC_DATA={
   bapanas:{publisher:"Badan Pangan Nasional",title:"Harga pangan tingkat konsumen nasional periode Maret 2026",url:"https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1776912136.pdf",period:"2026-03"},
   fertilizer:{publisher:"Kementerian Pertanian",title:"HET pupuk bersubsidi",url:"https://psp.pertanian.go.id/faq/kategori/11",period:"2025-10-22"},
   spora:{publisher:"Ditjen PKH Kementan",title:"Sistem Informasi Produksi dan Harga Pakan",url:"https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/data-harga",accessed:"2026-10-17"},
-  sijagung:{publisher:"Direktorat Pakan, Ditjen PKH Kementan",title:"SIJAGUNG 2.0 — Laporan Pembelian Pakan Jagung Nasional",url:"https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian",accessed:"2026-12-25",period:"2026-09",unit:"Rp/kg and tonne",qualityStatus:"official_feedmill_procurement_report"},
+  sijagung:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C02",publisher:"Direktorat Pakan, Ditjen PKH Kementan",title:"SIJAGUNG 2.0 — Laporan Pembelian Pakan Jagung Nasional",url:"https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian",accessed:"2026-12-25",period:"2026-09",unit:"Rp/kg and tonne",qualityStatus:"official_feedmill_procurement_report"},
   bps:{publisher:"BPS",title:"Produksi sayuran 2024",url:"https://www.bps.go.id/id/statistics-table/3/VFV4MmQxaG9kakZrVUdWeEx6aDFUMnN6WmpocVp6MDkjMw%3D%3D/produksi-tanaman-sayuran-dan-buah---buahan-semusim-menurut-jenis-tanaman--2024.html?year=2024",period:"2024"},
   maizeGuide:{publisher:"BPSIP Bengkulu Kementan",title:"Sistem dan jarak tanam jagung",url:"https://repository.pertanian.go.id/items/3b7ce8ed-637f-4492-9159-ab1e2952e238",period:"2024"},
   sweetPotatoGuide:{publisher:"BPTP Kalteng Kementan",title:"Teknis Budidaya Ubi Jalar",url:"https://repository.pertanian.go.id/items/fcdaa565-7885-4768-97dd-bc82b21f21b0",period:"2020"},
@@ -592,10 +593,12 @@ window.REAL_ECONOMIC_DATA={
   status:"official_statistic_final_national_commodity_rows",
   coverage:{verifiedCommodityCount:18,totalCatalogCommodities:60,coverageStatus:"partial_national_commodity_rows_no_provincial_split"},
   records:{
-   bawang_merah:{sourceCommodity:"Bawang Merah",productionQuintal:21861568.44,productionKg:2186156844},
+   bawang_merah:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C03",sourceCommodity:"Bawang Merah",productionQuintal:21861568.44,productionKg:2186156844},
    bawang_putih:{sourceCommodity:"Bawang Putih",productionQuintal:368616.73,productionKg:36861673},
    bayam:{sourceCommodity:"Bayam",productionQuintal:1718827.65,productionKg:171882765},
-   cabai_rawit:{sourceCommodity:"Cabai Rawit",productionQuintal:17431254.35,productionKg:1743125435},
+   cabai_rawit:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C07",sourceCommodity:"Cabai Rawit",productionQuintal:17431254.35,productionKg:1743125435},
    kacang_panjang:{sourceCommodity:"Kacang Panjang",productionQuintal:2845721.90,productionKg:284572190},
    kangkung:{sourceCommodity:"Kangkung",productionQuintal:3207123.27,productionKg:320712327},
    kentang:{sourceCommodity:"Kentang",productionQuintal:12495928.09,productionKg:1249592809},
@@ -707,12 +710,14 @@ window.REAL_ECONOMIC_DATA={
   title:"Hasil Survei Ekonomi Pertanian (SEP) 2024 — Nilai dan Biaya Produksi Beberapa Komoditas Utama pada Subsektor Tanaman Pangan, Hortikultura, dan Perkebunan",
   catalogue:"5101026",publication:"05100.25001",releaseDate:"2025-01-24",
   sourceUrl:"https://www.bps.go.id/id/publication/2025/01/24/8faa8436999bb9b54ba0b7a9/hasil-survei-ekonomi-pertanian--sep--2024--nilai-dan-biaya-produksi-beberapa-komoditas-utama-pada-subsektor-tanaman-pangan-hortikultura-dan-perkebunan.html",
+  sourceRecordId:"BPS-SEP-2024-UTP-CROP-COST",
   period:"2024",geography:"Indonesia",unitType:"UTP",sourceMoneyUnit:"thousand IDR (000 Rp)",storedMoneyUnit:"IDR",
   moneyConversion:{formula:"source_value_thousand_IDR * 1000",factor:1000},
   incomeDefinition:"BPS-reported production value minus production cost; retain published values and arithmetic differences separately.",
   costImputationNote:"BPS technical notes state that some imputed cost/subsidy variables have not yet been estimated. These national UTP observations are not complete cost models or approved runtime recipes.",
   records:{
    padi:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C01",
     table:"2.1",printedPage:15,productForm:"gabah kering panen (GKP)",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:26369860,productionCostRp:15287590,reportedIncomeRp:11082110,
     producerPriceRpPerKg:5760,costRpPerKg:3590,productivity:{value:46.35,unit:"kuintal/ha",equivalentKgPerHa:4635},
@@ -740,13 +745,17 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"mapped_existing_id_product_form_grade_gate"
    },
    cabai_hijau:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C04",
     table:"2.4",printedPage:18,productForm:"cabai hijau segar",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:96295280,productionCostRp:40216900,reportedIncomeRp:56078370,
-    producerPriceRpPerKg:19780,costRpPerKg:10750,
+    producerPriceRpPerKg:19780,costRpPerKg:10750,productivity:{value:0.52,unit:"kg/m2",equivalentKgPerHa:5200},
+    costComponentsRp:{seed:3025990,fertilizer:8334250,pesticides:6334670,laborAndAgriculturalServices:7420230,fuelAndLubricants:927060,electricityAndWater:263550,landRentAndImputed:10711120,otherExpenses:3200030},
+    costComponentsSumRp:40216900,costComponentsDifferenceFromReportedCostRp:0,
     incomeArithmeticDifferenceRp:56078370-(96295280-40216900),
     runtimeMappingStatus:"unmapped_no_exact_runtime_commodity_id"
    },
    cabai_merah_besar:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C05",
     table:"2.5",printedPage:19,productForm:"cabai merah besar segar",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:159090370,productionCostRp:60775690,reportedIncomeRp:98314680,
     producerPriceRpPerKg:27810,costRpPerKg:13340,productivity:{value:0.59,unit:"kg/m2",equivalentKgPerHa:5900},
@@ -756,9 +765,10 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
    },
    cabai_merah_keriting:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C06",
     table:"2.6",printedPage:20,productForm:"cabai merah keriting segar",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:135680790,productionCostRp:54709620,reportedIncomeRp:80971170,
-    producerPriceRpPerKg:29490,costRpPerKg:17880,
+    producerPriceRpPerKg:29490,costRpPerKg:17880,productivity:{value:0.48,unit:"kg/m2",equivalentKgPerHa:4800},
     costComponentsRp:{seed:4002020,fertilizer:11463510,pesticides:11530030,laborAndAgriculturalServices:12266530,fuelAndLubricants:2457780,electricityAndWater:199590,landRentAndImputed:9329330,otherExpenses:3460840},
     costComponentsSumRp:54709630,costComponentsDifferenceFromReportedCostRp:10,
     incomeArithmeticDifferenceRp:80971170-(135680790-54709620),
@@ -774,6 +784,7 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"mapped_existing_id_product_form_cultivar_gate"
    },
    kelapa:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C08",
     table:"2.10",printedPage:24,productForm:"kelapa segar; cultivar tidak dipisahkan",denominator:"per 100 pohon; UTP panen sendiri",
     productionValueRp:12788560,productionCostRp:4642550,reportedIncomeRp:8146040,
     producerPriceRpPerKg:2650,costRpPerKg:1110,productivity:{value:6072.41,unit:"kg/100 pohon"},

@@ -13,12 +13,18 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,45);
+ assert.equal(result.sourceCount,46);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ const utp=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-SEP-2024-UTP-CROP-COST');
+ assert.ok(utp);
+ assert.ok(utp.claims.some(x=>x.claimId.endsWith('C01')&&x.statement.includes('4.635 kg/ha')));
+ assert.ok(utp.claims.some(x=>x.claimId.endsWith('C08')&&x.statement.includes('6.072,41 kg/100 pohon')));
+ assert.ok(utp.claims.every(x=>x.operationalEligibility==='research_only'));
+
  const methodology2024=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-METADATA-2024');
  assert.ok(methodology2024);
  assert.ok(methodology2024.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('dibeli dan telah digunakan')));
