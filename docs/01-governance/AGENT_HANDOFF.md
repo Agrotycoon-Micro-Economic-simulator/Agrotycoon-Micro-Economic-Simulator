@@ -576,3 +576,14 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Existing `unit_economics.js`, `economic_price_translation.js` and `commodity_evidence_crosswalk.js` have initial evidence-class and generic calibration-preview enhancements. Crosswalk delegation is a preview path, not full runtime integration.
 - Temporary invalid-tree commit `5908d74cbebf673960c4fb89ce2dcf2bc1596bef` was followed by restoration commit `01e1b2d6e202edde46d0d7983e9941a59ed1ef15`; final tree was verified at 527 entries. Do not treat the transient intermediate deletion as current repository state.
 - Next: continue engine call-path audit and complete source table extraction. Do not mark tasks 100%, change percentages, or promote research-only claims without full evidence/runtime/tests.
+
+
+## Continuation checkpoint — 2026-12-25 feed market and policy research
+
+- Branch: `feat/production-tier-taxonomy`; latest code/data SHA `ee59f5c9c188f7b7e6d62debc1dcafa83a79f04c`; registry 35 source records / 0 recipes.
+- New source `SPORA-FEED-DASHBOARD-2026`: Ditjen PKH feed production dashboard reports 2025 national production 20,350,809 tonnes, 150 producers, 14 provinces. It also displays November 2025 vs November 2026 feed price values, but no explicit unit on the visible page. Do not infer Rp/kg. Dashboard chart errors and missing metadata remain noted.
+- New source `JOURNAL-ID-CORN-IMPORT-FEED-COST-2026`: Melviana et al., *Animal Production* 28(2), 2026, pp. 96–107, verified article page URL. Abstract reports 68 monthly observations Jan 2020–Aug 2025, five interviews, model-estimated cost increase Rp78.28/kg broiler and Rp69.84/kg layer, elasticities 0.030/0.064. Research-only; full PDF model specification/robustness review required.
+- Existing generic translator hardened: allowlisted source-backed evidence classes only; design assumptions cannot be treated as weighted empirical evidence. Runtime eligibility requires ownerApproved true, non-empty approvalId, and exact runtimeGate `approved_parameter`. Actual approval ID resolution is still pending.
+- CI runs `51732531036` (SHA `9765d850...`) and `51732614948` (SHA `da84c692...`) had Node regression step success, browser/E2E still running at last check. Run `51732680242` (SHA `ee59f5c...`) queued/in progress. Verify final conclusions before claiming pass.
+- No price, HPP, feed cost, elasticity, recipe, physical conversion or policy parameter promoted. No TODO percentage changed.
+- Next: inspect full PDF model and BPS/SPORA metadata; then audit/extend runtime integration and government/fiscal tests. Preserve D-001.

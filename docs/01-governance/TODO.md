@@ -448,3 +448,7 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-004/AT-035 calibration guard update (2026-12-25):** generic translator now rejects non-empirical evidence classes (including design assumptions) from weighted empirical evidence and requires an approval reference plus the exact `approved_parameter` gate before declaring runtime eligibility. Downstream approval-registry resolution is still required; this guard does not itself activate runtime data.
+
+
+- **AT-021/AT-030/AT-033 evidence update:** source registry now has 35 records. SPORA national feed output and producer-count indicators are indexed; its dashboard price values have no explicit visible unit and are blocked from numeric price interpretation. Melviana et al. 2026 adds policy-transmission evidence for corn restrictions and feedmill costs; full-text model review remains outstanding. These records improve research coverage only; no task percentage increase.
+- **AT-004/AT-035 promotion control:** translator rejects non-empirical design labels from the evidence-weighting input and requires a non-empty approval reference plus exact `approved_parameter` gate to report runtime eligibility. Approval-reference resolution against the actual decision registry remains a separate acceptance criterion.

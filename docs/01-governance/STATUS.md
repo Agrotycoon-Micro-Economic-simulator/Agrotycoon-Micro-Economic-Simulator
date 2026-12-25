@@ -604,3 +604,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 
 - Source locator correction: the corn-policy journal page exposes a malformed/abbreviated DOI string in its page metadata. The registry now uses the verified canonical journal article URL rather than guessing a DOI resolver. Article metadata (Vol. 28 No. 2, 2026, pp. 96–107; published 14 July 2026) remains unchanged.
+
+
+## 2026-12-25 — feed-market research and translator gate hardening
+
+- Active code/data commits: `9765d8501bcbabbf6114adb93016fd02ddb6972d` (35-source registry intake), `da84c692bdc98cc855ad775248d7e764a497e0ea` (translator evidence-class/approval hardening), and `ee59f5c9c188f7b7e6d62debc1dcafa83a79f04c` (verified corn-policy article locator).
+- Registry is 35 sources / 0 recipes. New records: official Ditjen PKH SPORA feed dashboard and Melviana et al. 2026 corn import/feedmill cost study. SPORA price units are not explicit on the visible page; the dashboard price values remain non-interpretable and research-only. Journal cost-effect estimates are study-specific and remain research-only; full PDF model review is pending.
+- Existing translator now allowlists empirical evidence classes and requires explicit approval reference plus exact `approved_parameter` runtime gate. This is not yet approval-registry resolution and no runtime values are promoted.
+- Exact-SHA CI runs: `51732531036` on `9765d850...` and `51732614948` on `da84c692...` have passed standalone Node regression tests; browser/E2E was still running at last check. Run `51732680242` on `ee59f5c...` was queued/in progress; no full pass claim yet.
+- No TODO percentage changed. Recipes remain empty; physical conversion and production execution remain blocked.
