@@ -1553,3 +1553,21 @@ Primary-source retrieval succeeded through the searchable copy of BPS *Statistik
 Both are preserved as distinct source rows and units. They are not summed, converted, or assumed to be equivalent because the publication's two unit rows do not establish a single common mass/volume basis. The source classifies honey as a non-timber forest product, not as managed apiary production per colony. Both previews remain research-only and non-runtime.
 
 Coverage remains 60/60 catalogue IDs; annual production record count increases to 63. Registry remains 53 sources / 0 recipes.
+
+## 2026-12-25 — Price evidence translation batch 4 (57/60 IDs)
+
+### Official national and regional references
+- BPS 2024 aquaculture producer prices: lele Rp29.309/kg, nila Rp35.576/kg, gurami Rp50.700/kg, patin Rp27.227/kg. Monthly national series available for lele, nila and gurami; patin annual average only.
+- BPS 2024 horticulture producer prices: sawi Rp857.528/100 kg; alpukat Rp1.548.425/100 kg; durian Rp333.870/10 buah; melon Rp936.665/100 kg; nanas Rp118.907/10 buah. Original units retained.
+- Kramat Jati wholesale market monthly series (2024–Jan 2025): jahe, kunyit, vanili, Rp/kg.
+- Ponorogo local producer prices (2024): jahe, lengkuas, kunyit, tebu, tobacco Virginia/Jawa plus other regional reference rows. Local district only, not national.
+- Ditjen PKH cooperative raw-milk purchase prices (2025): 16 named cooperatives; source-reported average Rp7.783/litre and annual volume 4.761.912 litres.
+- Ditjenbun domestic-market price series for dried green tea 2020–2025; 2022 spike retained, not smoothed.
+- SIMPOni live sheep producer price Rp50.000/kgBH for 19–23 Dec 2026; 24–25 Dec blank.
+- Local oyster mushroom producer cases (Cianjur, Banyuwangi, Pati) and BAZNAS supported strawberry farmer case (Kabupaten Bandung, 2025, Rp60.000/kg).
+
+### Coverage and remaining gaps
+- Price evidence Crosswalk: 57/60 commodity IDs. Remaining comparable price gaps: `serai`, `kapas`, `madu`.
+- `Sereh Wangi Minyak` is not substituted for culinary serai; product form differs. No cotton or honey producer price has been promoted without a comparable source.
+- All new observations enter `AgroMarketReferences` as historical/stage/geography-specific. No current quote, endogenous game price, HPP, floor/ceiling or runtime parameter is overwritten.
+- Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs / 63 records.
