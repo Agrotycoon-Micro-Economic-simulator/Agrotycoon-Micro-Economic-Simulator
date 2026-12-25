@@ -14,7 +14,13 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 28);
+  assert.equal(registry.sourceRecords.length, 33);
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-BSF-BROILER-IOFC-2026'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-BSF-FEED-FEASIBILITY-2026'));
+  assert.ok(registry.sourceRecords.filter(source => source.sourceRecordId.startsWith('BPS-') || source.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(source => source.claims.every(claim => claim.operationalEligibility === 'research_only')));
   assert.ok(registry.sourceRecords.some((source) => source.sourceRecordId === 'ACADEMIC-OPS-001' && source.sourceType === 'academic_publication'));
   assert.ok(registry.sourceRecords.every(source => Array.isArray(source.commodityIds) && source.applicabilityScope));
   assert.ok(schema.$defs.sourceRecord.properties.commodityIds);
