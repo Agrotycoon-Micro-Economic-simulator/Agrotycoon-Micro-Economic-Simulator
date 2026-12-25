@@ -11,7 +11,7 @@ const generated=fs.readFileSync(path.join(root,"js/owner_decision_index.generate
 test("generated decision index is derived from canonical DECISIONS.md without drift",()=>{
   assert.doesNotThrow(()=>execFileSync(process.execPath,[path.join(root,"scripts/generate-owner-decision-index.js"),"--check"],{stdio:"pipe"}));
   assert.match(generated,/sourceBlobSha:/);
-  assert.deepEqual(require("../js/owner_decision_index.generated.js").decisions.map(x=>x.id),canonical.split(/\\r?\\n/).filter(x=>/^\\|\\s*D-\\d+\\s*\\|/.test(x)).map(x=>x.split("|")[1].trim()));
+  assert.deepEqual(require("../js/owner_decision_index.generated.js").decisions.map(x=>x.id),canonical.split(/\r?\n/).filter(x=>/^\|\s*D-\d+\s*\|/.test(x)).map(x=>x.split("|")[1].trim()));
 });
 
 test("canonical D-001 through D-012 are design decisions, not blanket runtime approvals",()=>{
