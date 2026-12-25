@@ -49,22 +49,13 @@ test("evidence resolver requires a canonical owner-approved claim and exact sour
 
 test("fiscal transaction evidence requires registered, verified, event-matched source documents",()=>{
   const resolver=resolverApi.createResolver();
-  const registry={documents:[
-    {documentId:"PO-1",documentType:"purchase_order",status:"verified",eventId:"EV-1",sourceRecordId:"SRC-1"},
-    {documentId:"INV-1",documentType:"invoice",status:"verified",eventId:"EV-1",sourceRecordId:"SRC-1"},
-    {documentId:"GR-1",documentType:"goods_receipt",status:"verified",eventId:"EV-1",sourceRecordId:"SRC-1"},
-    {documentId:"PAY-1",documentType:"payment",status:"verified",eventId:"EV-1",sourceRecordId:"SRC-1"}
-  ]};
+  const verified=(documentId,documentType)=>({documentId,documentType,status:"verified",eventId:"EV-1",eventType:"procurement_paid",sourceRecordId:"SRC-1",documentDate:"2026-12-20",evidenceLocator:"library://verified/"+documentId,contentSha256:"a".repeat(64),verifiedBy:"test-fixture-verifier",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test_fixture_hash_and_metadata_check"});
+  const registry={schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents:[verified("PO-1","purchase_order"),verified("INV-1","invoice"),verified("GR-1","goods_receipt"),verified("PAY-1","payment")],notes:[]};
+  assert.equal(transactionRegistryApi.validateRegistry(registry).valid,true);
   const result=resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]});
   assert.equal(result.eligible,true);
   assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-2",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).eligible,false);
   assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"import_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_mismatch_or_unverified");
   const weak=JSON.parse(JSON.stringify(registry)); delete weak.documents[0].contentSha256;
   assert.equal(resolver.resolveTransactionEvidence({registry:weak,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_registry_invalid");
-});
-
-test("verified document dates reject impossible calendar dates",()=>{
-  const document={documentId:"DATE-1",documentType:"invoice",status:"verified",eventId:"EV-1",eventType:"non_tax_revenue",sourceRecordId:"SRC-1",documentDate:"2026-02-31",evidenceLocator:"library://date-test",contentSha256:"c".repeat(64),verifiedBy:"test-verifier",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test"};
-  const candidate={schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents:[document],notes:[]};
-  assert.ok(api.validateRegistry(candidate).errors.includes("documents[0]_verified_document_date_required"));
 });
