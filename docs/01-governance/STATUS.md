@@ -5,7 +5,7 @@ updated_at: 2026-12-25
 latest_code_test_sha: 464ff6d4df0faf9115e97e2d186dfbe94072d766
 latest_ci_run_id: 51773833915
 latest_ci_result: success_on_exact_sha_all_19_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-2502b690c289.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-doc-integrity-handoff.md
 ---
 
 # Agrotycoon — status snapshot
@@ -28,7 +28,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Code/test SHA: `464ff6d4df0faf9115e97e2d186dfbe94072d766`.
 - GitHub Actions run: `51773833915`.
 - Hasil: **success pada exact SHA**. Seluruh 19 langkah workflow lulus, termasuk market/NPC/accounting, Library staging, transaction-document registry, original-artifact SHA-256 integrity, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone regressions, browser smoke, dan E2E.
-- Perubahan dokumentasi setelah SHA tersebut tidak otomatis tercakup oleh run ini.
+- Perubahan dokumentasi setelah SHA tersebut tidak otomatis tercakup oleh run ini. HEAD setelah checkpoint ini berisi commit dokumentasi saja, termasuk sinkronisasi handoff/TODO/contract; jangan menyebut SHA dokumentasi tersebut sebagai exact-SHA CI baru.
 
 ## 3. Kondisi data dan engine
 
