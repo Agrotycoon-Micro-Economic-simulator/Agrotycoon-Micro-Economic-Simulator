@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 5fdfb65a737744ef3f0efe8ed718d19a996812b1
-latest_ci_run_id: 51804095476
+latest_code_test_sha: 3b640e67c2db1243fcea3d21c0b1702386f0ac1b
+latest_ci_run_id: 51804685096
 latest_ci_result: in_progress_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
@@ -169,6 +169,15 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - All observations are added to the existing `AgroMarketReferences` bridge as historical observations. Default current quote does not consume them unless historical access is explicitly enabled. Stage/geography/product form remain separate; no conversion from Rp/10 fruit, Rp/100 kg, Rp/litre, or kgBH unless a validated denominator exists.
 - Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs and 63 records. No game price, HPP, floor/ceiling, recipe, yield, FCR, stock or runtime value is overwritten.
 - Code/test SHA `6a1e1e46b657868fa9faab7186505e8212341482`; exact-SHA run `51803910288` in progress. Previous price batch SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`, run `51803376908`, passed all configured steps.
+
+
+## 2O. BPS SEP 2024 cost previews for three unmatched chili product forms
+
+- Existing BPS SEP 2024 UTP cost records for `cabai_hijau`, `cabai_merah_besar`, and `cabai_merah_keriting` are now exposed under `unmappedUtpCropRecords` with per-4 m² cost/yield preview and published cost-share index preview.
+- Per 4 m²: cabai hijau Rp16.086,76 / 2,08 kg; cabai merah besar Rp24.310,276 / 2,36 kg; cabai merah keriting Rp21.883,848 / 1,92 kg.
+- Cost-share source totals preserved: green chili 100,00%; big red 100,01%; curly red 99,99%. Non-100 totals remain review-required; no normalization.
+- No new runtime ID was created and no forms were merged into generic `cabai_merah`; all three previews are unmapped, research-only, `runtimeCostApplied:false`, `hppEligible:false`.
+- Code/test SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`; exact-SHA run `51804685096` in progress.
 
 ## 3. Kondisi data dan engine
 
