@@ -1141,6 +1141,12 @@ window.REAL_ECONOMIC_DATA={
    extractionMirror:"https://assets.dataindonesia.id/2025/09/20/1758375725357-43-statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.pdf",
    qualityStatus:"official_bps_producer_price_observation"
   },
+  observations:[
+   {commodityId:"lele",nationalAverageRpKg:29309,table:"2.2.3",printedPage:159},
+   {commodityId:"nila",nationalAverageRpKg:35576,table:"2.2.6",printedPage:168},
+   {commodityId:"gurami",nationalAverageRpKg:50700,table:"2.2.2",printedPage:156},
+   {commodityId:"patin",nationalAverageRpKg:27227,table:"2.2.7",printedPage:171}
+  ],
   monthlyNational:{
    lele:[29050,29068,29325,29513,29443,29384,29334,29339,29349,29318,29247,29338],
    nila:[35140,35197,35530,35801,35525,35476,35487,35645,35681,35643,35764,36024],
