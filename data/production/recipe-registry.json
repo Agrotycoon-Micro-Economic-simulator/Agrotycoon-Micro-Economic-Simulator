@@ -2755,6 +2755,59 @@
         "madu"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-AQUACULTURE-PRODUCER-PRICE-2024",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024",
+      "creatorPublisher": "Badan Pusat Statistik, Direktorat Statistik Harga",
+      "sourceLocator": "Catalogue 7103013, publication 06200.25012, released 22 April 2025; Tables 2.2.2 (gourami, p.156), 2.2.3 (catfish, p.159), 2.2.6 (tilapia, p.168), 2.2.7 (patin, p.171).",
+      "libraryFileId": null,
+      "publishedAt": "2025-04-22",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-AQUACULTURE-PRODUCER-PRICE-2024-C01",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata 2024 ikan lele Rp29.309/kg; tabel 2.2.3 menyajikan seri bulanan dan provinsi.",
+          "locator": "BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024, Table 2.2.3, printed page 159.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-AQUACULTURE-PRODUCER-PRICE-2024-C02",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata 2024 ikan nila Rp35.576/kg; tabel 2.2.6 menyajikan seri bulanan dan provinsi.",
+          "locator": "BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024, Table 2.2.6, printed page 168.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-AQUACULTURE-PRODUCER-PRICE-2024-C03",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata 2024 ikan gurame Rp50.700/kg; tabel 2.2.2 menyajikan seri bulanan dan provinsi.",
+          "locator": "BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024, Table 2.2.2, printed page 156.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-AQUACULTURE-PRODUCER-PRICE-2024-C04",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata 2024 ikan patin Rp27.227/kg; tabel 2.2.7 menyajikan seri bulanan dan provinsi.",
+          "locator": "BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024, Table 2.2.7, printed page 171.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "lele",
+        "nila",
+        "gurami",
+        "patin"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
