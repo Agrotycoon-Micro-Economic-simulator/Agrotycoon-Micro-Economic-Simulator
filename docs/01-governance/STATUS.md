@@ -1,7 +1,7 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: f27a0a96320f7d38cdc1c4dd5661c9e6bb903ac0
+baseline_head: 8a1f3d27ff325b4068d1775bfa23f1b952f6c92e
 updated_at: 2026-12-25
 last_ci_verified_commit: 05611149690e97e0aff0f56882df0d074da9be6a
 last_ci_run_id: 51720063614
