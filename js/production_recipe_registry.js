@@ -43,7 +43,7 @@
         if (claim.status==="conflict" && claim.operationalEligibility!=="blocked") errors.push(cp+" conflict claims must remain blocked");
       });
     });
-    const recipes=Array.isArray(registry.recipes)?registry.recipes:[], recipeKeys=new Set(), runtimeEligibleRecipeIds=[];
+    const recipes=Array.isArray(registry.recipes)?registry.recipes:[], recipeKeys=new Set(), runtimeEligibleRecipeIds=[], runtimeEligibleRecipeRevisions=[];
     recipes.forEach((recipe,i) => {
       const p="recipes["+i+"]";
       if (!recipe || typeof recipe!=="object") { errors.push(p+" must be an object"); return; }
@@ -76,11 +76,11 @@
           return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus);
         })
       );
-      if (approved) runtimeEligibleRecipeIds.push(recipe.recipeId);
+      if (approved) { runtimeEligibleRecipeIds.push(recipe.recipeId); runtimeEligibleRecipeRevisions.push({recipeId:recipe.recipeId,revision:recipe.revision}); }
     });
     if (registry.status==="staging_blocked"&&runtimeEligibleRecipeIds.length) errors.push("staging_blocked registry cannot contain runtime-eligible recipes");
     if (!recipes.length) warnings.push("no production recipe registered; make-internal execution unavailable");
-    return {ok:errors.length===0,errors,warnings,sourceCount:sources.length,recipeCount:recipes.length,runtimeEligibleRecipeIds,executionBlocked:registry.quantityContract!=="verified_physical_quantity_contract"||runtimeEligibleRecipeIds.length===0,quantityContract:registry.quantityContract,registryStatus:registry.status};
+    return {ok:errors.length===0,errors,warnings,sourceCount:sources.length,recipeCount:recipes.length,runtimeEligibleRecipeIds,runtimeEligibleRecipeRevisions,executionBlocked:registry.quantityContract!=="verified_physical_quantity_contract"||runtimeEligibleRecipeIds.length===0,quantityContract:registry.quantityContract,registryStatus:registry.status};
   }
 
   let state=Object.freeze({status:"not_loaded",registry:null,validation:null,error:null});
@@ -103,7 +103,49 @@
     }
   }
   function getState(){return {...state};}
-  const api=Object.freeze({validateRegistry,acceptRegistry,loadRegistry,getState});
+
+  // Read-only compatibility resolver. It never executes a recipe or mutates game state.
+  function resolveLegacyRoute(route, mapping) {
+    const blocked = reasons => ({status:"blocked",executable:false,executionPerformed:false,reasons});
+    if (state.status !== "loaded" || !state.registry || !state.validation || !state.validation.ok) {
+      return blocked(["registry_not_loaded_or_invalid"]);
+    }
+    if (!route || typeof route !== "object" || !nonEmpty(route.routeId)) {
+      return blocked(["legacy_route_identity_missing"]);
+    }
+    if (!mapping || typeof mapping !== "object") return blocked(["explicit_legacy_mapping_required"]);
+    if (mapping.legacyRouteId !== route.routeId) return blocked(["legacy_route_mapping_id_mismatch"]);
+    if (!nonEmpty(mapping.recipeId) || !Number.isInteger(mapping.revision) || mapping.revision < 1) {
+      return blocked(["exact_recipe_id_and_revision_required"]);
+    }
+    const recipe = state.registry.recipes.find(item => item.recipeId === mapping.recipeId && item.revision === mapping.revision);
+    if (!recipe) return blocked(["exact_recipe_revision_not_found"]);
+    const identity = [
+      ["processId", route.processId],
+      ["productFormId", route.productFormId],
+      ["productionTier", route.productionTier],
+      ["inputCommodityId", route.inputCommodityId],
+      ["outputCommodityId", route.outputCommodityId]
+    ];
+    const missing = identity.filter(([key,value]) => value === undefined || value === null || value === "");
+    if (missing.length) return blocked(["legacy_route_identity_incomplete:" + missing.map(x=>x[0]).join(",")]);
+    const mismatch = [];
+    if (recipe.processId !== route.processId) mismatch.push("processId");
+    if (recipe.productFormId !== route.productFormId) mismatch.push("productFormId");
+    if (recipe.productionTier !== route.productionTier) mismatch.push("productionTier");
+    if (!Array.isArray(recipe.inputs) || !recipe.inputs.some(x=>x && x.commodityId === route.inputCommodityId)) mismatch.push("inputCommodityId");
+    if (!Array.isArray(recipe.outputs) || !recipe.outputs.some(x=>x && x.commodityId === route.outputCommodityId)) mismatch.push("outputCommodityId");
+    if (mismatch.length) return blocked(["legacy_recipe_identity_mismatch:" + mismatch.join(",")]);
+    const approvedRevision = state.validation.runtimeEligibleRecipeRevisions.some(x=>x.recipeId===recipe.recipeId && x.revision===recipe.revision);
+    if (!approvedRevision) return blocked(["recipe_claim_lineage_or_owner_approval_not_runtime_eligible"]);
+    if (recipe.quantityContract !== "verified_physical_quantity_contract" ||
+        state.registry.quantityContract !== "verified_physical_quantity_contract") {
+      return blocked(["physical_quantity_contract_unverified"]);
+    }
+    return {status:"resolved",executable:false,executionPerformed:false,reasons:[],recipeId:recipe.recipeId,revision:recipe.revision,legacyRouteId:route.routeId,inspectionOnly:true};
+  }
+
+  const api=Object.freeze({validateRegistry,acceptRegistry,loadRegistry,getState,resolveLegacyRoute});
   root.AgroProductionRecipeRegistry=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(root.document&&typeof root.fetch==="function"&&root.document.currentScript&&root.document.currentScript.src) {

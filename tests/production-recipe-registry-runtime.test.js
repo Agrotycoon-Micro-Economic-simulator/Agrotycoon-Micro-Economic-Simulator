@@ -70,3 +70,37 @@ test('runtime eligibility requires owner-approved claim lineage tied to the cite
  const blocked=api.validateRegistry(researchOnly);
  assert.equal(blocked.runtimeEligibleRecipeIds.length,0,'research-only claims cannot authorize runtime eligibility');
 });
+
+
+test('legacy route resolver fails closed without an explicit exact mapping and revision',()=>{
+ const loaded=api.acceptRegistry(registry);
+ assert.equal(loaded.status,'loaded');
+ const route={routeId:'cabai-merah-to-sambal-250g',processId:'sambal-production',productFormId:'sambal-250g-pack',productionTier:4,inputCommodityId:'cabai_merah',outputCommodityId:'sambal_cabai_250g'};
+ assert.deepEqual(api.resolveLegacyRoute(route,null).reasons,['explicit_legacy_mapping_required']);
+ assert.deepEqual(api.resolveLegacyRoute(route,{legacyRouteId:route.routeId,recipeId:'NO-SUCH-RECIPE',revision:1}).reasons,['exact_recipe_revision_not_found']);
+ assert.deepEqual(api.resolveLegacyRoute(route,{legacyRouteId:route.routeId,recipeId:'R',revision:0}).reasons,['exact_recipe_id_and_revision_required']);
+});
+
+test('legacy route resolver requires exact route identity and keeps physical execution blocked',()=>{
+ const candidate=structuredClone(registry);
+ candidate.status='runtime_integrated';
+ candidate.recipes.push({
+  recipeId:'TEST-LEGACY-RECIPE',revision:2,chainId:'chain',nodeId:'node',actorId:'actor',productionTier:4,
+  processId:'sambal-production',productFormId:'sambal-250g-pack',status:'runtime_integrated',quantityContract:'unconverted_simulation_market_units',
+  batchBasis:{unit:'batch',quantity:1},inputs:[{commodityId:'cabai_merah',unit:'legacy_unit',qtyPerBatch:1}],
+  outputs:[{commodityId:'sambal_cabai_250g',unit:'legacy_unit',role:'primary',qtyPerBatch:1}],costLines:[],
+  evidence:[{evidenceClass:'owner_actual',sourceRecordIds:['OWNER-BIZ-001'],claimIds:['OWNER-BIZ-001-C03'],period:'owner record period',geography:'owner business',status:'owner_approved'}],
+  approvalStatus:'owner_approved',runtimeGate:'runtime_integrated'
+ });
+ assert.equal(api.acceptRegistry(candidate).status,'loaded');
+ const route={routeId:'cabai-merah-to-sambal-250g',processId:'sambal-production',productFormId:'sambal-250g-pack',productionTier:4,inputCommodityId:'cabai_merah',outputCommodityId:'sambal_cabai_250g'};
+ const mapping={legacyRouteId:route.routeId,recipeId:'TEST-LEGACY-RECIPE',revision:2};
+ const before=JSON.stringify({inventory:{cabai_merah:12},cash:5000,ledger:[]});
+ const resolved=api.resolveLegacyRoute(route,mapping);
+ assert.equal(resolved.status,'blocked');
+ assert.equal(resolved.executable,false);
+ assert.equal(resolved.executionPerformed,false);
+ assert.deepEqual(resolved.reasons,['physical_quantity_contract_unverified']);
+ assert.deepEqual(api.resolveLegacyRoute({...route,processId:'different-process'},mapping).reasons,['legacy_recipe_identity_mismatch:processId']);
+ assert.equal(JSON.stringify({inventory:{cabai_merah:12},cash:5000,ledger:[]}),before,'resolver must not mutate game inventory, cash or ledger');
+});
