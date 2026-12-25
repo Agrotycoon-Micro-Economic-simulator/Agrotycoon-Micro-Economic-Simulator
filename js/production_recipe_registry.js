@@ -10,7 +10,8 @@
   const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
   const APPLICABILITY_SCOPES = new Set(["direct_observation","recipe_candidate","related_input","cross_species_reference","cross_region_reference","subsector_macro","national_price_frame","unverified_media_lead","unmapped"]);
 
-  function validateRegistry(registry) {
+  function validateRegistry(registry, options={}) {
+    const resolver=options.approvalResolver||approvalResolver;
     const errors = [], warnings = [];
     if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
       return { ok:false, errors:["registry must be an object"], warnings, sourceCount:0, recipeCount:0, runtimeEligibleRecipeIds:[], executionBlocked:true };
@@ -79,10 +80,10 @@
       const approved=recipe.status==="runtime_integrated"&&recipe.approvalStatus==="owner_approved"&&recipe.runtimeGate==="runtime_integrated"&&Array.isArray(recipe.evidence)&&recipe.evidence.length>0&&recipe.evidence.every(e=>
         e&&["verified","owner_approved"].includes(e.status)&&Array.isArray(e.claimIds)&&e.claimIds.length>0&&e.claimIds.every(id=>{
           const claim=claimsById.get(id), owner=claimOwners.get(id), source=sourceById.get(owner);
-          return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus)&&approvalResolver&&approvalResolver.resolveEvidence({registry,sourceRecordId:owner,claimId:id}).eligible===true;
+          return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus)&&resolver&&resolver.resolveEvidence({registry,sourceRecordId:owner,claimId:id}).eligible===true;
         })
       );
-      const decisionResolution=approvalResolver?approvalResolver.resolveDecision({decisionId:recipe.decisionId,scope:{parameterId:"production_recipe",recipeId:recipe.recipeId,revision:recipe.revision,chainId:recipe.chainId,nodeId:recipe.nodeId,actorId:recipe.actorId,productionTier:recipe.productionTier,processId:recipe.processId,productFormId:recipe.productFormId},asOf:recipe.effectiveDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
+      const decisionResolution=resolver?resolver.resolveDecision({decisionId:recipe.decisionId,scope:{parameterId:"production_recipe",recipeId:recipe.recipeId,revision:recipe.revision,chainId:recipe.chainId,nodeId:recipe.nodeId,actorId:recipe.actorId,productionTier:recipe.productionTier,processId:recipe.processId,productFormId:recipe.productFormId},asOf:recipe.effectiveDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
       if (approved&&decisionResolution.eligible===true) { runtimeEligibleRecipeIds.push(recipe.recipeId); runtimeEligibleRecipeRevisions.push({recipeId:recipe.recipeId,revision:recipe.revision}); }
     });
     if (registry.status==="staging_blocked"&&runtimeEligibleRecipeIds.length) errors.push("staging_blocked registry cannot contain runtime-eligible recipes");
@@ -91,8 +92,8 @@
   }
 
   let state=Object.freeze({status:"not_loaded",registry:null,validation:null,error:null});
-  function acceptRegistry(registry) {
-    const validation=validateRegistry(registry);
+  function acceptRegistry(registry, options={}) {
+    const validation=validateRegistry(registry,options);
     state=Object.freeze({status:validation.ok?"loaded":"invalid",registry:validation.ok?registry:null,validation,error:validation.ok?null:validation.errors.join("; ")});
     return {...state};
   }
