@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 6284894039dec4354a31e31f11a3b752da03b973
-latest_ci_run_id: 51775594447
+latest_code_test_sha: fbf459ac99811adc1fbb471d03f0a328474dea36
+latest_ci_run_id: 51777314371
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-livestock-cost-structure-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md
 ---
 
 # Agrotycoon — status snapshot
@@ -39,11 +39,21 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Selisih jumlah komponen kambing (100,11%), sapi perah (100,01%), kerbau (100,01%), dan babi (99,99%) tidak dinormalisasi. Konflik pakan domba 55,75% pada tabel vs 55,77% pada narasi dipertahankan.
 - Registry riset bertambah menjadi 41 source records; recipe tetap 0. Tidak ada harga, HPP, resep, yield, atau nilai runtime yang dipromosikan.
 
+## 2B. Translasi sensus perusahaan peternakan BPS 2024
+
+- Sumber angka rinci: Newsletter Pusdatin Kementan Edisi Februari 2026, halaman tercetak 6–7, yang merangkum sensus BPS 2025 untuk kondisi usaha tahun 2024. Publikasi primer BPS: Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2024.
+- Data tersimpan terpisah dari SEP 2024 karena populasi observasinya adalah perusahaan peternakan berbadan hukum, bukan peternak rumah tangga.
+- Ringkasan: 212 perusahaan aktif, 15 tidak aktif, 227 total; 209 usaha budidaya; 6.116 pekerja. Jumlah fokus budidaya per spesies adalah aktivitas perusahaan dan tidak mutually exclusive.
+- Data struktur biaya tersedia untuk kategori perusahaan sapi dan kambing; profil sapi dipetakan secara kontekstual ke sapi potong karena kategori sensus mencakup sapi potong dan tidak mencakup sapi perah. Profil kambing dipetakan langsung.
+- Profil sapi: konsentrat 35,69%; hijauan 20,90%; upah 14,01%; pakan lain 13,06%; BBM 1,90%; listrik/air 1,14%; obat 4,93%; lainnya 8,37%.
+- Profil kambing: upah 52,18%; konsentrat 15,32%; hijauan 10,10%; pakan lain 17,08%; BBM 1,92%; listrik/air 1,63%; obat 1,21%; lainnya 0,56%.
+- Nilai rupiah pertambahan bobot per ekor/tahun tidak diperlakukan sebagai pertambahan bobot fisik kg. Nilai Rp1,13 juta yang tidak diberi label spesies tetap unassigned.
+- Registry bertambah menjadi 42 source records; recipe tetap 0. Semua klaim tetap research_only. Allocator hanya menghasilkan preview turunan dan runtimeEligible:false.
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 41 source records; 0 recipes |
+| Research evidence registry | 42 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |

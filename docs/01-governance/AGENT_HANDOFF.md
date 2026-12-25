@@ -744,3 +744,14 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Existing AgroUnitEconomics now exposes a source-share allocation preview function. It requires an independently supplied total production cost, preserves nulls and source discrepancies, does not normalize, and never grants runtime eligibility.
 - Research registry now contains 41 source records and 0 recipes. No price, recipe, nominal HPP, yield, game anchor, or runtime parameter was promoted. TODO percentages unchanged.
 - Read docs/01-governance/commit-reports/2026-12-25-livestock-cost-structure-translation.md and the matching monthly handoff entry before continuing.
+
+
+## Latest verified continuation — 2026-12-25 — BPS enterprise census translation
+
+- Code/test SHA `fbf459ac99811adc1fbb471d03f0a328474dea36`; exact-SHA CI run `51777314371` passed all configured steps.
+- Added `PUSDATIN-BPS-LIVESTOCK-CENSUS-2024` based on Kementan Pusdatin Newsletter February 2026 pages 6–7 summarizing BPS enterprise census data for 2024. Primary BPS publication metadata is linked separately.
+- Added company-scope counts, workforce, company cattle population, rounded enterprise finance totals, national enterprise cost shares, and species cost shares for cattle and goats. This is not household-farm evidence.
+- Integrated dataset into `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024` and the existing commodity crosswalk. Cost profiles: two; evidence mapped to three catalogue rows (sapi_potong, kambing, domba). Domba has activity counts only; no species-specific cost profile. Cattle profile is contextual to sapi_potong, not sapi_perah.
+- Existing unit economics cost-share allocator is reused. No nominal HPP, recipe, yield kg, physical conversion, game anchor, game price, or runtime value was promoted.
+- Registry: 42 source records, 0 recipes. All new claims remain research_only. TODO percentages unchanged.
+- Read `docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md` before next work.
