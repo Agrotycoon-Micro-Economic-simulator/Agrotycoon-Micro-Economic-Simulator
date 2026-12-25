@@ -688,3 +688,14 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Broader gate audit: `DECISIONS.md` contains D-001–D-012 as the canonical owner decision register, but its `active` state is design status, not runtime authorization. No machine-readable resolver was found.
 - Fiscal engine, recipe registry, generic price translator and inflation engine each accept decision/approval reference strings or status flags without resolving the reference and its scope against the canonical owner register. Generic translator can return runtimeEligible from `ownerApproved` + non-empty `approvalId` + `approved_parameter`; fiscal engine derives runtimeEligible from `approvalStatus`. These are unresolved approval-integrity gaps; crosswalk currently remains preview-only.
 - Added explicit acceptance requirements to the fiscal contract, TODO and DECISIONS governance note. No code/runtime behavior or task percentage changed. Do not create a parallel decision authority; a machine-readable representation must be verifiably derived from the canonical register.
+
+
+## 2026-12-25 — resolver integration and verified checkpoint
+
+- Branch `feat/production-tier-taxonomy`; exact code/test HEAD `6c8ac750c6441702ad6bef88f9632c3ca3e59205`.
+- Added the shared fail-closed owner approval resolver, a generated decision index derived from canonical `DECISIONS.md`, source/claim resolver and fiscal transaction-document resolver.
+- Integrated runtime eligibility checks into `economic_price_translation.js`, `inflation_engine.js`, `government_fiscal_engine.js`, and `production_recipe_registry.js`. `index.html` loads the generated index and resolver before the dependent registry/translator scripts.
+- Exact CI run `51747410743` passed on SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`: Node regression, staging validation, resolver tests, inflation, fiscal ledger/adapter, all standalone tests, browser smoke and E2E.
+- No production runtime grants exist in D-001–D-012. No price, recipe, yield, fiscal posting, inflation basket, physical conversion or game parameter was promoted. Government adapter remains read-only; transaction-document registry remains a blocker.
+- The file `/undefined` was inspected. It contains only a duplicated two-line CSV QA note; Git history shows it was introduced with the 21 December HS6 CSV integrity correction. It is not a research dataset or engine input. It remains untouched pending owner approval under D-010.
+- Task IDs, percentages and scope remain unchanged. See the individual commit reports under `docs/01-governance/commit-reports/`.
