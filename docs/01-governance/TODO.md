@@ -394,3 +394,5 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 
 
 - CI follow-up for latest data corrections: run `51719965592` succeeded on BPS URL correction SHA `2834e12ba5c52986e91fb6fbf33340affe0c0564`; run `51720016597` succeeded on corn-policy article URL SHA `95ba159d0534f2b0ffeef55ede53b407b60862ce`; run `51720063614` succeeded on fermented-feed denominator correction SHA `05611149690e97e0aff0f56882df0d074da9be6a`. Each run verifies its exact SHA only; subsequent docs-only commits are not covered.
+
+- SINTA official journal profile now confirms the catfish–maggot Budikdamber paper's canonical DOI `10.51852/bv40xe75`; the differing DOI appears only in a secondary ResearchGate copy. The registry source correction passed targeted regression run `51720500397` on exact SHA `e2a10ad6316634d78dcbb218d6a40d12815ec55e`. This resolves the bibliographic blocker, not the missing full mass balance/HPP.
