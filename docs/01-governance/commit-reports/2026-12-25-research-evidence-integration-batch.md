@@ -79,3 +79,7 @@
 
 ### 19. `bc409c470a611a661ef12844095641610216b7e9`
 - Updated the academic register to remove the unverified partial DOI and preserve the corrected feed-study denominators. Documentation-only; no new runtime CI claim.
+
+
+### 20. `f6ef4daa4b7904068d1744e149ef7d46758d05b7`
+- Clarified the maize meta-analysis wording: 65% is reported as the urea mix ratio in the abstract; the record no longer asserts that it specifically means controlled-release urea. Documentation-only correction.
