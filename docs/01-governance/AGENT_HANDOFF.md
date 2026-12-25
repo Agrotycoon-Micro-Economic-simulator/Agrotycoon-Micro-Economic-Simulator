@@ -671,6 +671,13 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 
 ## 2026-12-25 — commit-report reconciliation
 
-- Current documentation HEAD: `a5af8ea2962bac6159b2d654abbe4135d56d6964` (documentation-only report batch; parent `35c5050d577f6279c35755699b12976728d276a9`).
+- Documentation checkpoint recorded: `a5af8ea2962bac6159b2d654abbe4135d56d6964` (documentation-only report batch; parent `35c5050d577f6279c35755699b12976728d276a9`).
 - Added 25 individual commit reports covering the resolver code/test sequence and governance/contract/handoff updates. Each report distinguishes exact-SHA verification from the cumulative successful code/test SHA.
 - Last code/test SHA remains `6c8ac750c6441702ad6bef88f9632c3ca3e59205`, verified by run `51747410743`. This report-only HEAD is not itself a code/test CI target.
+
+
+
+## Documentation report closure — 2026-12-25
+
+- The report-batch checkpoint `a5af8ea2962bac6159b2d654abbe4135d56d6964` is documented in `commit-reports/2026-12-25-a5af8ea2962b.md`.
+- Its follow-up documentation commit `57198f74c576539585a46374a6c78b43c56247d0` (parent `a5af8ea2962bac6159b2d654abbe4135d56d6964`) records the checkpoint in STATUS/handoff and adds the preceding commit report. It is documentation-only; the code/test verification remains run `51747410743` on SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`.
