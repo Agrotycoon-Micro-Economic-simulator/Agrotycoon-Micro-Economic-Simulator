@@ -611,8 +611,13 @@
       physicalInventoryConversionEnabledCount:rows.filter(x=>x.quantityContract&&x.quantityContract.conversionStatus==="verified"&&Number.isFinite(x.quantityContract.conversionFactor)&&x.quantityContract.conversionFactor>0).length,
       rows:Object.freeze(rows)});
   }
+  function translateEvidenceBackedParameter(evidence,design){
+    const translator=root.AgroEconomicPriceTranslation;
+    if(!translator||typeof translator.translateEvidenceToGameParameter!=="function") throw new Error("Existing economic price translator with generic evidence calibration is required.");
+    return translator.translateEvidenceToGameParameter(evidence,design);
+  }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;

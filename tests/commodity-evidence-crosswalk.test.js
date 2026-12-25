@@ -817,3 +817,18 @@ test("2024 secondary-crop production is available as 38-province regional supply
   assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kedelai").regionalSupplyEvidence.find(entry=>entry.sourceKey==="secondaryCropProduction2024").productFormStatus,"explicit_source_note");
   assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kacang_hijau").regionalSupplyEvidence.find(entry=>entry.sourceKey==="secondaryCropProduction2024").productFormStatus,"butuh_riset_lanjutan");
 });
+
+
+test("crosswalk delegates multi-source game calibration to the existing translator without promoting runtime data",()=>{
+ const {api}=loadRuntimeCrosswalk();
+ const evidence=[
+  {sourceId:"BPS-2025",sourceLocator:"https://bps.go.id/table",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"unit_cost",value:1000,unit:"IDR/kg",denominator:"per_kg_output",comparisonKey:"pellet-cost-jember-2025",weight:0.5},
+  {sourceId:"OWNER-2026",sourceLocator:"owner://business-record/pellet",evidenceClass:"owner_business_record",validationStatus:"owner_confirmed",indicator:"unit_cost",value:1200,unit:"IDR/kg",denominator:"per_kg_output",comparisonKey:"pellet-cost-jember-2025",weight:0.5}
+ ];
+ const preview=api.translateEvidenceBackedParameter(evidence,{parameterId:"pellet_hpp_game",gameFactor:1.1,lowerFactor:0.8,upperFactor:1.2});
+ assert.equal(preview.referenceValue,1100);
+ assert.equal(preview.gameValue,1210);
+ assert.equal(preview.status,"evidence_derived_game_parameter_preview");
+ assert.equal(preview.translation.runtimeEligible,false);
+ assert.equal(api.snapshot.translationReadyCount,0);
+});

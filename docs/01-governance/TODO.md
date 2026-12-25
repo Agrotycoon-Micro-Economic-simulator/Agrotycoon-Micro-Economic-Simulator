@@ -436,3 +436,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - CI acceptance addition: AT-010 must include `tests/economic-price-translation.test.js` in the mandatory workflow, not rely on a manually run or unreferenced test file. Verify exact SHA and the test step result.
+
+
+- 2026-12-25 integration note: AT-004/AT-035 crosswalk now delegates generic evidence-based calibration to the existing translator. This is an explicit callable preview path, not yet a full 60-commodity/indicator mapping or live runtime consumer; percentages remain unchanged.

@@ -571,3 +571,9 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 - Added `node --test tests/economic-price-translation.test.js` to the active targeted-regression workflow. The translator regression file existed but was not in the workflow's standalone test command list, so the new generic evidence-derived calibration tests would otherwise not run in CI.
 - Workflow source/test SHA will be checked after the push; no engine/data promotion beyond the calibration preview.
+
+
+## 2026-12-25 — crosswalk-to-translator connection
+
+- `js/commodity_evidence_crosswalk.js` now exposes `translateEvidenceBackedParameter()` as a delegating entry point to the existing `AgroEconomicPriceTranslation.translateEvidenceToGameParameter()` function. It does not create another translator and does not alter the 60-item crosswalk snapshot or auto-promote any parameter.
+- Added regression coverage using normalized BPS + owner-business evidence; verifies the resulting game parameter preview is separate from empirical evidence and remains non-runtime without explicit approval/gate flags. Exact-SHA CI pending.
