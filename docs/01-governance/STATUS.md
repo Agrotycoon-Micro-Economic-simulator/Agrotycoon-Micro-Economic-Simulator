@@ -5,7 +5,7 @@ updated_at: 2026-12-25
 latest_code_test_sha: 7257acb7d3dc763c6a891d1f9d710dd705196b6b
 latest_ci_run_id: 51759624394
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-7257acb7d3dc.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-2502b690c289.md
 ---
 
 # Agrotycoon — status snapshot
