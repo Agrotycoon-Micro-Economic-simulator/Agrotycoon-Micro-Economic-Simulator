@@ -158,6 +158,24 @@ test("tea, sheep, mushroom and strawberry prices retain their source market stag
  assert.equal(strawberry[0].geography,"Kabupaten Bandung, Jawa Barat");
 });
 
+test("final three commodity price references preserve local product form and event scope",()=>{
+ const cotton=context.AgroMarketReferences.getObservations("kapas","producer");
+ assert.equal(cotton.length,1);
+ assert.equal(cotton[0].value,15000);
+ assert.equal(cotton[0].unit,"Rp/kg");
+ assert.equal(cotton[0].geography,"Gumesa, Kabupaten Lombok Barat, Nusa Tenggara Barat");
+ const lemongrass=context.AgroMarketReferences.getObservations("serai","retail");
+ assert.equal(lemongrass.length,2);
+ assert.ok(lemongrass.some(x=>x.value===10000&&x.quoteType==="usual_local_reference"));
+ assert.ok(lemongrass.some(x=>x.value===15000&&x.quoteType==="event_price"));
+ assert.ok(lemongrass.every(x=>x.geography==="Panton Labu, Kabupaten Aceh Timur, Aceh"));
+ const honey=context.AgroMarketReferences.getObservations("madu","producer");
+ assert.equal(honey.length,2);
+ assert.ok(honey.some(x=>x.value===300000&&x.unit==="Rp/litre"&&x.productForm==="madu linot / stingless bee honey"));
+ assert.ok(honey.some(x=>x.value===250000&&x.unit==="Rp/kg"&&x.productForm==="madu hutan"));
+ assert.equal(context.AgroMarketReferences.getStageQuote("madu","producer"),null);
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);
