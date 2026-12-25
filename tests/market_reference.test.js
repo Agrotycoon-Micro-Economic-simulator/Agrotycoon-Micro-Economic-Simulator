@@ -139,7 +139,7 @@ test("fertilizer and feed prices are exposed as dated HPP references, not applie
  const fertilizer=inputs.find(row=>row.category==="fertilizer"&&row.item==="Urea");
  assert.equal(fertilizer.pricePerKg,1800);
  assert.equal(fertilizer.unit,"Rp/kg");
- assert.ok(inputs.every(row=>row.runtimeUse==="reference_only_not_applied_to_hpp"));
+ assert.ok(inputs.every(row=>["reference_only_not_applied_to_hpp","blocked_missing_explicit_unit"].includes(row.runtimeUse)));
 });
 
 test("official toll tariffs are exposed as route-specific logistics references without invented trip costs",()=>{

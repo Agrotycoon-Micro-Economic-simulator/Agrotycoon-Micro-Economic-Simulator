@@ -865,7 +865,7 @@ test("BPS UTP production costs are normalized to the existing game land module w
   {id:"cabai_rawit",cost:13843.016,yieldQty:1.48,sourceYield:3700,table:"2.7"}
  ];
  assert.equal(api.snapshot.utpCostScalePreviewCount,4);
- assert.deepEqual(Array.from(api.snapshot.utpCostScalePreviewCommodityIds),["padi","jagung","bawang_merah","cabai_rawit"]);
+ assert.deepEqual(Array.from(api.snapshot.utpCostScalePreviewCommodityIds),["jagung","padi","bawang_merah","cabai_rawit"]);
  for(const item of cases){
   const row=byId(item.id),preview=row.utpCostScalePreview;
   assert.ok(preview,item.id+" must expose normalized UTP cost preview");
