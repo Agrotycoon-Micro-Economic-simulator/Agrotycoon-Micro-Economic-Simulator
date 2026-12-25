@@ -13,7 +13,7 @@
   ]);
   const nonBlank=v=>typeof v==="string"&&v.trim().length>0;
   const isoDate=v=>{if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const parsed=new Date(v+"T00:00:00Z");return !Number.isNaN(parsed.getTime())&&parsed.toISOString().slice(0,10)===v;};
-  const isoDateTime=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(v)&&!Number.isNaN(Date.parse(v));
+  const isoDateTime=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(v)&&isoDate(v.slice(0,10))&&!Number.isNaN(Date.parse(v));
   function validateRegistry(registry){
     const errors=[];
     if(!registry||typeof registry!=="object"||Array.isArray(registry)) return {valid:false,errors:["registry_must_be_object"],documentCount:0};

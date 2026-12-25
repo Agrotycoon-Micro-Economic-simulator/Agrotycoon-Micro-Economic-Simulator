@@ -38,3 +38,9 @@ test("schema and runtime validator agree on the canonical registry identity",()=
   assert.equal(schema.properties.registryId.const,registry.registryId);
   assert.deepEqual(schema.properties.status.enum,["staging_blocked","evidence_present"]);
 });
+
+test("verified timestamps reject impossible calendar dates",()=>{
+  const document={documentId:"TIME-1",documentType:"invoice",status:"verified",eventId:"EV-1",eventType:"non_tax_revenue",sourceRecordId:"SRC-1",documentDate:"2026-02-28",evidenceLocator:"library://time-test",contentSha256:"d".repeat(64),verifiedBy:"test-verifier",verifiedAt:"2026-02-31T12:00:00Z",verificationMethod:"test"};
+  const candidate={schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents:[document],notes:[]};
+  assert.ok(api.validateRegistry(candidate).errors.includes("documents[0]_verified_at_required"));
+});
