@@ -86,6 +86,27 @@
     nationalCostSharesPct:Object.freeze({feed:68.31,wages:16.61,medicines:4.43,electricityWater:1.12,fuelLubricants:2.08,otherExpenses:7.44}),
     reportedValueOfAnnualLiveweightGainPerHeadRp:Object.freeze({sapi:5276000,kambing:1202000,kerbau:5420000,kuda:3440000,babi:2500000,unassignedSpecies:1130000})
   });
+  const enterpriseCensus2024Methodology=Object.freeze({
+    sourceId:"BPS-LIVESTOCK-ENTERPRISE-METADATA-2024",publisher:"Badan Pusat Statistik Republik Indonesia",
+    title:"Pencacahan Lengkap Perusahaan Peternakan Ternak Besar dan Kecil Tahunan Indonesia 2025",metadataId:"79168",
+    metadataUrl:"https://sirusa.bps.go.id/metadata/kegiatan/1d7f45e1-3be5-6906-d1ed-2ff0bb447366",
+    primaryPublicationUrl:"https://www.bps.go.id/id/publication/2025/07/15/f1797c4fcfb64de54c578100/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2024.html",
+    activityYear:"2025",referencePeriod:"2024",collectionWindow:Object.freeze({start:"2025-01-01",end:"2025-04-30"}),
+    enumerationMethod:"complete_enumeration",frequency:"annual",collectionType:"longitudinal_panel",
+    geographicCoverage:"all_indonesia",collectionUnit:"enterprise",analysisUnit:"enterprise",publicationLevels:Object.freeze(["national","province"]),microdataPubliclyAvailable:false,
+    referenceVariables:Object.freeze({
+      permanentWorkers:"end_of_2024",temporaryWorkers:"end_of_2024",
+      wages:"december_2024_and_calendar_year_2024; pre-tax and includes in-kind housing/vehicle facilities",
+      livestockMutation:"2024-01-01/2024-12-31; opening stock, purchases, births, other additions, sales, slaughter, deaths, other reductions, closing stock",
+      inputUse:"calendar_year_2024; fuel, lubricants, electricity, water, feed, medicines and other inputs actually used/expended in production",
+      feed:"value of feed purchased and actually used/given to livestock during calendar year 2024, not merely feed procured into inventory",
+      otherLivestockReceipts:"calendar_year_2024; net service receipts, manure sales and other business receipts",
+      monetaryWeightGainValue:"calendar_year_2024; monetary value of livestock weight change, not physical kg gain",
+      livestockPopulation:"2024-12-31",feedlotActivity:"calendar_year_2024",breedingActivity:"calendar_year_2024"
+    }),
+    limitations:Object.freeze(["This metadata describes the 2024 reference period collected in 2025; it is not the metadata for the 2025 reference-period publication collected in 2026.","The unit is incorporated livestock enterprise, not household farm.","The public metadata lists no microdata release for this activity; published aggregate tables remain the available evidence.","Feed expenditure is defined by use during the reference year, so purchase/acquisition and consumption timing must not be conflated."]),
+    runtimeEligible:false,gamePriceTranslationAllowed:false
+  });
   const enterpriseCensus2023=Object.freeze({
     sourceId:"BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023",publisher:"Badan Pusat Statistik Republik Indonesia",
     title:"Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023",publicationNumber:"05200.2307",catalogueNumber:"5303007",volume:"14",
@@ -138,11 +159,12 @@
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2023,enterpriseCensus2025});
+  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2023=enterpriseCensus2023;
+    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024Methodology=enterpriseCensus2024Methodology;
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;
   }
   root.AgroLivestockCostStructure=api;
