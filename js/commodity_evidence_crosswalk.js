@@ -24,6 +24,11 @@
     gurami:{status:"partial_empirical_reference",sourceKeys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","aquacultureProducerPrices2024","aquacultureProducerPrices2024"],unit:"Rp/kg producer; tonne/year output",marketStage:"producer_price_and_annual_aquaculture_output",period:"2024",note:"KKP/BPS output series conflict is preserved; BPS producer price is a separate Rp/kg series."},
     patin:{status:"partial_empirical_reference",sourceKeys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","aquacultureProducerPrices2024","aquacultureProducerPrices2024"],unit:"Rp/kg producer; tonne/year output",marketStage:"producer_price_and_annual_aquaculture_output",period:"2024",note:"KKP/BPS output series conflict is preserved; BPS producer price is a separate Rp/kg series."}
   };
+    sawi:{status:"partial_empirical_reference",sourceKeys:["horticultureNationalProduction2025","horticultureProducerPrices2024"],unit:"Rp/100 kg producer; tonne/year output",marketStage:"producer_price_and_annual_output",period:"2024-2025",note:"BPS producer quote is Rp/100 kg; national annual output and producer price are distinct observations."},
+    alpukat:{status:"partial_empirical_reference",sourceKeys:["annualFruitProduction2025","horticultureProducerPrices2024"],unit:"Rp/100 kg producer; kg/year output",marketStage:"producer_price_and_annual_output",period:"2024-2025",note:"BPS 2024 producer quote uses Rp/100 kg; fruit output is annual national kg, not per-tree yield."},
+    durian:{status:"partial_empirical_reference",sourceKeys:["annualFruitProduction2025","horticultureProducerPrices2024"],unit:"Rp/10 buah producer; kg/year output",marketStage:"producer_price_and_annual_output",period:"2024-2025",note:"BPS producer quote is per 10 pieces; do not convert to Rp/kg without observed average fruit weight."},
+    melon:{status:"partial_empirical_reference",sourceKeys:["horticultureNationalProduction2025","horticultureProducerPrices2024"],unit:"Rp/100 kg producer; kg/year output",marketStage:"producer_price_and_annual_output",period:"2024-2025",note:"BPS producer quote is Rp/100 kg; preserve source unit."},
+    nanas:{status:"partial_empirical_reference",sourceKeys:["annualFruitProduction2025","horticultureProducerPrices2024"],unit:"Rp/10 buah producer; kg/year output",marketStage:"producer_price_and_annual_output",period:"2024-2025",note:"BPS producer quote is per 10 pieces; do not convert to Rp/kg without observed average fruit weight."}
   // Explicit source-to-commodity map. Keys refer only to datasets already curated in REAL_ECONOMIC_DATA.
   // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
   const researchMap=Object.freeze({
@@ -46,7 +51,7 @@
     terong:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"producer_price_series_long_eggplant_form_gate",stage:["producer"]},
     bayam:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"historical_regional_producer_price_series",stage:["producer"]},
     kangkung:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    sawi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    sawi:{keys:["horticultureNationalProduction2025","horticultureProducerPrices2024"],types:["national_production","producer_price_2024"],price:"official_bps_2024_producer_price_annual_average",stage:["producer"]},
     kubis:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     wortel:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     jahe:{keys:[],types:[],price:"no_comparable_price_observation"},
@@ -62,12 +67,12 @@
     pisang:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"pisang_ambon_product_form_gate",stage:["producer"]},
     pepaya:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
     mangga:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"regional_price_source_anomaly_review_gate",stage:["producer"]},
-    durian:{keys:[],types:[],price:"no_comparable_price_observation"},
-    alpukat:{keys:[],types:[],price:"no_comparable_price_observation"},
+    durian:{keys:["annualFruitProduction2025","horticultureProducerPrices2024"],types:["national_production","producer_price_2024"],price:"official_bps_2024_producer_price_annual_average",stage:["producer"]},
+    alpukat:{keys:["annualFruitProduction2025","horticultureProducerPrices2024"],types:["national_production","producer_price_2024"],price:"official_bps_2024_producer_price_annual_average",stage:["producer"]},
     jeruk:{keys:["bpsProducerPriceExtremes2024","kementanProducerPrices2024"],types:["historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    nanas:{keys:[],types:[],price:"no_comparable_price_observation"},
+    nanas:{keys:["annualFruitProduction2025","horticultureProducerPrices2024"],types:["national_production","producer_price_2024"],price:"official_bps_2024_producer_price_annual_average",stage:["producer"]},
     semangka:{keys:["horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_production","full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_2020_2024",stage:["producer"]},
-    melon:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
+    melon:{keys:["horticultureNationalProduction2025","horticultureProducerPrices2024"],types:["national_production","producer_price_2024"],price:"official_bps_2024_producer_price_annual_average",stage:["producer"]},
     stroberi:{keys:["horticultureNationalProduction2025"],types:["national_production"],price:"no_comparable_price_observation"},
     vanili:{keys:[],types:[],price:"no_comparable_price_observation"},
     lada:{keys:["kementanProducerPrices2024"],types:["full_provincial_producer_price_series_2020_2024"],price:"full_regional_producer_price_series_grade_gate",stage:["producer"]},
