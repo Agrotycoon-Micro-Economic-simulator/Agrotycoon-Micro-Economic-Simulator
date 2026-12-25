@@ -36,3 +36,11 @@
 - Exact-SHA GitHub Actions run: `51803376908`.
 - Node test-runner, Library staging, government/fiscal regressions, livestock cost structure, all standalone Node suites, Playwright/Chromium installation passed. Browser smoke/E2E still in progress at report creation.
 - TODO percentages unchanged.
+## Final three price-reference rows — 60/60 coverage
+
+- `kapas`: local farmer producer-price case in Gumesa, Lombok Barat, 2024: Rp15.000/kg for kapas berbiji. This is a local farmer case, not a national BPS average.
+- `serai`: local retail price in Panton Labu, Aceh Timur, 17 Dec 2025: usual Rp10.000/kg and post-flood event price Rp15.000/kg. Both remain retail-stage event observations, not producer prices or national baseline.
+- `madu`: Aceh Besar beekeeping center producer case, 10 Aug 2025: madu linot Rp300.000/litre and madu hutan Rp250.000/kg. Product forms and units remain separate.
+- Crosswalk now exposes price evidence for all 60/60 catalog IDs. This is evidence coverage only: the final three are local cases/event prices, not national comparable series. No missing IDs remain in the price-evidence map, but some rows still require better regional coverage and product-grade definitions.
+- Registry now 67 source records / 0 recipes.
+- Code/test candidate SHA `6a1e1e46b657868fa9faab7186505e8212341482`; exact-SHA Actions run `51803910288` in progress at addendum creation.
