@@ -20,16 +20,19 @@
       if(!isoDate(asOf)) return denied("effective_date_required",{decisionId:id});
       const grants=index.runtimeGrants.filter(grant=>grant&&grant.decisionId===id);
       if(!grants.length) return denied("decision_has_no_explicit_runtime_grant",{decisionId:id});
-      const matching=grants.find(grant=>{
-        if(grant.status!=="approved"||!grant.scope||typeof grant.scope!=="object"||Array.isArray(grant.scope)) return false;
+      const matching=grants.filter(grant=>{
+        if(!["approved","revoked"].includes(grant.status)||!grant.scope||typeof grant.scope!=="object"||Array.isArray(grant.scope)) return false;
         const grantKeys=Object.keys(grant.scope).sort(), requestKeys=Object.keys(scope).sort();
         if(grantKeys.length!==requestKeys.length||grantKeys.some((key,i)=>key!==requestKeys[i])) return false;
         if(grantKeys.some(key=>String(grant.scope[key])!==String(scope[key]))) return false;
         if(!isoDate(grant.effectiveFrom)||asOf<grant.effectiveFrom) return false;
         if(grant.effectiveTo!==null&&grant.effectiveTo!==undefined&&(!isoDate(grant.effectiveTo)||asOf>grant.effectiveTo)) return false;
         return true;
-      });
-      return matching?Object.freeze({eligible:true,status:"approved",code:"exact_runtime_grant_match",decisionId:id,scope:Object.freeze({...scope}),effectiveFrom:matching.effectiveFrom,effectiveTo:matching.effectiveTo||null}):denied("no_exact_active_runtime_grant",{decisionId:id});
+      }).at(-1);
+      if(!matching) return denied("no_exact_active_runtime_grant",{decisionId:id});
+      if(matching.status!=="approved") return denied("runtime_grant_revoked",{decisionId:id});
+      if(!isoDate(matching.effectiveFrom)||asOf<matching.effectiveFrom||(matching.effectiveTo!==null&&matching.effectiveTo!==undefined&&(!isoDate(matching.effectiveTo)||asOf>matching.effectiveTo))) return denied("runtime_grant_outside_effective_period",{decisionId:id});
+      return Object.freeze({eligible:true,status:"approved",code:"exact_runtime_grant_match",decisionId:id,scope:Object.freeze({...scope}),effectiveFrom:matching.effectiveFrom,effectiveTo:matching.effectiveTo||null});
     }
     function resolveEvidence(request={}){
       const registry=request.registry;
@@ -41,6 +44,7 @@
       const claim=Array.isArray(source.claims)?source.claims.find(row=>row&&row.claimId===request.claimId):null;
       if(!claim) return denied("claim_not_owned_by_source_record",{sourceRecordId:request.sourceRecordId,claimId:request.claimId});
       if(claim.status==="conflict"||claim.operationalEligibility==="blocked") return denied("claim_blocked",{sourceRecordId:request.sourceRecordId,claimId:request.claimId});
+      if(source.sourceContext==="gameplay_reference") return denied("gameplay_reference_not_operational_evidence",{sourceRecordId:request.sourceRecordId});
       if(!["corroborated","owner_confirmed"].includes(source.verificationStatus)||!["observed","corroborated"].includes(claim.status)||claim.operationalEligibility!=="owner_approved") return denied("evidence_is_research_only",{sourceRecordId:request.sourceRecordId,claimId:request.claimId,sourceVerificationStatus:source.verificationStatus,claimStatus:claim.status,operationalEligibility:claim.operationalEligibility});
       return Object.freeze({eligible:true,status:"approved",code:"owner_approved_claim_resolved",sourceRecordId:source.sourceRecordId,claimId:claim.claimId});
     }
