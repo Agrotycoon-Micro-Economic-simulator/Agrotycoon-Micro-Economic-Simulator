@@ -2,7 +2,7 @@
 
 Status: schema and empty registry foundation; no recipe is approved for production execution.
 Date: 2026-12-24
-Schema: `data/production/recipe-registry.schema.json` (v1.2.0)
+Schema: `data/production/recipe-registry.schema.json` (v1.3.0)
 Registry: `data/production/recipe-registry.json`
 
 ## 1. Purpose and ownership
@@ -117,3 +117,12 @@ Next runtime slice after approved recipe rows: idempotent material issue to WIP 
 ## 7. Legacy compatibility route inventory
 
 `data/production/legacy-route-map.json` is a separate, staging-only inventory of existing legacy routes; its schema is `data/production/legacy-route-map.schema.json`. It does not create recipes, approve quantities, or enable execution. Route IDs and commodity IDs are transcribed from live legacy configuration. Unverified process, product-form, actor, recipe ID and revision fields remain null. The registry API validates the map and the resolver remains read-only/fail-closed. Kelapa is explicitly excluded under D-001. Do not wire this map into `processCommodity()` until exact route identity, owner-approved recipe revision, claim lineage, compatible units and all operational gates are established.
+
+
+## 13. Schema v1.3.0 — commodity-tagged research evidence query
+
+- Source records may carry `commodityIds` and an `applicabilityScope`: direct observation, recipe candidate, related input, cross-species, cross-region, subsector macro, national price frame, unverified media lead or unmapped.
+- The runtime registry exposes read-only `getResearchEvidence(commodityId)`, returning matching tagged source records and claim locators as defensive copies.
+- The existing browser loader fetches `data/production/recipe-registry.json`; the expanded evidence registry is therefore loaded by the existing game runtime. This is evidence access, not a recipe executor or automatic parameter promotion.
+- Cross-species and cross-region findings are reference evidence only. Do not transfer them to another species, region, cultivar, season or production system without validation.
+- Registry remains `staging_blocked`, `recipes: []`, and `unconverted_simulation_market_units`. All new research claims remain `research_only` or `blocked`; no price, FCR, yield, BOM, HPP or physical conversion is activated.
