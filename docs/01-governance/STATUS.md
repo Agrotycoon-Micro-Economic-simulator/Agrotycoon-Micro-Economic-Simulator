@@ -727,3 +727,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - First CI attempts exposed malformed test-source line breaks and incomplete fixtures. They were corrected without weakening resolver or registry requirements. The final exact-SHA run passed.
 - No PO, invoice, BAST/GRN, payment proof, PIB, customs assessment or treasury opening statement was invented or entered. No production transaction is runtime-eligible; fiscal adapter remains read-only. No owner decision, game price, recipe, physical conversion, tax rate or TODO percentage was promoted.
 - **Next:** controlled evidence intake from original artifacts; map existing national procurement/import trace IDs to PO/invoice/receipt/payment/customs documents; model partial receipts/payments, amount/currency matching, reversals and idempotency; only then revisit fiscal adapter activation gates.
+
+
+## 2026-12-25 — documentation checkpoint for transaction evidence registry
+
+- Documentation commit `13176d8ad9f5b56db46e6f85f166f58ea4c8cb8b` (parent `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`) records the transaction-document registry foundation, the 0-document staging block and exact CI result.
+- Added 11 individual commit reports for the implementation/fix sequence and report `commit-reports/2026-12-25-13176d8ad9f5.md`.
+- Code/test SHA remains `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`, verified by Actions run `51754209930`. Documentation descendants are not separately CI-verified.
