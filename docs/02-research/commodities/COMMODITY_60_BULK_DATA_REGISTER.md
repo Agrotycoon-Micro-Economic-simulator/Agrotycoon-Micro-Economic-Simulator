@@ -1436,3 +1436,45 @@ Normalization is a direct area conversion to the catalogue's 4 m² crop unit, no
 ### SIJAGUNG in the market-stage bridge
 
 September 2026 local corn KA 14% feedmill procurement is now available as processorPurchase observations (national plus Sumatera, Jawa, Kalimantan and Sulawesi region groups). The quote is historical and opt-in, not a farmer price, finished-feed price, or endogenous game market price. SPORA feed dashboard displayed prices without an explicit unit are retained as raw displayed values only and are blocked from Rp/kg HPP use.
+
+
+## 2026-12-25 — Translasi output produksi tahunan lintas komoditas dan KKP perikanan budidaya
+
+### Data baru KKP yang terintegrasi
+Sumber resmi KKP, Ditjen Perikanan Budidaya, *Rencana Strategis 2025–2029*, Tabel 1, menyajikan produksi budidaya pembesaran tervalidasi sampai 2024 (snapshot validasi Oktober 2025). Data 2024 yang terhubung ke katalog:
+- Nila: 1.563.327 ton/tahun.
+- Lele: 1.158.418 ton/tahun.
+- Patin: 383.209 ton/tahun.
+- Gurami: 161.402 ton/tahun.
+- Udang agregat: 958.463 ton/tahun, disimpan sebagai sumber-only; tidak dipetakan ke udang vaname karena tidak ada pemisahan spesies.
+
+Seri 2020–2024 disimpan untuk empat spesies ikan dan agregat udang. Data produksi pembesaran dibedakan dari produksi benih/hatchery. Angka 2025** KKP tidak menggantikan angka 2024 tervalidasi karena statusnya sangat sementara.
+
+### Translasi lintas 60 komoditas
+Crosswalk existing kini membangun `annualProductionEvidence` per baris katalog dari data sumber yang telah tersedia:
+- Padi: produksi GKG 2024 (terpisah dari beras konsumsi).
+- Jagung: produksi pipilan kering 2025 pada KA 14%.
+- Hortikultura: 18 record produksi nasional 2025; kuintal dikonversi ke kg dengan faktor 100, bentuk cabai besar/keriting tetap dicatat sebagai komponen sumber.
+- Palawija sekunder: 5 komoditas 2024 (kedelai, kacang tanah, kacang hijau, ubi kayu, ubi jalar).
+- Perkebunan: 7 komoditas 2024 (kelapa sawit, kelapa, karet, kopi, kakao, teh, tebu); ribu ton dikonversi ke ton dengan faktor 1.000.
+- Peternakan: 8 seri output 2025 (daging sapi/meatyield, daging ayam broiler, telur ayam layer, susu segar, daging kambing, daging domba, telur itik, daging itik).
+- Perikanan budidaya: 4 spesies ikan yang exact-matched ke katalog.
+
+Semua hasil merupakan referensi output nasional tahunan, bukan output per lahan/ekor/siklus, bukan alokasi bulanan, bukan pasokan harian, dan bukan stok NPC. Preview bertanda `runtimeEligible:false`, `dailySupplyDerived:false`, `physicalFarmYieldDerived:false`. Konversi unit hanya dilakukan bila faktor unit sumber eksplisit.
+
+### Batas dan gap yang tetap terbuka
+- Udang vaname belum menerima output KKP karena data yang tersedia adalah agregat udang.
+- Komoditas yang belum tercakup tidak diberi nol; tetap `butuh_riset_lanjutan`.
+- Angka output tahunan tidak boleh dibagi 365 untuk membuat produksi harian.
+- Data panen nasional tidak membuktikan hasil usaha per 4 m², per kolam, per ekor, survival rate, FCR, atau siklus.
+- Tidak ada harga, HPP, recipe, yield game, stok, harga runtime, atau parameter Tier 1–4 yang dipromosikan.
+
+### Files
+- `js/real_economic_data.js`
+- `js/commodity_evidence_crosswalk.js`
+- `data/production/recipe-registry.json`
+- `tests/commodity-evidence-crosswalk.test.js`
+- `tests/production-recipe-registry-schema.test.js`
+- `tests/production-recipe-registry-runtime.test.js`
+
+Registry: 47 source records / 0 recipes. TODO percentages unchanged.
