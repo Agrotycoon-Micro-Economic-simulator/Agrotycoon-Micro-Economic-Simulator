@@ -859,9 +859,9 @@ test("price evidence coverage exposes mapped and missing commodity IDs without a
  const {api}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
  assert.equal(snapshot.commodityCount,60);
- assert.equal(snapshot.priceEvidenceCommodityCount,46);
- assert.equal(snapshot.priceEvidenceMissingCommodityIds.length,14);
- for(const id of ["jahe","kunyit","lengkuas","serai","tebu","teh","stroberi","vanili","kapas","tembakau","sapi_perah","domba","madu","jamur_tiram"]){
+ assert.equal(snapshot.priceEvidenceCommodityCount,53);
+ assert.equal(snapshot.priceEvidenceMissingCommodityIds.length,7);
+ for(const id of ["serai","teh","stroberi","kapas","domba","madu","jamur_tiram"]){
   assert.ok(snapshot.priceEvidenceMissingCommodityIds.includes(id),id);
  }
  for(const id of ["lele","nila","gurami","patin","durian","alpukat","melon","nanas","sawi"]){
