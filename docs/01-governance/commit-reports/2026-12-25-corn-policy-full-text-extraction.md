@@ -24,3 +24,9 @@
 
 ## Next
 Reconcile the study's corn price series with original BPS monthly tables; verify SPORA metadata and price units; continue 60-commodity evidence coverage and approval-registry resolution.
+
+
+## Post-commit CI correction
+
+- Exact-SHA run `51736912344` on commit `4349676c8921d48ee5b24b38746b5e6143364931` failed in the production recipe registry runtime suite because the new record used unsupported `verificationStatus=reviewed_with_limitations`; this also caused downstream loader/route tests to fail closed. Other earlier workflow steps passed.
+- Corrective commit changes only the registry status enum to the already-supported `corroborated`. The detailed limitations remain explicit in claim-level statements and `blocked` operational eligibility; no schema relaxation or runtime promotion is made.
