@@ -699,3 +699,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - No production runtime grants exist in D-001–D-012. No price, recipe, yield, fiscal posting, inflation basket, physical conversion or game parameter was promoted. Government adapter remains read-only; transaction-document registry remains a blocker.
 - The file `/undefined` was inspected. It contains only a duplicated two-line CSV QA note; Git history shows it was introduced with the 21 December HS6 CSV integrity correction. It is not a research dataset or engine input. It remains untouched pending owner approval under D-010.
 - Task IDs, percentages and scope remain unchanged. See the individual commit reports under `docs/01-governance/commit-reports/`.
+
+
+
+## 2026-12-25 — commit-report reconciliation
+
+- Current documentation HEAD: `a5af8ea2962bac6159b2d654abbe4135d56d6964` (documentation-only report batch; parent `35c5050d577f6279c35755699b12976728d276a9`).
+- Added 25 individual commit reports covering the resolver code/test sequence and governance/contract/handoff updates. Each report distinguishes exact-SHA verification from the cumulative successful code/test SHA.
+- Last code/test SHA remains `6c8ac750c6441702ad6bef88f9632c3ca3e59205`, verified by run `51747410743`. This report-only HEAD is not itself a code/test CI target.

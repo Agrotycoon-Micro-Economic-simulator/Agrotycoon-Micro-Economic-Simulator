@@ -666,3 +666,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - CI run `51747410743` passed on exact source/test SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`. This SHA is the tested code checkpoint; subsequent documentation-only commit is not covered by that run.
 - Fiscal adapter remains read-only; no canonical transaction-document registry is yet populated/wired. Fiscal runtime activation remains blocked. Registry remains 40 source records / 0 recipes. No game values or task percentages changed.
 - File `/undefined` is a duplicate CSV QA note first introduced by the 21 December HS6 integrity correction; content is already represented in QA documentation. It was not deleted because D-010 requires owner approval for deletion.
+
+
+
+## 2026-12-25 — commit-report reconciliation
+
+- Current documentation HEAD: `a5af8ea2962bac6159b2d654abbe4135d56d6964` (documentation-only report batch; parent `35c5050d577f6279c35755699b12976728d276a9`).
+- Added 25 individual commit reports covering the resolver code/test sequence and governance/contract/handoff updates. Each report distinguishes exact-SHA verification from the cumulative successful code/test SHA.
+- Last code/test SHA remains `6c8ac750c6441702ad6bef88f9632c3ca3e59205`, verified by run `51747410743`. This report-only HEAD is not itself a code/test CI target.
