@@ -1392,7 +1392,7 @@
           "operationalEligibility": "research_only"
         },
         {
-          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C02",
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C05",
           "claimType": "other",
           "statement": "Tabel Statistik BPS tahun 2025 mencatat 10 perusahaan berstatus penanaman modal asing dan 190 penanaman modal dalam negeri, total 200. Kategori lainnya ditampilkan sebagai dash dan tetap null, bukan nol teramati.",
           "locator": "Tabel Statistik BPS Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Status Permodalan, 2025; diperbarui 15 Juli 2026.",
