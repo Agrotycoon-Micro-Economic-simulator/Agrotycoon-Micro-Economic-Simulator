@@ -75,7 +75,7 @@ TODO.md tetap menjadi register progres lengkap. Snapshot task utama:
 - AT-010 40%; AT-021 65%.
 - AT-029 30%; AT-030 40%; AT-031 32%; AT-039 20%.
 
-Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi ini. Exact-SHA run `51773295469` pada `9f384fb106cdf6932ac945b0e9046277a436c082` lulus seluruh langkah workflow; kegagalan fixture pada dua SHA percobaan sebelumnya dicatat dalam commit reports. Kode helper dan test yang hijau hanya menutup fondasi validasi/rekonsiliasi, bukan intake bukti aktual atau integrasi fiscal runtime.
+Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi dan intake integritas ini. Exact-SHA run `51773833915` pada `464ff6d4df0faf9115e97e2d186dfbe94072d766` lulus seluruh 19 langkah workflow, termasuk suite SHA-256 baru, browser smoke, dan E2E. Kegagalan fixture pada dua SHA percobaan rekonsiliasi sebelumnya dicatat dalam commit reports. Helper integritas hanya memeriksa byte dan digest; helper tersebut belum menyimpan artefak, memverifikasi penerbit/counterparty, atau menutup intake bukti aktual dan integrasi fiscal runtime.
 
 ## 5. Prioritas berikutnya
 
