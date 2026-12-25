@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 945d65d54e1e44def889ec3f832c4fdeb56271e8
-latest_ci_run_id: 51795999344
-latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-livestock-cost-share-index-translation.md
+latest_code_test_sha: 5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df
+latest_ci_run_id: 51800579092
+latest_ci_result: pending_exact_sha_verification
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-annual-production-output-translation.md
 ---
 
 # Agrotycoon — status snapshot
@@ -131,11 +131,20 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Semua preview `runtimeEligible:false`, `normalizationApplied:false`; tidak ada harga/HPP/resep/yield/FCR/parameter runtime yang dipromosikan.
 - Exact-SHA CI run `51795999344` pada `945d65d54e1e44def889ec3f832c4fdeb56271e8` lulus seluruh 20 langkah terkonfigurasi, termasuk browser smoke dan E2E. Run awal `51795877599` gagal hanya karena assertion floating-point eksak (`100.11000000000001` vs `100.11`); assertion diperbaiki menggunakan toleransi `1e-9`, tanpa membulatkan data sumber.
 
+
+## 2K. Translasi output produksi tahunan lintas komoditas
+
+- Crosswalk existing membangun `annualProductionEvidence` dari dataset resmi yang sudah tersedia, dipisah menurut bentuk produk, periode, satuan, dan cakupan. Kelompok sumber: padi GKG 2024; jagung KA14 2025; 18 hortikultura 2025; 5 palawija sekunder 2024; 7 perkebunan 2024; 8 seri output peternakan 2025; dan 4 spesies ikan budidaya 2024.
+- KKP Ditjen Perikanan Budidaya, Renstra 2025–2029 Tabel 1 (data tervalidasi Oktober 2025): nila 1.563.327 ton; lele 1.158.418 ton; patin 383.209 ton; gurami 161.402 ton. Agregat udang 958.463 ton disimpan tanpa pemetaan ke udang vaname karena bukan data spesifik Litopenaeus vannamei.
+- Translasi satuan hanya memakai faktor sumber eksplisit: kuintal→kg (×100), ribu ton→ton (×1.000). Tidak ada konversi output nasional menjadi hasil per lahan/ekor/kolam, siklus, pasokan harian, atau stok NPC.
+- Registry 47 source records / 0 recipes. Semua preview `runtimeEligible:false`, `dailySupplyDerived:false`, `physicalFarmYieldDerived:false`. Tidak ada HPP, harga, resep, FCR, atau parameter Tier 1–4 runtime yang diaktifkan.
+- Candidate code/test SHA `5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df`; exact-SHA Actions run `51800579092` queued saat pembaruan ini. Run sebelumnya `51800433446` gagal karena source record baru memakai applicabilityScope dan claimType di luar enum schema; diperbaiki sesuai schema (`subsector_macro`, `other`) tanpa mengubah observasi.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 46 source records; 0 recipes |
+| Research evidence registry | 47 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
