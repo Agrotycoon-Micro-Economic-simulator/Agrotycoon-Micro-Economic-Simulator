@@ -513,3 +513,14 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Setiap perubahan material harus ditinjau dengan rubrik supervisor. Laporan harus membedakan verified, not verified, dan checklist-only. Status workflow `action_required`/queued/skipped/absent tidak boleh disebut PASS.
 - Pemeriksaan wajib memastikan pekerjaan pemerintah/fiskal/makro tetap paralel dan tidak tersisih oleh pekerjaan produksi. Semua gate D-001, D-009, NULL, sourcing, CAPEX/OPEX, pinjaman, konsolidasi, dan kompatibilitas save tetap mengikat.
 - Catatan watchdog historis yang menyatakan file belum ditemukan adalah benar pada saat pemeriksaan lama, tetapi telah disupersede oleh temuan commit `19f2ece` di `main` dan integrasi policy ke branch aktif ini.
+
+
+## 12. Audit identitas dua rute produksi legacy — 2026-12-25
+
+- Audit lengkap: `docs/04-economic-models/LEGACY_PRODUCTION_ROUTE_IDENTITY_AUDIT.md`; baseline awal audit `9a775d7ff817cefeb0cd21cceb2e584a3cfb57fa`.
+- Dua route: cabai merah → sambal kemasan 250 g dan jagung pipilan kering → jagung bakar. Route map tetap `staging_blocked`; processId, productFormId, actorId, recipeId dan revision tetap null; physical conversion disabled; registry 9 source records / 0 recipe rows.
+- Temuan: konflik definisi Tier 4 antara `js/production_tiers.js` (“Spesialisasi Nasional”) dan integrated tier contract (distribusi khusus/realisasi nilai akhir). Jangan pilih definisi sendiri; butuh keputusan owner/kontrak otoritatif.
+- `js/land.js::processCommodity()` belum memakai route resolver/recipe registry. Executor legacy masih membaca langsung `COMMODITY_ECONOMICS`; staging-blocked route map tidak menonaktifkan executor lama.
+- Quantity ratio legacy memakai label kg tetapi state/metadata tetap `unconverted_simulation_market_units`. Cabai test fixture memakai otherCost 2.500 dan outputUnit unit, sedangkan konfigurasi live 4.500 dan kemasan; test fixture tidak mengesahkan konfigurasi live. Tidak ditemukan kasus jagung pada file runtime test yang diperiksa.
+- Tidak ada kode/runtime, recipe, physical conversion, harga, yield, machine cost, atau persentase yang berubah. AT-039 20%; AT-005 55%; AT-006 15%; AT-008 50%; AT-021 65%. D-001 immutable; D-009 active.
+- Langkah aman: kumpulkan evidence khusus produk; tetapkan process/product-form/actor; selesaikan konflik tier; audit adapter route map → resolver; baru rancang integrasi bertahap dengan parity tests dan rollback. Government/fiscal/macro tetap paralel di AT-030/031/033/034.
