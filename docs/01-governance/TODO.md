@@ -427,3 +427,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 source intake checkpoint: five new claim-level records indexed in the existing registry (33 sources total, 0 recipes). AT-021 evidence inventory expanded, but AT-002/AT-003 numeric extraction and AT-006 production model percentages remain unchanged pending full table/method extraction and runtime integration.
+
+
+- 2026-12-25 implementation gap from code audit: `unit_economics.js` previously recognized only four evidence kinds and rejected owner business/manual calculation, official-statistic aliases, technical demonstration and secondary-claim classes. AT-020/AT-021 now require these claim classes to be recognized without converting design parameters into empirical facts. Runtime promotion remains separately gated.

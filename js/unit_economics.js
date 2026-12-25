@@ -12,14 +12,17 @@
   "use strict";
 
   const finiteNonNegative = value => typeof value === "number" && Number.isFinite(value) && value >= 0;
-  const evidenceKinds = new Set(["official_observation", "derived_from_source", "game_parameter", "experimental_assumption"]);
+  const evidenceKinds = new Set(["official_observation", "official_statistic", "empirical_observation", "derived_from_source", "derived_indicator", "owner_business_record", "owner_manual_calculation", "technical_demonstration", "secondary_claim", "owner_design_parameter", "game_parameter", "experimental_assumption"]);
 
   function evidenceStatus(evidence) {
     if (!evidence || !evidence.kind || !evidenceKinds.has(evidence.kind)) return "unknown";
-    if ((evidence.kind === "official_observation" || evidence.kind === "derived_from_source") &&
-        typeof evidence.sourceUrl === "string" && evidence.sourceUrl.trim() &&
-        typeof evidence.period === "string" && evidence.period.trim()) return "source-backed";
-    if (evidence.kind === "game_parameter" || evidence.kind === "experimental_assumption") return "assumption";
+    const sourceLocator = typeof evidence.sourceUrl === "string" && evidence.sourceUrl.trim() ||
+      typeof evidence.sourceLocator === "string" && evidence.sourceLocator.trim();
+    const periodPresent = evidence.period != null && String(evidence.period).trim() !== "";
+    const ownerConfirmed = evidence.ownerConfirmed === true && sourceLocator;
+    const empiricalKinds = new Set(["official_observation", "official_statistic", "empirical_observation", "derived_from_source", "derived_indicator", "owner_business_record", "owner_manual_calculation", "technical_demonstration", "secondary_claim"]);
+    if (empiricalKinds.has(evidence.kind) && sourceLocator && (periodPresent || ownerConfirmed)) return "source-backed";
+    if (evidence.kind === "game_parameter" || evidence.kind === "owner_design_parameter" || evidence.kind === "experimental_assumption") return "assumption";
     return "incomplete-provenance";
   }
 

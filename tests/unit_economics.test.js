@@ -261,3 +261,17 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   assert.equal(economics.validateScenario(missingAffiliateIdentity).ok, false,
     "affiliate share requires an explicit source business identity");
 }
+
+
+// Multi-source evidence classes accepted by the economics engine. A source-backed
+// owner record/manual calculation is not downgraded to an unsupported assumption;
+// a game design parameter remains explicitly classified as an assumption.
+{
+  const locator = { kind: "owner_business_record", sourceLocator: "owner://business-record/001", period: "owner-confirmed" };
+  assert.equal(economics.evidenceStatus(locator), "source-backed");
+  assert.equal(economics.evidenceStatus({ kind: "owner_manual_calculation", sourceLocator: "owner://calculation/001", period: "2026" }), "source-backed");
+  assert.equal(economics.evidenceStatus({ kind: "official_statistic", sourceUrl: "https://bps.go.id/table", period: "2025" }), "source-backed");
+  assert.equal(economics.evidenceStatus({ kind: "technical_demonstration", sourceUrl: "https://youtube.com/watch?v=example", period: "published-2025" }), "source-backed");
+  assert.equal(economics.evidenceStatus({ kind: "owner_design_parameter", sourceLocator: "D-012", period: "2026" }), "assumption");
+  assert.equal(economics.evidenceStatus({ kind: "owner_business_record", sourceLocator: "owner://missing-period" }), "incomplete-provenance");
+}

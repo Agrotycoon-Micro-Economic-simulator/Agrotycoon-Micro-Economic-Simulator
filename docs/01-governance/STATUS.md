@@ -550,3 +550,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Registry source count increases from 28 to 33; recipe count remains 0. All new claims remain `research_only`; no game parameter, BOM, HPP, yield, FCR default, physical conversion or runtime behavior was promoted.
 - Exact verified metadata: BPS livestock establishment survey includes 2025 workers, livestock, production costs and revenue; BPS crop producer prices cover 37 provinces excluding DKI Jakarta; livestock/fisheries producer prices cover 38 provinces. The Rahmita et al. broiler experiment and Mahardika et al. BSF-feed feasibility study provide study-specific evidence only.
 - Full numeric BPS table extraction and the full BSF case-study cost-boundary audit remain open. No TODO percentages changed. Source/data changes require exact-SHA CI before being described as validated.
+
+
+## 2026-12-25 — unit-economics evidence-class compatibility patch
+
+- `js/unit_economics.js` now recognizes owner business records, owner manual calculations, official statistics/observations, derived indicators, technical demonstrations and secondary claims as distinct source-backed evidence classes when a locator and period/owner-confirmed basis are present. Owner design parameters, game parameters and experimental assumptions remain explicitly classified as assumptions.
+- Added regression assertions for accepted source classes and missing provenance. Updated production registry runtime test expected source count to 33 and checks that newly added BPS/BSF claims remain research-only.
+- This patch does not alter any game prices, recipes, HPP, yield/FCR defaults, physical conversion, or D-001 benchmark. Exact-SHA CI is pending.
