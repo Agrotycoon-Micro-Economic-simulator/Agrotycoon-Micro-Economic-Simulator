@@ -170,3 +170,8 @@ Additional scope cautions: species activity counts overlap because a company may
 ## BPS 2025 enterprise-count evidence boundary
 
 The BPS 2025 large/small livestock establishment table reports 200 incorporated establishments by legal form (PT/CV/Firma 187, BUMN 3, cooperative 2, foundation 8). This is a market-structure/context indicator only. It is not a sample of household farms, a count of active operators in the cited table, or a production denominator. Do not divide national costs, output, or revenue by this count to fabricate per-company or per-head unit economics. Missing activity/status/species fields remain null. The integrated engine exposes the count with `runtimeEligible:false` and `gamePriceTranslationAllowed:false`.
+
+
+## BPS 2023 aggregate company-cost evidence boundary
+
+The BPS 2023 company publication provides national totals for wages, fuel, electricity/water, feed, medicines and other expenses, plus feed subcategories. These are aggregates for incorporated large/small livestock enterprises and are explicitly provisional. They may support national historical context and research-only cost composition, but not commodity-specific HPP, per-head/per-kg cost, or household-farm unit economics. Do not divide national aggregates by enterprise count to synthesize a unit cost. Preserve the published Rp0.01 million discrepancy between the sum of expense components and the reported total.
