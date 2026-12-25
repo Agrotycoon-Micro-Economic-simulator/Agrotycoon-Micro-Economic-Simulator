@@ -123,6 +123,20 @@
       });
     }
 
+    const horticulturePrices=data.horticultureProducerPrices2024;
+    if(horticulturePrices&&Array.isArray(horticulturePrices.observations)){
+      horticulturePrices.observations.forEach(row=>{
+        if(!row||!catalogIds.has(String(row.commodityId))||!finitePrice(row.value))return;
+        add({value:row.value,unit:row.unit,period:String(horticulturePrices.referenceYear),
+          geography:"Indonesia",geographyLevel:"national",
+          source:(horticulturePrices.source.publisher||"Badan Pusat Statistik")+" — "+(horticulturePrices.source.title||"producer price statistics"),
+          sourceUrl:horticulturePrices.source.url||null,type:"official_historical_observation",
+          frequency:"annual_average",qualityStatus:"official_bps_producer_price_annual_average",
+          note:"BPS national annual-average producer price; preserve original table unit. Do not convert per-10-fruit or per-100-kg quotes without a validated physical denominator."},
+          "producer",row.commodityId);
+      });
+    }
+
     const regional=data.regionalConsumerPrices2025;
     if(regional&&regional.records&&Array.isArray(regional.columns)){
       Object.entries(regional.records).forEach(([province,values])=>{
