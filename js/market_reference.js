@@ -95,6 +95,20 @@
         qualityStatus:row.qualityStatus,note:"Original source commodity identifier retained: "+row.commodity},stage,row.commodity,target);
     });
 
+    const aquaculturePrices=data.aquacultureProducerPrices2024;
+    if(aquaculturePrices&&Array.isArray(aquaculturePrices.observations)){
+      aquaculturePrices.observations.forEach(row=>{
+        if(!row||!catalogIds.has(String(row.commodityId))||!finitePrice(row.nationalAverageRpKg))return;
+        add({value:row.nationalAverageRpKg,unit:"Rp/kg",period:String(aquaculturePrices.referenceYear),
+          geography:"Indonesia",geographyLevel:"national",
+          source:(aquaculturePrices.source.publisher||"Badan Pusat Statistik")+" — "+(aquaculturePrices.source.title||"producer price statistics"),
+          sourceUrl:aquaculturePrices.source.url||null,type:"official_historical_observation",
+          qualityStatus:"official_bps_annual_average",
+          note:"BPS aquaculture-group producer price, national annual average. Monthly series available only where explicitly transcribed; not a retail or live-stock quote."},
+          "producer",row.commodityId);
+      });
+    }
+
     const regional=data.regionalConsumerPrices2025;
     if(regional&&regional.records&&Array.isArray(regional.columns)){
       Object.entries(regional.records).forEach(([province,values])=>{
