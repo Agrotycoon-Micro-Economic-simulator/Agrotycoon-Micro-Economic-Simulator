@@ -277,14 +277,17 @@
       if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
         d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
     }
-    const honey=data.honeyForestOutput2024Secondary;
+    const honey=data.honeyForestOutput2024;
     const honeyRecord=honey&&honey.records&&honey.records[commodityId];
-    if(honeyRecord&&Number.isFinite(honeyRecord.productionLitre))add({
-      sourceKey:"honeyForestOutput2024Secondary",publisher:honey.source.publisher,title:honey.source.title,
-      sourceUrl:honey.source.url,referenceYear:honey.referenceYear,sourceValue:honeyRecord.productionLitre,
-      sourceUnit:"litre/year",value:honeyRecord.productionLitre,unit:"litre/year",
-      productForm:honeyRecord.sourceCommodity,qualityStatus:honey.source.qualityStatus
-    });
+    if(honeyRecord&&Array.isArray(honeyRecord.components))for(const component of honeyRecord.components){
+      if(Number.isFinite(component.productionValue))add({
+        sourceKey:"honeyForestOutput2024",publisher:honey.source.publisher,title:honey.source.title,
+        sourceUrl:honey.source.officialUrl,sourceLocator:"Appendix 7 and Appendix 9, printed pages 48–51",
+        referenceYear:honey.referenceYear,sourceValue:component.productionValue,sourceUnit:component.unit,
+        value:component.productionValue,unit:component.unit,productForm:component.productForm,
+        qualityStatus:honey.source.qualityStatus
+      });
+    }
     const biofarmaka=data.biofarmakaProduction2025;
     const bioRecord=biofarmaka&&biofarmaka.records&&biofarmaka.records[commodityId];
     if(bioRecord&&Number.isFinite(bioRecord.productionKg))add({
