@@ -1126,6 +1126,30 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
   note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
  },
+ horticultureProducerPrices2024:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  marketStage:"producer",
+  status:"official_bps_annual_average_producer_price",
+  source:{
+   publisher:"Badan Pusat Statistik, Direktorat Statistik Harga",
+   title:"Statistik Harga Produsen Pertanian Subsektor Tanaman Pangan, Hortikultura, dan Tanaman Perkebunan Rakyat 2024",
+   catalogue:"7103012",
+   publicationNumber:"06200.25011",
+   releaseDate:"2025-04-22",
+   url:"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2024.html",
+   extractionMirror:"https://assets.dataindonesia.id/2025/09/01/1756711285382-92-1.-statistik-harga-produsen-pertanian-subsektor-tanaman-pangan--hortikultura--dan-tanaman-perkebunan-rakyat-2024.pdf",
+   qualityStatus:"official_bps_producer_price_annual_average"
+  },
+  observations:[
+   {commodityId:"sawi",value:857528,unit:"Rp/100 kg",table:"2.1.13",printedPage:79},
+   {commodityId:"alpukat",value:1548425,unit:"Rp/100 kg",table:"2.2.1",printedPage:93},
+   {commodityId:"durian",value:333870,unit:"Rp/10 buah",table:"2.2.3",printedPage:99},
+   {commodityId:"melon",value:936665,unit:"Rp/100 kg",table:"2.2.7",printedPage:111},
+   {commodityId:"nanas",value:118907,unit:"Rp/10 buah",table:"2.2.8",printedPage:114}
+  ],
+  note:"Values are the BPS national annual-average column. Original units are preserved; Rp/10 buah is not converted to Rp/kg without average unit weight. These are producer-stage historical references, not consumer prices or game anchors."
+ },
  aquacultureProducerPrices2024:{
   geography:"Indonesia",
   referenceYear:2024,
