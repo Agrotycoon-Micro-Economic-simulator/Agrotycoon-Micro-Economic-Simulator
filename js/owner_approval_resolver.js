@@ -3,7 +3,7 @@
   "use strict";
   const indexDefault=root.AgroOwnerDecisionIndex||(typeof module!=="undefined"&&module.exports?require("./owner_decision_index.generated.js"):null);
   const nonBlank=value=>typeof value==="string"&&value.trim().length>0;
-  const isoDate=value=>typeof value==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const isoDate=value=>typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value);
   const denied=(code,details={})=>Object.freeze({eligible:false,status:"blocked",code,...details});
   function createResolver(options={}){
     const index=options.decisionIndex||indexDefault;
