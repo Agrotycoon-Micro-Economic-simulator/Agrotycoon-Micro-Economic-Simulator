@@ -51,3 +51,10 @@
 - Published cost shares were added as 100-point index previews. Green chili sums to 100.00%; big red chili 100.01%; curly red chili 99.99%. Mismatches remain flagged; no normalization.
 - All three previews `runtimeCostApplied:false`, `hppEligible:false`, `gamePriceTranslationAllowed:false`, and are explicitly unmapped from runtime catalogue.
 - Code/test SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`; exact-SHA Actions run `51804685096` in progress at addendum creation.
+## Addendum — broiler annual cost per reported denominator head
+
+- Added `AgroUnitEconomics.previewPublishedCostPerDenominatorHead(profile)` and exposed it in Crosswalk for `ayam_pedaging` using BPS UTP denominator 5,000 final-stock heads for reference period 2023-06-01/2024-05-31.
+- Later BPS *Livestock in Figures 2025*, Table 8.3.10: annual production cost Rp126,445.06 thousand / 5,000 = Rp25,289.012 per reported denominator head; feed Rp16,350.924/head; reported income Rp5,112.60/head. Arithmetic reconciles within Rp0.01 thousand.
+- Original SEP 2024 Table 2.10 transcription remains separately preserved: cost Rp126,445.08 thousand / 5,000 = Rp25,289.016/head; published income differs from production minus cost by Rp3,076.75 thousand. No silent selection or overwrite.
+- Both are annual UTP denominator-head previews, not per production cycle, per kg, or HPP. Runtime cost/game parameter eligibility remains false.
+- Previous SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`, run `51804685096`, passed all configured CI steps including browser smoke/E2E. New code/test SHA `401f89e3223116c7f8171ef2ec49e640c249c071`; exact-SHA run `51804979467` queued at addendum creation.
