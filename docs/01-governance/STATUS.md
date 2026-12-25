@@ -5,7 +5,7 @@ updated_at: 2026-12-25
 latest_code_test_sha: 808fd6de0df8706f1284523f31a794b8c21aa84c
 latest_ci_run_id: 51779087045
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2023-baseline.md
 ---
 
 # Agrotycoon — status snapshot
@@ -25,10 +25,9 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Code/test SHA: `6284894039dec4354a31e31f11a3b752da03b973`.
-- GitHub Actions run: `51775594447`.
-- Hasil: **success pada exact SHA**. Seluruh langkah workflow terkonfigurasi lulus, termasuk regresi translasi struktur biaya peternakan 2024, validasi registry 41 sumber, market/NPC/accounting, Library staging, transaction-document registry, original-artifact SHA-256 integrity, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, seluruh standalone regressions, browser smoke, dan E2E.
-- SHA tersebut adalah checkpoint kode/test untuk translasi komposisi biaya peternakan. Commit dokumentasi setelahnya tidak otomatis tercakup oleh run ini; jangan menyebut SHA dokumentasi sebagai exact-SHA CI baru.
+- Latest verified code/test SHA: `808fd6de0df8706f1284523f31a794b8c21aa84c`.
+- Exact-SHA GitHub Actions run: `51779087045`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
+- Candidate code/data update: `ebbc7f09fe9a7ef4977ebc88b52f026637421277`; exact-SHA CI untuk update BPS 2023 masih menunggu hasil. Jangan klaim commit ini terverifikasi sebelum workflow selesai.
 
 ## 2A. Translasi riset struktur biaya peternakan 2024
 
@@ -124,3 +123,14 @@ Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi dan intake integ
 5. Kontrak domain dan research register yang relevan.
 
 STATUS ini adalah pintu masuk ringkas; histori dan detail implementasi dipertahankan di handoff bulanan, TODO, kontrak, audit, dan commit reports.
+
+
+## 2D. BPS company-level livestock cost baseline 2023
+
+- Publikasi BPS *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023*, Volume 14 (2024), Nomor Publikasi 05200.2307, Katalog 5303007. Observasi tahun 2023, pengumpulan 2024; tabel biaya diberi status angka sementara/provisional.
+- Tabel 3.9: total pengeluaran nasional Rp2.473.816,46 juta. Komponen: upah 340.798,14; BBM/pelumas 36.195,65; listrik/air 22.776,34; pakan 1.685.527,29; obat 25.892,81; lainnya 362.626,24 (semua juta rupiah). Jumlah komponen Rp2.473.816,47 juta; selisih Rp0,01 juta terhadap total terbitan dipertahankan.
+- Tabel 3.8: pakan hijauan 528.772,38; konsentrat 908.761,52; pakan lain 247.993,39 juta rupiah.
+- Tabel 3.6–3.7: 5.717 pekerja (4.499 tetap, 1.218 honorer); upah total 340.798,14 juta rupiah.
+- Diintegrasikan sebagai konteks agregat nasional ke modul livestock existing dan global crosswalk; tidak dipetakan ke komoditas karena tidak ada unit cost spesifik komoditas. Semua klaim research_only; tidak ada HPP/recipe/yield/harga/runtime.
+- Data 2023 provisional, ringkasan 2024, dan legal-form count 2025 tidak dijadikan satu tren pertumbuhan tanpa rekonsiliasi denominator/cakupan. Ekstraksi publikasi penuh 2025 masih terbuka.
+
