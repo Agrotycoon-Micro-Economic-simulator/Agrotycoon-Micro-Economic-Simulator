@@ -984,6 +984,50 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"annual_provincial_reference_only_no_daily_stock_or_harvest_curve",
   note:"All 38 BPS province rows are loaded. Provincial rounded rows do not sum exactly to published national totals: differences are preserved by commodity (thousand tonnes) and must not be silently redistributed. The table aggregates estate-crop production; product form/quality can differ (e.g. oil palm bunches versus crude palm oil). Do not inject into physical NPC inventory or daily supply until product-form and harvest-calendar conversions are validated."
  },
+ aquacultureProduction2024Validated:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  unit:"tonne/year",
+  status:"official_validated_national_aquaculture_growout_output",
+  validationDate:"2025-10",
+  source:{
+   publisher:"Kementerian Kelautan dan Perikanan, Direktorat Jenderal Perikanan Budidaya",
+   title:"Rencana Strategis Direktorat Jenderal Perikanan Budidaya 2025–2029; validated production achievement table sourced from Portaldata KKP",
+   url:"https://ppid.kkp.go.id/media/uploads/document_information_public/2025-2029_Kepdirjen_No_473_Th_2025_Rencana_Strategis.pdf",
+   corroboratingTableUrl:"https://portaldata.kkp.go.id/portals/data-statistik/prod-ikan/tbl-statis/d/35",
+   sourceLocator:"Table 1, validated aquaculture production achievement 2020–2024; validation snapshot October 2025",
+   qualityStatus:"official_validated_national_annual_output"
+  },
+  nationalTotalsTon:{
+   udang_all_species:958463,
+   nila:1563327,
+   lele:1158418,
+   patin:383209,
+   gurami:161402
+  },
+  catalogMapping:{
+   nila:"nila",
+   lele:"lele",
+   patin:"patin",
+   gurami:"gurami"
+  },
+  unmappedProducts:{
+   udang_all_species:{
+    reason:"Source reports aggregate shrimp production, not Litopenaeus vannamei-only output; cannot map to udang_vaname.",
+    catalogCommodityId:null,
+    status:"species_specific_mapping_blocked"
+   }
+  },
+  historicalSeriesTon:{
+   lele:{2020:993768,2021:1041422,2022:1101625,2023:1136619,2024:1158418},
+   nila:{2020:1172633,2021:1300529,2022:1356654,2023:1368542,2024:1563327},
+   patin:{2020:327146,2021:332023,2022:340444,2023:348379,2024:383209},
+   gurami:{2020:152669,2021:149170,2022:159572,2023:153939,2024:161402},
+   udang_all_species:{2020:881599,2021:953177,2022:918550,2023:941646,2024:958463}
+  },
+  runtimeUse:"annual_national_growout_output_reference_only_not_farm_yield_or_daily_market_supply",
+  note:"Values are validated national aquaculture grow-out output, not hatchery seed production, farm-level yield, harvest-cycle duration, stocking density, FCR, survival rate, or daily NPC inventory. The separate 2025 KKP series is marked provisional (**) and is not substituted for validated 2024 output. Aggregate shrimp is not treated as vannamei."
+ },
  livestockPopulation2024:{
   geography:"Indonesia",
   referenceYear:2024,
