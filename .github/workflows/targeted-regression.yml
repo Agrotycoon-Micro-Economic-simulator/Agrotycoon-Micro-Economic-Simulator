@@ -45,6 +45,8 @@ jobs:
         run: node --test tests/library-staging-validator.test.js
       - name: Run government transaction document registry regression
         run: node --test tests/government-transaction-document-registry.test.js
+      - name: Run government original-artifact SHA-256 integrity regression
+        run: node --test tests/government-artifact-integrity.test.js
       - name: Run government transaction document content reconciliation regression
         run: node --test tests/government-transaction-reconciliation.test.js
       - name: Run canonical owner approval and evidence resolver regression
