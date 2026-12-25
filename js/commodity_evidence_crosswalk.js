@@ -779,6 +779,8 @@
       unmappedResearchRecords:Object.freeze(unmappedResearchRecords),
       utpCropBenchmarkRecordCount:Object.keys(utpCropRecords).length,
       annualProductionEvidenceCommodityCount:rows.filter(row=>row.annualProductionEvidence.length>0).length,
+      priceEvidenceCommodityCount:rows.filter(row=>row.priceEvidenceStatus!=="no_comparable_price_observation").length,
+      priceEvidenceMissingCommodityIds:Object.freeze(rows.filter(row=>row.priceEvidenceStatus==="no_comparable_price_observation").map(row=>row.commodityId)),
       annualProductionEvidenceRecordCount:rows.reduce((sum,row)=>sum+row.annualProductionEvidence.length,0),
       annualProductionEvidenceRows:Object.freeze(rows.filter(row=>row.annualProductionEvidence.length>0).map(row=>Object.freeze({commodityId:row.commodityId,records:row.annualProductionEvidence}))),
       livestockCostStructureProfileCount:Object.keys((root.REAL_ECONOMIC_DATA||{}).livestockCostStructure2024?.records||{}).length,
