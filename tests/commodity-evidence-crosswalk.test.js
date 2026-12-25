@@ -114,7 +114,7 @@ test("the crosswalk is a populated 60-item research mapping, not only a gap comm
   assert.equal(cornProcurement.runtimePriceApplied,false);
   assert.equal(cornProcurement.gamePriceTranslationAllowed,false);
   assert.equal(result.rows.find(row=>row.commodityId==="padi").regionalCostDriverEvidence.cornFeedmillProcurement,null);
-  const feedmillQuote=maize.marketStageEvidence.find(row=>row.stage==="processorPurchase"&&row.geography==="Indonesia");
+  const feedmillQuote=maize.marketStageEvidence.find(row=>row.stage==="processorPurchase"&&row.geography==="Indonesia"&&row.period==="2026-09");
   assert.ok(feedmillQuote);
   assert.equal(feedmillQuote.value,7191);
   assert.equal(feedmillQuote.period,"2026-09");

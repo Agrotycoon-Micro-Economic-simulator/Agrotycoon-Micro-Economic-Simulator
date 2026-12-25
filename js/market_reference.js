@@ -201,13 +201,17 @@
     [["fertilizerSubsidyHET","fertilizer"],["feedPrices","feed"]].forEach(([key,category])=>{
       (Array.isArray(data[key])?data[key]:[]).forEach(row=>{
         const src=sourceDetails(data,row.source);
+        const displayedValue=Number(row.rpKg);
+        const explicitUnit=row.unit||(category==="fertilizer"?"Rp/kg":null);
+        const unitVerified=explicitUnit==="Rp/kg"&&Number.isFinite(displayedValue)&&displayedValue>0;
         inputCosts.push(Object.freeze({
-          category,item:row.name||row.feed||null,pricePerKg:Number(row.rpKg),
-          unit:"Rp/kg",period:row.period||null,source:src.publisher||row.source||null,
+          category,item:row.name||row.feed||null,displayedValue,
+          pricePerKg:unitVerified?displayedValue:null,
+          unit:unitVerified?"Rp/kg":null,period:row.period||null,source:src.publisher||row.source||null,
           sourceTitle:src.title||null,sourceUrl:src.url||null,
           eligibility:row.eligibleOnly===true?"eligible_recipients_only":"not_specified",
           evidenceStatus:"official_historical_observation",
-          runtimeUse:"reference_only_not_applied_to_hpp"
+          runtimeUse:unitVerified?"reference_only_not_applied_to_hpp":"blocked_missing_explicit_unit"
         }));
       });
     });

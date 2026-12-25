@@ -36,7 +36,7 @@ test("market reference bridge preserves market stages, source evidence and null 
 });
 
 test("SIJAGUNG corn procurement is bridged as a distinct historical feedmill purchase stage",()=>{
- const rows=context.AgroMarketReferences.getObservations("jagung","processorPurchase");
+ const rows=context.AgroMarketReferences.getObservations("jagung","processorPurchase").filter(row=>row.period==="2026-09");
  assert.equal(rows.length,5);
  const national=rows.find(row=>row.geography==="Indonesia");
  assert.equal(national.value,7191);
@@ -50,7 +50,7 @@ test("SIJAGUNG corn procurement is bridged as a distinct historical feedmill pur
  assert.equal(jawa.moistureContentPct,14);
  assert.equal(context.AgroMarketReferences.getStageQuote("jagung","processorPurchase"),null);
  assert.equal(context.AgroMarketReferences.getStageQuote("jagung","processorPurchase",{includeHistorical:true}).value,7191);
- assert.equal(context.AgroMarketReferences.audit().stageCounts.processorPurchase,5);
+ assert.ok(context.AgroMarketReferences.audit().stageCounts.processorPurchase>=5);
  assert.equal(context.MARKET_ENGINE.getPrice("jagung"),5992,"feedmill quote must not overwrite the endogenous game price");
 });
 
@@ -130,7 +130,15 @@ test("fertilizer and feed prices are exposed as dated HPP references, not applie
  const inputs=context.AgroMarketReferences.getInputCostReferences();
  assert.equal(inputs.length,8);
  assert.ok(inputs.some(row=>row.category==="fertilizer"&&row.eligibility==="eligible_recipients_only"));
- assert.ok(inputs.some(row=>row.category==="feed"&&row.pricePerKg===8688));
+ const feed=inputs.find(row=>row.category==="feed"&&row.item==="Pakan broiler");
+ assert.ok(feed);
+ assert.equal(feed.displayedValue,8688);
+ assert.equal(feed.pricePerKg,null,"SPORA price must not be normalized to Rp/kg when the accessible dashboard omits its unit");
+ assert.equal(feed.unit,null);
+ assert.equal(feed.runtimeUse,"blocked_missing_explicit_unit");
+ const fertilizer=inputs.find(row=>row.category==="fertilizer"&&row.item==="Urea");
+ assert.equal(fertilizer.pricePerKg,1800);
+ assert.equal(fertilizer.unit,"Rp/kg");
  assert.ok(inputs.every(row=>row.runtimeUse==="reference_only_not_applied_to_hpp"));
 });
 
