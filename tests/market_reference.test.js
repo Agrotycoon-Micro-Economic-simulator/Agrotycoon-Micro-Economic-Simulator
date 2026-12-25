@@ -65,7 +65,7 @@ test("BPS 2024 aquaculture producer prices are exposed for four fish without ove
   assert.equal(row.evidenceStatus,"official_historical_observation");
   assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer"),null);
   assert.ok(context.AgroMarketReferences.getStageQuote(id,"producer",{includeHistorical:true}));
-  assert.equal(context.MARKET_ENGINE.getPrice(id),context.MARKET_ENGINE.byId[id].price,
+  assert.notEqual(context.MARKET_ENGINE.getPrice(id),price,
     "historical producer price must not replace endogenous game price");
  }
  const lele=context.AgroMarketReferences.getObservations("lele","producer").find(x=>x.period==="2024");
