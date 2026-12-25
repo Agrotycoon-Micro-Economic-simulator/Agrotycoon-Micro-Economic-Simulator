@@ -1528,3 +1528,17 @@ Registry: 47 source records / 0 recipes. TODO percentages unchanged.
 
 ### Safety gates
 No nominal HPP, game price, daily supply, farm-level yield, recipe, FCR, NPC stock, or runtime parameter is derived from annual national output. TODO percentages remain unchanged.
+
+
+## 2026-12-25 — Honey annual output candidate (catalog coverage 60/60)
+
+BPS primary forestry table was not directly retrieved. A government UMKM portal article dated 27 January 2026 reports 2024 national honey production of 18.43 thousand litres and attributes it to BPS Statistik Produksi Kehutanan. This is stored as a secondary citation, not as verified primary output.
+
+- Value retained: 18,430 litre/year.
+- No litre-to-kg conversion is made.
+- The primary table's scope (forest-collected honey versus managed apiary output) remains unresolved.
+- No per-colony productivity, bee population, yield per hive, or production cycle is inferred.
+- Crosswalk now exposes an annual evidence record for all 60 catalogue IDs, with 62 records total. Honey remains `secondary_government_citation_scope_unresolved`, `runtimeEligible:false`.
+- Registry 53 source records / 0 recipes.
+- Final code/test candidate: `913bc6b5f6c3cef7c87d564f2a87de7753183689`; exact-SHA CI result pending at report creation.
+- Batch 3 previous code/test SHA `f13edaeb145b813f8693965ccc93b22f93195334`, run `51800959921`, passed all configured steps including browser smoke and E2E.
