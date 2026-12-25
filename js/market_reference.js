@@ -37,7 +37,7 @@
           observation.normalizedPricePerKg=normalized.pricePerKg;
           observation.normalizedUnit="Rp/kg";
           observation.normalizationStatus="exact_source_transaction_unit_conversion";
-          observation.productForm=normalized.productForm;
+          if(!observation.productForm)observation.productForm=normalized.productForm;
         }
       }
     }
