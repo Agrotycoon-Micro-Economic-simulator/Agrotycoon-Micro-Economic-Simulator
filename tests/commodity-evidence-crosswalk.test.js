@@ -70,6 +70,16 @@ test("physical transaction-unit evidence is exposed separately from price eviden
 });
 test("owner coconut anchor remains distinct from empirical price observations",()=>{
   const {api}=loadRuntimeCrosswalk();
+  assert.equal(api.snapshot.utpBroilerCostPerDenominatorHeadPreviewCount,1);
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging").utpBroilerCostPerDenominatorHeadPreview;
+  assert.equal(broiler.status,"source_conflict_preserved");
+  assert.equal(broiler.laterPublication.perDenominatorHeadRp.productionCost,25289.012);
+  assert.equal(broiler.laterPublication.perDenominatorHeadRp.feedCost,16350.924);
+  assert.equal(broiler.laterPublication.arithmeticStatus,"reconciles_within_source_rounding");
+  assert.equal(broiler.originalSepTranscription.perDenominatorHeadRp.productionCost,25289.016);
+  assert.equal(broiler.originalSepTranscription.arithmeticStatus,"source_reported_income_mismatch_review_required");
+  assert.equal(broiler.runtimeEligible,false);
+  assert.equal(broiler.gameCostParameterApproved,false);
   const coconut=api.snapshot.rows.find(row=>row.commodityId==="kelapa");
   assert.equal(coconut.gameAnchorStatus,"owner_defined_game_parameter");
   assert.equal(coconut.gameAnchorPrice,3500);
