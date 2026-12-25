@@ -137,6 +137,60 @@
       });
     }
 
+    const kramatPrices=data.kramatJatiWholesalePrices2024;
+    if(kramatPrices&&Array.isArray(kramatPrices.observations)){
+      kramatPrices.observations.forEach(row=>{
+        if(!row||!catalogIds.has(String(row.commodityId))||!Array.isArray(row.monthlyValues))return;
+        row.monthlyValues.forEach((value,index)=>{
+          if(!finitePrice(value))return;
+          add({value,unit:kramatPrices.unit,period:kramatPrices.months[index],
+            geography:kramatPrices.geography,geographyLevel:"wholesale_market",
+            source:kramatPrices.source.publisher+" — "+kramatPrices.source.title,
+            sourceUrl:kramatPrices.source.url,type:"official_historical_observation",
+            frequency:"monthly_average",qualityStatus:"official_central_market_monthly_average",
+            productForm:row.productForm,
+            note:"Kramat Jati wholesale market monthly average; not farmgate or national producer price."},
+            "wholesale",row.commodityId);
+        });
+      });
+    }
+    const ponorogoPrices=data.localProducerPricesPonorogo2024;
+    if(ponorogoPrices&&Array.isArray(ponorogoPrices.observations)){
+      ponorogoPrices.observations.forEach(row=>{
+        if(!row||!catalogIds.has(String(row.commodityId))||!finitePrice(row.value))return;
+        add({value:row.value,unit:ponorogoPrices.unit,period:String(ponorogoPrices.referenceYear),
+          geography:ponorogoPrices.geography,geographyLevel:"kabupaten",
+          source:ponorogoPrices.source.publisher+" — "+ponorogoPrices.source.title,
+          sourceUrl:ponorogoPrices.source.url,type:"official_historical_observation",
+          frequency:"annual_average",qualityStatus:"official_local_district_annual_average_producer_price",
+          productForm:row.productForm,
+          note:"Ponorogo district producer price; local annual average, not national price."},
+          "producer",row.commodityId);
+      });
+    }
+    const dairyPrices=data.dairyMilkProducerPrices2025;
+    if(dairyPrices&&Array.isArray(dairyPrices.observations)){
+      dairyPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:dairyPrices.unit,period:String(dairyPrices.referenceYear),
+          geography:row.cooperative+", Indonesia",geographyLevel:"cooperative",
+          source:dairyPrices.source.publisher+" — "+dairyPrices.source.title,
+          sourceUrl:dairyPrices.source.url,type:"official_historical_observation",
+          frequency:"cooperative_observation",qualityStatus:"official_ministry_cooperative_milk_purchase_price",
+          note:"Raw milk purchase price paid to farmers by named cooperative; not retail milk price."},
+          "producer","sapi_perah");
+      });
+      if(finitePrice(dairyPrices.reportedAnnualAverageRpLitre))add({
+        value:dairyPrices.reportedAnnualAverageRpLitre,unit:"Rp/litre",
+        period:String(dairyPrices.referenceYear),geography:"Indonesia; 16 named milk cooperatives",
+        geographyLevel:"multi_cooperative",
+        source:dairyPrices.source.publisher+" — "+dairyPrices.source.title,
+        sourceUrl:dairyPrices.source.url,type:"official_historical_observation",
+        frequency:"reported_annual_average",qualityStatus:"official_ministry_cooperative_milk_purchase_price",
+        note:"Source-reported annual average purchase price; not retail price."
+      },"producer","sapi_perah");
+    }
+
     const regional=data.regionalConsumerPrices2025;
     if(regional&&regional.records&&Array.isArray(regional.columns)){
       Object.entries(regional.records).forEach(([province,values])=>{
