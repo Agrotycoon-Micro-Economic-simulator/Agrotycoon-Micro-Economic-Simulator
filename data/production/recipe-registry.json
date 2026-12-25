@@ -1393,7 +1393,7 @@
         },
         {
           "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C02",
-          "claimType": "investment_status",
+          "claimType": "other",
           "statement": "Tabel Statistik BPS tahun 2025 mencatat 10 perusahaan berstatus penanaman modal asing dan 190 penanaman modal dalam negeri, total 200. Kategori lainnya ditampilkan sebagai dash dan tetap null, bukan nol teramati.",
           "locator": "Tabel Statistik BPS Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Status Permodalan, 2025; diperbarui 15 Juli 2026.",
           "status": "observed",
@@ -2298,13 +2298,11 @@
       "publishedAt": "2026-06-19",
       "accessedAt": "2026-12-25",
       "sourceContext": "official_statistic",
-      "verificationStatus": "primary_publication_mirror_checked",
-      "sourceUrl": "https://www.bps.go.id/id/publication/2026/06/19/c7e8552ffaafd8f38e089841/statistik-perusahaan-peternakan-sapi-perah-2025.html",
-      "sourceMirrorUrl": "https://cdn.gnfi.net/goodstats/uploads/publications/files/2026/06/19/statistik-perusahaan-peternakan-sapi-perah-2025-mSQKrvU35d.pdf",
+      "verificationStatus": "corroborated",
       "claims": [
         {
           "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C01",
-          "claimType": "establishment_count",
+          "claimType": "other",
           "statement": "Tabel 3.1 mencatat 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); ringkasan menyebut 34 aktif, dengan 1 perusahaan tutup dan 1 perusahaan baru. Kegiatan utama: 1 pembibitan, 27 budidaya sapi perah, dan 6 pengumpulan susu; 7 perusahaan juga melakukan pengumpulan susu. Tabel badan hukum memuat 25 PT/CV/Firma, 5 koperasi, dan 4 yayasan (34 perusahaan).",
           "locator": "Summary printed p.11; Tables 3.1–3.4 printed pp.17–20.",
           "status": "observed",
@@ -2312,7 +2310,7 @@
         },
         {
           "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C02",
-          "claimType": "workforce_and_population",
+          "claimType": "other",
           "statement": "Tahun 2025 terdapat 1.816 pekerja (1.430 tetap, 386 tidak tetap); stok sapi perah per 31 Desember 2025 adalah 38.060 ekor, terdiri dari 1.174 jantan dan 36.886 betina. Kelompok produktivitas betina: 15.125 belum berproduksi, 19.076 laktasi, 2.642 masa kering, dan 43 tidak berproduksi lagi.",
           "locator": "Summary printed pp.12; Tables 3.7–3.8 and 3.20–3.21 printed pp.25–26 and 44–46.",
           "status": "observed",
@@ -2320,7 +2318,7 @@
         },
         {
           "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C03",
-          "claimType": "production_and_utilization",
+          "claimType": "other",
           "statement": "Produksi susu segar 2025 sebesar 169.204.116 liter; produktivitas 26,53 liter per betina produktif per hari dan lama produksi rata-rata 280,65 hari. Pemanfaatan produksi: 127.162.953 liter dijual, 31.792.388 liter diolah sendiri, 5.402.010 liter diberikan kepada anak ternak, 1.604.431 liter diberikan cuma-cuma, dan 3.242.334 liter rusak/dibuang. Komponen pemanfaatan berjumlah tepat sama dengan total produksi.",
           "locator": "Summary printed p.12; Tables 3.14–3.16 printed pp.38–40.",
           "status": "observed",
@@ -2328,7 +2326,7 @@
         },
         {
           "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C04",
-          "claimType": "cost_revenue_profit",
+          "claimType": "cost",
           "statement": "Penerimaan nasional tercatat Rp2.057.038,74 juta; pengeluaran Rp876.060,51 juta; laba/rugi terbitan Rp1.180.978,22 juta. Biaya: upah Rp92.707,77 juta, BBM/pelumas Rp21.679,81 juta, listrik/air Rp40.493,88 juta, pakan Rp606.160,24 juta, obat Rp29.597,99 juta, lainnya Rp85.420,82 juta. Proporsi terbitan: pakan 69,19%, upah 10,58%, lainnya 9,75%, listrik/air 4,62%, obat 3,38%, BBM/pelumas 2,47%. Penerimaan dikurangi pengeluaran berbeda Rp0,01 juta dari laba terbitan; perbedaan dipertahankan.",
           "locator": "Summary printed p.12; Tables 3.11, 3.17–3.19 printed pp.33 and 41–43.",
           "status": "observed",
@@ -2338,7 +2336,7 @@
       "commodityIds": [
         "sapi_perah"
       ],
-      "applicabilityScope": "incorporated_dairy_establishments_national_and_provincial_aggregates"
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
