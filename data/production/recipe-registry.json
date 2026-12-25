@@ -1686,7 +1686,7 @@
       "sourceType": "official_statistics",
       "title": "Sistem Informasi Pelaporan Serapan Jagung Lokal Secara Online (SIJAGUNG) 2.0 — feedmill local corn absorption",
       "creatorPublisher": "Direktorat Pakan, Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
-      "sourceLocator": "https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/landing",
+      "sourceLocator": "https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/landing September 2026 procurement table: https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian.",
       "libraryFileId": null,
       "publishedAt": "2026-12-21",
       "accessedAt": "2026-12-25",
@@ -1729,6 +1729,38 @@
           "statement": "Berita resmi bertanggal 21 Desember 2026 menautkan laporan serapan jagung lokal oleh pabrik pakan untuk November 2026 dan KSA BPS Oktober 2026. File laporan tertaut belum diekstrak; tidak ada angka volume/harga yang dimasukkan dari judul saja.",
           "locator": "Landing page news item, timestamp 2026-12-21 14:53:05 and linked PDF 'Data Serapan Jagung Lokal Oleh Pabrik Pakan Bulan November 2026 dan KSA BPS Oktober 2026'.",
           "status": "corroborated",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C05",
+          "claimType": "price",
+          "statement": "Laporan SIJAGUNG untuk September 2026 mencatat rata-rata harga pembelian jagung lokal KA 14% oleh pabrik pakan pada tingkat nasional sebesar Rp7.191/kg. Ini adalah harga pembelian feedmill, bukan harga produsen/farmgate atau harga konsumen.",
+          "locator": "SIJAGUNG 2.0, Data Pembelian, September 2026; tabel Total Volume KA 14% dan Rata-Rata Harga KA 14% (Rp/Kg).",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C06",
+          "claimType": "quantity",
+          "statement": "Total volume pembelian jagung lokal KA 14% oleh pabrik pakan pada September 2026 tercatat 586.497,51 ton. Jumlah empat region group yang ditampilkan sama dengan total nasional.",
+          "locator": "SIJAGUNG 2.0, Data Pembelian, September 2026; baris total nasional dan empat region group.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C07",
+          "claimType": "price",
+          "statement": "Harga pembelian dan volume September 2026 per kelompok wilayah: Sumatera 121.107,36 ton/Rp7.064 per kg; Jawa 372.846,44 ton/Rp7.229 per kg; Kalimantan 16.326,55 ton/Rp7.098 per kg; Sulawesi 76.217,16 ton/Rp7.183 per kg. Subkelompok provinsi pada tabel tetap digabung sesuai label sumber.",
+          "locator": "SIJAGUNG 2.0, Data Pembelian, September 2026; tabel region group dan subregion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C08",
+          "claimType": "disclaimer",
+          "statement": "Jumlah volume subkelompok wilayah cocok dengan total nasional 586.497,51 ton, tetapi rata-rata harga nasional yang dilaporkan Rp7.191/kg tidak sama dengan rata-rata tertimbang sederhana dari harga empat region group (sekitar Rp7.185,30/kg), selisih sekitar Rp5,70/kg. Kedua angka dipertahankan; penyebab perbedaan belum diketahui dan tidak boleh dikoreksi atau dinormalisasi tanpa metadata.",
+          "locator": "SIJAGUNG 2.0, Data Pembelian, September 2026; audit aritmetika atas harga/volume yang ditampilkan.",
+          "status": "conflict",
           "operationalEligibility": "blocked"
         }
       ]

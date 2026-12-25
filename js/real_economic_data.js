@@ -14,7 +14,7 @@ window.REAL_ECONOMIC_DATA={
   bpjtKalimantan:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Trans Kalimantan",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransKalimantan.pdf",accessed:"2026-12-07",qualityStatus:"official_bpjt_tariff_table"},
   bapanas:{publisher:"Badan Pangan Nasional",title:"Harga pangan tingkat konsumen nasional periode Maret 2026",url:"https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1776912136.pdf",period:"2026-03"},
   fertilizer:{publisher:"Kementerian Pertanian",title:"HET pupuk bersubsidi",url:"https://psp.pertanian.go.id/faq/kategori/11",period:"2025-10-22"},
-  spora:{publisher:"Ditjen PKH Kementan",title:"Sistem Informasi Produksi dan Harga Pakan",url:"https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/data-harga",accessed:"2026-10-17"},
+  spora:{publisher:"Ditjen PKH Kementan",title:"Sistem Informasi Produksi dan Harga Pakan",url:"https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/data-harga",accessed:"2026-10-17"},\n  sijagung:{publisher:"Direktorat Pakan, Ditjen PKH Kementan",title:"SIJAGUNG 2.0 — Laporan Pembelian Pakan Jagung Nasional",url:"https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian",accessed:"2026-12-25",period:"2026-09",unit:"Rp/kg and tonne",qualityStatus:"official_feedmill_procurement_report"},
   bps:{publisher:"BPS",title:"Produksi sayuran 2024",url:"https://www.bps.go.id/id/statistics-table/3/VFV4MmQxaG9kakZrVUdWeEx6aDFUMnN6WmpocVp6MDkjMw%3D%3D/produksi-tanaman-sayuran-dan-buah---buahan-semusim-menurut-jenis-tanaman--2024.html?year=2024",period:"2024"},
   maizeGuide:{publisher:"BPSIP Bengkulu Kementan",title:"Sistem dan jarak tanam jagung",url:"https://repository.pertanian.go.id/items/3b7ce8ed-637f-4492-9159-ab1e2952e238",period:"2024"},
   sweetPotatoGuide:{publisher:"BPTP Kalteng Kementan",title:"Teknis Budidaya Ubi Jalar",url:"https://repository.pertanian.go.id/items/fcdaa565-7885-4768-97dd-bc82b21f21b0",period:"2020"},
@@ -303,6 +303,47 @@ window.REAL_ECONOMIC_DATA={
   {feed:"Pakan layer",rpKg:7371,period:"2026-09",source:"spora"},
   {feed:"Konsentrat layer",rpKg:8345,period:"2026-09",source:"spora"}
  ],
+ sijagungCornProcurement2026:Object.freeze({
+  sourceId:"SIJAGUNG-LOCAL-CORN-ABSORPTION-2026",
+  publisher:"Direktorat Pakan, Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+  sourceUrl:"https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian",
+  referencePeriod:"2026-09",
+  productForm:"Jagung lokal untuk pembelian pabrik pakan, distandarkan pada kadar air 14%",
+  moistureContentPct:14,
+  marketStage:"feedmill_procurement",
+  priceUnit:"Rp/kg",
+  volumeUnit:"tonne",
+  national:Object.freeze({volumeTon:586497.51,averagePriceRpKg:7191}),
+  regionGroups:Object.freeze([
+   Object.freeze({regionGroup:"Sumatera",volumeTon:121107.36,averagePriceRpKg:7064}),
+   Object.freeze({regionGroup:"Jawa",volumeTon:372846.44,averagePriceRpKg:7229}),
+   Object.freeze({regionGroup:"Kalimantan",volumeTon:16326.55,averagePriceRpKg:7098}),
+   Object.freeze({regionGroup:"Sulawesi",volumeTon:76217.16,averagePriceRpKg:7183})
+  ]),
+  subregions:Object.freeze([
+   Object.freeze({regionGroup:"Sumatera",label:"Lampung",volumeTon:31806.78,averagePriceRpKg:7377,provinceIds:["lampung"]}),
+   Object.freeze({regionGroup:"Sumatera",label:"Aceh dan Sumatera Barat",volumeTon:23207.15,averagePriceRpKg:7203,provinceIds:["aceh","sumatera-barat"]}),
+   Object.freeze({regionGroup:"Sumatera",label:"Sumatera Utara",volumeTon:66093.43,averagePriceRpKg:6824,provinceIds:["sumatera-utara"]}),
+   Object.freeze({regionGroup:"Jawa",label:"DKI Jakarta dan Banten",volumeTon:92370.08,averagePriceRpKg:7297,provinceIds:["dki-jakarta","banten"]}),
+   Object.freeze({regionGroup:"Jawa",label:"Jawa Barat",volumeTon:88419.43,averagePriceRpKg:7331,provinceIds:["jawa-barat"]}),
+   Object.freeze({regionGroup:"Jawa",label:"Jawa Tengah",volumeTon:77744.45,averagePriceRpKg:7200,provinceIds:["jawa-tengah"]}),
+   Object.freeze({regionGroup:"Jawa",label:"Jawa Timur",volumeTon:114312.48,averagePriceRpKg:7137,provinceIds:["jawa-timur"]}),
+   Object.freeze({regionGroup:"Kalimantan",label:"Kalimantan Barat dan Kalimantan Selatan",volumeTon:16326.55,averagePriceRpKg:7098,provinceIds:["kalimantan-barat","kalimantan-selatan"]}),
+   Object.freeze({regionGroup:"Sulawesi",label:"Sulawesi Selatan",volumeTon:76217.16,averagePriceRpKg:7183,provinceIds:["sulawesi-selatan"]})
+  ]),
+  arithmeticAudit:Object.freeze({
+   regionGroupVolumeSumTon:586497.51,
+   subregionVolumeSumTon:586497.51,
+   derivedWeightedRegionalAveragePriceRpKg:7185.30,
+   reportedNationalAveragePriceRpKg:7191,
+   weightedAverageDifferenceRpKg:5.70,
+   status:"regional_weighted_average_does_not_reconcile_to_reported_national_average",
+   policy:"Preserve reported national average and regional observations independently; do not overwrite either or infer the cause of the gap."
+  }),
+  runtimePriceApplied:false,
+  gamePriceTranslationAllowed:false,
+  note:"Feedmill procurement is a buyer-stage quote, not farmgate producer price, retail corn price, or finished-feed price. Combined province groups must not be assigned to a single province. Research-only."
+ }),
 
  riceNationalFoodDemand:{
   geography:"Indonesia",referenceYear:2024,

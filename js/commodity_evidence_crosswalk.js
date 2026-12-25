@@ -7,7 +7,7 @@
   "use strict";
   const evidenceByCommodity={
     kelapa:{status:"empirical_reference_available",sourceKeys:["coconutOutlook"],unit:"Rp/butir",marketStage:"producer_and_consumer_separate",period:"2002-2024",note:"Use 2024 producer Rp3,422/butir and consumer Rp6,061/butir as separate historical series; owner game anchor Rp3,500 is a separate game parameter."},
-    jagung:{status:"empirical_reference_available",sourceKeys:["bapanas","maizeNationalDemand","regionalConsumerPrices2025"],unit:"Rp/kg",marketStage:"producer_or_consumer_by_series",period:"2025-2026",note:"Regional table labels jagung as JPK producer quote; do not merge with consumer-stage commodities or dry/wet product forms."},
+    jagung:{status:"empirical_reference_available",sourceKeys:["bapanas","maizeNationalDemand","regionalConsumerPrices2025","sijagungCornProcurement2026"],unit:"Rp/kg",marketStage:"producer_or_consumer_by_series",period:"2025-2026",note:"Regional table labels jagung as JPK producer quote; SIJAGUNG is a separate feedmill-procurement stage at 14% moisture and must not be merged with farmgate or consumer quotes."},
     padi:{status:"empirical_reference_available",sourceKeys:["riceNationalFoodDemand"],unit:"kg gabah/modul 4 m2; national balance in tonne",marketStage:"farm_output_and_national_balance",period:"2024-2025",note:"Keep gabah GKG, rice output and household rice demand as distinct product forms and scopes."},
     cabai_merah:{status:"empirical_reference_available",sourceKeys:["bps"],unit:"Rp/kg",marketStage:"producer",period:"2024",note:"BPS SEP 2024 producer observation and cost reference exist; recipe HPP and regional price calibration remain separate."},
     cabai_rawit:{status:"empirical_reference_available",sourceKeys:["regionalConsumerPrices2025"],unit:"Rp/kg",marketStage:"consumer",period:"2025",note:"Bapanas annual consumer reference; not a producer quote."},
@@ -28,7 +28,7 @@
   // Evidence classes are intentionally separate: output/stock/demand/input cost are not price quotes.
   const researchMap=Object.freeze({
     kelapa:{keys:["coconutPrices","plantationProduction2024Partial","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["historical_price_series","regional_annual_production","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_100_trees"],price:"owner_benchmark_protected_historical_producer_series_separate",stage:["producer","consumer"],note:"Owner's es-kelapa benchmark is protected and is not calibrated from this research series."},
-    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_producer_price_series",stage:["producer"]},
+    jagung:{keys:["foodPrices","regionalConsumerPrices2025","maizeNationalDemand","sijagungCornProcurement2026","maizeProduction2024","maizeProduction2025","maizeProvincialProduction2025Partial","maizeProvincialProduction2025Provisional","bpsProducerPriceExtremes2024","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","feedmill_procurement_price_ka14","demand_balance","national_production","partial_regional_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_producer_price_series",stage:["producer"]},
     padi:{keys:["riceNationalFoodDemand","paddyProvincialProduction2025","utpCropBenchmarks2024"],types:["demand_balance","provincial_production","utp_cost_yield_benchmark_gkp_per_hectare"],price:"price_benchmark_in_commodity_economics_quality_gate",stage:["producer"],economicsKey:"padi"},
     bawang_merah:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","bpsProducerPriceExtremes2024","kementanProducerPrices2024","utpCropBenchmarks2024"],types:["national_price_observation","regional_price_observation","national_production","historical_regional_price_extremes","full_provincial_producer_price_series_2020_2024","utp_cost_yield_benchmark_per_hectare"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
     bawang_putih:{keys:["foodPrices","regionalConsumerPrices2025","horticultureNationalProduction2025","kementanProducerPrices2024"],types:["national_price_observation","regional_price_observation","national_production","full_provincial_producer_price_series_2020_2024"],price:"regional_consumer_and_historical_producer_price_series",stage:["consumer","producer"]},
@@ -138,7 +138,7 @@
     const fuel=data&&data.fuelPriceSnapshots;
     const toll=data&&data.tollSegments;
     const fertilizer=data&&data.fertilizerSubsidyHET;
-    const feed=data&&data.feedPrices;
+    const feed=data&&data.feedPrices;\n    const cornProcurement=data&&data.sijagungCornProcurement2026;
     const fuelGroups=fuel&&Array.isArray(fuel.records)?fuel.records.map(group=>Object.freeze({
       region:group.region,provinces:Object.freeze((group.provinces||[]).slice()),
       localities:Object.freeze((group.localities||[]).slice()),
@@ -174,7 +174,7 @@
       feed:livestockIds.has(commodityId)&&Array.isArray(feed)
         ?Object.freeze({sourceKey:"feedPrices",records:Object.freeze(feed.map(row=>Object.freeze(Object.assign({},row)))),
           unit:"Rp/kg",note:"Feed prices are input-cost references; recipe quantity and FCR must be separately verified."}):null,
-      causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
+      cornFeedmillProcurement:commodityId==="jagung"&&cornProcurement?Object.freeze({sourceKey:"sijagungCornProcurement2026",sourceId:cornProcurement.sourceId,period:cornProcurement.referencePeriod,productForm:cornProcurement.productForm,moistureContentPct:cornProcurement.moistureContentPct,marketStage:cornProcurement.marketStage,priceUnit:cornProcurement.priceUnit,volumeUnit:cornProcurement.volumeUnit,national:Object.freeze(Object.assign({},cornProcurement.national)),regionGroups:Object.freeze(cornProcurement.regionGroups.map(row=>Object.freeze(Object.assign({},row)))),subregions:Object.freeze(cornProcurement.subregions.map(row=>Object.freeze(Object.assign({},row,{provinceIds:Object.freeze(row.provinceIds.slice())})))),arithmeticAudit:Object.freeze(Object.assign({},cornProcurement.arithmeticAudit)),runtimePriceApplied:false,gamePriceTranslationAllowed:false}):null,\n      causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
     });
   }
   function buildKementanRegionalPriceEvidence(data,commodityId){

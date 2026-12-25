@@ -50,6 +50,11 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='JOURNAL-ID-BSF-FEED-FEASIBILITY-2026'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='SPORA-FEED-DASHBOARD-2026'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='SIJAGUNG-LOCAL-CORN-ABSORPTION-2026'));
+ const sijagung=registry.sourceRecords.find(x=>x.sourceRecordId==='SIJAGUNG-LOCAL-CORN-ABSORPTION-2026');
+ assert.ok(sijagung.claims.some(x=>x.claimId.endsWith('C05')&&x.statement.includes('Rp7.191/kg')&&x.operationalEligibility==='research_only'));
+ assert.ok(sijagung.claims.some(x=>x.claimId.endsWith('C06')&&x.statement.includes('586.497,51 ton')&&x.operationalEligibility==='research_only'));
+ assert.ok(sijagung.claims.some(x=>x.claimId.endsWith('C08')&&x.status==='conflict'&&x.operationalEligibility==='blocked'));
+ assert.ok(sijagung.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  const governmentCorn=registry.sourceRecords.find(x=>x.sourceRecordId==='GOV-CORN-ABSORPTION-POLICY-2026');
  assert.ok(governmentCorn);
  assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C01')&&c.statement.includes('Rp5.500/kg')));

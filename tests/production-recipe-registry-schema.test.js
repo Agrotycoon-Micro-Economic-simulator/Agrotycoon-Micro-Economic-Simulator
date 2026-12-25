@@ -28,7 +28,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(sijagung);
   assert.equal(sijagung.applicabilityScope,'related_input');
   assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C01')&&claim.statement.includes('Rp/kg')&&claim.operationalEligibility==='research_only'));
-  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C04')&&claim.operationalEligibility==='blocked'));
+  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C04')&&claim.operationalEligibility==='blocked'));\n  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C05')&&claim.statement.includes('Rp7.191/kg')));\n  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C08')&&claim.status==='conflict'&&claim.operationalEligibility==='blocked'));
   assert.ok(sijagung.claims.every(claim=>claim.operationalEligibility==='research_only'||claim.operationalEligibility==='blocked'));
   const policy=registry.sourceRecords.find(source=>source.sourceRecordId==='GOV-CORN-ABSORPTION-POLICY-2026');
   assert.ok(policy);
