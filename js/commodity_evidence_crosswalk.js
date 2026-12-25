@@ -572,6 +572,27 @@
       const livestockCostStructureApi=root.AgroLivestockCostStructure||null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
         ?livestockCostStructureApi.getProfileForCommodity(item.id):null;
+      const livestockCostCompositionPreview=livestockCostStructureEvidence&&root.AgroUnitEconomics&&
+        typeof root.AgroUnitEconomics.previewPublishedCostShareIndex==="function"
+        ?root.AgroUnitEconomics.previewPublishedCostShareIndex(livestockCostStructureEvidence):null;
+      const livestockEnterpriseCostProfile=livestockEnterpriseCensusEvidence&&livestockEnterpriseCensusEvidence.costProfile
+        ?livestockEnterpriseCensusEvidence.costProfile:null;
+      const livestockEnterpriseCostCompositionPreview=livestockEnterpriseCostProfile&&root.AgroUnitEconomics&&
+        typeof root.AgroUnitEconomics.previewPublishedCostShareIndex==="function"
+        ?root.AgroUnitEconomics.previewPublishedCostShareIndex(livestockEnterpriseCostProfile):null;
+      const dairyEnterpriseCostData=item.id==="sapi_perah"&&livestockCostStructureApi
+        ?livestockCostStructureApi.dairyEnterprise2025:null;
+      const dairyCostShares=dairyEnterpriseCostData&&dairyEnterpriseCostData.reportedCostSharesPct
+        ?dairyEnterpriseCostData.reportedCostSharesPct:null;
+      const dairyEnterpriseCostCompositionPreview=dairyCostShares&&root.AgroUnitEconomics&&
+        typeof root.AgroUnitEconomics.previewPublishedCostShareIndex==="function"
+        ?root.AgroUnitEconomics.previewPublishedCostShareIndex({
+          sourceId:dairyEnterpriseCostData.sourceId,sourceLocator:dairyEnterpriseCostData.sourceLocator,
+          reportedTotalPercent:dairyCostShares.reportedSum,
+          costSharesPct:{feed:dairyCostShares.feed,wages:dairyCostShares.wages,other:dairyCostShares.other,
+            electricityWater:dairyCostShares.electricityWater,medicines:dairyCostShares.medicines,
+            fuelLubricants:dairyCostShares.fuelLubricants}
+        }):null;
       return Object.freeze({
         commodityId:item.id,name:item.name,category:item.category,
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
@@ -594,7 +615,10 @@
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
+        livestockCostCompositionPreview,
         livestockEnterpriseCensusEvidence:livestockEnterpriseCensusEvidence?Object.freeze(livestockEnterpriseCensusEvidence):null,
+        livestockEnterpriseCostCompositionPreview,
+        dairyEnterpriseCostCompositionPreview,
         livestockDairyEnterpriseEvidence:item.id==="sapi_perah"?(root.REAL_ECONOMIC_DATA||{}).livestockDairyEnterprise2025||null:null,
         translatedProducerGameBandPreview,
         regionalCostDriverEvidence,
