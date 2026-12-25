@@ -1126,6 +1126,77 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
   note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
  },
+ teaDomesticMarketPrices2020to2025:{
+  geography:"Indonesia",
+  marketStage:"wholesale",
+  unit:"Rp/kg",
+  source:{
+   publisher:"Direktorat Jenderal Perkebunan, Kementerian Pertanian",
+   title:"Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025",
+   url:"https://ditjenbun.pertanian.go.id/template/uploads/2026/03/LAKIN-DITJENBUN-2025.pdf",
+   sourceLocator:"Tabel 70, Perkembangan Harga Rata-rata Komoditas Teh di Pasar Domestik Tahun 2020–2025, printed page 225",
+   qualityStatus:"official_ministry_domestic_market_annual_average"
+  },
+  productForm:"dried green tea",
+  observations:[
+   {year:2020,value:17135},{year:2021,value:15098},{year:2022,value:53430},
+   {year:2023,value:16644},{year:2024,value:18096},{year:2025,value:17109}
+  ],
+  note:"These are domestic market average prices for dried green tea, not green leaf farmgate price. 2022 spike is preserved as published; no smoothing."
+ },
+ simponiSheepProducerPrices2026:{
+  geography:"Indonesia; national table, all provinces selected",
+  marketStage:"producer",
+  unit:"Rp/kgBH",
+  source:{
+   publisher:"Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+   title:"Sistem Informasi Pelayanan Informasi Pasar-Ternak (SIMPOni Ternak)",
+   url:"https://simponiternak-v1.pertanian.go.id/harga-daerah.php",
+   accessedAt:"2026-12-25",
+   sourceLocator:"Laporan harian tingkat produsen, all provinces/all kabupaten, 19–25 December 2026; Domba row.",
+   qualityStatus:"official_current_daily_producer_price"
+  },
+  observations:[
+   {date:"2026-12-19",value:50000},{date:"2026-12-20",value:50000},
+   {date:"2026-12-21",value:50000},{date:"2026-12-22",value:50000},
+   {date:"2026-12-23",value:50000}
+  ],
+  latestAvailableDate:"2026-12-23",
+  note:"Price is per kilogram body weight (kgBH) for live sheep at producer stage. The 24–25 December cells are blank; latest available observation is 23 December. This is not carcass or meat price."
+ },
+ oysterMushroomProducerPriceCases:{
+  geography:"Cianjur, Banyuwangi and Pati; named farm cases",
+  marketStage:"producer",
+  unit:"Rp/kg",
+  observations:[
+   {sourceKey:"BRMP-HORTI-2023",date:"2023-10-27",value:14000,geography:"Cianjur, Jawa Barat",productForm:"fresh oyster mushroom",quoteType:"current_farm_sale"},
+   {sourceKey:"BRMP-HORTI-2023",date:"2023-10-27",value:11500,geography:"Cianjur, Jawa Barat",productForm:"fresh oyster mushroom",quoteType:"per_cycle_sale_example"},
+   {sourceKey:"TRUBUS-BANYUWANGI-2025",date:"2025-04-04",value:13000,geography:"Banyuwangi, Jawa Timur",productForm:"fresh oyster mushroom",quoteType:"range_lower"},
+   {sourceKey:"TRUBUS-BANYUWANGI-2025",date:"2025-04-04",value:14000,geography:"Banyuwangi, Jawa Timur",productForm:"fresh oyster mushroom",quoteType:"range_upper"},
+   {sourceKey:"TRUBUS-PATI-2025",date:"2025-01-09",value:12000,geography:"Pati, Jawa Tengah",productForm:"fresh oyster mushroom",quoteType:"farmgate"}
+  ],
+  sources:{
+   "BRMP-HORTI-2023":{publisher:"Direktorat Jenderal Hortikultura, Kementerian Pertanian",title:"Meraup Rupiah dari Usaha Tani Jamur Tiram",url:"https://hortikultura.pertanian.go.id/meraup-rupiah-dari-usaha-tani-jamur-tiram/"},
+   "TRUBUS-BANYUWANGI-2025":{publisher:"Majalah Trubus",title:"Dari Baglog hingga Panen, Peluang Bisnis Jamur Tiram",url:"https://trubus.id/dari-baglog-hingga-panen-peluang-bisnis-jamur-tiram/"},
+   "TRUBUS-PATI-2025":{publisher:"Majalah Trubus",title:"Jamur Tiram: Inovasi dan Pasar Besar",url:"https://majalah.trubus.id/jamur-tiram-inovasi-dan-pasar-besar/"}
+  },
+  note:"These are named local farm observations, not a national average. The 11,500/kg value is a cycle-sale example; the 13,000–14,000/kg values are a reported local fresh-product range. Do not aggregate into a national price band."
+ },
+ strawberryProducerPrice2025:{
+  geography:"Kabupaten Bandung, Jawa Barat",
+  referenceYear:2025,
+  marketStage:"producer",
+  unit:"Rp/kg",
+  source:{
+   publisher:"Badan Amil Zakat Nasional (BAZNAS) Republik Indonesia",
+   title:"Petani Binaan BAZNAS Panen Stroberi Tingkatkan Pendapatan Keluarga",
+   url:"https://baznas.go.id/baca-berita/petani-binaan-baznas-panen-stroberi-tingkatkan-pendapatan-keluarga/S1BTUUNXTC9PUHMzelloNis4N3pxQT09",
+   publicationDate:"2025-12-12",
+   qualityStatus:"official_program_farmer_case"
+  },
+  observations:[{farmerCase:"Ikin, BAZNAS Lumbung Pangan",harvestKg:80,priceRpKg:60000,productForm:"fresh strawberry"}],
+  note:"Single supported-farmer case in Kabupaten Bandung, not national average. Price is farmer's sale reference for fresh strawberry; grade/packaging is not further specified."
+ },
  kramatJatiWholesalePrices2024:{
   geography:"Pasar Induk Kramat Jati, Jakarta",
   referenceYear:2024,
