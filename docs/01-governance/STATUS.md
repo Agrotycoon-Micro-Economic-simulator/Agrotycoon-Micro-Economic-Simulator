@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 9f384fb106cdf6932ac945b0e9046277a436c082
-latest_ci_run_id: 51773295469
-latest_ci_result: success_on_exact_sha_all_configured_steps
+latest_code_test_sha: 464ff6d4df0faf9115e97e2d186dfbe94072d766
+latest_ci_run_id: 51773833915
+latest_ci_result: success_on_exact_sha_all_19_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-2502b690c289.md
 ---
 
@@ -25,9 +25,9 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Code/test SHA: `9f384fb106cdf6932ac945b0e9046277a436c082`.
-- GitHub Actions run: `51773295469`.
-- Hasil: **success pada exact SHA**. Seluruh langkah workflow lulus, termasuk market/NPC/accounting, Library staging, government transaction-document registry, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone regressions, browser smoke, dan E2E.
+- Code/test SHA: `464ff6d4df0faf9115e97e2d186dfbe94072d766`.
+- GitHub Actions run: `51773833915`.
+- Hasil: **success pada exact SHA**. Seluruh 19 langkah workflow lulus, termasuk market/NPC/accounting, Library staging, transaction-document registry, original-artifact SHA-256 integrity, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone regressions, browser smoke, dan E2E.
 - Perubahan dokumentasi setelah SHA tersebut tidak otomatis tercakup oleh run ini.
 
 ## 3. Kondisi data dan engine
@@ -43,6 +43,12 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 | Physical quantity conversion | Tidak diaktifkan dari legacy demand-index units |
 | Fiscal posting | Tidak diaktifkan |
 | SIJAGUNG Nov 2026 PDF | Link ditemukan, isi angka belum berhasil diekstrak; jangan mengisi dari perkiraan |
+
+### Intake artefak asli — fondasi integritas byte
+
+Ditambahkan `js/government_artifact_integrity.js` dan test `tests/government-artifact-integrity.test.js`. Helper menghitung SHA-256 dari byte file asli (`Uint8Array`/Buffer), membandingkan digest yang diharapkan, dan memblokir mismatch. Jika expected digest tidak tersedia, hasil hanya `hash_computed_unverified`. Hash match tidak membuktikan penerbit, tanda tangan, pemasok, counterparty, tanggal, nomor dokumen, atau keabsahan transaksi; status identitas issuer/counterparty tetap `pending`. Helper tidak menyimpan file, menulis registry, mempromosikan bukti, atau mengubah ledger/stok/kas.
+
+Workflow targeted regression sekarang menjalankan suite integritas tersebut. Exact-SHA run `51773833915` pada `464ff6d4df0faf9115e97e2d186dfbe94072d766` lulus seluruh 19 langkah. Kontrak fiskal dan commit report sudah diperbarui. Registry produksi tetap 0 dokumen dan `staging_blocked`.
 
 ### Pemerintah dan rekonsiliasi dokumen — pekerjaan terbaru
 
@@ -73,12 +79,13 @@ Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi ini. Exact-SHA r
 
 ## 5. Prioritas berikutnya
 
-1. Sediakan jalur intake artefak asli dengan locator, hash, issuer/counterparty, document number, verifier, waktu, dan metode verifikasi.
-2. Hubungkan sourceRecordId/claimId ke registry bukti canonical dan dokumen transaksi ke event pemerintah.
-3. Tambahkan penanganan eksplisit credit note, return, refund, payment reversal, advance, multi-currency FX, freight, insurance, customs, dan landed cost; jangan netting secara asumtif.
-4. Cocokkan opening treasury, currency/minor unit, physical stock, source lots, receipt, payment, dan double-entry fiscal journal.
-5. Lakukan idempotency, partial fulfilment, rollback, save/restore, duplicate prevention, serta end-to-end cross-engine parity.
-6. Pertahankan adapter read-only dan semua fiscal/runtime gates sampai semua bukti, unit, approval, dan rekonsiliasi lolos.
+1. Tambahkan penyimpanan artefak asli yang aman dan terkontrol; saat ini helper hanya memeriksa byte yang diberikan dan belum menyimpan file.
+2. Tambahkan bukti independen penerbit/tanda tangan dan verifikasi master data supplier/counterparty; hash bukan autentikasi.
+3. Hubungkan sourceRecordId/claimId ke registry bukti canonical dan dokumen transaksi ke event pemerintah.
+4. Tambahkan penanganan eksplisit credit note, return, refund, payment reversal, advance, multi-currency FX, freight, insurance, customs, dan landed cost; jangan netting secara asumtif.
+5. Cocokkan opening treasury, currency/minor unit, physical stock, source lots, receipt, payment, dan double-entry fiscal journal.
+6. Lakukan idempotency, partial fulfilment, rollback, save/restore, duplicate prevention, serta end-to-end cross-engine parity.
+7. Pertahankan adapter read-only dan semua fiscal/runtime gates sampai semua bukti, unit, approval, dan rekonsiliasi lolos.
 
 ## 6. Wajib dibaca sebelum melanjutkan
 
