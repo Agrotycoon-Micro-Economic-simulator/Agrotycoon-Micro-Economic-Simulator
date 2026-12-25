@@ -22,7 +22,8 @@
     "2026-12-25 policy evidence refinement: Inpres 3/2026 also defines Bapanas budget/cost-structure/compensation responsibilities, APBN/APBD funding basis and BPS monthly KSA/conversion-survey data duties. Added BPS October 2026 KSA national corn supply record: October harvested area 195.09k ha, JPK KA14 production 1.28m t, Jan-Oct 14.43m t; Nov-Dec production potential 1.92m t. Keep actual/forecast, aggregate supply/feedmill procurement, and fiscal mandate/realized payments distinct. All claims research_only or blocked.",
     "2026-12-25 BULOG/USDA update: added primary BULOG 30 Nov SPHP allocation/realization/price observations and USDA FAS GAIN ID2026-0049 sector context. Keep SPHP allocation vs realization, procurement vs distribution, upstream HPP vs downstream SPHP price, feedmill purchase vs farmgate, and actual vs forecast separate. USDA report contains internal comparison discrepancies for 2025 feedmill absorption and October farmgate corn price; claims marked conflict/research-only. No price, recipe, cost ratio, demand or fiscal value is promoted to runtime.",
     "2026-12-25 CI guard correction: USDA source claims marked conflict (C01 and C03) must use operationalEligibility=blocked under the existing registry conflict rule. All non-conflicting USDA claims remain research_only. No runtime guard or schema rule changed.",
-    "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted."
+    "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted.",
+    "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities."
   ],
   "sourceRecords": [
     {
@@ -1985,7 +1986,9 @@
         "kambing",
         "domba",
         "ayam_pedaging",
-        "bebek"
+        "bebek",
+        "kerbau",
+        "babi"
       ],
       "applicabilityScope": "subsector_macro",
       "claims": [
@@ -2042,6 +2045,22 @@
           "claimType": "disclaimer",
           "statement": "Persentase komponen adalah komposisi biaya pada kategori usaha dan periode sumber; bukan nominal HPP per ekor/kg/siklus dan bukan bukti biaya penuh perusahaan tertentu.",
           "locator": "Tabel 3, halaman tercetak 30; denominator: persentase total biaya produksi kategori usaha.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C08",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk kerbau potong: pakan 26,94%; kesehatan 9,35%; upah 21,94%; bahan bakar/pelumas 11,08%; listrik/air 0,76%; lahan 17,43%; jasa peternakan 1,33%; pengeluaran lain 11,18%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Kerbau Potong; sumber tabel BPS SEP 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C09",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk babi: pakan 72,75%; kesehatan 1,71%; upah 3,07%; bahan bakar/pelumas 1,17%; listrik/air 1,17%; lahan 11,44%; jasa peternakan 0,73%; pengeluaran lain 7,95%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Babi; sumber tabel BPS SEP 2024.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
         }

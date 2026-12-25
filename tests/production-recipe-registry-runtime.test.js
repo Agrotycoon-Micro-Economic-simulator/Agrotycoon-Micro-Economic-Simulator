@@ -13,12 +13,17 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,40);
+ assert.equal(result.sourceCount,41);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='KEMENTAN-RENSTRA-PKH-COST-2024'));
+ const costStructure=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-RENSTRA-PKH-COST-2024');
+ assert.ok(costStructure.claims.some(x=>x.claimId.endsWith('C08')&&x.statement.includes('26,94%')));
+ assert.ok(costStructure.claims.some(x=>x.claimId.endsWith('C09')&&x.statement.includes('72,75%')));
+ assert.ok(costStructure.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  const livestockPrice=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-PRODUCER-PRICE-2025');
  assert.match(livestockPrice.sourceLocator,/agricultural-producer-price-statistics-of-animal-husbandry-and-fishery-subsector-2025/);
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));

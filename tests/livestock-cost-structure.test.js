@@ -16,7 +16,7 @@ function load(){
 test("official 2024 livestock cost profiles are mapped only to compatible catalogue forms",()=>{
   const c=load(), api=c.AgroLivestockCostStructure;
   assert.ok(api);
-  assert.equal(Object.keys(api.profiles).length,6);
+  assert.equal(Object.keys(api.profiles).length,8);
   for(const id of ["sapi_potong","sapi_perah","kambing","domba","ayam_pedaging","bebek"]){
     const p=api.getProfileForCommodity(id);
     assert.ok(p,id);
@@ -27,6 +27,8 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   }
   assert.equal(api.getProfileForCommodity("ayam_petelur"),null);
   assert.equal(api.getProfileForCommodity("lele"),null);
+  assert.equal(api.getProfileForCommodity("kerbau").mappingStatus,"unmapped_source_category");
+  assert.equal(api.getProfileForCommodity("babi").mappingStatus,"unmapped_source_category");
   assert.equal(api.getProfileForCommodity("bebek").mappingStatus,"product_form_and_production_system_variant");
   assert.equal(api.getProfileForCommodity("domba").costSharesPct.feed,55.75);
   assert.equal(api.getProfileForCommodity("domba").conflictingNarrativeFeedSharePct,55.77);
@@ -35,7 +37,7 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
 
 test("crosswalk exposes cost structure as a separate research input, not a price or game parameter",()=>{
   const c=load(), cross=c.AgroCommodityEvidenceCrosswalk;
-  assert.equal(cross.snapshot.livestockCostStructureProfileCount,6);
+  assert.equal(cross.snapshot.livestockCostStructureProfileCount,8);
   assert.equal(cross.snapshot.livestockCostStructureMappedCommodityCount,6);
   for(const id of ["sapi_potong","sapi_perah","kambing","domba","ayam_pedaging","bebek"]){
     const row=cross.snapshot.rows.find(x=>x.commodityId===id);
