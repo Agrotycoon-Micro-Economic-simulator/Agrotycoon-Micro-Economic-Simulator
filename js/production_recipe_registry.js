@@ -1,5 +1,7 @@
 (function(root) {
   "use strict";
+  const approvalResolverApi=root.AgroOwnerApprovalResolver||(typeof module!=="undefined"&&module.exports?require("./owner_approval_resolver.js"):null);
+  const approvalResolver=approvalResolverApi&&typeof approvalResolverApi.createResolver==="function"?approvalResolverApi.createResolver():null;
   const SOURCE_TYPES = new Set(["official_statistics","owner_business_record","video_library","online_video","recipe_website","online_media","commercial_menu","marketplace_listing","supplier_quote","field_observation","academic_publication","gameplay_reference","derived_source","other"]);
   const CLAIM_STATUSES = new Set(["observed","transcribed","corroborated","conflict","not_verifiable"]);
   const ELIGIBILITY = new Set(["blocked","research_only","candidate","owner_approved"]);
@@ -77,10 +79,11 @@
       const approved=recipe.status==="runtime_integrated"&&recipe.approvalStatus==="owner_approved"&&recipe.runtimeGate==="runtime_integrated"&&Array.isArray(recipe.evidence)&&recipe.evidence.length>0&&recipe.evidence.every(e=>
         e&&["verified","owner_approved"].includes(e.status)&&Array.isArray(e.claimIds)&&e.claimIds.length>0&&e.claimIds.every(id=>{
           const claim=claimsById.get(id), owner=claimOwners.get(id), source=sourceById.get(owner);
-          return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus);
+          return claim&&e.sourceRecordIds.includes(owner)&&claim.status!=="conflict"&&claim.operationalEligibility==="owner_approved"&&source&&["corroborated","owner_confirmed"].includes(source.verificationStatus)&&approvalResolver&&approvalResolver.resolveEvidence({registry,sourceRecordId:owner,claimId:id}).eligible===true;
         })
       );
-      if (approved) { runtimeEligibleRecipeIds.push(recipe.recipeId); runtimeEligibleRecipeRevisions.push({recipeId:recipe.recipeId,revision:recipe.revision}); }
+      const decisionResolution=approvalResolver?approvalResolver.resolveDecision({decisionId:recipe.decisionId,scope:{parameterId:"production_recipe",recipeId:recipe.recipeId,revision:recipe.revision,chainId:recipe.chainId,nodeId:recipe.nodeId,actorId:recipe.actorId,productionTier:recipe.productionTier,processId:recipe.processId,productFormId:recipe.productFormId},asOf:recipe.effectiveDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
+      if (approved&&decisionResolution.eligible===true) { runtimeEligibleRecipeIds.push(recipe.recipeId); runtimeEligibleRecipeRevisions.push({recipeId:recipe.recipeId,revision:recipe.revision}); }
     });
     if (registry.status==="staging_blocked"&&runtimeEligibleRecipeIds.length) errors.push("staging_blocked registry cannot contain runtime-eligible recipes");
     if (!recipes.length) warnings.push("no production recipe registered; make-internal execution unavailable");
