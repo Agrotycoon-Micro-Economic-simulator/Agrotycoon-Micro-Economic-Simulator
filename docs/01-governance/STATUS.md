@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 487090fbe8a1d06e81eb8329e3935b3a3979665d
-latest_ci_run_id: 51788759908
+latest_code_test_sha: ec2833c11eceae8e26f02febbfb94719e2156d59
+latest_ci_run_id: 51789178597
 latest_ci_result: success_on_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-sijagung-september-2026-integration.md
 ---
