@@ -63,6 +63,20 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(census2025.establishments.cultivation,null);
   assert.equal(census2025.runtimeEligible,false);
   assert.equal(census2025.gamePriceTranslationAllowed,false);
+  const census2023=api.enterpriseCensus2023;
+  assert.equal(census2023.period,'2023');
+  assert.equal(census2023.collectionYear,'2024');
+  assert.equal(census2023.provisional,true);
+  assert.deepEqual(JSON.parse(JSON.stringify(census2023.workforce)),{total:5717,permanent:4499,nonPermanent:1218,malePercent:90.54,femalePercent:9.46});
+  assert.equal(census2023.wageExpenditureMillionRp.total,340798.14);
+  assert.equal(census2023.feedExpenditureMillionRp.total,1685527.29);
+  assert.equal(census2023.feedExpenditureMillionRp.forage+census2023.feedExpenditureMillionRp.concentrate+census2023.feedExpenditureMillionRp.otherFeed,1685527.29);
+  assert.equal(census2023.nationalExpenditureMillionRp.reportedTotal,2473816.46);
+  assert.equal(census2023.nationalExpenditureMillionRp.componentSum,2473816.47);
+  assert.equal(census2023.nationalExpenditureMillionRp.componentSumMinusReportedTotal,0.01);
+  assert.equal(census2023.derivedNationalCostSharesPct.roundedComponentSumPct,100.0001);
+  assert.equal(census2023.runtimeEligible,false);
+  assert.equal(census2023.gamePriceTranslationAllowed,false);
 
 });
 
@@ -74,6 +88,8 @@ test("crosswalk exposes cost structure as a separate research input, not a price
   assert.equal(cross.snapshot.livestockEnterpriseCostProfileMappedCommodityCount,2);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2025.establishments.total,200);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2025.runtimeEligible,false);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2023.nationalExpenditureMillionRp.reportedTotal,2473816.46);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2023.runtimeEligible,false);
   for(const id of ["sapi_potong","kambing","domba"]){
     const row=cross.snapshot.rows.find(x=>x.commodityId===id);
     assert.ok(row.livestockEnterpriseCensusEvidence,id);
