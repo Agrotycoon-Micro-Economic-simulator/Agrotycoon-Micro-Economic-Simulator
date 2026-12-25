@@ -12,8 +12,8 @@
     "stocktake_report","loss_approval"
   ]);
   const nonBlank=v=>typeof v==="string"&&v.trim().length>0;
-  const isoDate=v=>typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"));
-  const isoDateTime=v=>typeof v==="string"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?Z$/.test(v)&&!Number.isNaN(Date.parse(v));
+  const isoDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+"T00:00:00Z"));
+  const isoDateTime=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(v)&&!Number.isNaN(Date.parse(v));
   function validateRegistry(registry){
     const errors=[];
     if(!registry||typeof registry!=="object"||Array.isArray(registry)) return {valid:false,errors:["registry_must_be_object"],documentCount:0};
