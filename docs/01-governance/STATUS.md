@@ -4,7 +4,7 @@ branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
 latest_code_test_sha: e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba
 latest_ci_run_id: 51803376908
-latest_ci_result: in_progress_exact_sha
+latest_ci_result: success_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
 
@@ -168,7 +168,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Added Kramat Jati wholesale monthly series for jahe, kunyit and vanili; Ponorogo local producer prices for jahe, lengkuas, kunyit, tebu and Virginia/Javanese tobacco; Ditjen PKH cooperative raw-milk purchase prices (16 coops; reported annual average Rp7.783/litre); Ditjenbun dried green tea domestic-market price series 2020–2025; SIMPOni sheep liveweight producer price Rp50.000/kgBH for 19–23 Dec 2026; local oyster mushroom farm cases and BAZNAS strawberry farmer case.
 - All observations are added to the existing `AgroMarketReferences` bridge as historical observations. Default current quote does not consume them unless historical access is explicitly enabled. Stage/geography/product form remain separate; no conversion from Rp/10 fruit, Rp/100 kg, Rp/litre, or kgBH unless a validated denominator exists.
 - Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs and 63 records. No game price, HPP, floor/ceiling, recipe, yield, FCR, stock or runtime value is overwritten.
-- Code/test SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`; exact-SHA run `51803376908`: Node regression, Library staging, government/fiscal regressions, all standalone suites, and Playwright/Chromium installation passed; browser smoke/E2E still in progress at this update.
+- Code/test SHA `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`; exact-SHA run `51803376908`: Node regression, Library staging, government/fiscal regressions, all standalone suites, and Playwright/Chromium installation passed; browser smoke/E2E passed. Exact-SHA CI success confirmed for all configured steps.
 
 ## 3. Kondisi data dan engine
 
