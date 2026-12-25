@@ -57,11 +57,20 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Semua klaim tetap research_only; runtimeEligible:false; gamePriceTranslationAllowed:false. Tidak ada parameter harga/HPP/recipe/runtime yang dipromosikan.
 - Exact-SHA CI run 51779087045 pada 808fd6de0df8706f1284523f31a794b8c21aa84c sukses; seluruh 20 langkah utama (termasuk suite standalone, browser smoke dan E2E) serta langkah setup/cleanup lulus.
 
+
+## 2E. Metadata metodologi BPS untuk sensus perusahaan tahun referensi 2024
+
+- Metadata primer SIRUSA BPS ID #79168 menjelaskan kegiatan tahun 2025 dengan periode referensi 2024; jangan salah menganggapnya metadata untuk publikasi tahun data 2025 yang dikumpulkan 2026.
+- Metode pencacahan lengkap, tahunan, longitudinal panel; cakupan seluruh Indonesia; unit pengumpulan dan analisis usaha/perusahaan; tingkat penyajian nasional dan provinsi.
+- Variabel meliputi pekerja tetap/honorer, upah, mutasi ternak, populasi, penggemukan, pembibitan, nilai pertambahan bobot, penerimaan lain, dan penggunaan input produksi.
+- Definisi pengeluaran pakan mengacu pada nilai pakan yang dibeli dan benar-benar digunakan/diberikan ke ternak selama tahun referensi, bukan sekadar pembelian stok. Data mikro tercatat tidak tersedia untuk publik.
+- Diintegrasikan sebagai metadata metodologi pada modul livestock dan global crosswalk. Semua klaim research_only; tidak ada promosi harga/HPP/runtime.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 43 source records; 0 recipes |
+| Research evidence registry | 44 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
