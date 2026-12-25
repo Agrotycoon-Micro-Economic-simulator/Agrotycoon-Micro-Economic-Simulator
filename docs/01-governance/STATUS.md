@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 3eaf581b11b4f670c8dc1a6e622a8ba51fb67249
-latest_ci_run_id: 51800952803
+latest_code_test_sha: f13edaeb145b813f8693965ccc93b22f93195334
+latest_ci_run_id: 51800959921
 latest_ci_result: pending_exact_sha_verification
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-annual-production-output-translation.md
 ---
@@ -156,7 +156,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Ditjenbun LAKIN 2025 menambah kapas 73 ton dan tembakau 331.951 ton; keduanya ditandai angka sementara. Luas panen dan produktivitas tabel turut disimpan pada source dataset.
 - KKP Draft Renstra 2025–2029 Table 1.2 mencantumkan udang vaname 831.000 ton pada 2024. Status draft/unvalidated; tetap terpisah dari total udang tervalidasi 958.463 ton yang mencakup semua spesies.
 - Annual production evidence kini mencakup 59/60 komoditas katalog dengan 61 records. `madu` satu-satunya baris tanpa annual production exact-match; laporan produksi madu hutan dalam liter tidak disamakan dengan produksi apiary dan tidak dikonversi ke kg tanpa density/definition.
-- Registry 52 sumber / 0 resep. Candidate SHA `3eaf581b11b4f670c8dc1a6e622a8ba51fb67249`; run `51800952803` queued. Batch 2 SHA `a7f3cf478d059a56684fe766ae4526a06e8af73a`, run `51800747111`, lulus seluruh suite termasuk browser smoke/E2E.
+- Registry 52 sumber / 0 resep. Final candidate SHA `f13edaeb145b813f8693965ccc93b22f93195334`; exact-SHA run `51800959921` in progress. Earlier SHA `3eaf581b11b4f670c8dc1a6e622a8ba51fb67249` failed only because the runtime test still expected 49 sources after registry reached 52; test expectation corrected. Batch 2 SHA `a7f3cf478d059a56684fe766ae4526a06e8af73a`, run `51800747111`, lulus seluruh suite termasuk browser smoke/E2E.
 - Tidak ada HPP, harga, daily supply, farm-level yield, resep, FCR, stok atau runtime parameter yang dipromosikan.
 
 ## 3. Kondisi data dan engine
