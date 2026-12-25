@@ -495,3 +495,15 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Required common control: resolve decision ID against the canonical owner register; check parameter/event family, commodity, actor/tier/region, unit/denominator, effective period, supersession/revocation and evidence lineage. Any generated machine representation must be verifiably derived from `DECISIONS.md`, not an independent parallel authority.
 - Required source control: resolve sourceRecordId/claimId against canonical registry and match fiscal transaction to invoice/PO/receipt/payment or equivalent transaction documents. Research evidence cannot stand in for an executed transaction.
 - No engine/runtime behavior was changed in this audit. Fiscal adapter remains read-only; recipe registry remains 40 sources / 0 recipes; no game price, tax, subsidy, inventory valuation, debt, interest or inflation basket promoted. Percentages unchanged.
+
+
+## 2026-12-25 — shared approval resolver implementation
+
+- **Target TODO:** AT-004/AT-005/AT-029/AT-030/AT-031/AT-035. The resolver is a shared supporting control inside the existing engines, not a new pricing/fiscal/production engine.
+- Added `js/owner_approval_resolver.js`, generated decision index `js/owner_decision_index.generated.js`, and drift-check generator `scripts/generate-owner-decision-index.js`. The human-readable `DECISIONS.md` remains canonical. No runtime grants were added; D-001–D-012 remain design rules only.
+- Connected existing price translation, inflation, government fiscal ledger and production recipe registry to exact decision/scope/date checks. Evidence resolution requires source/claim ownership, corroborated/owner-confirmed source, owner-approved claim and rejects gameplay-only references. Fiscal runtime eligibility additionally requires a verified event-matched transaction-document set.
+- The current transaction-document registry is not yet present in production and the fiscal adapter remains read-only. Consequently fiscal events remain non-runtime eligible; recording a balanced ledger event is not equivalent to permission to activate a government/game transaction.
+- Added test-only approval fixtures by dependency injection in registry tests; they do not alter canonical production approvals.
+- Exact CI: run `51747410743` success on `6c8ac750c6441702ad6bef88f9632c3ca3e59205`. All configured Node, staging, inflation, fiscal ledger/adapter, standalone, browser smoke and E2E steps passed.
+- No task ID, percentage, acceptance criterion, owner decision, price, recipe, yield, fiscal policy, physical conversion or runtime activation changed. AT-004/005/029/030/031/035 remain at their previously recorded percentages.
+- Next: authoritative transaction-document registry and fiscal integration; validate resolver scope against all actual callers; then end-to-end cross-engine parity and rollback tests.
