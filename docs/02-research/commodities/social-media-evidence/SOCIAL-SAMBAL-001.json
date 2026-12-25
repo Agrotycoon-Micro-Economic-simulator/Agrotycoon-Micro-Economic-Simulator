@@ -1,0 +1,266 @@
+{
+  "record_id": "SOCIAL-SAMBAL-001",
+  "record_version": "1.0.0",
+  "record_type": "social_media_discovered_processed_food_business_case",
+  "accessed_at": "2026-12-25",
+  "commodity_inputs": [
+    {
+      "owner_commodity_id": "cabai_merah",
+      "owner_catalog_match": true,
+      "role": "raw_material_input"
+    },
+    {
+      "owner_commodity_id": "cabai_rawit",
+      "owner_catalog_match": true,
+      "role": "raw_material_input"
+    },
+    {
+      "owner_commodity_id": null,
+      "name": "Bunga kecombrang",
+      "owner_catalog_match": false,
+      "role": "additional_recipe_input"
+    }
+  ],
+  "product": {
+    "business_brand": "SanRah Food",
+    "product_brand": "Sambal Hj. Lina",
+    "product_variant": "Sambal Kecombrang",
+    "product_form": "sambal olahan siap jual dalam kemasan 135 gram",
+    "listed_price_idr": 30000,
+    "listed_price_basis": "Pertamina SMEXPO store listing, 135 g",
+    "price_snapshot_date": "2026-12-25",
+    "other_variant_price_observations": [
+      {
+        "variant": "Sambal Bawang Extra Pedas",
+        "net_weight_g": 135,
+        "listed_price_idr": 30000
+      },
+      {
+        "variant": "Sambal Ikan Tuna",
+        "net_weight_g": 135,
+        "listed_price_idr": 35000
+      },
+      {
+        "variant": "Sambal Daging Bebek",
+        "net_weight_g": 135,
+        "listed_price_idr": 40000
+      }
+    ],
+    "price_evidence_class": "current_platform_listing_not_transaction_ledger",
+    "game_price_eligibility": "research_only"
+  },
+  "business": {
+    "owner": "Lina Santika Rahmania",
+    "location": "Serpong, Tangerang Selatan, Banten, Indonesia",
+    "business_identity_status": "corroborated_by_government_and_exhibitor_profiles",
+    "business_type": "processed food / sambal and frozen food producer",
+    "employees_reported": "6 employees (Kemenperin profile, 2024)",
+    "official_profile": "https://smexpo.pertamina.com/s/sanrah-food",
+    "notes": "Transcript ASR occasionally renders the brand as 'Sandra'; official sources consistently identify SanRah Food. Do not use the ASR variant as a business name."
+  },
+  "chain": {
+    "production_stage": "processed_food_manufacturing",
+    "downstream_stage": "branded_packaged_food_direct_and_reseller_retail",
+    "commercial_tier_assignment": null,
+    "tier_candidates_under_integrated_network_contract": [
+      "Tier 3 processing",
+      "Tier 4 brand/final-value realization and retail"
+    ],
+    "tier_assignment_status": "blocked_by_existing_Tier4_semantic_conflict",
+    "production_taxonomy_tier": null,
+    "process_node": "cabai_to_sambal_kecombrang_135g",
+    "legacy_route_match": false,
+    "legacy_route_note": "This is a multi-input sambal kecombrang in 135 g packaging, not the legacy cabai_merah → sambal_cabai_250g route. It cannot validate that route's recipe, output unit or 250 g conversion."
+  },
+  "discovery": {
+    "platform": "YouTube",
+    "video_id": "KU0rDA0DgqE",
+    "url": "https://www.youtube.com/watch?v=KU0rDA0DgqE",
+    "title": "HJ LINA DARI USAHA SAMBAL RUMAHAN SAMBAL NYA TEMBUS PASAR EKSPOR DUNIA !!",
+    "publisher": "Cerita Laris Manis",
+    "channel_id": "UCuv4vxlMF_jY3I6cCkEYtdw",
+    "published_at": "2023-06-19T11:05:54Z",
+    "duration": "PT10M1S",
+    "speaker": "Lina Santika Rahmania, owner SanRah Food / Sambal Hj. Lina",
+    "transcript_language": "id",
+    "discovery_method": "vidIQ YouTube search and Indonesian transcript retrieval",
+    "media_assessment": "Real business-owner interview with visible processing demonstration. It is valid evidence of the business's described workflow, but it does not disclose a complete recipe/BOM, batch output, or audited financial ledger."
+  },
+  "claims": [
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C01",
+      "claim_type": "recipe_input_classes",
+      "statement": "Sambal kecombrang yang didemonstrasikan menggunakan cabai merah, cabai rawit, bunga kecombrang, bawang dan bumbu lain.",
+      "locator": "Transcript 00:37–01:12",
+      "status": "observed_direct_process_demonstration",
+      "evidence_class": "real_business_video_demonstration",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "SANRAH-VIDEO-2023"
+      ],
+      "limitations": "Tidak ada bobot/rasio tiap bahan, grade bahan, yield bersih, susut sortasi, atau ukuran batch lengkap. Tidak cukup untuk membentuk BOM numerik."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C02",
+      "claim_type": "production_process_and_capex",
+      "statement": "Pemilik menyebut bahan dihaluskan terpisah, dicampur, lalu dimasak/digiling menggunakan mesin selama hampir tiga jam; takaran minyak ditetapkan menurut ukuran batch, dengan contoh batch 10 kg.",
+      "locator": "Transcript 01:12–02:55",
+      "status": "partially_corroborated",
+      "evidence_class": "video_demonstration_plus_official_industry_profile",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "SANRAH-VIDEO-2023",
+        "KEMENPERIN-SANRAH-2024"
+      ],
+      "limitations": "Tidak diketahui kapasitas mesin, konsumsi listrik/gas, jam kerja operator, output bersih, waktu setup/cleaning, tingkat reject, depresiasi, biaya servis, dan apakah '10 kg' adalah massa bahan masuk atau produk akhir. Tidak ada angka CAPEX/OPEX yang dapat dihitung."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C03",
+      "claim_type": "recipe_governance",
+      "statement": "Pemilik menyatakan memiliki SOP/resep tertulis dan tetap untuk menjaga konsistensi antarproduksi.",
+      "locator": "Transcript 04:15–04:47",
+      "status": "observed_self_reported_document_not_inspected",
+      "evidence_class": "direct_business_owner_testimony",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "SANRAH-VIDEO-2023"
+      ],
+      "limitations": "Dokumen SOP/resep tidak ditampilkan atau diberikan. recipeId, recipeRevision, ingredient weights and output quantity remain null."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C04",
+      "claim_type": "retail_price",
+      "statement": "Listing Pertamina SMEXPO mencantumkan Sambal Kecombrang Hj. Lina 135 g seharga Rp30.000, sambal tuna 135 g Rp35.000, sambal daging bebek 135 g Rp40.000, dan sambal bawang 135 g Rp30.000.",
+      "locator": "Pertamina SMEXPO Sanrah Food product listing",
+      "status": "corroborated_as_listed_price",
+      "evidence_class": "official_partner_marketplace_listing",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "PERTAMINA-SMEXPO-SANRAH"
+      ],
+      "limitations": "Harga etalase platform, bukan invoice/realized net price. Tidak menunjukkan diskon, fee marketplace, ongkir, pajak, reseller margin, biaya promosi, atau periode transaksi."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C05",
+      "claim_type": "production_capacity",
+      "statement": "Pemilik menyebut kapasitas produksi sambal sekitar 4.000–5.000 pcs per bulan.",
+      "locator": "Transcript 06:06–06:24",
+      "status": "observed_self_reported_not_audited",
+      "evidence_class": "direct_business_owner_testimony",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "SANRAH-VIDEO-2023"
+      ],
+      "limitations": "Tidak ada log produksi bulanan, kapasitas mesin, utilisasi, jam operasi atau pemisahan per varian. Rumah Kurasi Tangsel mencatat jumlah produksi 3.000 pcs untuk Sambal Bawang 135 g tetapi tidak menyebut periodenya; angka tersebut tidak boleh dianggap kapasitas bulanan atau dianggap kontradiksi langsung."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C06",
+      "claim_type": "business_scale_and_compliance",
+      "statement": "Profil Kemenperin 2024 melaporkan SanRah Food memiliki 21 varian produk, enam tenaga kerja, mesin produksi, dan sejumlah legalitas/sertifikasi termasuk halal, NIB, BPOM MD, PIRT, HKI, Food Handler dan GMP.",
+      "locator": "Kemenperin GEMA No. 85, Apr–Jun 2024, pp. 38–40; lines 833–882",
+      "status": "corroborated_as_reported_in_official_industry_profile",
+      "evidence_class": "official_government_industry_profile",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "KEMENPERIN-SANRAH-2024"
+      ],
+      "limitations": "Nomor, ruang lingkup dan masa berlaku setiap izin tidak diverifikasi satu per satu. Profil menggambarkan keadaan pada publikasi 2024, bukan jaminan status terkini."
+    },
+    {
+      "claim_id": "SOCIAL-SAMBAL-001-C07",
+      "claim_type": "export_and_market_access",
+      "statement": "Kemenperin mencatat sejarah pemasaran SanRah Food melalui toko House Indonesia di Bremen pada 2016 dan MoU ekspor sambal dengan distributor Australia pada 2023; katalog ISEF 2023 dan media 2025 juga mencatat pasar ekspor dan pameran internasional.",
+      "locator": "Kemenperin GEMA 2024 lines 847–857; ISEF 2023 catalogue pp. 16; Bisnis.com 2025 report",
+      "status": "corroborated_as_business_history",
+      "evidence_class": "official_government_profile_plus_exhibitor_catalogue_and_business_press",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "KEMENPERIN-SANRAH-2024",
+        "ISEF-SANRAH-2023",
+        "BISNISCOM-SANRAH-2025"
+      ],
+      "limitations": "Historical export presence does not establish current recurring export volumes, export price, SKU-specific destination compliance or current contracts."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SANRAH-VIDEO-2023",
+      "publisher": "Cerita Laris Manis",
+      "title": "HJ LINA DARI USAHA SAMBAL RUMAHAN SAMBAL NYA TEMBUS PASAR EKSPOR DUNIA !!",
+      "publication_date": "2023-06-19",
+      "url": "https://www.youtube.com/watch?v=KU0rDA0DgqE",
+      "source_type": "real_business_owner_video_interview",
+      "verification": "video metadata and Indonesian transcript reviewed",
+      "supporting_sections": "00:37–02:55 process; 04:15–05:19 SOP/quality; 05:52–06:24 price/capacity; 06:41–07:18 exports"
+    },
+    {
+      "source_id": "KEMENPERIN-SANRAH-2024",
+      "publisher": "Direktorat Jenderal Industri Kecil, Menengah dan Aneka, Kementerian Perindustrian RI",
+      "title": "GEMA No. 85 — SanRah Food: Sambal Lokal Tembus Pasar Global",
+      "publication_date": "2024-04",
+      "url": "https://ikm.kemenperin.go.id/storage/publication/gema/gema-edisi-85-compressed-1.pdf",
+      "source_type": "official_government_industry_profile",
+      "verification": "PDF opened; business, equipment, workforce, products and compliance claims checked",
+      "supporting_sections": "pp. 38–40; lines 831–882"
+    },
+    {
+      "source_id": "PERTAMINA-SMEXPO-SANRAH",
+      "publisher": "Pertamina SMEXPO",
+      "title": "Produk Sanrah Food",
+      "publication_date": null,
+      "url": "https://smexpo.pertamina.com/s/sanrah-food",
+      "source_type": "official_partner_marketplace_listing",
+      "verification": "live listing page opened; product weights and listed prices checked",
+      "supporting_sections": "product listings for 135 g sambal variants and listed prices"
+    },
+    {
+      "source_id": "TANGSEL-RUMAHKURASI-SAMBAL",
+      "publisher": "Dinas Perindustrian dan Perdagangan Kota Tangerang Selatan",
+      "title": "Sambal Bawang khas Hj. Lina",
+      "publication_date": "2025-07-08",
+      "url": "https://kurasi.tangerangselatankota.go.id/produk/341",
+      "source_type": "local_government_product_catalogue",
+      "verification": "product listing opened; owner, 135 g sales unit and production quantity field checked",
+      "supporting_sections": "product profile; quantity 3000 pcs, period unspecified"
+    },
+    {
+      "source_id": "ISEF-SANRAH-2023",
+      "publisher": "Indonesia Sharia Economic Festival",
+      "title": "ISEF 2023 Food Catalogue — Bebek Box Mas Yogi dan Sambal Hj Lina / Sanrah Food",
+      "publication_date": "2023",
+      "url": "https://isef.co.id/wp-content/uploads/2023/10/Katalog-Exhibitor-ISEF-2023_FOODFA_compressed.pdf",
+      "source_type": "official_exhibitor_catalogue",
+      "verification": "PDF opened; business owner, address, certifications and export-history claims checked",
+      "supporting_sections": "printed p. 16; lines 641–712"
+    },
+    {
+      "source_id": "BISNISCOM-SANRAH-2025",
+      "publisher": "Bisnis.com",
+      "title": "Bebek Ungkep & Aneka Sambal Sanrah Food Tembus Pasar Ekspor",
+      "publication_date": "2025-08-14",
+      "url": "https://entrepreneur.bisnis.com/read/20250814/265/1925050/bebek-ungkep-aneka-sambal-sanrah-food-tembus-pasar-ekspor",
+      "source_type": "business_press_interview",
+      "verification": "search result reviewed; full article not opened in this pass",
+      "supporting_sections": "product range, export markets, product price range; full-text audit pending"
+    }
+  ],
+  "promotion": {
+    "research_record_status": "verified_business_identity_and_product_listing_with_process_observation",
+    "recipe_or_bom_created": false,
+    "yield_or_conversion_added": false,
+    "hpp_or_margin_added": false,
+    "price_or_cost_added_to_runtime": false,
+    "physical_conversion_enabled": false,
+    "runtime_eligible": false,
+    "runtime_status": "staging_blocked",
+    "owner_approval_required_for_game_parameter": true,
+    "notes": [
+      "This is a real multi-input sambal processing business case involving cabai merah, cabai rawit, kecombrang and other ingredients.",
+      "The video and official industry profile establish a process and business case, but do not expose exact ingredient quantities, net batch yield, packaging bill, labor minutes, energy consumption, waste, CAPEX, depreciation, maintenance or audited costs.",
+      "The 135 g product listing and listed prices are useful retail observations, not a complete price distribution or game price bound.",
+      "Do not map this 135 g Sambal Kecombrang product onto the legacy sambal_cabai_250g route. Different recipe, weight and product identity.",
+      "Commercial tier assignment remains blocked until the owner resolves the existing Tier 4 semantic conflict between production_tiers.js and the integrated tier network contract.",
+      "No runtime/game parameter may be promoted without source lineage, cross-checking and owner approval."
+    ]
+  }
+}
