@@ -20,22 +20,25 @@ for(const line of markdown.split(/\r?\n/)){
 }
 if(!decisions.length) throw new Error("Canonical owner decision register is empty.");
 const runtimeGrants=[];
-for(const match of markdown.matchAll(/<!--\\s*runtime-approval:\\s*(\\{[^]*?\\})\\s*-->/g)){
+for(const match of markdown.matchAll(/<!--\s*runtime-approval:\s*(\{[^]*?\})\s*-->/g)){
   const grant=JSON.parse(match[1]);
-  if(!grant||typeof grant!=="object"||!/^D-\\d{3}$/.test(grant.decisionId||"")||!["approved","revoked"].includes(grant.status)||!grant.scope||typeof grant.scope!=="object"||Array.isArray(grant.scope)||!Object.keys(grant.scope).length||!/^\\d{4}-\\d{2}-\\d{2}$/.test(grant.effectiveFrom||"")) throw new Error("Invalid runtime-approval comment: "+match[1]);
+  if(!grant||typeof grant!=="object"||!/^D-\d{3}$/.test(grant.decisionId||"")||!["approved","revoked"].includes(grant.status)||!grant.scope||typeof grant.scope!=="object"||Array.isArray(grant.scope)||!Object.keys(grant.scope).length||!/^\d{4}-\d{2}-\d{2}$/.test(grant.effectiveFrom||"")) throw new Error("Invalid runtime-approval comment: "+match[1]);
   if(!decisions.some(row=>row.id===grant.decisionId)) throw new Error("Runtime grant references unknown decision: "+grant.decisionId);
   runtimeGrants.push(grant);
 }
-const output="/* GENERATED from docs/01-governance/DECISIONS.md. DO NOT EDIT BY HAND. */\\n"+
-"(function(root){\\n  \\"use strict\\";\\n"+
-"  const index=Object.freeze({schemaVersion:\\"1.0.0\\",sourcePath:\\"docs/01-governance/DECISIONS.md\\",sourceBlobSha:"+JSON.stringify(gitBlobSha)+",decisions:Object.freeze("+JSON.stringify(decisions)+"),runtimeGrants:Object.freeze("+JSON.stringify(runtimeGrants)+")});\\n"+
-"  root.AgroOwnerDecisionIndex=index;\\n  if(typeof module!==\\"undefined\\"&&module.exports) module.exports=index;\\n"+
-"})(typeof globalThis!==\\"undefined\\"?globalThis:this);\\n";
+const output=`/* GENERATED from docs/01-governance/DECISIONS.md. DO NOT EDIT BY HAND. */
+(function(root){
+  "use strict";
+  const index=Object.freeze({schemaVersion:"1.0.0",sourcePath:"docs/01-governance/DECISIONS.md",sourceBlobSha:${JSON.stringify(gitBlobSha)},decisions:Object.freeze(${JSON.stringify(decisions)}),runtimeGrants:Object.freeze(${JSON.stringify(runtimeGrants)})});
+  root.AgroOwnerDecisionIndex=index;
+  if(typeof module!=="undefined"&&module.exports) module.exports=index;
+})(typeof globalThis!=="undefined"?globalThis:this);
+`;
 if(process.argv.includes("--check")){
   const existing=fs.readFileSync(outputPath,"utf8");
   if(existing!==output){console.error("Generated owner decision index is stale; regenerate it from DECISIONS.md.");process.exit(1);}
-  process.stdout.write("Owner decision index matches canonical DECISIONS.md ("+gitBlobSha+").\\n");
+  process.stdout.write("Owner decision index matches canonical DECISIONS.md ("+gitBlobSha+").\n");
 }else{
   fs.writeFileSync(outputPath,output);
-  process.stdout.write("Generated "+path.relative(root,outputPath)+" from canonical DECISIONS.md.\\n");
+  process.stdout.write("Generated "+path.relative(root,outputPath)+" from canonical DECISIONS.md.\n");
 }
