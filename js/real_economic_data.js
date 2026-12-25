@@ -752,6 +752,8 @@ window.REAL_ECONOMIC_DATA={
     productionValueRp:96295280,productionCostRp:40216900,reportedIncomeRp:56078370,
     producerPriceRpPerKg:19780,costRpPerKg:10750,productivity:{value:0.52,unit:"kg/m2",equivalentKgPerHa:5200},
     costComponentsRp:{seed:3025990,fertilizer:8334250,pesticides:6334670,laborAndAgriculturalServices:7420230,fuelAndLubricants:927060,electricityAndWater:263550,landRentAndImputed:10711120,otherExpenses:3200030},
+    reportedTotalPercent:100.00,
+    costSharesPct:{seed:7.52,fertilizer:20.72,pesticides:15.75,laborAndAgriculturalServices:18.45,fuelAndLubricants:2.31,electricityAndWater:0.66,landRentAndImputed:26.63,otherExpenses:7.96},
     costComponentsSumRp:40216900,costComponentsDifferenceFromReportedCostRp:0,
     incomeArithmeticDifferenceRp:56078370-(96295280-40216900),
     runtimeMappingStatus:"unmapped_no_exact_runtime_commodity_id"
@@ -762,6 +764,8 @@ window.REAL_ECONOMIC_DATA={
     productionValueRp:159090370,productionCostRp:60775690,reportedIncomeRp:98314680,
     producerPriceRpPerKg:27810,costRpPerKg:13340,productivity:{value:0.59,unit:"kg/m2",equivalentKgPerHa:5900},
     costComponentsRp:{seed:4434150,fertilizer:11489800,pesticides:12913160,laborAndAgriculturalServices:15195080,fuelAndLubricants:1638910,electricityAndWater:442400,landRentAndImputed:11050840,otherExpenses:3611360},
+    reportedTotalPercent:100.00,
+    costSharesPct:{seed:7.30,fertilizer:18.91,pesticides:21.25,laborAndAgriculturalServices:25.00,fuelAndLubricants:2.70,electricityAndWater:0.73,landRentAndImputed:18.18,otherExpenses:5.94},
     costComponentsSumRp:60775700,costComponentsDifferenceFromReportedCostRp:10,
     incomeArithmeticDifferenceRp:98314680-(159090370-60775690),
     runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
@@ -772,6 +776,8 @@ window.REAL_ECONOMIC_DATA={
     productionValueRp:135680790,productionCostRp:54709620,reportedIncomeRp:80971170,
     producerPriceRpPerKg:29490,costRpPerKg:17880,productivity:{value:0.48,unit:"kg/m2",equivalentKgPerHa:4800},
     costComponentsRp:{seed:4002020,fertilizer:11463510,pesticides:11530030,laborAndAgriculturalServices:12266530,fuelAndLubricants:2457780,electricityAndWater:199590,landRentAndImputed:9329330,otherExpenses:3460840},
+    reportedTotalPercent:100.00,
+    costSharesPct:{seed:7.32,fertilizer:20.95,pesticides:21.07,laborAndAgriculturalServices:22.42,fuelAndLubricants:4.49,electricityAndWater:0.36,landRentAndImputed:17.05,otherExpenses:6.33},
     costComponentsSumRp:54709630,costComponentsDifferenceFromReportedCostRp:10,
     incomeArithmeticDifferenceRp:80971170-(135680790-54709620),
     runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
