@@ -63,7 +63,7 @@ test("measurement is preview-only until basket and price observations are approv
   }));
   assert.equal(approved.runtimeEligible,false);
   assert.equal(approved.promotionStatus,"preview_only");
-  assert.equal(approved.approvalResolution.code,"decision_has_no_explicit_runtime_grant");
+  assert.equal(approved.approvalResolution.code,"decision_id_not_in_canonical_register");
 });
 
 test("owner-approved basket requires a decision identifier",()=>{
