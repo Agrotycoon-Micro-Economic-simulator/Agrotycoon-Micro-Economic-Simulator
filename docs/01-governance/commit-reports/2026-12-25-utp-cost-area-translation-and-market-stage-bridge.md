@@ -1,0 +1,15 @@
+# Commit report — BPS SEP 2024 UTP cost translation and SIJAGUNG market-stage bridge
+
+- Date: 2026-12-25
+- Branch: feat/production-tier-taxonomy
+- Code/test SHA: b3453bf1aca8b1b803b98daa69a91e7cbdf4a33c
+- Exact-SHA GitHub Actions run: 51792489237 — success; all configured steps passed, including Node regression, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, commodity benchmark guards, standalone Node suites, browser smoke and E2E.
+- New source record: BPS-SEP-2024-UTP-CROP-COST, 9 table-specific claims (C01–C09), all research_only. Registry is schema 1.4.0, 46 source records / 0 recipes. New applicability scope distinguishes national UTP own-harvest agricultural holding averages from subsector macro data.
+- Source lineage added to the eight UTP crop records through sourceRecordId and sourceClaimId. Missing productivity for cabai hijau (0.52 kg/m²) and cabai merah keriting (0.48 kg/m²) has been filled from Tables 2.4 and 2.6; green-chili cost components now reconcile to reported cost exactly. Product forms remain unmapped where no exact runtime ID exists.
+- Crosswalk utpCostScalePreview normalizes BPS per-hectare cost/yield to the existing 4 m² crop area for four mapped commodities: padi Rp6,115.036 / 1.854 kg; jagung Rp4,594.424 / 1.7176 kg; bawang merah Rp30,114.436 / 2.92 kg; cabai rawit Rp13,843.016 / 1.48 kg. Component costs are separately scaled and rounding differences retained.
+- This output is an area-unit normalization preview, not HPP, not an approved game-cost parameter and not runtime data. BPS cost/kg remains separate from aggregate cost/yield ratios. Some imputed cost/subsidy variables are not estimated in the publication. Coconut's UTP denominator per 100 trees is not scaled; D-001 owner coconut benchmark is unchanged.
+- SIJAGUNG September 2026 is bridged into AgroMarketReferences as processorPurchase for jagung: 5 historical observations (national + four source region groups), KA 14%. Historical stage quotes remain opt-in; no endogenous market price, inventory or HPP is overwritten.
+- SPORA feed dashboard values with no explicit displayed unit remain displayedValue only; pricePerKg:null, unit:null, and runtimeUse:blocked_missing_explicit_unit. Fertilizer HET retains explicit Rp/kg.
+- Existing Kementan 2024 producer-price matrices cover 34 mapped commodity matrices and 1,087 provincial observations. Translation previews remain pending independent game-anchor approval; translationReadyCount remains zero.
+- CI correction history: initial test runs exposed a period filter issue (legacy processorPurchase row), an overly strict feed-input test, then a missing registry applicability scope and validator schema-version support. The code/schema/test corrections were completed before the final exact-SHA run above; all final steps passed.
+- No TODO percentages changed. No game price, HPP, recipe, FCR, production yield, physical inventory conversion, or runtime cost parameter was promoted.

@@ -374,3 +374,14 @@ Extraction requirements: obtain the full official tables/article text; capture e
 ## 2026-12-25 — generic calibration evidence and runtime approval hardening
 
 The generic evidence-to-game preview accepts only empirical/source-backed classes: official observations/statistics, empirical observations, derived source/indicators, owner business records/manual calculations, technical demonstrations and secondary claims. Owner design parameters and experimental assumptions are not weighted as empirical evidence; they belong in the separately declared design/calibration inputs and remain labelled as such. Runtime eligibility requires all three: `ownerApproved === true`, a non-empty decision/approval reference (`approvalId`), and the exact runtime gate `approved_parameter`. A boolean alone or legacy boolean gate cannot promote a preview. This is a code-level guard, not proof that an approval record exists; downstream integration must resolve the approval ID against the decision/approval registry before runtime activation.
+
+
+## 2026-12-25 — UTP area normalization and feedmill purchase-stage translation
+
+The BPS SEP 2024 UTP dataset is now linked to source record BPS-SEP-2024-UTP-CROP-COST (9 table-specific claims). The existing Crosswalk produces a research-only normalized cost/yield preview for four exact runtime IDs by scaling per-hectare values to the catalogue's 4 m² crop area. This is a unit-basis translation only; it is not an empirical HPP per kg, not a game-cost factor, and not a runtime approval. BPS-published cost/kg remains independent from the ratio of national aggregate cost to aggregate yield. Preserve both because they differ and have distinct aggregation/denominator semantics.
+
+The same dataset fills missing productivity and cost components for cabai hijau and productivity for cabai merah keriting, but does not map either into generic red-chili runtime IDs. Coconut's UTP per-100-tree denominator is not converted to hectares or 4 m², and the owner-locked D-001 coconut benchmark is untouched.
+
+SIJAGUNG September 2026 is bridged into AgroMarketReferences at processorPurchase for jagung, preserving KA 14%, the national quote, and four source region groups. It is historical/reference-only; getStageQuote excludes historical rows by default, and no endogenous price, stock, or HPP is overwritten. SPORA dashboard feed prices with no explicit unit remain displayed raw values only (pricePerKg:null, unit:null, blocked_missing_explicit_unit).
+
+Existing Kementan 2024 producer-price matrices (34 mapped commodity matrices, 1,087 provincial observations) continue to produce translated price previews only where product form and unit gates pass. They remain translated_preview_pending_game_anchor_approval; translationReadyCount remains zero. The legacy basePrice values are not treated as owner-approved runtime anchors.

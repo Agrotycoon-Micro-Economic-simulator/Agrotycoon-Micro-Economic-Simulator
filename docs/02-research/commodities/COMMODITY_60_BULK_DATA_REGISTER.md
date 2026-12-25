@@ -1418,3 +1418,21 @@ Nine source subgroups are preserved in `REAL_ECONOMIC_DATA.sijagungCornProcureme
 **Arithmetic audit:** regional group volumes and nine subregion volumes each sum to 586,497.51 tonnes. The simple volume-weighted mean of the four regional average prices is Rp7,185.30/kg, Rp5.70/kg below the reported national Rp7,191/kg. The discrepancy is preserved; cause unknown. No national price is recalculated from rounded regional observations.
 
 The evidence is linked to the maize crosswalk as `feedmill_procurement`, not farmgate producer pricing. It remains research-only; no game price, HPP, or runtime input is activated.
+
+
+### BPS SEP 2024 UTP — area-normalized cost and yield previews
+
+Source record: BPS-SEP-2024-UTP-CROP-COST, BPS Catalogue 5101026 / Publication 05100.25001, Tables 2.1–2.7 and 2.10. All claims remain research_only.
+
+| Runtime ID | Product form | BPS cost (Rp/ha) | Normalized cost (Rp/4m²) | BPS yield (kg/ha) | Normalized yield (kg/4m²) |
+|---|---|---:|---:|---:|---:|
+| padi | GKP | 15,287,590 | 6,115.036 | 4,635 | 1.854 |
+| jagung | Pipilan kering; moisture/grade gate | 11,486,060 | 4,594.424 | 4,294 | 1.7176 |
+| bawang_merah | Umbi kering panen dengan daun | 75,286,090 | 30,114.436 | 7,300 | 2.92 |
+| cabai_rawit | Cabai rawit segar | 34,607,540 | 13,843.016 | 3,700 | 1.48 |
+
+Normalization is a direct area conversion to the catalogue's 4 m² crop unit, not a game balance multiplier or final HPP. Preserve BPS cost/kg separately from aggregate cost/yield ratios. Cabai hijau (5,200 kg/ha) and cabai merah keriting (4,800 kg/ha) are now complete in the source dataset but remain unmapped to generic runtime IDs. Coconut's BPS UTP denominator is per 100 trees and is not normalized to area or used to alter D-001.
+
+### SIJAGUNG in the market-stage bridge
+
+September 2026 local corn KA 14% feedmill procurement is now available as processorPurchase observations (national plus Sumatera, Jawa, Kalimantan and Sulawesi region groups). The quote is historical and opt-in, not a farmer price, finished-feed price, or endogenous game market price. SPORA feed dashboard displayed prices without an explicit unit are retained as raw displayed values only and are blocked from Rp/kg HPP use.

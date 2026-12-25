@@ -809,3 +809,14 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Registry 45 source records / 0 recipes; claims C05–C07 research_only and C08 blocked. No runtime promotion.
 - Latest commit report: `docs/01-governance/commit-reports/2026-12-25-sijagung-september-2026-integration.md`.
 - Continue the November 2026 SIJAGUNG report extraction only if source file access becomes available; do not infer from title.
+
+
+## Latest verified continuation — UTP cost translation and feedmill market stage (2026-12-25)
+
+- Branch feat/production-tier-taxonomy; code/test SHA b3453bf1aca8b1b803b98daa69a91e7cbdf4a33c; exact-SHA CI run 51792489237 passed all configured steps, including Node regression, government/fiscal, browser smoke and E2E.
+- Registry schema 1.4.0; 46 source records / 0 recipes. New source record BPS-SEP-2024-UTP-CROP-COST has 9 claims, all research_only, with per-record sourceClaimId lineage.
+- Crosswalk area-normalized previews (4m²): padi Rp6,115.036 / 1.854kg; jagung Rp4,594.424 / 1.7176kg; bawang merah Rp30,114.436 / 2.92kg; cabai rawit Rp13,843.016 / 1.48kg. Do not label as HPP or approved game cost. Source unit costs per kg remain distinct from aggregate cost/yield ratios.
+- BPS SEP 2024 data completed for green chili and curly red chili productivity; exact runtime ID mapping remains blocked. Coconut UTP per 100 trees remains contextual only; immutable D-001 is unchanged.
+- SIJAGUNG September 2026 bridged to market reference stage processorPurchase as five historical observations (national + four source region groups), KA 14%; no endogenous price or stock overwrite. SPORA feed dashboard prices without explicit unit are not interpreted as Rp/kg.
+- No TODO percentage changed. No HPP, game price, recipe, FCR, or runtime cost parameter promoted.
+- Latest commit report: docs/01-governance/commit-reports/2026-12-25-utp-cost-area-translation-and-market-stage-bridge.md.

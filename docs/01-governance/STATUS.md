@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: ec2833c11eceae8e26f02febbfb94719e2156d59
-latest_ci_run_id: 51789178597
+latest_code_test_sha: b3453bf1aca8b1b803b98daa69a91e7cbdf4a33c
+latest_ci_run_id: 51792489237
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-sijagung-september-2026-integration.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-utp-cost-area-translation-and-market-stage-bridge.md
 ---
 
 # Agrotycoon — status snapshot
@@ -98,9 +98,28 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Kelompok wilayah: Sumatera 121.107,36 ton/Rp7.064 per kg; Jawa 372.846,44 ton/Rp7.229 per kg; Kalimantan 16.326,55 ton/Rp7.098 per kg; Sulawesi 76.217,16 ton/Rp7.183 per kg. Sembilan subkelompok sumber juga dicatat pada dataset; label gabungan provinsi tidak dipecah menjadi provinsi individual.
 - Audit volume: jumlah empat kelompok wilayah dan sembilan subkelompok sama dengan total nasional 586.497,51 ton.
 - Audit harga: rata-rata tertimbang sederhana dari empat kelompok wilayah sekitar Rp7.185,30/kg, berbeda sekitar Rp5,70/kg dari rata-rata nasional yang dilaporkan Rp7.191/kg. Perbedaan ditandai konflik; kedua angka dipertahankan tanpa imputasi atau koreksi.
-- Dataset dimasukkan sebagai `REAL_ECONOMIC_DATA.sijagungCornProcurement2026` dan diekspos pada Crosswalk jagung melalui `regionalCostDriverEvidence.cornFeedmillProcurement`. Source record SIJAGUNG yang sudah ada diperluas dengan klaim C05–C08; registry tetap 45 sumber / 0 resep.
-- C05–C07 research_only; C08 conflict/blocked. Tidak ada harga game, harga produsen jagung, HPP, formula pakan, volume produksi, atau parameter runtime yang dipromosikan. Harga pembelian feedmill tidak boleh dipakai sebagai harga petani.
+- Dataset dimasukkan sebagai `REAL_ECONOMIC_DATA.sijagungCornProcurement2026` dan diekspos pada Crosswalk jagung melalui `regionalCostDriverEvidence.cornFeedmillProcurement`. Source record SIJAGUNG yang sudah ada diperluas dengan klaim C05–C08; registry sekarang 46 sumber / 0 resep setelah penambahan source record BPS SEP 2024 UTP.
+- C05–C07 research_only; C08 conflict/blocked. SIJAGUNG dijembatani ke market reference sebagai processorPurchase (1 nasional + 4 kelompok wilayah), historical/reference-only; quote historical tetap opt-in. Tidak ada perubahan marketPrice, harga produsen, HPP, formula pakan atau parameter runtime. Harga pembelian feedmill tidak boleh dipakai sebagai harga petani.
 - Laporan SIJAGUNG untuk November 2026 yang ditautkan pada halaman landing masih belum dapat diekstrak; tidak ada angka yang diambil dari judul atau diasumsikan.
+
+## 2I. Translasi biaya dan produktivitas BPS SEP 2024 ke skala lahan game (preview)
+
+- Source record baru: BPS-SEP-2024-UTP-CROP-COST, 9 klaim C01–C09, seluruhnya research_only; registry schema 1.4.0, total 46 sumber / 0 resep.
+- Crosswalk menormalisasi biaya per hektare dan produktivitas ke luas lahan katalog 4 m² dengan faktor areaM2 / 10.000. Ini normalisasi satuan ke modul lahan game, bukan HPP final, bukan biaya runtime, dan bukan pengganti nilai game.
+
+| Komoditas | Biaya BPS per ha | Biaya ternormalisasi per 4 m² | Produktivitas BPS per ha | Produktivitas per 4 m² |
+|---|---:|---:|---:|---:|
+| Padi GKP | Rp15.287.590 | Rp6.115,036 | 4.635 kg | 1,854 kg |
+| Jagung pipilan kering | Rp11.486.060 | Rp4.594,424 | 4.294 kg | 1,7176 kg |
+| Bawang merah (umbi kering panen dengan daun) | Rp75.286.090 | Rp30.114,436 | 7.300 kg | 2,92 kg |
+| Cabai rawit segar | Rp34.607.540 | Rp13.843,016 | 3.700 kg | 1,48 kg |
+
+- Komponen biaya ikut dinormalisasi dan selisih aritmetika komponen terhadap total terbitan tetap dipertahankan (padi Rp0; jagung/bawang merah/cabai rawit +Rp10 per ha, atau +Rp0,004 pada skala 4 m²). Biaya per kg terbitan BPS tetap terpisah dari rasio biaya agregat/yield agregat; keduanya tidak direkonsiliasi paksa.
+- Produktivitas cabai hijau 5.200 kg/ha dan cabai merah keriting 4.800 kg/ha serta komponen biaya cabai hijau kini terisi dari tabel 2.4 dan 2.6, tetapi kedua bentuk tetap unmapped karena belum ada ID runtime yang tepat.
+- Kelapa UTP BPS memakai denominator per 100 pohon, sehingga tidak diskalakan sebagai per hektare atau per 4 m². Benchmark owner kelapa/es kelapa D-001 tidak disentuh.
+- BPS menyebut beberapa imputasi biaya/subsidi belum diperkirakan. Keempat preview tetap runtimeCostApplied=false, gameCostParameterApproved=false, hppEligible=false.
+- Harga SPORA dashboard disimpan sebagai displayedValue; karena unit harga tidak dinyatakan eksplisit pada halaman yang diakses, pricePerKg=null, unit=null, dan runtimeUse=blocked_missing_explicit_unit. HET pupuk yang eksplisit Rp/kg tetap tersedia sebagai referensi.
+- Existing Kementan 2024 producer-price matrices mencakup 34 matriks komoditas / 1.087 observasi provinsi. Preview harga hanya dibuat pada baris yang lolos bentuk/unit; seluruhnya tetap menunggu review jangkar game lama. translationReadyCount tetap 0.
 
 ## 3. Kondisi data dan engine
 

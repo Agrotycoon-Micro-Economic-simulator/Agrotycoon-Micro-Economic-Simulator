@@ -180,3 +180,24 @@ The BPS 2023 company publication provides national totals for wages, fuel, elect
 ## BPS enterprise survey reference-period and input-use semantics
 
 For the BPS 2024 enterprise census, SIRUSA metadata ID #79168 specifies complete enumeration, enterprise-level unit of collection/analysis, nationwide coverage, and reference period 2024 collected in 2025. Feed expenditure is defined as feed purchased and actually used/given to livestock during the year. This is a consumption/use basis, not automatically equal to cash purchases or stock acquisitions in the same period. Preserve this distinction in inventory valuation and cash-flow modelling. Do not apply the 2024 methodology record to the 2025 reference-period publication collected in 2026 without its own metadata.
+
+
+## BPS SEP 2024 UTP — normalized land-area cost preview (2026-12-25)
+
+The existing commodity evidence crosswalk scales BPS SEP 2024 UTP per-hectare cost and productivity observations to the existing 4 m² crop module using:
+
+- normalizedCostPerGameArea = reportedProductionCostPerHa × (gameAreaM2 / 10,000)
+- normalizedYieldPerGameArea = reportedYieldKgPerHa × (gameAreaM2 / 10,000)
+
+| Commodity/product form | Production cost per 4 m² | Yield per 4 m² | Source basis |
+|---|---:|---:|---|
+| Padi GKP | Rp6,115.036 | 1.854 kg | Table 2.1; 4,635 kg/ha |
+| Jagung pipilan kering | Rp4,594.424 | 1.7176 kg | Table 2.2; 4,294 kg/ha |
+| Bawang merah, umbi kering panen dengan daun | Rp30,114.436 | 2.92 kg | Table 2.3; 7,300 kg/ha |
+| Cabai rawit segar | Rp13,843.016 | 1.48 kg | Table 2.7; 3,700 kg/ha |
+
+This is a source-unit normalization preview, not final HPP, not an approved game cost, and not runtime input. The BPS publication notes that some cost/subsidy imputations have not yet been estimated. Product-form and quality gates remain open for padi, maize, shallot and cayenne pepper. Cost components are scaled separately and their printed rounding differences are retained.
+
+The publication's reported cost per production unit (Rp/kg) is a distinct statistic from the ratio of aggregate cost per hectare to aggregate yield per hectare. Both are preserved; the engine does not silently substitute one for the other. This distinction is material because the two values do not reconcile for these UTP records.
+
+BPS UTP coconut uses a denominator of 100 trees, not hectares; it is not area-scaled. It does not change the owner's immutable coconut/es-kelapa reference. Green chili and curly red chili productivity have been completed from Tables 2.4 and 2.6, but remain unmapped because the runtime catalog has no exact product-form IDs.
