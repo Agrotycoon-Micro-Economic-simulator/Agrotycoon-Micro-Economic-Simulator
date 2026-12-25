@@ -591,6 +591,7 @@
       livestockCostStructureMappedCommodityCount:rows.filter(row=>row.livestockCostStructureEvidence).length,
       livestockEnterpriseCensusEvidenceCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence).length,
       livestockEnterpriseCensus2023:(root.REAL_ECONOMIC_DATA||{}).livestockEnterpriseCensus2023||null,
+      livestockEnterpriseCensus2024Methodology:(root.REAL_ECONOMIC_DATA||{}).livestockEnterpriseCensus2024Methodology||null,
       livestockEnterpriseCensus2025:(root.REAL_ECONOMIC_DATA||{}).livestockEnterpriseCensus2025||null,
       livestockEnterpriseCostProfileMappedCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence?.costProfile).length,
       utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
