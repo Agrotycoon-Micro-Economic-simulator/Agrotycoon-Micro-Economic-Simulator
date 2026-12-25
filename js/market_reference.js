@@ -25,7 +25,7 @@
       referenceProvince:row.referenceProvince||null,derivation:row.derivation||null,
       markupAppliedPct:row.markupAppliedPct==null?null:Number(row.markupAppliedPct),
       markupCapPct:row.markupCapPct==null?null:Number(row.markupCapPct),
-      productForm:row.productForm||null,moistureContentPct:row.moistureContentPct==null?null:Number(row.moistureContentPct),
+      productForm:row.productForm||null,quoteType:row.quoteType||null,moistureContentPct:row.moistureContentPct==null?null:Number(row.moistureContentPct),
       volumeTon:row.volumeTon==null?null:Number(row.volumeTon)
     };
     const units=root.AgroCommodityUnits;
