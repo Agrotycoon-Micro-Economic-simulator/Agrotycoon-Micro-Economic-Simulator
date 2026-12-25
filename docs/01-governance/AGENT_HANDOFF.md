@@ -760,3 +760,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 ## 2026-12-25 continuation — BPS 2025 enterprise-count boundary
 
 The latest integrated BPS 2025 enterprise-count table is a global context indicator only: 200 incorporated large/small livestock establishments (PT/CV/Firma 187, BUMN 3, cooperative 2, foundation 8). Dash categories remain null. It is separate from the 2024 enterprise census. The existing livestock evidence module and crosswalk expose this count, but status/activity/species/production/cost/yield fields are null unless separately sourced. Never derive unit costs by dividing by 200. Claims remain research_only and cannot activate runtime or game prices. Exact code/test SHA 808fd6de0df8706f1284523f31a794b8c21aa84c has no exact-SHA CI result returned yet; previous verified SHA is fbf459ac99811adc1fbb471d03f0a328474dea36.
+
+
+## 2026-12-25 — BPS 2023 national enterprise cost baseline
+
+- Added BPS publication 05200.2307, Catalogue 5303007, Volume 14 (2024), reference year 2023; tables 3.6, 3.7, 3.8 and 3.9. Values are provisional and retained as national company aggregates.
+- Integrated into existing livestock cost module and global crosswalk as enterpriseCensus2023; no commodity-level mapping and no runtime eligibility.
+- National reported expenditure Rp2,473,816.46 million; expense components total Rp2,473,816.47 million. The Rp0.01 million difference is preserved. Feed subcomponents and workforce/wage breakdowns are separately retained.
+- Registry count 43, recipes 0; all claims research_only. No TODO percentages changed.
+- BPS 2025 full tables remain pending; only the official legal-form table has been integrated for that year.
