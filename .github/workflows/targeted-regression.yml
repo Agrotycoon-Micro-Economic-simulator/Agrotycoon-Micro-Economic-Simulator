@@ -45,7 +45,9 @@ jobs:
         run: node --test tests/library-staging-validator.test.js
       - name: Run government transaction document registry regression
         run: node --test tests/government-transaction-document-registry.test.js
-      - name: Run government transaction document content reconciliation regression\n        run: node --test tests/government-transaction-reconciliation.test.js\n      - name: Run canonical owner approval and evidence resolver regression
+      - name: Run government transaction document content reconciliation regression
+        run: node --test tests/government-transaction-reconciliation.test.js
+      - name: Run canonical owner approval and evidence resolver regression
         run: node --test tests/owner-approval-resolver.test.js
       - name: Run inflation index engine regression
         run: node --test tests/inflation-engine.test.js
