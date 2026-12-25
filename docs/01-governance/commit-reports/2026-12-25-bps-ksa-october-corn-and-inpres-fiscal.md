@@ -34,3 +34,10 @@ https://www.bps.go.id/id/pressrelease/2026/12/01/169191/luas-panen-jagung-oktobe
 ## Validation status
 
 Pending commit and exact-SHA CI.
+
+
+## CI correction — BPS KSA scope classification
+
+- Run `51741838566` on `503aa985c6ad3f62760a23d5c162744487531a6c` failed in the standalone registry tests. Root cause: `BPS-KSA-CORN-OCT-2026.applicabilityScope` used an unsupported enum (`raw_material_supply`); the schema/runtime allowlist requires an existing scope. The broad BPS regression also requires all BPS claims to remain research-only.
+- Corrected the source scope to the existing `subsector_macro` classification and changed the BPS caveat claim to `research_only` (it remains a non-runtime limitation note). No validator, schema, approval gate, or physical conversion rule was weakened.
+- Corrected source/test SHA is pending exact-SHA CI.

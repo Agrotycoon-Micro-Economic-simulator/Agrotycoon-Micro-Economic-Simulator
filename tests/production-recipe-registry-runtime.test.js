@@ -31,7 +31,8 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026'));
  const bpsCorn=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
  assert.ok(bpsCorn.claims.some(c=>c.claimId.endsWith('C03')&&c.statement.includes('proyeksi')));
- assert.ok(bpsCorn.claims.every(c=>c.operationalEligibility==='research_only'||c.operationalEligibility==='blocked'));
+ assert.equal(bpsCorn.applicabilityScope,'subsector_macro');
+ assert.ok(bpsCorn.claims.every(c=>c.operationalEligibility==='research_only'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'));
  assert.ok(registry.sourceRecords.filter(x=>['SPORA-FEED-DASHBOARD-2026','JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'].includes(x.sourceRecordId)).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only'||c.operationalEligibility==='blocked')));
  assert.ok(registry.sourceRecords.filter(x=>x.sourceRecordId.startsWith('BPS-')||x.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only')));

@@ -619,3 +619,10 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Registry now has 38 source records / 0 recipes. Added `BPS-KSA-CORN-OCT-2026` from BPS 1 December 2026 release index. October: 195.09k ha / 1.28m t JPK KA14; Jan–Oct 14.43m t; Nov–Dec potential 1.92m t; Jan 2027 potential 0.71m t. Record reviewed_unverified because complete PDF/provincial tables remain unaudited; all claims research-only or blocked.
 - Expanded `GOV-CORN-ABSORPTION-POLICY-2026` with Inpres mandates for Bapanas budget/cost structure/compensation, APBN/APBD funding and BPS monthly KSA/conversion survey duties. These are mandates, not evidence of actual expenditure or compensation.
 - Preserve separation between BPS aggregate production, SIJAGUNG feedmill purchases, HPP quality/delivery points, SPHP allocations vs realization, and actual fiscal ledger transactions.
+
+
+## CI correction — BPS KSA scope classification
+
+- Run `51741838566` on `503aa985c6ad3f62760a23d5c162744487531a6c` failed in the standalone registry tests. Root cause: `BPS-KSA-CORN-OCT-2026.applicabilityScope` used an unsupported enum (`raw_material_supply`); the schema/runtime allowlist requires an existing scope. The broad BPS regression also requires all BPS claims to remain research-only.
+- Corrected the source scope to the existing `subsector_macro` classification and changed the BPS caveat claim to `research_only` (it remains a non-runtime limitation note). No validator, schema, approval gate, or physical conversion rule was weakened.
+- Corrected source/test SHA is pending exact-SHA CI.

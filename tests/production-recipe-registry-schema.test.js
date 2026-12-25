@@ -42,7 +42,8 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(bpsCorn.verificationStatus,'reviewed_unverified');
   assert.ok(bpsCorn.claims.some(claim=>claim.claimId.endsWith('C01')&&claim.statement.includes('1,28 juta ton')&&claim.operationalEligibility==='research_only'));
   assert.ok(bpsCorn.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.statement.includes('proyeksi')&&claim.operationalEligibility==='research_only'));
-  assert.ok(bpsCorn.claims.every(claim=>claim.operationalEligibility==='research_only'||claim.operationalEligibility==='blocked'));
+  assert.equal(bpsCorn.applicabilityScope,'subsector_macro');
+  assert.ok(bpsCorn.claims.every(claim=>claim.operationalEligibility==='research_only'));
   const spora=registry.sourceRecords.find(source=>source.sourceRecordId==='SPORA-FEED-DASHBOARD-2026');
   assert.ok(spora.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.operationalEligibility==='research_only'&&claim.statement.includes('tidak menyebut satuan')));
   assert.ok(spora.claims.some(claim=>claim.operationalEligibility==='blocked'));

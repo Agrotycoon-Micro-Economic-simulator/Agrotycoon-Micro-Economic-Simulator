@@ -1801,7 +1801,7 @@
       "commodityIds": [
         "jagung"
       ],
-      "applicabilityScope": "raw_material_supply",
+      "applicabilityScope": "subsector_macro",
       "claims": [
         {
           "claimId": "BPS-KSA-CORN-OCT-2026-C01",
@@ -1833,7 +1833,7 @@
           "statement": "Angka potensi panen bersifat dinamis dan dapat berubah mengikuti hasil amatan lapangan, serangan OPT, banjir, kekeringan, serta realisasi panen. Data produksi BPS adalah agregat produksi jagung JPK KA 14%, bukan volume jagung yang otomatis dibeli pabrik pakan.",
           "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; catatan potensi KSA dan definisi komoditas.",
           "status": "corroborated",
-          "operationalEligibility": "blocked"
+          "operationalEligibility": "research_only"
         }
       ]
     }
