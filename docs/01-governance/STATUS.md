@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 90947e31107de863d1d7a03131e4974b48641671
+baseline_head: f8ba4aedf5b4fb3f2c479540905194018a945b73
 updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-b7e338a.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-830c9a5.md
 ---
 
 # STATUS — current work snapshot
@@ -16,6 +16,7 @@ latest_commit_report: docs/01-governance/commit-reports/2026-12-25-b7e338a.md
 - Added structured research-only evidence records under `docs/02-research/commodities/social-media-evidence/`.
 - `SOCIAL-PINEAPPLE-001`: vidIQ-discovered, source-linked 3D animation used only as a discovery lead. The historical smoke/ethylene flowering principle is corroborated by USDA's 2023 technical report and academic literature; Kementan's 2020 pineapple guide and Indonesian studies add local context. Smoke burning is not accepted as a modern outdoor commercial protocol. Nanas is outside the current owner 60-item catalogue and is not counted toward 60/60.
 - `SOCIAL-CABAI-001`: a recent Agrotek farmer interview is recorded for owner commodity `cabai_rawit`, commercial Tier 1. Bed preparation claims are partially corroborated by BBPP Lembang GAP guidance. The interview's Rp10m budget is incomplete/self-reported, 500 g/plant is a target scenario rather than measured yield, Rp20k/kg is undated, and the claimed Rp10m residual is not net profit. Fixed pesticide intervals and unsupported causal claims remain blocked.
+- `SOCIAL-SAMBAL-001`: a SanRah Food owner interview and Kemenperin/ISEF/Pertamina/Tangsel profiles document a real multi-input sambal business using cabai merah, cabai rawit, kecombrang and other inputs. The 135 g sambal kecombrang listing is Rp30,000; related 135 g variants list Rp30,000–Rp40,000. The video describes grinding and machine cooking for nearly three hours, but does not disclose exact BOM weights, net batch yield, labor/energy use, CAPEX/OPEX or audited HPP. This 135 g product does not validate the legacy 250 g route. Commercial tier assignment remains blocked by the Tier 4 semantic conflict.
 - Social-media metrics/popularity are discovery metadata only, not evidence quality. Every media claim must be checked against primary technical guidance, peer-reviewed research, actual invoices/records or independent observations according to the claim.
 - No recipe/BOM, HPP, price, yield, cost, machine, conversion or runtime parameter was promoted. No change to existing commodity configuration, D-001, D-009, task percentages or government/fiscal workstreams.
 - No tests or CI were run for these research-only JSON/documentation changes. Last source/test CI checkpoint remains exact SHA `d679267badfa1a860552d92209dc438475fc2afb`, run `51712517501`; later documentation descendants are not CI-verified by that run.
