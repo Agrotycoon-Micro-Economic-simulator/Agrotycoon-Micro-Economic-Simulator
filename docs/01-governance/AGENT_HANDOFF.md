@@ -556,3 +556,5 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 
 
 - CI follow-up: run `51719965592` success pada BPS URL correction SHA `2834e12ba5c52986e91fb6fbf33340affe0c0564`; run `51720016597` success pada corn-policy article URL SHA `95ba159d0534f2b0ffeef55ede53b407b60862ce`; run `51720063614` success pada denominator correction SHA `05611149690e97e0aff0f56882df0d074da9be6a`. Setiap run hanya memverifikasi SHA yang diuji; docs-only descendants tidak mewarisi klaim CI.
+
+- CI follow-up: run `51720500397` succeeded on exact source SHA `e2a10ad6316634d78dcbb218d6a40d12815ec55e` after the SINTA canonical DOI correction for the catfish–BSFL Budikdamber paper. The DOI typo in the ResearchGate copy is secondary; the study itself remains research-only pending mass balance and HPP.
