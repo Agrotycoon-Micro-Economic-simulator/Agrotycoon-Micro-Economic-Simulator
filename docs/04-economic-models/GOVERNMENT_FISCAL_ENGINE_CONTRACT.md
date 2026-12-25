@@ -288,3 +288,10 @@ A dedicated evidence index has been added at `data/government/transaction-docume
 - No supplier PO, invoice, goods receipt/BAST, payment proof, PIB, customs assessment, debt contract or treasury opening statement was fabricated or ingested. Public research and legacy gameplay transaction traces are not transaction documents.
 - The existing fiscal ledger remains auditable but non-runtime eligible when evidence is absent. The adapter remains read-only and no posting was activated.
 - Next: define a controlled evidence intake/verification workflow and connect the authoritative document store to national government transaction IDs; reconcile quantity, currency, amount, partial receipt/payment, reversals and duplicate prevention before considering activation.
+
+
+### Verification update — 2026-12-25
+
+- The transaction-document registry validator and schema are now present. Its canonical data file remains empty and `staging_blocked`; the resolver refuses to treat an absent or structurally weak registry as transaction evidence.
+- Exact Actions run `51754209930` passed on `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`. This validates the registry/resolver tests and full configured regression workflow. It does not mean transaction evidence has been ingested or fiscal posting activated.
+- Previous sentence in section 13.8 saying the registry was “not yet present” is historical at the time of that checkpoint; the new foundation is present, but contains zero verified documents.
