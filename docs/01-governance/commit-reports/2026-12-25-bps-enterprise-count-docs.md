@@ -13,3 +13,8 @@ CI: documentation-only; no runtime/code/test files changed in this commit.
 
 ## Verification boundary
 The code/test commit is not marked CI-verified because GitHub returned no exact-SHA workflow run. Previous exact-SHA successful checkpoint remains fbf459ac99811adc1fbb471d03f0a328474dea36 / run 51777314371.
+
+
+## Post-commit verification update
+
+The code/test commit `808fd6de0df8706f1284523f31a794b8c21aa84c` subsequently received exact-SHA GitHub Actions run `51779087045`, conclusion success. All configured steps passed. This documentation checkpoint records the verification result; it does not change runtime code or test scope.

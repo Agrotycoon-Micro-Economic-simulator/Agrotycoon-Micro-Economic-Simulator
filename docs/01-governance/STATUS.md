@@ -3,10 +3,8 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
 latest_code_test_sha: 808fd6de0df8706f1284523f31a794b8c21aa84c
-latest_ci_run_id: null
-latest_ci_result: pending_exact_sha_workflow_run
-previous_verified_code_test_sha: fbf459ac99811adc1fbb471d03f0a328474dea36
-previous_verified_ci_run_id: 51777314371
+latest_ci_run_id: 51779087045
+latest_ci_result: success_on_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-census-translation.md
 ---
 
@@ -58,7 +56,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Dataset terpisah dari sensus 2024. Modul `AgroLivestockCostStructure.enterpriseCensus2025` dan `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025` mengekspose indikator konteks; crosswalk menyediakan ringkasan global.
 - Tabel ini tidak menyediakan status aktif, kegiatan budidaya/pembibitan, spesies, output, biaya per unit, yield atau harga. Field tersebut tetap null; tidak ada pembagian biaya/produksi dengan 200 untuk membuat unit economics.
 - Semua klaim tetap research_only; runtimeEligible:false; gamePriceTranslationAllowed:false. Tidak ada parameter harga/HPP/recipe/runtime yang dipromosikan.
-- Exact-SHA CI untuk 808fd6de0df8706f1284523f31a794b8c21aa84c belum muncul pada pemeriksaan workflow; checkpoint CI terakhir yang benar-benar terverifikasi tetap fbf459ac99811adc1fbb471d03f0a328474dea36 / run 51777314371.
+- Exact-SHA CI run 51779087045 pada 808fd6de0df8706f1284523f31a794b8c21aa84c sukses; seluruh 20 langkah utama (termasuk suite standalone, browser smoke dan E2E) serta langkah setup/cleanup lulus.
 
 ## 3. Kondisi data dan engine
 
