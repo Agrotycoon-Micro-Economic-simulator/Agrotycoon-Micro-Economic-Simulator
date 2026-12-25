@@ -778,4 +778,4 @@ Exact-SHA GitHub Actions run `51781557958` passed on code/test SHA `22ef680ceb10
 
 ## BPS 2024 survey methodology boundary
 
-SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, not the methodology for the 2025 reference-year publication collected in 2026. It defines complete enumeration, enterprise unit, annual longitudinal panel, nationwide/provincial coverage and feed expense on a consumed/used basis. Public microdata are unavailable. Integrated as research-only metadata; registry 44 sources / 0 recipes. Candidate code/test SHA `3a497011260bbecaae87746aeda0ec500da6f5c3`; CI run `51782087684` queued at handoff.
+SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, not the methodology for the 2025 reference-year publication collected in 2026. It defines complete enumeration, enterprise unit, annual longitudinal panel, nationwide/provincial coverage and feed expense on a consumed/used basis. Public microdata are unavailable. Integrated as research-only metadata; registry 44 sources / 0 recipes. Candidate code/test SHA `ebaa99ff1bf4014edb75314a631a2ad06dfcb1aa`; CI run `51782212344` queued at handoff.
