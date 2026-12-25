@@ -2,8 +2,8 @@
 
 Date: 2026-12-25
 Branch: feat/production-tier-taxonomy
-Code/test candidate SHA: 22ef680ceb105b94ddaf8f8aefe640b98887c953
-GitHub Actions run: 51781557958 (in progress at report creation)
+Code/test SHA: 22ef680ceb105b94ddaf8f8aefe640b98887c953
+GitHub Actions run: 51781557958 — success on exact SHA; all configured steps passed
 
 ## Source
 BPS, *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023*, Volume 14 (2024), publication 05200.2307, catalogue 5303007. Accessible BPS-branded PDF mirror. Reference year 2023; collection 2024; figures marked provisional.
