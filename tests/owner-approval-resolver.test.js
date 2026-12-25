@@ -1,6 +1,7 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const resolverApi=require("../js/owner_approval_resolver.js");\nconst transactionRegistryApi=require("../js/government_transaction_document_registry.js");
+const resolverApi=require("../js/owner_approval_resolver.js");
+const transactionRegistryApi=require("../js/government_transaction_document_registry.js");
 const fs=require("node:fs");
 const path=require("node:path");
 const {execFileSync}=require("node:child_process");
@@ -11,7 +12,8 @@ const generated=fs.readFileSync(path.join(root,"js/owner_decision_index.generate
 test("generated decision index is derived from canonical DECISIONS.md without drift",()=>{
   assert.doesNotThrow(()=>execFileSync(process.execPath,[path.join(root,"scripts/generate-owner-decision-index.js"),"--check"],{stdio:"pipe"}));
   assert.match(generated,/sourceBlobSha:/);
-  assert.deepEqual(require("../js/owner_decision_index.generated.js").decisions.map(x=>x.id),canonical.split(/\r?\n/).filter(x=>/^\|\s*D-\d+\s*\|/.test(x)).map(x=>x.split("|")[1].trim()));
+  assert.deepEqual(require("../js/owner_decision_index.generated.js").decisions.map(x=>x.id),canonical.split(/\r?
+/).filter(x=>/^\|\s*D-\d+\s*\|/.test(x)).map(x=>x.split("|")[1].trim()));
 });
 
 test("canonical D-001 through D-012 are design decisions, not blanket runtime approvals",()=>{
@@ -56,5 +58,14 @@ test("fiscal transaction evidence requires registered, verified, event-matched s
   ]};
   const result=resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]});
   assert.equal(result.eligible,true);
-  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-2",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).eligible,false);\n  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"import_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_mismatch_or_unverified");\n  const weak=JSON.parse(JSON.stringify(registry)); delete weak.documents[0].contentSha256;\n  assert.equal(resolver.resolveTransactionEvidence({registry:weak,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_registry_invalid");
+  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"procurement_paid",eventId:"EV-2",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).eligible,false);
+  assert.equal(resolver.resolveTransactionEvidence({registry,eventType:"import_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_mismatch_or_unverified");
+  const weak=JSON.parse(JSON.stringify(registry)); delete weak.documents[0].contentSha256;
+  assert.equal(resolver.resolveTransactionEvidence({registry:weak,eventType:"procurement_paid",eventId:"EV-1",sourceRecordId:"SRC-1",documentIds:["PO-1","INV-1","GR-1","PAY-1"]}).code,"transaction_document_registry_invalid");
+});
+
+test("verified document dates reject impossible calendar dates",()=>{
+  const document={documentId:"DATE-1",documentType:"invoice",status:"verified",eventId:"EV-1",eventType:"non_tax_revenue",sourceRecordId:"SRC-1",documentDate:"2026-02-31",evidenceLocator:"library://date-test",contentSha256:"c".repeat(64),verifiedBy:"test-verifier",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test"};
+  const candidate={schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents:[document],notes:[]};
+  assert.ok(api.validateRegistry(candidate).errors.includes("documents[0]_verified_document_date_required"));
 });
