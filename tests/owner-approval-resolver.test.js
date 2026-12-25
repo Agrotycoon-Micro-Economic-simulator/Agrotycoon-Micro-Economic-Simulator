@@ -30,6 +30,8 @@ test("decision resolution requires exact scope and effective date",()=>{
   assert.equal(good.eligible,true);
   assert.equal(resolver.resolveDecision({decisionId:"D-999",scope:{parameterId:"inflation_basket"},asOf:"2026-12-25"}).eligible,false);
   assert.equal(resolver.resolveDecision({decisionId:"D-999",scope:{parameterId:"inflation_basket",regionId:"lampung"},asOf:"2026-11-30"}).eligible,false);
+  const revoked=resolverApi.createResolver({decisionIndex:{...index,runtimeGrants:[...index.runtimeGrants,{decisionId:"D-999",status:"revoked",scope:{parameterId:"inflation_basket",regionId:"lampung"},effectiveFrom:"2026-12-20",effectiveTo:null}]}});
+  assert.equal(revoked.resolveDecision({decisionId:"D-999",scope:{parameterId:"inflation_basket",regionId:"lampung"},asOf:"2026-12-25"}).code,"runtime_grant_revoked");
 });
 
 test("evidence resolver requires a canonical owner-approved claim and exact source ownership",()=>{
@@ -37,6 +39,9 @@ test("evidence resolver requires a canonical owner-approved claim and exact sour
   const resolver=resolverApi.createResolver();
   assert.equal(resolver.resolveEvidence({registry,sourceRecordId:"SRC-1",claimId:"SRC-1-C1"}).eligible,true);
   assert.equal(resolver.resolveEvidence({registry,sourceRecordId:"SRC-1",claimId:"OTHER-C1"}).eligible,false);
+  registry.sourceRecords[0].sourceContext="gameplay_reference";
+  assert.equal(resolver.resolveEvidence({registry,sourceRecordId:"SRC-1",claimId:"SRC-1-C1"}).code,"gameplay_reference_not_operational_evidence");
+  registry.sourceRecords[0].sourceContext="official_statistic";
   registry.sourceRecords[0].claims[0].status="conflict";
   assert.equal(resolver.resolveEvidence({registry,sourceRecordId:"SRC-1",claimId:"SRC-1-C1"}).eligible,false);
 });
