@@ -1478,3 +1478,30 @@ Semua hasil merupakan referensi output nasional tahunan, bukan output per lahan/
 - `tests/production-recipe-registry-runtime.test.js`
 
 Registry: 47 source records / 0 recipes. TODO percentages unchanged.
+
+
+## 2026-12-25 — Batch 2: perennial fruit and plantation spices
+
+### New source families
+1. **BPS perennial fruit and vegetables 2025**, national table updated 25 May 2026. Seven catalog rows are matched: alpukat, durian, jeruk, mangga, nanas, pepaya, pisang. Production unit is quintal/year; explicit conversion factor 100 kg/quintal.
+   - Alpukat: 10,696,760.28 quintal.
+   - Durian: 17,265,042.41 quintal.
+   - Mangga: 30,087,287.84 quintal.
+   - Nanas: 32,146,905.18 quintal.
+   - Pepaya: 12,813,072.37 quintal.
+   - Pisang: 98,174,214.89 quintal.
+   - Jeruk besar/pomelo: 1,066,999.56 quintal; jeruk siam/keprok: 23,598,265.96 quintal. Two product forms remain separate on generic catalog row `jeruk`; they are not combined.
+2. **Ditjen Perkebunan LAKIN 2025**, Table 9 printed page 61, values marked provisional: lada 52,943 tonnes and vanili 1,286 tonnes. Product grade/cure state is not specified; preserve as provisional source references, not final BPS data.
+
+### Crosswalk
+- Added `annualFruitProduction2025` and `plantationSpicesProduction2025Provisional` to `REAL_ECONOMIC_DATA`.
+- Extended the existing Crosswalk annual production translation.
+- Total coverage is now expected to be 52/60 catalog commodities with 54 annual production evidence records; 8 catalog commodities remain without exact annual output evidence at this stage.
+- No unit-level yield, daily supply, farm-cycle output, inventory or price is inferred. All rows remain research-only/non-runtime.
+
+### Source registry and tests
+- Added `BPS-PERMANENT-FRUIT-PRODUCTION-2025` and `DITJENBUN-PERFORMANCE-PRODUCTION-2025-PROVISIONAL`; registry 49 sources / 0 recipes.
+- Added exact coverage assertions and source-form tests, including separate orange variants.
+- Files: `js/real_economic_data.js`, `js/commodity_evidence_crosswalk.js`, `data/production/recipe-registry.json`, crosswalk and registry tests.
+- Candidate code/test SHA: `a7f3cf478d059a56684fe766ae4526a06e8af73a`; Actions run `51800747111` queued at report creation.
+- Previous exact-SHA run `51800579092` on `5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df` passed after correcting the KKP record to schema-supported `applicabilityScope=subsector_macro` and `claimType=other`.
