@@ -138,7 +138,8 @@
     const fuel=data&&data.fuelPriceSnapshots;
     const toll=data&&data.tollSegments;
     const fertilizer=data&&data.fertilizerSubsidyHET;
-    const feed=data&&data.feedPrices;\n    const cornProcurement=data&&data.sijagungCornProcurement2026;
+    const feed=data&&data.feedPrices;
+    const cornProcurement=data&&data.sijagungCornProcurement2026;
     const fuelGroups=fuel&&Array.isArray(fuel.records)?fuel.records.map(group=>Object.freeze({
       region:group.region,provinces:Object.freeze((group.provinces||[]).slice()),
       localities:Object.freeze((group.localities||[]).slice()),
@@ -174,7 +175,8 @@
       feed:livestockIds.has(commodityId)&&Array.isArray(feed)
         ?Object.freeze({sourceKey:"feedPrices",records:Object.freeze(feed.map(row=>Object.freeze(Object.assign({},row)))),
           unit:"Rp/kg",note:"Feed prices are input-cost references; recipe quantity and FCR must be separately verified."}):null,
-      cornFeedmillProcurement:commodityId==="jagung"&&cornProcurement?Object.freeze({sourceKey:"sijagungCornProcurement2026",sourceId:cornProcurement.sourceId,period:cornProcurement.referencePeriod,productForm:cornProcurement.productForm,moistureContentPct:cornProcurement.moistureContentPct,marketStage:cornProcurement.marketStage,priceUnit:cornProcurement.priceUnit,volumeUnit:cornProcurement.volumeUnit,national:Object.freeze(Object.assign({},cornProcurement.national)),regionGroups:Object.freeze(cornProcurement.regionGroups.map(row=>Object.freeze(Object.assign({},row)))),subregions:Object.freeze(cornProcurement.subregions.map(row=>Object.freeze(Object.assign({},row,{provinceIds:Object.freeze(row.provinceIds.slice())})))),arithmeticAudit:Object.freeze(Object.assign({},cornProcurement.arithmeticAudit)),runtimePriceApplied:false,gamePriceTranslationAllowed:false}):null,\n      causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
+      cornFeedmillProcurement:commodityId==="jagung"&&cornProcurement?Object.freeze({sourceKey:"sijagungCornProcurement2026",sourceId:cornProcurement.sourceId,period:cornProcurement.referencePeriod,productForm:cornProcurement.productForm,moistureContentPct:cornProcurement.moistureContentPct,marketStage:cornProcurement.marketStage,priceUnit:cornProcurement.priceUnit,volumeUnit:cornProcurement.volumeUnit,national:Object.freeze(Object.assign({},cornProcurement.national)),regionGroups:Object.freeze(cornProcurement.regionGroups.map(row=>Object.freeze(Object.assign({},row)))),subregions:Object.freeze(cornProcurement.subregions.map(row=>Object.freeze(Object.assign({},row,{provinceIds:Object.freeze(row.provinceIds.slice())})))),arithmeticAudit:Object.freeze(Object.assign({},cornProcurement.arithmeticAudit)),runtimePriceApplied:false,gamePriceTranslationAllowed:false}):null,
+      causalAttributionStatus:"candidate_cost_drivers_only_not_a_causal_price_decomposition"
     });
   }
   function buildKementanRegionalPriceEvidence(data,commodityId){
