@@ -56,7 +56,7 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   const census2025=api.enterpriseCensus2025;
   assert.equal(census2025.period,"2025");
   assert.equal(census2025.collectionYear,"2026");
-  assert.equal(census2025.establishments.total,200);
+  assert.equal(census2025.establishments.total,200);\n  assert.deepEqual(JSON.parse(JSON.stringify(census2025.establishments.investmentStatus)),{foreignInvestment:10,domesticInvestment:190,other:null,total:200});
   assert.deepEqual(JSON.parse(JSON.stringify(census2025.establishments.byLegalForm)),{ptCvFirma:187,bumn:3,cooperative:2,foundation:8,individual:null,other:null});
   assert.equal(census2025.establishments.active,null);
   assert.equal(census2025.establishments.inactive,null);

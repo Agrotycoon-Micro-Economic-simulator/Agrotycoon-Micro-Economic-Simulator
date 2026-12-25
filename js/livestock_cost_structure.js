@@ -127,11 +127,11 @@
     sourceId:"BPS-LIVESTOCK-ESTABLISHMENTS-2025",publisher:"Badan Pusat Statistik Republik Indonesia",
     title:"Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2025",
     sourceUrl:"https://www.bps.go.id/id/publication/2026/07/15/41554c1b1cd7c338a3caf69d/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2025.html",
-    tableUrl:"https://www.bps.go.id/id/statistics-table/2/MzQ5IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-badan-hukum-usaha.html",
+    tableUrl:"https://www.bps.go.id/id/statistics-table/2/MzQ5IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-badan-hukum-usaha.html",\n    investmentTableUrl:"https://www.bps.go.id/id/statistics-table/2/MzQ0IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-status-permodalan.html",
     sourceLocator:"Tabel Statistik BPS jumlah perusahaan menurut badan hukum/usaha, 2025; diperbarui 15 Juli 2026.",
     period:"2025",collectionYear:"2026",unit:"establishments",
     denominator:"incorporated large/small livestock establishments counted by legal form",
-    establishments:Object.freeze({total:200,byLegalForm:Object.freeze({ptCvFirma:187,bumn:3,cooperative:2,foundation:8,individual:null,other:null}),active:null,inactive:null,cultivation:null}),
+    establishments:Object.freeze({total:200,byLegalForm:Object.freeze({ptCvFirma:187,bumn:3,cooperative:2,foundation:8,individual:null,other:null}),investmentStatus:Object.freeze({foreignInvestment:10,domesticInvestment:190,other:null,total:200}),active:null,inactive:null,cultivation:null}),
     limitations:Object.freeze([
       "The BPS table reports counts by legal form; it does not establish active/inactive status or cultivation/breeding activity in this table.",
       "Dash values for individual and other legal forms remain null/not separately reported, not observed zero.",

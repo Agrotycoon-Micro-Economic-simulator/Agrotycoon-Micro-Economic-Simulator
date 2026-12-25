@@ -1352,7 +1352,7 @@
       "sourceType": "official_statistics",
       "title": "The Large and Small Livestock Establishment Statistics 2025",
       "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
-      "sourceLocator": "https://www.bps.go.id/en/publication/2026/07/15/41554c1b1cd7c338a3caf69d/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2025.html",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/07/15/41554c1b1cd7c338a3caf69d/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2025.html Additional BPS investment-status table: https://www.bps.go.id/id/statistics-table/2/MzQ0IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-status-permodalan.html.",
       "libraryFileId": null,
       "publishedAt": "2026-07-15",
       "accessedAt": "2026-12-25",
@@ -1388,6 +1388,14 @@
           "claimType": "disclaimer",
           "statement": "Tabel C03 hanya menyajikan jumlah perusahaan menurut bentuk badan hukum/usaha; status aktif/tidak aktif dan jumlah perusahaan budidaya/pembibitan tidak diambil dari tabel ini dan tetap null pada model 2025 yang terintegrasi.",
           "locator": "BPS table by legal form, 2025; no active-status or activity variable in this table.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C02",
+          "claimType": "investment_status",
+          "statement": "Tabel Statistik BPS tahun 2025 mencatat 10 perusahaan berstatus penanaman modal asing dan 190 penanaman modal dalam negeri, total 200. Kategori lainnya ditampilkan sebagai dash dan tetap null, bukan nol teramati.",
+          "locator": "Tabel Statistik BPS Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Status Permodalan, 2025; diperbarui 15 Juli 2026.",
           "status": "observed",
           "operationalEligibility": "research_only"
         }
@@ -2333,4 +2341,4 @@
       "applicabilityScope": "incorporated_dairy_establishments_national_and_provincial_aggregates"
     }
   ]
-}\n
+}
