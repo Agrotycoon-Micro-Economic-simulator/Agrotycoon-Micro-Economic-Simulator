@@ -595,3 +595,9 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Added official Ditjen PKH SPORA feed dashboard: 2025 aggregate production 20,350,809 tonnes, 150 producers and 14 provinces; price comparisons are visible but unit is not explicit, so no Rp/kg inference is permitted.
 - Added Melviana et al. (2026) corn import restriction/feedmill cost paper: 68 monthly observations Jan 2020–Aug 2025, five interviews, model-estimated cost effect Rp78.28/kg broiler and Rp69.84/kg layer, elasticity 0.030/0.064. All claims remain research-only; full PDF model review pending.
 - Updated registry schema/runtime regression assertions for 35 sources and fail-closed claim status. No game price, feed cost, elasticity, policy coefficient, recipe or runtime parameter was promoted.
+
+
+## 2026-12-25 — calibration promotion guard
+
+- Hardened the existing generic translator: evidence classes are allowlisted to empirical/source-backed classes; owner design parameters and experimental assumptions cannot masquerade as observations. Runtime eligibility now requires `ownerApproved`, a non-empty `approvalId`, and exact `runtimeGate: approved_parameter`. A boolean alone is insufficient.
+- Added regression coverage for unsupported evidence classes, missing approval reference, legacy boolean gate and valid explicit approval reference. This remains a preview-level guard; downstream approval-registry lookup is still required before any live runtime activation.

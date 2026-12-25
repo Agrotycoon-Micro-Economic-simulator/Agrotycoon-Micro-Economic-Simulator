@@ -445,3 +445,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added official Ditjen PKH SPORA feed production/price dashboard and a 2026 Indonesian journal study on corn import restriction/feedmill cost transmission. SPORA displays national feed production 20,350,809 tonnes for 2025 and 150 producers/14 provinces; price comparison values lack explicit units on the visible page and remain blocked from numeric unit interpretation. Melviana et al. report model-estimated feed cost changes (+Rp78.28/kg broiler, +Rp69.84/kg layer) and elasticities (0.030/0.064); keep research-only until PDF model/specification and data limitations are reviewed. No TODO percentage changed.
+
+
+- **AT-004/AT-035 calibration guard update (2026-12-25):** generic translator now rejects non-empirical evidence classes (including design assumptions) from weighted empirical evidence and requires an approval reference plus the exact `approved_parameter` gate before declaring runtime eligibility. Downstream approval-registry resolution is still required; this guard does not itself activate runtime data.

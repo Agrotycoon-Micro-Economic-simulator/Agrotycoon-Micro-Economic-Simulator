@@ -59,6 +59,7 @@
     if(!positive(low)||!positive(high)||low>high) throw new Error("Invalid game parameter bounds.");
     const first=rows[0];
     if(!first||typeof first.indicator!=="string"||!first.indicator||typeof first.unit!=="string"||!first.unit||typeof first.denominator!=="string"||!first.denominator||typeof first.comparisonKey!=="string"||!first.comparisonKey) throw new Error("Normalized indicator, unit, denominator and comparisonKey are required.");
+    const allowedEvidenceClasses=new Set(["official_observation","official_statistic","empirical_observation","derived_from_source","derived_indicator","owner_business_record","owner_manual_calculation","technical_demonstration","secondary_claim"]);
     const ids=new Set(); let weightTotal=0, weightedValue=0;
     rows.forEach((row,index)=>{
       if(!row||typeof row.sourceId!=="string"||!row.sourceId.trim()||ids.has(row.sourceId)) throw new Error("Each evidence sourceId must be unique and non-empty.");
@@ -66,7 +67,7 @@
       if(row.indicator!==first.indicator||row.unit!==first.unit||row.denominator!==first.denominator||row.comparisonKey!==first.comparisonKey) throw new Error("Evidence comparability mismatch at index "+index+".");
       if(typeof row.value!=="number"||!Number.isFinite(row.value)||row.value<0||row.value===0&&d.allowZero!==true) throw new Error("Evidence value must be non-negative and finite at index "+index+".");
       if(typeof row.sourceLocator!=="string"||!row.sourceLocator.trim()) throw new Error("Evidence sourceLocator is required at index "+index+".");
-      if(typeof row.evidenceClass!=="string"||!row.evidenceClass.trim()) throw new Error("Evidence evidenceClass is required at index "+index+".");
+      if(typeof row.evidenceClass!=="string"||!allowedEvidenceClasses.has(row.evidenceClass)) throw new Error("Evidence evidenceClass is unsupported or not empirical at index "+index+".");
       if(!["verified","corroborated","owner_confirmed"].includes(row.validationStatus)) throw new Error("Evidence validationStatus is not eligible at index "+index+".");
       if(typeof row.weight!=="number"||!Number.isFinite(row.weight)||row.weight<0) throw new Error("Evidence weight must be non-negative and finite at index "+index+".");
       weightTotal+=row.weight; weightedValue+=row.value*row.weight;
@@ -76,7 +77,7 @@
     const floor=Math.max(d.allowZero===true?0:1,round(gameValue*low)), ceiling=Math.max(floor,round(gameValue*high));
     return Object.freeze({ok:true,parameterId:d.parameterId,indicator:first.indicator,unit:first.unit,denominator:first.denominator,referenceValue,gameValue,floor,ceiling,status:"evidence_derived_game_parameter_preview",
       evidence:Object.freeze(rows.map(row=>Object.freeze({sourceId:row.sourceId,sourceLocator:row.sourceLocator,evidenceClass:row.evidenceClass,validationStatus:row.validationStatus,weight:row.weight,value:row.value}))),
-      translation:Object.freeze({gameFactor:d.gameFactor,lowerFactor:low,upperFactor:high,method:"weighted_mean_of_comparable_normalized_evidence_then_game_factor",ownerApproved:d.ownerApproved===true,runtimeEligible:d.ownerApproved===true&&d.runtimeGate===true,empiricalObservationMutated:false})});
+      translation:Object.freeze({gameFactor:d.gameFactor,lowerFactor:low,upperFactor:high,method:"weighted_mean_of_comparable_normalized_evidence_then_game_factor",ownerApproved:d.ownerApproved===true,approvalId:typeof d.approvalId==="string"&&d.approvalId.trim()?d.approvalId:null,runtimeEligible:d.ownerApproved===true&&typeof d.approvalId==="string"&&d.approvalId.trim().length>0&&d.runtimeGate==="approved_parameter",empiricalObservationMutated:false})});
   }
   const api=Object.freeze({translateResearchToGamePrice,regionalFactor,translateEvidenceToGameParameter});
   if(typeof module!=="undefined"&&module.exports) module.exports=api;

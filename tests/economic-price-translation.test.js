@@ -30,7 +30,7 @@ test("existing translator derives a distinct game parameter from multiple compar
   {sourceId:"BPS-001",sourceLocator:"https://bps.go.id/table",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"farmgate_cost",value:100,unit:"IDR/kg",denominator:"per_kg_saleable",comparisonKey:"feed-cost-jember-2025",weight:0.6},
   {sourceId:"OWNER-001",sourceLocator:"owner://business-record/feed-cost",evidenceClass:"owner_business_record",validationStatus:"owner_confirmed",indicator:"farmgate_cost",value:120,unit:"IDR/kg",denominator:"per_kg_saleable",comparisonKey:"feed-cost-jember-2025",weight:0.4}
  ];
- const out=require("../js/economic_price_translation.js").translateEvidenceToGameParameter(evidence,{parameterId:"feed_cost_game",gameFactor:1.2,lowerFactor:0.8,upperFactor:1.25,ownerApproved:true,runtimeGate:true});
+ const out=require("../js/economic_price_translation.js").translateEvidenceToGameParameter(evidence,{parameterId:"feed_cost_game",gameFactor:1.2,lowerFactor:0.8,upperFactor:1.25,ownerApproved:true,approvalId:"D-012/owner-approval/001",runtimeGate:"approved_parameter"});
  assert.equal(out.referenceValue,108); assert.equal(out.gameValue,130); assert.equal(out.floor,104); assert.equal(out.ceiling,163);
  assert.equal(out.status,"evidence_derived_game_parameter_preview"); assert.equal(out.translation.runtimeEligible,true); assert.equal(out.translation.empiricalObservationMutated,false);
 });
@@ -42,4 +42,19 @@ test("generic translator rejects incomparable, untraceable or unweighted evidenc
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,sourceLocator:""}],{parameterId:"yield",gameFactor:1}),/sourceLocator/);
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,weight:0.5}],{parameterId:"yield",gameFactor:1}),/sum to 1/);
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,validationStatus:"research_only"}],{parameterId:"yield",gameFactor:1}),/not eligible/);
+});
+
+
+test("generic translator rejects non-empirical design labels and requires an approval reference for runtime eligibility",()=>{
+ const base={sourceId:"S1",sourceLocator:"https://example.test",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"yield",value:10,unit:"kg/ha",denominator:"per_hectare",comparisonKey:"rice-2025",weight:1};
+ const api=require("../js/economic_price_translation.js");
+ assert.throws(()=>api.translateEvidenceToGameParameter([{...base,evidenceClass:"owner_design_parameter"}],{parameterId:"yield",gameFactor:1}),/unsupported or not empirical/);
+ const preview=api.translateEvidenceToGameParameter([base],{parameterId:"yield",gameFactor:1,ownerApproved:true,runtimeGate:"approved_parameter"});
+ assert.equal(preview.translation.runtimeEligible,false,"boolean approval without a decision reference must not promote");
+ assert.equal(preview.translation.approvalId,null);
+ const approved=api.translateEvidenceToGameParameter([base],{parameterId:"yield",gameFactor:1,ownerApproved:true,approvalId:"D-012/owner-approval/002",runtimeGate:"approved_parameter"});
+ assert.equal(approved.translation.runtimeEligible,true);
+ assert.equal(approved.translation.approvalId,"D-012/owner-approval/002");
+ const blocked=api.translateEvidenceToGameParameter([base],{parameterId:"yield",gameFactor:1,ownerApproved:true,approvalId:"D-012/owner-approval/002",runtimeGate:true});
+ assert.equal(blocked.translation.runtimeEligible,false,"legacy boolean gate must not promote");
 });

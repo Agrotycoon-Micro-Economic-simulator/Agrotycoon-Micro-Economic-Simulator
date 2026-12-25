@@ -369,3 +369,8 @@ The following newly located sources are research leads to register and verify at
 - Mahardika et al. (2026), feasibility and marketing of BSF-based poultry feed, EDUFORTECH 11(1):14–26: reported 50 kg/day case, HPP, price, BEP, NPV, IRR and payback; single case study requiring full-method and cost-boundary review. https://ejournal.upi.edu/index.php/edufortech/article/view/89435
 
 Extraction requirements: obtain the full official tables/article text; capture exact page/table, row, period, geography, unit, product/species, denominator, process and limitations. Keep publication metadata distinct from numeric observation records. No figures from these sources are promoted until that extraction and validation is complete.
+
+
+## 2026-12-25 — generic calibration evidence and runtime approval hardening
+
+The generic evidence-to-game preview accepts only empirical/source-backed classes: official observations/statistics, empirical observations, derived source/indicators, owner business records/manual calculations, technical demonstrations and secondary claims. Owner design parameters and experimental assumptions are not weighted as empirical evidence; they belong in the separately declared design/calibration inputs and remain labelled as such. Runtime eligibility requires all three: `ownerApproved === true`, a non-empty decision/approval reference (`approvalId`), and the exact runtime gate `approved_parameter`. A boolean alone or legacy boolean gate cannot promote a preview. This is a code-level guard, not proof that an approval record exists; downstream integration must resolve the approval ID against the decision/approval registry before runtime activation.
