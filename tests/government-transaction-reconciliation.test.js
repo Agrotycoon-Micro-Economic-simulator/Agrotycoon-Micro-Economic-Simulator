@@ -4,7 +4,9 @@ const registryApi=require("../js/government_transaction_document_registry.js");
 const reconciliation=require("../js/government_transaction_reconciliation.js");
 const event={eventId:"GOV-EVENT-TEST-1",eventType:"procurement",sourceRecordId:"SRC-TEST-1",commodityId:"corn",quantity:6,quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",cashAmount:300,cashCurrency:null,transactionDocumentIds:["PO-1","GRN-1","INV-1","PAY-1"]};
 function doc(documentId,documentType,transactionData){
- return {documentId,documentType,status:"verified",eventId:event.eventId,eventType:event.eventType,sourceRecordId:event.sourceRecordId,documentDate:"2026-12-20",evidenceLocator:"test-fixture://"+documentId,contentSha256:"a".repeat(64),verifiedBy:"test-only",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test fixture only",transactionData};
+ const data=transactionData&&["purchase_order","invoice","commercial_invoice"].includes(documentType)&&!transactionData.counterpartyId
+  ?{...transactionData,counterpartyId:"TEST-SUPPLIER"}:transactionData;
+ return {documentId,documentType,status:"verified",eventId:event.eventId,eventType:event.eventType,sourceRecordId:event.sourceRecordId,documentDate:"2026-12-20",evidenceLocator:"test-fixture://"+documentId,contentSha256:"a".repeat(64),verifiedBy:"test-only",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test fixture only",transactionData:data};
 }
 function fixture(){
  const documents=[
