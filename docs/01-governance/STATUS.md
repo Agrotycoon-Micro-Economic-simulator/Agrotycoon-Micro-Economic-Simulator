@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 7257acb7d3dc763c6a891d1f9d710dd705196b6b
-latest_ci_run_id: 51759624394
+latest_code_test_sha: 9f384fb106cdf6932ac945b0e9046277a436c082
+latest_ci_run_id: 51773295469
 latest_ci_result: success_on_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-2502b690c289.md
 ---
@@ -25,8 +25,8 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Code/test SHA: `7257acb7d3dc763c6a891d1f9d710dd705196b6b`.
-- GitHub Actions run: `51759624394`.
+- Code/test SHA: `9f384fb106cdf6932ac945b0e9046277a436c082`.
+- GitHub Actions run: `51773295469`.
 - Hasil: **success pada exact SHA**. Seluruh langkah workflow lulus, termasuk market/NPC/accounting, Library staging, government transaction-document registry, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone regressions, browser smoke, dan E2E.
 - Perubahan dokumentasi setelah SHA tersebut tidak otomatis tercakup oleh run ini.
 
@@ -57,6 +57,7 @@ Pemeriksaan saat ini meliputi:
 - Kuantitas ordered/received/invoiced; penerimaan sebagian dan pembayaran sebagian tetap ditampilkan.
 - Mata uang invoice/payment, pembayaran berlebih, dan perbandingan event ke dokumen hanya jika unit fisik serta kode mata uang event telah diverifikasi.
 - Reversal saat ini diblokir dari agregasi sampai model reversal/credit note/return direkonsiliasi secara eksplisit.
+- Audit lanjutan menambahkan pemeriksaan kesamaan counterparty PO↔invoice (jika kedua ID tersedia), kesamaan harga satuan efektif per commodity+unit, serta batas pembayaran per invoice. Pembayaran yang menautkan lebih dari satu invoice diblokir karena skema belum memiliki nilai alokasi per invoice. Identitas counterparty yang tidak tersedia ditampilkan sebagai warning; fixture pengujian memakai ID test-only.
 
 Hasil rekonsiliasi tidak melakukan posting, mutasi stok, valuasi persediaan, atau aktivasi runtime. Test fixtures hanya berada di tests; tidak dimasukkan ke registry produksi. Karena registry tetap kosong dan event legacy belum memiliki unit/mata uang terverifikasi, belum ada transaksi nyata yang bisa direkonsiliasi.
 
@@ -68,7 +69,7 @@ TODO.md tetap menjadi register progres lengkap. Snapshot task utama:
 - AT-010 40%; AT-021 65%.
 - AT-029 30%; AT-030 40%; AT-031 32%; AT-039 20%.
 
-Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi ini. Kode helper dan test yang hijau hanya menutup fondasi validasi/rekonsiliasi, bukan intake bukti aktual atau integrasi fiscal runtime.
+Tidak ada persentase yang dinaikkan oleh pekerjaan rekonsiliasi ini. Exact-SHA run `51773295469` pada `9f384fb106cdf6932ac945b0e9046277a436c082` lulus seluruh langkah workflow; kegagalan fixture pada dua SHA percobaan sebelumnya dicatat dalam commit reports. Kode helper dan test yang hijau hanya menutup fondasi validasi/rekonsiliasi, bukan intake bukti aktual atau integrasi fiscal runtime.
 
 ## 5. Prioritas berikutnya
 
