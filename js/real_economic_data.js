@@ -1126,6 +1126,93 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
   note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
  },
+ kramatJatiWholesalePrices2024:{
+  geography:"Pasar Induk Kramat Jati, Jakarta",
+  referenceYear:2024,
+  marketStage:"wholesale",
+  source:{
+   publisher:"Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+   title:"Statistik Terkini Ekonomi Pertanian — Januari 2025",
+   url:"https://satudata.pertanian.go.id/assets/docs/publikasi/Statistik_Terkini_Data_Ekon_Feburari_2025_edit.pdf",
+   sourceLocator:"Tabel 63, printed pages 71–72; monthly average prices January–December 2024 and January 2025; source Pasar Induk Kramat Jati Jakarta.",
+   qualityStatus:"official_central_market_monthly_average"
+  },
+  unit:"Rp/kg",
+  months:["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01"],
+  observations:[
+   {commodityId:"jahe",productForm:"ginger; market grade not specified",monthlyValues:[19589,19552,21129,21643,19290,18867,20581,20645,20633,21452,20333,22839,23839]},
+   {commodityId:"kunyit",productForm:"turmeric; market grade not specified",monthlyValues:[7011,8083,7419,7886,8200,7867,7383,7667,7633,8048,7883,8268,8484]},
+   {commodityId:"vanili",productForm:"vanilla; cured/green basis not specified",monthlyValues:[494036,491008,488968,484321,481194,476533,468258,460000,456333,456968,453233,448097,456032]}
+  ],
+  note:"Values are monthly averages of daily prices at one Jakarta wholesale market, not farmgate or national producer prices. Product quality basis is not specified; preserve location, stage, period and unit."
+ },
+ localProducerPricesPonorogo2024:{
+  geography:"Kabupaten Ponorogo, Jawa Timur",
+  referenceYear:2024,
+  marketStage:"producer",
+  unit:"Rp/kg",
+  source:{
+   publisher:"Dinas Pertanian, Ketahanan Pangan dan Perikanan Kabupaten Ponorogo; compiled by Dinas Komunikasi, Informatika dan Statistik",
+   title:"Data Statistik Sektoral Kabupaten Ponorogo Tahun 2025",
+   url:"https://sadap.ponorogo.go.id/download/9f54996d-9707-42ac-a343-4f9b528c6156/rilis",
+   sourceLocator:"Tabel 79, printed page 161; definition of producer price at printed page 142.",
+   qualityStatus:"official_local_district_annual_average_producer_price"
+  },
+  observations:[
+   {commodityId:"padi",value:6500,productForm:"padi; grain moisture/quality basis not specified"},
+   {commodityId:"jagung",value:5300,productForm:"jagung; moisture basis not specified"},
+   {commodityId:"ubi_kayu",value:1200,productForm:"cassava"},
+   {commodityId:"kacang_tanah",value:9000,productForm:"peanut"},
+   {commodityId:"kacang_hijau",value:12500,productForm:"mung bean"},
+   {commodityId:"jahe",value:8000,productForm:"ginger"},
+   {commodityId:"lengkuas",value:2500,productForm:"galangal"},
+   {commodityId:"kunyit",value:3300,productForm:"turmeric"},
+   {commodityId:"kakao",value:87500,productForm:"cocoa; grade not specified"},
+   {commodityId:"cengkeh",value:97500,productForm:"clove; moisture/grade not specified"},
+   {commodityId:"tebu",value:630,productForm:"sugarcane"},
+   {commodityId:"kelapa",value:9000,productForm:"coconut; physical unit in source is kg"},
+   {commodityId:"kopi",value:77500,productForm:"Arabica coffee"},
+   {commodityId:"kopi",value:72500,productForm:"Robusta coffee"},
+   {commodityId:"tembakau",value:53000,productForm:"Virginia tobacco"},
+   {commodityId:"tembakau",value:75000,productForm:"Javanese tobacco"}
+  ],
+  note:"Ponorogo annual average farmgate/producer prices only; do not generalize as national price. Tobacco and coffee varieties remain separate records."
+ },
+ dairyMilkProducerPrices2025:{
+  geography:"Indonesia; 16 named milk cooperatives",
+  referenceYear:2025,
+  marketStage:"producer",
+  unit:"Rp/litre",
+  source:{
+   publisher:"Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+   title:"Laporan Kinerja Direktorat Jenderal Peternakan dan Kesehatan Hewan Tahun 2025",
+   url:"https://ditjenpkh.pertanian.go.id/index.php/informasi/informasi-berkala",
+   extractionReference:"Lampiran 10, Tabel Ketersediaan Susu; searchable copy: https://id.scribd.com/document/1101025094/iNZHBMa6-PKH-LKj-2025-Final-13-Feb-2026-pdf",
+   releaseDate:"2026-02-13",
+   qualityStatus:"official_ministry_cooperative_milk_purchase_price"
+  },
+  reportedAnnualAverageRpLitre:7783,
+  reportedAnnualVolumeLitre:4761912,
+  observations:[
+   {cooperative:"Koperasi Susu Sarana Makmur",value:6780},
+   {cooperative:"Koperasi Samesta",value:7500},
+   {cooperative:"KPS Cianjur Utara",value:6250},
+   {cooperative:"Koperasi Gemah Ripah Sukabumi",value:6000},
+   {cooperative:"Koperasi Pondok Pesantren Darul Fallah",value:6000},
+   {cooperative:"Koperasi Produsen Karya Nugraha Jaya Kuningan",value:7450},
+   {cooperative:"KPSBU Lembang",value:7650},
+   {cooperative:"KAN Jabung",value:7700},
+   {cooperative:"Koperasi Usaha Tani Ternak Suka Makmur",value:7800},
+   {cooperative:"KUD Anjasmoro",value:7250},
+   {cooperative:"KPUB Sapi Jaya",value:7450},
+   {cooperative:"Koperasi Sae Pujon",value:7300},
+   {cooperative:"KPSP Setia Kawan Nongkojajar",value:7200},
+   {cooperative:"Koperasi Produsen Karyawan Abdi Alam",value:15000},
+   {cooperative:"KPSP Mersi",value:10000},
+   {cooperative:"Koperasi Produsen Mitrayasa Dairy Natural",value:7200}
+  ],
+  note:"These are reported milk purchase prices paid to farmers by named cooperatives, not consumer retail prices. Rp15,000 and Rp10,000 cooperative observations are preserved as reported, not averaged away. Annual weighted/aggregate average Rp7,783/litre and volume 4,761,912 litres are source-reported."
+ },
  horticultureProducerPrices2024:{
   geography:"Indonesia",
   referenceYear:2024,
