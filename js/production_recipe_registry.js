@@ -6,13 +6,14 @@
   const VERIFICATION = new Set(["not_reviewed","reviewed_unverified","corroborated","owner_confirmed","rejected"]);
   const RUNTIME_GATES = new Set(["staging_blocked","blocked_missing_evidence","blocked_missing_conversion","approved_parameter","runtime_integrated"]);
   const nonEmpty = value => typeof value === "string" && value.trim().length > 0;
+  const APPLICABILITY_SCOPES = new Set(["direct_observation","recipe_candidate","related_input","cross_species_reference","cross_region_reference","subsector_macro","national_price_frame","unverified_media_lead","unmapped"]);
 
   function validateRegistry(registry) {
     const errors = [], warnings = [];
     if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
       return { ok:false, errors:["registry must be an object"], warnings, sourceCount:0, recipeCount:0, runtimeEligibleRecipeIds:[], executionBlocked:true };
     }
-    if (registry.schemaVersion !== "1.2.0") errors.push("unsupported schemaVersion");
+    if (registry.schemaVersion !== "1.2.0" && registry.schemaVersion !== "1.3.0") errors.push("unsupported schemaVersion");
     if (!nonEmpty(registry.registryId)) errors.push("registryId is required");
     if (registry.quantityContract !== "unconverted_simulation_market_units") errors.push("unsupported registry quantityContract");
     if (!Array.isArray(registry.sourceRecords)) errors.push("sourceRecords must be an array");
@@ -30,6 +31,9 @@
       if (!nonEmpty(source.sourceContext)) errors.push(p+".sourceContext is required");
       if (!VERIFICATION.has(source.verificationStatus)) errors.push(p+".verificationStatus is unsupported");
       if (!nonEmpty(source.accessedAt)) errors.push(p+".accessedAt is required");
+      if (source.commodityIds !== undefined && (!Array.isArray(source.commodityIds) || source.commodityIds.some(id => !nonEmpty(id)) || new Set(source.commodityIds).size !== source.commodityIds.length)) errors.push(p+".commodityIds must be a unique array of non-empty commodity IDs");
+      if (source.applicabilityScope !== undefined && !APPLICABILITY_SCOPES.has(source.applicabilityScope)) errors.push(p+".applicabilityScope is unsupported");
+      if (Array.isArray(source.commodityIds) && source.commodityIds.length > 0 && !APPLICABILITY_SCOPES.has(source.applicabilityScope)) errors.push(p+".applicabilityScope is required when commodityIds are populated");
       if (!Array.isArray(source.claims)) { errors.push(p+".claims must be an array"); return; }
       source.claims.forEach((claim,j) => {
         const cp=p+".claims["+j+"]";
@@ -103,6 +107,15 @@
     }
   }
   function getState(){return {...state};}
+
+  function getResearchEvidence(commodityId) {
+    if (state.status !== "loaded" || !state.registry || !state.validation || !state.validation.ok) {
+      return {status:"unavailable",commodityId:commodityId||null,sourceRecords:[],recordCount:0};
+    }
+    if (!nonEmpty(commodityId)) return {status:"invalid",commodityId:null,sourceRecords:[],recordCount:0,error:"commodityId is required"};
+    const records=state.registry.sourceRecords.filter(source=>Array.isArray(source.commodityIds)&&source.commodityIds.includes(commodityId));
+    return {status:"loaded",commodityId,sourceRecords:JSON.parse(JSON.stringify(records)),recordCount:records.length};
+  }
 
   // Read-only compatibility resolver. It never executes a recipe or mutates game state.
   function resolveLegacyRoute(route, mapping) {
@@ -181,7 +194,7 @@
     return {ok:errors.length===0,errors,recordCount:records.length,excludedCount:excluded.length};
   }
 
-  const api=Object.freeze({validateRegistry,validateLegacyRouteMap,acceptRegistry,loadRegistry,getState,resolveLegacyRoute});
+  const api=Object.freeze({validateRegistry,validateLegacyRouteMap,acceptRegistry,loadRegistry,getState,getResearchEvidence,resolveLegacyRoute});
   root.AgroProductionRecipeRegistry=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
   if(root.document&&typeof root.fetch==="function"&&root.document.currentScript&&root.document.currentScript.src) {
