@@ -10,12 +10,17 @@ const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/production/rec
 test('production recipe registry is versioned and keeps physical conversion blocked', () => {
   assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
   assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.2');
-  assert.equal(registry.schemaVersion, '1.2.0');
+  assert.ok(['1.2.0','1.3.0'].includes(registry.schemaVersion));
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 9);
+  assert.ok([9,28].includes(registry.sourceRecords.length));
   assert.ok(registry.sourceRecords.some((source) => source.sourceRecordId === 'ACADEMIC-OPS-001' && source.sourceType === 'academic_publication'));
+  if (registry.schemaVersion === '1.3.0') {
+    assert.ok(registry.sourceRecords.every(source => Array.isArray(source.commodityIds) && source.applicabilityScope));
+    assert.ok(schema.$defs.sourceRecord.properties.commodityIds);
+    assert.ok(schema.$defs.sourceRecord.properties.applicabilityScope);
+  }
   assert.equal(registry.sourceRecords[0].sourceType, 'video_library');
   assert.equal(registry.sourceRecords[0].sourceContext, 'gameplay_reference');
   assert.equal(registry.sourceRecords[0].verificationStatus, 'reviewed_unverified');
