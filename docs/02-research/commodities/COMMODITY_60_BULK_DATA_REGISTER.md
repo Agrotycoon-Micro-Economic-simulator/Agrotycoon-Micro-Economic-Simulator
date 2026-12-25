@@ -1571,3 +1571,11 @@ Coverage remains 60/60 catalogue IDs; annual production record count increases t
 - `Sereh Wangi Minyak` is not substituted for culinary serai; product form differs. No cotton or honey producer price has been promoted without a comparable source.
 - All new observations enter `AgroMarketReferences` as historical/stage/geography-specific. No current quote, endogenous game price, HPP, floor/ceiling or runtime parameter is overwritten.
 - Registry 64 sources / 0 recipes. Annual production evidence remains 60/60 IDs / 63 records.
+
+## 2026-12-25 — Final local price references; 60/60 evidence rows
+
+- **Kapas:** Gumesa, Lombok Barat, 2024, farmer-reported producer price Rp15.000/kg for kapas berbiji. Local case only.
+- **Serai dapur:** Panton Labu, Aceh Timur, 17 December 2025, retail price Rp10.000/kg usual and Rp15.000/kg after flood-related supply disruption. Event price, not normal producer benchmark.
+- **Madu:** Fajar Lestari beekeeping center, Aceh Besar, 10 August 2025: madu linot Rp300.000/litre; madu hutan Rp250.000/kg. Different product forms and units, no conversion or aggregation.
+- Price evidence coverage is now 60/60 catalogue IDs. The final three entries are local/event-specific and are not national comparable series. All remain research-only historical references.
+- Registry 67 sources / 0 recipes; annual output evidence 60/60 IDs / 63 records.
