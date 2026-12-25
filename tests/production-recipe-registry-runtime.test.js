@@ -13,12 +13,16 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,43);
+ assert.equal(result.sourceCount,44);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ const methodology2024=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-METADATA-2024');
+ assert.ok(methodology2024);
+ assert.ok(methodology2024.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('penggunaan pakan')));
+ assert.ok(methodology2024.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  const census2023=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023');
  assert.ok(census2023);
  assert.ok(census2023.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('2.473.816,46')));
