@@ -34,6 +34,7 @@
     const required=REQUIRED[kind],types=new Set(matched.map(doc=>doc.documentType));
     required.filter(type=>!types.has(type)).forEach(type=>errors.push("required_document_type_missing:"+type));
     const dataDocs=matched.filter(doc=>doc.transactionData);
+    dataDocs.forEach(doc=>{if(doc.transactionData.reversalOfDocumentId)errors.push("reversal_document_requires_separate_reversal_reconciliation:"+doc.documentId);});
     const documentById=new Map(matched.map(doc=>[doc.documentId,doc]));
     const requireLink=(doc,targetIds,code)=>{const refs=doc.transactionData&&doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>targetIds.has(id)))errors.push(code+":"+doc.documentId);else if(refs.some(id=>!documentById.has(id)))errors.push("related_document_reference_not_in_event_set:"+doc.documentId);};
     const byType=type=>dataDocs.filter(doc=>doc.documentType===type);
@@ -59,7 +60,8 @@
         if((d.lineItems||[]).some(line=>!finiteNonNegative(line.lineAmount))||Math.abs(lineSum-(d.subtotalAmount||0))>Math.max(0.000001,Math.abs(d.subtotalAmount||0)*1e-9))errors.push("document_line_sum_does_not_match_subtotal:"+doc.documentId);
       }
     });
-    const receipts=lineTotals("goods_receipt"),orders=lineTotals("purchase_order"),invoices=lineTotals("invoice").size?lineTotals("invoice"):lineTotals("commercial_invoice");
+    const receipts=lineTotals("goods_receipt"),orders=lineTotals("purchase_order"),invoices=lineTotals("invoice");
+    lineTotals("commercial_invoice").forEach((quantity,key)=>invoices.set(key,(invoices.get(key)||0)+quantity));
     const quantityRows=[];
     const keys=new Set([...orders.keys(),...receipts.keys(),...invoices.keys()]);
     keys.forEach(key=>{
