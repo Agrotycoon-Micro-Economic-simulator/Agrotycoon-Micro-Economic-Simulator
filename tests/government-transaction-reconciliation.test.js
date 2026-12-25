@@ -9,8 +9,8 @@ function doc(documentId,documentType,transactionData){
 function fixture(){
  const documents=[
   doc("PO-1","purchase_order",{currency:"IDR",subtotalAmount:1000,taxAmount:0,totalAmount:1000,lineItems:[{commodityId:"corn",quantity:10,quantityUnit:"kg",unitPrice:100,lineAmount:1000}]}),
-  doc("GRN-1","goods_receipt",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}]}),
-  doc("INV-1","invoice",{currency:"IDR",subtotalAmount:600,taxAmount:0,totalAmount:600,lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg",unitPrice:100,lineAmount:600}]}),
+  doc("GRN-1","goods_receipt",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}],relatedDocumentIds:["PO-1"]}),
+  doc("INV-1","invoice",{currency:"IDR",subtotalAmount:600,taxAmount:0,totalAmount:600,lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg",unitPrice:100,lineAmount:600}],relatedDocumentIds:["PO-1"]}),
   doc("PAY-1","payment",{currency:"IDR",totalAmount:300,relatedDocumentIds:["INV-1"]})
  ];
  return {schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents,notes:[]};
@@ -27,7 +27,7 @@ test("reconciliation permits partial receipt and partial payment but keeps legac
  assert.equal(result.quantityRows[0].receivedQuantity,6);
  assert.equal(result.quantityRows[0].invoicedQuantity,6);
  assert.equal(result.quantityRows[0].receiptStatus,"partial_receipt");
- assert.equal(result.invoiceTotal,600);assert.equal(result.paymentTotal,300);
+ assert.equal(result.invoiceTotal,600);assert.equal(result.paymentTotal,300);assert.equal(result.paymentStatus,"partially_paid");
  assert.ok(result.warnings.includes("event_quantity_unit_not_verified_cannot_match_physical_document_quantities"));
 });
 test("document source mismatch, missing document type and unverified artifact block reconciliation",()=>{
@@ -58,4 +58,27 @@ test("invalid line arithmetic is rejected by the canonical registry validator",(
 test("registry rejects malformed transaction line arithmetic and duplicate references",()=>{
  const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;
  assert.ok(registryApi.validateRegistry(r).errors.includes("documents[2].transactionData.lineItems[0]_line_amount_mismatch"));
+});
+
+test("procurement chain requires explicit PO-to-receipt and PO-to-invoice links",()=>{
+ const r=fixture();delete r.documents[1].transactionData.relatedDocumentIds;
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.ok(result.errors.includes("goods_receipt_purchase_order_link_missing:GRN-1"));
+});
+test("import chain reconciles invoice currency separately from customs assessment currency",()=>{
+ const importEvent={...event,eventType:"import",transactionDocumentIds:["IPO-1","ICINV-1","IDEC-1","ICAS-1","IGRN-1","IPAY-1"]};
+ const documents=[
+  doc("IPO-1","purchase_order",{currency:"USD",subtotalAmount:1000,taxAmount:0,totalAmount:1000,lineItems:[{commodityId:"corn",quantity:10,quantityUnit:"kg",unitPrice:100,lineAmount:1000}]}),
+  doc("ICINV-1","commercial_invoice",{currency:"USD",subtotalAmount:600,taxAmount:0,totalAmount:600,lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg",unitPrice:100,lineAmount:600}],relatedDocumentIds:["IPO-1"]}),
+  doc("IDEC-1","customs_declaration",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}],relatedDocumentIds:["ICINV-1"]}),
+  doc("ICAS-1","customs_assessment",{currency:"IDR",totalAmount:5000000,relatedDocumentIds:["IDEC-1"]}),
+  doc("IGRN-1","goods_receipt",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}],relatedDocumentIds:["IPO-1"]}),
+  doc("IPAY-1","payment",{currency:"USD",totalAmount:300,relatedDocumentIds:["ICINV-1"]})
+ ];
+ const result=reconciliation.reconcileTransactionDocuments({event:importEvent,registry:{schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents,notes:[]}});
+ assert.equal(result.status,"document_chain_consistent_event_basis_unverified");
+ assert.equal(result.paymentStatus,"partially_paid");
+ assert.equal(result.invoiceCurrency,"USD");
+ assert.equal(result.paymentTotal,300);
+ assert.equal(result.invoiceTotal,600);
 });
