@@ -984,6 +984,67 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"annual_provincial_reference_only_no_daily_stock_or_harvest_curve",
   note:"All 38 BPS province rows are loaded. Provincial rounded rows do not sum exactly to published national totals: differences are preserved by commodity (thousand tonnes) and must not be silently redistributed. The table aggregates estate-crop production; product form/quality can differ (e.g. oil palm bunches versus crude palm oil). Do not inject into physical NPC inventory or daily supply until product-form and harvest-calendar conversions are validated."
  },
+ biofarmakaProduction2025:{
+  geography:"Indonesia",
+  referenceYear:2025,
+  unit:"kg/year",
+  status:"official_bps_national_annual_biofarmaka_production",
+  source:{
+   publisher:"Badan Pusat Statistik / Kementerian Pertanian Direktorat Jenderal Hortikultura",
+   title:"Produksi Tanaman Biofarmaka Menurut Jenis Tanaman, 2025",
+   url:"https://www.bps.go.id/id/statistics-table/3/TmtaU01tVkdkazFSZHpoNFFtOHZMMVJCUzNOblVUMDkjMw%3D%3D/produksi-tanaman-biofarmaka-menurut-jenis-tanaman--2022.html",
+   lastUpdated:"2026-05-25",
+   sourceUnit:"kilogram/year",
+   qualityStatus:"official_national_annual_production_table"
+  },
+  records:{
+   jahe:{sourceCommodity:"Jahe",productionKg:168967637},
+   kunyit:{sourceCommodity:"Kunyit",productionKg:147505182},
+   lengkuas:{sourceCommodity:"Laos/Lengkuas",productionKg:70885940},
+   serai:{sourceCommodity:"Serai",productionKg:49205197}
+  },
+  runtimeUse:"national_annual_reference_only_not_per_plot_yield_or_daily_supply",
+  note:"Production is reported in kilograms. These are annual national production quantities, not per-plot yield, planting density, harvest frequency, post-harvest loss, or daily supply."
+ },
+ plantationSeasonalCropProduction2025Provisional:{
+  geography:"Indonesia",
+  referenceYear:2025,
+  unit:"tonne/year",
+  status:"official_ditjenbun_provisional_annual_output",
+  provisionalMarker:"* = angka sementara",
+  source:{
+   publisher:"Kementerian Pertanian, Direktorat Jenderal Perkebunan",
+   title:"Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025",
+   url:"https://ditjenbun.pertanian.go.id/template/uploads/2026/03/LAKIN-DITJENBUN-2025.pdf",
+   sourceLocator:"Tabel 83 (Kapas) and Tabel 84 (Tembakau), printed page 241",
+   releaseDate:"2026-03",
+   qualityStatus:"official_provisional_performance_report"
+  },
+  records:{
+   kapas:{sourceCommodity:"Kapas",productionTon:73,harvestedAreaHa:273,productivityKgPerHa:267,productForm:"cotton lint/seed basis not further specified"},
+   tembakau:{sourceCommodity:"Tembakau",productionTon:331951,harvestedAreaHa:247023,productivityKgPerHa:1344,productForm:"tobacco leaf; moisture/curing grade not further specified"}
+  },
+  runtimeUse:"national_annual_provisional_reference_only",
+  note:"Both 2025 figures are explicitly marked provisional. Cotton production is only 73 tonnes from 273 ha and is a small production base. Do not interpret output as lint grade or finished tobacco leaf grade without the table's product definition."
+ },
+ vannameiAquacultureProductionDraft2024:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  unit:"tonne/year",
+  status:"draft_planning_series_not_validated",
+  source:{
+   publisher:"Kementerian Kelautan dan Perikanan, Direktorat Jenderal Perikanan Budidaya",
+   title:"DRAFT Renstra Direktorat Jenderal Perikanan Budidaya 2025–2029",
+   url:"https://ppid.kkp.go.id/media/uploads/document_information_public/8._Renstra_dan_Renja_BPKIL_Serang_Tahun_2026.pdf",
+   sourceLocator:"Table 1.2, Capaian Volume Produksi Perikanan Budidaya 2019–2024; draft planning document",
+   qualityStatus:"draft_unvalidated_planning_series"
+  },
+  records:{
+   udang_vaname:{sourceCommodity:"Udang Vaname (Litopenaeus vannamei)",productionTon:831000,productForm:"vannamei grow-out output; draft planning series"}
+  },
+  runtimeUse:"research_candidate_only_not_validated_actual_output",
+  note:"The draft series gives vannamei-specific 2024 output of 831,000 tonnes. Keep separate from validated KKP aggregate all-shrimp output 958,463 tonnes; the two series have different validation status and species scope. Do not promote the draft value as validated actual output."
+ },
  annualFruitProduction2025:{
   geography:"Indonesia",
   referenceYear:2025,
