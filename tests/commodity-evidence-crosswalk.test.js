@@ -807,6 +807,27 @@ test("BPS SEP UTP cost/yield benchmarks are exposed separately from game prices 
   assert.deepEqual(unmatched,["cabai_hijau","cabai_merah_besar","cabai_merah_keriting"]);
   assert.ok(unmatched.every(id=>!catalog.some(item=>item.id===id)));
   assert.ok(api.snapshot.unmappedUtpCropRecords.every(row=>row.runtimePriceApplied===false&&row.gamePriceTranslationAllowed===false));
+  const green=api.snapshot.unmappedUtpCropRecords.find(row=>row.commodityId==="cabai_hijau");
+  const bigRed=api.snapshot.unmappedUtpCropRecords.find(row=>row.commodityId==="cabai_merah_besar");
+  const curly=api.snapshot.unmappedUtpCropRecords.find(row=>row.commodityId==="cabai_merah_keriting");
+  assert.equal(green.costScalePreview.normalizedProductionCostPerGameAreaRp,16086.76);
+  assert.equal(green.costScalePreview.normalizedYieldKgPerGameArea,2.08);
+  assert.equal(green.costCompositionPreview.status,"derived_cost_share_index_preview");
+  assert.equal(green.costCompositionPreview.observedShareTotalPercent,100);
+  assert.equal(bigRed.costScalePreview.normalizedProductionCostPerGameAreaRp,24310.276);
+  assert.equal(bigRed.costScalePreview.normalizedYieldKgPerGameArea,2.36);
+  assert.equal(bigRed.costCompositionPreview.status,"source_share_sum_mismatch_review_required");
+  assert.equal(bigRed.costCompositionPreview.observedShareTotalPercent,100.01);
+  assert.equal(curly.costScalePreview.normalizedProductionCostPerGameAreaRp,21883.848);
+  assert.equal(curly.costScalePreview.normalizedYieldKgPerGameArea,1.92);
+  assert.equal(curly.costCompositionPreview.status,"source_share_sum_mismatch_review_required");
+  assert.equal(curly.costCompositionPreview.observedShareTotalPercent,99.99);
+  for(const row of [green,bigRed,curly]){
+    assert.equal(row.costScalePreview.runtimeCostApplied,false);
+    assert.equal(row.costScalePreview.hppEligible,false);
+    assert.equal(row.costCompositionPreview.runtimeEligible,false);
+    assert.equal(row.costCompositionPreview.currency,null);
+  }
   assert.equal(realData.utpCropBenchmarks2024.records.cabai_merah_besar.producerPriceRpPerKg,27810);
 });
 
