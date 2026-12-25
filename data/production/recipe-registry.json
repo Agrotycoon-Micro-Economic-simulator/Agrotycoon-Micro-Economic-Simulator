@@ -2182,6 +2182,62 @@
         "domba"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023",
+      "sourceType": "official_statistics",
+      "title": "Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "BPS publication 05200.2307, Catalogue 5303007, Volume 14 (2024), Tables 3.6 p.26, 3.7 p.29, 3.8 p.30, 3.9 p.31; PDF mirror: https://assets.dataindonesia.id/2024/07/23/1721712384064-6-23.-statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2023.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2024-07-15",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023-C01",
+          "claimType": "methodology",
+          "statement": "Publikasi BPS Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2023 menggunakan pengumpulan data tahun 2024 untuk kondisi perusahaan selama tahun 2023; cakupan adalah perusahaan berbadan hukum ternak besar dan kecil yang aktif, dengan cacah lengkap. Angka dalam tabel 2023 diberi tanda sebagai angka sementara/provisional.",
+          "locator": "BPS publication 05200.2307, printed pages 1 and 7; Table 3 notes.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023-C02",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3.9 melaporkan pengeluaran nasional perusahaan ternak besar/kecil 2023 sebesar Rp2.473.816,46 juta: upah Rp340.798,14 juta; BBM/pelumas Rp36.195,65 juta; listrik/air Rp22.776,34 juta; pakan Rp1.685.527,29 juta; obat Rp25.892,81 juta; lainnya Rp362.626,24 juta. Jumlah enam komponen Rp2.473.816,47 juta, berbeda Rp0,01 juta dari total tercetak; perbedaan dipertahankan.",
+          "locator": "BPS publication, Table 3.9, printed page 31.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023-C03",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3.8 memecah pengeluaran pakan 2023 menjadi hijauan Rp528.772,38 juta, konsentrat Rp908.761,52 juta, dan pakan lain Rp247.993,39 juta; jumlahnya Rp1.685.527,29 juta.",
+          "locator": "BPS publication, Table 3.8, printed page 30.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023-C04",
+          "claimType": "labor",
+          "statement": "Tabel 3.6 mencatat 5.717 pekerja pada perusahaan ternak besar/kecil 2023: 4.499 pekerja tetap dan 1.218 pekerja honorer. Tabel 3.7 melaporkan pengeluaran upah tetap Rp262.250,04 juta, honorer Rp33.334,38 juta, pekerja harian Rp45.213,72 juta, total Rp340.798,14 juta.",
+          "locator": "BPS publication, Tables 3.6 and 3.7, printed pages 26 and 29.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023-C05",
+          "claimType": "disclaimer",
+          "statement": "Angka ini merupakan agregat perusahaan berbadan hukum dan tidak menyediakan biaya per ekor/kg/siklus atau unit economics rumah tangga. Jangan membagi biaya nasional dengan jumlah perusahaan untuk membuat HPP; jangan menggabungkan langsung dengan ringkasan 2024 atau jumlah legal-form 2025 tanpa menyamakan cakupan dan definisi.",
+          "locator": "BPS publication methodology and table notes; comparison boundary recorded by project.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
