@@ -2478,7 +2478,7 @@
       "claims": [
         {
           "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C01",
-          "claimType": "production",
+          "claimType": "other",
           "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: lele 1.158.418 ton; data merupakan output budidaya tervalidasi, bukan benih, stok kolam, atau hasil per siklus usaha.",
           "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025; corroborated by Portaldata KKP.",
           "status": "observed",
@@ -2486,7 +2486,7 @@
         },
         {
           "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C02",
-          "claimType": "production",
+          "claimType": "other",
           "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: nila 1.563.327 ton; data tahunan nasional tidak menunjukkan hasil per kolam, padat tebar, survival rate, atau FCR.",
           "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
           "status": "observed",
@@ -2494,7 +2494,7 @@
         },
         {
           "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C03",
-          "claimType": "production",
+          "claimType": "other",
           "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: patin 383.209 ton.",
           "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
           "status": "observed",
@@ -2502,7 +2502,7 @@
         },
         {
           "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C04",
-          "claimType": "production",
+          "claimType": "other",
           "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: gurami 161.402 ton.",
           "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
           "status": "observed",
@@ -2523,7 +2523,7 @@
         "patin",
         "gurami"
       ],
-      "applicabilityScope": "national_aquaculture_growout_output_not_farm_level_unit_economics"
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
