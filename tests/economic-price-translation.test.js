@@ -38,7 +38,7 @@ test("existing translator derives a distinct game parameter from multiple compar
 test("generic translator rejects incomparable, untraceable or unweighted evidence",()=>{
  const base={sourceId:"S1",sourceLocator:"https://example.test",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"yield",value:10,unit:"kg/ha",denominator:"per_hectare",comparisonKey:"rice-2025",weight:1};
  const api=require("../js/economic_price_translation.js");
- assert.throws(()=>api.translateEvidenceToGameParameter([{...base,unit:"tonne/ha"}],{parameterId:"yield",gameFactor:1}),/required/);
+ assert.throws(()=>api.translateEvidenceToGameParameter([base,{...base,sourceId:"S2",unit:"tonne/ha"}],{parameterId:"yield",gameFactor:1}),/comparability mismatch/);
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,sourceLocator:""}],{parameterId:"yield",gameFactor:1}),/sourceLocator/);
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,weight:0.5}],{parameterId:"yield",gameFactor:1}),/sum to 1/);
  assert.throws(()=>api.translateEvidenceToGameParameter([{...base,validationStatus:"research_only"}],{parameterId:"yield",gameFactor:1}),/not eligible/);
