@@ -53,6 +53,16 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(api.getEnterpriseCensusEvidenceForCommodity("domba").costProfile,null);
   const orphan=api.enterpriseMetrics.reportedValueOfAnnualLiveweightGainPerHeadRp.unassignedSpecies;
   assert.equal(orphan,1130000);
+  const census2025=api.enterpriseCensus2025;
+  assert.equal(census2025.period,"2025");
+  assert.equal(census2025.collectionYear,"2026");
+  assert.equal(census2025.establishments.total,200);
+  assert.deepEqual(JSON.parse(JSON.stringify(census2025.establishments.byLegalForm)),{ptCvFirma:187,bumn:3,cooperative:2,foundation:8,individual:null,other:null});
+  assert.equal(census2025.establishments.active,null);
+  assert.equal(census2025.establishments.inactive,null);
+  assert.equal(census2025.establishments.cultivation,null);
+  assert.equal(census2025.runtimeEligible,false);
+  assert.equal(census2025.gamePriceTranslationAllowed,false);
 
 });
 
@@ -62,6 +72,8 @@ test("crosswalk exposes cost structure as a separate research input, not a price
   assert.equal(cross.snapshot.livestockCostStructureMappedCommodityCount,6);
   assert.equal(cross.snapshot.livestockEnterpriseCensusEvidenceCommodityCount,3);
   assert.equal(cross.snapshot.livestockEnterpriseCostProfileMappedCommodityCount,2);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2025.establishments.total,200);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2025.runtimeEligible,false);
   for(const id of ["sapi_potong","kambing","domba"]){
     const row=cross.snapshot.rows.find(x=>x.commodityId===id);
     assert.ok(row.livestockEnterpriseCensusEvidence,id);

@@ -590,6 +590,7 @@
       livestockCostStructureProfileCount:Object.keys((root.REAL_ECONOMIC_DATA||{}).livestockCostStructure2024?.records||{}).length,
       livestockCostStructureMappedCommodityCount:rows.filter(row=>row.livestockCostStructureEvidence).length,
       livestockEnterpriseCensusEvidenceCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence).length,
+      livestockEnterpriseCensus2025:(root.REAL_ECONOMIC_DATA||{}).livestockEnterpriseCensus2025||null,
       livestockEnterpriseCostProfileMappedCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence?.costProfile).length,
       utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
       unmappedUtpCropRecords:Object.freeze(unmappedUtpCropRecords),

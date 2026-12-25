@@ -19,6 +19,10 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ const establishment2025=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025');
+ assert.ok(establishment2025.claims.some(x=>x.claimId.endsWith('C03')&&x.statement.includes('187')&&x.statement.includes('200')));
+ assert.ok(establishment2025.claims.some(x=>x.claimId.endsWith('C04')&&x.statement.includes('status aktif')));
+ assert.ok(establishment2025.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='KEMENTAN-RENSTRA-PKH-COST-2024'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
  const census=registry.sourceRecords.find(x=>x.sourceRecordId==='PUSDATIN-BPS-LIVESTOCK-CENSUS-2024');

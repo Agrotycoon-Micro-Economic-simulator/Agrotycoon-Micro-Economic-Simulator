@@ -1373,6 +1373,22 @@
           "locator": "BPS publication metadata and abstract; full table/method extraction pending.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C03",
+          "claimType": "capacity",
+          "statement": "Tabel Statistik BPS tahun 2025 mencatat 200 perusahaan peternakan ternak besar dan kecil menurut badan hukum/usaha: PT/CV/Firma 187, BUMN 3, koperasi 2, yayasan 8; kategori perorangan dan lainnya ditampilkan sebagai tanda pisah dan dipertahankan sebagai null/tidak dilaporkan, bukan nol teramati.",
+          "locator": "Tabel Statistik BPS 'Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Badan Hukum/Usaha, 2025', diperbarui 15 Juli 2026: https://www.bps.go.id/id/statistics-table/2/MzQ5IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-badan-hukum-usaha.html",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C04",
+          "claimType": "disclaimer",
+          "statement": "Tabel C03 hanya menyajikan jumlah perusahaan menurut bentuk badan hukum/usaha; status aktif/tidak aktif dan jumlah perusahaan budidaya/pembibitan tidak diambil dari tabel ini dan tetap null pada model 2025 yang terintegrasi.",
+          "locator": "BPS table by legal form, 2025; no active-status or activity variable in this table.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
         }
       ],
       "commodityIds": [

@@ -86,6 +86,23 @@
     nationalCostSharesPct:Object.freeze({feed:68.31,wages:16.61,medicines:4.43,electricityWater:1.12,fuelLubricants:2.08,otherExpenses:7.44}),
     reportedValueOfAnnualLiveweightGainPerHeadRp:Object.freeze({sapi:5276000,kambing:1202000,kerbau:5420000,kuda:3440000,babi:2500000,unassignedSpecies:1130000})
   });
+  const enterpriseCensus2025=Object.freeze({
+    sourceId:"BPS-LIVESTOCK-ESTABLISHMENTS-2025",publisher:"Badan Pusat Statistik Republik Indonesia",
+    title:"Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2025",
+    sourceUrl:"https://www.bps.go.id/id/publication/2026/07/15/41554c1b1cd7c338a3caf69d/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2025.html",
+    tableUrl:"https://www.bps.go.id/id/statistics-table/2/MzQ5IzI%3D/jumlah-perusahaan-peternakan-ternak-besar-dan-kecil-menurut-badan-hukum-usaha.html",
+    sourceLocator:"Tabel Statistik BPS jumlah perusahaan menurut badan hukum/usaha, 2025; diperbarui 15 Juli 2026.",
+    period:"2025",collectionYear:"2026",unit:"establishments",
+    denominator:"incorporated large/small livestock establishments counted by legal form",
+    establishments:Object.freeze({total:200,byLegalForm:Object.freeze({ptCvFirma:187,bumn:3,cooperative:2,foundation:8,individual:null,other:null}),active:null,inactive:null,cultivation:null}),
+    limitations:Object.freeze([
+      "The BPS table reports counts by legal form; it does not establish active/inactive status or cultivation/breeding activity in this table.",
+      "Dash values for individual and other legal forms remain null/not separately reported, not observed zero.",
+      "Company counts are not household-farm counts or per-head, per-kg, per-cycle cost or production coefficients.",
+      "This 2025 reference-year count is separate from the 2024 enterprise census."
+    ]),
+    runtimeEligible:false,gamePriceTranslationAllowed:false
+  });
   function getEnterpriseCensusEvidenceForCommodity(commodityId){
     const count=enterpriseMetrics.cultivationCompanyCounts[commodityId];
     const breeding=enterpriseMetrics.breedingCompanyCounts[commodityId];
@@ -105,10 +122,11 @@
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity});
+  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2025});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
+    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;
   }
   root.AgroLivestockCostStructure=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
