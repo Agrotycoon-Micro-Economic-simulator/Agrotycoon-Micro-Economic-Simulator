@@ -484,3 +484,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - CI status: corrected after initial polling. Exact source/test SHA `08cd40b5b05663f73a513c385a4426ab58ead4c8` passed Actions run `51711211589` (`Targeted Regression Tests`, push event, success; Node regression, standalone tests, browser smoke and E2E all passed). Later docs-only commits are not covered.
 - Watchdog status: repository contains only `.github/workflows/targeted-regression.yml`; no watchdog workflow/config/file, comment, or PR review recommendation was found. This does not rule out an external watchdog service outside the repository; its execution cannot be asserted without its own logs/connector.
 - Next: validate the resolver via CI on the exact SHA; inspect whether GitHub Actions can be triggered for this commit; then review every legacy route caller and define a versioned mapping contract. Do not enable production execution, modify legacy saves, or change task percentages before approval and tests. Keep government/fiscal/macro work parallel.
+
+
+## 2026-12-25 — legacy route map and watchdog file location
+
+- New machine-readable legacy route inventory: `data/production/legacy-route-map.json`, schema `data/production/legacy-route-map.schema.json`. It contains two active routes transcribed from live legacy config; missing process/product-form/actor identity and recipe ID/revision remain null. Both are blocked; physical conversion is disabled. Kelapa remains excluded under D-001.
+- Registry API now validates the staging-only map; regressions reject duplicate route IDs, physical conversion, and partial recipe bindings. `processCommodity()` was not changed or wired to this map.
+- Exact code/test SHA `1853a06d3b86055998a2d5d2b0fb75ba7071877e` passed Actions run `51711995572`, including full Node regressions and browser/E2E. Later governance-only commits are not covered.
+- Owner confirms a read-only GitHub Copilot watchdog exists. It was not located in the current feature branch, main, or the other visible project branch; `AGENT_HANDOFF.md` is not the watchdog config. Do not infer it is absent. Need exact path/repository/branch or direct link to read its instructions and suggestions before claiming it ran or influenced commits.
+- No task percentage change. AT-039 20%; AT-005 55%; AT-006 15%; AT-021 65%. Registry remains 9 source records / 0 recipes. D-001 immutable; D-009 active.

@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
-updated_at: 2026-12-24
-last_ci_verified_commit: 08cd40b5b05663f73a513c385a4426ab58ead4c8
-last_ci_run_id: 51711211589
-last_ci_result: success_on_exact_sha_08cd40b; legacy_route_resolver_plus_full_regression_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-08cd40b.md
+updated_at: 2026-12-25
+last_ci_verified_commit: 1853a06d3b86055998a2d5d2b0fb75ba7071877e
+last_ci_run_id: 51711995572
+last_ci_result: success_on_exact_sha_1853a06; blocked_legacy_route_map_validator_plus_full_regression_browser_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-1853a06.md
 ---
 
 # STATUS — current work snapshot
@@ -471,3 +471,12 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Exact run URL: https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/51711211589.
 - This verifies the code/test commit `08cd40b`, not later documentation-only commits. Latest branch HEAD after governance sync is tracked separately below; do not call a docs-only descendant CI-tested.
 - Resolver remains inspection-only. Registry remains 9 sources / 0 recipes; no legacy route mapping, recipe, physical conversion or game parameter was promoted. Task percentages unchanged.
+
+
+## Latest source/test checkpoint — 2026-12-25
+
+- Code/test SHA `1853a06d3b86055998a2d5d2b0fb75ba7071877e` passed Actions run `51711995572` (`Targeted Regression Tests`, push event, conclusion `success`). The full Node regression stack, registry runtime tests, benchmark/provenance guards, Playwright/Chromium setup, browser smoke and E2E all passed.
+- Added a staging-only legacy route inventory/schema and `validateLegacyRouteMap()`; the two live legacy routes are catalogued with unresolved process/product-form/actor/recipe identities explicitly null. No executor integration or physical conversion enabled. Kelapa remains excluded by D-001.
+- Registry remains 9 source records / 0 recipes. AT-039 remains 20%; AT-005 55%; AT-006 15%; AT-021 65%. D-009 remains active.
+- Watchdog: owner confirms a read-only GitHub Copilot watchdog exists. Its agent/config file was not found in the active feature branch, main, or the other visible project branch; no `AGENT.md`, `agent.md`, `.github/agents/`, or Copilot instruction file surfaced. `AGENT_HANDOFF.md` is a separate project handoff contract, not the watchdog definition. Exact watchdog location and activity remain to be verified; do not treat it as absent.
+- Current HEAD after governance sync will be a documentation-only descendant of `1853a06`; the exact CI run above verifies only `1853a06`.

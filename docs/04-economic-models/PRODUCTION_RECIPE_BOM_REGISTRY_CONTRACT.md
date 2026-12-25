@@ -112,3 +112,8 @@ Next runtime slice after approved recipe rows: idempotent material issue to WIP 
 - A claim reference must exist and be owned by one of the same evidence item's cited source records. A source-only citation is insufficient for recipe runtime eligibility.
 - A recipe can be marked runtime-eligible only when each cited claim is `owner_approved`, each source record is `corroborated` or `owner_confirmed`, recipe approval/status/gate are owner-approved/runtime-integrated, and evidence status is verified/owner-approved.
 - This claim gate is independent of quantity calibration. Even a fully owner-approved recipe remains non-executable while the registry quantity contract is `unconverted_simulation_market_units`.
+
+
+## 7. Legacy compatibility route inventory
+
+`data/production/legacy-route-map.json` is a separate, staging-only inventory of existing legacy routes; its schema is `data/production/legacy-route-map.schema.json`. It does not create recipes, approve quantities, or enable execution. Route IDs and commodity IDs are transcribed from live legacy configuration. Unverified process, product-form, actor, recipe ID and revision fields remain null. The registry API validates the map and the resolver remains read-only/fail-closed. Kelapa is explicitly excluded under D-001. Do not wire this map into `processCommodity()` until exact route identity, owner-approved recipe revision, claim lineage, compatible units and all operational gates are established.
