@@ -86,6 +86,48 @@
         "UEMS Revista de Agricultura Neotropical, 2023, abstract"
       ],
       "limitations": "Abstrak yang diperiksa tidak menyediakan effect size numerik, dosis lengkap, rincian biaya, atau hasil yang dapat langsung dipakai sebagai parameter game."
+    },
+    {
+      "claim_id": "SOCIAL-PINEAPPLE-001-C05",
+      "statement": "Pedoman resmi Direktorat Buah dan Florikultura Kementan menyatakan forcing digunakan untuk menyeragamkan pembungaan dan menjadwalkan panen; tanaman yang siap diinduksi dicirikan memiliki lebih dari 30 helai daun dan tajuk telah membuka; metode yang disebut adalah gas ethylene, kalsium karbida, atau ZPT berbahan aktif ethephon.",
+      "claim_status": "corroborated",
+      "evidence_class": "official_technical_guidance",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "KEMENTAN-PINEAPPLE-GUIDE-2020"
+      ],
+      "locators": [
+        "Pedoman Budidaya Nenas, 2020, printed pp. 25–26; PDF lines 438–454"
+      ],
+      "limitations": "Pedoman tidak menyebut asap sebagai metode forcing operasional pada bagian tersebut. Dosis/formulasi yang tertulis dalam pedoman tidak dipromosikan menjadi parameter game; konsentrasi produk, status registrasi, kondisi varietas, dan pembaruan rekomendasi harus diverifikasi."
+    },
+    {
+      "claim_id": "SOCIAL-PINEAPPLE-001-C06",
+      "statement": "Studi UNISBA Blitar 2018 pada nanas Queen umur 10 bulan melaporkan perlakuan larutan etilen 1.5 ml/L sebagai perlakuan terbaik untuk diameter bunga dan keseragaman pembungaan pada kondisi eksperimen tersebut.",
+      "claim_status": "corroborated",
+      "evidence_class": "peer_reviewed_academic",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "UNISBA-ETHYLENE-QUEEN-2018"
+      ],
+      "locators": [
+        "Jurnal Viabel Pertanian 12(2), 2018, pp. 11–19; methods and results tables"
+      ],
+      "limitations": "Hasil spesifik varietas Queen dan kondisi studi. Artikel menyebut 675 tanaman, 4 ulangan dan 3 tanaman sampel per perlakuan; unit eksperimen/representasi sampel perlu audit lebih lanjut. Definisi/formulasi larutan etilen tidak cukup untuk menjadikannya dosis universal atau parameter runtime."
+    },
+    {
+      "claim_id": "SOCIAL-PINEAPPLE-001-C07",
+      "statement": "Studi lapangan di Ngajum, Kabupaten Malang (Oktober 2019–Maret 2020) melaporkan ethephon 3 L/ha tidak memengaruhi komponen hasil dan kualitas nanas pada kondisi penelitian tersebut, meskipun perlakuan kalsium klorida berpengaruh pada bobot buah.",
+      "claim_status": "corroborated",
+      "evidence_class": "peer_reviewed_academic",
+      "operational_eligibility": "research_only",
+      "source_ids": [
+        "UNPAD-ETHEPHON-MALANG-2021"
+      ],
+      "locators": [
+        "Jurnal Kultivasi 20(1), 2021, pp. 35–36; abstract and methods"
+      ],
+      "limitations": "Studi ini menguji komponen/kualitas buah di lokasi panas-kering, bukan membuktikan kegagalan induksi bunga. Jangan campur endpoint flowering dengan yield/fruit quality; hasil negatif ini menunjukkan respons agronomi tidak boleh diasumsikan seragam."
     }
   ],
   "primary_sources": [
@@ -120,6 +162,38 @@
       "source_type": "peer_reviewed_field_experiment",
       "verification": "abstract_opened_and_claims_checked",
       "supporting_sections": "abstract; randomized block design, three treatments, five replications, flowering and yield findings"
+    },
+    {
+      "source_id": "KEMENTAN-PINEAPPLE-GUIDE-2020",
+      "publisher": "Direktorat Buah dan Florikultura, Direktorat Jenderal Hortikultura, Kementerian Pertanian RI",
+      "title": "Buku Pedoman Budidaya Nenas (Ananas comosus)",
+      "publication_date": "2020",
+      "url": "https://hortikultura.pertanian.go.id/wp-content/uploads/2024/10/Buku-Pedoman-Budidaya-Nenas_watermark.pdf",
+      "source_type": "official_technical_guideline",
+      "verification": "full_pdf_opened_and_claims_checked",
+      "supporting_sections": "printed pp. 25–26; forcing objective, readiness signs and methods"
+    },
+    {
+      "source_id": "UNISBA-ETHYLENE-QUEEN-2018",
+      "publisher": "Jurnal Viabel Pertanian, Universitas Islam Balitar Blitar; Palupi Puspitorini and Tri Kurniastuti",
+      "title": "Pengaruh Beberapa Dosis Etilen pada Pembungaan Tanaman Nanas (Ananas comosus L.) Varietas Queen",
+      "publication_date": "2018-11",
+      "doi": "10.35457/viabel.v12i2.495",
+      "url": "https://download.garuda.kemdikbud.go.id/article.php?article=1048339&title=PENGARUH+BEberapa+DOSIS+ETILEN+PADA+PEMBUNGAAN+TANAMAN+NANAS+Ananas+comosus+L+VARIETAS+QUEEN&val=15713",
+      "source_type": "peer_reviewed_academic_field_study",
+      "verification": "full_pdf_opened_and_methods_results_checked",
+      "supporting_sections": "pp. 11–19; abstract, methods, flower diameter and flowering percentage results"
+    },
+    {
+      "source_id": "UNPAD-ETHEPHON-MALANG-2021",
+      "publisher": "Jurnal Kultivasi, Universitas Padjadjaran; Hidayati Karamina, Ariani Trisna Murti and Tri Mujoko",
+      "title": "Peningkatan komponen dan kualitas hasil nanas melalui aplikasi kalsium dan etilen sintetik di daerah kering dan panas Kabupaten Malang",
+      "publication_date": "2021-04-16",
+      "doi": "10.24198/kultivasi.v20i1.29419",
+      "url": "https://journals.unpad.ac.id/kultivasi/article/viewFile/29674/15281",
+      "source_type": "peer_reviewed_academic_field_study",
+      "verification": "full_pdf_opened_and_claims_checked",
+      "supporting_sections": "Jurnal Kultivasi 20(1), pp. 35–36; study location, period, design and abstract"
     }
   ],
   "rejected_or_unverified_media_leads": [
@@ -148,5 +222,14 @@
       "Ethylene bersifat sangat mudah terbakar dan dapat bertindak sebagai simple asphyxiant pada konsentrasi tinggi; penggunaan operasional memerlukan SOP, peralatan, regulasi, dan tenaga terlatih. Jangan meniru perlakuan asap/pembakaran dari video sebagai instruksi praktik.",
       "Tidak ada angka empiris lokal Indonesia untuk varietas, dosis, biaya, yield, atau efek ekonomi yang dipromosikan. Butuh riset lanjutan."
     ]
-  }
+  },
+  "related_research_scope": [
+    {
+      "process_node": "post_flowering_fruit_quality",
+      "source_ids": [
+        "UNPAD-ETHEPHON-MALANG-2021"
+      ],
+      "note": "Disimpan sebagai temuan terkait tahap pasca-induksi/komponen kualitas buah, bukan sebagai bukti keberhasilan induksi pembungaan."
+    }
+  ]
 }
