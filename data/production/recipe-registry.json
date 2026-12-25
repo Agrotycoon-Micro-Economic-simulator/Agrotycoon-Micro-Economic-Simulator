@@ -859,12 +859,12 @@
       "sourceType": "academic_publication",
       "title": "Efektivitas Maggot (Hermetia illucens) sebagai Pakan Lele dengan Metode Budikdamber",
       "creatorPublisher": "Kurniawan & Agustin — Jurnal Agroekoteknologi dan Agribisnis, Polbangtan Bogor",
-      "sourceLocator": "https://doi.org/10.51852/bv40xe75",
+      "sourceLocator": "https://sinta.kemdiktisaintek.go.id/journals/profile/9439",
       "libraryFileId": null,
       "publishedAt": "2025-12-31",
       "accessedAt": "2026-12-25",
       "sourceContext": "academic_study",
-      "verificationStatus": "reviewed_unverified",
+      "verificationStatus": "corroborated",
       "commodityIds": [
         "lele",
         "kangkung"
@@ -890,10 +890,10 @@
         {
           "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C03",
           "claimType": "disclaimer",
-          "statement": "DOI berbeda antara SINTA/GARUDA dan salinan ResearchGate; metadata penerbit perlu dikonfirmasi.",
-          "locator": "SINTA journal profile, GARUDA record, ResearchGate copy.",
-          "status": "conflict",
-          "operationalEligibility": "blocked"
+          "statement": "Profil jurnal resmi SINTA mengonfirmasi artikel pada JAA Vol.9 No.2 (2025), pp.113–124, dengan DOI 10.51852/bv40xe75; satu salinan ResearchGate menampilkan DOI berbeda, sehingga metadata SINTA/penerbit menjadi rujukan kanonik dan discrepancy salinan sekunder dicatat.",
+          "locator": "SINTA official journal profile 9439, article listing lines 37–40; secondary ResearchGate copy noted for metadata discrepancy.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
         }
       ]
     },
