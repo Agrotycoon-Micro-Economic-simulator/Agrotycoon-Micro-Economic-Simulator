@@ -2715,30 +2715,38 @@
       "applicabilityScope": "subsector_macro"
     },
     {
-      "sourceRecordId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY",
-      "sourceType": "other",
-      "title": "Melihat Peluang Manisnya Berbisnis Madu — secondary government citation of BPS forestry production",
-      "creatorPublisher": "Kementerian UMKM Republik Indonesia, Biro DTI",
-      "sourceLocator": "Published 27 January 2026; article reports national honey production 2024 of 18.43 thousand litres and attributes it to BPS Statistik Produksi Kehutanan. Primary table not yet retrieved.",
+      "sourceRecordId": "BPS-FORESTRY-HONEY-OUTPUT-2024",
+      "sourceType": "official_statistics",
+      "title": "Statistik Produksi Kehutanan 2024 — Madu sebagai Hasil Hutan Bukan Kayu",
+      "creatorPublisher": "Badan Pusat Statistik",
+      "sourceLocator": "Catalogue 5601005, Publication 05200.25008, released 31 July 2025; Appendix 7 and Appendix 9, printed pages 48–51. Official publication page recorded in source metadata.",
       "libraryFileId": null,
-      "publishedAt": "2026-01-27",
+      "publishedAt": "2025-07-31",
       "accessedAt": "2026-12-25",
-      "sourceContext": "other",
-      "verificationStatus": "reviewed_unverified",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
       "claims": [
         {
-          "claimId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY-C01",
+          "claimId": "BPS-FORESTRY-HONEY-OUTPUT-2024-C01",
           "claimType": "other",
-          "statement": "Artikel pemerintah UMKM melaporkan produksi madu nasional 2024 sebesar 18,43 ribu liter dan mengatribusikan angka tersebut kepada publikasi BPS Statistik Produksi Kehutanan. Tabel primer BPS belum berhasil dicocokkan.",
-          "locator": "Kementerian UMKM, 'Melihat Peluang Manisnya Berbisnis Madu', 27 January 2026.",
+          "statement": "Statistik Produksi Kehutanan 2024 mencatat madu hasil hutan bukan kayu sebanyak 18.437,59 liter pada 2024. Ini adalah seri volume dalam liter dan tidak dikonversi ke massa.",
+          "locator": "BPS Statistik Produksi Kehutanan 2024, Appendix 7 and Appendix 9, printed pages 48–51; row Madu/Honey, unit litre.",
           "status": "observed",
           "operationalEligibility": "research_only"
         },
         {
-          "claimId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY-C02",
+          "claimId": "BPS-FORESTRY-HONEY-OUTPUT-2024-C02",
+          "claimType": "other",
+          "statement": "Tabel yang sama juga memuat baris Madu/Honey dengan satuan ton dan total 588,57 ton. Baris liter dan ton dipertahankan sebagai dua seri berbeda; tidak dijumlahkan atau dikonversi karena basis unit dan cakupan belum dijelaskan sebagai satu observasi homogen.",
+          "locator": "BPS Statistik Produksi Kehutanan 2024, Appendix 7 and Appendix 9, printed pages 48–51; row Madu/Honey, unit tonne.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-FORESTRY-HONEY-OUTPUT-2024-C03",
           "claimType": "disclaimer",
-          "statement": "Cakupan angka belum terverifikasi apakah madu hasil pemungutan hutan, usaha apiari, atau gabungan. Satuan liter tidak boleh dikonversi ke kg tanpa densitas dan basis produk yang sesuai; tidak boleh dianggap hasil per koloni atau produksi peternakan lebah.",
-          "locator": "Primary BPS forestry table and survey definition still pending retrieval.",
+          "statement": "Publikasi mengklasifikasikan madu sebagai hasil hutan bukan kayu. Data ini tidak membuktikan output usaha apiari terkelola, produktivitas per koloni, atau siklus panen. Tidak boleh digunakan sebagai biaya atau hasil per unit usaha peternakan lebah.",
+          "locator": "BPS Statistik Produksi Kehutanan 2024, Appendix 7–9; classification as non-timber forest product.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
         }
