@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: a7f3cf478d059a56684fe766ae4526a06e8af73a
-latest_ci_run_id: 51800747111
-latest_ci_result: in_progress_node_regression_passed_browser_e2e_pending
+latest_code_test_sha: 3eaf581b11b4f670c8dc1a6e622a8ba51fb67249
+latest_ci_run_id: 51800952803
+latest_ci_result: pending_exact_sha_verification
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-annual-production-output-translation.md
 ---
 
@@ -149,11 +149,21 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Registry 49 sources / 0 recipes. Exact-SHA run `51800747111` on candidate `a7f3cf478d059a56684fe766ae4526a06e8af73a`: Node regression and all standalone suites passed; browser smoke/E2E still pending at this update.
 - No per-tree yield, per-cycle output, daily supply, inventory, price, HPP, FCR or runtime parameter is derived.
 
+
+## 2M. Biofarmaka, kapas/tembakau, dan udang vaname
+
+- BPS Biofarmaka 2025 menambah output jahe 168.967.637 kg; kunyit 147.505.182 kg; lengkuas 70.885.940 kg; serai 49.205.197 kg.
+- Ditjenbun LAKIN 2025 menambah kapas 73 ton dan tembakau 331.951 ton; keduanya ditandai angka sementara. Luas panen dan produktivitas tabel turut disimpan pada source dataset.
+- KKP Draft Renstra 2025–2029 Table 1.2 mencantumkan udang vaname 831.000 ton pada 2024. Status draft/unvalidated; tetap terpisah dari total udang tervalidasi 958.463 ton yang mencakup semua spesies.
+- Annual production evidence kini mencakup 59/60 komoditas katalog dengan 61 records. `madu` satu-satunya baris tanpa annual production exact-match; laporan produksi madu hutan dalam liter tidak disamakan dengan produksi apiary dan tidak dikonversi ke kg tanpa density/definition.
+- Registry 52 sumber / 0 resep. Candidate SHA `3eaf581b11b4f670c8dc1a6e622a8ba51fb67249`; run `51800952803` queued. Batch 2 SHA `a7f3cf478d059a56684fe766ae4526a06e8af73a`, run `51800747111`, lulus seluruh suite termasuk browser smoke/E2E.
+- Tidak ada HPP, harga, daily supply, farm-level yield, resep, FCR, stok atau runtime parameter yang dipromosikan.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 49 source records; 0 recipes |
+| Research evidence registry | 52 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
