@@ -312,3 +312,14 @@ The supporting module `js/government_transaction_reconciliation.js` reconciles v
 Optional `transactionData` captures document number/counterparty, ISO-4217 currency code, subtotal, tax, total, item quantities/units/prices/line amounts and related/reversal references. The registry validator checks line arithmetic and basic shape. The reconciliation report checks document totals, PO/receipt/invoice quantity relationships, invoice/payment currency and overpayment. Partial receipt and partial payment are reported, not automatically treated as completion. Invoiced quantity exceeding received quantity is surfaced as a blocker/warning for review.
 
 Legacy government events still use an unverified demand-index unit and unverified treasury currency. Therefore even a structurally consistent document chain cannot be compared to the event's physical quantity or cash amount; `activationReady` remains false. No synthetic document was added to the canonical registry.
+
+
+## 13.12 Document-chain reconciliation controls — 2026-12-25
+
+The content reconciler is read-only. In addition to event/source/document identity and required document types, the document graph must preserve explicit relationships: goods receipt and invoice reference the purchase order; payment references the invoice; import customs declaration references the commercial invoice; customs assessment references the declaration. A relationship outside the event's document set is not accepted as a resolved link.
+
+Line arithmetic requires quantity × unit price = line amount within a narrow numeric tolerance. For monetary purchase orders/invoices, line amounts must sum to subtotal and subtotal + tax must equal total. Goods receipt, invoice and customs declaration quantities are compared by exact commodity ID and quantity unit. No implicit unit conversion is performed.
+
+Partial receipts are reported as partial; invoices exceeding received quantities block reconciliation for review. Partial payments are reported as partially paid; payment totals exceeding invoice totals or invoice/payment currency mismatches block. Customs assessment currency remains a separate amount basis from commercial invoice currency; no FX is inferred. When event quantity unit and event cash currency have explicit verified statuses, receipt quantity and payment total are compared with the event. Legacy demand-index/cash values remain unmatchable.
+
+Any reversal reference currently blocks aggregation. Credit notes, returns, payment reversals, refunds, advances, foreign-exchange conversion, freight/insurance and landed-cost allocation require explicit event and accounting treatment before inclusion. Even a fully reconciled document chain does not itself authorize a fiscal journal or runtime posting.

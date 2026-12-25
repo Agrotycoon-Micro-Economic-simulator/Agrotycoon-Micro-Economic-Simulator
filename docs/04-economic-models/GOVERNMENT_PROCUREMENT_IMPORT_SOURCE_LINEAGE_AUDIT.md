@@ -107,3 +107,17 @@ The earlier finding in Section 3 that the compact tuple did not retain source-do
 ## 10. Content-level document reconciliation foundation — 2026-12-25
 
 A read-only reconciler now checks event/source identity, verified document status, required document classes, line arithmetic, document subtotal/tax/total, ordered/received/invoiced quantities, invoice/payment currency and payment overrun. Partial receipts and partial payments remain visible. It never compares a legacy demand-index quantity or unverified treasury amount to real document values. The test fixture is isolated under tests and does not populate the production registry. This closes only the reconciliation-code foundation; the canonical registry still contains zero real documents and no fiscal posting is enabled.
+
+
+## 11. Document-content reconciliation and remaining evidence intake — 2026-12-25
+
+Code/test SHA `7257acb7d3dc763c6a891d1f9d710dd705196b6b` passed exact-SHA GitHub Actions run `51759624394`. The read-only reconciler and its mandatory CI suite are now present.
+
+- Procurement and import document sets must be event/source matched, verified and linked across the relevant PO, receipt, invoice, payment and customs documents.
+- Monetary line arithmetic and document totals are validated. Quantity matching is exact by commodity ID and unit; no implicit conversion.
+- Partial receipt and partial payment are represented. Over-invoicing relative to received quantity, overpayment, broken links and invoice/payment currency mismatch block.
+- Import customs-assessment amounts remain separate from invoice currency; no FX rate or landed-cost allocation is guessed.
+- Event parity is possible only after explicit physical-unit and cash-currency verification. Legacy demand-index quantities and unverified treasury values cannot be compared with source documents.
+- Reversal/credit-note/return/payment reversal are deliberately blocked pending a separate accounting model.
+
+**Still not complete:** registry contains zero actual documents and remains `staging_blocked`; no supplier, invoice, receipt, payment, PIB/customs artifact or real counterparty has been ingested. No fiscal journal, inventory valuation, runtime policy, owner grant or task percentage was promoted. The next step is real artifact intake and verifier workflow, followed by reversal/advance/FX/freight/insurance/landed-cost support and end-to-end fiscal reconciliation.
