@@ -2994,6 +2994,194 @@
         "sapi_perah"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "DITJENBUN-TEA-DOMESTIC-MARKET-PRICE-2020-2025",
+      "sourceType": "official_statistics",
+      "title": "Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025 — Harga Rata-rata Teh di Pasar Domestik",
+      "creatorPublisher": "Direktorat Jenderal Perkebunan, Kementerian Pertanian",
+      "sourceLocator": "Tabel 70, printed page 225; source SIPASBUN; unit Rp/kg; product form dried green tea.",
+      "libraryFileId": null,
+      "publishedAt": "2026-03",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "DITJENBUN-TEA-DOMESTIC-MARKET-PRICE-2020-2025-C01",
+          "claimType": "other",
+          "statement": "Harga rata-rata pasar domestik teh hijau kering: 2024 Rp18.096/kg dan 2025 Rp17.109/kg; seri 2020–2025 disajikan dalam laporan.",
+          "locator": "Ditjenbun LKj 2025, Table 70, printed page 225.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DITJENBUN-TEA-DOMESTIC-MARKET-PRICE-2020-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Harga ini adalah pasar domestik teh hijau kering, bukan harga pucuk daun teh di tingkat petani.",
+          "locator": "Ditjenbun LKj 2025, Table 70 and explanatory paragraph.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "teh"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "SIMPOI-SHEEP-LIVEWEIGHT-PRODUCER-PRICE-2026-12",
+      "sourceType": "official_statistics",
+      "title": "SIMPOni Ternak — Harga Produsen Domba Harian 19–23 Desember 2026",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+      "sourceLocator": "Harga Daerah, level Produsen, all provinces/all kabupaten selected; Domba row, 19–25 Dec 2026. Values exist 19–23 Dec, blank 24–25 Dec.",
+      "libraryFileId": null,
+      "publishedAt": "2026-12-23",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "SIMPOI-SHEEP-LIVEWEIGHT-PRODUCER-PRICE-2026-12-C01",
+          "claimType": "other",
+          "statement": "Harga produsen domba hidup pada tabel nasional SIMPOni tercatat Rp50.000/kgBH untuk 19–23 Desember 2026; data 24–25 Desember kosong.",
+          "locator": "SIMPOni Ternak Harga Daerah, daily producer report, 19–25 Dec 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIMPOI-SHEEP-LIVEWEIGHT-PRODUCER-PRICE-2026-12-C02",
+          "claimType": "disclaimer",
+          "statement": "Satuan kgBH adalah kilogram bobot hidup; tidak sama dengan harga karkas atau daging domba.",
+          "locator": "SIMPOni Ternak producer-price unit label and Domba row.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "domba"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "DITJENHORTI-OYSTER-MUSHROOM-FARM-PRICE-2023",
+      "sourceType": "official_statistics",
+      "title": "Meraup Rupiah dari Usaha Tani Jamur Tiram",
+      "creatorPublisher": "Direktorat Jenderal Hortikultura, Kementerian Pertanian",
+      "sourceLocator": "Published 27 October 2023; named farm case, Cianjur, Jawa Barat; fresh oyster mushroom sale prices.",
+      "libraryFileId": null,
+      "publishedAt": "2023-10-27",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "DITJENHORTI-OYSTER-MUSHROOM-FARM-PRICE-2023-C01",
+          "claimType": "other",
+          "statement": "Petani jamur tiram di Cianjur melaporkan harga jual sekitar Rp14.000/kg; laporan juga memberi contoh penjualan hasil satu siklus Rp11.500/kg.",
+          "locator": "Ditjen Hortikultura, Meraup Rupiah dari Usaha Tani Jamur Tiram, 27 October 2023.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DITJENHORTI-OYSTER-MUSHROOM-FARM-PRICE-2023-C02",
+          "claimType": "disclaimer",
+          "statement": "Ini kasus usaha tani tertentu di Cianjur, bukan harga nasional atau harga rata-rata semua petani.",
+          "locator": "Named farmer profile, Cianjur.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jamur_tiram"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "TRUBUS-OYSTER-MUSHROOM-FARM-PRICE-BANYUWANGI-2025",
+      "sourceType": "other",
+      "title": "Dari Baglog hingga Panen, Peluang Bisnis Jamur Tiram",
+      "creatorPublisher": "Majalah Trubus",
+      "sourceLocator": "Published 4 April 2025; named farm case in Banyuwangi, Jawa Timur; fresh oyster mushroom price range Rp13.000–14.000/kg.",
+      "libraryFileId": null,
+      "publishedAt": "2025-04-04",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "TRUBUS-OYSTER-MUSHROOM-FARM-PRICE-BANYUWANGI-2025-C01",
+          "claimType": "other",
+          "statement": "Petani jamur tiram di Banyuwangi menjual jamur segar pada kisaran Rp13.000–14.000/kg.",
+          "locator": "Trubus, Dari Baglog hingga Panen, Peluang Bisnis Jamur Tiram, 4 April 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jamur_tiram"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "TRUBUS-OYSTER-MUSHROOM-FARM-PRICE-PATI-2025",
+      "sourceType": "other",
+      "title": "Jamur Tiram: Inovasi dan Pasar Besar",
+      "creatorPublisher": "Majalah Trubus",
+      "sourceLocator": "Published 9 January 2025; named farm case in Pati, Jawa Tengah; fresh oyster mushroom producer price Rp12.000/kg.",
+      "libraryFileId": null,
+      "publishedAt": "2025-01-09",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "TRUBUS-OYSTER-MUSHROOM-FARM-PRICE-PATI-2025-C01",
+          "claimType": "other",
+          "statement": "Petani jamur tiram di Pati melaporkan harga jual jamur segar Rp12.000/kg di tingkat petani.",
+          "locator": "Trubus, Jamur Tiram: Inovasi dan Pasar Besar, 9 January 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jamur_tiram"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BAZNAS-STRAWBERRY-FARMER-PRICE-2025",
+      "sourceType": "other",
+      "title": "Petani Binaan BAZNAS Panen Stroberi Tingkatkan Pendapatan Keluarga",
+      "creatorPublisher": "Badan Amil Zakat Nasional (BAZNAS) Republik Indonesia",
+      "sourceLocator": "Published 12 December 2025; named farmer Ikin, Kabupaten Bandung; harvest 80 kg at approximately Rp60.000/kg.",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-12",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BAZNAS-STRAWBERRY-FARMER-PRICE-2025-C01",
+          "claimType": "other",
+          "statement": "Petani binaan BAZNAS di Kabupaten Bandung memanen 80 kg stroberi dengan harga pemasaran sekitar Rp60.000/kg.",
+          "locator": "BAZNAS, Petani Binaan BAZNAS Panen Stroberi Tingkatkan Pendapatan Keluarga, 12 December 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BAZNAS-STRAWBERRY-FARMER-PRICE-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Harga adalah kasus petani binaan tertentu, bukan rata-rata produsen nasional.",
+          "locator": "Named farmer case, Kabupaten Bandung.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "stroberi"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
