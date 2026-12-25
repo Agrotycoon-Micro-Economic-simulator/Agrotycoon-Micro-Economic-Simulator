@@ -1,3 +1,15 @@
+---
+doc: STATUS
+branch: feat/production-tier-taxonomy
+baseline_head: b3c4f4bbf300ea97c3f50998dc3a788d253f8720
+updated_at: 2026-12-25
+last_ci_verified_commit: 1da1fc365bd43db3e582e90a59211693ccbb4476
+last_ci_run_id: 51719590198
+last_ci_result: success_on_exact_sha_1da1fc3; registry_v1_3_0_28_sources_0_recipes_and_read_only_commodity_evidence_query_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
+---
+
+
 ## 2026-12-25 — academic research and runtime evidence integration
 
 - Expanded the production evidence registry from 9 to **28 source records / 0 recipes**: three social-media cases, ten Indonesian journal studies, five international journal/meta-analysis studies and one BPS 2025 livestock/fisheries producer-price source frame.
@@ -8,17 +20,6 @@
 - All new claims remain `research_only` or `blocked`. Registry remains `staging_blocked`, `recipes: []`, quantity contract `unconverted_simulation_market_units`. No game prices, FCR defaults, yield parameters, BOM/HPP, CAPEX/OPEX, physical conversion, inventory, cash or journal posting was promoted.
 - Exact-SHA CI: run `51719590198` succeeded on `1da1fc365bd43db3e582e90a59211693ccbb4476`; run `51719485928` succeeded on `0c519a234d91600cf871df1fd9f733cae38b9034`; run `51719535697` succeeded on contract SHA `302899b4da07db7b2a7431a07c1a53b043b202fc`. Later documentation-only descendants are not covered by those exact-SHA runs.
 - AT-021 remains 65%; AT-001 65%, AT-005 55%, AT-006 15%, AT-008 50%, AT-039 20% unchanged. D-001/D-009 unchanged; Tier 4 taxonomy conflict remains open.
-
----
-doc: STATUS
-branch: feat/production-tier-taxonomy
-baseline_head: b1be9dcf51f066e02e012b0dea7e51c32ee858bc
-updated_at: 2026-12-25
-last_ci_verified_commit: 1da1fc365bd43db3e582e90a59211693ccbb4476
-last_ci_run_id: 51719590198
-last_ci_result: success_on_exact_sha_1da1fc3; registry_v1_3_0_28_sources_0_recipes_and_read_only_commodity_evidence_query_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
----
 
 # STATUS — current work snapshot
 
