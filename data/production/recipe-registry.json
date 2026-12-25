@@ -2607,6 +2607,112 @@
         "vanili"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-BIOFARMAKA-PRODUCTION-2025",
+      "sourceType": "official_statistics",
+      "title": "Produksi Tanaman Biofarmaka Menurut Jenis Tanaman 2025",
+      "creatorPublisher": "Badan Pusat Statistik / Kementerian Pertanian Direktorat Jenderal Hortikultura",
+      "sourceLocator": "BPS national statistical table, updated 25 May 2026; production unit kilogram.",
+      "libraryFileId": null,
+      "publishedAt": "2026-05-25",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-BIOFARMAKA-PRODUCTION-2025-C01",
+          "claimType": "other",
+          "statement": "Produksi nasional 2025: jahe 168.967.637 kg dan kunyit 147.505.182 kg.",
+          "locator": "BPS statistical table: Produksi Tanaman Biofarmaka Menurut Jenis Tanaman, 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-BIOFARMAKA-PRODUCTION-2025-C02",
+          "claimType": "other",
+          "statement": "Produksi nasional 2025: lengkuas 70.885.940 kg dan serai 49.205.197 kg.",
+          "locator": "BPS statistical table: Produksi Tanaman Biofarmaka Menurut Jenis Tanaman, 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "jahe",
+        "kunyit",
+        "lengkuas",
+        "serai"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "DITJENBUN-SEASONAL-CROP-OUTPUT-2025-PROVISIONAL",
+      "sourceType": "official_statistics",
+      "title": "Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025 — Kapas dan Tembakau",
+      "creatorPublisher": "Kementerian Pertanian, Direktorat Jenderal Perkebunan",
+      "sourceLocator": "Tabel 83 (Kapas) dan Tabel 84 (Tembakau), printed page 241; 2025 values marked provisional (*).",
+      "libraryFileId": null,
+      "publishedAt": "2026-03",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "DITJENBUN-SEASONAL-CROP-OUTPUT-2025-C01",
+          "claimType": "other",
+          "statement": "Produksi kapas 2025 sementara 73 ton, luas panen 273 ha, produktivitas 267 kg/ha.",
+          "locator": "Laporan Kinerja Ditjenbun 2025, Table 83, printed page 241.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DITJENBUN-SEASONAL-CROP-OUTPUT-2025-C02",
+          "claimType": "other",
+          "statement": "Produksi tembakau 2025 sementara 331.951 ton, luas panen 247.023 ha, produktivitas 1.344 kg/ha.",
+          "locator": "Laporan Kinerja Ditjenbun 2025, Table 84, printed page 241.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "kapas",
+        "tembakau"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "KKP-VANNAMEI-DRAFT-RENSTRA-OUTPUT-2024",
+      "sourceType": "official_statistics",
+      "title": "DRAFT Renstra Direktorat Jenderal Perikanan Budidaya 2025–2029 — Vannamei output series",
+      "creatorPublisher": "Kementerian Kelautan dan Perikanan, Direktorat Jenderal Perikanan Budidaya",
+      "sourceLocator": "Draft Table 1.2, Capaian Volume Produksi Perikanan Budidaya 2019–2024; unvalidated planning series.",
+      "libraryFileId": null,
+      "publishedAt": null,
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "KKP-VANNAMEI-DRAFT-RENSTRA-OUTPUT-2024-C01",
+          "claimType": "other",
+          "statement": "Draft Renstra mencantumkan produksi udang vaname 2024 sebesar 831.000 ton. Angka merupakan seri perencanaan draft dan belum divalidasi sebagai realisasi final.",
+          "locator": "Draft Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1.2.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KKP-VANNAMEI-DRAFT-RENSTRA-OUTPUT-2024-C02",
+          "claimType": "disclaimer",
+          "statement": "Angka vaname 831.000 ton tetap dipisahkan dari agregat udang tervalidasi KKP 958.463 ton karena sumber berbeda status validasi dan ruang lingkup spesies; jangan dianggap konflik aritmetika atau digabungkan.",
+          "locator": "Draft Renstra Table 1.2 compared with validated KKP output table October 2025.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "udang_vaname"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
