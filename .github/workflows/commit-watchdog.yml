@@ -1,0 +1,104 @@
+name: Commit Watchdog
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    name: Syntax and regression review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect changed files
+        id: changed
+        shell: bash
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff --name-only HEAD^ HEAD > /tmp/changed-files.txt
+          else
+            git diff-tree --no-commit-id --name-only -r HEAD > /tmp/changed-files.txt
+          fi
+          cat /tmp/changed-files.txt
+
+      - name: Check JavaScript syntax
+        id: syntax
+        shell: bash
+        run: |
+          set -e
+          status=0
+          while IFS= read -r file; do
+            if [[ "$file" == *.js && -f "$file" ]]; then
+              node --check "$file" || status=1
+            fi
+          done < /tmp/changed-files.txt
+          exit "$status"
+
+      - name: Run applicable Node tests
+        id: tests
+        shell: bash
+        run: |
+          set -e
+          status=0
+          if [ -d tests ]; then
+            while IFS= read -r file; do
+              case "$file" in
+                *browser_smoke.test.js|*gameplay_e2e.test.js|*finance_payroll_e2e.test.js|*legacy_save_migration_e2e.test.js|*corrupt_save_recovery_e2e.test.js)
+                  continue
+                  ;;
+              esac
+              if grep -q "node:test" "$file"; then
+                node --test "$file" || status=1
+              else
+                node "$file" || status=1
+              fi
+            done < <(find tests -maxdepth 1 -type f -name '*.test.js' | sort)
+          fi
+          exit "$status"
+
+      - name: Post commit review summary
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const syntax = '${{ steps.syntax.outcome }}';
+            const tests = '${{ steps.tests.outcome }}';
+            let verdict = 'REVIEW';
+            if (syntax === 'success' && tests === 'success') verdict = 'PASS';
+            if (syntax === 'failure' || tests === 'failure') verdict = 'NEEDS ATTENTION';
+
+            const body = [
+              `## Commit Watchdog: ${verdict}`,
+              '',
+              `- JavaScript syntax: **${syntax}**`,
+              `- Applicable Node tests: **${tests}**`,
+              `- Commit: ${context.sha}`,
+              '',
+              verdict === 'PASS'
+                ? 'Tidak ditemukan kegagalan otomatis pada syntax atau test yang dijalankan. Review ini tidak menggantikan code review manusia atau test browser.'
+                : 'Ada kegagalan verifikasi otomatis. Agent/tim harus membaca log workflow dan memperbaiki sebelum merge; tidak ada auto-fix atau perubahan source.',
+              '',
+              `[Lihat run lengkap](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`
+            ].join('\n');
+
+            await github.rest.repos.createCommitComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              commit_sha: context.sha,
+              body
+            });
