@@ -2524,6 +2524,89 @@
         "gurami"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-PERMANENT-FRUIT-PRODUCTION-2025",
+      "sourceType": "official_statistics",
+      "title": "Produksi Tanaman Buah-Buahan dan Sayuran Tahunan Menurut Jenis Tanaman 2025",
+      "creatorPublisher": "Badan Pusat Statistik / Kementerian Pertanian Direktorat Jenderal Hortikultura",
+      "sourceLocator": "BPS national statistical table, updated 25 May 2026; source unit quintal (kw/qui).",
+      "libraryFileId": null,
+      "publishedAt": "2026-05-25",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-PERMANENT-FRUIT-PRODUCTION-2025-C01",
+          "claimType": "other",
+          "statement": "Produksi nasional 2025: alpukat 10.696.760,28 kuintal dan durian 17.265.042,41 kuintal; satuan kuintal dipertahankan dan dapat dikonversi ke kg dengan faktor 100.",
+          "locator": "BPS statistical table: Produksi Tanaman Buah-Buahan dan Sayuran Tahunan Menurut Jenis Tanaman, 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-PERMANENT-FRUIT-PRODUCTION-2025-C02",
+          "claimType": "other",
+          "statement": "Produksi nasional 2025: mangga 30.087.287,84 kuintal; nanas 32.146.905,18 kuintal; pepaya 12.813.072,37 kuintal; pisang 98.174.214,89 kuintal.",
+          "locator": "BPS statistical table: Produksi Tanaman Buah-Buahan dan Sayuran Tahunan Menurut Jenis Tanaman, 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-PERMANENT-FRUIT-PRODUCTION-2025-C03",
+          "claimType": "scope_limitation",
+          "statement": "Jeruk besar/pomelo 1.066.999,56 kuintal dan jeruk siam/keprok 23.598.265,96 kuintal adalah dua baris produk berbeda; keduanya disimpan terpisah dan tidak dijumlahkan sebagai satu grade/jenis jeruk generik.",
+          "locator": "BPS statistical table, rows Jeruk Besar/Pomelo and Jeruk Siam/Keprok/Tangerine, 2025.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "alpukat",
+        "durian",
+        "jeruk",
+        "mangga",
+        "nanas",
+        "pepaya",
+        "pisang"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "DITJENBUN-PERFORMANCE-PRODUCTION-2025-PROVISIONAL",
+      "sourceType": "official_statistics",
+      "title": "Laporan Kinerja Direktorat Jenderal Perkebunan Tahun 2025",
+      "creatorPublisher": "Kementerian Pertanian, Direktorat Jenderal Perkebunan",
+      "sourceLocator": "Tabel 9, printed page 61; values marked provisional (*).",
+      "libraryFileId": null,
+      "publishedAt": "2026-03",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "DITJENBUN-PERFORMANCE-PRODUCTION-2025-C01",
+          "claimType": "other",
+          "statement": "Realisasi produksi nasional tahun 2025 yang ditandai sementara: lada 52.943 ton dan vanili 1.286 ton. Laporan tidak menjelaskan grade lada kering/basah maupun bentuk vanili cured/green.",
+          "locator": "Laporan Kinerja Ditjen Perkebunan 2025, Table 9, printed page 61.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DITJENBUN-PERFORMANCE-PRODUCTION-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Angka produksi lada dan vanili bertanda sementara; jangan diperlakukan sebagai angka final BPS atau sebagai produktivitas per pohon/siklus.",
+          "locator": "Laporan Kinerja Ditjen Perkebunan 2025, Table 9, printed page 61, marker *.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "lada",
+        "vanili"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
