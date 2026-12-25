@@ -16,7 +16,7 @@
     if (!registry || typeof registry !== "object" || Array.isArray(registry)) {
       return { ok:false, errors:["registry must be an object"], warnings, sourceCount:0, recipeCount:0, runtimeEligibleRecipeIds:[], executionBlocked:true };
     }
-    if (registry.schemaVersion !== "1.2.0" && registry.schemaVersion !== "1.3.0") errors.push("unsupported schemaVersion");
+    if (!["1.2.0","1.3.0","1.4.0"].includes(registry.schemaVersion)) errors.push("unsupported schemaVersion");
     if (!nonEmpty(registry.registryId)) errors.push("registryId is required");
     if (registry.quantityContract !== "unconverted_simulation_market_units") errors.push("unsupported registry quantityContract");
     if (!Array.isArray(registry.sourceRecords)) errors.push("sourceRecords must be an array");
