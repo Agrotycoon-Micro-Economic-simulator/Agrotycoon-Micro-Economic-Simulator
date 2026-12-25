@@ -27,3 +27,9 @@ No price, HPP, recipe, farm-level yield, FCR, daily supply, stock, cash, or runt
 - Evidence coverage now 60/60 catalogue IDs, 62 annual production records; registry 53 sources / 0 recipes.
 - Honey extension code/test SHA `913bc6b5f6c3cef7c87d564f2a87de7753183689`; exact-SHA run `51801213078` was in progress at addendum creation.
 - Batch 3 prior SHA `f13edaeb145b813f8693965ccc93b22f93195334`, run `51800959921`, passed all 20 configured CI steps.
+## Primary-source correction — BPS forestry honey
+
+- Replaced the secondary UMKM portal reference with BPS *Statistik Produksi Kehutanan 2024*, catalogue 5601005 / publication 05200.25008, released 31 July 2025. Appendix 7 and Appendix 9 report separate national honey rows: 18,437.59 litres and 588.57 tonnes.
+- These rows remain separate: no summation and no litre↔tonne conversion. BPS classifies them as non-timber forest product output, not managed apiary production per hive/colony.
+- Crosswalk annual output coverage: 60/60 catalog IDs, 63 records. Registry: 53 source records / 0 recipes.
+- Updated candidate code/test SHA `69d9c605f895ad90da0d31b37543e29a658b2931`; exact-SHA run `51801393902` in progress at addendum time. Previous SHA `913bc6b5f6c3cef7c87d564f2a87de7753183689`, run `51801213078`, passed all configured steps.
