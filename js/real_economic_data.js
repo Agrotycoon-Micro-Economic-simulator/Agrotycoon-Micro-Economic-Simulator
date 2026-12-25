@@ -984,6 +984,31 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"annual_provincial_reference_only_no_daily_stock_or_harvest_curve",
   note:"All 38 BPS province rows are loaded. Provincial rounded rows do not sum exactly to published national totals: differences are preserved by commodity (thousand tonnes) and must not be silently redistributed. The table aggregates estate-crop production; product form/quality can differ (e.g. oil palm bunches versus crude palm oil). Do not inject into physical NPC inventory or daily supply until product-form and harvest-calendar conversions are validated."
  },
+ honeyForestOutput2024Secondary:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  unit:"litre/year",
+  status:"secondary_government_citation_primary_bps_table_not_yet_retrieved",
+  source:{
+   publisher:"Kementerian UMKM Republik Indonesia, Biro DTI",
+   title:"Melihat Peluang Manisnya Berbisnis Madu",
+   url:"https://umkm.go.id/news/l6hrjoikt4b8nd8xa268hcku",
+   publicationDate:"2026-01-27",
+   citedPrimarySource:"Badan Pusat Statistik, Statistik Produksi Kehutanan",
+   qualityStatus:"secondary_government_citation_scope_unresolved"
+  },
+  records:{
+   madu:{
+    sourceCommodity:"Madu nasional; underlying BPS forest-production table scope not yet retrieved",
+    productionLitre:18430,
+    unit:"litre/year",
+    conversionToKg:null,
+    status:"research_candidate_scope_unresolved"
+   }
+  },
+  runtimeUse:"secondary_research_reference_only_no_litre_to_kg_conversion",
+  note:"Government portal article reports 18.43 thousand litres of national honey production in 2024 and attributes the figure to BPS forestry production. The primary BPS table and scope (forest-collected honey versus managed apiary output) have not yet been independently retrieved. Preserve litres; do not convert to kg or treat as farm-level apiary yield."
+ },
  biofarmakaProduction2025:{
   geography:"Indonesia",
   referenceYear:2025,
