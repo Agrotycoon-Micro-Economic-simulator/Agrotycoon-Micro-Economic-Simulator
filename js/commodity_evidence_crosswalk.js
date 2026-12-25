@@ -277,6 +277,26 @@
       if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
         d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
     }
+    const fruit=data.annualFruitProduction2025;
+    const fruitRecord=fruit&&fruit.records&&fruit.records[commodityId];
+    if(fruitRecord){
+      const fruitParts=Array.isArray(fruitRecord.components)?fruitRecord.components:[fruitRecord];
+      for(const part of fruitParts)if(Number.isFinite(part.productionKg))add({
+        sourceKey:"annualFruitProduction2025",publisher:fruit.source.publisher,title:fruit.source.title,sourceUrl:fruit.source.url,
+        referenceYear:fruit.referenceYear,sourceValue:part.productionQuintal,sourceUnit:"quintal/year",
+        value:part.productionKg,unit:"kg/year",translatedUnit:"kg/year",
+        translationFormula:"production_quintal * 100 kg/quintal",productForm:part.sourceCommodity,
+        qualityStatus:fruit.source.qualityStatus
+      });
+    }
+    const spice=data.plantationSpicesProduction2025Provisional;
+    const spiceRecord=spice&&spice.records&&spice.records[commodityId];
+    if(spiceRecord&&Number.isFinite(spiceRecord.productionTon))add({
+      sourceKey:"plantationSpicesProduction2025Provisional",publisher:spice.source.publisher,title:spice.source.title,
+      sourceUrl:spice.source.url,sourceLocator:spice.source.sourceLocator,referenceYear:spice.referenceYear,
+      sourceValue:spiceRecord.productionTon,sourceUnit:"tonne/year",value:spiceRecord.productionTon,
+      unit:"tonne/year",productForm:spiceRecord.productForm,qualityStatus:spice.source.qualityStatus
+    });
     const secondary=data.secondaryCropProduction2024;
     if(secondary&&secondary.catalogMapping&&secondary.catalogMapping[commodityId]){
       const seriesKey=secondary.catalogMapping[commodityId];
