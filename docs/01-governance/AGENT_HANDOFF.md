@@ -820,3 +820,13 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - SIJAGUNG September 2026 bridged to market reference stage processorPurchase as five historical observations (national + four source region groups), KA 14%; no endogenous price or stock overwrite. SPORA feed dashboard prices without explicit unit are not interpreted as Rp/kg.
 - No TODO percentage changed. No HPP, game price, recipe, FCR, or runtime cost parameter promoted.
 - Latest commit report: docs/01-governance/commit-reports/2026-12-25-utp-cost-area-translation-and-market-stage-bridge.md.
+
+## 2026-12-25 — Livestock cost-share index translation (latest verified code checkpoint)
+
+- Branch: `feat/production-tier-taxonomy`.
+- `AgroUnitEconomics.previewPublishedCostShareIndex(profile)` exposes non-monetary 100-point cost composition previews; currency and nominal cost are null. Source nulls and share discrepancies remain visible; no normalization.
+- Crosswalk maps previews to six catalogue rows (beef, dairy, goat, sheep, broiler, duck/laying-duck variant) and keeps additional enterprise census/dairy enterprise profiles separate.
+- Final code/test SHA `945d65d54e1e44def889ec3f832c4fdeb56271e8`; exact-SHA GitHub Actions run `51795999344` success, all 20 configured steps including standalone Node suites, browser smoke and E2E.
+- Earlier run `51795877599` failed only on strict floating-point assertion; fixed using 1e-9 tolerance without changing source observations. Do not report the failed run as success.
+- Latest status: `docs/01-governance/STATUS.md`; TODO percentages unchanged; registry 46 source records / 0 recipes. No runtime prices, nominal HPP, recipes, yields, FCR, stock/cash or fiscal posting activated.
+- Commit report: `docs/01-governance/commit-reports/2026-12-25-livestock-cost-share-index-translation.md`.
