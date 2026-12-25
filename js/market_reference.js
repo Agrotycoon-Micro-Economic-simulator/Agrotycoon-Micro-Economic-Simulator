@@ -247,6 +247,47 @@
       });
     }
 
+    const cottonPrice=data.cottonProducerPriceCase2024;
+    if(cottonPrice&&Array.isArray(cottonPrice.observations)){
+      cottonPrice.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:cottonPrice.unit,period:String(cottonPrice.referenceYear),
+          geography:cottonPrice.geography,geographyLevel:"local_farmer_case",
+          source:cottonPrice.source.publisher+" — "+cottonPrice.source.title,
+          sourceUrl:cottonPrice.source.url,type:"official_historical_observation",
+          frequency:"farmer_case",qualityStatus:"local_farmer_and_district_agriculture_official_case",
+          productForm:row.productForm,note:"Local cotton farmer price case, not national producer price."},
+          "producer","kapas");
+      });
+    }
+    const lemongrassPrices=data.culinaryLemongrassRetailPriceEvent2025;
+    if(lemongrassPrices&&Array.isArray(lemongrassPrices.observations)){
+      lemongrassPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:lemongrassPrices.unit,period:lemongrassPrices.referenceDate,
+          geography:lemongrassPrices.geography,geographyLevel:"local_retail_market",
+          source:lemongrassPrices.source.publisher+" — "+lemongrassPrices.source.title,
+          sourceUrl:lemongrassPrices.source.url,type:"official_historical_observation",
+          frequency:"event_observation",qualityStatus:"local_retail_event_price_report",
+          productForm:row.productForm,quoteType:row.quoteType,
+          note:"Local retail price of culinary lemongrass during flood-related supply disruption; not producer or national baseline."},
+          "retail","serai");
+      });
+    }
+    const honeyPrices=data.honeyProducerPriceCase2025;
+    if(honeyPrices&&Array.isArray(honeyPrices.observations)){
+      honeyPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:row.unit,period:honeyPrices.referenceDate,
+          geography:honeyPrices.geography,geographyLevel:"local_producer_case",
+          source:honeyPrices.source.publisher+" — "+honeyPrices.source.title,
+          sourceUrl:honeyPrices.source.url,type:"official_historical_observation",
+          frequency:"producer_case",qualityStatus:"verified_media_named_producer_case",
+          productForm:row.productForm,note:"Named Aceh Besar beekeeping producer case; product forms and units remain separate, not national average."},
+          "producer","madu");
+      });
+    }
+
     const regional=data.regionalConsumerPrices2025;
     if(regional&&regional.records&&Array.isArray(regional.columns)){
       Object.entries(regional.records).forEach(([province,values])=>{
