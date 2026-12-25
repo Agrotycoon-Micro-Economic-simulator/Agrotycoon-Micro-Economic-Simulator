@@ -858,8 +858,8 @@ test("crosswalk delegates multi-source game calibration to the existing translat
 test("annual production evidence is translated across crop, plantation, livestock and aquaculture catalog rows without daily-supply or farm-yield inference",()=>{
  const {api,realData}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
- assert.ok(snapshot.annualProductionEvidenceCommodityCount>=30);
- assert.ok(snapshot.annualProductionEvidenceRecordCount>=35);
+ assert.equal(snapshot.annualProductionEvidenceCommodityCount,52);
+ assert.equal(snapshot.annualProductionEvidenceRecordCount,54);
  const get=id=>snapshot.rows.find(row=>row.commodityId===id).annualProductionEvidence;
  const maize=get("jagung").find(x=>x.sourceKey==="maizeProduction2025");
  assert.equal(maize.referenceYear,2025);
