@@ -727,6 +727,7 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"mapped_existing_id_product_quality_gate"
    },
    jagung:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C02",
     table:"2.2",printedPage:16,productForm:"jagung pipilan kering; kadar air/grade perlu dicocokkan",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:20943600,productionCostRp:11486060,reportedIncomeRp:9457540,
     producerPriceRpPerKg:4970,costRpPerKg:3130,productivity:{value:42.94,unit:"kuintal/ha",equivalentKgPerHa:4294},
@@ -736,6 +737,7 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"mapped_existing_id_moisture_quality_gate"
    },
    bawang_merah:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C03",
     table:"2.3",printedPage:17,productForm:"umbi kering panen dengan daun",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:141997490,productionCostRp:75286090,reportedIncomeRp:66711410,
     producerPriceRpPerKg:20630,costRpPerKg:11620,productivity:{value:0.73,unit:"kg/m2",equivalentKgPerHa:7300},
@@ -775,6 +777,7 @@ window.REAL_ECONOMIC_DATA={
     runtimeMappingStatus:"unmapped_product_form_not_generic_cabai_merah"
    },
    cabai_rawit:{
+    sourceClaimId:"BPS-SEP-2024-UTP-CROP-COST-C07",
     table:"2.7",printedPage:21,productForm:"cabai rawit segar",denominator:"per hectare; UTP panen sendiri",
     productionValueRp:103548290,productionCostRp:34607540,reportedIncomeRp:68940750,
     producerPriceRpPerKg:28350,costRpPerKg:15730,productivity:{value:0.37,unit:"kg/m2",equivalentKgPerHa:3700},
