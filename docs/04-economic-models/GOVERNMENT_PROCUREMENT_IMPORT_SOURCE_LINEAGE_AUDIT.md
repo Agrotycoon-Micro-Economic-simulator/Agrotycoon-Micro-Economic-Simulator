@@ -87,3 +87,12 @@ Next: obtain actual owner-approved source records; design the source-document re
 3. DJBC, FAQ Nilai Pabean: https://beacukai.go.id/faq-impor-nilai-pabean-untuk-penghitungan-bea-masuk
 
 These official sources establish document/control expectations; they do not supply actual Agrotycoon transaction records.
+
+
+## 8. Compact government trace evidence-reference compatibility — 2026-12-25
+
+The existing positional transaction trace now preserves optional `sourceRecordId`, `claimId`, `transactionDocumentIds`, `approvalStatus` and `decisionId` in appended tuple positions. Existing 13-field tuples remain readable: missing fields expand to `null` / empty document IDs / `legacy_experimental`, without fabricating provenance. New writes validate that supplied identifiers are non-empty and document IDs are unique.
+
+The read-only fiscal adapter now reports the count of procurement/import events with no document references and the number of references present. A reference is not treated as verified evidence: the adapter still cannot validate document authenticity or reconcile amounts, currencies, receipt quantities or settlement. Current national runtime continues to emit no supplier source IDs or transaction-document IDs; those fields remain absent until real evidence is received.
+
+Regression coverage checks legacy tuple compatibility, optional metadata round-trip, missing-document counts, and unchanged read-only behavior. No treasury, price, reserve, quantity, or procurement/import formula changed.

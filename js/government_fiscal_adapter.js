@@ -12,7 +12,7 @@
     const available=Array.isArray(government.transactionEvents);
     const events=available?government.transactionEvents:[];
     const ids=new Set(),countsByType={},quantityIndexByType={},cashAmountByType={};
-    let stockMovementMismatchCount=0,nominalValueMismatchCount=0;
+    let stockMovementMismatchCount=0,nominalValueMismatchCount=0,missingTransactionDocumentCount=0,transactionDocumentReferenceCount=0;
     let invalidCount=0,duplicateEventIds=0,missingSourceRecordCount=0,unpostedFiscalEventCount=0;
     events.forEach(event=>{
       if(!event||typeof event!=="object"||typeof event.eventId!=="string"||!event.eventId.trim()||
@@ -54,16 +54,22 @@
       quantityIndexByType[event.eventType]=(quantityIndexByType[event.eventType]||0)+event.quantity;
       cashAmountByType[event.eventType]=(cashAmountByType[event.eventType]||0)+event.cashAmount;
       if(event.sourceRecordId==null)missingSourceRecordCount++;
+      if(["procurement","import"].includes(event.eventType)){
+        const documentIds=Array.isArray(event.transactionDocumentIds)?event.transactionDocumentIds:[];
+        if(!documentIds.length)missingTransactionDocumentCount++;
+        else transactionDocumentReferenceCount+=documentIds.length;
+      }
       if(event.fiscalPostingStatus==="not_posted_read_only_audit_event")unpostedFiscalEventCount++;
     });
     return {
       available,eventCount:events.length,countsByType,quantityIndexByType,cashAmountByType,
       uniqueEventIdCount:ids.size,duplicateEventIds,invalidCount,stockMovementMismatchCount,nominalValueMismatchCount,missingSourceRecordCount,
-      unpostedFiscalEventCount,
+      unpostedFiscalEventCount,missingTransactionDocumentCount,transactionDocumentReferenceCount,
+      transactionDocumentCoverageStatus:missingTransactionDocumentCount?"missing_for_procurement_or_import":"references_present_not_verified",
       quantityUnit:"legacy_monthly_demand_index",
       quantityUnitStatus:"unverified_game_index_unit",
       currency:null,currencyStatus:"legacy_treasury_currency_unverified",
-      sourceLineageStatus:missingSourceRecordCount?"missing_supplier_invoice_import_declaration_or_source_record":"not_verified",
+      sourceLineageStatus:missingSourceRecordCount||missingTransactionDocumentCount?"missing_supplier_invoice_import_declaration_or_source_record":"references_present_not_verified",
       integrityStatus:invalidCount||duplicateEventIds?"invalid":"structurally_valid_legacy_trace"
     };
   }

@@ -1291,3 +1291,29 @@ test('government transaction snapshot is defensive and daily replay does not dup
   assert.equal(new Set(api.governmentTransactionSnapshot().map(row => row.eventId)).size, count);
 });
 
+
+test('government transaction compact trace preserves optional evidence references and reads legacy tuples safely',()=>{
+  vm.runInContext("S = { name: 'government-transaction-evidence-reference-test' }",context);
+  const api=context.AgroNationalEconomy;
+  const state=api.ensure();
+  const stock=[["regional_market_inventory","government_reserve",2,"legacy_monthly_demand_index"]];
+  state.government.transactionEvents.push([
+    "legacy-compact-event","procurement",1,"lampung","padi",2,3,6,100,94,null,stock,"legacy_no_source"
+  ]);
+  state.government.transactionEvents.push([
+    "evidence-linked-event","procurement",1,"lampung","padi",2,3,6,100,94,null,stock,"evidence_linked",
+    "SRC-OWNER-TEST","CLAIM-OWNER-TEST",["PO-TEST","INV-TEST"],"owner_approved","D-TEST-ONLY"
+  ]);
+  const events=api.governmentTransactionSnapshot();
+  const legacy=events.find(row=>row.eventId==="legacy-compact-event");
+  const linked=events.find(row=>row.eventId==="evidence-linked-event");
+  assert.equal(legacy.sourceRecordId,null);
+  assert.equal(legacy.claimId,null);
+  assert.deepEqual(legacy.transactionDocumentIds,[]);
+  assert.equal(legacy.approvalStatus,"legacy_experimental");
+  assert.equal(linked.sourceRecordId,"SRC-OWNER-TEST");
+  assert.equal(linked.claimId,"CLAIM-OWNER-TEST");
+  assert.deepEqual(linked.transactionDocumentIds,["PO-TEST","INV-TEST"]);
+  assert.equal(linked.approvalStatus,"owner_approved");
+  assert.equal(linked.decisionId,"D-TEST-ONLY");
+});

@@ -706,7 +706,10 @@
    quantityUnitStatus:"unverified_game_index_unit",cashCurrency:null,
    cashUnit:"legacy_treasury_unit_unverified",
    fiscalPostingStatus:"not_posted_read_only_audit_event",
-   approvalStatus:"legacy_experimental",sourceRecordId:null
+   approvalStatus:row[16]||"legacy_experimental",
+   sourceRecordId:row[13]||null,claimId:row[14]||null,
+   transactionDocumentIds:Array.isArray(row[15])?row[15].slice():[],
+   decisionId:row[17]||null
   };
  }
  function compactGovernmentTransaction(event){
@@ -716,7 +719,9 @@
    event.treasuryBefore,event.treasuryAfter,
    Array.isArray(event.allocations)?event.allocations.map(item=>[item.provinceId,item.quantity]):null,
    (event.stockMovements||[]).map(item=>[item.from,item.to,item.quantity,item.quantityUnit]),
-   event.sourceStatus||null
+   event.sourceStatus||null,event.sourceRecordId||null,event.claimId||null,
+   Array.isArray(event.transactionDocumentIds)?event.transactionDocumentIds.slice():[],
+   event.approvalStatus||"legacy_experimental",event.decisionId||null
   ];
  }
  function recordGovernmentTransaction(s,record){
@@ -732,8 +737,11 @@
    cashUnit:"legacy_treasury_unit_unverified",
    fiscalPostingStatus:"not_posted_read_only_audit_event",
    approvalStatus:"legacy_experimental",
-   sourceRecordId:null
+   sourceRecordId:null,claimId:null,transactionDocumentIds:[],decisionId:null
   },record);
+  if(event.sourceRecordId!==null&&event.sourceRecordId!==undefined&&(typeof event.sourceRecordId!=="string"||!event.sourceRecordId.trim()))throw new Error("Government transaction sourceRecordId must be a non-empty string when supplied.");
+  if(event.claimId!==null&&event.claimId!==undefined&&(typeof event.claimId!=="string"||!event.claimId.trim()))throw new Error("Government transaction claimId must be a non-empty string when supplied.");
+  if(!Array.isArray(event.transactionDocumentIds)||event.transactionDocumentIds.some(id=>typeof id!=="string"||!id.trim())||new Set(event.transactionDocumentIds).size!==event.transactionDocumentIds.length)throw new Error("Government transaction document references must be unique non-empty IDs.");
   const priorRow=g.transactionEvents.find(item=>expandGovernmentTransaction(item).eventId===eventId);
   if(priorRow){
    const prior=expandGovernmentTransaction(priorRow);

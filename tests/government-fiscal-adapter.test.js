@@ -161,7 +161,7 @@ test("operational transaction trace is summarized without treating legacy values
   assert.equal(report.operationalTransactions.eventCount,2);
   assert.equal(report.operationalTransactions.quantityUnitStatus,"unverified_game_index_unit");
   assert.equal(report.operationalTransactions.currency,null);
-  assert.equal(report.operationalTransactions.missingSourceRecordCount,2);
+  assert.equal(report.operationalTransactions.missingSourceRecordCount,2);\n  assert.equal(report.operationalTransactions.missingTransactionDocumentCount,1);\n  assert.equal(report.operationalTransactions.transactionDocumentCoverageStatus,"missing_for_procurement_or_import");
   assert.equal(report.operationalTransactions.unpostedFiscalEventCount,2);
   assert.equal(report.operationalTransactions.integrityStatus,"structurally_valid_legacy_trace");
   assert.ok(report.blockers.includes("legacy_government_transaction_source_lineage_unverified"));
