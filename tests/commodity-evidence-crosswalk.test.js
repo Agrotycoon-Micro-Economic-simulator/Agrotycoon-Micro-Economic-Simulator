@@ -858,8 +858,8 @@ test("crosswalk delegates multi-source game calibration to the existing translat
 test("annual production evidence is translated across crop, plantation, livestock and aquaculture catalog rows without daily-supply or farm-yield inference",()=>{
  const {api,realData}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
- assert.equal(snapshot.annualProductionEvidenceCommodityCount,59);
- assert.equal(snapshot.annualProductionEvidenceRecordCount,61);
+ assert.equal(snapshot.annualProductionEvidenceCommodityCount,60);
+ assert.equal(snapshot.annualProductionEvidenceRecordCount,62);
  const get=id=>snapshot.rows.find(row=>row.commodityId===id).annualProductionEvidence;
  const maize=get("jagung").find(x=>x.sourceKey==="maizeProduction2025");
  assert.equal(maize.referenceYear,2025);
@@ -908,7 +908,12 @@ test("annual production evidence is translated across crop, plantation, livestoc
  const draftVannamei=get("udang_vaname").find(x=>x.sourceKey==="vannameiAquacultureProductionDraft2024");
  assert.equal(draftVannamei.translatedValue,831000);
  assert.equal(draftVannamei.qualityStatus,"draft_unvalidated_planning_series");
- assert.equal(get("madu").length,0,"honey annual volume remains blocked until a primary comparable source and unit are validated");
+ const honey=get("madu").find(x=>x.sourceKey==="honeyForestOutput2024Secondary");
+ assert.equal(honey.translatedValue,18430);
+ assert.equal(honey.translatedUnit,"litre/year");
+ assert.equal(honey.qualityStatus,"secondary_government_citation_scope_unresolved");
+ assert.equal(honey.runtimeEligible,false);
+ assert.equal(honey.translationFormula,"identity_unit_preserving");
  const tilapia=get("nila").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
  assert.equal(tilapia.translatedValue,1563327);
  const catfish=get("lele").find(x=>x.sourceKey==="aquacultureProduction2024Validated");
