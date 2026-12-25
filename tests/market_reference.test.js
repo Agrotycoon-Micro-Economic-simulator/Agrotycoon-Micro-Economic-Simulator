@@ -133,6 +133,31 @@ test("regional and stage-specific price observations remain distinct and histori
  assert.equal(context.AgroMarketReferences.getStageQuote("sapi_perah","producer"),null);
 });
 
+test("tea, sheep, mushroom and strawberry prices retain their source market stage and geography",()=>{
+ const tea=context.AgroMarketReferences.getObservations("teh","wholesale");
+ assert.equal(tea.find(x=>x.period==="2025").value,17109);
+ assert.equal(tea.find(x=>x.period==="2024").value,18096);
+ assert.equal(tea.find(x=>x.period==="2022").value,53430,
+   "published 2022 tea price spike must not be smoothed");
+ assert.equal(tea[0].unit,"Rp/kg");
+ const sheep=context.AgroMarketReferences.getObservations("domba","producer");
+ assert.equal(sheep.length,5);
+ assert.ok(sheep.every(x=>x.value===50000&&x.unit==="Rp/kgBH"));
+ assert.equal(sheep.find(x=>x.period==="2026-12-23").value,50000);
+ assert.equal(context.AgroMarketReferences.getStageQuote("domba","producer"),null);
+ const mushrooms=context.AgroMarketReferences.getObservations("jamur_tiram","producer");
+ assert.equal(mushrooms.length,5);
+ assert.ok(mushrooms.some(x=>x.value===14000&&x.geography==="Cianjur, Jawa Barat"));
+ assert.ok(mushrooms.some(x=>x.value===11500&&x.geography==="Cianjur, Jawa Barat"));
+ assert.ok(mushrooms.some(x=>x.value===13000&&x.geography==="Banyuwangi, Jawa Timur"));
+ assert.ok(mushrooms.some(x=>x.value===12000&&x.geography==="Pati, Jawa Tengah"));
+ const strawberry=context.AgroMarketReferences.getObservations("stroberi","producer");
+ assert.equal(strawberry.length,1);
+ assert.equal(strawberry[0].value,60000);
+ assert.equal(strawberry[0].unit,"Rp/kg");
+ assert.equal(strawberry[0].geography,"Kabupaten Bandung, Jawa Barat");
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);
