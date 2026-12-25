@@ -1126,6 +1126,56 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
   note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
  },
+ cottonProducerPriceCase2024:{
+  geography:"Gumesa, Kabupaten Lombok Barat, Nusa Tenggara Barat",
+  referenceYear:2024,
+  marketStage:"producer",
+  unit:"Rp/kg",
+  source:{
+   publisher:"SuaraNTB",
+   title:"Petani Tak Lagi Jual Bahan Baku ke Bali, Wamen, Desa dan PDTT Panen Raya Kapas di Gumesa Lobar",
+   url:"https://suarantb.com/2024/07/12/petani-tak-lagi-jual-bahan-baku-ke-bali-wamen-desa-dan-pdtt-panen-raya-kapas-di-gumesa-lobar/",
+   publicationDate:"2024-07-12",
+   qualityStatus:"local_farmer_and_district_agriculture_official_case"
+  },
+  observations:[{value:15000,productForm:"kapas berbiji; lint/seed grade not further specified"}],
+  note:"Local farmer price case in Gumesa, Lombok Barat, quoted in a news report with district agriculture officials. Not national price or BPS average."
+ },
+ culinaryLemongrassRetailPriceEvent2025:{
+  geography:"Panton Labu, Kabupaten Aceh Timur, Aceh",
+  referenceDate:"2025-12-17",
+  marketStage:"retail",
+  unit:"Rp/kg",
+  source:{
+   publisher:"Pasesatu",
+   title:"Pasca Banjir Besar, Harga Asam Sunti dan Serai Dapur Melonjak Tajam di Aceh Timur",
+   url:"https://pasesatu.com/pasca-banjir-besar-harga-asam-sunti-dan-serai-dapur-melonjak-tajam-di-aceh-timur/",
+   publicationDate:"2025-12-17",
+   qualityStatus:"local_retail_event_price_report"
+  },
+  observations:[
+   {value:10000,productForm:"serai dapur; usual local retail price before flood disruption",quoteType:"usual_local_reference"},
+   {value:15000,productForm:"serai dapur; post-flood disrupted local retail price",quoteType:"event_price"}
+  ],
+  note:"This is a local retail price during post-flood supply disruption, not producer price or national baseline. Keep the event shock separate from usual local price."
+ },
+ honeyProducerPriceCase2025:{
+  geography:"Aceh Besar, Aceh",
+  referenceDate:"2025-08-10",
+  marketStage:"producer",
+  source:{
+   publisher:"Nusantara TV (verified channel)",
+   title:"Budidaya Lebah Tanpa Sengat di Aceh Jaga Alam dan Tingkatkan Ekonomi",
+   url:"https://www.youtube.com/watch?v=g770Eb7Mvas",
+   publicationDate:"2025-08-10",
+   qualityStatus:"verified_media_named_producer_case"
+  },
+  observations:[
+   {value:300000,unit:"Rp/litre",productForm:"madu linot / stingless bee honey"},
+   {value:250000,unit:"Rp/kg",productForm:"madu hutan"}
+  ],
+  note:"Named beekeeping-center producer case in Aceh Besar. Madu linot and forest honey remain separate forms and units; do not convert or average. Not a national honey price."
+ },
  teaDomesticMarketPrices2020to2025:{
   geography:"Indonesia",
   marketStage:"wholesale",
