@@ -2,13 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 808fd6de0df8706f1284523f31a794b8c21aa84c
-latest_ci_run_id: 51779087045
+latest_code_test_sha: 22ef680ceb105b94ddaf8f8aefe640b98887c953
+latest_ci_run_id: 51781557958
 latest_ci_result: success_on_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2023-baseline.md
-candidate_code_test_sha: 22ef680ceb105b94ddaf8f8aefe640b98887c953
-candidate_ci_run_id: 51781557958
-candidate_ci_result: in_progress
 ---
 
 # Agrotycoon — status snapshot
@@ -28,9 +25,9 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Latest verified code/test SHA: `808fd6de0df8706f1284523f31a794b8c21aa84c`.
-- Exact-SHA GitHub Actions run: `51779087045`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
-- Candidate code/data update: `ebbc7f09fe9a7ef4977ebc88b52f026637421277`; exact-SHA CI untuk update BPS 2023 masih menunggu hasil. Jangan klaim commit ini terverifikasi sebelum workflow selesai.
+- Latest verified code/test SHA: `22ef680ceb105b94ddaf8f8aefe640b98887c953`.
+- Exact-SHA GitHub Actions run: `51781557958`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
+- Exact-SHA run `51781557958` mencakup update BPS 2023, source registry 43 sumber, seluruh standalone regression, browser smoke dan E2E.
 
 ## 2A. Translasi riset struktur biaya peternakan 2024
 
