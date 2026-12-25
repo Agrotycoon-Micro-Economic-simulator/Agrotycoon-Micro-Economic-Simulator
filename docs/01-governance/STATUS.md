@@ -6,6 +6,9 @@ latest_code_test_sha: 808fd6de0df8706f1284523f31a794b8c21aa84c
 latest_ci_run_id: 51779087045
 latest_ci_result: success_on_exact_sha_all_configured_steps
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2023-baseline.md
+candidate_code_test_sha: 22ef680ceb105b94ddaf8f8aefe640b98887c953
+candidate_ci_run_id: 51781557958
+candidate_ci_result: in_progress
 ---
 
 # Agrotycoon — status snapshot
@@ -61,7 +64,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 42 source records; 0 recipes |
+| Research evidence registry | 43 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
