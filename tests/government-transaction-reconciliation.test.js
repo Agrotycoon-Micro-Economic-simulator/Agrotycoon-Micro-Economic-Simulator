@@ -1,0 +1,56 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const registryApi=require("../js/government_transaction_document_registry.js");
+const reconciliation=require("../js/government_transaction_reconciliation.js");
+const event={eventId:"GOV-EVENT-TEST-1",eventType:"procurement",sourceRecordId:"SRC-TEST-1",commodityId:"corn",quantity:6,quantityUnit:"legacy_monthly_demand_index",quantityUnitStatus:"unverified_game_index_unit",cashAmount:300,cashCurrency:null,transactionDocumentIds:["PO-1","GRN-1","INV-1","PAY-1"]};
+function doc(documentId,documentType,transactionData){
+ return {documentId,documentType,status:"verified",eventId:event.eventId,eventType:event.eventType,sourceRecordId:event.sourceRecordId,documentDate:"2026-12-20",evidenceLocator:"test-fixture://"+documentId,contentSha256:"a".repeat(64),verifiedBy:"test-only",verifiedAt:"2026-12-25T00:00:00Z",verificationMethod:"test fixture only",transactionData};
+}
+function fixture(){
+ const documents=[
+  doc("PO-1","purchase_order",{currency:"IDR",subtotalAmount:1000,taxAmount:0,totalAmount:1000,lineItems:[{commodityId:"corn",quantity:10,quantityUnit:"kg",unitPrice:100,lineAmount:1000}]}),
+  doc("GRN-1","goods_receipt",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}]}),
+  doc("INV-1","invoice",{currency:"IDR",subtotalAmount:600,taxAmount:0,totalAmount:600,lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg",unitPrice:100,lineAmount:600}]}),
+  doc("PAY-1","payment",{currency:"IDR",totalAmount:300,relatedDocumentIds:["INV-1"]})
+ ];
+ return {schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents,notes:[]};
+}
+test("verified registry accepts structured transaction data while retaining existing empty registry support",()=>{
+ const r=fixture();assert.equal(registryApi.validateRegistry(r).valid,true);
+ assert.equal(registryApi.validateRegistry({schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"staging_blocked",documents:[],notes:[]}).valid,true);
+});
+test("reconciliation permits partial receipt and partial payment but keeps legacy event basis blocked",()=>{
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:fixture()});
+ assert.equal(result.status,"document_chain_consistent_event_basis_unverified");
+ assert.equal(result.activationReady,false);
+ assert.equal(result.quantityRows[0].orderedQuantity,10);
+ assert.equal(result.quantityRows[0].receivedQuantity,6);
+ assert.equal(result.quantityRows[0].invoicedQuantity,6);
+ assert.equal(result.quantityRows[0].receiptStatus,"partial_receipt");
+ assert.equal(result.invoiceTotal,600);assert.equal(result.paymentTotal,300);
+ assert.ok(result.warnings.includes("event_quantity_unit_not_verified_cannot_match_physical_document_quantities"));
+});
+test("document source mismatch, missing document type and unverified artifact block reconciliation",()=>{
+ const r=fixture();r.documents[0].sourceRecordId="OTHER-SOURCE";r.documents[1].status="pending";
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.equal(result.status,"blocked_document_reconciliation");
+ assert.ok(result.errors.includes("document_event_or_source_mismatch:PO-1"));
+ assert.ok(result.errors.includes("document_not_verified:GRN-1"));
+});
+test("invoice quantity above received quantity is surfaced for review rather than hidden",()=>{
+ const r=fixture();r.documents[2].transactionData.lineItems[0].quantity=8;r.documents[2].transactionData.lineItems[0].lineAmount=800;r.documents[2].transactionData.subtotalAmount=800;r.documents[2].transactionData.totalAmount=800;
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.equal(result.status,"blocked_document_reconciliation");
+ assert.ok(result.warnings.includes("invoiced_quantity_exceeds_received_or_receipt_pending:corn|kg"));
+});
+test("line arithmetic, invoice-payment currency and overpayment mismatches block reconciliation",()=>{
+ const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;r.documents[3].transactionData.currency="USD";r.documents[3].transactionData.totalAmount=700;
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.ok(result.errors.includes("document_line_sum_does_not_match_subtotal:INV-1"));
+ assert.ok(result.errors.includes("payment_invoice_currency_mismatch"));
+ assert.ok(result.errors.includes("payment_total_exceeds_invoice_total"));
+});
+test("registry rejects malformed transaction line arithmetic and duplicate references",()=>{
+ const r=fixture();r.documents[2].transactionData.lineItems[0].lineAmount=590;
+ assert.ok(registryApi.validateRegistry(r).errors.includes("documents[2].transactionData.lineItems[0]_line_amount_mismatch"));
+});

@@ -303,3 +303,12 @@ A dedicated evidence index has been added at `data/government/transaction-docume
 The legacy positional event trace now preserves optional evidence references in appended positions. Legacy 13-field tuples remain backward-compatible. The fiscal adapter counts missing document references for procurement/import events and reports present references as not verified; it does not infer that a referenced ID is a valid or authentic document. The national economy runtime still emits no actual supplier source or document references. This is a lineage-preservation and observability improvement only; it does not authorize posting or activation.
 
 Exact verification: Actions run `51755004264` passed on code/test SHA `fda52b250b0112a9b827cbd4850bb91c7a94afd9`. The run includes national economy, adapter, registry, resolver, fiscal, inflation, standalone, browser and E2E suites. No fiscal adapter activation or runtime posting occurred.
+
+
+## 13.11 Read-only document-content reconciliation — 2026-12-25
+
+The supporting module `js/government_transaction_reconciliation.js` reconciles verified document references without posting or mutating runtime state. Procurement chains require PO, invoice, goods receipt and payment; import chains additionally require commercial invoice, customs declaration and customs assessment. Each document must resolve to the same event ID/type and source record and be verified in the canonical registry.
+
+Optional `transactionData` captures document number/counterparty, ISO-4217 currency code, subtotal, tax, total, item quantities/units/prices/line amounts and related/reversal references. The registry validator checks line arithmetic and basic shape. The reconciliation report checks document totals, PO/receipt/invoice quantity relationships, invoice/payment currency and overpayment. Partial receipt and partial payment are reported, not automatically treated as completion. Invoiced quantity exceeding received quantity is surfaced as a blocker/warning for review.
+
+Legacy government events still use an unverified demand-index unit and unverified treasury currency. Therefore even a structurally consistent document chain cannot be compared to the event's physical quantity or cash amount; `activationReady` remains false. No synthetic document was added to the canonical registry.

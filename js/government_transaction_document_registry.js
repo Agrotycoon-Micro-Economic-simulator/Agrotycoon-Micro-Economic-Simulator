@@ -34,7 +34,7 @@
       if(!nonBlank(doc.eventId)) errors.push(p+"_event_id_required");
       if(!nonBlank(doc.eventType)) errors.push(p+"_event_type_required");
       if(!nonBlank(doc.sourceRecordId)) errors.push(p+"_source_record_id_required");
-      if(doc.status==="verified"){
+      validateTransactionData(doc,i,errors);\n      if(doc.status==="verified"){
         if(!isoDate(doc.documentDate)) errors.push(p+"_verified_document_date_required");
         if(!nonBlank(doc.evidenceLocator)) errors.push(p+"_verified_evidence_locator_required");
         if(typeof doc.contentSha256!=="string"||! /^[a-f0-9]{64}$/.test(doc.contentSha256)) errors.push(p+"_verified_sha256_required");
@@ -47,7 +47,34 @@
     if(registry.status==="evidence_present"&&docs.length===0) errors.push("empty_registry_cannot_claim_evidence_present");
     return Object.freeze({valid:errors.length===0,errors:Object.freeze(errors),documentCount:docs.length,registryId:registry.registryId||null,status:registry.status||null});
   }
-  const api=Object.freeze({version:"1.0.0",documentTypes:Object.freeze(Array.from(DOC_TYPES)),validateRegistry});
+  function validateTransactionData(doc,index,errors){
+    const data=doc.transactionData;
+    if(data===undefined)return;
+    const p="documents["+index+"].transactionData";
+    if(!data||typeof data!=="object"||Array.isArray(data)){errors.push(p+"_must_be_object");return;}
+    if(data.currency!==undefined&&!(typeof data.currency==="string"&&/^[A-Z]{3}$/.test(data.currency)))errors.push(p+"_invalid_currency");
+    for(const field of ["subtotalAmount","taxAmount","totalAmount"]){
+      if(data[field]!==undefined&&(!Number.isFinite(data[field])||data[field]<0))errors.push(p+"_invalid_"+field);
+    }
+    if(data.lineItems!==undefined&&!Array.isArray(data.lineItems))errors.push(p+"_line_items_must_be_array");
+    const lines=Array.isArray(data.lineItems)?data.lineItems:[];
+    lines.forEach((line,j)=>{
+      const q=p+".lineItems["+j+"]";
+      if(!line||typeof line!=="object"||Array.isArray(line)){errors.push(q+"_must_be_object");return;}
+      if(!nonBlank(line.commodityId))errors.push(q+"_commodity_id_required");
+      if(!Number.isFinite(line.quantity)||line.quantity<=0)errors.push(q+"_invalid_quantity");
+      if(!nonBlank(line.quantityUnit))errors.push(q+"_quantity_unit_required");
+      if(line.unitPrice!==undefined&&(!Number.isFinite(line.unitPrice)||line.unitPrice<0))errors.push(q+"_invalid_unit_price");
+      if(line.lineAmount!==undefined&&(!Number.isFinite(line.lineAmount)||line.lineAmount<0))errors.push(q+"_invalid_line_amount");
+      if(line.unitPrice!==undefined&&line.lineAmount!==undefined){
+        const expected=line.quantity*line.unitPrice;
+        if(Math.abs(expected-line.lineAmount)>Math.max(0.000001,Math.abs(expected)*1e-9))errors.push(q+"_line_amount_mismatch");
+      }
+    });
+    if(data.relatedDocumentIds!==undefined&&(!Array.isArray(data.relatedDocumentIds)||data.relatedDocumentIds.some(id=>!nonBlank(id))||new Set(data.relatedDocumentIds).size!==data.relatedDocumentIds.length))errors.push(p+"_invalid_related_document_ids");
+    if(data.reversalOfDocumentId!==undefined&&!nonBlank(data.reversalOfDocumentId))errors.push(p+"_invalid_reversal_reference");
+  }
+  const api=Object.freeze({version:"1.1.0",documentTypes:Object.freeze(Array.from(DOC_TYPES)),validateRegistry,validateTransactionData});
   root.AgroGovernmentTransactionDocumentRegistry=api;
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
