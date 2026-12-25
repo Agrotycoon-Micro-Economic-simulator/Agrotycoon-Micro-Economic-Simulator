@@ -2,8 +2,8 @@
 
 Date: 2026-12-25
 Branch: feat/production-tier-taxonomy
-Code/test candidate SHA: 3a497011260bbecaae87746aeda0ec500da6f5c3
-GitHub Actions run: 51782087684 (queued at report creation)
+Code/test SHA: 9eb105818cb3ca1cb9564ca011ea27729d593a07
+GitHub Actions run: 51782341363 — success on exact SHA; all configured steps passed
 
 ## Source
 Official BPS SIRUSA metadata ID #79168, *Pencacahan Lengkap Perusahaan Peternakan Ternak Besar dan Kecil Tahunan Indonesia 2025*. This activity collects reference-period 2024 data; it is not the methodology metadata for the 2025 reference-period publication collected in 2026.
