@@ -769,3 +769,8 @@ The latest integrated BPS 2025 enterprise-count table is a global context indica
 - National reported expenditure Rp2,473,816.46 million; expense components total Rp2,473,816.47 million. The Rp0.01 million difference is preserved. Feed subcomponents and workforce/wage breakdowns are separately retained.
 - Registry count 43, recipes 0; all claims research_only. No TODO percentages changed.
 - BPS 2025 full tables remain pending; only the official legal-form table has been integrated for that year.
+
+
+## CI verification — BPS 2023 enterprise baseline
+
+Exact-SHA GitHub Actions run `51781557958` passed on code/test SHA `22ef680ceb105b94ddaf8f8aefe640b98887c953`. All configured steps passed, including the BPS 2023 livestock cost structure regression, source registry validation (43 sources / 0 recipes), standalone suites, browser smoke and E2E. No game/runtime parameters or TODO percentages were promoted.
