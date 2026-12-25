@@ -95,12 +95,23 @@
     const paymentTotal=payments.reduce((sum,doc)=>sum+(finiteNonNegative(doc.transactionData.totalAmount)?doc.transactionData.totalAmount:0),0);
     if(paymentTotal-invoiceTotal>Math.max(0.000001,Math.abs(invoiceTotal)*1e-9))errors.push("payment_total_exceeds_invoice_total");
     const eventUnitVerified=event.quantityUnitStatus==="verified_physical_unit"&&nonBlank(event.quantityUnit)&&event.quantityUnit!=="legacy_monthly_demand_index";
-    const eventCurrencyVerified=nonBlank(event.cashCurrency)&&/^[A-Z]{3}$/.test(event.cashCurrency);
+    const eventCurrencyVerified=event.cashCurrencyStatus==="verified_currency_code"&&nonBlank(event.cashCurrency)&&/^[A-Z]{3}$/.test(event.cashCurrency);
     if(!eventUnitVerified)warnings.push("event_quantity_unit_not_verified_cannot_match_physical_document_quantities");
+    else{
+      const eventKey=event.commodityId+"|"+event.quantityUnit;
+      const received=receipts.get(eventKey);
+      if(received===undefined||Math.abs(received-event.quantity)>Math.max(0.000001,Math.abs(event.quantity)*1e-9))errors.push("event_quantity_does_not_match_verified_goods_receipt");
+    }
     if(!eventCurrencyVerified)warnings.push("event_cash_currency_not_verified_cannot_match_payment_amount");
-    if(!errors.length&&warnings.length) return Object.freeze({status:"document_chain_consistent_event_basis_unverified",activationReady:false,errors:Object.freeze([]),warnings:Object.freeze(warnings),documentCount:matched.length,quantityRows:Object.freeze(quantityRows),invoiceTotal,paymentTotal,invoiceCurrency:invoiceCurrencies.size===1?[...invoiceCurrencies][0]:null});
-    if(!errors.length&&!warnings.length) return Object.freeze({status:"document_chain_reconciled_activation_still_requires_owner_and_fiscal_gates",activationReady:false,errors:Object.freeze([]),warnings:Object.freeze([]),documentCount:matched.length,quantityRows:Object.freeze(quantityRows),invoiceTotal,paymentTotal,invoiceCurrency:invoiceCurrencies.size===1?[...invoiceCurrencies][0]:null});
-    return Object.freeze({status:"blocked_document_reconciliation",activationReady:false,errors:Object.freeze(errors),warnings:Object.freeze(warnings),documentCount:matched.length,quantityRows:Object.freeze(quantityRows),invoiceTotal,paymentTotal,invoiceCurrency:invoiceCurrencies.size===1?[...invoiceCurrencies][0]:null});
+    else{
+      if(paymentCurrencies.size!==1||![...paymentCurrencies].includes(event.cashCurrency))errors.push("event_payment_currency_mismatch");
+      if(!finiteNonNegative(event.cashAmount)||Math.abs(paymentTotal-event.cashAmount)>Math.max(0.000001,Math.abs(event.cashAmount)*1e-9))errors.push("event_cash_amount_does_not_match_payment_documents");
+    }
+    const paymentStatus=paymentTotal===0?"unpaid":paymentTotal+Math.max(0.000001,Math.abs(invoiceTotal)*1e-9)<invoiceTotal?"partially_paid":"fully_paid";
+    const result={activationReady:false,errors:Object.freeze(errors),warnings:Object.freeze(warnings),documentCount:matched.length,quantityRows:Object.freeze(quantityRows),invoiceTotal,paymentTotal,paymentStatus,invoiceCurrency:invoiceCurrencies.size===1?[...invoiceCurrencies][0]:null};
+    if(!errors.length&&warnings.length)return Object.freeze({status:"document_chain_consistent_event_basis_unverified",...result});
+    if(!errors.length&&!warnings.length)return Object.freeze({status:"document_chain_reconciled_activation_still_requires_owner_and_fiscal_gates",...result});
+    return Object.freeze({status:"blocked_document_reconciliation",...result});
   }
   const api=Object.freeze({version:"1.0.0",reconcileTransactionDocuments});
   root.AgroGovernmentTransactionReconciliation=api;
