@@ -170,9 +170,9 @@
       "claim_id": "SOCIAL-SAMBAL-001-C07",
       "claim_type": "export_and_market_access",
       "statement": "Kemenperin's 2024 official industry profile documents SanRah Food's historical placement in House Indonesia Bremen (2016), later product development and a 2023 export MoU with an Australian distributor; the ISEF 2023 exhibitor catalogue independently lists the business and its export markets.",
-      "locator": "Kemenperin GEMA 2024 lines 847–857; ISEF 2023 catalogue pp. 16; Bisnis.com 2025 report",
+      "locator": "Kemenperin GEMA 2024, lines 847–857; ISEF 2023 catalogue, printed p. 16",
       "status": "corroborated_as_business_history",
-      "evidence_class": "official_government_profile_plus_exhibitor_catalogue_and_business_press",
+      "evidence_class": "official_government_profile_plus_official_exhibitor_catalogue",
       "operational_eligibility": "research_only",
       "source_ids": [
         "KEMENPERIN-SANRAH-2024",
@@ -244,16 +244,6 @@
       "source_type": "official_exhibitor_catalogue",
       "verification": "PDF opened; business owner, address, certifications and export-history claims checked",
       "supporting_sections": "printed p. 16; lines 641–712"
-    },
-    {
-      "source_id": "BISNISCOM-SANRAH-2025",
-      "publisher": "Bisnis.com",
-      "title": "Bebek Ungkep & Aneka Sambal Sanrah Food Tembus Pasar Ekspor",
-      "publication_date": "2025-08-14",
-      "url": "https://entrepreneur.bisnis.com/read/20250814/265/1925050/bebek-ungkep-aneka-sambal-sanrah-food-tembus-pasar-ekspor",
-      "source_type": "business_press_interview",
-      "verification": "search result reviewed; full article not opened in this pass",
-      "supporting_sections": "product range, export markets, product price range; full-text audit pending"
     }
   ],
   "promotion": {
