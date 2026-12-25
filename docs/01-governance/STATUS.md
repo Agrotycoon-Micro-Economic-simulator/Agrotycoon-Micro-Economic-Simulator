@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 9eb105818cb3ca1cb9564ca011ea27729d593a07
-latest_ci_run_id: 51782341363
+latest_code_test_sha: 7169face89f00e64482731e520de76a336730627
+latest_ci_run_id: 51786256037
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2024-methodology.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-dairy-enterprise-2025-ci.md
 ---
 
 # Agrotycoon — status snapshot
@@ -66,7 +66,7 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Definisi pengeluaran pakan mengacu pada nilai pakan yang dibeli dan benar-benar digunakan/diberikan ke ternak selama tahun referensi, bukan sekadar pembelian stok. Data mikro tercatat tidak tersedia untuk publik.
 - Diintegrasikan sebagai metadata metodologi pada modul livestock dan global crosswalk. Semua klaim research_only; tidak ada promosi harga/HPP/runtime.
 
-## 2F. BPS enterprise sapi perah — tahun referensi 2025\n\n- Publikasi primer BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Volume 26, Publikasi 05100.26016, Katalog 5303008; observasi 2025, dikumpulkan 2026. PDF lengkap berhasil diakses melalui salinan mirror yang memuat imprint/hak cipta BPS dan dicocokkan dengan halaman publikasi resmi BPS.\n- Tabel 3.1 membedakan 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); tabel badan hukum mencatat 34 aktif. Jangan menyamakan kedua denominator. Kegiatan utama: 1 pembibitan, 27 budidaya, 6 pengumpulan; 7 perusahaan juga mengumpulkan susu.\n- 1.816 pekerja; stok 38.060 ekor (36.886 betina); produksi susu 169.204.116 liter; produktivitas 26,53 liter/betina produktif/hari; durasi 280,65 hari. Alokasi produksi: 127.162.953 L dijual, 31.792.388 L diolah sendiri, sisanya untuk anak ternak, gratis, rusak/dibuang.\n- Penerimaan Rp2.057.038,74 juta; biaya Rp876.060,51 juta; laba terbitan Rp1.180.978,22 juta. Biaya pakan Rp606.160,24 juta (69,19%); upah Rp92.707,77 juta (10,58%). Selisih aritmetika laba Rp0,01 juta dan gap rekonsiliasi agregat-provinsi dipertahankan.\n- Modul existing dan crosswalk global diperbarui; bukti ditempelkan pada baris `sapi_perah`. Registry menjadi 45 sumber / 0 resep. Semua klaim research_only; tidak ada harga susu, HPP, resep, yield, FCR, atau runtime yang dipromosikan.\n- Exact-SHA workflow untuk `0134d79eb00099e73598893f3cf6cf08e91fdb8f` sedang berjalan pada run `51785372960`; sampai hasil final keluar, latest verified code/test SHA tetap `9eb105818cb3ca1cb9564ca011ea27729d593a07`.\n\n## 3. Kondisi data dan engine
+## 2F. BPS enterprise sapi perah — tahun referensi 2025\n\n- Publikasi primer BPS *Statistik Perusahaan Peternakan Sapi Perah 2025*, Volume 26, Publikasi 05100.26016, Katalog 5303008; observasi 2025, dikumpulkan 2026. PDF lengkap berhasil diakses melalui salinan mirror yang memuat imprint/hak cipta BPS dan dicocokkan dengan halaman publikasi resmi BPS.\n- Tabel 3.1 membedakan 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); tabel badan hukum mencatat 34 aktif. Jangan menyamakan kedua denominator. Kegiatan utama: 1 pembibitan, 27 budidaya, 6 pengumpulan; 7 perusahaan juga mengumpulkan susu.\n- 1.816 pekerja; stok 38.060 ekor (36.886 betina); produksi susu 169.204.116 liter; produktivitas 26,53 liter/betina produktif/hari; durasi 280,65 hari. Alokasi produksi: 127.162.953 L dijual, 31.792.388 L diolah sendiri, sisanya untuk anak ternak, gratis, rusak/dibuang.\n- Penerimaan Rp2.057.038,74 juta; biaya Rp876.060,51 juta; laba terbitan Rp1.180.978,22 juta. Biaya pakan Rp606.160,24 juta (69,19%); upah Rp92.707,77 juta (10,58%). Selisih aritmetika laba Rp0,01 juta dan gap rekonsiliasi agregat-provinsi dipertahankan.\n- Modul existing dan crosswalk global diperbarui; bukti ditempelkan pada baris `sapi_perah`. Registry menjadi 45 sumber / 0 resep. Semua klaim research_only; tidak ada harga susu, HPP, resep, yield, FCR, atau runtime yang dipromosikan.\n- Exact-SHA workflow run `51786256037` lulus pada code/test SHA `7169face89f00e64482731e520de76a336730627`; semua langkah terkonfigurasi lulus, termasuk seluruh Node regression, registry validation, browser smoke dan E2E.\n\n## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|

@@ -15,3 +15,12 @@
 - No TODO percentage changed. No runtime price/HPP/recipe/yield/FCR or physical conversion promoted.
 - Next: verify exact-SHA CI; continue official BPS 2025 large/small enterprise extraction and reconcile regional aggregates before any translation.
 
+
+
+## Final CI verification and correction record
+
+- Final code/test SHA: `7169face89f00e64482731e520de76a336730627`.
+- Exact-SHA GitHub Actions run: `51786256037` — **success**, all configured steps passed, including Node regression suites, source registry validation, browser smoke and E2E.
+- The following intermediate failures were not treated as verified: run `51785372960` exposed escaped newline text in the test; `51785585266` exposed escaped newline text in module/crosswalk; `51785731421` exposed a literal trailing escape in registry JSON; `51785959151` and `51786038836` exposed registry loading failure while a claim identifier was duplicated; `51786126197` still ran before the duplicate claim ID was corrected. The final run followed the corrections and passed.
+- Added BPS 2025 investment-status observation (190 PMDN, 10 PMA) to the existing enterprise census object and source registry. New claim ID is unique. Registry count remains 45 sources / 0 recipes.
+- No runtime price/HPP/recipe/yield/FCR promoted; no TODO percentage changed.

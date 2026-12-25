@@ -1394,3 +1394,8 @@ Primary source: BPS, *Statistik Perusahaan Peternakan Sapi Perah 2025* (Dairy Ca
 - Province-level productivity is retained for Sumatera Utara, Sumatera Barat, Jawa Barat, Jawa Tengah and Jawa Timur. Do not interpolate other provinces. Milk utilization provincial rows and provincial finance aggregates do not reconcile to national totals in the extracted source view; keep national values and regional rows separate pending page-level reconciliation.
 
 Integrated as `dairyEnterprise2025` in the existing livestock module and `REAL_ECONOMIC_DATA.livestockDairyEnterprise2025`; exposed in the global crosswalk and mapped only to `sapi_perah`. Registry source `BPS-DAIRY-ENTERPRISE-STATISTICS-2025`, 45 source records / 0 recipes. All claims research_only; no game price, HPP, recipe, yield, FCR or runtime parameter promoted.
+
+
+### BPS 2025 enterprise capital-status table — supplementary observation
+
+The BPS 2025 large/small livestock enterprise publication is supplemented by the official table *Jumlah Perusahaan Peternakan Ternak Besar dan Kecil Menurut Status Permodalan, 2025* (updated 15 July 2026): 190 domestic investment (PMDN), 10 foreign investment (PMA), total 200. The "other" category is displayed as a dash and stays null. These counts describe capital status only; they do not establish active status, activity type, species composition, or cost/production parameters. Research-only; no runtime promotion.
