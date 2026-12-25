@@ -2238,6 +2238,46 @@
       ],
       "commodityIds": [],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-LIVESTOCK-ENTERPRISE-METADATA-2024",
+      "sourceType": "official_statistics",
+      "title": "Metadata Kegiatan — Pencacahan Lengkap Perusahaan Peternakan Ternak Besar dan Kecil Tahunan Indonesia 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "SIRUSA BPS metadata ID #79168: https://sirusa.bps.go.id/metadata/kegiatan/1d7f45e1-3be5-6906-d1ed-2ff0bb447366; linked BPS publication 05200.25007 (reference year 2024).",
+      "libraryFileId": null,
+      "publishedAt": "2025-07-15",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-METADATA-2024-C01",
+          "claimType": "methodology",
+          "statement": "Metadata BPS menyatakan pencacahan tahunan perusahaan peternakan ternak besar/kecil dilakukan dengan pencacahan lengkap, cakupan seluruh Indonesia, unit pengumpulan dan analisis usaha/perusahaan, desain longitudinal panel, dan hasil disajikan nasional serta provinsi. Kegiatan tahun 2025 mengumpulkan kondisi referensi tahun 2024.",
+          "locator": "SIRUSA BPS metadata ID #79168, sections Informasi Umum, Rencana Jadwal, Desain Kegiatan, and Pengolahan & Diseminasi.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-METADATA-2024-C02",
+          "claimType": "methodology",
+          "statement": "Metadata menguraikan variabel pekerja tetap/honorer, upah, mutasi ternak, populasi, kegiatan penggemukan dan pembibitan, nilai pertambahan bobot, penerimaan lain, serta penggunaan input. Pengeluaran pakan didefinisikan sebagai nilai pakan yang dibeli dan telah digunakan/diberikan kepada ternak selama tahun kalender; bukan sekadar pembelian untuk persediaan. Input lain mencakup bahan bakar, pelumas, listrik, air, obat dan lainnya yang benar-benar digunakan.",
+          "locator": "SIRUSA BPS metadata ID #79168, Variables (characteristics) and INDAH variable definitions #242951, #242956, #242958.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ENTERPRISE-METADATA-2024-C03",
+          "claimType": "disclaimer",
+          "statement": "Metadata ID #79168 adalah kegiatan tahun 2025 dengan referensi data 2024, bukan metadata untuk publikasi tahun data 2025 yang dikumpulkan pada 2026. Data mikro untuk kegiatan ini tercatat tidak tersedia untuk publik; gunakan tabel agregat yang diterbitkan dan jangan mengisi detail mikrodata yang tidak terlihat.",
+          "locator": "SIRUSA BPS metadata ID #79168, reference dates at lines 163–175 and public product availability at lines 271–277.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
