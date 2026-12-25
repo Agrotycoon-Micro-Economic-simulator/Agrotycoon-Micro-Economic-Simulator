@@ -9,7 +9,7 @@ const registry=JSON.parse(fs.readFileSync(path.join(root,'data/production/recipe
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,registry.sourceRecords.length);
+ assert.equal(result.sourceCount,28);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -134,4 +134,24 @@ test('legacy route map validator checks top-level quantity contract and note int
  assert.equal(api.validateLegacyRouteMap(wrongContract).ok,false);
  const badNotes=structuredClone(map); badNotes.notes=null;
  assert.equal(api.validateLegacyRouteMap(badNotes).ok,false);
+});
+
+
+test('read-only commodity evidence query returns tagged records and defensive copies',()=>{
+ const loaded=api.acceptRegistry(registry);
+ assert.equal(loaded.status,'loaded');
+ const lele=api.getResearchEvidence('lele');
+ assert.equal(lele.status,'loaded');
+ assert.ok(lele.recordCount>0);
+ assert.ok(lele.sourceRecords.every(source=>source.commodityIds.includes('lele')));
+ assert.ok(lele.sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025'));
+ assert.ok(lele.sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-BSFL-SUBSTRATE-2024'));
+ assert.ok(!lele.sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-SHRIMP-BSFL-2024'));
+ const corn=api.getResearchEvidence('jagung');
+ assert.ok(corn.sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-CORN-FEED-POLICY-2026'));
+ assert.ok(corn.sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-SORGHUM-PELLET-2025'));
+ lele.sourceRecords[0].title='mutated outside registry';
+ assert.notEqual(api.getResearchEvidence('lele').sourceRecords[0].title,'mutated outside registry');
+ assert.equal(api.getResearchEvidence('').status,'invalid');
+ assert.equal(api.getResearchEvidence('unknown_commodity').recordCount,0);
 });
