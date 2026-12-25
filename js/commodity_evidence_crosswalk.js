@@ -493,6 +493,57 @@
     });
   }
 
+  function buildAnnualProductionEvidenceTranslation(data,commodityId){
+    const rows=[];
+    const add=(record)=>{
+      if(!record||typeof record.value!=="number"||!Number.isFinite(record.value)||record.value<0)return;
+      rows.push(Object.freeze({
+        commodityId,sourceKey:record.sourceKey,sourceId:record.sourceId||null,
+        publisher:record.publisher||null,title:record.title||null,sourceUrl:record.sourceUrl||null,
+        sourceLocator:record.sourceLocator||null,referenceYear:record.referenceYear,
+        sourceValue:record.sourceValue===undefined?record.value:record.sourceValue,
+        sourceUnit:record.sourceUnit||record.unit,translatedValue:record.value,
+        translatedUnit:record.translatedUnit||record.unit,
+        translationFormula:record.translationFormula||"identity_unit_preserving",
+        productForm:record.productForm||null,geography:record.geography||"Indonesia",
+        qualityStatus:record.qualityStatus||"source_status_not_specified",
+        evidenceClass:"derived_from_source",status:"annual_output_reference_only",
+        runtimeEligible:false,dailySupplyDerived:false,physicalFarmYieldDerived:false
+      }));
+    };
+    const horticulture=data.horticultureNationalProduction2025;
+    const h=horticulture&&horticulture.records&&horticulture.records[commodityId];
+    if(h&&Number.isFinite(h.productionKg))add({sourceKey:"horticultureNationalProduction2025",publisher:horticulture.source.publisher,title:horticulture.source.title,sourceUrl:horticulture.source.url,referenceYear:horticulture.referenceYear,sourceValue:h.productionQuintal,sourceUnit:"quintal/year",value:h.productionKg,unit:"kg/year",translatedUnit:"kg/year",translationFormula:"production_quintal * 100 kg/quintal",productForm:h.sourceCommodity,qualityStatus:horticulture.source.qualityStatus});
+    const secondary=data.secondaryCropProduction2024;
+    const secondaryValue=secondary&&secondary.nationalTotalsTon&&secondary.nationalTotalsTon[commodityId];
+    if(Number.isFinite(secondaryValue))add({sourceKey:"secondaryCropProduction2024",publisher:"Kementerian Pertanian Pusdatin / BPS",title:secondary.title,sourceUrl:secondary.sourceUrl,sourceLocator:secondary.sourceTables[commodityId],referenceYear:2024,sourceValue:secondaryValue,sourceUnit:"tonne/year",value:secondaryValue,unit:"tonne/year",productForm:secondary.productForms[commodityId]?.form,qualityStatus:"official_national_annual_production"});
+    const plantation=data.plantationProduction2024Partial;
+    const plantationValue=plantation&&plantation.nationalTotalsThousandTon&&plantation.nationalTotalsThousandTon[commodityId];
+    if(Number.isFinite(plantationValue))add({sourceKey:"plantationProduction2024Partial",publisher:plantation.source.publisher,title:plantation.source.title,sourceUrl:plantation.source.url,sourceLocator:"National total; 38-province table",referenceYear:2024,sourceValue:plantationValue,sourceUnit:"thousand_tonne/year",value:plantationValue*1000,unit:"tonne/year",translatedUnit:"tonne/year",translationFormula:"thousand_tonne * 1000",productForm:plantation.commodityMap[commodityId],qualityStatus:plantation.source.qualityStatus});
+    if(commodityId==="padi"){
+      const p=data.riceNationalFoodDemand;
+      const v=p&&p.production;
+      if(v&&Number.isFinite(v.paddyProductionGkgTon))add({sourceKey:"riceNationalFoodDemand",publisher:"Badan Pusat Statistik",title:p.sources.production.title,sourceUrl:p.sources.production.url,sourceLocator:"National final 2024 production; source abstract",referenceYear:2024,sourceValue:v.paddyProductionGkgTon,sourceUnit:"tonne GKG/year",value:v.paddyProductionGkgTon,unit:"tonne GKG/year",productForm:"gabah kering giling (GKG)",qualityStatus:"official_statistic_final"});
+    }
+    if(commodityId==="jagung"){
+      const m=data.maizeProduction2025;
+      if(m&&Number.isFinite(m.productionAt14MoistureTon))add({sourceKey:"maizeProduction2025",publisher:m.source.publisher,title:m.source.title,sourceUrl:m.source.url,referenceYear:2025,sourceValue:m.productionAt14MoistureTon,sourceUnit:"tonne/year at 14% moisture",value:m.productionAt14MoistureTon,unit:"tonne/year at 14% moisture",productForm:"jagung pipilan kering KA 14%",qualityStatus:m.source.qualityStatus});
+    }
+    const livestock=data.livestockProduction2025;
+    if(livestock&&livestock.products&&livestock.nationalTotalsTon){
+      for(const [productKey,product] of Object.entries(livestock.products)){
+        if(product.catalogSpeciesId!==commodityId)continue;
+        const value=livestock.nationalTotalsTon[productKey];
+        if(Number.isFinite(value))add({sourceKey:"livestockProduction2025",publisher:product.source.publisher,title:product.source.title,sourceUrl:product.source.url,sourceLocator:product.source.title+"; national total",referenceYear:2025,sourceValue:value,sourceUnit:"tonne/year",value,unit:"tonne/year",productForm:product.productForm,qualityStatus:product.source.qualityStatus});
+      }
+    }
+    const aquaculture=data.aquacultureProduction2024Validated;
+    const aquaValue=aquaculture&&aquaculture.nationalTotalsTon&&aquaculture.catalogMapping&&aquaculture.catalogMapping[commodityId]
+      ?aquaculture.nationalTotalsTon[commodityId]:null;
+    if(Number.isFinite(aquaValue))add({sourceKey:"aquacultureProduction2024Validated",publisher:aquaculture.source.publisher,title:aquaculture.source.title,sourceUrl:aquaculture.source.url,sourceLocator:aquaculture.source.sourceLocator,referenceYear:2024,sourceValue:aquaValue,sourceUnit:"tonne/year",value:aquaValue,unit:"tonne/year",productForm:"aquaculture grow-out output",qualityStatus:aquaculture.source.qualityStatus});
+    return Object.freeze(rows);
+  }
+
   function buildCrosswalk(catalog){
     if(!Array.isArray(catalog)) throw new TypeError("Commodity catalog must be an array.");
     const seen=new Set();
@@ -505,6 +556,7 @@
       const regionalSupplyEvidence=buildRegionalSupplyEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
+      const annualProductionEvidence=buildAnnualProductionEvidenceTranslation(root.REAL_ECONOMIC_DATA||{},item.id);
       const utpCropBenchmarkDataset=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024;
       const utpCropBenchmarkEvidence=utpCropBenchmarkDataset&&utpCropBenchmarkDataset.records
         ?utpCropBenchmarkDataset.records[item.id]||null:null;
@@ -612,6 +664,7 @@
         regionalSupplyEvidence,
         historicalRegionalPriceEvidence,
         kementanRegionalPriceEvidence,
+        annualProductionEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
@@ -664,6 +717,9 @@
     return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:0,
       unmappedResearchRecords:Object.freeze(unmappedResearchRecords),
       utpCropBenchmarkRecordCount:Object.keys(utpCropRecords).length,
+      annualProductionEvidenceCommodityCount:rows.filter(row=>row.annualProductionEvidence.length>0).length,
+      annualProductionEvidenceRecordCount:rows.reduce((sum,row)=>sum+row.annualProductionEvidence.length,0),
+      annualProductionEvidenceRows:Object.freeze(rows.filter(row=>row.annualProductionEvidence.length>0).map(row=>Object.freeze({commodityId:row.commodityId,records:row.annualProductionEvidence}))),
       livestockCostStructureProfileCount:Object.keys((root.REAL_ECONOMIC_DATA||{}).livestockCostStructure2024?.records||{}).length,
       livestockCostStructureMappedCommodityCount:rows.filter(row=>row.livestockCostStructureEvidence).length,
       livestockEnterpriseCensusEvidenceCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence).length,
