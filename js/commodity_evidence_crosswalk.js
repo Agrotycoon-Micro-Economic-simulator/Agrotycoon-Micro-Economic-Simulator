@@ -277,6 +277,31 @@
       if(d)add("paddyProvincialProduction2025","annual_production","tonne GKG/year",d.product,
         d.records,(row)=>row&&row.productionTonGkg,d.referenceYear,d.status,d.runtimeUse);
     }
+    const biofarmaka=data.biofarmakaProduction2025;
+    const bioRecord=biofarmaka&&biofarmaka.records&&biofarmaka.records[commodityId];
+    if(bioRecord&&Number.isFinite(bioRecord.productionKg))add({
+      sourceKey:"biofarmakaProduction2025",publisher:biofarmaka.source.publisher,title:biofarmaka.source.title,
+      sourceUrl:biofarmaka.source.url,referenceYear:biofarmaka.referenceYear,sourceValue:bioRecord.productionKg,
+      sourceUnit:"kg/year",value:bioRecord.productionKg,unit:"kg/year",productForm:bioRecord.sourceCommodity,
+      qualityStatus:biofarmaka.source.qualityStatus
+    });
+    const seasonalPlantation=data.plantationSeasonalCropProduction2025Provisional;
+    const seasonalRecord=seasonalPlantation&&seasonalPlantation.records&&seasonalPlantation.records[commodityId];
+    if(seasonalRecord&&Number.isFinite(seasonalRecord.productionTon))add({
+      sourceKey:"plantationSeasonalCropProduction2025Provisional",publisher:seasonalPlantation.source.publisher,
+      title:seasonalPlantation.source.title,sourceUrl:seasonalPlantation.source.url,sourceLocator:seasonalPlantation.source.sourceLocator,
+      referenceYear:seasonalPlantation.referenceYear,sourceValue:seasonalRecord.productionTon,sourceUnit:"tonne/year",
+      value:seasonalRecord.productionTon,unit:"tonne/year",productForm:seasonalRecord.productForm,
+      qualityStatus:seasonalPlantation.source.qualityStatus
+    });
+    const vannamei=data.vannameiAquacultureProductionDraft2024;
+    const vannameiRecord=vannamei&&vannamei.records&&vannamei.records[commodityId];
+    if(vannameiRecord&&Number.isFinite(vannameiRecord.productionTon))add({
+      sourceKey:"vannameiAquacultureProductionDraft2024",publisher:vannamei.source.publisher,title:vannamei.source.title,
+      sourceUrl:vannamei.source.url,sourceLocator:vannamei.source.sourceLocator,referenceYear:vannamei.referenceYear,
+      sourceValue:vannameiRecord.productionTon,sourceUnit:"tonne/year",value:vannameiRecord.productionTon,
+      unit:"tonne/year",productForm:vannameiRecord.productForm,qualityStatus:vannamei.source.qualityStatus
+    });
     const fruit=data.annualFruitProduction2025;
     const fruitRecord=fruit&&fruit.records&&fruit.records[commodityId];
     if(fruitRecord){
