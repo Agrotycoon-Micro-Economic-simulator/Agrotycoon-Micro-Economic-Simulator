@@ -2713,6 +2713,40 @@
         "udang_vaname"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY",
+      "sourceType": "other",
+      "title": "Melihat Peluang Manisnya Berbisnis Madu — secondary government citation of BPS forestry production",
+      "creatorPublisher": "Kementerian UMKM Republik Indonesia, Biro DTI",
+      "sourceLocator": "Published 27 January 2026; article reports national honey production 2024 of 18.43 thousand litres and attributes it to BPS Statistik Produksi Kehutanan. Primary table not yet retrieved.",
+      "libraryFileId": null,
+      "publishedAt": "2026-01-27",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "reviewed_unverified",
+      "claims": [
+        {
+          "claimId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY-C01",
+          "claimType": "other",
+          "statement": "Artikel pemerintah UMKM melaporkan produksi madu nasional 2024 sebesar 18,43 ribu liter dan mengatribusikan angka tersebut kepada publikasi BPS Statistik Produksi Kehutanan. Tabel primer BPS belum berhasil dicocokkan.",
+          "locator": "Kementerian UMKM, 'Melihat Peluang Manisnya Berbisnis Madu', 27 January 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMKM-GOV-HONEY-OUTPUT-2024-SECONDARY-C02",
+          "claimType": "disclaimer",
+          "statement": "Cakupan angka belum terverifikasi apakah madu hasil pemungutan hutan, usaha apiari, atau gabungan. Satuan liter tidak boleh dikonversi ke kg tanpa densitas dan basis produk yang sesuai; tidak boleh dianggap hasil per koloni atau produksi peternakan lebah.",
+          "locator": "Primary BPS forestry table and survey definition still pending retrieval.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "madu"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
