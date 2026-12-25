@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f1874ce3220e1a483f11fd51787f196366b2735a
 updated_at: 2026-12-25
-last_ci_verified_commit: 1853a06d3b86055998a2d5d2b0fb75ba7071877e
-last_ci_run_id: 51711995572
-last_ci_result: success_on_exact_sha_1853a06; blocked_legacy_route_map_validator_plus_full_regression_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-1853a06.md
+last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
+last_ci_run_id: 51712517501
+last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-d679267.md
 ---
 
 # STATUS — current work snapshot
@@ -480,3 +480,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Registry remains 9 source records / 0 recipes. AT-039 remains 20%; AT-005 55%; AT-006 15%; AT-021 65%. D-009 remains active.
 - Watchdog: owner confirms a read-only GitHub Copilot watchdog exists. Its agent/config file was not found in the active feature branch, main, or the other visible project branch; no `AGENT.md`, `agent.md`, `.github/agents/`, or Copilot instruction file surfaced. `AGENT_HANDOFF.md` is a separate project handoff contract, not the watchdog definition. Exact watchdog location and activity remain to be verified; do not treat it as absent.
 - Current HEAD after governance sync will be a documentation-only descendant of `1853a06`; the exact CI run above verifies only `1853a06`.
+
+
+## Exact CI checkpoint — route map validator hardening — 2026-12-25
+
+- Source/test SHA `d679267badfa1a860552d92209dc438475fc2afb` passed GitHub Actions run `51712517501` (`Targeted Regression Tests`, push event, success). Node regression suites, registry schema/runtime tests, government/fiscal and benchmark guards, Playwright/Chromium, browser smoke and E2E all passed.
+- The follow-up adds runtime validation of the route map's top-level quantity contract and notes, plus schema regressions. It does not alter production transaction behavior.
+- Latest branch HEAD after governance sync is a documentation-only descendant of `d679267`; exact CI evidence applies to `d679267`.

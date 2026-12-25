@@ -493,3 +493,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Exact code/test SHA `1853a06d3b86055998a2d5d2b0fb75ba7071877e` passed Actions run `51711995572`, including full Node regressions and browser/E2E. Later governance-only commits are not covered.
 - Owner confirms a read-only GitHub Copilot watchdog exists. It was not located in the current feature branch, main, or the other visible project branch; `AGENT_HANDOFF.md` is not the watchdog config. Do not infer it is absent. Need exact path/repository/branch or direct link to read its instructions and suggestions before claiming it ran or influenced commits.
 - No task percentage change. AT-039 20%; AT-005 55%; AT-006 15%; AT-021 65%. Registry remains 9 source records / 0 recipes. D-001 immutable; D-009 active.
+
+
+## 2026-12-25 — exact route-map validator CI result
+
+- Exact source/test SHA `d679267badfa1a860552d92209dc438475fc2afb` passed Actions run `51712517501` (`Targeted Regression Tests`, push, success). It covers top-level route-map contract validation, schema tests, full Node regression and browser/E2E.
+- The route map remains staging-only; two legacy routes are inventoried, identity/recipe fields remain null, physical conversion remains disabled, and no executor is wired. Kelapa remains excluded by D-001.
+- AT-039 20%; AT-005 55%; AT-006 15%; AT-021 65%. No percentages changed. D-009 active.
+- Watchdog remains owner-reported as a read-only GitHub Copilot agent, but exact file path/repository/branch has not been identified in the accessible project trees. No Copilot review/check was present on inspected commit checks; no open or closed PRs were returned by the repository query. Do not claim the watchdog ran or did not exist; its execution remains unverified pending exact location/logs.
