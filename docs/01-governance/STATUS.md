@@ -542,3 +542,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Cabai regression fixture uses otherCost 2.500 / outputUnit unit, unlike live config 4.500 / kemasan; fixture pass does not verify live cost. No jagung case was found in the inspected runtime test file.
 - No runtime code, recipe, physical conversion, price, yield, task percentage or owner decision changed. AT-039 remains 20%; AT-005 55%; AT-006 15%; AT-008 50%; AT-021 65%.
 - Last source/test CI remains exact SHA `d679267badfa1a860552d92209dc438475fc2afb`, run `51712517501`, success. The audit/governance commits are documentation-only and are not covered by that CI run.
+
+
+## 2026-12-25 — additional BPS and BSF/maggot evidence indexed
+
+- Added five claim-level source records to the existing production evidence registry: three BPS 2025 publication frames (livestock figures, livestock establishments, crop producer prices) and two Indonesian 2026 BSF/maggot feed studies.
+- Registry source count increases from 28 to 33; recipe count remains 0. All new claims remain `research_only`; no game parameter, BOM, HPP, yield, FCR default, physical conversion or runtime behavior was promoted.
+- Exact verified metadata: BPS livestock establishment survey includes 2025 workers, livestock, production costs and revenue; BPS crop producer prices cover 37 provinces excluding DKI Jakarta; livestock/fisheries producer prices cover 38 provinces. The Rahmita et al. broiler experiment and Mahardika et al. BSF-feed feasibility study provide study-specific evidence only.
+- Full numeric BPS table extraction and the full BSF case-study cost-boundary audit remain open. No TODO percentages changed. Source/data changes require exact-SHA CI before being described as validated.

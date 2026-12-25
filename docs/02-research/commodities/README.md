@@ -14,3 +14,7 @@ Canonical documents:
 - social-media-evidence/: structured, claim-level intake for YouTube/vidIQ and other social-media leads. Each record separates observed statements from corroborated findings, records primary-source locators and conflicts, and keeps unverified costs/yields/prices blocked. Current pilots: `SOCIAL-PINEAPPLE-001` (external Tier 1 reference case, outside the 60-item catalogue), `SOCIAL-CABAI-001` (owner commodity `cabai_rawit`, Tier 1 producer interview; financial/yield claims remain unaudited), and `SOCIAL-SAMBAL-001` (cabai merah + cabai rawit → sambal kecombrang 135 g; real business/process and listed retail prices corroborated, recipe/HPP incomplete, commercial tier assignment blocked by Tier 4 taxonomy conflict).
 
 Translation destination: docs/03-economic-translation/, then approved parameters into existing commodity/catalogue and market-engine structures. Research prices are not copied directly as game prices. The DOCX audit is an intake/quality gate, not a claim that every page has been transcribed.
+
+## Research intake update — 2026-12-25
+
+New source records in the canonical production evidence registry: three BPS 2025 official publication frames and two Indonesian 2026 BSF/maggot feed studies. They expand source coverage only. The BPS numeric tables and full cost boundary of the BSF feed case study are not yet extracted; the broiler trial is study-specific. All claims remain `research_only`; no recipe, HPP, FCR default, feed substitution parameter, or runtime price is approved.

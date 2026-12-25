@@ -48,3 +48,21 @@ Intake: 25 December 2026. This is a research layer, not an approved game-price, 
 - Query is read-only. It does not set prices, FCR, feed formula, crop yield, BOM, HPP, machine cost, CAPEX, depreciation or physical conversion.
 - Registry remains `staging_blocked`; `recipes` remains empty; quantity contract remains `unconverted_simulation_market_units`.
 - All new claims remain research-only or blocked pending further evidence and owner approval.
+
+
+## New Indonesian research and official source intake — 2026-12-25
+
+| Record | Verified publication metadata / abstract claim | Applicability and limitation |
+|---|---|---|
+| `JOURNAL-ID-BSF-BROILER-IOFC-2026` | Rahmita, Nova & Hellyward, *Andalasian Livestock* (2026), DOI [10.25077/alive.v3.n2.p208-215.2026](https://doi.org/10.25077/alive.v3.n2.p208-215.2026). Abstract reports a 100-broiler, seven-week experiment, 5 treatment levels, 4 replications; feed intake 672.22 g/bird/week, weight gain 324.54 g/bird/week, FCR 2.08 at the reported 15% maggot-meal inclusion, and highest IOFC Rp1,097/bird at 11.25% substitution. | Direct experimental evidence for the study's broiler/diet conditions only. IOFC is not net profit; maggot production HPP and commercial feed formulation remain unknown. `research_only`. |
+| `JOURNAL-ID-BSF-FEED-FEASIBILITY-2026` | Mahardika, Rusdianto & Aisyah, EDUFORTECH 11(1) (2026), pp. 14–26. Abstract reports one Jember farmer-group case producing 50 kg/day since late 2024; HPP Rp11,655/kg, selling price Rp14,000/kg, BEP 8,135 packs, NPV Rp134,895,741, IRR 43.79%, Net B/C 1.16 and payback 1.356 years. | Single-case financial evidence. Full-text extraction required to establish BOM, substrate, moisture, energy, labor, packaging, CAPEX/depreciation, capacity utilization and financial assumptions. `research_only`. |
+
+## New BPS source frames — 2026-12-25
+
+| Record | Publication coverage | Numeric extraction status |
+|---|---|---|
+| `BPS-LIVESTOCK-FIGURES-2025` | *Livestock in Figures 2025*, released 2026-01-09; livestock population, production, consumption, supply-demand, trade and prices. | Full table extraction pending; metadata only. |
+| `BPS-LIVESTOCK-ESTABLISHMENTS-2025` | *The Large and Small Livestock Establishment Statistics 2025*, released 2026-07-15; establishment profiles, workers, livestock, production costs and revenue during 2025. | Full tables/methodology pending. |
+| `BPS-AGRI-PRODUCER-PRICE-CROPS-2025` | Monthly rural producer prices during 2025 for food crops, horticulture and smallholder estate crops; 37 provinces excluding DKI Jakarta. | Full table extraction pending by commodity, grade, province, month and unit. |
+
+The records above are indexed in the existing `data/production/recipe-registry.json` source registry. Claims are not recipe rows and are not runtime values. Existing `recipes: []`, `staging_blocked` and `unconverted_simulation_market_units` remain unchanged.

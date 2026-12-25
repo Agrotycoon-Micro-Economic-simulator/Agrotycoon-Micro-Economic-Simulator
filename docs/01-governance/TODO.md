@@ -424,3 +424,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - BPS 2025 *Livestock in Figures* (released 2026-01-09); BPS 2025 large/small livestock establishment statistics (released 2026-07-15); BPS 2025 monthly agricultural producer price publications for crops and livestock/fisheries (released 2026-04-24).
 - Rahmita et al. (2026), BSF meal substitution and broiler performance/IOFC; Mahardika et al. (2026), BSF-based poultry feed business feasibility. Exact numeric claims require full-text/table extraction and validation before registry admission or parameter translation.
 - These leads are not a reason to change task percentages yet. Record the numeric extraction and source validation before increasing AT-002/003/021 or promoting runtime data.
+
+
+- 2026-12-25 source intake checkpoint: five new claim-level records indexed in the existing registry (33 sources total, 0 recipes). AT-021 evidence inventory expanded, but AT-002/AT-003 numeric extraction and AT-006 production model percentages remain unchanged pending full table/method extraction and runtime integration.

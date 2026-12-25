@@ -15,7 +15,8 @@
     "ACADEMIC-OPS-001 is a single-case academic business study for Pecel Lele Berkah, Bandar Lampung. It provides shop-scale throughput and sales context, but is not an audited universal recipe, current price list, or standard HPP. Preserve the 2024 calendar-month and 2024/2025 28-day comparison bases separately; do not extrapolate to other shops or regions.",
     "Schema v1.3.0 adds commodityIds and applicabilityScope to evidence source records and a read-only runtime query API. Research metadata is not price or executable recipe data.",
     "Social-media records SOCIAL-PINEAPPLE-001, SOCIAL-CABAI-001 and SOCIAL-SAMBAL-001 are loaded; claims remain research_only or blocked.",
-    "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted."
+    "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted.",
+    "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending."
   ],
   "sourceRecords": [
     {
@@ -1293,6 +1294,216 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "BPS-LIVESTOCK-FIGURES-2025",
+      "sourceType": "official_statistics",
+      "title": "Livestock in Figures 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/01/09/50771bc6f5761886458558ba/peternakan-dalam-angka-2025.html",
+      "libraryFileId": null,
+      "publishedAt": "2026-01-09",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-LIVESTOCK-FIGURES-2025-C01",
+          "claimType": "disclaimer",
+          "statement": "Publikasi tahunan BPS mencakup populasi ternak, produksi dan konsumsi daging sapi/kerbau, supply-demand, ekspor-impor, harga komoditas peternakan, serta data pendukung.",
+          "locator": "BPS publication metadata and abstract; release 2026-01-09.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-FIGURES-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Angka numerik harus diekstrak per tabel, komoditas, unit, periode dan wilayah; metadata publikasi tidak dapat dipakai sebagai nilai produksi atau harga.",
+          "locator": "Publication download; table-level extraction pending.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sapi_potong",
+        "kerbau",
+        "ayam_pedaging",
+        "ayam_petelur",
+        "bebek",
+        "kambing",
+        "domba",
+        "lele",
+        "nila",
+        "udang_vaname"
+      ],
+      "applicabilityScope": "national_price_frame"
+    },
+    {
+      "sourceRecordId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025",
+      "sourceType": "official_statistics",
+      "title": "The Large and Small Livestock Establishment Statistics 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/07/15/41554c1b1cd7c338a3caf69d/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2025.html",
+      "libraryFileId": null,
+      "publishedAt": "2026-07-15",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C01",
+          "claimType": "capacity",
+          "statement": "Publikasi menyajikan profil perusahaan peternakan besar/kecil, jumlah pekerja, jumlah ternak, biaya produksi dan pendapatan usaha selama 2025; pengumpulan data dilakukan pada 2026.",
+          "locator": "BPS publication abstract, catalog 5303007, publication 05100.26017.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-LIVESTOCK-ESTABLISHMENTS-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Biaya dan pendapatan merupakan indikator perusahaan pada cakupan survei; jangan digeneralisasi ke peternak rumah tangga atau seluruh wilayah tanpa membaca definisi, sampel, tabel dan metodologi.",
+          "locator": "BPS publication metadata and abstract; full table/method extraction pending.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sapi_potong",
+        "sapi_perah",
+        "ayam_pedaging",
+        "ayam_petelur",
+        "bebek",
+        "kambing",
+        "domba"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-AGRI-PRODUCER-PRICE-CROPS-2025",
+      "sourceType": "official_statistics",
+      "title": "Agricultural Producer Price Statistics of Food Crops, Horticulture, and Smallholder Estate Crops Subsectors 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/en/publication/2026/04/24/ab557ad3c44be1254c87c5aa/statistik-harga-produsen-pertanian-subsektor-tanaman-pangan-hortikultura-dan-tanaman-perkebunan-rakyat-2025.html",
+      "libraryFileId": null,
+      "publishedAt": "2026-04-24",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-AGRI-PRODUCER-PRICE-CROPS-2025-C01",
+          "claimType": "price",
+          "statement": "Publikasi menyajikan harga produsen bulanan komoditas tanaman pangan, hortikultura dan perkebunan rakyat di wilayah perdesaan selama 2025; cakupan 37 provinsi dan tidak termasuk DKI Jakarta.",
+          "locator": "BPS publication metadata and abstract; catalog 7103012, publication 06200.26010.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-AGRI-PRODUCER-PRICE-CROPS-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Harga produsen bukan harga grosir atau eceran; angka tabel per komoditas, grade, provinsi dan bulan belum diekstrak.",
+          "locator": "BPS publication page; numeric table extraction pending.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "padi",
+        "jagung",
+        "kedelai",
+        "cabai_merah",
+        "cabai_rawit",
+        "bawang_merah",
+        "bawang_putih",
+        "kelapa",
+        "kopi",
+        "kakao"
+      ],
+      "applicabilityScope": "national_price_frame"
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-BSF-BROILER-IOFC-2026",
+      "sourceType": "academic_publication",
+      "title": "The Effect of BSF (Hermetia illucens) Maggot Meal in Diets on Broiler Performance and IOFC",
+      "creatorPublisher": "Ella Rahmita, Tertia Delia Nova & James Hellyward — Andalasian Livestock, Universitas Andalas",
+      "sourceLocator": "https://alive.lppm.unand.ac.id/index.php/alive/article/view/70",
+      "libraryFileId": null,
+      "publishedAt": "2026",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-BSF-BROILER-IOFC-2026-C01",
+          "claimType": "quantity",
+          "statement": "Eksperimen menggunakan 100 broiler DOC hingga umur tujuh minggu dalam 20 kandang box, lima ekor per kandang, dengan lima perlakuan dan empat ulangan; tepung maggot menggantikan 0%, 25%, 50%, 75%, dan 100% dari kebutuhan tepung ikan yang ditetapkan sebesar 15% dalam ransum.",
+          "locator": "Abstract, experimental design and treatments; DOI 10.25077/alive.v3.n2.p208-215.2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-BROILER-IOFC-2026-C02",
+          "claimType": "yield",
+          "statement": "Pada perlakuan substitusi tepung maggot 15% yang dilaporkan, konsumsi pakan rata-rata 672,22 g/ekor/minggu, pertambahan bobot 324,54 g/ekor/minggu, dan FCR 2,08; tidak berbeda signifikan untuk konsumsi, pertambahan bobot dan FCR hingga tingkat substitusi tersebut.",
+          "locator": "Abstract, results/conclusion; DOI 10.25077/alive.v3.n2.p208-215.2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-BROILER-IOFC-2026-C03",
+          "claimType": "cost",
+          "statement": "IOFC rata-rata tertinggi pada perlakuan substitusi 11,25% sebesar Rp1.097/ekor; bukan laba bersih usaha dan tidak mengungkap HPP penuh produksi maggot.",
+          "locator": "Abstract, IOFC result; DOI 10.25077/alive.v3.n2.p208-215.2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation"
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026",
+      "sourceType": "academic_publication",
+      "title": "Analisis Kelayakan Usaha dan Strategi Pemasaran Produk Pakan Unggas berbasis Maggot BSF",
+      "creatorPublisher": "Nidya Shara Mahardika, Andrew Setiawan Rusdianto & Nurul Aisyah — EDUFORTECH 11(1), Universitas Pendidikan Indonesia",
+      "sourceLocator": "https://ejournal.upi.edu/index.php/edufortech/article/view/89435",
+      "libraryFileId": null,
+      "publishedAt": "2026-03-09",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C01",
+          "claimType": "capacity",
+          "statement": "Studi kasus Kelompok Tani Tirto Bakti II, Sukamakmur, Jember, menyebut produksi pakan berbasis BSF sebesar 50 kg/hari sejak akhir 2024.",
+          "locator": "Abstract, case description; EDUFORTECH Vol. 11 No. 1 (2026), pp. 14–26.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C02",
+          "claimType": "cost",
+          "statement": "Abstrak melaporkan HPP Rp11.655/kg, harga jual Rp14.000/kg, BEP 8.135 kemasan, NPV Rp134.895.741, IRR 43,79%, Net B/C 1,16 dan payback 1,356 tahun; angka adalah hasil satu studi kasus dan belum diekstrak komponen biayanya dari teks penuh.",
+          "locator": "Abstract; EDUFORTECH Vol. 11 No. 1 (2026), pp. 14–26.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C03",
+          "claimType": "disclaimer",
+          "statement": "HPP dan kelayakan satu kelompok usaha tidak otomatis menjadi biaya standar atau harga nasional; perlu cek BOM, substrat, kadar air, energi, tenaga kerja, kemasan, mesin, depresiasi, kapasitas, pembiayaan dan metode BEP/NPV/IRR.",
+          "locator": "Abstract and full-text PDF link; detailed cost-boundary extraction pending.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation"
     }
   ]
 }
