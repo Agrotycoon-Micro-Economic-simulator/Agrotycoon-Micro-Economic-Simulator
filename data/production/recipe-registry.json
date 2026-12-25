@@ -2808,6 +2808,68 @@
         "patin"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Produsen Pertanian Subsektor Tanaman Pangan, Hortikultura, dan Tanaman Perkebunan Rakyat 2024",
+      "creatorPublisher": "Badan Pusat Statistik, Direktorat Statistik Harga",
+      "sourceLocator": "Catalogue 7103012, publication 06200.25011, released 22 April 2025; Tables 2.1.13 (sawi, p.79), 2.2.1 (alpukat, p.93), 2.2.3 (durian, p.99), 2.2.7 (melon, p.111), 2.2.8 (nanas, p.114).",
+      "libraryFileId": null,
+      "publishedAt": "2025-04-22",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024-C01",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata sawi 2024 sebesar Rp857.528 per 100 kg.",
+          "locator": "BPS Statistik Harga Produsen Pertanian 2024, Table 2.1.13, printed page 79, National/Average column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024-C02",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata alpukat 2024 sebesar Rp1.548.425 per 100 kg.",
+          "locator": "BPS Statistik Harga Produsen Pertanian 2024, Table 2.2.1, printed page 93, National/Average column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024-C03",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata durian 2024 sebesar Rp333.870 per 10 buah; unit per 10 buah dipertahankan.",
+          "locator": "BPS Statistik Harga Produsen Pertanian 2024, Table 2.2.3, printed page 99, National/Average column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024-C04",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata melon 2024 sebesar Rp936.665 per 100 kg.",
+          "locator": "BPS Statistik Harga Produsen Pertanian 2024, Table 2.2.7, printed page 111, National/Average column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-HORTICULTURE-PRODUCER-PRICE-2024-C05",
+          "claimType": "other",
+          "statement": "Harga produsen nasional rata-rata nanas 2024 sebesar Rp118.907 per 10 buah; unit per 10 buah dipertahankan.",
+          "locator": "BPS Statistik Harga Produsen Pertanian 2024, Table 2.2.8, printed page 114, National/Average column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sawi",
+        "alpukat",
+        "durian",
+        "melon",
+        "nanas"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
