@@ -1126,6 +1126,39 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"national_annual_provisional_reference_only_no_per_vine_yield",
   note:"These are provisional national production figures in a ministry performance report, not BPS final production tables. Product quality/processing basis is not stated; retain as separate research evidence."
  },
+ aquacultureProducerPrices2024:{
+  geography:"Indonesia",
+  referenceYear:2024,
+  marketStage:"producer",
+  unit:"Rp/kg",
+  status:"official_bps_monthly_national_average_and_annual_average",
+  source:{
+   publisher:"Badan Pusat Statistik, Direktorat Statistik Harga",
+   title:"Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024",
+   catalogue:"7103013",
+   publicationNumber:"06200.25012",
+   url:"https://www.bps.go.id/id/publication/2025/07/15/0b6f14c5c9e2e9a0a5f6c1a2/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html",
+   extractionMirror:"https://assets.dataindonesia.id/2025/09/20/1758375725357-43-statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.pdf",
+   qualityStatus:"official_bps_producer_price_observation"
+  },
+  monthlyNational:{
+   lele:[29050,29068,29325,29513,29443,29384,29334,29339,29349,29318,29247,29338],
+   nila:[35140,35197,35530,35801,35525,35476,35487,35645,35681,35643,35764,36024],
+   gurami:[50078,49561,50409,51310,50506,51090,50566,50640,50881,50917,51230,51219]
+  },
+  annualAveragesRpKg:{
+   lele:29309,nila:35576,gurami:50700,patin:27227
+  },
+  tableLocators:{
+   gurami:"Table 2.2.2, printed page 156",
+   lele:"Table 2.2.3, printed page 159",
+   nila:"Table 2.2.6, printed page 168",
+   patin:"Table 2.2.7, printed page 171"
+  },
+  productScope:"aquaculture producer price, Rp/kg; not retail consumer price, live fish stock, feedmill price, or processed product",
+  runtimeUse:"historical_producer_price_reference_only_no_runtime_price_overwrite",
+  note:"Annual averages are BPS reported national average column. Monthly national series are stored for gurami, lele and nila. Patin annual average is recorded from the published annual average column; monthly national row values were not transcribed in this batch."
+ },
  aquacultureProduction2024Validated:{
   geography:"Indonesia",
   referenceYear:2024,
