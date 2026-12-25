@@ -9,7 +9,7 @@ const registry=JSON.parse(fs.readFileSync(path.join(root,'data/production/recipe
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,9);
+ assert.equal(result.sourceCount,registry.sourceRecords.length);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
