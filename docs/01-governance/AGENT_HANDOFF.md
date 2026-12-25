@@ -656,3 +656,13 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Broader gate audit: `DECISIONS.md` contains D-001–D-012 as the canonical owner decision register, but its `active` state is design status, not runtime authorization. No machine-readable resolver was found.
 - Fiscal engine, recipe registry, generic price translator and inflation engine each accept decision/approval reference strings or status flags without resolving the reference and its scope against the canonical owner register. Generic translator can return runtimeEligible from `ownerApproved` + non-empty `approvalId` + `approved_parameter`; fiscal engine derives runtimeEligible from `approvalStatus`. These are unresolved approval-integrity gaps; crosswalk currently remains preview-only.
 - Added explicit acceptance requirements to the fiscal contract, TODO and DECISIONS governance note. No code/runtime behavior or task percentage changed. Do not create a parallel decision authority; a machine-readable representation must be verifiably derived from the canonical register.
+
+
+## 2026-12-25 — owner approval resolver continuation
+
+- Implemented a single shared approval/evidence resolver without replacing existing engines. Decision metadata is generated from canonical `DECISIONS.md` and guarded by a Git-blob drift check.
+- Resolver checks exact decision ID, scope key/value set, effective date, active status and revocation order; source resolution checks exact source/claim ownership and evidence eligibility; transaction resolution checks verified document IDs against the event/source and required document types.
+- Integrated with the existing price translator, inflation calculator, government fiscal ledger and production recipe registry. All current canonical decisions have no runtime grants; legacy free-form approval strings/status flags no longer authorize runtime.
+- CI run `51747410743` passed on exact source/test SHA `6c8ac750c6441702ad6bef88f9632c3ca3e59205`. This SHA is the tested code checkpoint; subsequent documentation-only commit is not covered by that run.
+- Fiscal adapter remains read-only; no canonical transaction-document registry is yet populated/wired. Fiscal runtime activation remains blocked. Registry remains 40 source records / 0 recipes. No game values or task percentages changed.
+- File `/undefined` is a duplicate CSV QA note first introduced by the 21 December HS6 integrity correction; content is already represented in QA documentation. It was not deleted because D-010 requires owner approval for deletion.
