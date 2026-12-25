@@ -240,3 +240,20 @@ The existing implementation was inspected at `js/government_fiscal_adapter.js` v
 5. **Required next engineering slice:** locate and wire the existing canonical decision source; add source-record resolution and event-family constraints; then extend tests for invalid/missing/revoked decisions, mismatched source claim, duplicate documents, partial receipts/payments, idempotent retries, rollback and save/restore. Preserve the read-only adapter until every blocker is demonstrably closed.
 
 No live fiscal posting, tax rate, subsidy, HPP, procurement price, reserve valuation, debt, interest or budget parameter is activated by this audit.
+
+
+## 13.7 Cross-engine decision/source resolver audit — 2026-12-25
+
+A broader audit checked the existing canonical owner decision register and the runtime gates in the fiscal, recipe-registry, price-translation and inflation modules.
+
+- `docs/01-governance/DECISIONS.md` is the canonical human-readable owner decision register. It contains D-001 through D-012 and explicitly states that `active` means the design rule remains active, not that implementation/runtime activation is complete. No machine-readable decision resolver or parameter/event-scoped runtime approval register was found in the repository tree.
+- `js/government_fiscal_engine.js`: owner-approved posting requires a non-empty `decisionId`, but no lookup or scope validation is performed; `runtimeEligible` is derived directly from `approvalStatus`. A non-empty `sourceRecordId` is required but is not resolved to a canonical source record or supporting transaction documents.
+- `js/production_recipe_registry.js`: the runtime recipe predicate checks recipe status, approval status, runtime gate, evidence status, source verification and claim eligibility, but does not resolve the recipe's decision ID against the owner register or verify that the decision authorizes that recipe/process/actor/tier and effective period.
+- `js/economic_price_translation.js`: the generic calibration preview can return `runtimeEligible:true` from `ownerApproved`, a non-empty `approvalId`, and the `approved_parameter` string alone. It does not resolve the approval reference. The current commodity crosswalk still labels its regional translation as preview and does not apply runtime prices.
+- `js/inflation_engine.js`: the Laspeyres calculator requires a decision ID for an owner-approved basket and approved price observations, but does not resolve the ID to the canonical owner decision register or validate its scope.
+
+**Required control:** all four paths must consume one resolver that checks the canonical owner decision source and validates decision ID, exact parameter/event family, commodity/actor/tier/region scope, unit/denominator, evidence lineage, effective period and supersession/revocation. Do not create an independent parallel decision registry. A machine-readable artifact is acceptable only as a verifiable generated representation of `DECISIONS.md`, with drift detection and fail-closed behavior. Current D-001–D-012 are not blanket fiscal/runtime authorizations.
+
+**Required source control:** source IDs and claim IDs must resolve to the canonical evidence registry, and transaction postings must additionally match actual documents/receipts/payments. A source locator or research observation alone is not proof that a purchase, stock movement, cash payment or fiscal liability occurred.
+
+**Current state:** recipe registry remains 40 source records / 0 recipes; fiscal adapter remains read-only; no price, tax, subsidy, reserve, debt, interest or inflation basket has been promoted. Do not increase AT-004/AT-005/AT-029/AT-030/AT-031/AT-035 percentages until resolver, source matching, tests and end-to-end consumers are implemented and verified.

@@ -486,3 +486,12 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 - Run `51743163850` on `bf6a72dc41b62cbf2bb0e85309e13d58b5ada2eb` failed only in the schema test's explicit C03 assertion, which still expected `research_only` despite the record being corrected to `blocked`. Runtime test and the registry's general conflict gate already enforce the correct rule.
 - Updated the stale assertion to expect `blocked`. No data rule or validator changed. New exact-SHA CI pending.
+
+
+## 2026-12-25 — cross-engine approval/source resolver audit
+
+- **AT-004/AT-005/AT-029/AT-030/AT-031/AT-035 gate finding:** `DECISIONS.md` is the canonical human-readable owner register (D-001–D-012); `active` means design remains active, not runtime permission. No machine-readable decision resolver was found.
+- Audited gaps: fiscal ledger accepts a non-empty decisionId and derives runtimeEligible from approvalStatus without resolving scope; production recipe registry checks evidence/status gates but does not resolve recipe decisionId; generic price translator can return runtimeEligible from ownerApproved + non-empty approvalId + `approved_parameter` string; inflation engine requires decisionId but does not resolve it. Current commodity crosswalk remains preview-only.
+- Required common control: resolve decision ID against the canonical owner register; check parameter/event family, commodity, actor/tier/region, unit/denominator, effective period, supersession/revocation and evidence lineage. Any generated machine representation must be verifiably derived from `DECISIONS.md`, not an independent parallel authority.
+- Required source control: resolve sourceRecordId/claimId against canonical registry and match fiscal transaction to invoice/PO/receipt/payment or equivalent transaction documents. Research evidence cannot stand in for an executed transaction.
+- No engine/runtime behavior was changed in this audit. Fiscal adapter remains read-only; recipe registry remains 40 sources / 0 recipes; no game price, tax, subsidy, inventory valuation, debt, interest or inflation basket promoted. Percentages unchanged.

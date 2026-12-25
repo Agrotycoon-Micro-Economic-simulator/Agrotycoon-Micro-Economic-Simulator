@@ -23,3 +23,10 @@ Register ini hanya memuat keputusan owner yang eksplisit. Usulan agent bukan kep
 - Keputusan yang diganti harus ditandai `superseded` dan menunjuk ID pengganti; jangan menghapus jejaknya.
 - Jika dua instruksi owner tampak bertentangan, hentikan implementasi dan minta klarifikasi.
 - Keputusan desain aktif tidak sama dengan fitur yang sudah selesai. Status implementasi dilaporkan terpisah di `docs/STATUS.md`.
+
+
+## Batas persetujuan runtime
+
+Status `active` pada tabel di atas berarti keputusan desain owner masih berlaku; status itu **bukan** persetujuan otomatis untuk mengaktifkan parameter atau posting runtime. D-001 sampai D-012 tidak boleh ditafsirkan sebagai persetujuan menyeluruh atas tarif pajak, subsidi, belanja, HPP, harga pembelian, stok fisik, utang, bunga, atau posting fiskal. Setiap aktivasi memerlukan keputusan owner yang secara eksplisit mencakup objek/parameter atau jenis event, ruang lingkup, sumber bukti, periode efektif, batas nilai/unit, dan status pencabutan/penggantian bila ada.
+
+Engine tidak boleh menganggap string `decisionId` atau `approvalId` yang tidak kosong sebagai bukti persetujuan. Resolver runtime harus memeriksa ID dan ruang lingkup terhadap register keputusan kanonik ini. Representasi machine-readable, bila dibutuhkan, harus diturunkan dan diverifikasi terhadap register ini; bukan menjadi sumber keputusan paralel yang dapat berbeda sendiri.
