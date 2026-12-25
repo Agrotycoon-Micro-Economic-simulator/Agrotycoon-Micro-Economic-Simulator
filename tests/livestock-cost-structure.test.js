@@ -107,6 +107,6 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   const enterpriseGoat=api.getEnterpriseCensusEvidenceForCommodity("kambing").costProfile;
   const goatAllocation=econ.allocatePublishedCostStructure(1000000,enterpriseGoat);
   assert.equal(goatAllocation.lines.find(x=>x.component==="labor").allocatedAmount,521800);
-  assert.equal(goatAllocation.observedShareTotalPercent,100);
+  assert.ok(Math.abs(goatAllocation.observedShareTotalPercent-100)<1e-9);
 
 });
