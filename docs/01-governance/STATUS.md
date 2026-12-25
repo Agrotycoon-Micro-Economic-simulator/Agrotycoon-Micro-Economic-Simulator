@@ -601,3 +601,6 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 - Hardened the existing generic translator: evidence classes are allowlisted to empirical/source-backed classes; owner design parameters and experimental assumptions cannot masquerade as observations. Runtime eligibility now requires `ownerApproved`, a non-empty `approvalId`, and exact `runtimeGate: approved_parameter`. A boolean alone is insufficient.
 - Added regression coverage for unsupported evidence classes, missing approval reference, legacy boolean gate and valid explicit approval reference. This remains a preview-level guard; downstream approval-registry lookup is still required before any live runtime activation.
+
+
+- Source locator correction: the corn-policy journal page exposes a malformed/abbreviated DOI string in its page metadata. The registry now uses the verified canonical journal article URL rather than guessing a DOI resolver. Article metadata (Vol. 28 No. 2, 2026, pp. 96–107; published 14 July 2026) remains unchanged.
