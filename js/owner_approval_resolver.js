@@ -56,7 +56,8 @@
       const registry=request.registry;
       if(!registry||!Array.isArray(registry.documents)) return denied("transaction_document_registry_unavailable");
       if(!transactionRegistryApi||typeof transactionRegistryApi.validateRegistry!=="function") return denied("transaction_document_registry_validator_unavailable");
-      const registryValidation=transactionRegistryApi.validateRegistry(registry);\n      if(!registryValidation.valid) return denied("transaction_document_registry_invalid",{registryErrors:registryValidation.errors});
+      const registryValidation=transactionRegistryApi.validateRegistry(registry);
+      if(!registryValidation.valid) return denied("transaction_document_registry_invalid",{registryErrors:registryValidation.errors});
       const required=requiredDocuments[request.eventType];
       if(!required) return denied("transaction_document_requirements_undefined",{eventType:request.eventType||null});
       const supplied=Array.isArray(request.documentIds)?request.documentIds:[];
