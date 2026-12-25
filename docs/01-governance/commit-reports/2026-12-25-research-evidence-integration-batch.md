@@ -62,7 +62,7 @@
 - These exact-SHA results cover Node regressions and the configured browser/E2E steps. Later documentation-only commits do not inherit a new CI verification claim.
 
 ## Unresolved gates
-- Catfish–BSF Budikdamber paper has a DOI metadata discrepancy between SINTA/GARUDA and a ResearchGate copy; retain as research-only and block stronger promotion until publisher metadata is confirmed.
+- Catfish–BSF Budikdamber paper identity is corroborated by SINTA's official journal profile (DOI 10.51852/bv40xe75); one ResearchGate copy has a secondary DOI typo. The study remains research-only because full commercial mass balance and HPP are unavailable.
 - Full text remains to be extracted for some journal leads; BPS 2025 livestock/fisheries numeric tables are indexed but not yet ingested.
 - Cross-species and cross-region results are not transferable defaults.
 - AT-021 remains 65%; AT-001 65%, AT-005 55%, AT-006 15%, AT-008 50%, AT-039 20% unchanged. D-001 immutable; D-009 active; Tier 4 semantic conflict unresolved.
@@ -83,3 +83,10 @@
 
 ### 20. `f6ef4daa4b7904068d1744e149ef7d46758d05b7`
 - Clarified the maize meta-analysis wording: 65% is reported as the urea mix ratio in the abstract; the record no longer asserts that it specifically means controlled-release urea. Documentation-only correction.
+
+
+### 21. `e2a10ad6316634d78dcbb218d6a40d12815ec55e`
+- Resolved the catfish–BSF Budikdamber article's canonical DOI against SINTA's official journal profile (10.51852/bv40xe75); a different DOI in a ResearchGate copy is treated as a secondary-copy typo. Source remains research-only. Targeted regression run `51720500397` succeeded on this exact SHA.
+
+### 22. `362356af31bd32f3fce95c4f329fd93e7f3ffd95`
+- Updated the academic register and handoff notes to reflect SINTA's canonical DOI and remove the incorrect statement that publisher confirmation was still pending. Documentation-only.
