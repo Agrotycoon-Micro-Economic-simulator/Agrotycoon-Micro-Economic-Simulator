@@ -131,3 +131,20 @@ test("payment allocations are checked per invoice rather than only against the c
  const result=reconciliation.reconcileTransactionDocuments({event:{...event,transactionDocumentIds:[...event.transactionDocumentIds,"INV-2","PAY-2"]},registry:r});
  assert.ok(result.errors.includes("payment_allocation_exceeds_invoice:INV-1"));
 });
+
+
+test("a valid document link does not mask an unrelated external reference",()=>{
+ const r=fixture();
+ r.documents[1].transactionData.relatedDocumentIds=["PO-1","UNRELATED-DOC"];
+ const result=reconciliation.reconcileTransactionDocuments({event,registry:r});
+ assert.ok(result.errors.includes("related_document_reference_not_in_event_set:GRN-1"));
+});
+
+test("invoice linked to multiple purchase orders is blocked without explicit line allocation",()=>{
+ const r=fixture();
+ const secondPo=doc("PO-2","purchase_order",{currency:"IDR",subtotalAmount:100,taxAmount:0,totalAmount:100,lineItems:[{commodityId:"corn",quantity:1,quantityUnit:"kg",unitPrice:100,lineAmount:100}]});
+ r.documents.push(secondPo);
+ r.documents[2].transactionData.relatedDocumentIds=["PO-1","PO-2"];
+ const result=reconciliation.reconcileTransactionDocuments({event:{...event,transactionDocumentIds:[...event.transactionDocumentIds,"PO-2"]},registry:r});
+ assert.ok(result.errors.includes("invoice_multiple_purchase_orders_require_explicit_line_allocation:INV-1"));
+});
