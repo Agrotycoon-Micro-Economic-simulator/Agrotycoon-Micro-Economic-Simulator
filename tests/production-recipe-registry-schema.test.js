@@ -1,0 +1,75 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const schema = JSON.parse(fs.readFileSync(path.join(root, 'data/production/recipe-registry.schema.json'), 'utf8'));
+const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/production/recipe-registry.json'), 'utf8'));
+
+test('production recipe registry is versioned and keeps physical conversion blocked', () => {
+  assert.equal(schema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(schema.$id, 'urn:agrotycoon:production-recipe-bom-registry:v1.3');
+  assert.equal(registry.schemaVersion, '1.3.0');
+  assert.equal(registry.status, 'staging_blocked');
+  assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
+  assert.deepEqual(registry.recipes, []);
+  assert.equal(registry.sourceRecords.length, 28);
+  assert.ok(registry.sourceRecords.some((source) => source.sourceRecordId === 'ACADEMIC-OPS-001' && source.sourceType === 'academic_publication'));
+  assert.ok(registry.sourceRecords.every(source => Array.isArray(source.commodityIds) && source.applicabilityScope));
+  assert.ok(schema.$defs.sourceRecord.properties.commodityIds);
+  assert.ok(schema.$defs.sourceRecord.properties.applicabilityScope);
+  assert.equal(registry.sourceRecords[0].sourceType, 'video_library');
+  assert.equal(registry.sourceRecords[0].sourceContext, 'gameplay_reference');
+  assert.equal(registry.sourceRecords[0].verificationStatus, 'reviewed_unverified');
+  assert.ok(registry.sourceRecords[0].claims.some((claim) => claim.claimType === 'disclaimer' && claim.operationalEligibility === 'blocked'));
+  assert.ok(registry.sourceRecords[0].claims.filter((claim) => claim.claimType !== 'disclaimer' && claim.status !== 'conflict').every((claim) => claim.operationalEligibility === 'research_only'));
+  assert.ok(registry.sourceRecords[0].claims.some((claim) => claim.status === 'conflict' && claim.operationalEligibility === 'blocked'));
+  assert.equal(registry.sourceRecords[1].sourceRecordId, 'OWNER-BIZ-001');
+  assert.equal(registry.sourceRecords[1].sourceType, 'owner_business_record');
+  assert.equal(registry.sourceRecords[1].verificationStatus, 'owner_confirmed');
+  assert.ok(registry.sourceRecords[1].claims.some((claim) => claim.claimId === 'OWNER-BIZ-001-C03' && claim.operationalEligibility === 'owner_approved'));
+  assert.ok(registry.sourceRecords[1].claims.some((claim) => claim.status === 'conflict' && claim.operationalEligibility === 'blocked'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'online_video'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'recipe_website'));
+  assert.ok(registry.sourceRecords.some((source) => source.sourceType === 'online_media'));
+  assert.ok(registry.sourceRecords.filter((source) => source.sourceRecordId.startsWith('WEB-RECIPE-')).every((source) => source.verificationStatus === 'reviewed_unverified' && source.claims.every((claim) => claim.operationalEligibility === 'research_only')));
+});
+
+test('recipe schema requires chain, actor, product form, process, inputs, outputs, costs and evidence', () => {
+  const recipe = schema.$defs.recipe;
+  for (const key of ['recipeId', 'revision', 'chainId', 'nodeId', 'actorId', 'productionTier', 'processId', 'productFormId', 'quantityContract', 'inputs', 'outputs', 'costLines', 'evidence']) {
+    assert.ok(recipe.required.includes(key), 'missing required recipe field: ' + key);
+  }
+  assert.deepEqual(schema.$defs.input.properties.sourcingMode.enum, ['buy_external', 'make_internal', 'transfer_affiliate', 'hybrid']);
+  assert.deepEqual(schema.$defs.output.properties.role.enum, ['primary', 'byproduct', 'waste']);
+  assert.equal(schema.$defs.input.properties.quantityContract.const, 'unconverted_simulation_market_units');
+  assert.equal(schema.$defs.output.properties.quantityContract.const, 'unconverted_simulation_market_units');
+});
+
+test('schema makes unknown quantities and cost values explicit nulls and requires evidence lineage', () => {
+  assert.ok(schema.$defs.input.properties.qtyPerBatch.type.includes('null'));
+  assert.ok(schema.$defs.output.properties.qtyPerBatch.type.includes('null'));
+  assert.ok(schema.$defs.costLine.properties.amountPerBatch.type.includes('null'));
+  for (const key of ['evidenceClass', 'sourceRecordIds', 'claimIds', 'period', 'geography', 'status']) assert.ok(schema.$defs.evidence.required.includes(key));
+  assert.equal(schema.required.includes('sourceRecords'), true);
+  for (const sourceType of ['video_library', 'owner_business_record', 'online_video', 'recipe_website', 'online_media', 'commercial_menu', 'supplier_quote', 'field_observation']) assert.ok(schema.$defs.sourceRecord.properties.sourceType.enum.includes(sourceType));
+});
+
+const legacyRouteSchema = JSON.parse(fs.readFileSync(path.join(root, 'data/production/legacy-route-map.schema.json'), 'utf8'));
+const legacyRouteMap = JSON.parse(fs.readFileSync(path.join(root, 'data/production/legacy-route-map.json'), 'utf8'));
+
+test('legacy route map schema and data preserve the staging-only fail-closed contract', () => {
+  assert.equal(legacyRouteSchema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(legacyRouteSchema.$id, 'urn:agrotycoon:legacy-production-route-map:v1.0');
+  assert.equal(legacyRouteMap.schemaVersion, '1.0.0');
+  assert.equal(legacyRouteMap.status, 'staging_blocked');
+  assert.equal(legacyRouteMap.quantityContract, 'unconverted_simulation_market_units');
+  assert.equal(legacyRouteSchema.properties.status.const, 'staging_blocked');
+  assert.equal(legacyRouteSchema.properties.quantityContract.const, 'unconverted_simulation_market_units');
+  assert.equal(legacyRouteSchema.$defs.record.properties.physicalConversionEnabled.const, false);
+  assert.ok(legacyRouteSchema.$defs.record.properties.recipeId.type.includes('null'));
+  assert.ok(legacyRouteSchema.$defs.record.properties.productFormId.type.includes('null'));
+  assert.equal(legacyRouteMap.records.length, 2);
+  assert.ok(legacyRouteMap.records.every(route => route.status === 'blocked_missing_recipe_and_identity' && route.physicalConversionEnabled === false));
+});

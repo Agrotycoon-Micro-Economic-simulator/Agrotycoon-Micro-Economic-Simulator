@@ -430,6 +430,3 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 implementation gap from code audit: `unit_economics.js` previously recognized only four evidence kinds and rejected owner business/manual calculation, official-statistic aliases, technical demonstration and secondary-claim classes. AT-020/AT-021 now require these claim classes to be recognized without converting design parameters into empirical facts. Runtime promotion remains separately gated.
-
-
-- 2026-12-25 translator enhancement: AT-004/AT-035 now have an initial generic multi-source calibration function in the existing price translator, with strict normalized-comparability and explicit-weight contracts. This is a preview/calibration primitive only; it does not yet cover all non-price parameter families, crosswalk mapping, runtime integration or complete 60-commodity coverage. Do not increase task percentages.

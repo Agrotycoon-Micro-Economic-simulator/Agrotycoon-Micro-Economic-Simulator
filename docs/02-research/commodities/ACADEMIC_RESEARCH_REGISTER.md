@@ -1,0 +1,68 @@
+# Academic research register — agriculture, livestock and aquaculture
+
+Intake: 25 December 2026. This is a research layer, not an approved game-price, HPP, recipe or yield table.
+
+## Evidence rules
+- Preserve species/breed, age, feed form, location, duration, treatment, denominator and endpoint with every number.
+- Prefer local Indonesian studies for local production parameters. International studies are comparative evidence, not local defaults.
+- FCR, yield or treatment ratio is not a universal recipe and is not automatically a game parameter.
+- Listing prices, producer prices, gross turnover and accounting profit remain separate.
+- Incomplete text, DOI conflicts, unextracted tables and non-comparable data remain research-only or blocked.
+- CAPEX, labor, energy, substrate, waste, logistics, depreciation and maintenance require separate evidence before full HPP.
+
+## Indonesian journal studies
+
+| Record | Source and findings | Scope / limitation |
+|---|---|---|
+| `JOURNAL-ID-SORGHUM-PELLET-2025` | Agripet 25(2), 2025, DOI 10.17969/agripet.v25i2.43484. SE2 0.50% cellulase: protein 19.97%, crude fiber 1.12% vs control 11.33% and 3.86%; 100% enzymatic sorghum had best pellet physical/organoleptic result. | Lab and pellet tests, not live broiler FCR. |
+| `JOURNAL-ID-FERMENTED-WASTE-BROILER-2025` | Agripet 25(2), 2025, DOI 10.17969/agripet.v25i2.42751. Vegetable waste (5 kg per silage bag, moisture 60–70%) fermented anaerobically for 21 days; fish-waste flour levels 0/5/10/15% within the fermented waste fraction; the 10% fish-waste-flour treatment reported FCR 1.34±0.005 vs control 1.50±0.009. The fermented waste fraction was 10% of basal broiler feed in the 8–22 day trial. | Rice-bran and molasses quantities, silage mass balance, energy use, commercial capacity and HPP are not reported. Experimental ration and short age window. |
+| `JOURNAL-ID-IEP-BROILER-2025` | Buletin Peternakan 49(3), 2025, DOI 10.21059/buletinpeternak.v49i3.108567. 196 male broilers, 0/4/6/8% infertile egg powder; digestibility and growth improved, FCR decreased. | Abstract does not give exact FCR; collection/drying costs unavailable. |
+| `JOURNAL-ID-INDIGENOUS-CHICKEN-2026` | JIPT 9(2), 2026, DOI 10.25047/jipt.v9i2.6502. 168 village chicks, 10 weeks; T0 FCR 3.35, FE 37.20%; T2/T3 FCR 4.47, FE 25–28%. | Ayam kampung, not commercial broiler; cross-species only. |
+| `JOURNAL-ID-CORN-FEED-POLICY-2026` | Animal Production 28(2), 2026, article URL https://jap.fapet.unsoed.ac.id/index.php/JAP/article/view/453 (journal page displays a truncated DOI, so no full DOI is asserted). 68 monthly observations Jan 2020–Aug 2025; estimated feed-cost effect Rp78.28/kg broiler and Rp69.84/kg layer. | Full article extraction pending; policy-period estimate, not current price. |
+| `JOURNAL-ID-LIVESTOCK-TERMS-TRADE-2026` | JIPT 9(2), 2026, DOI 10.25047/jipt.v9i2.6404. VAR on 72 monthly BPS observations 2019–2024; no long-run NTP/NTUP cointegration, but short-run effects. | Subsector macro indicator, not per-commodity HPP. |
+| `JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025` | Jurnal Agroekoteknologi dan Agribisnis 9(2), 2025. Maggot media: rice residue, vegetable waste, coconut residue, mixture; catfish feeding pellet/maggot/50:50. Mixed substrate best; 50% and 100% maggot did not significantly change catfish length/weight or pakcoy yield. | SINTA's official journal profile confirms DOI 10.51852/bv40xe75; one ResearchGate copy prints a different DOI, so SINTA/publisher metadata is canonical. No FCR/full HPP. |
+| `JOURNAL-ID-BSFL-SUBSTRATE-2024` | Buletin Peternakan 48(3), 2024, DOI 10.21059/buletinpeternak.v48i3.87557. BSF 19 days; tofu waste gave 280.75±4.99 g total biomass, Azolla higher protein percentage. | Substrate-dependent; no universal waste conversion ratio. |
+| `JOURNAL-ID-SHRIMP-BSFL-2024` | Jurnal Perikanan UGM 26(2), 2024, DOI 10.22146/jfs.97636. Three vannamei ponds; 34% fishmeal replacement by BSF meal did not alter growth, but omega-3/6 fell. | Vannamei only; not lele/nila/ayam. |
+| `JOURNAL-ID-MAGGOT-OIL-TILAPIA-2023` | Depik 12(2), 2023, DOI 10.13170/depik.12.2.29962. Saline tilapia trial; 1.5 ml maggot oil/100 g feed yielded FCR 1.13±0.05 and survival 100%. | Oil, not whole maggot or meal. |
+
+## International studies
+
+| Record | Source and findings | Scope / limitation |
+|---|---|---|
+| `JOURNAL-INT-BSFL-TILAPIA-2025` | Aquaculture Science and Management 2(1), 2025, DOI 10.1186/s44365-024-00004-0. Benin tilapia larval trial; 40/50/60% BSFL meal, FCR 2.25±0.05 (T40) to 1.08±0.04 (T60). | Not Indonesian catfish; economic calculation excluded other costs. |
+| `JOURNAL-INT-BSFL-META-FISH-2024` | Comparative Immunology Reports 7, 2024, DOI 10.1016/j.cirep.2024.200162. Meta-analysis of 38 studies; immune/antioxidant effects vary by life stage, fat content, species and dose. | Immune endpoints, not universal FCR/yield. |
+| `JOURNAL-INT-RICE-META-2024` | Irrigation and Drainage, DOI 10.1002/ird.3005. 573 observations from 56 papers; water management and agroecological practices have context-dependent yield and water-productivity effects. | Global synthesis; local soil/season/cultivar validation needed. |
+| `JOURNAL-INT-MAIZE-N-META-2024` | Field Crops Research 318, 2024, DOI 10.1016/j.fcr.2024.109599. Loess Plateau optimum pattern 165.2 kg N/ha with a 65% urea mix ratio (the abstract does not specify the component share in the brief summary). | China-specific, not Indonesian fertilizer recommendation. |
+| `JOURNAL-INT-SORGHUM-BROILER-2024` | Italian Journal of Animal Science, 2024, DOI 10.1080/1828051X.2024.2326307. 150 Ross 308 broilers; white malted sorghum acceptable as maize substitute, but FCR advantages not uniform. | Breed/process/diet differ from Indonesia. |
+
+## Official data source frame
+
+| Record | Source and coverage | Limitation |
+|---|---|---|
+| `BPS-LIVESTOCK-PRODUCER-PRICE-2025` | BPS publication released 24 April 2026; monthly rural producer-price survey for livestock/fisheries during 2025 across 38 provinces. | Numerical tables not yet extracted by commodity, unit, province and month. |
+
+## Engine integration
+
+- All 28 source records are loaded into `data/production/recipe-registry.json` and can be queried through `AgroProductionRecipeRegistry.getResearchEvidence(commodityId)`.
+- `applicabilityScope` distinguishes direct local observations from related-input, cross-species, cross-region, subsector-macro, national-price-frame and unverified-media evidence.
+- Query is read-only. It does not set prices, FCR, feed formula, crop yield, BOM, HPP, machine cost, CAPEX, depreciation or physical conversion.
+- Registry remains `staging_blocked`; `recipes` remains empty; quantity contract remains `unconverted_simulation_market_units`.
+- All new claims remain research-only or blocked pending further evidence and owner approval.
+
+
+## New Indonesian research and official source intake — 2026-12-25
+
+| Record | Verified publication metadata / abstract claim | Applicability and limitation |
+|---|---|---|
+| `JOURNAL-ID-BSF-BROILER-IOFC-2026` | Rahmita, Nova & Hellyward, *Andalasian Livestock* (2026), DOI [10.25077/alive.v3.n2.p208-215.2026](https://doi.org/10.25077/alive.v3.n2.p208-215.2026). Abstract reports a 100-broiler, seven-week experiment, 5 treatment levels, 4 replications; feed intake 672.22 g/bird/week, weight gain 324.54 g/bird/week, FCR 2.08 at the reported 15% maggot-meal inclusion, and highest IOFC Rp1,097/bird at 11.25% substitution. | Direct experimental evidence for the study's broiler/diet conditions only. IOFC is not net profit; maggot production HPP and commercial feed formulation remain unknown. `research_only`. |
+| `JOURNAL-ID-BSF-FEED-FEASIBILITY-2026` | Mahardika, Rusdianto & Aisyah, EDUFORTECH 11(1) (2026), pp. 14–26. Abstract reports one Jember farmer-group case producing 50 kg/day since late 2024; HPP Rp11,655/kg, selling price Rp14,000/kg, BEP 8,135 packs, NPV Rp134,895,741, IRR 43.79%, Net B/C 1.16 and payback 1.356 years. | Single-case financial evidence. Full-text extraction required to establish BOM, substrate, moisture, energy, labor, packaging, CAPEX/depreciation, capacity utilization and financial assumptions. `research_only`. |
+
+## New BPS source frames — 2026-12-25
+
+| Record | Publication coverage | Numeric extraction status |
+|---|---|---|
+| `BPS-LIVESTOCK-FIGURES-2025` | *Livestock in Figures 2025*, released 2026-01-09; livestock population, production, consumption, supply-demand, trade and prices. | Full table extraction pending; metadata only. |
+| `BPS-LIVESTOCK-ESTABLISHMENTS-2025` | *The Large and Small Livestock Establishment Statistics 2025*, released 2026-07-15; establishment profiles, workers, livestock, production costs and revenue during 2025. | Full tables/methodology pending. |
+| `BPS-AGRI-PRODUCER-PRICE-CROPS-2025` | Monthly rural producer prices during 2025 for food crops, horticulture and smallholder estate crops; 37 provinces excluding DKI Jakarta. | Full table extraction pending by commodity, grade, province, month and unit. |
+
+The records above are indexed in the existing `data/production/recipe-registry.json` source registry. Claims are not recipe rows and are not runtime values. Existing `recipes: []`, `staging_blocked` and `unconverted_simulation_market_units` remain unchanged.
