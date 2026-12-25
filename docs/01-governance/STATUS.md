@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: b3453bf1aca8b1b803b98daa69a91e7cbdf4a33c
-latest_ci_run_id: 51792489237
+latest_code_test_sha: 945d65d54e1e44def889ec3f832c4fdeb56271e8
+latest_ci_run_id: 51795999344
 latest_ci_result: success_on_exact_sha_all_configured_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-utp-cost-area-translation-and-market-stage-bridge.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-livestock-cost-share-index-translation.md
 ---
 
 # Agrotycoon — status snapshot
@@ -25,8 +25,8 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Latest verified code/test SHA: `9eb105818cb3ca1cb9564ca011ea27729d593a07`.
-- Exact-SHA GitHub Actions run: `51782341363`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
+- Latest verified code/test SHA: `945d65d54e1e44def889ec3f832c4fdeb56271e8`.
+- Exact-SHA GitHub Actions run: `51795999344`, conclusion **success**. Seluruh 20 langkah terkonfigurasi lulus, termasuk livestock cost-share translation regression, semua standalone suites, browser smoke dan E2E. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
 - Exact-SHA run `51781557958` mencakup update BPS 2023, source registry 43 sumber, seluruh standalone regression, browser smoke dan E2E.
 
 ## 2A. Translasi riset struktur biaya peternakan 2024
@@ -121,11 +121,21 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Harga SPORA dashboard disimpan sebagai displayedValue; karena unit harga tidak dinyatakan eksplisit pada halaman yang diakses, pricePerKg=null, unit=null, dan runtimeUse=blocked_missing_explicit_unit. HET pupuk yang eksplisit Rp/kg tetap tersedia sebagai referensi.
 - Existing Kementan 2024 producer-price matrices mencakup 34 matriks komoditas / 1.087 observasi provinsi. Preview harga hanya dibuat pada baris yang lolos bentuk/unit; seluruhnya tetap menunggu review jangkar game lama. translationReadyCount tetap 0.
 
+
+## 2J. Translasi indeks komposisi biaya peternakan
+
+- `AgroUnitEconomics.previewPublishedCostShareIndex(profile)` menerjemahkan persentase biaya sumber menjadi indeks komposisi 100 poin; output tidak menyatakan nominal biaya, currency, HPP atau biaya per unit (`currency:null`, `nominalCost:null`).
+- Crosswalk menyediakan preview untuk enam komoditas: sapi potong, sapi perah, kambing, domba, ayam pedaging, dan bebek (profil sumber itik petelur dengan batas bentuk produk).
+- Preview terpisah tersedia untuk profil perusahaan sapi potong/kambing dari sensus BPS 2024 dan struktur biaya perusahaan sapi perah BPS 2025. Denominator/populasi sumber tidak digabung.
+- Komponen null tetap null; selisih share total tidak dinormalisasi. Kambing SEP 2024 tetap 100,11%; struktur biaya perusahaan sapi perah 2025 tetap 99,99%.
+- Semua preview `runtimeEligible:false`, `normalizationApplied:false`; tidak ada harga/HPP/resep/yield/FCR/parameter runtime yang dipromosikan.
+- Exact-SHA CI run `51795999344` pada `945d65d54e1e44def889ec3f832c4fdeb56271e8` lulus seluruh 20 langkah terkonfigurasi, termasuk browser smoke dan E2E. Run awal `51795877599` gagal hanya karena assertion floating-point eksak (`100.11000000000001` vs `100.11`); assertion diperbaiki menggunakan toleransi `1e-9`, tanpa membulatkan data sumber.
+
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 45 source records; 0 recipes |
+| Research evidence registry | 46 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |
