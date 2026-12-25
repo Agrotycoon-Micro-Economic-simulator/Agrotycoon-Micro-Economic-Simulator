@@ -1296,6 +1296,7 @@ test('government transaction compact trace preserves optional evidence reference
   vm.runInContext("S = { name: 'government-transaction-evidence-reference-test' }",context);
   const api=context.AgroNationalEconomy;
   const state=api.ensure();
+  state.government.transactionEvents=[];
   const stock=[["regional_market_inventory","government_reserve",2,"legacy_monthly_demand_index"]];
   state.government.transactionEvents.push([
     "legacy-compact-event","procurement",1,"lampung","padi",2,3,6,100,94,null,stock,"legacy_no_source"
