@@ -61,8 +61,9 @@ test("measurement is preview-only until basket and price observations are approv
     decisionId:"D-INFLATION-001",
     basket:input().basket.map(row=>({...row,priceObservationStatus:"approved"}))
   }));
-  assert.equal(approved.runtimeEligible,true);
-  assert.equal(approved.promotionStatus,"approved_measurement");
+  assert.equal(approved.runtimeEligible,false);
+  assert.equal(approved.promotionStatus,"preview_only");
+  assert.equal(approved.approvalResolution.code,"decision_has_no_explicit_runtime_grant");
 });
 
 test("owner-approved basket requires a decision identifier",()=>{
