@@ -44,7 +44,8 @@ test("government ledger starts with explicit approved opening treasury and balan
 test("tax calculation requires explicit base, rate, policy and approval",()=>{
   const tax=calculateTax({baseAmount:10000,rate:0.1,policyId:"POL-TAX-1",approvalStatus:"owner_approved",decisionId:"D-TAX-1"});
   assert.equal(tax.taxAmount,1000);
-  assert.equal(tax.runtimeEligible,true);
+  assert.equal(tax.runtimeEligible,false,"D-TAX-1 is not present in the canonical owner decision register");
+  assert.equal(tax.approvalResolution.code,"decision_id_not_in_canonical_register");
   assert.throws(()=>calculateTax({baseAmount:10000,policyId:"POL-TAX-1",approvalStatus:"experimental"}),/rate/);
   assert.throws(()=>calculateTax({baseAmount:10000,rate:0.1,policyId:"POL-TAX-1",approvalStatus:"owner_approved"}),/decisionId/);
 });
