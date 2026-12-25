@@ -32,7 +32,7 @@ Intake: 25 December 2026. This is a research layer, not an approved game-price, 
 | `JOURNAL-INT-BSFL-TILAPIA-2025` | Aquaculture Science and Management 2(1), 2025, DOI 10.1186/s44365-024-00004-0. Benin tilapia larval trial; 40/50/60% BSFL meal, FCR 2.25±0.05 (T40) to 1.08±0.04 (T60). | Not Indonesian catfish; economic calculation excluded other costs. |
 | `JOURNAL-INT-BSFL-META-FISH-2024` | Comparative Immunology Reports 7, 2024, DOI 10.1016/j.cirep.2024.200162. Meta-analysis of 38 studies; immune/antioxidant effects vary by life stage, fat content, species and dose. | Immune endpoints, not universal FCR/yield. |
 | `JOURNAL-INT-RICE-META-2024` | Irrigation and Drainage, DOI 10.1002/ird.3005. 573 observations from 56 papers; water management and agroecological practices have context-dependent yield and water-productivity effects. | Global synthesis; local soil/season/cultivar validation needed. |
-| `JOURNAL-INT-MAIZE-N-META-2024` | Field Crops Research 318, 2024, DOI 10.1016/j.fcr.2024.109599. Loess Plateau optimum pattern 165.2 kg N/ha with 65% controlled-release urea. | China-specific, not Indonesian fertilizer recommendation. |
+| `JOURNAL-INT-MAIZE-N-META-2024` | Field Crops Research 318, 2024, DOI 10.1016/j.fcr.2024.109599. Loess Plateau optimum pattern 165.2 kg N/ha with a 65% urea mix ratio (the abstract does not specify the component share in the brief summary). | China-specific, not Indonesian fertilizer recommendation. |
 | `JOURNAL-INT-SORGHUM-BROILER-2024` | Italian Journal of Animal Science, 2024, DOI 10.1080/1828051X.2024.2326307. 150 Ross 308 broilers; white malted sorghum acceptable as maize substitute, but FCR advantages not uniform. | Breed/process/diet differ from Indonesia. |
 
 ## Official data source frame
