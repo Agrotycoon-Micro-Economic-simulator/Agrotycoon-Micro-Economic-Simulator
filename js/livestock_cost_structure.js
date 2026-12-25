@@ -38,7 +38,7 @@
   function getProfileForCommodity(commodityId){
     const p=profiles[commodityId];
     if(!p)return null;
-    return Object.freeze({commodityId,source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
+    return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
   const api=Object.freeze({source,categories,profiles,getProfileForCommodity});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
