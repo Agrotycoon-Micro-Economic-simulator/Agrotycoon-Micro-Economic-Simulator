@@ -116,7 +116,10 @@ test("crosswalk exposes cost structure as a separate research input, not a price
   assert.equal(cross.snapshot.livestockEnterpriseCensusEvidenceCommodityCount,3);
   assert.equal(cross.snapshot.livestockEnterpriseCostProfileMappedCommodityCount,2);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2025.establishments.total,200);
-  assert.equal(cross.snapshot.livestockEnterpriseCensus2025.runtimeEligible,false);\n  assert.equal(cross.snapshot.livestockDairyEnterprise2025.establishments.active,34);\n  assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="sapi_perah").livestockDairyEnterpriseEvidence.sourceId,"BPS-DAIRY-ENTERPRISE-STATISTICS-2025");\n  assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="sapi_potong").livestockDairyEnterpriseEvidence,null);
+  assert.equal(cross.snapshot.livestockEnterpriseCensus2025.runtimeEligible,false); 
+  assert.equal(cross.snapshot.livestockDairyEnterprise2025.establishments.active,34);
+  assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="sapi_perah").livestockDairyEnterpriseEvidence.sourceId,"BPS-DAIRY-ENTERPRISE-STATISTICS-2025");
+  assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="sapi_potong").livestockDairyEnterpriseEvidence,null);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2023.nationalExpenditureMillionRp.reportedTotal,2473816.46);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2023.runtimeEligible,false);
   assert.equal(cross.snapshot.livestockEnterpriseCensus2024Methodology.referencePeriod,'2024');
