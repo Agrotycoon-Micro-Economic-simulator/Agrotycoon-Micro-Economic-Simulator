@@ -1,12 +1,12 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 9fd4e060306d875f5b0fd2d27b49d78845a807d5
+baseline_head: 90947e31107de863d1d7a03131e4974b48641671
 updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-0573c68.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-b7e338a.md
 ---
 
 # STATUS — current work snapshot
