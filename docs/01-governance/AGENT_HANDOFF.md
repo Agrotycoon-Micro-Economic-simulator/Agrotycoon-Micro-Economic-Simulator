@@ -475,3 +475,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Distribution is separately expensed as OPEX; finished inventory carrying value includes FIFO raw-material cost plus conversion cash. The route is single-input and does not provide WIP, joint-output allocation, CAPEX/depreciation or full sourcing modes. Preserve snapshot rollback and aggregate/lot reconciliation.
 - Existing sambal tests use fixture economics that differ from the live configuration; they verify transaction mechanics, not live data approval.
 - No code/runtime change or task percentage change. Next code slice should add only a versioned, fail-closed compatibility/registry boundary with tests; no physical conversion while calibration is blocked.
+
+
+## 2026-12-25 — gated legacy route resolver and watchdog visibility
+
+- Latest code commit: `08cd40b5b05663f73a513c385a4426ab58ead4c8`; this adds only a read-only resolver and tests. Do not wire it into `processCommodity()` yet. It requires explicit exact mapping and route identity, checks claim/source approval, and independently blocks unverified physical quantity contracts. It is not an executor and has no fallback to legacy values.
+- Registry remains 9 source records / 0 recipes. No recipe or legacy mapping may be invented. Kelapa exclusion and D-001 remain unchanged. AT-039 remains 20%.
+- CI status: no Actions run is associated with `08cd40b` at inspection. Prior exact verified SHA is `e15333b32ed0cfe46138496121f5f0c9a5312e9c` / run `51590881074`. Treat new resolver code as unverified until an exact-SHA test run exists.
+- Watchdog status: repository contains only `.github/workflows/targeted-regression.yml`; no watchdog workflow/config/file, comment, or PR review recommendation was found. This does not rule out an external watchdog service outside the repository; its execution cannot be asserted without its own logs/connector.
+- Next: validate the resolver via CI on the exact SHA; inspect whether GitHub Actions can be triggered for this commit; then review every legacy route caller and define a versioned mapping contract. Do not enable production execution, modify legacy saves, or change task percentages before approval and tests. Keep government/fiscal/macro work parallel.

@@ -6,7 +6,7 @@ updated_at: 2026-12-24
 last_ci_verified_commit: e15333b32ed0cfe46138496121f5f0c9a5312e9c
 last_ci_run_id: 51590881074
 last_ci_result: success_on_exact_sha_e15333b; registry_schema_v1_2_claim_lineage_plus_full_regression_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-24-e15333b.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-08cd40b.md
 ---
 
 # STATUS — current work snapshot
@@ -453,3 +453,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Live configuration: sambal cabai 0.25 kg/input, Rp18,000 sell-price field, Rp4,500 `otherCost`; jagung bakar 0.25 kg/input, Rp10,000 sell-price field, Rp2,500 `otherCost`; kelapa is excluded from this executor and remains governed by D-001. These are legacy config values, not approved BOMs.
 - Important test distinction: existing sambal test fixtures use their own `otherCost` value, which differs from the live config. Passing transaction fixtures do not verify live parameter provenance/economic correctness.
 - No runtime changes, no parameter promotion, no task percentage change. Exact source/test CI checkpoint remains `e15333b32ed0cfe46138496121f5f0c9a5312e9c` / run `51590881074`; this documentation-only commit is not covered by that run.
+
+
+## Latest runtime adapter checkpoint — 2026-12-25
+
+- Current code commit: `08cd40b5b05663f73a513c385a4426ab58ead4c8` (parent `86533857ec7d025464ba22ee10d5b4b9430bb22a`). Added a read-only legacy route resolver in `js/production_recipe_registry.js` and regressions in `tests/production-recipe-registry-runtime.test.js`.
+- Resolver requires an explicit legacy mapping with exact `recipeId` + `revision`, and verifies route/process/product-form/tier/input/output identity. It rejects missing registry/mapping/recipe, identity mismatch, non-owner-approved claim lineage, and unverified physical quantity contracts. It never executes or mutates game state.
+- Registry remains 9 source records / 0 recipes. No legacy route mapping is approved or activated; kelapa remains excluded from `processCommodity()` and D-001 remains authoritative.
+- No GitHub Actions run is associated with `08cd40b` at inspection. Latest exact CI-verified source/test SHA remains `e15333b32ed0cfe46138496121f5f0c9a5312e9c`, run `51590881074`; this new code commit is NOT CI-verified.
+- Watchdog audit: no watchdog-specific workflow/file was found in the repository. The only workflow under `.github/workflows` is `targeted-regression.yml`; no commit comment/PR review feedback was found for the previous documentation commits. No watchdog suggestion is evidenced. An external watchdog service/agent cannot be verified through repository data.
+- Task baselines unchanged: AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active. Government/fiscal/macro work remains parallel.
