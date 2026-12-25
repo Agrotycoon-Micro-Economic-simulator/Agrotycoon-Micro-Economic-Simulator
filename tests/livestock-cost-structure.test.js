@@ -62,6 +62,6 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   assert.equal(goat.status,"source_share_sum_mismatch_review_required");
   assert.ok(Math.abs(goat.observedShareTotalPercent-100.11)<1e-9);
   assert.equal(goat.normalizationApplied,false);
-  assert.equal(profile.costSharesPct.docPurchase,null);
+  assert.equal(api.getProfileForCommodity("sapi_potong").costSharesPct.docPurchase,null);
   assert.throws(()=>econ.allocatePublishedCostStructure(0,profile),/greater than zero/);
 });
