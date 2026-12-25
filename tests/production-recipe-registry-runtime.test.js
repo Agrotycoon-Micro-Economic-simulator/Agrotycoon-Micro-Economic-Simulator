@@ -5,6 +5,10 @@ const path=require('node:path');
 const api=require('../js/production_recipe_registry.js');
 const root=path.join(__dirname,'..');
 const registry=JSON.parse(fs.readFileSync(path.join(root,'data/production/recipe-registry.json'),'utf8'));
+const testOnlyApprovalResolver={
+ resolveDecision:request=>({eligible:request.decisionId==='TEST-ONLY-OWNER-APPROVAL'&&request.asOf==='2026-12-25'&&request.scope.parameterId==='production_recipe',status:'test_fixture'}),
+ resolveEvidence:request=>({eligible:request.sourceRecordId==='OWNER-BIZ-001'&&request.claimId==='OWNER-BIZ-001-C03',status:'test_fixture'})
+};
 
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
@@ -84,21 +88,21 @@ test('runtime eligibility requires owner-approved claim lineage tied to the cite
   batchBasis:{unit:'batch',quantity:1},inputs:[{commodityId:'lele',unit:'legacy_unit',qtyPerBatch:1}],
   outputs:[{commodityId:'lele_product',unit:'legacy_unit',role:'primary',qtyPerBatch:1}],costLines:[],
   evidence:[{evidenceClass:'owner_actual',sourceRecordIds:['OWNER-BIZ-001'],claimIds:['OWNER-BIZ-001-C03'],period:'owner record period',geography:'owner business',status:'owner_approved'}],
-  approvalStatus:'owner_approved',runtimeGate:'runtime_integrated'
+  approvalStatus:'owner_approved',decisionId:'TEST-ONLY-OWNER-APPROVAL',effectiveDate:'2026-12-25',runtimeGate:'runtime_integrated'
  });
- const accepted=api.validateRegistry(candidate);
+ const accepted=api.validateRegistry(candidate,{approvalResolver:testOnlyApprovalResolver});
  assert.equal(accepted.ok,true,accepted.errors.join('; '));
  assert.deepEqual(accepted.runtimeEligibleRecipeIds,['TEST-APPROVED-RECIPE']);
  assert.equal(accepted.executionBlocked,true,'physical quantity conversion remains blocked independently of claim approval');
  const mismatched=structuredClone(candidate);
  mismatched.recipes[0].evidence[0].sourceRecordIds=['ACADEMIC-OPS-001'];
- const rejected=api.validateRegistry(mismatched);
+ const rejected=api.validateRegistry(mismatched,{approvalResolver:testOnlyApprovalResolver});
  assert.equal(rejected.runtimeEligibleRecipeIds.length,0);
  assert.ok(rejected.errors.some(x=>x.includes('is not owned by a referenced sourceRecordId')));
  const researchOnly=structuredClone(candidate);
  researchOnly.recipes[0].evidence[0].claimIds=['WEB-RECIPE-003-C01'];
  researchOnly.recipes[0].evidence[0].sourceRecordIds=['WEB-RECIPE-003'];
- const blocked=api.validateRegistry(researchOnly);
+ const blocked=api.validateRegistry(researchOnly,{approvalResolver:testOnlyApprovalResolver});
  assert.equal(blocked.runtimeEligibleRecipeIds.length,0,'research-only claims cannot authorize runtime eligibility');
 });
 
@@ -121,9 +125,9 @@ test('legacy route resolver requires exact route identity and keeps physical exe
   batchBasis:{unit:'batch',quantity:1},inputs:[{commodityId:'cabai_merah',unit:'legacy_unit',qtyPerBatch:1}],
   outputs:[{commodityId:'sambal_cabai_250g',unit:'legacy_unit',role:'primary',qtyPerBatch:1}],costLines:[],
   evidence:[{evidenceClass:'owner_actual',sourceRecordIds:['OWNER-BIZ-001'],claimIds:['OWNER-BIZ-001-C03'],period:'owner record period',geography:'owner business',status:'owner_approved'}],
-  approvalStatus:'owner_approved',runtimeGate:'runtime_integrated'
+  approvalStatus:'owner_approved',decisionId:'TEST-ONLY-OWNER-APPROVAL',effectiveDate:'2026-12-25',runtimeGate:'runtime_integrated'
  });
- assert.equal(api.acceptRegistry(candidate).status,'loaded');
+ assert.equal(api.acceptRegistry(candidate,{approvalResolver:testOnlyApprovalResolver}).status,'loaded');
  const route={routeId:'cabai-merah-to-sambal-250g',processId:'sambal-production',productFormId:'sambal-250g-pack',productionTier:4,inputCommodityId:'cabai_merah',outputCommodityId:'sambal_cabai_250g'};
  const mapping={legacyRouteId:route.routeId,recipeId:'TEST-LEGACY-RECIPE',revision:2};
  const before=JSON.stringify({inventory:{cabai_merah:12},cash:5000,ledger:[]});
