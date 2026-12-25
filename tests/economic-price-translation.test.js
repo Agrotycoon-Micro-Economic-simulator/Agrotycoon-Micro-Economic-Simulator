@@ -32,7 +32,7 @@ test("existing translator derives a distinct game parameter from multiple compar
  ];
  const out=require("../js/economic_price_translation.js").translateEvidenceToGameParameter(evidence,{parameterId:"feed_cost_game",gameFactor:1.2,lowerFactor:0.8,upperFactor:1.25,ownerApproved:true,approvalId:"D-012/owner-approval/001",runtimeGate:"approved_parameter"});
  assert.equal(out.referenceValue,108); assert.equal(out.gameValue,130); assert.equal(out.floor,104); assert.equal(out.ceiling,163);
- assert.equal(out.status,"evidence_derived_game_parameter_preview"); assert.equal(out.translation.runtimeEligible,true); assert.equal(out.translation.empiricalObservationMutated,false);
+ assert.equal(out.status,"evidence_derived_game_parameter_preview"); assert.equal(out.translation.runtimeEligible,false,"D-012 is not a scoped runtime grant"); assert.equal(out.translation.empiricalObservationMutated,false);
 });
 
 test("generic translator rejects incomparable, untraceable or unweighted evidence",()=>{
@@ -53,7 +53,8 @@ test("generic translator rejects non-empirical design labels and requires an app
  assert.equal(preview.translation.runtimeEligible,false,"boolean approval without a decision reference must not promote");
  assert.equal(preview.translation.approvalId,null);
  const approved=api.translateEvidenceToGameParameter([base],{parameterId:"yield",gameFactor:1,ownerApproved:true,approvalId:"D-012/owner-approval/002",runtimeGate:"approved_parameter"});
- assert.equal(approved.translation.runtimeEligible,true);
+ assert.equal(approved.translation.runtimeEligible,false,"a non-empty approval string must not bypass the canonical decision resolver");
+ assert.equal(approved.translation.approvalResolution.code,"decision_id_not_in_canonical_register");
  assert.equal(approved.translation.approvalId,"D-012/owner-approval/002");
  const blocked=api.translateEvidenceToGameParameter([base],{parameterId:"yield",gameFactor:1,ownerApproved:true,approvalId:"D-012/owner-approval/002",runtimeGate:true});
  assert.equal(blocked.translation.runtimeEligible,false,"legacy boolean gate must not promote");
