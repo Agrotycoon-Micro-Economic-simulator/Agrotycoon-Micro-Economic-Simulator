@@ -1542,3 +1542,14 @@ BPS primary forestry table was not directly retrieved. A government UMKM portal 
 - Registry 53 source records / 0 recipes.
 - Final code/test candidate: `913bc6b5f6c3cef7c87d564f2a87de7753183689`; exact-SHA CI result pending at report creation.
 - Batch 3 previous code/test SHA `f13edaeb145b813f8693965ccc93b22f93195334`, run `51800959921`, passed all configured steps including browser smoke and E2E.
+
+
+## 2026-12-25 — Primary BPS honey forestry table replaces secondary candidate
+
+Primary-source retrieval succeeded through the searchable copy of BPS *Statistik Produksi Kehutanan 2024* (official publication: catalogue 5601005, publication 05200.25008, released 31 July 2025). Appendix 7 and Appendix 9 report two separate national honey series:
+- 18.437,59 litre in 2024.
+- 588,57 tonne in 2024.
+
+Both are preserved as distinct source rows and units. They are not summed, converted, or assumed to be equivalent because the publication's two unit rows do not establish a single common mass/volume basis. The source classifies honey as a non-timber forest product, not as managed apiary production per colony. Both previews remain research-only and non-runtime.
+
+Coverage remains 60/60 catalogue IDs; annual production record count increases to 63. Registry remains 53 sources / 0 recipes.
