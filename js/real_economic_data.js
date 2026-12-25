@@ -1137,7 +1137,7 @@ window.REAL_ECONOMIC_DATA={
    title:"Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024",
    catalogue:"7103013",
    publicationNumber:"06200.25012",
-   url:"https://www.bps.go.id/id/publication/2025/07/15/0b6f14c5c9e2e9a0a5f6c1a2/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html",
+   url:"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html",
    extractionMirror:"https://assets.dataindonesia.id/2025/09/20/1758375725357-43-statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.pdf",
    qualityStatus:"official_bps_producer_price_observation"
   },
