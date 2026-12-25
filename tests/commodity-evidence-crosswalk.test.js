@@ -855,6 +855,22 @@ test("crosswalk delegates multi-source game calibration to the existing translat
  assert.equal(api.snapshot.translationReadyCount,0);
 });
 
+test("price evidence coverage exposes mapped and missing commodity IDs without activating game prices",()=>{
+ const {api}=loadRuntimeCrosswalk();
+ const snapshot=api.snapshot;
+ assert.equal(snapshot.commodityCount,60);
+ assert.equal(snapshot.priceEvidenceCommodityCount,44);
+ assert.equal(snapshot.priceEvidenceMissingCommodityIds.length,16);
+ for(const id of ["padi","jahe","kunyit","tebu","teh","durian","alpukat","nanas","melon","sawi","sapi_perah","domba","udang_vaname","madu","jamur_tiram"]){
+  assert.ok(snapshot.priceEvidenceMissingCommodityIds.includes(id),id);
+ }
+ for(const id of ["lele","nila","gurami","patin","durian","alpukat","melon","nanas","sawi"]){
+  const row=snapshot.rows.find(x=>x.commodityId===id);
+  assert.notEqual(row.priceEvidenceStatus,"no_comparable_price_observation",id);
+  assert.equal(row.translationReady,false);
+ }
+});
+
 test("annual production evidence is translated across crop, plantation, livestock and aquaculture catalog rows without daily-supply or farm-yield inference",()=>{
  const {api,realData}=loadRuntimeCrosswalk();
  const snapshot=api.snapshot;
