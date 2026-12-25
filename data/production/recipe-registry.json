@@ -3182,6 +3182,108 @@
         "stroberi"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "SUARANTB-COTTON-FARMER-PRICE-2024",
+      "sourceType": "other",
+      "title": "Petani Tak Lagi Jual Bahan Baku ke Bali, Wamen, Desa dan PDTT Panen Raya Kapas di Gumesa Lobar",
+      "creatorPublisher": "SuaraNTB",
+      "sourceLocator": "Published 12 July 2024; farmer and West Lombok Agriculture Office statements; cotton price Rp15,000/kg in Gumesa.",
+      "libraryFileId": null,
+      "publishedAt": "2024-07-12",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "SUARANTB-COTTON-FARMER-PRICE-2024-C01",
+          "claimType": "other",
+          "statement": "Petani kapas di Gumesa, Kabupaten Lombok Barat, menyebut harga kapas Rp15.000/kg pada musim panen 2024; hasil panen dapat mencapai 1 ton/ha.",
+          "locator": "SuaraNTB, 12 July 2024, farmer and local agriculture office statements.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SUARANTB-COTTON-FARMER-PRICE-2024-C02",
+          "claimType": "disclaimer",
+          "statement": "Harga adalah kasus lokal kapas berbiji di Gumesa, bukan harga produsen nasional atau harga kapas serat yang sudah diproses.",
+          "locator": "Named farmer case in Gumesa, Lombok Barat.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "kapas"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "PASESATU-CULINARY-LEMONGRASS-RETAIL-EVENT-2025",
+      "sourceType": "other",
+      "title": "Pasca Banjir Besar, Harga Asam Sunti dan Serai Dapur Melonjak Tajam di Aceh Timur",
+      "creatorPublisher": "Pasesatu",
+      "sourceLocator": "Published 17 December 2025; local market observation in Panton Labu, Aceh Timur; usual price Rp10,000/kg and post-flood price Rp15,000/kg.",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-17",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "PASESATU-CULINARY-LEMONGRASS-RETAIL-EVENT-2025-C01",
+          "claimType": "other",
+          "statement": "Harga eceran serai dapur di Panton Labu, Aceh Timur, dilaporkan naik dari harga normal Rp10.000/kg menjadi Rp15.000/kg setelah gangguan pasokan akibat banjir.",
+          "locator": "Pasesatu, 17 December 2025, local market trader quote.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PASESATU-CULINARY-LEMONGRASS-RETAIL-EVENT-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Ini observasi harga eceran lokal pada kondisi gangguan pasokan, bukan harga produsen atau harga nasional normal.",
+          "locator": "Panton Labu local market after flood disruption.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "serai"
+      ],
+      "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "NUSANTARA-TV-ACEH-BEEKEEPER-HONEY-PRICE-2025",
+      "sourceType": "other",
+      "title": "Budidaya Lebah Tanpa Sengat di Aceh Jaga Alam dan Tingkatkan Ekonomi",
+      "creatorPublisher": "Nusantara TV",
+      "sourceLocator": "Verified channel video published 10 August 2025; Fajar Lestari beekeeping center, Aceh Besar; madu linot Rp300,000/litre and forest honey Rp250,000/kg.",
+      "libraryFileId": null,
+      "publishedAt": "2025-08-10",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "NUSANTARA-TV-ACEH-BEEKEEPER-HONEY-PRICE-2025-C01",
+          "claimType": "other",
+          "statement": "Sentra budidaya lebah Fajar Lestari di Aceh Besar melaporkan harga madu linot Rp300.000/liter dan madu hutan Rp250.000/kg.",
+          "locator": "Nusantara TV verified channel, 10 August 2025, Fajar Lestari beekeeping center description.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "NUSANTARA-TV-ACEH-BEEKEEPER-HONEY-PRICE-2025-C02",
+          "claimType": "disclaimer",
+          "statement": "Madu linot dan madu hutan adalah bentuk produk berbeda dengan satuan berbeda; tidak boleh dikonversi atau dirata-ratakan. Harga merupakan kasus produsen lokal, bukan nasional.",
+          "locator": "Producer case in Aceh Besar.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "madu"
+      ],
+      "applicabilityScope": "subsector_macro"
     }
   ]
 }
