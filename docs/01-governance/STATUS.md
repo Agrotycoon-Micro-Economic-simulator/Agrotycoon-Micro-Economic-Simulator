@@ -613,3 +613,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Existing translator now allowlists empirical evidence classes and requires explicit approval reference plus exact `approved_parameter` runtime gate. This is not yet approval-registry resolution and no runtime values are promoted.
 - Exact-SHA CI runs: `51732531036` on `9765d850...` and `51732614948` on `da84c692...` have passed standalone Node regression tests; browser/E2E was still running at last check. Run `51732680242` on `ee59f5c...` was queued/in progress; no full pass claim yet.
 - No TODO percentage changed. Recipes remain empty; physical conversion and production execution remain blocked.
+
+
+## 2026-12-25 — full-PDF review: corn policy and feedmill economics
+
+- Full 12-page PDF for `JOURNAL-ID-CORN-IMPORT-FEED-COST-2026` reviewed. Registry record expanded with historical corn-price means, feedmill stock/coverage/lead-time series, feed cost composition, regression diagnostics, confidence intervals and distributed-lag estimates. All claims remain `research_only`; reporting ambiguity is separately `blocked`.
+- Study reports 68 monthly observations (Jan 2020–Aug 2025), GPMT/BPS series and five interviews. Cost model adjusted R² is only 0.200/0.197; underlying data are not downloadable. The study's own omissions (fuel, FX, global corn) and Table 7/Table 8 interpretation mismatch prevent universal coefficient use.
+- Historical values transcribed from the paper are secondary evidence; original BPS table reconciliation remains required. No runtime parameter, feed price, HPP, elasticity default or policy multiplier activated. Registry remains 35 sources / 0 recipes.
+- CI status for prior source/test commit `ee59f5c9...`: run `51732680242` completed success. This documentation/registry update has not yet been CI-tested.

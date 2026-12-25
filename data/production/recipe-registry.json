@@ -1566,7 +1566,7 @@
       "publishedAt": "2026-07-14",
       "accessedAt": "2026-12-25",
       "sourceContext": "academic_study",
-      "verificationStatus": "corroborated",
+      "verificationStatus": "reviewed_with_limitations",
       "claims": [
         {
           "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C01",
@@ -1597,6 +1597,46 @@
           "claimType": "disclaimer",
           "statement": "Artikel menyatakan data unduhan belum tersedia pada halaman jurnal. Tabel model, koefisien lengkap, spesifikasi variabel dan robustness perlu diperiksa dari PDF sebelum memakai estimasi untuk kalibrasi game.",
           "locator": "Journal article page, Abstract and Downloads section; full PDF link available.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C05",
+          "claimType": "cost",
+          "statement": "PDF Table 4 reports pre/post average cost composition per kg feed: broiler corn cost Rp1,855→Rp2,298 (+Rp443; 23.9%), other raw materials Rp2,150→Rp2,380 (+Rp230; 10.7%), processing Rp850→Rp920 (+Rp70; 8.2%), total Rp4,855→Rp5,598 (+Rp743; 15.3%). Layer: corn Rp1,730→Rp2,145 (+Rp415; 24.0%), other materials Rp1,980→Rp2,180 (+Rp200; 10.1%), processing Rp790→Rp855 (+Rp65; 8.2%), total Rp4,500→Rp5,180 (+Rp680; 15.1%). These are period averages reported by this study, not current market quotes.",
+          "locator": "Full PDF, Table 4, p.102 (PDF page 7), article pp.102–103.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C06",
+          "claimType": "inventory",
+          "statement": "PDF Table 3 reports average monthly feedmill corn stock 1,856,742 tonnes (2020–2021), 1,452,389 tonnes (2022–2023), and 1,017,492 tonnes (2024–2025); stock turnover 18.5, 14.2 and 10.8 days; stock-usage ratio 1.25, 0.98 and 0.72; procurement lead time 7.2, 9.8 and 12.5 days. These are study-reported industry aggregates, not an individual feedmill's operating targets.",
+          "locator": "Full PDF, Table 3, p.101 (PDF page 6); discussion pp.101–102.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C07",
+          "claimType": "price",
+          "statement": "PDF Table 2 reports annual average domestic corn prices (IDR/kg): 2020 4,175; 2021 4,425; 2022 5,338; 2023 5,675; 2024 5,950; 2025* 5,985 (data through August 2025). These figures are study-transcribed historical series and must be cross-checked against the original BPS tables before becoming canonical observations.",
+          "locator": "Full PDF, Table 2, p.101 (PDF page 6); note states 2025 data through August.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C08",
+          "claimType": "elasticity",
+          "statement": "PDF Table 6 reports feed-price elasticity to corn price: broiler 0.030 (SE 0.008, t=3.750, R² 0.845, 95% CI 0.014–0.046); layer 0.064 (SE 0.012, t=5.333, R² 0.822, 95% CI 0.040–0.088). Distributed lag estimates peak at month 2 (0.052 broiler; 0.091 layer); month-3 coefficients are reported non-significant. Coefficients are model-specific and should not be applied as universal pass-through constants.",
+          "locator": "Full PDF, Tables 6 and 8, pp.103–104 (PDF pages 8–9).",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C09",
+          "claimType": "disclaimer",
+          "statement": "Full-PDF review finds important calibration limits: cost regressions have adjusted R² 0.200 (broiler) and 0.197 (layer), leaving most variation unexplained; downloadable underlying data are not provided. Table 7 labels pass-through rates inconsistently with the surrounding text and Table 8's lag coefficients are distinct from contemporaneous elasticities. Treat these as unresolved reporting/interpretation issues; do not derive a single industry-wide absorption parameter or runtime value from them.",
+          "locator": "Full PDF, Tables 5–8 and discussion pp.103–104; article page Downloads section states data unavailable.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
