@@ -2,13 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 22ef680ceb105b94ddaf8f8aefe640b98887c953
-latest_ci_run_id: 51781557958
+latest_code_test_sha: 9eb105818cb3ca1cb9564ca011ea27729d593a07
+latest_ci_run_id: 51782341363
 latest_ci_result: success_on_exact_sha_all_configured_steps
-candidate_code_test_sha: 9eb105818cb3ca1cb9564ca011ea27729d593a07
-candidate_ci_run_id: 51782341363
-candidate_ci_result: queued
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2023-baseline.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2024-methodology.md
 ---
 
 # Agrotycoon — status snapshot
@@ -28,8 +25,8 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Latest verified code/test SHA: `22ef680ceb105b94ddaf8f8aefe640b98887c953`.
-- Exact-SHA GitHub Actions run: `51781557958`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
+- Latest verified code/test SHA: `9eb105818cb3ca1cb9564ca011ea27729d593a07`.
+- Exact-SHA GitHub Actions run: `51782341363`, conclusion **success**. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
 - Exact-SHA run `51781557958` mencakup update BPS 2023, source registry 43 sumber, seluruh standalone regression, browser smoke dan E2E.
 
 ## 2A. Translasi riset struktur biaya peternakan 2024
