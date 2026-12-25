@@ -1237,3 +1237,40 @@ BPS states that this publication contains estimated non-household use/consumptio
 Independent cross-check source: Bapanas/BPS interagency *Neraca Bahan Makanan Indonesia 2023–2025*, https://data.badanpangan.go.id/nfs_storage/public/publication/documents/1780908657.pdf. NBM distinguishes feed, seed, food processing, waste, other uses and food available for consumption. Its 2025 figures are very provisional. It is not the same dataset as the BPS non-household survey and must not be substituted for its missing numeric tables.
 
 Population denominator warning: NBM 2023 records 284,438,782 residents as its empirical denominator. Keep this historical source denominator separate from the game's 200,000,000 statistical-resident scenario.
+
+
+## 2026-12-25 — official livestock production-cost composition translated to unit-economics evidence
+
+Source: Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian, Rencana Strategis 2025–2029, Tabel 3, printed page 30. The table attributes its figures to BPS Hasil Survei Ekonomi Pertanian (SEP) 2024 Subsektor Peternakan. Official PDF:
+https://bbvdps.ditjenpkh.pertanian.go.id/storage/master/file/BWP8KbfQ_Renstra_Ditjen_PKH_25-29_UPDATE_220126.pdf
+
+All values below are percentages of reported production cost, not rupiah per head/kg/cycle, not full enterprise HPP, and not game prices.
+
+| Source category (2024) | Feed | Health | Labor | Fuel/lubricants | Electricity/water | Land | Livestock services | DOC | Other | Calculated component sum |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Beef cattle | 47.79 | 5.00 | 9.90 | 15.07 | 1.98 | 11.97 | 2.07 | NULL/dash | 6.22 | 100.00 |
+| Dairy cattle | 79.98 | 1.36 | 8.16 | 3.71 | 0.79 | 2.59 | 0.29 | NULL/dash | 3.13 | 100.01 |
+| Buffalo | 26.94 | 9.35 | 21.94 | 11.08 | 0.76 | 17.43 | 1.33 | NULL/dash | 11.18 | 100.01 |
+| Pig | 72.75 | 1.71 | 3.07 | 1.17 | 1.17 | 11.44 | 0.73 | NULL/dash | 7.95 | 99.99 |
+| Meat goat | 37.33 | 3.27 | 11.14 | 21.34 | 2.31 | 16.56 | 0.62 | NULL/dash | 7.54 | 100.11 |
+| Meat sheep | 55.75 | 2.83 | 14.79 | 9.95 | 1.16 | 8.65 | 0.29 | NULL/dash | 6.58 | 100.00 |
+| Laying duck | 79.57 | 2.04 | 6.46 | 2.96 | 1.75 | 3.79 | 0.98 | NULL/dash | 2.45 | 100.00 |
+| Broiler chicken | 64.66 | 2.07 | 3.11 | 0.79 | 1.67 | 0.95 | 0.06 | 25.38 | 1.31 | 100.00 |
+
+### Crosswalk and translation rules
+
+- Six source profiles are linked to the catalogue: sapi_potong, sapi_perah, kambing, domba, ayam_pedaging, and bebek. The duck profile is explicitly marked as a laying-duck production-system variant; it is not a per-kg duck-egg cost or live-duck cost.
+- Buffalo and pig profiles remain source-only because the owner/runtime 60-item catalogue has no exact entries. No alias is created.
+- Domba discrepancy: Table 3 reports feed at 55.75%; the preceding narrative reports 55.77%. The table value is stored for the profile and the narrative conflict is retained as blocked evidence.
+- Component sums are not forced to the printed 100% total. Goat totals 100.11%; dairy and buffalo 100.01%; pig 99.99%. The allocator reports a reconciliation warning and does not normalize.
+- A dash for DOC purchase remains null/not reported or not applicable; it is not silently changed into an empirical zero.
+
+### Existing engine integration
+
+js/livestock_cost_structure.js attaches the evidence dataset to REAL_ECONOMIC_DATA.livestockCostStructure2024 and exposes the compatible profiles through the commodity crosswalk. AgroUnitEconomics.allocatePublishedCostStructure(totalProductionCost, profile) computes a derived breakdown using:
+
+component amount = independently supplied total production cost × published share / 100
+
+This output is a calculation preview. It is not a new observed nominal cost, complete HPP, or runtime parameter. The function preserves the unallocated/overallocated residual, does not normalize, does not mutate empirical values, and always returns runtimeEligible:false.
+
+Registry: 41 source records, 0 recipes. Exact-SHA CI run 51775594447 passed on 6284894039dec4354a31e31f11a3b752da03b973. No price, recipe, nominal HPP, production yield, FCR, physical conversion or game anchor was promoted.

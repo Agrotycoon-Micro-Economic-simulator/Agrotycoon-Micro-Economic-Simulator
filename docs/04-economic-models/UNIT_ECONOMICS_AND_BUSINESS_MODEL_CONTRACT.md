@@ -131,3 +131,22 @@ The existing `REAL_ECONOMIC_DATA.utpCropBenchmarks2024` now carries eight BPS SE
 **Do not treat these records as complete recipes or game HPP.** They are national UTP observations for 2024. They do not provide every commodity's regional cost, input quantities, exact quality, full imputed-cost coverage, fixed assets, financing, losses, packaging or logistics. Cost component sums that differ from published totals are retained as source differences. Do not force the values to balance, and do not derive missing fields by reverse calculation.
 
 The research records are deliberately separated from `COMMODITY_ECONOMICS` game anchors and from runtime market prices. They set `runtimePriceApplied:false` and `gamePriceTranslationAllowed:false`. The kelapa record uses a per-100-tree denominator and Rp/kg producer unit; it cannot overwrite or be converted into the owner-defined es-kelapa whole-fruit benchmark. The next stage is to supply verified physical input quantities and recipe yields to the existing `AgroCommodityTransformation` and `AgroUnitEconomics` modules; unknown values remain null.
+
+
+## 2026-12-25 — published livestock cost-share allocation boundary
+
+The research dataset REAL_ECONOMIC_DATA.livestockCostStructure2024 exposes official 2024 livestock cost composition shares from Kementan Ditjen PKH Renstra 2025–2029 Table 3 (source cited by the table: BPS SEP 2024). These are percentages of the source's reported production cost; they are not nominal IDR amounts, unit costs, complete HPP, or Tier 1–4 recipes.
+
+The existing AgroUnitEconomics.allocatePublishedCostStructure(totalProductionCost, profile) helper accepts a separately supplied total cost and derives each component as:
+
+component amount = totalProductionCost × published sharePct / 100
+
+Requirements:
+- The total production cost must come from a separately identified source or explicitly classified scenario input. This helper does not infer it.
+- The profile must carry source ID and locator. The output retains evidence lineage and is always a preview with runtimeEligible:false.
+- A source dash remains null/not reported or not applicable. It is never silently converted to zero.
+- Component percentages are not normalized. The output reports observed share sum, difference from the source's reported total, allocated amount and residual.
+- Source discrepancies remain visible: goat component sum 100.11%, dairy 100.01%, buffalo 100.01%, pig 99.99%; sheep feed is 55.75% in Table 3 but 55.77% in the narrative.
+- Only matching production categories may use a profile. The laying-duck profile is not a duck-egg per-kg cost; buffalo and pig are retained as unmapped source-only categories.
+
+This allocation helper does not add recipes, create missing empirical quantities, calculate complete HPP without a source-backed total, or grant game/runtime eligibility. The dataset is research evidence; all downstream cost/recipe/runtime promotion gates remain in force.

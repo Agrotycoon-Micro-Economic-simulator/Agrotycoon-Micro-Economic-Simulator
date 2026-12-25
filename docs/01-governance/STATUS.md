@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 464ff6d4df0faf9115e97e2d186dfbe94072d766
-latest_ci_run_id: 51773833915
-latest_ci_result: success_on_exact_sha_all_19_steps
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-doc-integrity-handoff.md
+latest_code_test_sha: 6284894039dec4354a31e31f11a3b752da03b973
+latest_ci_run_id: 51775594447
+latest_ci_result: success_on_exact_sha_all_configured_steps
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-livestock-cost-structure-translation.md
 ---
 
 # Agrotycoon — status snapshot
@@ -25,16 +25,25 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 ## 2. Checkpoint source/test terverifikasi
 
 - Branch: `feat/production-tier-taxonomy`.
-- Code/test SHA: `464ff6d4df0faf9115e97e2d186dfbe94072d766`.
-- GitHub Actions run: `51773833915`.
-- Hasil: **success pada exact SHA**. Seluruh 19 langkah workflow lulus, termasuk market/NPC/accounting, Library staging, transaction-document registry, original-artifact SHA-256 integrity, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone regressions, browser smoke, dan E2E.
-- Perubahan dokumentasi setelah SHA tersebut tidak otomatis tercakup oleh run ini. HEAD setelah checkpoint ini berisi commit dokumentasi saja, termasuk sinkronisasi handoff/TODO/contract; jangan menyebut SHA dokumentasi tersebut sebagai exact-SHA CI baru.
+- Code/test SHA: `6284894039dec4354a31e31f11a3b752da03b973`.
+- GitHub Actions run: `51775594447`.
+- Hasil: **success pada exact SHA**. Seluruh langkah workflow terkonfigurasi lulus, termasuk regresi translasi struktur biaya peternakan 2024, validasi registry 41 sumber, market/NPC/accounting, Library staging, transaction-document registry, original-artifact SHA-256 integrity, content reconciliation, owner approval/evidence resolver, inflation, fiscal ledger/adapter, benchmark guards, seluruh standalone regressions, browser smoke, dan E2E.
+- SHA tersebut adalah checkpoint kode/test untuk translasi komposisi biaya peternakan. Commit dokumentasi setelahnya tidak otomatis tercakup oleh run ini; jangan menyebut SHA dokumentasi sebagai exact-SHA CI baru.
+
+## 2A. Translasi riset struktur biaya peternakan 2024
+
+- Sumber: Kementan Ditjen PKH Renstra 2025–2029, Tabel 3 halaman tercetak 30, dengan sumber tabel BPS SEP 2024.
+- Delapan profil sumber dipertahankan: sapi potong, sapi perah, kerbau, babi, kambing, domba, itik petelur, ayam ras pedaging.
+- Enam profil terhubung ke katalog 60 komoditas: sapi potong, sapi perah, kambing, domba, ayam pedaging, dan bebek (dengan peringatan bentuk produk: itik petelur bukan harga telur per kg atau biaya itik hidup). Kerbau dan babi tetap profil sumber tanpa alias runtime.
+- AgroUnitEconomics.allocatePublishedCostStructure membagi total biaya yang diberikan menjadi komponen sesuai persentase sumber. Output adalah preview turunan, bukan biaya nominal empiris baru dan bukan izin runtime.
+- Selisih jumlah komponen kambing (100,11%), sapi perah (100,01%), kerbau (100,01%), dan babi (99,99%) tidak dinormalisasi. Konflik pakan domba 55,75% pada tabel vs 55,77% pada narasi dipertahankan.
+- Registry riset bertambah menjadi 41 source records; recipe tetap 0. Tidak ada harga, HPP, resep, yield, atau nilai runtime yang dipromosikan.
 
 ## 3. Kondisi data dan engine
 
 | Area | Kondisi terakhir |
 |---|---|
-| Research evidence registry | 40 source records; 0 recipes |
+| Research evidence registry | 41 source records; 0 recipes |
 | Production recipe registry | 0 recipe; tetap blocked sampai proses/produk/aktor/evidence/approval lengkap |
 | Government transaction-document registry | 0 dokumen nyata; `staging_blocked` |
 | Government compact trace | Referensi source/claim/document/approval/decision dapat dipertahankan; event runtime saat ini belum membawa bukti transaksi nyata |

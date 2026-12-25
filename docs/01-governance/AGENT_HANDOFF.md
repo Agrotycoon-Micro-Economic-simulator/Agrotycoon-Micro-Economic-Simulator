@@ -735,3 +735,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Canonical production registry remains empty and `staging_blocked`; test fixtures are not production evidence. No actual PO, invoice, receipt, payment, customs document, supplier identity, treasury opening balance or fiscal posting was added.
 - No price, physical conversion, reserve value, owner decision, runtime grant, TODO percentage or fiscal activation changed.
 - Next: authoritative artifact intake and verified counterparty/source identity, then explicit reversal/advance/FX/landed-cost reconciliation. Adapter remains read-only.
+
+
+## Latest verified continuation — 2026-12-25
+
+- Latest code/test checkpoint: 6284894039dec4354a31e31f11a3b752da03b973; exact-SHA Actions run 51775594447 succeeded.
+- Added official 2024 livestock production-cost composition profiles from Kementan Ditjen PKH Renstra 2025–2029, Table 3, based on BPS SEP 2024. Eight source profiles are preserved; six are mapped to exact or explicitly variant catalogue entries. Buffalo and pig remain unmapped source-only profiles.
+- Existing AgroUnitEconomics now exposes a source-share allocation preview function. It requires an independently supplied total production cost, preserves nulls and source discrepancies, does not normalize, and never grants runtime eligibility.
+- Research registry now contains 41 source records and 0 recipes. No price, recipe, nominal HPP, yield, game anchor, or runtime parameter was promoted. TODO percentages unchanged.
+- Read docs/01-governance/commit-reports/2026-12-25-livestock-cost-structure-translation.md and the matching monthly handoff entry before continuing.
