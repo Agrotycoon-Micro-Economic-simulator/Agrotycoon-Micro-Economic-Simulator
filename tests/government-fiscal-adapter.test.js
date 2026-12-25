@@ -161,7 +161,9 @@ test("operational transaction trace is summarized without treating legacy values
   assert.equal(report.operationalTransactions.eventCount,2);
   assert.equal(report.operationalTransactions.quantityUnitStatus,"unverified_game_index_unit");
   assert.equal(report.operationalTransactions.currency,null);
-  assert.equal(report.operationalTransactions.missingSourceRecordCount,2);\n  assert.equal(report.operationalTransactions.missingTransactionDocumentCount,1);\n  assert.equal(report.operationalTransactions.transactionDocumentCoverageStatus,"missing_for_procurement_or_import");
+  assert.equal(report.operationalTransactions.missingSourceRecordCount,2);
+  assert.equal(report.operationalTransactions.missingTransactionDocumentCount,1);
+  assert.equal(report.operationalTransactions.transactionDocumentCoverageStatus,"missing_for_procurement_or_import");
   assert.equal(report.operationalTransactions.unpostedFiscalEventCount,2);
   assert.equal(report.operationalTransactions.integrityStatus,"structurally_valid_legacy_trace");
   assert.ok(report.blockers.includes("legacy_government_transaction_source_lineage_unverified"));
@@ -283,4 +285,22 @@ test("procurement and import traces require nominal cash to equal quantity times
   assert.equal(report.operationalTransactions.invalidCount,2);
   assert.equal(report.operationalTransactions.integrityStatus,"invalid");
   assert.ok(report.blockers.includes("legacy_transaction_trace_integrity_failed"));
+});
+
+test("transaction document IDs are counted as references but never assumed verified",()=>{
+  const procurement={
+    eventId:"government:procurement:reference-only",eventType:"procurement",eventDay:1,
+    provinceId:"lampung",commodityId:"padi",quantity:2,quantityUnit:"legacy_monthly_demand_index",
+    quantityUnitStatus:"unverified_game_index_unit",unitPrice:3,cashAmount:6,treasuryBefore:100,treasuryAfter:94,
+    stockMovements:[{from:"regional_market_inventory",to:"government_reserve",quantity:2,quantityUnit:"legacy_monthly_demand_index"}],
+    sourceRecordId:"SRC-REF-ONLY",transactionDocumentIds:["PO-REF-ONLY"],fiscalPostingStatus:"not_posted_read_only_audit_event"
+  };
+  const report=api.buildReconciliationReport({
+    nationalSnapshot:{government:{treasury:94,transactionEvents:[procurement]}},
+    provinceSnapshots:[{id:"lampung",reserve:{padi:2}}]
+  });
+  assert.equal(report.operationalTransactions.transactionDocumentReferenceCount,1);
+  assert.equal(report.operationalTransactions.missingTransactionDocumentCount,0);
+  assert.equal(report.operationalTransactions.transactionDocumentCoverageStatus,"references_present_not_verified");
+  assert.equal(report.operationalTransactions.sourceLineageStatus,"references_present_not_verified");
 });
