@@ -13,12 +13,17 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,42);
+ assert.equal(result.sourceCount,43);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ const census2023=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ENTERPRISE-STATISTICS-2023');
+ assert.ok(census2023);
+ assert.ok(census2023.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('2.473.816,46')));
+ assert.ok(census2023.claims.some(x=>x.claimId.endsWith('C03')&&x.statement.includes('528.772,38')));
+ assert.ok(census2023.claims.every(x=>x.operationalEligibility==='research_only'||x.operationalEligibility==='blocked'));
  const establishment2025=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025');
  assert.ok(establishment2025.claims.some(x=>x.claimId.endsWith('C03')&&x.statement.includes('187')&&x.statement.includes('200')));
  assert.ok(establishment2025.claims.some(x=>x.claimId.endsWith('C04')&&x.statement.includes('status aktif')));
