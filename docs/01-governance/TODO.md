@@ -347,3 +347,12 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - Follow-up hardening added top-level `quantityContract` and `notes` checks to `validateLegacyRouteMap()` and schema regression assertions for the route-map schema. Regression cases reject a mutated top-level quantity contract and invalid notes, in addition to duplicate route IDs, physical conversion and partial recipe binding.
 - Exact source/test SHA `d679267badfa1a860552d92209dc438475fc2afb` passed Actions run `51712517501` (`Targeted Regression Tests`, success), including all Node regression suites and browser smoke/E2E.
 - No runtime executor wiring or data promotion. AT-039 remains 20%; AT-005 55%; AT-006 15%; AT-021 65%; D-001 immutable; D-009 active.
+
+
+## Kontrol pelaksanaan agent — 2026-12-25
+
+- Kebijakan agent aktif tersedia pada `AGENTS.md`; rubrik pemeriksaan tersedia pada `.github/AGENT_SUPERVISOR.md`. Keduanya wajib digunakan untuk seluruh pekerjaan branch aktif, termasuk saat workflow eksternal belum disetujui atau tidak tersedia.
+- Setiap sesi dimulai dengan verifikasi branch/HEAD dan pembacaan handoff, STATUS, DECISIONS, TODO, serta kontrak domain. Setiap tugas harus menyebut ID TODO, dependency, acceptance criteria, bukti, test, dan status exact-SHA CI.
+- Supervisor memeriksa agar roadmap tidak melenceng: pematangan data ekonomi dan integrasi engine tetap prioritas; government/fiscal/macro tetap paralel; gameplay/UI yang ditunda tidak boleh masuk tanpa gate.
+- Tidak ada perubahan persentase, scope, parameter, keputusan, atau promosi data tanpa bukti dan persetujuan sesuai gate. AT-039 tetap 20%; AT-005 55%; AT-006 15%; AT-021 65% pada checkpoint sebelum policy ini. Tidak ada perubahan progres akibat penambahan policy.
+- Watchdog di `main` commit `19f2ece` telah diperiksa. Run `51709666257` berstatus `action_required`, bukan PASS. Policy branch aktif ini menjadi lapisan wajib, bukan klaim bahwa workflow eksternal telah berhasil.
