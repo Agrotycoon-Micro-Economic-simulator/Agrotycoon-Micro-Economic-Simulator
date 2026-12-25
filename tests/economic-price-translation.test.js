@@ -23,3 +23,23 @@ test("regional factor compares only same commodity, unit, stage and period",()=>
  assert.throws(()=>regionalFactor({...region,marketStage:"consumer"},national),/marketStage/);
  assert.throws(()=>regionalFactor({...region,qualityStatus:"estimated"},national),/Verified comparable/);
 });
+
+
+test("existing translator derives a distinct game parameter from multiple comparable evidence classes",()=>{
+ const evidence=[
+  {sourceId:"BPS-001",sourceLocator:"https://bps.go.id/table",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"farmgate_cost",value:100,unit:"IDR/kg",denominator:"per_kg_saleable",comparisonKey:"feed-cost-jember-2025",weight:0.6},
+  {sourceId:"OWNER-001",sourceLocator:"owner://business-record/feed-cost",evidenceClass:"owner_business_record",validationStatus:"owner_confirmed",indicator:"farmgate_cost",value:120,unit:"IDR/kg",denominator:"per_kg_saleable",comparisonKey:"feed-cost-jember-2025",weight:0.4}
+ ];
+ const out=require("../js/economic_price_translation.js").translateEvidenceToGameParameter(evidence,{parameterId:"feed_cost_game",gameFactor:1.2,lowerFactor:0.8,upperFactor:1.25,ownerApproved:true,runtimeGate:true});
+ assert.equal(out.referenceValue,108); assert.equal(out.gameValue,130); assert.equal(out.floor,104); assert.equal(out.ceiling,163);
+ assert.equal(out.status,"evidence_derived_game_parameter_preview"); assert.equal(out.translation.runtimeEligible,true); assert.equal(out.translation.empiricalObservationMutated,false);
+});
+
+test("generic translator rejects incomparable, untraceable or unweighted evidence",()=>{
+ const base={sourceId:"S1",sourceLocator:"https://example.test",evidenceClass:"official_statistic",validationStatus:"verified",indicator:"yield",value:10,unit:"kg/ha",denominator:"per_hectare",comparisonKey:"rice-2025",weight:1};
+ const api=require("../js/economic_price_translation.js");
+ assert.throws(()=>api.translateEvidenceToGameParameter([{...base,unit:"tonne/ha"}],{parameterId:"yield",gameFactor:1}),/required/);
+ assert.throws(()=>api.translateEvidenceToGameParameter([{...base,sourceLocator:""}],{parameterId:"yield",gameFactor:1}),/sourceLocator/);
+ assert.throws(()=>api.translateEvidenceToGameParameter([{...base,weight:0.5}],{parameterId:"yield",gameFactor:1}),/sum to 1/);
+ assert.throws(()=>api.translateEvidenceToGameParameter([{...base,validationStatus:"research_only"}],{parameterId:"yield",gameFactor:1}),/not eligible/);
+});
