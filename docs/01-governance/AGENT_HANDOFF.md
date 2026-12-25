@@ -558,3 +558,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - CI follow-up: run `51719965592` success pada BPS URL correction SHA `2834e12ba5c52986e91fb6fbf33340affe0c0564`; run `51720016597` success pada corn-policy article URL SHA `95ba159d0534f2b0ffeef55ede53b407b60862ce`; run `51720063614` success pada denominator correction SHA `05611149690e97e0aff0f56882df0d074da9be6a`. Setiap run hanya memverifikasi SHA yang diuji; docs-only descendants tidak mewarisi klaim CI.
 
 - CI follow-up: run `51720500397` succeeded on exact source SHA `e2a10ad6316634d78dcbb218d6a40d12815ec55e` after the SINTA canonical DOI correction for the catfish–BSFL Budikdamber paper. The DOI typo in the ResearchGate copy is secondary; the study itself remains research-only pending mass balance and HPP.
+
+## Owner clarification — 2026-12-25
+
+- DOCX/Library is one source family among many, never the only source or automatic truth. Add and triangulate current BPS/Kementan/Bapanas and other official tables, local/international journals, owner business records, field observations, suppliers/marketplaces, YouTube and other social-media demonstrations.
+- Keep empirical observations, owner business records/manual calculations, design parameters, derived indicators, game parameters and runtime state distinct. Preserve unknown empirical facts as NULL. Owner authorizes evidence-derived game calibration that may differ from observed real-world figures when formula, source lineage, uncertainty, bounds, confidence and approval are explicit.
+- D-012 and sections 11–12 of `docs/03-economic-translation/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` are binding. Do not create a new translator; extend existing engines only.
+- TODO supplements AT-001/002/003/004/005/006/008/021/035/039 and the government/fiscal workstream. Existing task IDs and percentages are unchanged until evidence and exact acceptance criteria prove progress.
+- Latest research leads include BPS 2025 livestock establishment and producer-price publications and 2026 BSF/maggot feed studies. These are pending exact numeric extraction and claim-level validation, not runtime approvals.

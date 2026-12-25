@@ -1,7 +1,7 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: 1bb4cfd8b78ef70719d8106896209ea50035167c
+baseline_head: f0440531619fd8c7054f2607a120365a2d81fd33
 updated_at: 2026-12-25
 last_ci_verified_commit: e2a10ad6316634d78dcbb218d6a40d12815ec55e
 last_ci_run_id: 51720500397
@@ -9,6 +9,12 @@ last_ci_result: success_on_exact_sha_e2a10ad; registry_v1_3_0_28_sources_0_recip
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
 ---
 
+## 2026-12-25 — owner clarification and governance reconciliation in progress
+
+- Owner clarified that DOCX/Library files are one evidence source among many, not the sole source. The research plan must add and triangulate current official statistics, local/international journals, market/supplier/field data, videos and social-media cases.
+- D-012 and the translation protocol now explicitly distinguish missing empirical facts (remain NULL) from evidence-derived game calibration parameters (permitted with formula, lineage, uncertainty, confidence, bounds, approval and runtime gate).
+- TODO acceptance criteria are expanded across evidence, translation, 60-commodity chains, sourcing, accounting, runtime integration and parallel government/fiscal work. Existing task IDs and percentages are preserved; no task is marked 100% by this clarification alone.
+- Newly found 2026 BPS and BSF/maggot journal sources are intake leads pending full numeric/table extraction; no source figure is promoted to runtime in this governance-only batch.
 
 ## 2026-12-25 — academic research and runtime evidence integration
 
