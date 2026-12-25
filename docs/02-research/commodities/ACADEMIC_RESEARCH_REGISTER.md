@@ -182,3 +182,9 @@ Record `USDA-GRAIN-FEED-UPDATE-ID2026-0049` menambah konteks industri dan pasar.
 Sumber: [USDA FAS, GAIN ID2026-0049, 11 Desember 2026](https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Jakarta_Indonesia_ID2026-0049.pdf). Rujukan lokasi: bagian konsumsi/feedmill dan harga; Table 2 formulasi pakan; bagian BULOG procurement/distribution; outlook 2026/27.
 
 **Aturan interpretasi:** jangan mengubah komposisi rata-rata menjadi recipe/BOM; jangan mengalikan rasio biaya bahan baku ke seluruh usaha tanpa definisi basis; jangan menggunakan angka harga USDA yang saling bertentangan; pisahkan proyeksi 2026/27 dari observasi 2026; dan jangan menyamakan volume feedmill, pengadaan BULOG, penyaluran SPHP, dan produksi KSA BPS.
+
+
+## CI correction — schema test conflict expectation
+
+- Run `51743163850` on `bf6a72dc41b62cbf2bb0e85309e13d58b5ada2eb` failed only in the schema test's explicit C03 assertion, which still expected `research_only` despite the record being corrected to `blocked`. Runtime test and the registry's general conflict gate already enforce the correct rule.
+- Updated the stale assertion to expect `blocked`. No data rule or validator changed. New exact-SHA CI pending.

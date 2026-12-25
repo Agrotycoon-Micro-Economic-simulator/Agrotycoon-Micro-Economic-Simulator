@@ -642,3 +642,9 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Run `51743013003` on `1e4b1e70ee97edf10a4a7861627e174818c58860` failed in standalone registry validation because USDA FAS claims C01 and C03 have `status: conflict` but were tagged `research_only`. The existing registry contract requires every conflict claim to remain `blocked`.
 - Corrected only those two claim eligibility tags to `blocked`; all other USDA claims remain `research_only`. Tests now assert the exact status-to-eligibility rule. No schema, validator, approval gate, or engine code was weakened.
 - Corrected exact-SHA CI is pending.
+
+
+## CI correction — schema test conflict expectation
+
+- Run `51743163850` on `bf6a72dc41b62cbf2bb0e85309e13d58b5ada2eb` failed only in the schema test's explicit C03 assertion, which still expected `research_only` despite the record being corrected to `blocked`. Runtime test and the registry's general conflict gate already enforce the correct rule.
+- Updated the stale assertion to expect `blocked`. No data rule or validator changed. New exact-SHA CI pending.

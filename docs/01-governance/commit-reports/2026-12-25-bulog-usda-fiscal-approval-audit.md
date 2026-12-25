@@ -47,3 +47,9 @@ The official SIJAGUNG landing page links the November 2026 report dated 21 Decem
 ## Validation status
 
 Pending commit and exact-SHA GitHub Actions run.
+
+
+## CI correction — schema test conflict expectation
+
+- Run `51743163850` on `bf6a72dc41b62cbf2bb0e85309e13d58b5ada2eb` failed only in the schema test's explicit C03 assertion, which still expected `research_only` despite the record being corrected to `blocked`. Runtime test and the registry's general conflict gate already enforce the correct rule.
+- Updated the stale assertion to expect `blocked`. No data rule or validator changed. New exact-SHA CI pending.

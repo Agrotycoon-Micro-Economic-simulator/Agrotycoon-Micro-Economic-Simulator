@@ -47,7 +47,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(usda);
   assert.equal(usda.verificationStatus,'reviewed_unverified');
   assert.ok(usda.claims.some(claim=>claim.claimId.endsWith('C02')&&claim.statement.includes('35–40%')&&claim.operationalEligibility==='research_only'));
-  assert.ok(usda.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.status==='conflict'&&claim.operationalEligibility==='research_only'));
+  assert.ok(usda.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.status==='conflict'&&claim.operationalEligibility==='blocked'));
   assert.ok(usda.claims.every(claim=>claim.status==='conflict'?claim.operationalEligibility==='blocked':claim.operationalEligibility==='research_only'));
   const bpsCorn=registry.sourceRecords.find(source=>source.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
   assert.ok(bpsCorn);
