@@ -1,6 +1,8 @@
 /* Research-to-game price translation. Empirical observations are evidence inputs, never live game prices. */
 (function(root){
   "use strict";
+  const approvalResolverApi=root.AgroOwnerApprovalResolver||(typeof module!=="undefined"&&module.exports?require("./owner_approval_resolver.js"):null);
+  const approvalResolver=approvalResolverApi&&typeof approvalResolverApi.createResolver==="function"?approvalResolverApi.createResolver():null;
   const positive=n=>typeof n==="number"&&Number.isFinite(n)&&n>0;
   const round=n=>Math.round(n);
   function translateResearchToGamePrice(empirical, design){
@@ -75,9 +77,10 @@
     if(Math.abs(weightTotal-1)>1e-9) throw new Error("Evidence weights must sum to 1.");
     const referenceValue=weightedValue/weightTotal, gameValue=round(referenceValue*d.gameFactor);
     const floor=Math.max(d.allowZero===true?0:1,round(gameValue*low)), ceiling=Math.max(floor,round(gameValue*high));
+    const approvalResolution=approvalResolver?approvalResolver.resolveDecision({decisionId:d.decisionId||d.approvalId,scope:{parameterId:d.parameterId,indicator:first.indicator,unit:first.unit,denominator:first.denominator,comparisonKey:first.comparisonKey},asOf:d.effectiveDate}):{eligible:false,status:"blocked",code:"approval_resolver_unavailable"};
     return Object.freeze({ok:true,parameterId:d.parameterId,indicator:first.indicator,unit:first.unit,denominator:first.denominator,referenceValue,gameValue,floor,ceiling,status:"evidence_derived_game_parameter_preview",
       evidence:Object.freeze(rows.map(row=>Object.freeze({sourceId:row.sourceId,sourceLocator:row.sourceLocator,evidenceClass:row.evidenceClass,validationStatus:row.validationStatus,weight:row.weight,value:row.value}))),
-      translation:Object.freeze({gameFactor:d.gameFactor,lowerFactor:low,upperFactor:high,method:"weighted_mean_of_comparable_normalized_evidence_then_game_factor",ownerApproved:d.ownerApproved===true,approvalId:typeof d.approvalId==="string"&&d.approvalId.trim()?d.approvalId:null,runtimeEligible:d.ownerApproved===true&&typeof d.approvalId==="string"&&d.approvalId.trim().length>0&&d.runtimeGate==="approved_parameter",empiricalObservationMutated:false})});
+      translation:Object.freeze({gameFactor:d.gameFactor,lowerFactor:low,upperFactor:high,method:"weighted_mean_of_comparable_normalized_evidence_then_game_factor",ownerApproved:d.ownerApproved===true,approvalId:typeof d.approvalId==="string"&&d.approvalId.trim()?d.approvalId:null,approvalResolution,runtimeEligible:approvalResolution.eligible===true&&d.runtimeGate==="approved_parameter",empiricalObservationMutated:false})});
   }
   const api=Object.freeze({translateResearchToGamePrice,regionalFactor,translateEvidenceToGameParameter});
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
