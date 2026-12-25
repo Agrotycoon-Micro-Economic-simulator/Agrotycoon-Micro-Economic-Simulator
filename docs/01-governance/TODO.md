@@ -458,3 +458,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added official Ditjen PKH SIJAGUNG 2.0 source record for feedmill local-corn procurement. The system labels KA 14% purchase volume, stock, average purchase price (explicit Rp/kg), production-coverage days and projections; a linked November 2026 absorption report is dated 21 December 2026. PDF extraction remains pending, so no numeric observation is ingested. No percentage changed.
+
+
+- **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** SIJAGUNG September 2026 feedmill local-corn purchase table: 586,497.51 t at national average Rp7,191/kg, with grouped regional values recorded in the research register. Research-only; not farmgate or finished-feed price. Task percentages unchanged.

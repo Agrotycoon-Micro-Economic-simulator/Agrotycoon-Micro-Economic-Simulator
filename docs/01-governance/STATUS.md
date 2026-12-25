@@ -629,3 +629,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - The linked PDF has not yet been extracted. No numeric series has been inferred from metric labels or the news headline. All claims remain research-only/blocked; registry remains staging-blocked with 0 recipes and no runtime promotion.
 - Added a registry regression protecting the source classification, unit semantics and blocked unextracted report. Existing TODO IDs and percentages are unchanged.
 - Branch HEAD before this batch: `b4db3a2732173f94072ccf42d8e0ffeb4fd47915`; exact-SHA CI on that parent passed run `51737036885`. This new source/test commit requires its own CI result.
+
+
+## 2026-12-25 — SIJAGUNG September 2026 extraction and CI correction
+
+- Extracted SIJAGUNG national feedmill purchase table: 586,497.51 tonnes of local corn KA 14%, national average Rp7,191/kg. Region groups: Sumatera 121,107.36 t / Rp7,064; Jawa 372,846.44 t / Rp7,229; Kalimantan 16,326.55 t / Rp7,098; Sulawesi 76,217.16 t / Rp7,183.
+- Feedmill purchase observations, not farmgate or finished-feed prices; regional grouping preserved. Claims research_only; no runtime calibration.
+- Prior run 51737867276 failed because runtime test expected 35 while registry held 36. Corrected stale expectation and added SIJAGUNG source assertion; no runtime gate weakened.

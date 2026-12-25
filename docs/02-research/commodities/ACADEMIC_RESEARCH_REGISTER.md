@@ -97,3 +97,18 @@ Source: Melviana et al., *Animal Production* 28(2) (2026), pp.96–107, [officia
 | Record | Source and fields | Scope / limitation |
 |---|---|---|
 | `SIJAGUNG-LOCAL-CORN-ABSORPTION-2026` | Ditjen PKH SIJAGUNG 2.0 monitors local corn purchases by feedmills and exposes explicit metric labels: KA 14% purchase volume (tonnes), stock (tonnes), average purchase price (Rp/kg), production-coverage days and projection. Its news section links a report on November 2026 feedmill absorption and October 2026 BPS crop-area statistics, dated 21 December 2026. | The linked PDF has not yet been extracted. No numeric volume, stock, price or coverage value is inferred from metric labels or headline. Use as a feedmill procurement/stock evidence source, not as finished-feed price or farmgate quote. All claims research-only or blocked. |
+
+
+## SIJAGUNG monthly feedmill procurement observations — September 2026
+
+Official SIJAGUNG 2.0 table reports September 2026 local-corn purchases standardized to KA 14%:
+
+| Reported region grouping | Purchase volume (tonnes) | Average purchase price (Rp/kg) |
+|---|---:|---:|
+| Sumatera | 121,107.36 | 7,064 |
+| Jawa | 372,846.44 | 7,229 |
+| Kalimantan | 16,326.55 | 7,098 |
+| Sulawesi | 76,217.16 | 7,183 |
+| **National total** | **586,497.51** | **7,191** |
+
+Source: https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/data-pembelian (accessed 25 December 2026). These are feedmill-reported purchases of local corn standardized to KA 14%, not farmgate prices, wholesale spot quotes, or finished-feed prices. Geography is grouped in the published table; do not disaggregate into provinces. Historical observations only; claims remain research-only.

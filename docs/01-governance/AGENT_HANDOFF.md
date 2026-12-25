@@ -596,3 +596,11 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Important boundary: linked report PDF has not been extracted. The metric labels establish definitions/units, not numeric values. All claims remain research-only or blocked; 0 recipes, no price/HPP/stock or runtime parameter promoted.
 - Added a registry test for source identity, scope, Rp/kg metric label and blocked report extraction. Task IDs and percentages unchanged.
 - Next: retrieve and extract the linked SIJAGUNG report; reconcile KA 14% procurement series against BPS/KSA and the corn-policy study; then continue existing engine call-path audit and government/fiscal integration. Do not infer price causality from co-movement.
+
+
+## SIJAGUNG September 2026 extraction and regression repair
+
+- SIJAGUNG `/data-pembelian` reports September 2026 local corn KA 14% purchases: national 586,497.51 t, average Rp7,191/kg. Groups: Sumatera 121,107.36 t / Rp7,064; Jawa 372,846.44 t / Rp7,229; Kalimantan 16,326.55 t / Rp7,098; Sulawesi 76,217.16 t / Rp7,183.
+- Feedmill procurement, not farmgate or finished feed. Regional groups are not split into provinces.
+- Prior run 51737867276 failed because runtime test expected 35 after registry expanded to 36. Corrected expectation and added source-presence assertion. No runtime or gating logic changed.
+- Exact new commit CI must be checked independently.
