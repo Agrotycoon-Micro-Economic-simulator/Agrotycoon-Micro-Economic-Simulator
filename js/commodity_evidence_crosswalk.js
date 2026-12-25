@@ -632,6 +632,36 @@
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const annualProductionEvidence=buildAnnualProductionEvidenceTranslation(root.REAL_ECONOMIC_DATA||{},item.id);
+      const broilerUtpDataset=(root.REAL_ECONOMIC_DATA||{}).utpBroilerBenchmark2024;
+      const broilerReported=broilerUtpDataset&&broilerUtpDataset.reported;
+      const broilerOriginal=broilerUtpDataset&&broilerUtpDataset.reconciliation&&broilerUtpDataset.reconciliation.earlierSepTable2_10Transcription;
+      const broilerCostPerDenominatorHeadPreview=item.id==="ayam_pedaging"&&broilerReported&&
+        root.AgroUnitEconomics&&typeof root.AgroUnitEconomics.previewPublishedCostPerDenominatorHead==="function"
+        ?Object.freeze({
+          status:"source_conflict_preserved",
+          laterPublication:root.AgroUnitEconomics.previewPublishedCostPerDenominatorHead({
+            sourceId:"BPS-LIVESTOCK-IN-FIGURES-2025-UTP-BROILER",
+            sourceLocator:"Table 8.3.10, printed page 123",
+            referencePeriod:broilerUtpDataset.referencePeriod,
+            denominator:broilerUtpDataset.denominator,
+            denominatorHeads:5000,sourceMoneyUnit:"thousand IDR",
+            values:{productionValue:broilerReported.productionValueThousandRp,
+              productionCost:broilerReported.productionCostThousandRp,
+              publishedIncome:broilerReported.publishedIncomeThousandRp,
+              feedCost:broilerReported.feedCostThousandRp}
+          }),
+          originalSepTranscription:broilerOriginal?root.AgroUnitEconomics.previewPublishedCostPerDenominatorHead({
+            sourceId:"BPS-SEP-2024-UTP-BROILER-ORIGINAL-TABLE-2.10",
+            sourceLocator:"BPS SEP 2024 Table 2.10, printed page 24; original PDF text transcription",
+            referencePeriod:broilerUtpDataset.referencePeriod,
+            denominator:broilerUtpDataset.denominator,
+            denominatorHeads:5000,sourceMoneyUnit:"thousand IDR",
+            values:{productionValue:broilerOriginal.productionValueThousandRp,
+              productionCost:broilerOriginal.productionCostThousandRp,
+              publishedIncome:broilerOriginal.publishedIncomeThousandRp}
+          }):null,
+          runtimeEligible:false,gameCostParameterApproved:false
+        }):null;
       const utpCropBenchmarkDataset=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024;
       const utpCropBenchmarkEvidence=utpCropBenchmarkDataset&&utpCropBenchmarkDataset.records
         ?utpCropBenchmarkDataset.records[item.id]||null:null;
@@ -742,6 +772,7 @@
         annualProductionEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
+        utpBroilerCostPerDenominatorHeadPreview:broilerCostPerDenominatorHeadPreview,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
         livestockCostCompositionPreview,
         livestockEnterpriseCensusEvidence:livestockEnterpriseCensusEvidence?Object.freeze(livestockEnterpriseCensusEvidence):null,
@@ -820,6 +851,7 @@
       livestockEnterpriseCostProfileMappedCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence?.costProfile).length,
       utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
       utpCostScalePreviewCount:rows.filter(row=>row.utpCostScalePreview).length,
+      utpBroilerCostPerDenominatorHeadPreviewCount:rows.filter(row=>row.utpBroilerCostPerDenominatorHeadPreview).length,
       utpCostScalePreviewCommodityIds:Object.freeze(rows.filter(row=>row.utpCostScalePreview).map(row=>row.commodityId)),
       unmappedUtpCropRecords:Object.freeze(unmappedUtpCropRecords),
       unmappedUtpCropRecordCount:unmappedUtpCropRecords.length,
