@@ -80,7 +80,7 @@
     breedingCompanyCounts:Object.freeze({sapi_potong:25,kerbau:2,kambing:7,domba:13,babi:9}),
     breedingPrimaryBusinessCompanies:18,
     cultivationCompanyCounts:Object.freeze({sapi_potong:170,domba:29,babi:25,kambing:21,kerbau:8,kuda:4}),
-    workforce:Object.freeze({total:6116,permanent:4570,temporary:1546,permanentPercent:74.72,temporaryPercent:25.28,femalePercent:6.28,malePercent:93.72}),
+    workforce:Object.freeze({total:6116,permanent:4570,temporary:1546,femalePercent:6.28,malePercent:93.72}),
     beefCattlePopulationEnd2024:Object.freeze({head:168522,yearOnYearGrowthPercent:8.76,maleSharePercent:72.27}),
     nationalEnterpriseFinance:Object.freeze({revenueRp:3530000000000,expenditureRp:2200000000000,profitRp:1330000000000,precision:"rounded_reported_trillion_IDR"}),
     nationalCostSharesPct:Object.freeze({feed:68.31,wages:16.61,medicines:4.43,electricityWater:1.12,fuelLubricants:2.08,otherExpenses:7.44}),

@@ -67,6 +67,7 @@ test("crosswalk exposes cost structure as a separate research input, not a price
     assert.ok(row.livestockEnterpriseCensusEvidence,id);
     assert.ok(row.sourceKeys.includes("livestockEnterpriseCensus2024"));
     assert.equal(row.sourceKeyIntegrity,true);
+    assert.ok(row.researchEvidenceTypes.includes("enterprise_census_summary_2024"));
     assert.equal(row.livestockEnterpriseCensusEvidence.runtimeEligible,false);
   }
 
