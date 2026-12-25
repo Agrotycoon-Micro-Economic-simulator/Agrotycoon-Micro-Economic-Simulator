@@ -24,7 +24,9 @@
       qualityStatus:row.qualityStatus||null,note:row.note||null,
       referenceProvince:row.referenceProvince||null,derivation:row.derivation||null,
       markupAppliedPct:row.markupAppliedPct==null?null:Number(row.markupAppliedPct),
-      markupCapPct:row.markupCapPct==null?null:Number(row.markupCapPct)
+      markupCapPct:row.markupCapPct==null?null:Number(row.markupCapPct),
+      productForm:row.productForm||null,moistureContentPct:row.moistureContentPct==null?null:Number(row.moistureContentPct),
+      volumeTon:row.volumeTon==null?null:Number(row.volumeTon)
     };
     const units=root.AgroCommodityUnits;
     if(!missing&&stage==="producer"&&units&&typeof units.normalizeProducerQuoteToKg==="function"&&observation.unit){
