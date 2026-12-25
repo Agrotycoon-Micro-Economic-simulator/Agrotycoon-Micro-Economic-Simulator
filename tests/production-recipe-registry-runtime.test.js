@@ -126,3 +126,12 @@ test('legacy route map rejects duplicate IDs, physical conversion, and partial r
  const partial=structuredClone(map); partial.records[0].recipeId='UNAPPROVED-RECIPE';
  assert.equal(api.validateLegacyRouteMap(partial).ok,false);
 });
+
+
+test('legacy route map validator checks top-level quantity contract and note integrity',()=>{
+ const map=JSON.parse(fs.readFileSync(path.join(root,'data/production/legacy-route-map.json'),'utf8'));
+ const wrongContract=structuredClone(map); wrongContract.quantityContract='verified_physical_quantity_contract';
+ assert.equal(api.validateLegacyRouteMap(wrongContract).ok,false);
+ const badNotes=structuredClone(map); badNotes.notes=null;
+ assert.equal(api.validateLegacyRouteMap(badNotes).ok,false);
+});

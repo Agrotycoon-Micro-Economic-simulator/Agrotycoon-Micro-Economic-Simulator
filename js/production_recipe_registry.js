@@ -151,6 +151,8 @@
     if(routeMap.schemaVersion!=="1.0.0") errors.push("unsupported legacy route map schemaVersion");
     if(!nonEmpty(routeMap.mapId)) errors.push("mapId is required");
     if(routeMap.status!=="staging_blocked") errors.push("route map must remain staging_blocked");
+    if(routeMap.quantityContract!=="unconverted_simulation_market_units") errors.push("unsupported route map quantityContract");
+    if(!Array.isArray(routeMap.notes)||routeMap.notes.some(x=>!nonEmpty(x))) errors.push("notes must be a non-empty-string array");
     if(!Array.isArray(routeMap.records)) errors.push("records must be an array");
     if(!Array.isArray(routeMap.excludedLegacyItems)) errors.push("excludedLegacyItems must be an array");
     const seen=new Set(), records=Array.isArray(routeMap.records)?routeMap.records:[];

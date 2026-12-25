@@ -52,3 +52,21 @@ test('schema makes unknown quantities and cost values explicit nulls and require
   assert.equal(schema.required.includes('sourceRecords'), true);
   for (const sourceType of ['video_library', 'owner_business_record', 'online_video', 'recipe_website', 'online_media', 'commercial_menu', 'supplier_quote', 'field_observation']) assert.ok(schema.$defs.sourceRecord.properties.sourceType.enum.includes(sourceType));
 });
+
+const legacyRouteSchema = JSON.parse(fs.readFileSync(path.join(root, 'data/production/legacy-route-map.schema.json'), 'utf8'));
+const legacyRouteMap = JSON.parse(fs.readFileSync(path.join(root, 'data/production/legacy-route-map.json'), 'utf8'));
+
+test('legacy route map schema and data preserve the staging-only fail-closed contract', () => {
+  assert.equal(legacyRouteSchema.$schema, 'https://json-schema.org/draft/2020-12/schema');
+  assert.equal(legacyRouteSchema.$id, 'urn:agrotycoon:legacy-production-route-map:v1.0');
+  assert.equal(legacyRouteMap.schemaVersion, '1.0.0');
+  assert.equal(legacyRouteMap.status, 'staging_blocked');
+  assert.equal(legacyRouteMap.quantityContract, 'unconverted_simulation_market_units');
+  assert.equal(legacyRouteSchema.properties.status.const, 'staging_blocked');
+  assert.equal(legacyRouteSchema.properties.quantityContract.const, 'unconverted_simulation_market_units');
+  assert.equal(legacyRouteSchema.$defs.record.properties.physicalConversionEnabled.const, false);
+  assert.ok(legacyRouteSchema.$defs.record.properties.recipeId.type.includes('null'));
+  assert.ok(legacyRouteSchema.$defs.record.properties.productFormId.type.includes('null'));
+  assert.equal(legacyRouteMap.records.length, 2);
+  assert.ok(legacyRouteMap.records.every(route => route.status === 'blocked_missing_recipe_and_identity' && route.physicalConversionEnabled === false));
+});
