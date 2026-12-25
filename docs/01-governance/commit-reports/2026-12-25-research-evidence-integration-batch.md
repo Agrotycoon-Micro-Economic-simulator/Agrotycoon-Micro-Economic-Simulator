@@ -66,3 +66,16 @@
 - Full text remains to be extracted for some journal leads; BPS 2025 livestock/fisheries numeric tables are indexed but not yet ingested.
 - Cross-species and cross-region results are not transferable defaults.
 - AT-021 remains 65%; AT-001 65%, AT-005 55%, AT-006 15%, AT-008 50%, AT-039 20% unchanged. D-001 immutable; D-009 active; Tier 4 semantic conflict unresolved.
+
+
+### 16. `2834e12ba5c52986e91fb6fbf33340affe0c0564`
+- Corrected the BPS 2025 livestock/fisheries producer-price publication URL to the exact official English BPS page; run `51719965592` succeeded on this exact SHA.
+
+### 17. `95ba159d0534f2b0ffeef55ede53b407b60862ce`
+- Replaced an incomplete/truncated DOI guess for the corn import/feed-cost policy study with the official Animal Production article URL. The journal page confirms its methods and abstract estimates; run `51720016597` succeeded on this exact SHA. No invented full DOI is retained.
+
+### 18. `05611149690e97e0aff0f56882df0d074da9be6a`
+- Clarified the fermented vegetable/fish-waste broiler study's denominators: 10% fish-waste flour is within the fermented waste fraction, while that fermented fraction is 10% of basal broiler feed; added 5 kg vegetable-waste bag basis, 60–70% moisture, 4–6 cm chop, 21-day anaerobic fermentation and missing rice-bran/molasses quantities. Run `51720063614` succeeded on this exact SHA.
+
+### 19. `bc409c470a611a661ef12844095641610216b7e9`
+- Updated the academic register to remove the unverified partial DOI and preserve the corrected feed-study denominators. Documentation-only; no new runtime CI claim.
