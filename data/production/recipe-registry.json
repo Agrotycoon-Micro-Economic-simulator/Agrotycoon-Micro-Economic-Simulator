@@ -21,7 +21,8 @@
     "2026-12-25 official corn procurement policy intake: Inpres 3/2026 farmer-level HPP Rp5,500/kg at moisture 18–20%, minimum 1 million tonnes procurement target; Bapanas Decree 216/2025 Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb; official SPHP allocation/realization figures. These are distinct policy/quality/delivery-point observations, all research_only; no conversion, market price, subsidy, fiscal posting or runtime parameter is activated.",
     "2026-12-25 policy evidence refinement: Inpres 3/2026 also defines Bapanas budget/cost-structure/compensation responsibilities, APBN/APBD funding basis and BPS monthly KSA/conversion-survey data duties. Added BPS October 2026 KSA national corn supply record: October harvested area 195.09k ha, JPK KA14 production 1.28m t, Jan-Oct 14.43m t; Nov-Dec production potential 1.92m t. Keep actual/forecast, aggregate supply/feedmill procurement, and fiscal mandate/realized payments distinct. All claims research_only or blocked.",
     "2026-12-25 BULOG/USDA update: added primary BULOG 30 Nov SPHP allocation/realization/price observations and USDA FAS GAIN ID2026-0049 sector context. Keep SPHP allocation vs realization, procurement vs distribution, upstream HPP vs downstream SPHP price, feedmill purchase vs farmgate, and actual vs forecast separate. USDA report contains internal comparison discrepancies for 2025 feedmill absorption and October farmgate corn price; claims marked conflict/research-only. No price, recipe, cost ratio, demand or fiscal value is promoted to runtime.",
-    "2026-12-25 CI guard correction: USDA source claims marked conflict (C01 and C03) must use operationalEligibility=blocked under the existing registry conflict rule. All non-conflicting USDA claims remain research_only. No runtime guard or schema rule changed."
+    "2026-12-25 CI guard correction: USDA source claims marked conflict (C01 and C03) must use operationalEligibility=blocked under the existing registry conflict rule. All non-conflicting USDA claims remain research_only. No runtime guard or schema rule changed.",
+    "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted."
   ],
   "sourceRecords": [
     {
@@ -1963,6 +1964,85 @@
           "statement": "USDA FAS memperkirakan konsumsi jagung untuk pakan 2026/27 sebesar 9,4 juta ton dibanding estimasi 9,5 juta ton pada 2025/26, serta impor jagung 2026/27 sekitar 1,0 juta ton. Angka ini adalah proyeksi USDA, bukan realisasi.",
           "locator": "USDA FAS GAIN ID2026-0049, lines 565–567 and 786–798.",
           "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-RENSTRA-PKH-COST-2024",
+      "sourceType": "official_statistics",
+      "title": "Rencana Strategis Ditjen PKH 2025-2029 — Tabel 3 Komponen Biaya Produksi Peternakan 2024",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian",
+      "sourceLocator": "https://bbvdps.ditjenpkh.pertanian.go.id/storage/master/file/BWP8KbfQ_Renstra_Ditjen_PKH_25-29_UPDATE_220126.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-31",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "sapi_potong",
+        "sapi_perah",
+        "kambing",
+        "domba",
+        "ayam_pedaging",
+        "bebek"
+      ],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C01",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk sapi potong: pakan 47,79%; kesehatan 5,00%; upah 9,90%; bahan bakar/pelumas 15,07%; listrik/air 1,98%; lahan 11,97%; jasa peternakan 2,07%; pengeluaran lain 6,22%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Sapi Potong; sumber tabel BPS SEP 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C02",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk sapi perah: pakan 79,98%; kesehatan 1,36%; upah 8,16%; bahan bakar/pelumas 3,71%; listrik/air 0,79%; lahan 2,59%; jasa peternakan 0,29%; pengeluaran lain 3,13%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Sapi Perah; sumber tabel BPS SEP 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C03",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk kambing potong: pakan 37,33%; kesehatan 3,27%; upah 11,14%; bahan bakar/pelumas 21,34%; listrik/air 2,31%; lahan 16,56%; jasa peternakan 0,62%; pengeluaran lain 7,54%. Komponen tercetak berjumlah 100,11% sedangkan total tabel menyatakan 100%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Kambing Potong; audit jumlah komponen.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C04",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 melaporkan biaya pakan domba 55,75%, sedangkan narasi halaman 29 menyebut 55,77%; angka tabel dipertahankan dan perbedaan 0,02 poin persentase ditandai konflik sumber.",
+          "locator": "Tabel 3 halaman tercetak 30 dan paragraf sebelum Tabel 3 halaman tercetak 29.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C05",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk ayam ras pedaging: pakan 64,66%; kesehatan 2,07%; upah 3,11%; bahan bakar/pelumas 0,79%; listrik/air 1,67%; lahan 0,95%; jasa peternakan 0,06%; pembelian DOC 25,38%; pengeluaran lain 1,31%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Ayam Ras Pedaging; sumber tabel BPS SEP 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C06",
+          "claimType": "cost_structure",
+          "statement": "Tabel 3 memuat persentase komponen biaya produksi 2024 untuk itik petelur: pakan 79,57%; kesehatan 2,04%; upah 6,46%; bahan bakar/pelumas 2,96%; listrik/air 1,75%; lahan 3,79%; jasa peternakan 0,98%; pengeluaran lain 2,45%.",
+          "locator": "Tabel 3, halaman tercetak 30; kolom Itik Petelur; sumber tabel BPS SEP 2024.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-RENSTRA-PKH-COST-2024-C07",
+          "claimType": "disclaimer",
+          "statement": "Persentase komponen adalah komposisi biaya pada kategori usaha dan periode sumber; bukan nominal HPP per ekor/kg/siklus dan bukan bukti biaya penuh perusahaan tertentu.",
+          "locator": "Tabel 3, halaman tercetak 30; denominator: persentase total biaya produksi kategori usaha.",
+          "status": "corroborated",
           "operationalEligibility": "research_only"
         }
       ]

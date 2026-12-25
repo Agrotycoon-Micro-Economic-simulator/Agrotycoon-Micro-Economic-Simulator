@@ -26,6 +26,53 @@
     return "incomplete-provenance";
   }
 
+  function allocatePublishedCostStructure(totalProductionCost, profile) {
+    if (!finiteNonNegative(totalProductionCost) || totalProductionCost <= 0) {
+      throw new Error("totalProductionCost must be a finite number greater than zero.");
+    }
+    if (!profile || typeof profile !== "object" || !profile.costSharesPct ||
+        typeof profile.sourceId !== "string" || !profile.sourceId.trim()) {
+      throw new Error("A source-backed cost structure profile is required.");
+    }
+    const shares = profile.costSharesPct;
+    const lines = [];
+    let shareTotal = 0;
+    let allocatedTotal = 0;
+    for (const [component, share] of Object.entries(shares)) {
+      if (share === null) {
+        lines.push({ component, sharePct: null, allocatedAmount: null, status: "not_reported_or_not_applicable" });
+        continue;
+      }
+      if (typeof share !== "number" || !Number.isFinite(share) || share < 0) {
+        throw new Error("Invalid cost share for " + component);
+      }
+      shareTotal += share;
+      const allocatedAmount = totalProductionCost * share / 100;
+      allocatedTotal += allocatedAmount;
+      lines.push({ component, sharePct: share, allocatedAmount, status: "derived_from_published_cost_share" });
+    }
+    const reportedTotal = Number.isFinite(profile.reportedTotalPercent) ? profile.reportedTotalPercent : 100;
+    const shareDifference = shareTotal - reportedTotal;
+    const reconciled = Math.abs(shareDifference) < 1e-9;
+    return Object.freeze({
+      ok: true,
+      status: reconciled ? "derived_cost_allocation_preview" : "source_share_sum_mismatch_review_required",
+      evidenceClass: "derived_from_source",
+      sourceId: profile.sourceId,
+      sourceLocator: profile.sourceLocator || null,
+      totalProductionCost,
+      reportedTotalPercent: reportedTotal,
+      observedShareTotalPercent: shareTotal,
+      shareDifferencePercent: shareDifference,
+      allocatedTotal,
+      residualAmount: totalProductionCost - allocatedTotal,
+      lines: Object.freeze(lines.map(line => Object.freeze(line))),
+      runtimeEligible: false,
+      empiricalSourceValuesMutated: false,
+      normalizationApplied: false
+    });
+  }
+
   function combineEvidenceStatuses(statuses) {
     if (!statuses.length || statuses.some(status => status === "unknown" || status === "incomplete-provenance")) return "incomplete-provenance";
     if (statuses.every(status => status === "source-backed")) return "source-backed";
@@ -284,6 +331,6 @@
     };
   }
 
-  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents });
+  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure });
   if (typeof module !== "undefined" && module.exports) module.exports = root.AgroUnitEconomics;
 })(typeof window !== "undefined" ? window : globalThis);
