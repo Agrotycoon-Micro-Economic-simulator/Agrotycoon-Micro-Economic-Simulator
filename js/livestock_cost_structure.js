@@ -202,7 +202,8 @@
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2023=enterpriseCensus2023;
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024Methodology=enterpriseCensus2024Methodology;
-    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;\n    root.REAL_ECONOMIC_DATA.livestockDairyEnterprise2025=dairyEnterprise2025;
+    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;
+    root.REAL_ECONOMIC_DATA.livestockDairyEnterprise2025=dairyEnterprise2025;
   }
   root.AgroLivestockCostStructure=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
