@@ -774,3 +774,8 @@ The latest integrated BPS 2025 enterprise-count table is a global context indica
 ## CI verification — BPS 2023 enterprise baseline
 
 Exact-SHA GitHub Actions run `51781557958` passed on code/test SHA `22ef680ceb105b94ddaf8f8aefe640b98887c953`. All configured steps passed, including the BPS 2023 livestock cost structure regression, source registry validation (43 sources / 0 recipes), standalone suites, browser smoke and E2E. No game/runtime parameters or TODO percentages were promoted.
+
+
+## BPS 2024 survey methodology boundary
+
+SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, not the methodology for the 2025 reference-year publication collected in 2026. It defines complete enumeration, enterprise unit, annual longitudinal panel, nationwide/provincial coverage and feed expense on a consumed/used basis. Public microdata are unavailable. Integrated as research-only metadata; registry 44 sources / 0 recipes. Candidate code/test SHA `3a497011260bbecaae87746aeda0ec500da6f5c3`; CI run `51782087684` queued at handoff.
