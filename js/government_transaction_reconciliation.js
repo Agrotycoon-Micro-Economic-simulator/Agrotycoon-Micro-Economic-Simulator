@@ -33,7 +33,7 @@
     });
     const required=REQUIRED[kind],types=new Set(matched.map(doc=>doc.documentType));
     required.filter(type=>!types.has(type)).forEach(type=>errors.push("required_document_type_missing:"+type));
-    const dataDocs=matched.filter(doc=>doc.transactionData);
+    const dataDocs=matched.filter(doc=>doc.transactionData);\n    const documentById=new Map(matched.map(doc=>[doc.documentId,doc]));\n    const requireLink=(doc,targetIds,code)=>{const refs=doc.transactionData&&doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>targetIds.has(id)))errors.push(code+":"+doc.documentId);else if(refs.some(id=>!documentById.has(id)))errors.push("related_document_reference_not_in_event_set:"+doc.documentId);};
     const byType=type=>dataDocs.filter(doc=>doc.documentType===type);
     const lineTotals=(type)=>{
       const map=new Map();
@@ -69,13 +69,13 @@
     ["purchase_order","invoice","commercial_invoice","goods_receipt","customs_declaration"].forEach(type=>byType(type).forEach(doc=>{
       if(!Array.isArray(doc.transactionData.lineItems)||!doc.transactionData.lineItems.length)errors.push("document_line_items_missing:"+doc.documentId);
     }));
-    const invoicesMoney=byType("invoice").concat(byType("commercial_invoice"));
+    const purchaseOrderIds=new Set(byType("purchase_order").map(doc=>doc.documentId));\n    byType("goods_receipt").forEach(doc=>requireLink(doc,purchaseOrderIds,"goods_receipt_purchase_order_link_missing"));\n    byType("invoice").concat(byType("commercial_invoice")).forEach(doc=>requireLink(doc,purchaseOrderIds,"invoice_purchase_order_link_missing"));\n    if(kind==="import"){\n      const commercialInvoiceIds=new Set(byType("commercial_invoice").map(doc=>doc.documentId));\n      const declarationIds=new Set(byType("customs_declaration").map(doc=>doc.documentId));\n      byType("customs_declaration").forEach(doc=>requireLink(doc,commercialInvoiceIds,"customs_declaration_invoice_link_missing"));\n      byType("customs_assessment").forEach(doc=>requireLink(doc,declarationIds,"customs_assessment_declaration_link_missing"));\n    }\n    const invoicesMoney=byType("invoice").concat(byType("commercial_invoice"));
     const payments=byType("payment");
     const invoiceCurrencies=new Set(invoicesMoney.map(doc=>doc.transactionData.currency).filter(nonBlank));
     const orderCurrencies=new Set(byType("purchase_order").map(doc=>doc.transactionData.currency).filter(nonBlank));
     const paymentCurrencies=new Set(payments.map(doc=>doc.transactionData.currency).filter(nonBlank));
     const invoiceIds=new Set(invoicesMoney.map(doc=>doc.documentId));
-    payments.forEach(doc=>{const refs=doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>invoiceIds.has(id)))errors.push("payment_invoice_link_missing:"+doc.documentId);});
+    payments.forEach(doc=>requireLink(doc,invoiceIds,"payment_invoice_link_missing"));
     if(invoiceCurrencies.size>1)errors.push("multiple_invoice_currencies_require_separate_reconciliation");
     if(orderCurrencies.size>1||orderCurrencies.size&&invoiceCurrencies.size&&[...orderCurrencies][0]!==[...invoiceCurrencies][0])errors.push("purchase_order_invoice_currency_mismatch");
     if(paymentCurrencies.size>1)errors.push("multiple_payment_currencies_require_separate_reconciliation");
