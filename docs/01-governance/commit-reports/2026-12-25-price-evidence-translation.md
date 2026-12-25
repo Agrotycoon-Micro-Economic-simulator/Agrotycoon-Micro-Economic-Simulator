@@ -43,4 +43,4 @@
 - `madu`: Aceh Besar beekeeping center producer case, 10 Aug 2025: madu linot Rp300.000/litre and madu hutan Rp250.000/kg. Product forms and units remain separate.
 - Crosswalk now exposes price evidence for all 60/60 catalog IDs. This is evidence coverage only: the final three are local cases/event prices, not national comparable series. No missing IDs remain in the price-evidence map, but some rows still require better regional coverage and product-grade definitions.
 - Registry now 67 source records / 0 recipes.
-- Code/test candidate SHA `6a1e1e46b657868fa9faab7186505e8212341482`; exact-SHA Actions run `51803910288` in progress at addendum creation.
+- Final code/test SHA `5fdfb65a737744ef3f0efe8ed718d19a996812b1`; exact-SHA Actions run `51804095476` queued. Earlier run `51803910288` exposed missing quoteType propagation in market reference normalization; fixed by preserving quoteType in normalized observations.
