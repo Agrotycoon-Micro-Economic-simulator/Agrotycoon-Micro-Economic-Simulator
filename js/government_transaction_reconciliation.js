@@ -66,11 +66,18 @@
       if(invoiced-received>0.000001)errors.push("invoiced_quantity_exceeds_received_or_receipt_pending:"+key);
       quantityRows.push({commodityAndUnit:key,orderedQuantity:ordered,receivedQuantity:received,invoicedQuantity:invoiced,receiptStatus:received===0?"not_received":received+0.000001<ordered?"partial_receipt":"fully_received"});
     });
-    ["purchase_order","invoice","commercial_invoice","goods_receipt","customs_declaration"].forEach(type=>byType(type).forEach(doc=>{\n      if(!Array.isArray(doc.transactionData.lineItems)||!doc.transactionData.lineItems.length)errors.push("document_line_items_missing:"+doc.documentId);\n    }));\n    const invoicesMoney=byType("invoice").concat(byType("commercial_invoice"));
+    ["purchase_order","invoice","commercial_invoice","goods_receipt","customs_declaration"].forEach(type=>byType(type).forEach(doc=>{
+      if(!Array.isArray(doc.transactionData.lineItems)||!doc.transactionData.lineItems.length)errors.push("document_line_items_missing:"+doc.documentId);
+    }));
+    const invoicesMoney=byType("invoice").concat(byType("commercial_invoice"));
     const payments=byType("payment");
-    const invoiceCurrencies=new Set(invoicesMoney.map(doc=>doc.transactionData.currency).filter(nonBlank));\n    const orderCurrencies=new Set(byType("purchase_order").map(doc=>doc.transactionData.currency).filter(nonBlank));
-    const paymentCurrencies=new Set(payments.map(doc=>doc.transactionData.currency).filter(nonBlank));\n    const invoiceIds=new Set(invoicesMoney.map(doc=>doc.documentId));\n    payments.forEach(doc=>{const refs=doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>invoiceIds.has(id)))errors.push("payment_invoice_link_missing:"+doc.documentId);});
-    if(invoiceCurrencies.size>1)errors.push("multiple_invoice_currencies_require_separate_reconciliation");\n    if(orderCurrencies.size>1||orderCurrencies.size&&invoiceCurrencies.size&&[...orderCurrencies][0]!==[...invoiceCurrencies][0])errors.push("purchase_order_invoice_currency_mismatch");
+    const invoiceCurrencies=new Set(invoicesMoney.map(doc=>doc.transactionData.currency).filter(nonBlank));
+    const orderCurrencies=new Set(byType("purchase_order").map(doc=>doc.transactionData.currency).filter(nonBlank));
+    const paymentCurrencies=new Set(payments.map(doc=>doc.transactionData.currency).filter(nonBlank));
+    const invoiceIds=new Set(invoicesMoney.map(doc=>doc.documentId));
+    payments.forEach(doc=>{const refs=doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>invoiceIds.has(id)))errors.push("payment_invoice_link_missing:"+doc.documentId);});
+    if(invoiceCurrencies.size>1)errors.push("multiple_invoice_currencies_require_separate_reconciliation");
+    if(orderCurrencies.size>1||orderCurrencies.size&&invoiceCurrencies.size&&[...orderCurrencies][0]!==[...invoiceCurrencies][0])errors.push("purchase_order_invoice_currency_mismatch");
     if(paymentCurrencies.size>1)errors.push("multiple_payment_currencies_require_separate_reconciliation");
     if(invoiceCurrencies.size&&paymentCurrencies.size&&([...invoiceCurrencies][0]!==[...paymentCurrencies][0]))errors.push("payment_invoice_currency_mismatch");
     const invoiceTotal=invoicesMoney.reduce((sum,doc)=>sum+(finiteNonNegative(doc.transactionData.totalAmount)?doc.transactionData.totalAmount:0),0);
