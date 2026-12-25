@@ -466,3 +466,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - Registry v1.2.0 requires exact `claimIds` on each evidence object and verifies source ownership. Runtime eligibility requires owner-approved claims and corroborated/owner-confirmed source records. Physical quantity conversion remains a separate block.
 - Registry: 9 sources / 0 recipes. No runtime promotion. AT-005 55%, AT-006 15%, AT-021 65%, AT-039 20%; D-001 immutable; D-009 active.
 - Next: map legacy processed configuration and all `processCommodity()` side effects; design a versioned compatibility adapter with tests before any registry integration. Keep fiscal/government/macro work parallel.
+
+
+## 2026-12-25 — legacy production transaction audit
+
+- Read `docs/04-economic-models/LEGACY_PRODUCTION_RUNTIME_ADAPTER_AUDIT.md` before changing production integration. It records the exact live legacy cabai/jagung/kelapa rows and `processCommodity()` side effects.
+- Live legacy values are compatibility config only: cabai 0.25 kg → 250 g pack, price field Rp18,000, otherCost Rp4,500; jagung 0.25 kg → one portion, price field Rp10,000, otherCost Rp2,500. Kelapa is explicitly excluded from this executor; D-001 remains authoritative. Do not promote these rows into registry BOMs without source/claim review and owner approval.
+- Distribution is separately expensed as OPEX; finished inventory carrying value includes FIFO raw-material cost plus conversion cash. The route is single-input and does not provide WIP, joint-output allocation, CAPEX/depreciation or full sourcing modes. Preserve snapshot rollback and aggregate/lot reconciliation.
+- Existing sambal tests use fixture economics that differ from the live configuration; they verify transaction mechanics, not live data approval.
+- No code/runtime change or task percentage change. Next code slice should add only a versioned, fail-closed compatibility/registry boundary with tests; no physical conversion while calibration is blocked.

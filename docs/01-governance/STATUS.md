@@ -445,3 +445,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 - `js/land.js::processCommodity()` remains a narrow legacy transaction and is not the registry adapter. Legacy processed configuration includes three records (kelapa, cabai_merah, jagung); kelapa is explicitly excluded from this executor. Do not override D-001 or promote the two active legacy routes into evidence-approved BOMs without provenance and owner approval.
 - Next: map exact legacy configuration values and every caller/transaction side effect; design adapter contract and compatibility tests before wiring registry records to runtime. Preserve save behavior and existing transaction rollback. Keep government/fiscal/macro tasks parallel.
+
+
+## 2026-12-25 — legacy route transaction audit
+
+- Added `docs/04-economic-models/LEGACY_PRODUCTION_RUNTIME_ADAPTER_AUDIT.md` with the exact three legacy processed rows, active/excluded routes, `processCommodity()` transaction sequence, FIFO/aggregate/rollback behavior, cost capitalization boundary, unit warnings, and requirements for a future registry adapter.
+- Live configuration: sambal cabai 0.25 kg/input, Rp18,000 sell-price field, Rp4,500 `otherCost`; jagung bakar 0.25 kg/input, Rp10,000 sell-price field, Rp2,500 `otherCost`; kelapa is excluded from this executor and remains governed by D-001. These are legacy config values, not approved BOMs.
+- Important test distinction: existing sambal test fixtures use their own `otherCost` value, which differs from the live config. Passing transaction fixtures do not verify live parameter provenance/economic correctness.
+- No runtime changes, no parameter promotion, no task percentage change. Exact source/test CI checkpoint remains `e15333b32ed0cfe46138496121f5f0c9a5312e9c` / run `51590881074`; this documentation-only commit is not covered by that run.

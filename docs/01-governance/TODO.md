@@ -313,3 +313,6 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 
 
 - 2026-12-25 — AT-005/AT-039 registry evidence hardening verified: schema/runtime upgraded to v1.2.0 with exact claim-level lineage; a claim must exist and belong to a cited source, and runtime eligibility requires owner-approved claim status plus corroborated/owner-confirmed source. Exact source/test SHA `e15333b32ed0cfe46138496121f5f0c9a5312e9c` passed Actions run `51590881074` (17/17 workflow steps, including registry tests, standalone regressions, Playwright/browser smoke and E2E). Registry remains 9 sources / 0 recipes; quantity calibration remains blocked. No task percentages or production values changed.
+
+
+- 2026-12-25 — AT-005/AT-039 legacy transaction audit: added `LEGACY_PRODUCTION_RUNTIME_ADAPTER_AUDIT.md` documenting live cabai/jagung/kelapa legacy config values, route gates, FIFO preflight, cash conversion and distribution postings, finished-goods valuation, transaction snapshot/rollback, and missing WIP/multi-input/CAPEX/affiliate capabilities. Existing sambal test fixture values differ from live `js/commodities.js`; fixture success is not parameter approval. No code or progress percentage changed; preserve D-001 and D-009.
