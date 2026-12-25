@@ -191,6 +191,62 @@
       },"producer","sapi_perah");
     }
 
+    const teaPrices=data.teaDomesticMarketPrices2020to2025;
+    if(teaPrices&&Array.isArray(teaPrices.observations)){
+      teaPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:teaPrices.unit,period:String(row.year),
+          geography:teaPrices.geography,geographyLevel:"national",
+          source:teaPrices.source.publisher+" — "+teaPrices.source.title,
+          sourceUrl:teaPrices.source.url,type:"official_historical_observation",
+          frequency:"annual_average",qualityStatus:"official_ministry_domestic_market_annual_average",
+          productForm:teaPrices.productForm,
+          note:"Domestic market average for dried green tea; not farmgate green leaf price."},
+          "wholesale","teh");
+      });
+    }
+    const sheepPrices=data.simponiSheepProducerPrices2026;
+    if(sheepPrices&&Array.isArray(sheepPrices.observations)){
+      sheepPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        add({value:row.value,unit:sheepPrices.unit,period:row.date,
+          geography:sheepPrices.geography,geographyLevel:"national_table_all_provinces",
+          source:sheepPrices.source.publisher+" — "+sheepPrices.source.title,
+          sourceUrl:sheepPrices.source.url,type:"official_historical_observation",
+          frequency:"daily",qualityStatus:"official_current_daily_producer_price",
+          note:"Live sheep producer price per kg body weight (kgBH); not carcass or meat price."},
+          "producer","domba");
+      });
+    }
+    const mushroomPrices=data.oysterMushroomProducerPriceCases;
+    if(mushroomPrices&&Array.isArray(mushroomPrices.observations)){
+      mushroomPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.value))return;
+        const source=mushroomPrices.sources&&mushroomPrices.sources[row.sourceKey];
+        add({value:row.value,unit:mushroomPrices.unit,period:row.date,
+          geography:row.geography,geographyLevel:"local_farm_case",
+          source:(source&&source.publisher||"Source publisher")+" — "+(source&&source.title||row.sourceKey),
+          sourceUrl:source&&source.url||null,type:"official_historical_observation",
+          frequency:"case_observation",qualityStatus:"local_farm_price_case",
+          productForm:row.productForm,quoteType:row.quoteType,
+          note:"Named local oyster mushroom farm price case; not national average or national price band."},
+          "producer","jamur_tiram");
+      });
+    }
+    const strawberryPrices=data.strawberryProducerPrice2025;
+    if(strawberryPrices&&Array.isArray(strawberryPrices.observations)){
+      strawberryPrices.observations.forEach(row=>{
+        if(!row||!finitePrice(row.priceRpKg))return;
+        add({value:row.priceRpKg,unit:strawberryPrices.unit,period:String(strawberryPrices.referenceYear),
+          geography:strawberryPrices.geography,geographyLevel:"local_farmer_case",
+          source:strawberryPrices.source.publisher+" — "+strawberryPrices.source.title,
+          sourceUrl:strawberryPrices.source.url,type:"official_historical_observation",
+          frequency:"farmer_case",qualityStatus:"official_program_farmer_case",
+          productForm:row.productForm,note:"Single supported farmer case; not national average."},
+          "producer","stroberi");
+      });
+    }
+
     const regional=data.regionalConsumerPrices2025;
     if(regional&&regional.records&&Array.isArray(regional.columns)){
       Object.entries(regional.records).forEach(([province,values])=>{
