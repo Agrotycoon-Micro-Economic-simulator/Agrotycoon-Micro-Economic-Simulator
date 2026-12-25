@@ -75,7 +75,8 @@ test("import chain reconciles invoice currency separately from customs assessmen
   doc("IGRN-1","goods_receipt",{lineItems:[{commodityId:"corn",quantity:6,quantityUnit:"kg"}],relatedDocumentIds:["IPO-1"]}),
   doc("IPAY-1","payment",{currency:"USD",totalAmount:300,relatedDocumentIds:["ICINV-1"]})
  ];
- documents.forEach(document=>{document.eventType="import";});\n const result=reconciliation.reconcileTransactionDocuments({event:importEvent,registry:{schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents,notes:[]}});
+ documents.forEach(document=>{document.eventType="import";});
+ const result=reconciliation.reconcileTransactionDocuments({event:importEvent,registry:{schemaVersion:"1.0.0",registryId:"government-transaction-documents",status:"evidence_present",documents,notes:[]}});
  assert.equal(result.status,"document_chain_consistent_event_basis_unverified");
  assert.equal(result.paymentStatus,"partially_paid");
  assert.equal(result.invoiceCurrency,"USD");
