@@ -6,7 +6,7 @@ updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-a5db77b.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-db379e7.md
 ---
 
 # STATUS — current work snapshot
