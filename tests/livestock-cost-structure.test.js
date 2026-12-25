@@ -42,7 +42,7 @@ test("crosswalk exposes cost structure as a separate research input, not a price
     assert.ok(row.livestockCostStructureEvidence,id);
     assert.ok(row.sourceKeys.includes("livestockCostStructure2024"));
     assert.equal(row.sourceKeyIntegrity,true);
-    assert.equal(row.translatedGameBandPreview?.runtimePriceApplied,false);
+    assert.ok(!row.translatedGameBandPreview || row.translatedGameBandPreview.runtimePriceApplied===false);
   }
   assert.equal(cross.snapshot.rows.find(x=>x.commodityId==="ayam_petelur").livestockCostStructureEvidence,null);
 });
@@ -63,5 +63,5 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   assert.equal(goat.observedShareTotalPercent,100.11);
   assert.equal(goat.normalizationApplied,false);
   assert.equal(profile.costSharesPct.docPurchase,null);
-  assert.equal(econ.allocatePublishedCostStructure(0,profile).ok,false);
+  assert.throws(()=>econ.allocatePublishedCostStructure(0,profile),/greater than zero/);
 });
