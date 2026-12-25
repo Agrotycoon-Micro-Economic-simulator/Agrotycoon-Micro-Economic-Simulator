@@ -657,3 +657,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Run `51741838566` on `503aa985c6ad3f62760a23d5c162744487531a6c` failed in the standalone registry tests. Root cause: `BPS-KSA-CORN-OCT-2026.applicabilityScope` used an unsupported enum (`raw_material_supply`); the schema/runtime allowlist requires an existing scope. The broad BPS regression also requires all BPS claims to remain research-only.
 - Corrected the source scope to the existing `subsector_macro` classification and changed the BPS caveat claim to `research_only` (it remains a non-runtime limitation note). No validator, schema, approval gate, or physical conversion rule was weakened.
 - Corrected source/test SHA is pending exact-SHA CI.
+
+
+
+## 2026-12-25 — BULOG SPHP dan USDA FAS feed-market evidence
+
+- Registry menjadi 40 source records / 0 recipes. Ditambahkan siaran pers primer BULOG 30 November 2026: alokasi SPHP 391.680 ton (241.688 tahap I + 149.992 tahap II), realisasi penyaluran 294.046 ton (228.580 + 65.466), harga Rp5.000/kg di gudang dan maksimal Rp5.500/kg sampai peternak melalui koperasi/mitra.
+- Ditambahkan USDA FAS GAIN ID2026-0049 (11 Desember 2026): serapan feedmill Jan–Okt 6,64 juta ton; jagung rata-rata 35–40% pada formulasi broiler/layer; bahan baku 80–85% biaya pakan majemuk; pakan broiler Rp8.833/kg Sep vs Rp8.550/kg Jun; pengadaan BULOG 270.000 ton dan penyaluran 285.940 ton s.d. 26 Nov; proyeksi konsumsi jagung pakan 9,4 juta ton dan impor 1,0 juta ton 2026/27.
+- USDA report memiliki konflik internal: pembanding serapan 2025 6,6 vs 6,58 juta ton; harga jagung farmgate Oktober disebut Rp7.799/kg pada satu bagian namun Rp7.680/kg pada bagian lain dengan Rp7.799/kg untuk feedmill. Harga tersebut ditandai conflict dan tidak digunakan sebagai benchmark. Semua klaim USDA research-only.
+- BULOG allocation 391.680 ton is the exact sum of two phase allocations; Ditjen PKH's earlier 391.9k figure is rounded. SPHP distribution price is distinct from upstream HPP and from feedmill purchase prices.
+- No runtime/game price, feed formula, FCR, cost ratio, fiscal payment, stock quantity, or demand forecast is activated. TODO percentages unchanged.

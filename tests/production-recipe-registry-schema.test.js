@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 38);
+  assert.equal(registry.sourceRecords.length, 40);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
@@ -37,6 +37,18 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(policy.claims.every(claim=>claim.operationalEligibility==='research_only'));
   assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C06')&&claim.statement.includes('kompensasi')&&claim.operationalEligibility==='research_only'));
   assert.ok(policy.claims.some(claim=>claim.claimId.endsWith('C07')&&claim.statement.includes('APBN, APBD')&&claim.operationalEligibility==='research_only'));
+  const bulog=registry.sourceRecords.find(source=>source.sourceRecordId==='BULOG-SPHP-CORN-REALIZATION-2026-11-30');
+  assert.ok(bulog);
+  assert.equal(bulog.verificationStatus,'corroborated');
+  assert.ok(bulog.claims.some(claim=>claim.claimId.endsWith('C02')&&claim.statement.includes('294.046 ton')&&claim.operationalEligibility==='research_only'));
+  assert.ok(bulog.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.statement.includes('Rp5.000/kg')&&claim.operationalEligibility==='research_only'));
+  assert.ok(bulog.claims.every(claim=>claim.operationalEligibility==='research_only'));
+  const usda=registry.sourceRecords.find(source=>source.sourceRecordId==='USDA-GRAIN-FEED-UPDATE-ID2026-0049');
+  assert.ok(usda);
+  assert.equal(usda.verificationStatus,'reviewed_unverified');
+  assert.ok(usda.claims.some(claim=>claim.claimId.endsWith('C02')&&claim.statement.includes('35–40%')&&claim.operationalEligibility==='research_only'));
+  assert.ok(usda.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.status==='conflict'&&claim.operationalEligibility==='research_only'));
+  assert.ok(usda.claims.every(claim=>claim.operationalEligibility==='research_only'));
   const bpsCorn=registry.sourceRecords.find(source=>source.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
   assert.ok(bpsCorn);
   assert.equal(bpsCorn.verificationStatus,'reviewed_unverified');

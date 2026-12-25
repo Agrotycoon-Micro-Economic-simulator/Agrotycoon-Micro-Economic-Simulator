@@ -19,7 +19,8 @@
     "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending.",
     "Added SIJAGUNG 2.0 official source lead for local corn procurement by feedmills. The landing page exposes metric definitions (KA 14% purchase volume, stock, average purchase price Rp/kg, production-coverage days, projection) and links a November 2026 absorption report; underlying report values have not yet been extracted. Keep research-only and do not infer missing numeric values.",
     "2026-12-25 official corn procurement policy intake: Inpres 3/2026 farmer-level HPP Rp5,500/kg at moisture 18–20%, minimum 1 million tonnes procurement target; Bapanas Decree 216/2025 Bulog-warehouse HPP Rp6,400/kg at moisture max14% and aflatoxin max50ppb; official SPHP allocation/realization figures. These are distinct policy/quality/delivery-point observations, all research_only; no conversion, market price, subsidy, fiscal posting or runtime parameter is activated.",
-    "2026-12-25 policy evidence refinement: Inpres 3/2026 also defines Bapanas budget/cost-structure/compensation responsibilities, APBN/APBD funding basis and BPS monthly KSA/conversion-survey data duties. Added BPS October 2026 KSA national corn supply record: October harvested area 195.09k ha, JPK KA14 production 1.28m t, Jan-Oct 14.43m t; Nov-Dec production potential 1.92m t. Keep actual/forecast, aggregate supply/feedmill procurement, and fiscal mandate/realized payments distinct. All claims research_only or blocked."
+    "2026-12-25 policy evidence refinement: Inpres 3/2026 also defines Bapanas budget/cost-structure/compensation responsibilities, APBN/APBD funding basis and BPS monthly KSA/conversion-survey data duties. Added BPS October 2026 KSA national corn supply record: October harvested area 195.09k ha, JPK KA14 production 1.28m t, Jan-Oct 14.43m t; Nov-Dec production potential 1.92m t. Keep actual/forecast, aggregate supply/feedmill procurement, and fiscal mandate/realized payments distinct. All claims research_only or blocked.",
+    "2026-12-25 BULOG/USDA update: added primary BULOG 30 Nov SPHP allocation/realization/price observations and USDA FAS GAIN ID2026-0049 sector context. Keep SPHP allocation vs realization, procurement vs distribution, upstream HPP vs downstream SPHP price, feedmill purchase vs farmgate, and actual vs forecast separate. USDA report contains internal comparison discrepancies for 2025 feedmill absorption and October farmgate corn price; claims marked conflict/research-only. No price, recipe, cost ratio, demand or fiscal value is promoted to runtime."
   ],
   "sourceRecords": [
     {
@@ -1833,6 +1834,134 @@
           "statement": "Angka potensi panen bersifat dinamis dan dapat berubah mengikuti hasil amatan lapangan, serangan OPT, banjir, kekeringan, serta realisasi panen. Data produksi BPS adalah agregat produksi jagung JPK KA 14%, bukan volume jagung yang otomatis dibeli pabrik pakan.",
           "locator": "Berita Resmi Statistik BPS, 1 Desember 2026; catatan potensi KSA dan definisi komoditas.",
           "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "BULOG-SPHP-CORN-REALIZATION-2026-11-30",
+      "sourceType": "official_statistics",
+      "title": "Realisasi Penyaluran Jagung SPHP Hampir 300 Ribu Ton pada 30 November 2026",
+      "creatorPublisher": "Perum BULOG",
+      "sourceLocator": "https://www.bulog.co.id/2026/11/30/bulog-perkuat-ekosistem-peternakan-rakyat-hampir-300-ribu-ton-jagung-sphp-dukung-stabilitas-harga-telur-nasional/",
+      "libraryFileId": null,
+      "publishedAt": "2026-11-30",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "jagung",
+        "ayam_petelur",
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BULOG-SPHP-CORN-REALIZATION-2026-11-30-C01",
+          "claimType": "capacity",
+          "statement": "Perum BULOG melaporkan total alokasi SPHP jagung 2026 sebesar 391.680 ton: tahap pertama 241.688 ton dan tahap kedua 149.992 ton.",
+          "locator": "Siaran pers Perum BULOG, 30 November 2026, paragraf alokasi tahap pertama dan kedua.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BULOG-SPHP-CORN-REALIZATION-2026-11-30-C02",
+          "claimType": "quantity",
+          "statement": "Perum BULOG melaporkan realisasi penyaluran jagung SPHP kumulatif 2026 sebesar 294.046 ton pada 30 November 2026; rincian tahap pertama 228.580 ton dan tahap kedua 65.466 ton.",
+          "locator": "Siaran pers Perum BULOG, 30 November 2026, paragraf realisasi penyaluran.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BULOG-SPHP-CORN-REALIZATION-2026-11-30-C03",
+          "claimType": "price",
+          "statement": "Harga penyaluran SPHP jagung yang dilaporkan Perum BULOG adalah Rp5.000/kg untuk pengambilan di gudang BULOG dan maksimal Rp5.500/kg sampai tingkat peternak melalui koperasi atau mitra penyalur.",
+          "locator": "Siaran pers Perum BULOG, 30 November 2026, paragraf harga SPHP.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BULOG-SPHP-CORN-REALIZATION-2026-11-30-C04",
+          "claimType": "price",
+          "statement": "Siaran pers BULOG mengulang basis HPP hulu: Rp5.500/kg untuk jagung pipilan kering kadar air 18–20% di tingkat petani dan Rp6.400/kg untuk kadar air maksimal 14% serta aflatoksin maksimal 50 ppb di gudang BULOG. Angka ini adalah harga pengadaan, bukan harga SPHP penyaluran.",
+          "locator": "Siaran pers Perum BULOG, 30 November 2026, paragraf HPP hulu.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049",
+      "sourceType": "other",
+      "title": "Indonesia: Grain and Feed Update — December 2026",
+      "creatorPublisher": "USDA Foreign Agricultural Service, Jakarta Post",
+      "sourceLocator": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Jakarta_Indonesia_ID2026-0049.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2026-12-11",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "other",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C01",
+          "claimType": "quantity",
+          "statement": "USDA FAS mengutip data Kementerian Pertanian bahwa konsumsi/serapan jagung oleh feedmill Januari–Oktober 2026 sebesar 6,64 juta ton. Pembanding periode 2025 ditulis 6,6 juta ton pada satu bagian dan 6,58 juta ton pada bagian lain; nilai pembanding harus direkonsiliasi sebelum menghitung pertumbuhan.",
+          "locator": "USDA FAS GAIN ID2026-0049, lines 548 and 761; Section I / Corn.",
+          "status": "conflict",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C02",
+          "claimType": "ingredient",
+          "statement": "Tabel komposisi rata-rata formulasi pakan yang bersumber dari GPMT dan diproses oleh U.S. Grains and Bioproducts Council mencantumkan jagung 35–40% pada pakan broiler dan layer; angka ini adalah rata-rata industri dan bukan resep spesifik pabrik atau tier usaha.",
+          "locator": "USDA FAS GAIN ID2026-0049, Table 2, Average Composition of Feed Formulation (2026), source GPMT processed by US Grains and Bioproducts Council.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C03",
+          "claimType": "price",
+          "statement": "Laporan menyajikan Oktober 2026 harga jagung tingkat petani Rp7.680/kg dan tingkat feedmill Rp7.799/kg pada satu bagian, tetapi bagian lain menyebut harga farmgate Rp7.799/kg dibanding Rp6.475/kg pada April. Terdapat konflik internal basis harga/angka farmgate; jangan memilih salah satu sebagai benchmark tanpa rekonsiliasi ke seri primer.",
+          "locator": "USDA FAS GAIN ID2026-0049, lines 549 and 820–821; compare the two price descriptions.",
+          "status": "conflict",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C04",
+          "claimType": "cost",
+          "statement": "USDA FAS melaporkan biaya bahan baku menyumbang sekitar 80–85% dari biaya produksi pakan majemuk. Ini merupakan rasio struktur biaya industri yang diringkas dalam laporan, bukan komposisi biaya perusahaan tertentu.",
+          "locator": "USDA FAS GAIN ID2026-0049, line 820.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C05",
+          "claimType": "price",
+          "statement": "USDA FAS melaporkan harga pakan lengkap broiler Rp8.833/kg pada September 2026 dibanding Rp8.550/kg pada Juni 2026, atau kenaikan 3,3% menurut laporan.",
+          "locator": "USDA FAS GAIN ID2026-0049, line 821.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C06",
+          "claimType": "quantity",
+          "statement": "USDA FAS melaporkan bahwa pada 26 November 2026 BULOG telah merealisasikan pengadaan jagung 270.000 ton dan penyaluran 285.940 ton. Angka pengadaan dan penyaluran adalah dua arus berbeda; laporan BULOG 30 November kemudian melaporkan penyaluran 294.046 ton pada tanggal yang lebih akhir.",
+          "locator": "USDA FAS GAIN ID2026-0049, line 795; comparison with Perum BULOG release dated 30 November 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "USDA-GRAIN-FEED-UPDATE-ID2026-0049-C07",
+          "claimType": "quantity",
+          "statement": "USDA FAS memperkirakan konsumsi jagung untuk pakan 2026/27 sebesar 9,4 juta ton dibanding estimasi 9,5 juta ton pada 2025/26, serta impor jagung 2026/27 sekitar 1,0 juta ton. Angka ini adalah proyeksi USDA, bukan realisasi.",
+          "locator": "USDA FAS GAIN ID2026-0049, lines 565–567 and 786–798.",
+          "status": "observed",
           "operationalEligibility": "research_only"
         }
       ]

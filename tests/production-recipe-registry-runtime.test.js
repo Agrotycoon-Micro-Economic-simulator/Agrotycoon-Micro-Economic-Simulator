@@ -9,7 +9,7 @@ const registry=JSON.parse(fs.readFileSync(path.join(root,'data/production/recipe
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,38);
+ assert.equal(result.sourceCount,40);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -28,6 +28,15 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C02')&&c.statement.includes('Rp6.400/kg')));
  assert.ok(governmentCorn.claims.every(c=>c.operationalEligibility==='research_only'));
  assert.ok(governmentCorn.claims.some(c=>c.claimId.endsWith('C06')&&c.statement.includes('kompensasi')));
+ const bulog=registry.sourceRecords.find(x=>x.sourceRecordId==='BULOG-SPHP-CORN-REALIZATION-2026-11-30');
+ assert.ok(bulog);
+ assert.ok(bulog.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('294.046 ton')));
+ assert.ok(bulog.claims.every(x=>x.operationalEligibility==='research_only'));
+ const usda=registry.sourceRecords.find(x=>x.sourceRecordId==='USDA-GRAIN-FEED-UPDATE-ID2026-0049');
+ assert.ok(usda);
+ assert.ok(usda.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('35–40%')));
+ assert.ok(usda.claims.some(x=>x.claimId.endsWith('C03')&&x.status==='conflict'));
+ assert.ok(usda.claims.every(x=>x.operationalEligibility==='research_only'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026'));
  const bpsCorn=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
  assert.ok(bpsCorn.claims.some(c=>c.claimId.endsWith('C03')&&c.statement.includes('proyeksi')));

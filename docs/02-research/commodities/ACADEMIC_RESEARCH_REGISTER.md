@@ -148,3 +148,37 @@ Record `BPS-KSA-CORN-OCT-2026` menambahkan data pasokan jagung nasional yang per
 Sumber utama: [BPS, Berita Resmi Statistik 1 Desember 2026](https://www.bps.go.id/id/pressrelease/2026/12/01/169191/luas-panen-jagung-oktober-2026-menurun-potensi-produksi-november-desember-2026-diperkirakan-1-92-juta-ton.html). Hasil indeks resmi BPS telah menyediakan angka abstraksi; halaman rilis/PDF lengkap belum berhasil diambil untuk audit seluruh tabel provinsi. Karena itu status record `reviewed_unverified`, seluruh klaim tetap research-only.
 
 **Batas interpretasi:** BPS KSA adalah produksi agregat jagung pipilan kering KA 14%, bukan volume pembelian pabrik pakan. Angka potensi Nov–Des dan Januari 2027 bukan realisasi dan dapat berubah karena kondisi lapangan, OPT, banjir, kekeringan, dan jadwal panen. Jangan menjumlahkan angka potensi dengan realisasi tanpa memperhatikan basis periode dan pembaruan statistik.
+
+
+## BULOG SPHP jagung — realisasi 30 November 2026
+
+Record `BULOG-SPHP-CORN-REALIZATION-2026-11-30` menambahkan angka primer dari siaran pers Perum BULOG:
+
+| Indikator | Nilai | Keterangan |
+|---|---:|---|
+| Total alokasi SPHP 2026 | 391.680 ton | Tahap I 241.688 ton + Tahap II 149.992 ton |
+| Realisasi penyaluran s.d. 30 Nov 2026 | 294.046 ton | Tahap I 228.580 ton + Tahap II 65.466 ton |
+| Harga pengambilan gudang BULOG | Rp5.000/kg | Harga penyaluran SPHP, bukan HPP pembelian hulu |
+| Harga maksimal sampai peternak | Rp5.500/kg | Melalui koperasi/mitra penyalur sesuai ketentuan |
+
+Sumber: [Siaran pers Perum BULOG, 30 November 2026](https://www.bulog.co.id/2026/11/30/bulog-perkuat-ekosistem-peternakan-rakyat-hampir-300-ribu-ton-jagung-sphp-dukung-stabilitas-harga-telur-nasional/). Angka alokasi 391.680 ton merupakan penjumlahan rinci tahap I dan II; angka 391,9 ribu ton pada publikasi Ditjen PKH sebelumnya adalah angka pembulatan. Realisasi 294.046 ton adalah penyaluran, bukan pembelian/pengadaan jagung. Harga SPHP Rp5.000–5.500/kg adalah harga distribusi hilir; jangan disamakan dengan HPP petani Rp5.500/kg KA18–20% atau HPP gudang BULOG Rp6.400/kg KA maks14%/aflatoksin maks50ppb.
+
+## USDA FAS — Grain and Feed Update Indonesia, 11 Desember 2026
+
+Record `USDA-GRAIN-FEED-UPDATE-ID2026-0049` menambah konteks industri dan pasar. Semua klaim tetap research-only; record berstatus `reviewed_unverified` karena ada konflik angka internal laporan yang perlu rekonsiliasi ke seri primer.
+
+| Klaim | Nilai laporan | Basis / batas |
+|---|---:|---|
+| Serapan/konsumsi jagung feedmill Jan–Okt 2026 | 6,64 juta ton | Dibanding 2025: laporan menyebut 6,6 juta ton pada satu bagian dan 6,58 juta ton pada bagian lain; pertumbuhan belum boleh dihitung ulang. |
+| Jagung dalam formulasi broiler/layer | 35–40% | Rata-rata komposisi industri GPMT, diproses U.S. Grains and Bioproducts Council; bukan resep pabrik/tier tertentu. |
+| Biaya bahan baku terhadap biaya pakan majemuk | 80–85% | Rasio struktur biaya yang dirangkum laporan; bukan HPP satu perusahaan. |
+| Pakan lengkap broiler | Rp8.833/kg (Sep) vs Rp8.550/kg (Jun 2026) | Laporan menyebut kenaikan 3,3%; perlu cocokkan basis seri harga sebelum kalibrasi. |
+| Jagung feedmill / farmgate Oktober 2026 | Rp7.799/kg / Rp7.680/kg | Bagian lain laporan menyebut Rp7.799/kg sebagai farmgate; klaim harga ditandai conflict dan tidak dipakai sebagai benchmark. |
+| Pengadaan BULOG s.d. 26 Nov 2026 | 270.000 ton | Laporan USDA FAS; sumber sekunder, dibedakan dari distribusi. |
+| Penyaluran BULOG s.d. 26 Nov 2026 | 285.940 ton | Laporan USDA FAS; laporan primer BULOG kemudian mencatat 294.046 ton pada 30 Nov. |
+| Konsumsi jagung pakan 2026/27 | 9,4 juta ton | Proyeksi USDA, bukan realisasi. |
+| Impor jagung 2026/27 | 1,0 juta ton | Proyeksi USDA, bukan realisasi. |
+
+Sumber: [USDA FAS, GAIN ID2026-0049, 11 Desember 2026](https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Update_Jakarta_Indonesia_ID2026-0049.pdf). Rujukan lokasi: bagian konsumsi/feedmill dan harga; Table 2 formulasi pakan; bagian BULOG procurement/distribution; outlook 2026/27.
+
+**Aturan interpretasi:** jangan mengubah komposisi rata-rata menjadi recipe/BOM; jangan mengalikan rasio biaya bahan baku ke seluruh usaha tanpa definisi basis; jangan menggunakan angka harga USDA yang saling bertentangan; pisahkan proyeksi 2026/27 dari observasi 2026; dan jangan menyamakan volume feedmill, pengadaan BULOG, penyaluran SPHP, dan produksi KSA BPS.

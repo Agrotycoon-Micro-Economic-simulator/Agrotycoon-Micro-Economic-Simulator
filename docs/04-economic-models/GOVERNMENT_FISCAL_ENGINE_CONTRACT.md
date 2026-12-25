@@ -227,3 +227,16 @@ No actual supplier, invoice, PIB, FX rate, freight, customs charge or landed cos
 - DJBC, FAQ Nilai Pabean: https://beacukai.go.id/faq-impor-nilai-pabean-untuk-penghitungan-bea-masuk
 
 These sources establish document/control expectations; they do not supply actual transaction records for Agrotycoon.
+
+
+## 13.6 Runtime boundary and approval-integrity audit — 2026-12-25
+
+The existing implementation was inspected at `js/government_fiscal_adapter.js` v1.3.0, `js/government_fiscal_engine.js` v1.0.0, and their regression suites.
+
+1. **Adapter is deliberately read-only.** `buildReconciliationReport` returns `activationReady:false`; `assertActivationReady` therefore rejects activation. This is the current safe boundary, not a completed integration. The adapter reports legacy monthly-demand-index quantities, unverified currency, missing supplier/source lineage and unvalued reserve balances. Quantity residuals cannot establish physical inventory, opening stock, lot identity, FIFO cost or asset value.
+2. **Ledger has double-entry primitives, not an approved live policy bridge.** It supports tax assessment/collection/refund, procurement/import inventory, subsidies, transfers, debt, interest, infrastructure and inventory loss. This does not establish that any policy rate, budget, transaction, physical stock or opening balance is valid for the game.
+3. **Decision lookup is a critical unresolved gate.** In the inspected `postEvent` path, `approvalStatus === "owner_approved"` requires a non-empty `decisionId`, but the engine does not resolve that ID against the authoritative decision/approval register. It then derives `runtimeEligible` directly from the status string. The fiscal engine must not be treated as runtime-safe until this reference is validated against the existing canonical decision source, including decision scope, parameter/event family, effective period, revocation/supersession and provenance. Do not create a parallel decision registry or weaken the current gates.
+4. **Source-record lookup is also incomplete.** A non-empty `sourceRecordId` is required, but the ledger does not itself prove that the ID resolves to a valid source record and supports the exact event amount, period, unit, counterparty and document chain. Procurement/import/reserve postings require transaction-level documents and physical-unit reconciliation before activation.
+5. **Required next engineering slice:** locate and wire the existing canonical decision source; add source-record resolution and event-family constraints; then extend tests for invalid/missing/revoked decisions, mismatched source claim, duplicate documents, partial receipts/payments, idempotent retries, rollback and save/restore. Preserve the read-only adapter until every blocker is demonstrably closed.
+
+No live fiscal posting, tax rate, subsidy, HPP, procurement price, reserve valuation, debt, interest or budget parameter is activated by this audit.
