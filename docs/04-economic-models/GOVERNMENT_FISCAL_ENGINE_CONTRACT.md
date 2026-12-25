@@ -295,3 +295,11 @@ A dedicated evidence index has been added at `data/government/transaction-docume
 - The transaction-document registry validator and schema are now present. Its canonical data file remains empty and `staging_blocked`; the resolver refuses to treat an absent or structurally weak registry as transaction evidence.
 - Exact Actions run `51754209930` passed on `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`. This validates the registry/resolver tests and full configured regression workflow. It does not mean transaction evidence has been ingested or fiscal posting activated.
 - Previous sentence in section 13.8 saying the registry was “not yet present” is historical at the time of that checkpoint; the new foundation is present, but contains zero verified documents.
+
+
+
+### 13.10 Compact government event trace linkage — 2026-12-25
+
+The legacy positional event trace now preserves optional evidence references in appended positions. Legacy 13-field tuples remain backward-compatible. The fiscal adapter counts missing document references for procurement/import events and reports present references as not verified; it does not infer that a referenced ID is a valid or authentic document. The national economy runtime still emits no actual supplier source or document references. This is a lineage-preservation and observability improvement only; it does not authorize posting or activation.
+
+Exact verification: Actions run `51755004264` passed on code/test SHA `fda52b250b0112a9b827cbd4850bb91c7a94afd9`. The run includes national economy, adapter, registry, resolver, fiscal, inflation, standalone, browser and E2E suites. No fiscal adapter activation or runtime posting occurred.

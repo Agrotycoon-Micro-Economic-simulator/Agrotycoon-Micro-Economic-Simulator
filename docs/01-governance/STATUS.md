@@ -734,3 +734,16 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Documentation commit `13176d8ad9f5b56db46e6f85f166f58ea4c8cb8b` (parent `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`) records the transaction-document registry foundation, the 0-document staging block and exact CI result.
 - Added 11 individual commit reports for the implementation/fix sequence and report `commit-reports/2026-12-25-13176d8ad9f5.md`.
 - Code/test SHA remains `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`, verified by Actions run `51754209930`. Documentation descendants are not separately CI-verified.
+
+
+
+## 2026-12-25 — government transaction trace evidence-reference integration
+
+- **Code/test SHA:** `fda52b250b0112a9b827cbd4850bb91c7a94afd9`.
+- **GitHub Actions:** run `51755004264` passed on that exact SHA. Node regression, Library staging, transaction-document registry, owner approval resolver, inflation, fiscal ledger/adapter, benchmark guards, all standalone tests, browser smoke and E2E passed.
+- Existing compact government transaction tuples now append optional `sourceRecordId`, `claimId`, `transactionDocumentIds`, `approvalStatus` and `decisionId`. Old 13-field tuples still expand with null/empty/legacy defaults; no forced migration or invented lineage.
+- New event writes reject blank identifiers and duplicate document references. Current gameplay-generated procurement/import events still contain no source or document references; their source remains explicitly unverified.
+- Fiscal adapter reports missing procurement/import document references separately from structural trace integrity. Present references are counted but explicitly remain `references_present_not_verified`; adapter remains read-only.
+- Regression covers old tuple compatibility, new metadata round-trip, document-reference counts, and no change to treasury/stock/price formulas. No actual supplier or customs documents were added.
+- No TODO percentage, owner decision, fiscal posting, runtime policy, price, reserve value, unit conversion or game behavior formula changed.
+- Next: implement controlled evidence intake and reconcile source/PO/invoice/receipt/payment/customs line items to event quantities and currency; preserve partial receipt/payment and reversals; then design a non-posting fiscal reconciliation preview. Do not activate adapter.

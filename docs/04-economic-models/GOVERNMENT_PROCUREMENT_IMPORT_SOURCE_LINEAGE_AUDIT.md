@@ -96,3 +96,9 @@ The existing positional transaction trace now preserves optional `sourceRecordId
 The read-only fiscal adapter now reports the count of procurement/import events with no document references and the number of references present. A reference is not treated as verified evidence: the adapter still cannot validate document authenticity or reconcile amounts, currencies, receipt quantities or settlement. Current national runtime continues to emit no supplier source IDs or transaction-document IDs; those fields remain absent until real evidence is received.
 
 Regression coverage checks legacy tuple compatibility, optional metadata round-trip, missing-document counts, and unchanged read-only behavior. No treasury, price, reserve, quantity, or procurement/import formula changed.
+
+
+
+## 9. Evidence-reference retention implemented — 2026-12-25
+
+The earlier finding in Section 3 that the compact tuple did not retain source-document references is now closed as a structural compatibility gap. New tuples append optional sourceRecordId, claimId, transactionDocumentIds, approvalStatus and decisionId; old 13-field tuples continue to read with null/empty/legacy defaults. The national runtime still does not supply actual supplier/source/document identifiers, so the evidence coverage gap remains open. The read-only adapter now counts missing procurement/import document references and does not mark present references verified. Exact-SHA CI run 51755004264 passed on fda52b250b0112a9b827cbd4850bb91c7a94afd9. No transaction document or supplier data was invented; formulas and fiscal activation remain unchanged.

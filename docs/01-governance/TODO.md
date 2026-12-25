@@ -513,3 +513,8 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 — AT-030/AT-031: exact-SHA CI run `51754209930` passed on `3e2d5073dbbe08cabc8a5863ab060f39cafbe1f6`, including the new transaction-document registry and resolver suites plus fiscal, inflation, standalone, browser and E2E regression. The registry is intentionally empty and `staging_blocked`; this closes the schema/validator/CI foundation only, not evidence intake or fiscal integration. Percentages unchanged.
+
+
+
+- 2026-12-25 — AT-030/AT-031: existing compact government transaction trace now preserves optional source/claim/document IDs, approval status and decision ID while retaining backward compatibility for 13-field legacy tuples. Fiscal adapter counts missing procurement/import document references and marks present references as not verified. Exact-SHA CI run `51755004264` passed on `fda52b250b0112a9b827cbd4850bb91c7a94afd9`, including all Node, registry, resolver, fiscal, inflation, standalone, browser and E2E steps. Current generated game events still have no real source/document IDs; no supplier documents, runtime posting or fiscal activation were added. AT-030/AT-031 percentages unchanged.
+- **Correction to earlier handoff text:** the transaction-document registry is now present as an empty `staging_blocked` canonical registry; the resolver validates it. It is not populated with actual transaction artifacts and the fiscal adapter remains read-only.
