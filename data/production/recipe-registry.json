@@ -767,12 +767,12 @@
       "sourceType": "academic_publication",
       "title": "Impact of Indonesia's Corn Import Restriction Policy on Feed Production Costs and Feed Price Dynamics",
       "creatorPublisher": "Melviana et al. — Animal Production, Universitas Jenderal Soedirman",
-      "sourceLocator": "https://doi.org/10.20884/1.jap.453",
+      "sourceLocator": "https://jap.fapet.unsoed.ac.id/index.php/JAP/article/view/453",
       "libraryFileId": null,
       "publishedAt": "2026-07-14",
       "accessedAt": "2026-12-25",
       "sourceContext": "academic_study",
-      "verificationStatus": "reviewed_unverified",
+      "verificationStatus": "corroborated",
       "commodityIds": [
         "jagung",
         "ayam_pedaging",
@@ -784,7 +784,7 @@
           "claimId": "JOURNAL-ID-CORN-FEED-POLICY-2026-C01",
           "claimType": "quantity",
           "statement": "68 observasi bulanan Januari 2020–Agustus 2025 dari GPMT/BPS dan wawancara lima pemangku kepentingan.",
-          "locator": "Animal Production 28(2), 2026, abstract/issue metadata.",
+          "locator": "Animal Production: Indonesian Journal of Animal Production 28(2), 2026, article page; 68 monthly observations Jan 2020–Aug 2025, GPMT/BPS, five interviews.",
           "status": "observed",
           "operationalEligibility": "research_only"
         },
@@ -792,7 +792,7 @@
           "claimId": "JOURNAL-ID-CORN-FEED-POLICY-2026-C02",
           "claimType": "cost",
           "statement": "Studi melaporkan kenaikan biaya pakan Rp78,28/kg broiler dan Rp69,84/kg layer; full-text extraction pending.",
-          "locator": "Animal Production 28(2), 2026, abstract.",
+          "locator": "Official journal abstract, article page lines 37–40: feed cost increase Rp78.28/kg broiler and Rp69.84/kg layer; elasticity 0.030 and 0.064.",
           "status": "observed",
           "operationalEligibility": "research_only"
         },
