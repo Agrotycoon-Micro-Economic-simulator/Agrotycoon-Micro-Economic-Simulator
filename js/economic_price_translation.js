@@ -48,7 +48,49 @@
        !positive(regionalObservation.value)||!positive(nationalObservation.value)) throw new Error("Verified comparable observations are required.");
     return regionalObservation.value/nationalObservation.value;
   }
-  const api=Object.freeze({translateResearchToGamePrice,regionalFactor});
+  // Generic evidence-to-game parameter translation within the existing translator.
+  // Inputs must already be normalized to the same indicator/unit/denominator/comparisonKey.
+  function translateEvidenceToGameParameter(evidence, design){
+    const rows=Array.isArray(evidence)?evidence:[];
+    const d=design||{};
+    if(!rows.length) throw new Error("At least one evidence input is required.");
+    if(typeof d.parameterId!=="string"||!d.parameterId.trim()) throw new Error("parameterId is required.");
+    if(typeof d.gameFactor!=="number"||!Number.isFinite(d.gameFactor)||d.gameFactor<=0) throw new Error("A positive gameFactor is required.");
+    const low=d.lowerFactor==null?0.8:Number(d.lowerFactor), high=d.upperFactor==null?1.25:Number(d.upperFactor);
+    if(!positive(low)||!positive(high)||low>high) throw new Error("Invalid game parameter bounds.");
+    const first=rows[0];
+    if(!first||typeof first.indicator!=="string"||!first.indicator||typeof first.unit!=="string"||!first.unit||
+       typeof first.denominator!=="string"||!first.denominator||typeof first.comparisonKey!=="string"||!first.comparisonKey){
+      throw new Error("Normalized indicator, unit, denominator and comparisonKey are required.");
+    }
+    const ids=new Set(); let weightTotal=0, weightedValue=0;
+    rows.forEach((row,index)=>{
+      if(!row||typeof row.sourceId!=="string"||!row.sourceId.trim()||ids.has(row.sourceId)) throw new Error("Each evidence sourceId must be unique and non-empty.");
+      ids.add(row.sourceId);
+      if(row.indicator!==first.indicator||row.unit!==first.unit||row.denominator!==first.denominator||row.comparisonKey!==first.comparisonKey) throw new Error("Evidence comparability mismatch at index "+index+".");
+      if(!positive(row.value)&&!(row.value===0&&d.allowZero===true)) throw new Error("Evidence value must be non-negative and finite at index "+index+".");
+      if(typeof row.sourceLocator!=="string"||!row.sourceLocator.trim()) throw new Error("Evidence sourceLocator is required at index "+index+".");
+      if(typeof row.evidenceClass!=="string"||!row.evidenceClass.trim()) throw new Error("Evidence evidenceClass is required at index "+index+".");
+      if(!["verified","corroborated","owner_confirmed"].includes(row.validationStatus)) throw new Error("Evidence validationStatus is not eligible at index "+index+".");
+      if(typeof row.weight!=="number"||!Number.isFinite(row.weight)||row.weight<0) throw new Error("Evidence weight must be non-negative at index "+index+".");
+      weightTotal+=row.weight; weightedValue+=row.value*row.weight;
+    });
+    if(Math.abs(weightTotal-1)>1e-9) throw new Error("Evidence weights must sum to 1.");
+    const referenceValue=weightedValue/weightTotal;
+    const gameValue=round(referenceValue*d.gameFactor);
+    const floor=Math.max(d.allowZero===true?0:1,round(gameValue*low));
+    const ceiling=Math.max(floor,round(gameValue*high));
+    return Object.freeze({
+      ok:true,parameterId:d.parameterId,indicator:first.indicator,unit:first.unit,denominator:first.denominator,
+      referenceValue,gameValue,floor,ceiling,
+      status:"evidence_derived_game_parameter_preview",
+      evidence:Object.freeze(rows.map(row=>Object.freeze({sourceId:row.sourceId,sourceLocator:row.sourceLocator,evidenceClass:row.evidenceClass,validationStatus:row.validationStatus,weight:row.weight,value:row.value}))),
+      translation:Object.freeze({gameFactor:d.gameFactor,lowerFactor:low,upperFactor:high,method:"weighted_mean_of_comparable_normalized_evidence_then_game_factor",
+        ownerApproved:d.ownerApproved===true,runtimeEligible:d.ownerApproved===true&&d.runtimeGate===true,
+        empiricalObservationMutated:false})
+    });
+  }
+  const api=Object.freeze({translateResearchToGamePrice,regionalFactor,translateEvidenceToGameParameter});
   if(typeof module!=="undefined"&&module.exports) module.exports=api;
   root.AgroEconomicPriceTranslation=api;
 })(typeof window!=="undefined"?window:globalThis);

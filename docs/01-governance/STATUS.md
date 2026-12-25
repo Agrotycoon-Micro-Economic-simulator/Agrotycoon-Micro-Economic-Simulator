@@ -557,3 +557,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - `js/unit_economics.js` now recognizes owner business records, owner manual calculations, official statistics/observations, derived indicators, technical demonstrations and secondary claims as distinct source-backed evidence classes when a locator and period/owner-confirmed basis are present. Owner design parameters, game parameters and experimental assumptions remain explicitly classified as assumptions.
 - Added regression assertions for accepted source classes and missing provenance. Updated production registry runtime test expected source count to 33 and checks that newly added BPS/BSF claims remain research-only.
 - This patch does not alter any game prices, recipes, HPP, yield/FCR defaults, physical conversion, or D-001 benchmark. Exact-SHA CI is pending.
+
+
+## 2026-12-25 — generic evidence-derived game parameter translator
+
+- Extended the existing `js/economic_price_translation.js` with `translateEvidenceToGameParameter()`; no parallel translator was created. It accepts multiple normalized, comparable evidence records with source locator, evidence class, validation status, explicit weights summing to 1, indicator, unit, denominator and comparison key; applies an explicit game factor and separate lower/upper game bounds; and returns a preview with source lineage, approval/runtime gate, and `empiricalObservationMutated: false`.
+- Added regression tests for mixed BPS + owner business evidence, game parameter separation, comparability mismatch, missing source locator, invalid weights and unvalidated claims. The legacy price translator API remains unchanged.
+- Corrected the BPS livestock/fisheries producer-price source locator to the verified official BPS publication URL. Numeric table extraction remains pending; this does not promote any price or game parameter.
+- Exact-SHA CI is pending.
