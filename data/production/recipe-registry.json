@@ -428,11 +428,11 @@
     {
       "sourceRecordId": "SOCIAL-PINEAPPLE-001",
       "sourceType": "online_video",
-      "title": "Animasi induksi pembungaan nanas — klaim asap dan ethylene",
-      "creatorPublisher": "Media sosial; sumber primer ditelusuri dalam SOCIAL-PINEAPPLE-001.json",
-      "sourceLocator": "https://www.youtube.com/watch?v=VIDEO_ID_PINEAPPLE",
+      "title": "How Are Pineapples Grown? (3D Animation) — source-linked flowering claim",
+      "creatorPublisher": "InsideEverything; YouTube video discovered through vidIQ",
+      "sourceLocator": "https://www.youtube.com/watch?v=LOHQM7C8m_k",
       "libraryFileId": null,
-      "publishedAt": "2026",
+      "publishedAt": "2026-11-04",
       "accessedAt": "2026-12-25",
       "sourceContext": "other",
       "verificationStatus": "reviewed_unverified",
@@ -445,7 +445,7 @@
           "claimId": "SOCIAL-PINEAPPLE-001-C01",
           "claimType": "process",
           "statement": "Animasi menggambarkan asap untuk menyeragamkan pembungaan; animasi hanya petunjuk penemuan.",
-          "locator": "Video animasi; locator video tercatat pada SOCIAL-PINEAPPLE-001.json.",
+          "locator": "InsideEverything YouTube video, https://www.youtube.com/watch?v=LOHQM7C8m_k; description lists Purdue/J. Morton, UF/IFAS, NC State Extension, Nature Genetics/PMC and FAO EcoCrop references.",
           "status": "observed",
           "operationalEligibility": "research_only"
         },
@@ -453,7 +453,7 @@
           "claimId": "SOCIAL-PINEAPPLE-001-C02",
           "claimType": "process",
           "statement": "Prinsip forcing pembungaan didukung pedoman Kementan dan literatur ethylene, tetapi tidak membenarkan pembakaran asap sebagai protokol komersial modern.",
-          "locator": "Kementan 2020; USDA 2023; UNISBA 2018; Unpad 2021.",
+          "locator": "USDA Ethylene Crops Technical Report 2023; Kementan pineapple cultivation guide 2020; SciELO 2005; UEMS 2023; UNISBA 2018; Unpad 2021. Full source locators in SOCIAL-PINEAPPLE-001.json.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
         }
