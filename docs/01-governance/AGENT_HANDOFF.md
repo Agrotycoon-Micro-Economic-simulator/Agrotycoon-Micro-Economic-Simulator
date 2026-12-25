@@ -566,3 +566,13 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - D-012 and sections 11–12 of `docs/03-economic-translation/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md` are binding. Do not create a new translator; extend existing engines only.
 - TODO supplements AT-001/002/003/004/005/006/008/021/035/039 and the government/fiscal workstream. Existing task IDs and percentages are unchanged until evidence and exact acceptance criteria prove progress.
 - Latest research leads include BPS 2025 livestock establishment and producer-price publications and 2026 BSF/maggot feed studies. These are pending exact numeric extraction and claim-level validation, not runtime approvals.
+
+
+## Verified continuation checkpoint — 2026-12-25
+
+- Branch: `feat/production-tier-taxonomy`; last code/test SHA verified: `0d67d12930d445759caaa261dc6506598156aec4`; CI run `51730418615` success. Earlier SHA `07a2d460f97d05a13cca82c564a31518ae97daa5` also passed run `51730180480`.
+- Current evidence registry at that SHA: 33 source records, 0 recipes; all newly indexed BPS/BSF claims research-only. No game price, HPP, yield/FCR default, BOM, physical conversion or recipe activated.
+- D-012 clarifies multi-source research and evidence-derived game calibration. Missing empirical facts remain NULL. DOCX/Library is one source class, not exclusive authority.
+- Existing `unit_economics.js`, `economic_price_translation.js` and `commodity_evidence_crosswalk.js` have initial evidence-class and generic calibration-preview enhancements. Crosswalk delegation is a preview path, not full runtime integration.
+- Temporary invalid-tree commit `5908d74cbebf673960c4fb89ce2dcf2bc1596bef` was followed by restoration commit `01e1b2d6e202edde46d0d7983e9941a59ed1ef15`; final tree was verified at 527 entries. Do not treat the transient intermediate deletion as current repository state.
+- Next: continue engine call-path audit and complete source table extraction. Do not mark tasks 100%, change percentages, or promote research-only claims without full evidence/runtime/tests.

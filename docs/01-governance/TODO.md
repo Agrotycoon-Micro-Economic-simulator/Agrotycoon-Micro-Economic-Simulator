@@ -439,3 +439,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 integration note: AT-004/AT-035 crosswalk now delegates generic evidence-based calibration to the existing translator. This is an explicit callable preview path, not yet a full 60-commodity/indicator mapping or live runtime consumer; percentages remain unchanged.
+
+
+- 2026-12-25 verification checkpoint: targeted CI `51730180480` passed on exact SHA `07a2d460f97d05a13cca82c564a31518ae97daa5`; targeted CI `51730418615` passed on exact SHA `0d67d12930d445759caaa261dc6506598156aec4`. These verify the configured test suite and browser/E2E for those exact SHAs only. Documentation-only commit reports do not inherit CI verification.

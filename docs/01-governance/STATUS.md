@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 baseline_head: f0440531619fd8c7054f2607a120365a2d81fd33
 updated_at: 2026-12-25
-last_ci_verified_commit: e2a10ad6316634d78dcbb218d6a40d12815ec55e
-last_ci_run_id: 51720500397
-last_ci_result: success_on_exact_sha_e2a10ad; registry_v1_3_0_28_sources_0_recipes_read_only_query_and_catfish_DOI_provenance_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-research-evidence-integration-batch.md
+last_ci_verified_commit: 0d67d12930d445759caaa261dc6506598156aec4
+last_ci_run_id: 51730418615
+last_ci_result: success_on_exact_sha_0d67d12; 33_sources_0_recipes; unit_economics_multi_source_evidence; generic_translator_and_crosswalk_preview; browser_E2E_success
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-multisource-research-calibration-and-ci.md
 ---
 
 ## 2026-12-25 — owner clarification and governance reconciliation in progress
@@ -577,3 +577,13 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 
 - `js/commodity_evidence_crosswalk.js` now exposes `translateEvidenceBackedParameter()` as a delegating entry point to the existing `AgroEconomicPriceTranslation.translateEvidenceToGameParameter()` function. It does not create another translator and does not alter the 60-item crosswalk snapshot or auto-promote any parameter.
 - Added regression coverage using normalized BPS + owner-business evidence; verifies the resulting game parameter preview is separate from empirical evidence and remains non-runtime without explicit approval/gate flags. Exact-SHA CI pending.
+
+
+## 2026-12-25 — multi-source research, calibration and exact-SHA CI
+
+- Active branch HEAD before this documentation report: `0d67d12930d445759caaa261dc6506598156aec4`; repository tree contains 527 entries.
+- Evidence registry: 33 source records / 0 recipes. Five new claim-level sources cover BPS livestock figures, livestock establishment costs/revenue, crop producer prices, and two Indonesian 2026 BSF/maggot studies. All new claims remain `research_only`.
+- Existing `unit_economics.js` recognizes the expanded evidence classes; existing `economic_price_translation.js` now offers normalized multi-source game-parameter preview; `commodity_evidence_crosswalk.js` delegates to that translator. No game data, recipe, physical conversion or live price was promoted.
+- Targeted regression CI run `51730180480` passed on exact SHA `07a2d460f97d05a13cca82c564a31518ae97daa5`; run `51730418615` passed on exact SHA `0d67d12930d445759caaa261dc6506598156aec4`, including all Node regressions and browser/E2E steps. This report commit is documentation-only and does not claim a new code/test SHA verification.
+- TODO IDs and percentages are unchanged. AT-001, AT-002, AT-003, AT-004, AT-005, AT-006, AT-008, AT-010, AT-020, AT-021, AT-027, AT-029, AT-030, AT-035 and AT-039 remain open at their recorded percentages until their complete acceptance criteria are met.
+- Outstanding: BPS table-level numeric extraction; full Mahardika case-study cost boundary; data game.docx pages 41–223 page-level review; complete all-60 commodity × indicator × tier × region research; non-price parameter families; runtime consumer integration; production recipes and physical conversions; government/fiscal end-to-end integration.
