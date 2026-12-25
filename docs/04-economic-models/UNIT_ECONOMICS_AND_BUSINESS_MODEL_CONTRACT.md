@@ -175,3 +175,8 @@ The BPS 2025 large/small livestock establishment table reports 200 incorporated 
 ## BPS 2023 aggregate company-cost evidence boundary
 
 The BPS 2023 company publication provides national totals for wages, fuel, electricity/water, feed, medicines and other expenses, plus feed subcategories. These are aggregates for incorporated large/small livestock enterprises and are explicitly provisional. They may support national historical context and research-only cost composition, but not commodity-specific HPP, per-head/per-kg cost, or household-farm unit economics. Do not divide national aggregates by enterprise count to synthesize a unit cost. Preserve the published Rp0.01 million discrepancy between the sum of expense components and the reported total.
+
+
+## BPS enterprise survey reference-period and input-use semantics
+
+For the BPS 2024 enterprise census, SIRUSA metadata ID #79168 specifies complete enumeration, enterprise-level unit of collection/analysis, nationwide coverage, and reference period 2024 collected in 2025. Feed expenditure is defined as feed purchased and actually used/given to livestock during the year. This is a consumption/use basis, not automatically equal to cash purchases or stock acquisitions in the same period. Preserve this distinction in inventory valuation and cash-flow modelling. Do not apply the 2024 methodology record to the 2025 reference-period publication collected in 2026 without its own metadata.
