@@ -366,3 +366,15 @@ Tambahkan ID berikutnya (AT-027 dan seterusnya), tujuan, scope, progres awal, st
 - `processCommodity()` belum memakai route resolver; executor legacy masih terpisah dari registry. Quantity ratio memakai label kg tetapi metadata tetap menyatakan unconverted simulation units.
 - Regression fixture cabai memakai otherCost 2.500/outputUnit unit, sedangkan konfigurasi live memakai 4.500/kemasan; test fixture tidak mengesahkan parameter live. File test yang diperiksa tidak memuat kasus jagung.
 - AT-039 tetap 20%; AT-005 55%, AT-006 15%, AT-008 50%, AT-021 65%; D-001/D-009 tidak berubah. Tidak ada kode, data runtime, atau persentase yang diubah.
+
+
+## 2026-12-25 — AT-021 social-media evidence intake pilot
+
+- AT-021 already accepts owner business records, video demonstrations, recipe websites, online media, menus, marketplaces, supplier quotes and field observations. This pilot operationalizes that acceptance using vidIQ discovery plus transcript review and independent primary-source checks.
+- Added three structured claim-level records under `docs/02-research/commodities/social-media-evidence/`:
+  - `SOCIAL-PINEAPPLE-001.json`: external pineapple flowering reference case, commercial Tier 1; source-linked animation is discovery only. Historical smoke/ethylene principle and Indonesian forcing context were checked against USDA, Kementan and academic studies. Nanas is outside the current 60-commodity catalogue.
+  - `SOCIAL-CABAI-001.json`: `cabai_rawit`, commercial Tier 1 farmer interview. Bed preparation is partially corroborated; reported Rp10m budget is incomplete, yield is a scenario, price is undated, and residual cash is not net profit.
+  - `SOCIAL-SAMBAL-001.json`: multi-input cabai merah + cabai rawit + kecombrang sambal business case. SanRah Food's process, product forms and listed retail prices are corroborated by owner interview and official profiles/listings. Exact BOM, batch yield, complete HPP and CAPEX/OPEX remain unknown; 135 g product is not the legacy 250 g sambal route.
+- Evidence acceptance rule: media popularity/animation quality is never proof. Record exactly what the video demonstrates or claims; inspect transcript/description; trace cited papers or official guidance; cross-check business identity, price, product form and operating claims with independent records. Separate direct observation, owner testimony, official profile, academic evidence, marketplace listing and derived arithmetic.
+- Promotion gates: no inferred BOM weights, yields, cost, machine capacity, net profit, price bounds or runtime values. Advertised/listed price is not realized transaction price; target yield is not measured yield; turnover is not profit. Unknown values remain NULL/blocked. Preserve D-001 and D-009.
+- AT-021 remains 65%; AT-001 65%, AT-005 55%, AT-006 15%, AT-008 50%, AT-039 20% unchanged. No code/runtime changes or task-progress increase. No tests/CI run for these research/documentation-only commits. Last exact source/test CI remains `d679267badfa1a860552d92209dc438475fc2afb` / run `51712517501`.
