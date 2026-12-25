@@ -140,6 +140,43 @@
     ]),
     runtimeEligible:false,gamePriceTranslationAllowed:false
   });
+  const dairyEnterprise2025=Object.freeze({
+    sourceId:"BPS-DAIRY-ENTERPRISE-STATISTICS-2025",publisher:"Badan Pusat Statistik Republik Indonesia",
+    title:"Statistik Perusahaan Peternakan Sapi Perah 2025",publicationNumber:"05100.26016",catalogueNumber:"5303008",volume:"26",
+    sourceUrl:"https://www.bps.go.id/id/publication/2026/06/19/c7e8552ffaafd8f38e089841/statistik-perusahaan-peternakan-sapi-perah-2025.html",
+    pdfUrl:"https://cdn.gnfi.net/goodstats/uploads/publications/files/2026/06/19/statistik-perusahaan-peternakan-sapi-perah-2025-mSQKrvU35d.pdf",
+    metadataUrl:"https://sirusa.bps.go.id/metadata/kegiatan/bf0e580f-2550-943c-c5ec-4feb2d3df7b7",
+    sourceLocator:"Summary printed pp.11–12; Tables 3.1–3.3 pp.17–19; 3.7–3.9 pp.25–29; 3.11 p.33; 3.14 p.38; 3.15 p.39; 3.17–3.21 pp.41–46.",
+    period:"2025",collectionYear:"2026",unit:"million_IDR_litres_heads_establishments",denominator:"incorporated dairy cattle establishments; national and provincial aggregates",
+    establishments:Object.freeze({active:34,inactive:1,totalEnumerated:35,byMainActivity:Object.freeze({breeding:1,dairyFarming:27,milkCollection:6}),alsoCollectMilk:7,byLegalForm:Object.freeze({ptCvFirma:25,cooperative:5,foundation:4,total:34})}),
+    workforce:Object.freeze({total:1816,permanent:1430,nonPermanent:386,malePercent:90.75,yearOnYearGrowthPercent:3.18}),
+    cattleStockEnd2025:Object.freeze({totalHeads:38060,maleHeads:1174,femaleHeads:36886,femaleSharePercent:96.92,asOf:"2025-12-31"}),
+    femaleProductivityGroupsEnd2025:Object.freeze({notYetProducingHeads:15125,lactatingHeads:19076,dryPeriodHeads:2642,noLongerProducingHeads:43,totalFemaleHeads:36886,asOf:"2025-12-31"}),
+    milkProduction:Object.freeze({totalLitres:169204116,yearOnYearGrowthPercent:2.55,averageLitresPerProductiveFemalePerDay:26.53,averageProductionDaysPerYear:280.65,
+      utilizationLitres:Object.freeze({sold:127162953,processedInternally:31792388,fedToCalves:5402010,givenFree:1604431,damagedOrDiscarded:3242334})}),
+    provincialProductivity:Object.freeze([
+      Object.freeze({province:"Sumatera Utara",litresPerProductiveFemalePerDay:19.88,productionDays:300.00}),
+      Object.freeze({province:"Sumatera Barat",litresPerProductiveFemalePerDay:19.67,productionDays:300.50}),
+      Object.freeze({province:"Jawa Barat",litresPerProductiveFemalePerDay:29.78,productionDays:326.52}),
+      Object.freeze({province:"Jawa Tengah",litresPerProductiveFemalePerDay:13.73,productionDays:252.60}),
+      Object.freeze({province:"Jawa Timur",litresPerProductiveFemalePerDay:27.32,productionDays:242.05})
+    ]),
+    revenueMillionRp:Object.freeze({milkProduction:1413508.02,livestockWeightGainValue:349094.45,manure:237.28,livestockServices:2480.92,resaleProfit:291214.63,other:503.43,otherRevenueTotal:643530.71,total:2057038.74}),
+    expenditureMillionRp:Object.freeze({wages:92707.77,fuelLubricants:21679.81,electricityWater:40493.88,feed:606160.24,medicines:29597.99,other:85420.82,reportedTotal:876060.51}),
+    reportedCostSharesPct:Object.freeze({feed:69.19,wages:10.58,other:9.75,electricityWater:4.62,medicines:3.38,fuelLubricants:2.47,reportedSum:99.99}),
+    profitLossMillionRp:Object.freeze({reported:1180978.22,revenueMinusCost:1180978.23,roundingDifferenceMillionRp:0.01}),
+    limitations:Object.freeze([
+      "BPS Table 3.1 reports 34 active and 1 inactive establishment (35 enumerated); the legal-form table/public headline count reports 34. Preserve the table scope rather than collapsing active and inactive.",
+      "The activity counts are by activity and can overlap; seven establishments also collect milk. Main-activity categories sum to 34.",
+      "The enterprise population is incorporated dairy establishments, not household dairy farms or a representative farm-level sample.",
+      "Milk production utilization distinguishes sold milk from milk processed internally, fed to calves, given free, and damaged/discarded; do not treat all production as sale volume.",
+      "Provincial milk-utilization rows do not reconcile to the national total in the extracted table; keep the national total and provincial records separate pending source-page reconciliation.",
+      "Reported national revenue less cost differs from reported profit by Rp0.01 million; preserve the published values and rounding exception.",
+      "Published monetary totals and cost shares are enterprise aggregates, not per-head, per-litre, per-lactation, or farm-level HPP.",
+      "All observations are research-only; no recipe, yield, milk price, HPP, feed conversion, or runtime parameter is approved."
+    ]),
+    runtimeEligible:false,gamePriceTranslationAllowed:false
+  });
   function getEnterpriseCensusEvidenceForCommodity(commodityId){
     const count=enterpriseMetrics.cultivationCompanyCounts[commodityId];
     const breeding=enterpriseMetrics.breedingCompanyCounts[commodityId];
@@ -159,13 +196,13 @@
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025});
+  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025,dairyEnterprise2025});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2023=enterpriseCensus2023;
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024Methodology=enterpriseCensus2024Methodology;
-    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;
+    root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2025=enterpriseCensus2025;\n    root.REAL_ECONOMIC_DATA.livestockDairyEnterprise2025=dairyEnterprise2025;
   }
   root.AgroLivestockCostStructure=api;
   if(typeof module!=="undefined"&&module.exports)module.exports=api;

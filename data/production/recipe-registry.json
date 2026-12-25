@@ -24,7 +24,8 @@
     "2026-12-25 CI guard correction: USDA source claims marked conflict (C01 and C03) must use operationalEligibility=blocked under the existing registry conflict rule. All non-conflicting USDA claims remain research_only. No runtime guard or schema rule changed.",
     "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted.",
     "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities.",
-    "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned."
+    "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned.",
+    "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion."
   ],
   "sourceRecords": [
     {
@@ -2278,6 +2279,58 @@
       ],
       "commodityIds": [],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025",
+      "sourceType": "official_statistics",
+      "title": "Statistik Perusahaan Peternakan Sapi Perah 2025 / Dairy Cattle Establishment Statistics 2025",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "BPS Publication 05100.26016, Catalogue 5303008, Volume 26 (2026); Summary pp.11–12; Tables 3.1–3.3 pp.17–19, 3.7–3.9 pp.25–29, 3.11 p.33, 3.14 p.38, 3.15 p.39, 3.17–3.21 pp.41–46. PDF mirror carries BPS publisher imprint and copyright.",
+      "libraryFileId": null,
+      "publishedAt": "2026-06-19",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "primary_publication_mirror_checked",
+      "sourceUrl": "https://www.bps.go.id/id/publication/2026/06/19/c7e8552ffaafd8f38e089841/statistik-perusahaan-peternakan-sapi-perah-2025.html",
+      "sourceMirrorUrl": "https://cdn.gnfi.net/goodstats/uploads/publications/files/2026/06/19/statistik-perusahaan-peternakan-sapi-perah-2025-mSQKrvU35d.pdf",
+      "claims": [
+        {
+          "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C01",
+          "claimType": "establishment_count",
+          "statement": "Tabel 3.1 mencatat 34 perusahaan aktif dan 1 tidak aktif (35 tercacah); ringkasan menyebut 34 aktif, dengan 1 perusahaan tutup dan 1 perusahaan baru. Kegiatan utama: 1 pembibitan, 27 budidaya sapi perah, dan 6 pengumpulan susu; 7 perusahaan juga melakukan pengumpulan susu. Tabel badan hukum memuat 25 PT/CV/Firma, 5 koperasi, dan 4 yayasan (34 perusahaan).",
+          "locator": "Summary printed p.11; Tables 3.1–3.4 printed pp.17–20.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C02",
+          "claimType": "workforce_and_population",
+          "statement": "Tahun 2025 terdapat 1.816 pekerja (1.430 tetap, 386 tidak tetap); stok sapi perah per 31 Desember 2025 adalah 38.060 ekor, terdiri dari 1.174 jantan dan 36.886 betina. Kelompok produktivitas betina: 15.125 belum berproduksi, 19.076 laktasi, 2.642 masa kering, dan 43 tidak berproduksi lagi.",
+          "locator": "Summary printed pp.12; Tables 3.7–3.8 and 3.20–3.21 printed pp.25–26 and 44–46.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C03",
+          "claimType": "production_and_utilization",
+          "statement": "Produksi susu segar 2025 sebesar 169.204.116 liter; produktivitas 26,53 liter per betina produktif per hari dan lama produksi rata-rata 280,65 hari. Pemanfaatan produksi: 127.162.953 liter dijual, 31.792.388 liter diolah sendiri, 5.402.010 liter diberikan kepada anak ternak, 1.604.431 liter diberikan cuma-cuma, dan 3.242.334 liter rusak/dibuang. Komponen pemanfaatan berjumlah tepat sama dengan total produksi.",
+          "locator": "Summary printed p.12; Tables 3.14–3.16 printed pp.38–40.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-DAIRY-ENTERPRISE-STATISTICS-2025-C04",
+          "claimType": "cost_revenue_profit",
+          "statement": "Penerimaan nasional tercatat Rp2.057.038,74 juta; pengeluaran Rp876.060,51 juta; laba/rugi terbitan Rp1.180.978,22 juta. Biaya: upah Rp92.707,77 juta, BBM/pelumas Rp21.679,81 juta, listrik/air Rp40.493,88 juta, pakan Rp606.160,24 juta, obat Rp29.597,99 juta, lainnya Rp85.420,82 juta. Proporsi terbitan: pakan 69,19%, upah 10,58%, lainnya 9,75%, listrik/air 4,62%, obat 3,38%, BBM/pelumas 2,47%. Penerimaan dikurangi pengeluaran berbeda Rp0,01 juta dari laba terbitan; perbedaan dipertahankan.",
+          "locator": "Summary printed p.12; Tables 3.11, 3.17–3.19 printed pp.33 and 41–43.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "sapi_perah"
+      ],
+      "applicabilityScope": "incorporated_dairy_establishments_national_and_provincial_aggregates"
     }
   ]
-}
+}\n
