@@ -44,3 +44,10 @@
 - Crosswalk now exposes price evidence for all 60/60 catalog IDs. This is evidence coverage only: the final three are local cases/event prices, not national comparable series. No missing IDs remain in the price-evidence map, but some rows still require better regional coverage and product-grade definitions.
 - Registry now 67 source records / 0 recipes.
 - Final code/test SHA `5fdfb65a737744ef3f0efe8ed718d19a996812b1`; exact-SHA Actions run `51804095476` queued. Earlier run `51803910288` exposed missing quoteType propagation in market reference normalization; fixed by preserving quoteType in normalized observations.
+## Addendum — BPS SEP 2024 unmapped chili cost previews
+
+- Existing BPS SEP 2024 records for `cabai_hijau`, `cabai_merah_besar`, and `cabai_merah_keriting` were not attached to runtime IDs because the catalogue has no exact dedicated IDs. They remain in `unmappedUtpCropRecords`; no generic chili mapping or new runtime ID was created.
+- Exposed a separate research preview for each using the existing 4 m² area scale: green chili Rp16,086.76 / 2.08 kg; big red chili Rp24,310.276 / 2.36 kg; curly red chili Rp21,883.848 / 1.92 kg.
+- Published cost shares were added as 100-point index previews. Green chili sums to 100.00%; big red chili 100.01%; curly red chili 99.99%. Mismatches remain flagged; no normalization.
+- All three previews `runtimeCostApplied:false`, `hppEligible:false`, `gamePriceTranslationAllowed:false`, and are explicitly unmapped from runtime catalogue.
+- Code/test SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`; exact-SHA Actions run `51804685096` in progress at addendum creation.
