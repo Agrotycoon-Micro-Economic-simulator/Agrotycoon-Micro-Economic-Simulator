@@ -1504,6 +1504,109 @@
         "ayam_pedaging"
       ],
       "applicabilityScope": "direct_observation"
+    },
+    {
+      "sourceRecordId": "SPORA-FEED-DASHBOARD-2026",
+      "sourceType": "official_statistics",
+      "title": "Sistem Informasi Produksi dan Harga Pakan (SPORA) — national feed production and price dashboard",
+      "creatorPublisher": "Direktorat Pakan, Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
+      "sourceLocator": "https://simpakan.ditjenpkh.pertanian.go.id/spora/backend/web/site/landing",
+      "libraryFileId": null,
+      "publishedAt": "dashboard current page; series include 2024–2026",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "SPORA-FEED-DASHBOARD-2026-C01",
+          "claimType": "quantity",
+          "statement": "Dashboard SPORA menampilkan produksi pakan nasional 18.408.208 ton pada 2024 dan 20.350.809 ton pada 2025, dengan pertumbuhan yang ditampilkan +10,6%. Angka ini adalah agregat produksi pakan nasional, bukan produksi satu perusahaan atau konsumsi pakan satu jenis ternak.",
+          "locator": "Landing dashboard, Ringkasan Statistik Nasional; labels Produksi Nasional 2024/2025 and Pertumbuhan YoY.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SPORA-FEED-DASHBOARD-2026-C02",
+          "claimType": "capacity",
+          "statement": "Dashboard menampilkan 150 produsen dan 14 provinsi produsen pada ringkasan statistik nasional. Definisi unit produsen, status aktif, dan periode cakupan perlu dikonfirmasi dari metadata/dashboard methodology.",
+          "locator": "Landing dashboard, Ringkasan Statistik Nasional; Total Produsen and Provinsi Produsen.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SPORA-FEED-DASHBOARD-2026-C03",
+          "claimType": "price",
+          "statement": "Dashboard membandingkan nilai harga pakan broiler 8.225 (2025) dan 8.866 (2026), pakan layer 7.309 dan 7.502, serta konsentrat layer 7.692 dan 8.499 untuk November 2025 vs November 2026. Tampilan halaman yang diakses tidak menyebut satuan harga secara eksplisit; angka tidak boleh dipakai sebagai Rp/kg atau game price sebelum metadata unit dan cakupan diverifikasi.",
+          "locator": "Landing dashboard, Perbandingan Harga Pakan Nasional (YoY), period label November 2025 vs November 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SPORA-FEED-DASHBOARD-2026-C04",
+          "claimType": "disclaimer",
+          "statement": "Grafik tren tahunan pada halaman menampilkan beberapa status gagal memuat; nilai seri per kategori pakan belum diekstrak dan diverifikasi. Ringkasan dashboard tidak cukup untuk menyimpulkan harga regional atau komposisi biaya pakan.",
+          "locator": "Landing dashboard, Trend Produksi Pakan Nasional Tahunan and Tren Harga Pakan Bulanan; chart error/loading state.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ],
+      "commodityIds": [
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "national_price_frame"
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026",
+      "sourceType": "academic_publication",
+      "title": "Impact of Indonesia's Corn Import Restriction Policy on Feed Production Costs and Feed Price Dynamics in the Feedmill Industry",
+      "creatorPublisher": "Tevi Melviana, Elly Tugiyanti, Novie Andri Setianto, Munasik & Yusmi Nur Wakhidati — Animal Production: Indonesian Journal of Animal Production, Universitas Jenderal Soedirman",
+      "sourceLocator": "https://doi.org/10.20884/1.jap.453",
+      "libraryFileId": null,
+      "publishedAt": "2026-07-14",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C01",
+          "claimType": "cost",
+          "statement": "Studi menggunakan 68 observasi bulanan Januari 2020–Agustus 2025 dari GPMT dan BPS serta wawancara mendalam dengan lima pemangku kepentingan industri. Metode kuantitatif mencakup regresi dan koreksi autokorelasi Cochrane–Orcutt.",
+          "locator": "Abstract, research design and data; Animal Production 28(2) (2026), pp. 96–107.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C02",
+          "claimType": "cost",
+          "statement": "Abstrak melaporkan pembatasan impor jagung meningkatkan biaya produksi pakan sebesar Rp78,28/kg untuk broiler dan Rp69,84/kg untuk layer pada cakupan studi. Angka ini adalah estimasi efek kebijakan dalam model penelitian, bukan harga pakan atau biaya universal.",
+          "locator": "Abstract, reported estimated production-cost impact; Animal Production 28(2) (2026), pp. 96–107.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C03",
+          "claimType": "quantity",
+          "statement": "Elastisitas harga pakan terhadap perubahan harga jagung dilaporkan 0,030 untuk pakan broiler dan 0,064 untuk pakan layer; penelitian juga melaporkan volatilitas ketersediaan dan harga jagung pada musim paceklik. Koefisien berlaku pada model, rentang waktu dan definisi variabel studi.",
+          "locator": "Abstract, price elasticity and seasonal volatility results; Animal Production 28(2) (2026), pp. 96–107.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CORN-IMPORT-FEED-COST-2026-C04",
+          "claimType": "disclaimer",
+          "statement": "Artikel menyatakan data unduhan belum tersedia pada halaman jurnal. Tabel model, koefisien lengkap, spesifikasi variabel dan robustness perlu diperiksa dari PDF sebelum memakai estimasi untuk kalibrasi game.",
+          "locator": "Journal article page, Abstract and Downloads section; full PDF link available.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ],
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "related_input"
     }
   ]
 }

@@ -18,3 +18,8 @@ Translation destination: docs/03-economic-translation/, then approved parameters
 ## Research intake update — 2026-12-25
 
 New source records in the canonical production evidence registry: three BPS 2025 official publication frames and two Indonesian 2026 BSF/maggot feed studies. They expand source coverage only. The BPS numeric tables and full cost boundary of the BSF feed case study are not yet extracted; the broiler trial is study-specific. All claims remain `research_only`; no recipe, HPP, FCR default, feed substitution parameter, or runtime price is approved.
+
+
+## Additional research intake — feed market and corn policy
+
+The canonical registry now also includes `SPORA-FEED-DASHBOARD-2026` (official Ditjen PKH feed production/price monitoring) and `JOURNAL-ID-CORN-IMPORT-FEED-COST-2026` (2026 econometric study of corn import restrictions and feedmill cost transmission). The SPORA dashboard shows 2025 national feed production of 20,350,809 tonnes and November 2025/2026 price comparisons, but the visible price unit is unspecified; do not treat as Rp/kg. The journal estimates policy-related feed production cost increases of Rp78.28/kg broiler and Rp69.84/kg layer under its model; it is not a universal cost parameter. Both sources remain research-only/blocked pending detailed extraction and review.

@@ -442,3 +442,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - 2026-12-25 verification checkpoint: targeted CI `51730180480` passed on exact SHA `07a2d460f97d05a13cca82c564a31518ae97daa5`; targeted CI `51730418615` passed on exact SHA `0d67d12930d445759caaa261dc6506598156aec4`. These verify the configured test suite and browser/E2E for those exact SHAs only. Documentation-only commit reports do not inherit CI verification.
+
+
+- **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added official Ditjen PKH SPORA feed production/price dashboard and a 2026 Indonesian journal study on corn import restriction/feedmill cost transmission. SPORA displays national feed production 20,350,809 tonnes for 2025 and 150 producers/14 provinces; price comparison values lack explicit units on the visible page and remain blocked from numeric unit interpretation. Melviana et al. report model-estimated feed cost changes (+Rp78.28/kg broiler, +Rp69.84/kg layer) and elasticities (0.030/0.064); keep research-only until PDF model/specification and data limitations are reviewed. No TODO percentage changed.

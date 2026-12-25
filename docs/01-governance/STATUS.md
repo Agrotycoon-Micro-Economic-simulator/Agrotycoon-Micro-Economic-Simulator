@@ -587,3 +587,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Targeted regression CI run `51730180480` passed on exact SHA `07a2d460f97d05a13cca82c564a31518ae97daa5`; run `51730418615` passed on exact SHA `0d67d12930d445759caaa261dc6506598156aec4`, including all Node regressions and browser/E2E steps. This report commit is documentation-only and does not claim a new code/test SHA verification.
 - TODO IDs and percentages are unchanged. AT-001, AT-002, AT-003, AT-004, AT-005, AT-006, AT-008, AT-010, AT-020, AT-021, AT-027, AT-029, AT-030, AT-035 and AT-039 remain open at their recorded percentages until their complete acceptance criteria are met.
 - Outstanding: BPS table-level numeric extraction; full Mahardika case-study cost boundary; data game.docx pages 41–223 page-level review; complete all-60 commodity × indicator × tier × region research; non-price parameter families; runtime consumer integration; production recipes and physical conversions; government/fiscal end-to-end integration.
+
+
+## 2026-12-25 — additional feed-market/policy research intake
+
+- Registry expanded from 33 to 35 source records; recipes remain 0 and physical conversion remains blocked.
+- Added official Ditjen PKH SPORA feed dashboard: 2025 aggregate production 20,350,809 tonnes, 150 producers and 14 provinces; price comparisons are visible but unit is not explicit, so no Rp/kg inference is permitted.
+- Added Melviana et al. (2026) corn import restriction/feedmill cost paper: 68 monthly observations Jan 2020–Aug 2025, five interviews, model-estimated cost effect Rp78.28/kg broiler and Rp69.84/kg layer, elasticity 0.030/0.064. All claims remain research-only; full PDF model review pending.
+- Updated registry schema/runtime regression assertions for 35 sources and fail-closed claim status. No game price, feed cost, elasticity, policy coefficient, recipe or runtime parameter was promoted.

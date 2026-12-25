@@ -66,3 +66,13 @@ Intake: 25 December 2026. This is a research layer, not an approved game-price, 
 | `BPS-AGRI-PRODUCER-PRICE-CROPS-2025` | Monthly rural producer prices during 2025 for food crops, horticulture and smallholder estate crops; 37 provinces excluding DKI Jakarta. | Full table extraction pending by commodity, grade, province, month and unit. |
 
 The records above are indexed in the existing `data/production/recipe-registry.json` source registry. Claims are not recipe rows and are not runtime values. Existing `recipes: []`, `staging_blocked` and `unconverted_simulation_market_units` remain unchanged.
+
+
+## Additional official feed-market and corn-policy evidence — 2026-12-25
+
+| Record | Evidence transcribed from source | Limits and permitted use |
+|---|---|---|
+| `SPORA-FEED-DASHBOARD-2026` | Ditjen PKH/Direktorat Pakan SPORA dashboard displays national feed production of 18,408,208 tonnes (2024) and 20,350,809 tonnes (2025), displayed YoY +10.6%; 150 producers and 14 producer provinces. It also displays November 2025 vs November 2026 feed price indices/values for broiler, layer and layer concentrate. | Government dashboard aggregate only. The visible page does not explicitly state the price unit; no Rp/kg interpretation is allowed. Methodology for producer count and series extraction pending. All claims research-only; one chart section reports loading errors. |
+| `JOURNAL-ID-CORN-IMPORT-FEED-COST-2026` | Melviana et al., *Animal Production* 28(2) (2026), pp. 96–107, DOI 10.20884/1.jap.453. Abstract describes 68 monthly observations (Jan 2020–Aug 2025) from GPMT/BPS and five stakeholder interviews; estimated policy-related feed production cost increase Rp78.28/kg broiler and Rp69.84/kg layer; feed-price elasticity to corn-price change 0.030 and 0.064 respectively. | Model estimates, not universal price/cost parameters. Full PDF model specification and robustness review required. Claims remain research-only; data download unavailable on article page. |
+
+These sources add macro input-market and policy-transmission evidence to AT-021/AT-030/AT-033. They do not establish farm-level feed BOM, maggot conversion, or current regional price.
