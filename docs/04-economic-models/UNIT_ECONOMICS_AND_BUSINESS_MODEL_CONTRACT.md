@@ -150,3 +150,18 @@ Requirements:
 - Only matching production categories may use a profile. The laying-duck profile is not a duck-egg per-kg cost; buffalo and pig are retained as unmapped source-only categories.
 
 This allocation helper does not add recipes, create missing empirical quantities, calculate complete HPP without a source-backed total, or grant game/runtime eligibility. The dataset is research evidence; all downstream cost/recipe/runtime promotion gates remain in force.
+
+
+## BPS enterprise livestock census 2024 — separate company-scope cost evidence
+
+The `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024` dataset preserves Kementan Pusdatin's February 2026 summary of BPS's 2025 census of enterprise conditions during 2024. Its observation unit is incorporated livestock companies (breeding/cultivation), not household farms. It must remain separate from BPS SEP 2024 UTP/business-unit profiles and from the Kementan Renstra cost-share table.
+
+Two source cost profiles are available:
+- Cattle enterprise: concentrate 35.69%, forage 20.90%, wages 14.01%, other feed 13.06%, fuel/lubricants 1.90%, electricity/water 1.14%, medicines 4.93%, other 8.37%. Source wording is “perusahaan peternakan sapi”; category scope includes beef cattle but excludes dairy. Crosswalk mapping to `sapi_potong` is contextual and carries a warning.
+- Goat enterprise: wages 52.18%, concentrate 15.32%, forage 10.10%, other feed 17.08%, fuel/lubricants 1.92%, electricity/water 1.63%, medicines 1.21%, other 0.56%.
+
+The national large/small livestock enterprise expenditure shares are feed 68.31%, wages 16.61%, medicines 4.43%, electricity/water 1.12%, fuel/lubricants 2.08%, and other 7.44%. They are a sector-wide company-scope mix, not a species profile.
+
+The existing `AgroUnitEconomics.allocatePublishedCostStructure` may be reused only when an independently sourced total production cost is supplied. It calculates component allocation previews; it does not establish the total cost, nominal HPP, unit cost, physical yield, or runtime eligibility. The census profile values are not automatically interchangeable with the SEP 2024 cost shares because the survey populations and cost categories differ. Preserve both series and their distinct denominators.
+
+Additional scope cautions: species activity counts overlap because a company may raise multiple species; rounded revenue/expenditure/profit totals must not be used for precise margin calculation; the reported rupiah value of annual liveweight gain is not kg; and the source's final Rp1.13 million figure has no explicit species label and remains unassigned.

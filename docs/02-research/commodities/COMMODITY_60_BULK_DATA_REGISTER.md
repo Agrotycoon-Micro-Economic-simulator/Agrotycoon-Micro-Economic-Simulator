@@ -1274,3 +1274,80 @@ component amount = independently supplied total production cost × published sha
 This output is a calculation preview. It is not a new observed nominal cost, complete HPP, or runtime parameter. The function preserves the unallocated/overallocated residual, does not normalize, does not mutate empirical values, and always returns runtimeEligible:false.
 
 Registry: 41 source records, 0 recipes. Exact-SHA CI run 51775594447 passed on 6284894039dec4354a31e31f11a3b752da03b973. No price, recipe, nominal HPP, production yield, FCR, physical conversion or game anchor was promoted.
+
+
+## 2026-12-25 — BPS livestock enterprise census (condition year 2024; collected 2025)
+
+**Source:** Kementerian Pertanian, Pusat Data dan Sistem Informasi Pertanian, *Newsletter Pusdatin*, Edisi Februari 2026, printed pages 6–7, article “Hasil Sensus Statistik Perusahaan Ternak Besar dan Kecil — Badan Pusat Statistik”. It summarizes the 2025 BPS census for enterprise conditions during 2024. The BPS publication is *Statistik Perusahaan Peternakan Ternak Besar dan Ternak Kecil 2024*, released 15 July 2025. These are incorporated-company observations, not household-farm observations.
+
+Official source files:
+- Pusdatin summary: https://satudata.pertanian.go.id/assets/docs/publikasi/dcf20732d04e84b2cb9eaf15ddc3c617.pdf
+- BPS publication metadata: https://www.bps.go.id/id/publication/2025/07/15/f1797c4fcfb64de54c578100/statistik-perusahaan-peternakan-ternak-besar-dan-ternak-kecil-2024.html
+
+### Enterprise scope and capacity
+
+| Indicator | 2024 observation |
+|---|---:|
+| Active establishments | 212 |
+| Inactive/temporarily closed | 15 |
+| Total establishments | 227 |
+| Companies engaged in cultivation | 209 |
+| Companies with breeding as main business | 18 |
+| Workers | 6,116 |
+| Permanent workers | 4,570 |
+| Non-permanent workers | 1,546 |
+| Company cattle population, end-2024 | 168,522 head |
+| Company cattle population growth vs 2023 | 8.76% |
+| Male share of company cattle population | 72.27% |
+
+Species cultivation activity counts: beef cattle 170; sheep 29; pig 25; goat 21; buffalo 8; horse 4. These are overlapping activity counts because one company may raise more than one species. Do not sum them as unique establishments. Breeding activity counts: beef cattle 25; buffalo 2; goat 7; sheep 13; pig 9.
+
+### Enterprise cost composition
+
+All shares are percentages of the source-reported enterprise expenditure, not nominal IDR per head/kg/cycle.
+
+| National large/small livestock enterprise expenditure | Share |
+|---|---:|
+| Feed | 68.31% |
+| Wages | 16.61% |
+| Medicines | 4.43% |
+| Electricity/water | 1.12% |
+| Fuel/lubricants | 2.08% |
+| Other | 7.44% |
+
+| Beef-cattle enterprise cost component (source wording: “perusahaan peternakan sapi”) | Share |
+|---|---:|
+| Concentrate feed | 35.69% |
+| Forage | 20.90% |
+| Wages | 14.01% |
+| Other feed | 13.06% |
+| Fuel/lubricants | 1.90% |
+| Electricity/water | 1.14% |
+| Medicines | 4.93% |
+| Other | 8.37% |
+
+The source census category list includes beef cattle, buffalo and horse as large livestock, and does not include dairy cattle. The cattle cost profile is therefore mapped contextually to `sapi_potong`, with an explicit warning; it is not mapped to `sapi_perah`.
+
+| Goat enterprise cost component | Share |
+|---|---:|
+| Wages | 52.18% |
+| Concentrate feed | 15.32% |
+| Forage | 10.10% |
+| Other feed | 17.08% |
+| Fuel/lubricants | 1.92% |
+| Electricity/water | 1.63% |
+| Medicines | 1.21% |
+| Other | 0.56% |
+
+### Monetary value and interpretation guard
+
+The newsletter reports the **monetary value** of annual liveweight gain per head: cattle Rp5.276 million; goats Rp1.202 million; buffalo Rp5.42 million; horse Rp3.44 million; pigs Rp2.50 million. It then states Rp1.13 million without an explicit species label. That last value is retained as unassigned. None of these rupiah amounts is a physical weight gain in kilograms or a live-animal sale price.
+
+The national enterprise summary reports approximately Rp3.53 trillion revenue, Rp2.2 trillion expenditure and Rp1.33 trillion profit. These are rounded trillion-rupiah summaries; they are not per-company unit economics and are not used to calculate precise margins.
+
+### Engine translation and limits
+
+- Dataset stored separately as `REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024`; prior SEP 2024 cost-composition dataset remains unchanged.
+- Existing crosswalk exposes enterprise census evidence for `sapi_potong`, `kambing`, and `domba`. Only cattle and goat have specific cost-share profiles; sheep has enterprise activity counts only.
+- Existing `AgroUnitEconomics.allocatePublishedCostStructure(totalProductionCost, profile)` can produce a transparent allocation preview against a separately sourced total. This is a derived calculation, not observed nominal HPP.
+- All claims remain research-only; no recipe, physical yield, FCR, unit conversion, game anchor, floor/ceiling, or runtime parameter is promoted. Recipe registry remains empty and staging-blocked.
