@@ -2463,6 +2463,67 @@
         "kelapa"
       ],
       "applicabilityScope": "individual_agricultural_holding_utp_own_harvest"
+    },
+    {
+      "sourceRecordId": "KKP-AQUACULTURE-OUTPUT-2024-VALIDATED",
+      "sourceType": "official_statistics",
+      "title": "Validated Aquaculture Production Achievement 2020–2024",
+      "creatorPublisher": "Kementerian Kelautan dan Perikanan, Direktorat Jenderal Perikanan Budidaya",
+      "sourceLocator": "Rencana Strategis Ditjen Perikanan Budidaya 2025–2029, Table 1; validated Portaldata KKP snapshot October 2025.",
+      "libraryFileId": null,
+      "publishedAt": "2025-10-15",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "claims": [
+        {
+          "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C01",
+          "claimType": "production",
+          "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: lele 1.158.418 ton; data merupakan output budidaya tervalidasi, bukan benih, stok kolam, atau hasil per siklus usaha.",
+          "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025; corroborated by Portaldata KKP.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C02",
+          "claimType": "production",
+          "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: nila 1.563.327 ton; data tahunan nasional tidak menunjukkan hasil per kolam, padat tebar, survival rate, atau FCR.",
+          "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C03",
+          "claimType": "production",
+          "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: patin 383.209 ton.",
+          "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C04",
+          "claimType": "production",
+          "statement": "Produksi perikanan budidaya pembesaran nasional tahun 2024: gurami 161.402 ton.",
+          "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KKP-AQUACULTURE-OUTPUT-2024-C05",
+          "claimType": "scope_limitation",
+          "statement": "Produksi udang tahun 2024 sebesar 958.463 ton merupakan agregat seluruh kelompok udang pada tabel; angka tersebut tidak dapat dipetakan khusus ke udang vaname (Litopenaeus vannamei) tanpa pemisahan spesies.",
+          "locator": "Renstra Ditjen Perikanan Budidaya 2025–2029, Table 1, data validated October 2025.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ],
+      "commodityIds": [
+        "lele",
+        "nila",
+        "patin",
+        "gurami"
+      ],
+      "applicabilityScope": "national_aquaculture_growout_output_not_farm_level_unit_economics"
     }
   ]
 }
