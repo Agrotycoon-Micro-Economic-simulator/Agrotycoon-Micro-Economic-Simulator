@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 3b640e67c2db1243fcea3d21c0b1702386f0ac1b
-latest_ci_run_id: 51804685096
+latest_code_test_sha: 401f89e3223116c7f8171ef2ec49e640c249c071
+latest_ci_run_id: 51804979467
 latest_ci_result: in_progress_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
@@ -178,6 +178,15 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 - Cost-share source totals preserved: green chili 100,00%; big red 100,01%; curly red 99,99%. Non-100 totals remain review-required; no normalization.
 - No new runtime ID was created and no forms were merged into generic `cabai_merah`; all three previews are unmapped, research-only, `runtimeCostApplied:false`, `hppEligible:false`.
 - Code/test SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`; exact-SHA run `51804685096` in progress.
+
+
+## 2P. Translasi biaya tahunan ayam pedaging per denominator head
+
+- Added `AgroUnitEconomics.previewPublishedCostPerDenominatorHead(profile)` and exposed it for BPS UTP broiler benchmark, denominator 5,000 final-stock heads, reference period 2023-06-01/2024-05-31.
+- Later BPS Livestock in Figures 2025 Table 8.3.10: annual production cost Rp25.289,012 per reported denominator head; feed Rp16.350,924/head; published income Rp5.112,60/head. Source arithmetic reconciles within Rp0,01 thousand.
+- Original SEP 2024 Table 2.10 transcription remains separate: cost Rp25.289,016/head, published income differs from production minus cost by Rp3.076,75 thousand. Conflict preserved, not silently resolved.
+- This is annual UTP cost per reported denominator head, not per cycle, per kg or HPP. Runtime eligibility and game cost approval false.
+- Prior SHA `3b640e67c2db1243fcea3d21c0b1702386f0ac1b`, run `51804685096`, passed all configured CI including browser smoke/E2E. Current SHA `401f89e3223116c7f8171ef2ec49e640c249c071`, run `51804979467` queued.
 
 ## 3. Kondisi data dan engine
 
