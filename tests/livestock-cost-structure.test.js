@@ -196,8 +196,8 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   const indexPreview=econ.previewPublishedCostShareIndex(api.getProfileForCommodity("kambing"));
   assert.equal(indexPreview.status,"source_share_sum_mismatch_review_required");
   assert.equal(indexPreview.indexBasisPoints,100);
-  assert.equal(indexPreview.observedShareTotalPercent,100.11);
-  assert.equal(indexPreview.residualIndexPoints,-0.10999999999999943);
+  assert.ok(Math.abs(indexPreview.observedShareTotalPercent-100.11)<1e-9);
+  assert.ok(Math.abs(indexPreview.residualIndexPoints+0.11)<1e-9);
   assert.equal(indexPreview.currency,null);
   assert.equal(indexPreview.nominalCost,null);
   assert.equal(indexPreview.normalizationApplied,false);
