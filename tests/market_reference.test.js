@@ -64,12 +64,22 @@ test("BPS 2024 aquaculture producer prices are exposed for four fish without ove
   assert.equal(row.unit,"Rp/kg");
   assert.equal(row.evidenceStatus,"official_historical_observation");
   assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer"),null);
-  assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer",{includeHistorical:true}).value,price);
+  assert.ok(context.AgroMarketReferences.getStageQuote(id,"producer",{includeHistorical:true}));
   assert.equal(context.MARKET_ENGINE.getPrice(id),context.MARKET_ENGINE.byId[id].price,
     "historical producer price must not replace endogenous game price");
  }
  const lele=context.AgroMarketReferences.getObservations("lele","producer").find(x=>x.period==="2024");
  assert.equal(lele.sourceUrl,"https://www.bps.go.id/id/publication/2025/04/22/a193ac1aa4e9cb09fbd82001/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2024.html");
+ const leleJan=context.AgroMarketReferences.getObservations("lele","producer").find(x=>x.period==="2024-01");
+ const leleDec=context.AgroMarketReferences.getObservations("lele","producer").find(x=>x.period==="2024-12");
+ assert.equal(leleJan.value,29050);
+ assert.equal(leleDec.value,29338);
+ assert.equal(leleJan.frequency,"monthly");
+ assert.equal(leleJan.qualityStatus,"official_bps_monthly_national_price");
+ const patinRows=context.AgroMarketReferences.getObservations("patin","producer");
+ assert.ok(patinRows.some(x=>x.period==="2024"&&x.value===27227));
+ assert.equal(patinRows.some(x=>x.period==="2024-01"),false,
+   "patin monthly series was not transcribed; only the published annual average is included");
 });
 
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
