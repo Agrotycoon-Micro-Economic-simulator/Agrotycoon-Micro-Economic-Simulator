@@ -73,6 +73,52 @@
     });
   }
 
+  function previewPublishedCostShareIndex(profile) {
+    if (!profile || typeof profile !== "object" || !profile.costSharesPct ||
+        typeof profile.sourceId !== "string" || !profile.sourceId.trim()) {
+      throw new Error("A source-backed cost structure profile is required.");
+    }
+    const lines = [];
+    let observedShareTotalPercent = 0;
+    for (const [component, share] of Object.entries(profile.costSharesPct)) {
+      if (share === null) {
+        lines.push(Object.freeze({ component, sharePct: null, allocationIndexPoints: null, status: "not_reported_or_not_applicable" }));
+        continue;
+      }
+      if (typeof share !== "number" || !Number.isFinite(share) || share < 0) {
+        throw new Error("Invalid cost share for " + component);
+      }
+      observedShareTotalPercent += share;
+      lines.push(Object.freeze({
+        component, sharePct: share, allocationIndexPoints: share,
+        status: "derived_from_published_cost_share"
+      }));
+    }
+    const reportedTotalPercent = Number.isFinite(profile.reportedTotalPercent) ? profile.reportedTotalPercent : 100;
+    const shareDifferencePercent = observedShareTotalPercent - reportedTotalPercent;
+    const reconciled = Math.abs(shareDifferencePercent) < 1e-9;
+    return Object.freeze({
+      ok: true,
+      status: reconciled ? "derived_cost_share_index_preview" : "source_share_sum_mismatch_review_required",
+      evidenceClass: "derived_from_source",
+      sourceId: profile.sourceId,
+      sourceLocator: profile.sourceLocator || null,
+      indexBasisPoints: 100,
+      indexUnit: "cost_share_index_points_per_100_reported_points",
+      currency: null,
+      nominalCost: null,
+      reportedTotalPercent,
+      observedShareTotalPercent,
+      shareDifferencePercent,
+      allocatedIndexPoints: observedShareTotalPercent,
+      residualIndexPoints: 100 - observedShareTotalPercent,
+      lines: Object.freeze(lines),
+      runtimeEligible: false,
+      empiricalSourceValuesMutated: false,
+      normalizationApplied: false
+    });
+  }
+
   function combineEvidenceStatuses(statuses) {
     if (!statuses.length || statuses.some(status => status === "unknown" || status === "incomplete-provenance")) return "incomplete-provenance";
     if (statuses.every(status => status === "source-backed")) return "source-backed";
@@ -331,6 +377,6 @@
     };
   }
 
-  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure });
+  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure, previewPublishedCostShareIndex });
   if (typeof module !== "undefined" && module.exports) module.exports = root.AgroUnitEconomics;
 })(typeof window !== "undefined" ? window : globalThis);
