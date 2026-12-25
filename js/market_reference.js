@@ -117,6 +117,29 @@
       });
     }
 
+    const cornProcurement=data.sijagungCornProcurement2026;
+    if(cornProcurement&&cornProcurement.marketStage==="feedmill_procurement"&&
+       cornProcurement.moistureContentPct===14&&cornProcurement.national&&
+       finitePrice(cornProcurement.national.averagePriceRpKg)){
+      const src=sourceDetails(data,"sijagung");
+      const sourceName=(src.publisher||"Direktorat Pakan, Ditjen PKH Kementan")+" — "+(src.title||"SIJAGUNG 2.0 Data Pembelian");
+      const sourceUrl=src.url||null;
+      const period=String(cornProcurement.referencePeriod||"");
+      const common={unit:"Rp/kg",period,source:sourceName,sourceUrl,
+        type:"official_historical_observation",qualityStatus:"official_feedmill_procurement_report",
+        note:"Jagung lokal KA 14% pada tahap pembelian pabrik pakan/feedmill; bukan harga produsen/farmgate, konsumen, atau pakan jadi."};
+      add({...common,value:cornProcurement.national.averagePriceRpKg,geography:"Indonesia",
+        geographyLevel:"national",productForm:cornProcurement.productForm,moistureContentPct:14},
+        "processorPurchase","jagung");
+      (Array.isArray(cornProcurement.regionGroups)?cornProcurement.regionGroups:[]).forEach(row=>{
+        if(!row||!finitePrice(row.averagePriceRpKg)||!finitePrice(row.volumeTon))return;
+        add({...common,value:row.averagePriceRpKg,geography:row.regionGroup,
+          geographyLevel:"source_region_group",productForm:cornProcurement.productForm,
+          moistureContentPct:14,volumeTon:row.volumeTon},
+          "processorPurchase","jagung");
+      });
+    }
+
     (Array.isArray(regional&&regional.regionalFallbacks)?regional.regionalFallbacks:[]).forEach(row=>{
       if(!row||!row.commodity||!row.province||!finitePrice(Number(row.value)))return;
       const commodityId=regional.catalogMapping&&regional.catalogMapping[row.commodity]||row.commodity;

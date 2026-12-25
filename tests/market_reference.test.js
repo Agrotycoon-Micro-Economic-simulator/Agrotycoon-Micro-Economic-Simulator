@@ -35,6 +35,25 @@ test("market reference bridge preserves market stages, source evidence and null 
  assert.equal(context.AgroMarketReferences.getStageQuote("kelapa","direct",{includeOwnerVerified:true}).value,13000);
 });
 
+test("SIJAGUNG corn procurement is bridged as a distinct historical feedmill purchase stage",()=>{
+ const rows=context.AgroMarketReferences.getObservations("jagung","processorPurchase");
+ assert.equal(rows.length,5);
+ const national=rows.find(row=>row.geography==="Indonesia");
+ assert.equal(national.value,7191);
+ assert.equal(national.unit,"Rp/kg");
+ assert.equal(national.period,"2026-09");
+ assert.equal(national.evidenceStatus,"official_historical_observation");
+ assert.equal(national.geographyLevel,"national");
+ const jawa=rows.find(row=>row.geography==="Jawa");
+ assert.equal(jawa.value,7229);
+ assert.equal(jawa.geographyLevel,"source_region_group");
+ assert.equal(jawa.moistureContentPct,14);
+ assert.equal(context.AgroMarketReferences.getStageQuote("jagung","processorPurchase"),null);
+ assert.equal(context.AgroMarketReferences.getStageQuote("jagung","processorPurchase",{includeHistorical:true}).value,7191);
+ assert.equal(context.AgroMarketReferences.audit().stageCounts.processorPurchase,5);
+ assert.equal(context.MARKET_ENGINE.getPrice("jagung"),5992,"feedmill quote must not overwrite the endogenous game price");
+});
+
 test("historical and game-parameter observations cannot silently become current producer quotes",()=>{
  const latestCorn=context.AgroMarketReferences.getStageQuote("jagung","producer");
  assert.ok(latestCorn);

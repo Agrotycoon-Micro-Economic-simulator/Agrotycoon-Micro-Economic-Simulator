@@ -444,6 +444,55 @@
     });
   }
   const defaultEvidence=Object.freeze({status:"butuh_riset_lanjutan",sourceKeys:[],unit:null,marketStage:null,period:null,note:"Belum ada observasi empiris yang lolos kontrak komoditas, satuan, tahap pasar, wilayah dan periode untuk item ini."});
+  function buildUtpCostScalePreview(item,record,dataset){
+    if(!item||!record||!dataset||!String(record.denominator||"").toLowerCase().includes("per hectare"))return null;
+    const areaM2=Number(item.areaM2),costHa=Number(record.productionCostRp);
+    const yieldHa=Number(record.productivity&&record.productivity.equivalentKgPerHa);
+    if(!Number.isFinite(areaM2)||areaM2<=0||!Number.isFinite(costHa)||costHa<=0||
+       !Number.isFinite(yieldHa)||yieldHa<=0)return null;
+    const scale=areaM2/10000,round=n=>Number(n.toFixed(6));
+    const componentCosts=record.costComponentsRp&&typeof record.costComponentsRp==="object"
+      ?Object.freeze(Object.fromEntries(Object.entries(record.costComponentsRp).map(([key,value])=>[key,value===null?null:round(Number(value)*scale)]))):null;
+    const sourceComponentSum=Number.isFinite(record.costComponentsSumRp)?record.costComponentsSumRp:null;
+    const componentDifference=Number.isFinite(record.costComponentsDifferenceFromReportedCostRp)
+      ?record.costComponentsDifferenceFromReportedCostRp:null;
+    const sourceCostPerKg=Number.isFinite(record.costRpPerKg)?record.costRpPerKg:null;
+    const aggregateRatio=costHa/yieldHa;
+    const formGate=String(record.runtimeMappingStatus||"").includes("quality_gate")||
+      String(record.runtimeMappingStatus||"").includes("form_grade_gate")||
+      String(record.runtimeMappingStatus||"").includes("cultivar_gate")||
+      String(record.runtimeMappingStatus||"").includes("moisture")?"product_form_or_quality_review_required":"product_form_review_required";
+    return Object.freeze({
+      status:"research_cost_normalized_to_existing_game_area_preview",
+      source:{publisher:dataset.publisher,title:dataset.title,url:dataset.sourceUrl,period:dataset.period,
+        geography:dataset.geography,unitType:dataset.unitType,table:record.table,printedPage:record.printedPage,
+        productForm:record.productForm,denominator:record.denominator},
+      gameAreaM2:areaM2,sourceAreaM2:10000,areaScaleFactor:scale,
+      sourceProductionCostPerHaRp:costHa,
+      normalizedProductionCostPerGameAreaRp:round(costHa*scale),
+      sourceYieldKgPerHa:yieldHa,
+      normalizedYieldKgPerGameArea:round(yieldHa*scale),
+      currentGameYieldQty:Number.isFinite(Number(item.yieldQty))?Number(item.yieldQty):null,
+      currentGameYieldUnit:item.yieldUnit||null,
+      yieldDifferenceVsCurrentGameModel:Number.isFinite(Number(item.yieldQty))?round(yieldHa*scale-Number(item.yieldQty)):null,
+      publishedCostRpPerKg:sourceCostPerKg,
+      aggregateCostToYieldRatioRpPerKg:round(aggregateRatio),
+      costPerKgReconciliation:Object.freeze({
+        publishedCostRpPerKg:sourceCostPerKg,aggregateCostToYieldRatioRpPerKg:round(aggregateRatio),
+        differenceRpPerKg:sourceCostPerKg===null?null:round(aggregateRatio-sourceCostPerKg),
+        status:sourceCostPerKg===null?"published_cost_per_kg_unavailable":"different_statistical_aggregates_preserved_not_reconciled"
+      }),
+      costComponentsPerGameAreaRp:componentCosts,
+      sourceCostComponentsSumRp:sourceComponentSum,
+      sourceCostComponentsDifferenceFromReportedCostRp:componentDifference,
+      productFormGate:formGate,
+      translationMethod:"BPS per-hectare cost and yield scaled by existing game areaM2 / 10000; no game-balance multiplier",
+      runtimeCostApplied:false,gameCostParameterApproved:false,hppEligible:false,
+      sourceObservationMutated:false,
+      note:"Ini normalisasi satuan biaya dan produktivitas ke luas modul game, bukan HPP final atau biaya game yang disetujui. Biaya terimputasi yang belum dihitung BPS, product-form/grade, biaya hilir, dan kelengkapan komponen tetap harus diperiksa. costRpPerKg terbitan tidak diganti oleh rasio biaya agregat/yield agregat."
+    });
+  }
+
   function buildCrosswalk(catalog){
     if(!Array.isArray(catalog)) throw new TypeError("Commodity catalog must be an array.");
     const seen=new Set();
@@ -543,6 +592,7 @@
         historicalRegionalPriceEvidence,
         kementanRegionalPriceEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
+        utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
         livestockCostStructureEvidence:livestockCostStructureEvidence?Object.freeze(livestockCostStructureEvidence):null,
         livestockEnterpriseCensusEvidence:livestockEnterpriseCensusEvidence?Object.freeze(livestockEnterpriseCensusEvidence):null,
         livestockDairyEnterpriseEvidence:item.id==="sapi_perah"?(root.REAL_ECONOMIC_DATA||{}).livestockDairyEnterprise2025||null:null,
@@ -599,6 +649,8 @@
       livestockDairyEnterprise2025:(root.REAL_ECONOMIC_DATA||{}).livestockDairyEnterprise2025||null,
       livestockEnterpriseCostProfileMappedCommodityCount:rows.filter(row=>row.livestockEnterpriseCensusEvidence?.costProfile).length,
       utpCropBenchmarkMappedRecordCount:rows.filter(row=>row.utpCropBenchmarkEvidence).length,
+      utpCostScalePreviewCount:rows.filter(row=>row.utpCostScalePreview).length,
+      utpCostScalePreviewCommodityIds:Object.freeze(rows.filter(row=>row.utpCostScalePreview).map(row=>row.commodityId)),
       unmappedUtpCropRecords:Object.freeze(unmappedUtpCropRecords),
       unmappedUtpCropRecordCount:unmappedUtpCropRecords.length,
       unmappedResearchRecordCount:unmappedResearchRecords.length,

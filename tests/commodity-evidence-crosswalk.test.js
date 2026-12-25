@@ -114,6 +114,15 @@ test("the crosswalk is a populated 60-item research mapping, not only a gap comm
   assert.equal(cornProcurement.runtimePriceApplied,false);
   assert.equal(cornProcurement.gamePriceTranslationAllowed,false);
   assert.equal(result.rows.find(row=>row.commodityId==="padi").regionalCostDriverEvidence.cornFeedmillProcurement,null);
+  const feedmillQuote=maize.marketStageEvidence.find(row=>row.stage==="processorPurchase"&&row.geography==="Indonesia");
+  assert.ok(feedmillQuote);
+  assert.equal(feedmillQuote.value,7191);
+  assert.equal(feedmillQuote.period,"2026-09");
+  assert.equal(feedmillQuote.unit,"Rp/kg");
+  assert.equal(feedmillQuote.evidenceStatus,"official_historical_observation");
+  assert.equal(feedmillQuote.moistureContentPct,14);
+  assert.equal(maize.marketStageEvidenceSummary.officialObservationCount>0,true);
+  assert.equal(maize.translatedGameBandPreview.runtimePriceApplied,false);
   const aceh=maize.regionalPriceEvidence.records.find(row=>row.region==="aceh");
   assert.equal(aceh.value,7000);
   assert.equal(aceh.nationalReference,6446);
@@ -844,4 +853,33 @@ test("crosswalk delegates multi-source game calibration to the existing translat
  assert.equal(preview.status,"evidence_derived_game_parameter_preview");
  assert.equal(preview.translation.runtimeEligible,false);
  assert.equal(api.snapshot.translationReadyCount,0);
+});
+
+test("BPS UTP production costs are normalized to the existing game land module without HPP or runtime promotion",()=>{
+ const {api}=loadRuntimeCrosswalk();
+ const byId=id=>api.snapshot.rows.find(row=>row.commodityId===id);
+ const cases=[
+  {id:"padi",cost:6115.036,yieldQty:1.854,sourceYield:4635,table:"2.1"},
+  {id:"jagung",cost:4594.424,yieldQty:1.7176,sourceYield:4294,table:"2.2"},
+  {id:"bawang_merah",cost:30114.436,yieldQty:2.92,sourceYield:7300,table:"2.3"},
+  {id:"cabai_rawit",cost:13843.016,yieldQty:1.48,sourceYield:3700,table:"2.7"}
+ ];
+ assert.equal(api.snapshot.utpCostScalePreviewCount,4);
+ assert.deepEqual(Array.from(api.snapshot.utpCostScalePreviewCommodityIds),["padi","jagung","bawang_merah","cabai_rawit"]);
+ for(const item of cases){
+  const row=byId(item.id),preview=row.utpCostScalePreview;
+  assert.ok(preview,item.id+" must expose normalized UTP cost preview");
+  assert.equal(preview.gameAreaM2,4);
+  assert.equal(preview.source.table,item.table);
+  assert.equal(preview.sourceYieldKgPerHa,item.sourceYield);
+  assert.equal(preview.normalizedProductionCostPerGameAreaRp,item.cost);
+  assert.equal(preview.normalizedYieldKgPerGameArea,item.yieldQty);
+  assert.equal(preview.runtimeCostApplied,false);
+  assert.equal(preview.gameCostParameterApproved,false);
+  assert.equal(preview.hppEligible,false);
+  assert.equal(preview.sourceObservationMutated,false);
+  assert.ok(preview.costComponentsPerGameAreaRp);
+ }
+ assert.equal(byId("kelapa").utpCostScalePreview,null,"100-tree UTP denominator cannot be scaled as per-hectare data and owner coconut benchmark stays protected");
+ assert.equal(byId("cabai_merah").utpCostScalePreview,null,"unmatched large/curly red-chili forms must not be merged into generic red chili");
 });
