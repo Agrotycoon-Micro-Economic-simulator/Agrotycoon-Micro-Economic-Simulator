@@ -1,15 +1,24 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-baseline_head: faa00b15d25b827f332dc376b9834b0d7f64e90e
+baseline_head: 9fd4e060306d875f5b0fd2d27b49d78845a807d5
 updated_at: 2026-12-25
 last_ci_verified_commit: d679267badfa1a860552d92209dc438475fc2afb
 last_ci_run_id: 51712517501
 last_ci_result: success_on_exact_sha_d679267; legacy_route_map_top_level_contract_and_schema_regressions_plus_full_browser_e2e_verified
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-7774895.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-25-0573c68.md
 ---
 
 # STATUS — current work snapshot
+
+## 2026-12-25 — social-media evidence intake pilot
+
+- Added structured research-only evidence records under `docs/02-research/commodities/social-media-evidence/`.
+- `SOCIAL-PINEAPPLE-001`: vidIQ-discovered, source-linked 3D animation used only as a discovery lead. The historical smoke/ethylene flowering principle is corroborated by USDA's 2023 technical report and academic literature; Kementan's 2020 pineapple guide and Indonesian studies add local context. Smoke burning is not accepted as a modern outdoor commercial protocol. Nanas is outside the current owner 60-item catalogue and is not counted toward 60/60.
+- `SOCIAL-CABAI-001`: a recent Agrotek farmer interview is recorded for owner commodity `cabai_rawit`, commercial Tier 1. Bed preparation claims are partially corroborated by BBPP Lembang GAP guidance. The interview's Rp10m budget is incomplete/self-reported, 500 g/plant is a target scenario rather than measured yield, Rp20k/kg is undated, and the claimed Rp10m residual is not net profit. Fixed pesticide intervals and unsupported causal claims remain blocked.
+- Social-media metrics/popularity are discovery metadata only, not evidence quality. Every media claim must be checked against primary technical guidance, peer-reviewed research, actual invoices/records or independent observations according to the claim.
+- No recipe/BOM, HPP, price, yield, cost, machine, conversion or runtime parameter was promoted. No change to existing commodity configuration, D-001, D-009, task percentages or government/fiscal workstreams.
+- No tests or CI were run for these research-only JSON/documentation changes. Last source/test CI checkpoint remains exact SHA `d679267badfa1a860552d92209dc438475fc2afb`, run `51712517501`; later documentation descendants are not CI-verified by that run.
 
 ## Latest verified checkpoint — 2026-12-24
 
