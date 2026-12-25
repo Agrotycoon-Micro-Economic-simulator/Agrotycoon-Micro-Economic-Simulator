@@ -34,7 +34,8 @@
       if(!nonBlank(doc.eventId)) errors.push(p+"_event_id_required");
       if(!nonBlank(doc.eventType)) errors.push(p+"_event_type_required");
       if(!nonBlank(doc.sourceRecordId)) errors.push(p+"_source_record_id_required");
-      validateTransactionData(doc,i,errors);\n      if(doc.status==="verified"){
+      validateTransactionData(doc,i,errors);
+      if(doc.status==="verified"){
         if(!isoDate(doc.documentDate)) errors.push(p+"_verified_document_date_required");
         if(!nonBlank(doc.evidenceLocator)) errors.push(p+"_verified_evidence_locator_required");
         if(typeof doc.contentSha256!=="string"||! /^[a-f0-9]{64}$/.test(doc.contentSha256)) errors.push(p+"_verified_sha256_required");
