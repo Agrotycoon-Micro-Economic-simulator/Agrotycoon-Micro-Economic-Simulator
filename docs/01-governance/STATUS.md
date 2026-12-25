@@ -5,8 +5,8 @@ updated_at: 2026-12-25
 latest_code_test_sha: 22ef680ceb105b94ddaf8f8aefe640b98887c953
 latest_ci_run_id: 51781557958
 latest_ci_result: success_on_exact_sha_all_configured_steps
-candidate_code_test_sha: ebaa99ff1bf4014edb75314a631a2ad06dfcb1aa
-candidate_ci_run_id: 51782212344
+candidate_code_test_sha: 9eb105818cb3ca1cb9564ca011ea27729d593a07
+candidate_ci_run_id: 51782341363
 candidate_ci_result: queued
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-bps-enterprise-2023-baseline.md
 ---
