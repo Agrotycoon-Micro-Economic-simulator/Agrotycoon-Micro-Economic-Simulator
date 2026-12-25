@@ -193,6 +193,26 @@ test("cost-share allocator derives a transparent breakdown without normalizing o
   const goatAllocation=econ.allocatePublishedCostStructure(1000000,enterpriseGoat);
   assert.equal(goatAllocation.lines.find(x=>x.component==="labor").allocatedAmount,521800);
   assert.ok(Math.abs(goatAllocation.observedShareTotalPercent-100)<1e-9);
+  const broilerLater=econ.previewPublishedCostPerDenominatorHead({
+    sourceId:"BPS-LIVESTOCK-IN-FIGURES-2025-UTP-BROILER",sourceLocator:"Table 8.3.10",
+    referencePeriod:"2023-06-01/2024-05-31",denominator:"per 5,000 final-stock heads",
+    denominatorHeads:5000,sourceMoneyUnit:"thousand IDR",
+    values:{productionValue:152008.05,productionCost:126445.06,publishedIncome:25563.00,feedCost:81754.62}
+  });
+  assert.equal(broilerLater.perDenominatorHeadRp.productionCost,25289.012);
+  assert.equal(broilerLater.perDenominatorHeadRp.feedCost,16350.924);
+  assert.equal(broilerLater.arithmeticStatus,"reconciles_within_source_rounding");
+  assert.equal(broilerLater.runtimeEligible,false);
+  assert.equal(broilerLater.hppEligible,false);
+  const broilerOriginal=econ.previewPublishedCostPerDenominatorHead({
+    sourceId:"BPS-SEP-2024-UTP-BROILER-ORIGINAL-TABLE-2.10",sourceLocator:"Table 2.10",
+    referencePeriod:"2023-06-01/2024-05-31",denominator:"per 5,000 final-stock heads",
+    denominatorHeads:5000,sourceMoneyUnit:"thousand IDR",
+    values:{productionValue:152008.05,productionCost:126445.08,publishedIncome:28639.72}
+  });
+  assert.equal(broilerOriginal.arithmeticStatus,"source_reported_income_mismatch_review_required");
+  assert.equal(broilerOriginal.perDenominatorHeadRp.productionCost,25289.016);
+  assert.throws(()=>econ.previewPublishedCostPerDenominatorHead(null),/source-backed denominator-head/);
   const indexPreview=econ.previewPublishedCostShareIndex(api.getProfileForCommodity("kambing"));
   assert.equal(indexPreview.status,"source_share_sum_mismatch_review_required");
   assert.equal(indexPreview.indexBasisPoints,100);
