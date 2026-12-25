@@ -2,8 +2,8 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-25
-latest_code_test_sha: 6a1e1e46b657868fa9faab7186505e8212341482
-latest_ci_run_id: 51803910288
+latest_code_test_sha: 5fdfb65a737744ef3f0efe8ed718d19a996812b1
+latest_ci_run_id: 51804095476
 latest_ci_result: in_progress_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
 ---
