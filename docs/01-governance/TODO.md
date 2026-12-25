@@ -455,3 +455,6 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 
 
 - **AT-021/AT-030/AT-033 full-text evidence refinement (2026-12-25):** the corn-policy study PDF has been reviewed and its cost composition, historical corn price, stock, lead-time, regression and elasticity tables indexed in the existing source record. The study has low explanatory power for cost regressions (adjusted R² 0.200/0.197), no downloadable raw data, and unresolved pass-through/lag-table interpretation. All remain research-only/blocked; original BPS table reconciliation and independent corroboration are still required. No task percentage changed.
+
+
+- **AT-021/AT-030/AT-033 evidence delta (2026-12-25):** added official Ditjen PKH SIJAGUNG 2.0 source record for feedmill local-corn procurement. The system labels KA 14% purchase volume, stock, average purchase price (explicit Rp/kg), production-coverage days and projections; a linked November 2026 absorption report is dated 21 December 2026. PDF extraction remains pending, so no numeric observation is ingested. No percentage changed.

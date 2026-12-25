@@ -16,7 +16,8 @@
     "Schema v1.3.0 adds commodityIds and applicabilityScope to evidence source records and a read-only runtime query API. Research metadata is not price or executable recipe data.",
     "Social-media records SOCIAL-PINEAPPLE-001, SOCIAL-CABAI-001 and SOCIAL-SAMBAL-001 are loaded; claims remain research_only or blocked.",
     "Indonesian/international journal records and BPS 2025 livestock/fisheries producer-price source frame are indexed. Cross-species/region findings are not transferable without local validation; BPS numerical tables are not yet extracted.",
-    "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending."
+    "2026-12-25 multi-source intake added BPS 2025 livestock population/production/trade, livestock establishment cost/revenue and crop producer-price source frames, plus two 2026 Indonesian BSF/maggot feed studies. All claims remain research_only; no numeric parameter or recipe promoted. BPS table-level extraction and full cost-boundary review remain pending.",
+    "Added SIJAGUNG 2.0 official source lead for local corn procurement by feedmills. The landing page exposes metric definitions (KA 14% purchase volume, stock, average purchase price Rp/kg, production-coverage days, projection) and links a November 2026 absorption report; underlying report values have not yet been extracted. Keep research-only and do not infer missing numeric values."
   ],
   "sourceRecords": [
     {
@@ -1647,6 +1648,58 @@
         "ayam_petelur"
       ],
       "applicabilityScope": "related_input"
+    },
+    {
+      "sourceRecordId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026",
+      "sourceType": "official_statistics",
+      "title": "Sistem Informasi Pelaporan Serapan Jagung Lokal Secara Online (SIJAGUNG) 2.0 — feedmill local corn absorption",
+      "creatorPublisher": "Direktorat Pakan, Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
+      "sourceLocator": "https://simpakan.ditjenpkh.pertanian.go.id/sijagung/backend/web/site/landing",
+      "libraryFileId": null,
+      "publishedAt": "2026-12-21",
+      "accessedAt": "2026-12-25",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "jagung",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C01",
+          "claimType": "price",
+          "statement": "SIJAGUNG 2.0 mendefinisikan indikator rata-rata harga pembelian jagung lokal KA 14% dalam Rp/kg, terpisah dari harga produsen umum, harga konsumen, dan harga pakan jadi.",
+          "locator": "Landing page, metric label 'Rata-rata Harga Pembelian KA 14% (Rp/Kg)'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C02",
+          "claimType": "quantity",
+          "statement": "Sistem menyediakan indikator realisasi volume pembelian KA 14% tahun 2026 dan volume pembelian dalam ton; nilai seri belum diekstrak.",
+          "locator": "Landing page, headings 'Realisasi Volume Pembelian KA 14% Tahun 2026' and 'Volume Pembelian KA 14% (Ton)'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C03",
+          "claimType": "capacity",
+          "statement": "Sistem menyediakan indikator jumlah stok jagung dalam ton, kecukupan produksi dalam hari, dan proyeksi KA 14%; nilai numerik dan metodologi belum diverifikasi.",
+          "locator": "Landing page, headings 'Jumlah Stok (Ton)', 'Rata-Rata Kecukupan Produksi (Hari)' and 'Proyeksi KA 14% (Ton)'.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "SIJAGUNG-LOCAL-CORN-ABSORPTION-2026-C04",
+          "claimType": "disclaimer",
+          "statement": "Berita resmi bertanggal 21 Desember 2026 menautkan laporan serapan jagung lokal oleh pabrik pakan untuk November 2026 dan KSA BPS Oktober 2026. File laporan tertaut belum diekstrak; tidak ada angka volume/harga yang dimasukkan dari judul saja.",
+          "locator": "Landing page news item, timestamp 2026-12-21 14:53:05 and linked PDF 'Data Serapan Jagung Lokal Oleh Pabrik Pakan Bulan November 2026 dan KSA BPS Oktober 2026'.",
+          "status": "corroborated",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }

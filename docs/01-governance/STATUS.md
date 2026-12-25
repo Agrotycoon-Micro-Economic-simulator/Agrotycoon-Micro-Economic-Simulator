@@ -621,3 +621,11 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - Study reports 68 monthly observations (Jan 2020–Aug 2025), GPMT/BPS series and five interviews. Cost model adjusted R² is only 0.200/0.197; underlying data are not downloadable. The study's own omissions (fuel, FX, global corn) and Table 7/Table 8 interpretation mismatch prevent universal coefficient use.
 - Historical values transcribed from the paper are secondary evidence; original BPS table reconciliation remains required. No runtime parameter, feed price, HPP, elasticity default or policy multiplier activated. Registry remains 35 sources / 0 recipes.
 - CI status for prior source/test commit `ee59f5c9...`: run `51732680242` completed success. This documentation/registry update has not yet been CI-tested.
+
+
+## 2026-12-25 — SIJAGUNG feedmill procurement evidence intake
+
+- Added `SIJAGUNG-LOCAL-CORN-ABSORPTION-2026` to the existing production evidence registry. Official Ditjen PKH page defines KA 14% local-corn purchase volume (tonnes), stock (tonnes), average purchase price (Rp/kg), production-coverage days and projections; it links a November 2026 feedmill absorption report and October 2026 BPS KSA report dated 21 December 2026.
+- The linked PDF has not yet been extracted. No numeric series has been inferred from metric labels or the news headline. All claims remain research-only/blocked; registry remains staging-blocked with 0 recipes and no runtime promotion.
+- Added a registry regression protecting the source classification, unit semantics and blocked unextracted report. Existing TODO IDs and percentages are unchanged.
+- Branch HEAD before this batch: `b4db3a2732173f94072ccf42d8e0ffeb4fd47915`; exact-SHA CI on that parent passed run `51737036885`. This new source/test commit requires its own CI result.

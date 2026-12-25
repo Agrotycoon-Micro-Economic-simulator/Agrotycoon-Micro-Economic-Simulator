@@ -587,3 +587,12 @@ AT-039 is now 10% (narrow sourcing calculation/planning slice only); AT-006 rema
 - CI runs `51732531036` (SHA `9765d850...`) and `51732614948` (SHA `da84c692...`) had Node regression step success, browser/E2E still running at last check. Run `51732680242` (SHA `ee59f5c...`) queued/in progress. Verify final conclusions before claiming pass.
 - No price, HPP, feed cost, elasticity, recipe, physical conversion or policy parameter promoted. No TODO percentage changed.
 - Next: inspect full PDF model and BPS/SPORA metadata; then audit/extend runtime integration and government/fiscal tests. Preserve D-001.
+
+
+## Continuation checkpoint — SIJAGUNG feedmill procurement source
+
+- Current parent HEAD before this batch: `b4db3a2732173f94072ccf42d8e0ffeb4fd47915`; exact run `51737036885` passed on that SHA.
+- Added `SIJAGUNG-LOCAL-CORN-ABSORPTION-2026` as an official source record. The official Ditjen PKH SIJAGUNG page defines KA 14% purchase volume, stock, average purchase price in Rp/kg, coverage days and projection. It links a report on November 2026 feedmill absorption and October 2026 BPS KSA, dated 21 December 2026.
+- Important boundary: linked report PDF has not been extracted. The metric labels establish definitions/units, not numeric values. All claims remain research-only or blocked; 0 recipes, no price/HPP/stock or runtime parameter promoted.
+- Added a registry test for source identity, scope, Rp/kg metric label and blocked report extraction. Task IDs and percentages unchanged.
+- Next: retrieve and extract the linked SIJAGUNG report; reconcile KA 14% procurement series against BPS/KSA and the corn-policy study; then continue existing engine call-path audit and government/fiscal integration. Do not infer price causality from co-movement.

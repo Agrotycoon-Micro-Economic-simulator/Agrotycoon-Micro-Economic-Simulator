@@ -90,3 +90,10 @@ The official journal PDF (12 pages) has now been reviewed beyond the abstract. T
 - **Interpretation gate:** the paper itself notes omitted factors such as fuel, exchange rates and global corn prices. Table 7's pass-through labels do not align cleanly with surrounding text, while Table 8 reports separate lag coefficients. These are not collapsed into a universal absorption or inflation coefficient. No raw dataset is available for independent re-estimation. Claims remain research-only; one interpretation issue remains blocked.
 
 Source: Melviana et al., *Animal Production* 28(2) (2026), pp.96–107, [official article page](https://jap.fapet.unsoed.ac.id/index.php/JAP/article/view/453) and [full PDF](https://jap.fapet.unsoed.ac.id/index.php/JAP/article/download/453/176/3360).
+
+
+## Additional official feed-market source lead — 25 December 2026
+
+| Record | Source and fields | Scope / limitation |
+|---|---|---|
+| `SIJAGUNG-LOCAL-CORN-ABSORPTION-2026` | Ditjen PKH SIJAGUNG 2.0 monitors local corn purchases by feedmills and exposes explicit metric labels: KA 14% purchase volume (tonnes), stock (tonnes), average purchase price (Rp/kg), production-coverage days and projection. Its news section links a report on November 2026 feedmill absorption and October 2026 BPS crop-area statistics, dated 21 December 2026. | The linked PDF has not yet been extracted. No numeric volume, stock, price or coverage value is inferred from metric labels or headline. Use as a feedmill procurement/stock evidence source, not as finished-feed price or farmgate quote. All claims research-only or blocked. |

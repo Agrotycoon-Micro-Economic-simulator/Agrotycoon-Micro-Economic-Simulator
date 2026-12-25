@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 35);
+  assert.equal(registry.sourceRecords.length, 36);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
@@ -22,6 +22,12 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-BSF-FEED-FEASIBILITY-2026'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'SPORA-FEED-DASHBOARD-2026'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'));
+  const sijagung=registry.sourceRecords.find(source=>source.sourceRecordId==='SIJAGUNG-LOCAL-CORN-ABSORPTION-2026');
+  assert.ok(sijagung);
+  assert.equal(sijagung.applicabilityScope,'related_input');
+  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C01')&&claim.statement.includes('Rp/kg')&&claim.operationalEligibility==='research_only'));
+  assert.ok(sijagung.claims.some(claim=>claim.claimId.endsWith('C04')&&claim.operationalEligibility==='blocked'));
+  assert.ok(sijagung.claims.every(claim=>claim.operationalEligibility==='research_only'||claim.operationalEligibility==='blocked'));
   const spora=registry.sourceRecords.find(source=>source.sourceRecordId==='SPORA-FEED-DASHBOARD-2026');
   assert.ok(spora.claims.some(claim=>claim.claimId.endsWith('C03')&&claim.operationalEligibility==='research_only'&&claim.statement.includes('tidak menyebut satuan')));
   assert.ok(spora.claims.some(claim=>claim.operationalEligibility==='blocked'));
