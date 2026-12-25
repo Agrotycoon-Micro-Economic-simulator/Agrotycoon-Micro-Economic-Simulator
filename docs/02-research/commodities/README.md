@@ -9,6 +9,7 @@ Canonical documents:
 - LIBRARY_DOCX_SOURCE_AUDIT.md: audit of harga komoditi.docx and data game.docx, evidence classification and arithmetic exceptions.
 - LIBRARY_DATA_PETERNAKAN_PERTANIAN_PAGE_AUDIT.md: full 17-page audit of data peternakan dan pertanian.docx, with page-level claims, unit/actor/stage mismatches, arithmetic checks and runtime promotion gates.
 - REAL_COMMODITY_RESEARCH_PROGRAM.md: coordinated research program.
+- ACADEMIC_RESEARCH_REGISTER.md: claim-level intake of Indonesian/international agriculture and livestock journals plus BPS price-source frames; methods, geography, applicability and runtime gates are recorded.
 - REAL_COMMODITY_TIER1_RESEARCH.md: Tier 1 evidence ledger.
 - social-media-evidence/: structured, claim-level intake for YouTube/vidIQ and other social-media leads. Each record separates observed statements from corroborated findings, records primary-source locators and conflicts, and keeps unverified costs/yields/prices blocked. Current pilots: `SOCIAL-PINEAPPLE-001` (external Tier 1 reference case, outside the 60-item catalogue), `SOCIAL-CABAI-001` (owner commodity `cabai_rawit`, Tier 1 producer interview; financial/yield claims remain unaudited), and `SOCIAL-SAMBAL-001` (cabai merah + cabai rawit → sambal kecombrang 135 g; real business/process and listed retail prices corroborated, recipe/HPP incomplete, commercial tier assignment blocked by Tier 4 taxonomy conflict).
 
