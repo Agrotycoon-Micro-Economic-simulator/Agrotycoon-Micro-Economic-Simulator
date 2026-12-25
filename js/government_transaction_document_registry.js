@@ -62,6 +62,8 @@
     lines.forEach((line,j)=>{
       const q=p+".lineItems["+j+"]";
       if(!line||typeof line!=="object"||Array.isArray(line)){errors.push(q+"_must_be_object");return;}
+      const allowedLine=new Set(["commodityId","productForm","quantity","quantityUnit","unitPrice","lineAmount"]);
+      Object.keys(line).forEach(key=>{if(!allowedLine.has(key))errors.push(q+"_unknown_property:"+key);});
       if(!nonBlank(line.commodityId))errors.push(q+"_commodity_id_required");
       if(!Number.isFinite(line.quantity)||line.quantity<=0)errors.push(q+"_invalid_quantity");
       if(!nonBlank(line.quantityUnit))errors.push(q+"_quantity_unit_required");
