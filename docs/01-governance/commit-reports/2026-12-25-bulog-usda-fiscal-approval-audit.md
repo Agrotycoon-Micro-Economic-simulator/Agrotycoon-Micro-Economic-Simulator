@@ -33,7 +33,7 @@ Source: https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName
 - Added BULOG primary source as corroborated and USDA FAS as reviewed_unverified.
 - Updated schema/runtime regression expectations and assertions; no schema enums changed.
 - Research register, STATUS, TODO evidence delta, AGENT_HANDOFF, monthly handoff and government fiscal contract updated.
-- All new claims research-only; conflicting USDA claims retain conflict status. No game prices, recipes, cost ratios, formula parameters, physical conversions or fiscal journals activated.
+- All non-conflicting claims research-only; USDA conflict claims C01/C03 are blocked under the existing conflict rule. No game prices, recipes, cost ratios, formula parameters, physical conversions or fiscal journals activated.
 - TODO task IDs and percentages unchanged.
 
 ## Fiscal engine audit

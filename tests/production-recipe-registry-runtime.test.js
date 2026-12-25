@@ -36,7 +36,7 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(usda);
  assert.ok(usda.claims.some(x=>x.claimId.endsWith('C02')&&x.statement.includes('35–40%')));
  assert.ok(usda.claims.some(x=>x.claimId.endsWith('C03')&&x.status==='conflict'));
- assert.ok(usda.claims.every(x=>x.operationalEligibility==='research_only'));
+ assert.ok(usda.claims.every(x=>x.status==='conflict'?x.operationalEligibility==='blocked':x.operationalEligibility==='research_only'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026'));
  const bpsCorn=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-KSA-CORN-OCT-2026');
  assert.ok(bpsCorn.claims.some(c=>c.claimId.endsWith('C03')&&c.statement.includes('proyeksi')));

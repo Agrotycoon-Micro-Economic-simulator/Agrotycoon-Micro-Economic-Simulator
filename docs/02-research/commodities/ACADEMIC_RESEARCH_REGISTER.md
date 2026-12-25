@@ -165,7 +165,7 @@ Sumber: [Siaran pers Perum BULOG, 30 November 2026](https://www.bulog.co.id/2026
 
 ## USDA FAS — Grain and Feed Update Indonesia, 11 Desember 2026
 
-Record `USDA-GRAIN-FEED-UPDATE-ID2026-0049` menambah konteks industri dan pasar. Semua klaim tetap research-only; record berstatus `reviewed_unverified` karena ada konflik angka internal laporan yang perlu rekonsiliasi ke seri primer.
+Record `USDA-GRAIN-FEED-UPDATE-ID2026-0049` menambah konteks industri dan pasar. Klaim tanpa konflik tetap research-only; klaim C01 dan C03 yang berstatus conflict wajib blocked. Record berstatus `reviewed_unverified` karena ada konflik angka internal laporan yang perlu rekonsiliasi ke seri primer.
 
 | Klaim | Nilai laporan | Basis / batas |
 |---|---:|---|

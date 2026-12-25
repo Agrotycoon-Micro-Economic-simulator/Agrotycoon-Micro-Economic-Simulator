@@ -667,3 +667,10 @@ Research ≠ game parameters ≠ runtime. Preserve raw evidence. NULL ≠ zero. 
 - USDA report memiliki konflik internal: pembanding serapan 2025 6,6 vs 6,58 juta ton; harga jagung farmgate Oktober disebut Rp7.799/kg pada satu bagian namun Rp7.680/kg pada bagian lain dengan Rp7.799/kg untuk feedmill. Harga tersebut ditandai conflict dan tidak digunakan sebagai benchmark. Semua klaim USDA research-only.
 - BULOG allocation 391.680 ton is the exact sum of two phase allocations; Ditjen PKH's earlier 391.9k figure is rounded. SPHP distribution price is distinct from upstream HPP and from feedmill purchase prices.
 - No runtime/game price, feed formula, FCR, cost ratio, fiscal payment, stock quantity, or demand forecast is activated. TODO percentages unchanged.
+
+
+## CI correction — conflict claims must remain blocked
+
+- Run `51743013003` on `1e4b1e70ee97edf10a4a7861627e174818c58860` failed in standalone registry validation because USDA FAS claims C01 and C03 have `status: conflict` but were tagged `research_only`. The existing registry contract requires every conflict claim to remain `blocked`.
+- Corrected only those two claim eligibility tags to `blocked`; all other USDA claims remain `research_only`. Tests now assert the exact status-to-eligibility rule. No schema, validator, approval gate, or engine code was weakened.
+- Corrected exact-SHA CI is pending.
