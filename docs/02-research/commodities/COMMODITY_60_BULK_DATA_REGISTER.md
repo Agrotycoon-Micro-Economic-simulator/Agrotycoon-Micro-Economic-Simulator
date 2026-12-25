@@ -1505,3 +1505,26 @@ Registry: 47 source records / 0 recipes. TODO percentages unchanged.
 - Files: `js/real_economic_data.js`, `js/commodity_evidence_crosswalk.js`, `data/production/recipe-registry.json`, crosswalk and registry tests.
 - Candidate code/test SHA: `a7f3cf478d059a56684fe766ae4526a06e8af73a`; Actions run `51800747111` queued at report creation.
 - Previous exact-SHA run `51800579092` on `5527ec0dc4ac0b3f608b35139f713dd6d2bbc4df` passed after correcting the KKP record to schema-supported `applicabilityScope=subsector_macro` and `claimType=other`.
+
+
+## 2026-12-25 — Batch 3: biofarmaka, kapas/tembakau, and vannamei
+
+### Data added
+- BPS biofarmaka 2025: jahe 168.967.637 kg; kunyit 147.505.182 kg; lengkuas 70.885.940 kg; serai 49.205.197 kg. Source unit is already kg/year; no scaling.
+- Ditjenbun LAKIN 2025, Tables 83–84: kapas 73 ton (273 ha; 267 kg/ha) and tembakau 331.951 ton (247.023 ha; 1.344 kg/ha), both explicitly provisional.
+- KKP draft Renstra 2025–2029 Table 1.2: udang vaname 831.000 ton in 2024. This is a draft planning series, not validated actual output; it remains separately tagged from KKP validated aggregate shrimp 958.463 ton.
+
+### Crosswalk and remaining gap
+- Added `biofarmakaProduction2025`, `plantationSeasonalCropProduction2025Provisional`, and `vannameiAquacultureProductionDraft2024`.
+- Crosswalk coverage target now 59/60 catalogue IDs with 61 evidence records.
+- `madu` remains the sole catalogue row without an exact annual production record. Forestry honey volume is reported in litres and appears to cover forest-harvest honey, not necessarily managed apiary output; no litre→kg or forest→apiary substitution is allowed without primary comparable evidence.
+
+### Registry and tests
+- Added source records `BPS-BIOFARMAKA-PRODUCTION-2025`, `DITJENBUN-SEASONAL-CROP-OUTPUT-2025-PROVISIONAL`, `KKP-VANNAMEI-DRAFT-RENSTRA-OUTPUT-2024`.
+- Registry 52 sources / 0 recipes.
+- Exact coverage assertions updated to 59 commodities / 61 annual output records.
+- Candidate code/test SHA: `3eaf581b11b4f670c8dc1a6e622a8ba51fb67249`; Actions run `51800952803` queued at report creation.
+- Batch 2 exact-SHA CI passed: run `51800747111`, SHA `a7f3cf478d059a56684fe766ae4526a06e8af73a`, including browser smoke and E2E.
+
+### Safety gates
+No nominal HPP, game price, daily supply, farm-level yield, recipe, FCR, NPC stock, or runtime parameter is derived from annual national output. TODO percentages remain unchanged.
