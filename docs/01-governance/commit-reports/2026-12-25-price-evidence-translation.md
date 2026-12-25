@@ -1,0 +1,38 @@
+# 2026-12-25 — Commodity price evidence expansion and market-reference translation
+
+## Coverage
+- Annual production evidence: 60/60 catalogue IDs, 63 records.
+- Comparable price evidence: 57/60 catalogue IDs. The three remaining IDs are `serai`, `kapas`, and `madu`; each still requires a comparable product-form/market-stage price source.
+- Registry: 64 source records / 0 recipes.
+
+## New source-backed price translations
+- BPS 2024 aquaculture producer prices: lele Rp29,309/kg, nila Rp35,576/kg, gurami Rp50,700/kg, patin Rp27,227/kg; monthly national series transcribed for lele, nila and gurami, annual average only for patin.
+- BPS 2024 horticulture producer prices: sawi Rp857,528/100 kg; alpukat Rp1,548,425/100 kg; durian Rp333,870/10 buah; melon Rp936,665/100 kg; nanas Rp118,907/10 buah. Original units preserved.
+- Kementan Kramat Jati wholesale market: monthly 2024–Jan 2025 prices for jahe, kunyit and vanili; Rp/kg and market geography retained.
+- Ponorogo 2024 local producer prices: jahe, lengkuas, kunyit, tebu, tembakau Virginia/Jawa and additional local crop price observations. These remain local, not national.
+- Ditjen PKH 2025 cooperative milk purchase prices: 16 cooperative observations plus reported annual average Rp7,783/litre and volume 4,761,912 litres. Raw milk purchase price, not retail milk.
+- Ditjenbun tea domestic market price 2020–2025; dried green tea, wholesale/domestic market stage, 2022 spike preserved.
+- SIMPOni sheep liveweight producer price: Rp50,000/kgBH on 19–23 Dec 2026; no data for 24–25 Dec.
+- Oyster mushroom local farm price cases from BRMP/Trubus, 2023–2025; strawberry supported-farmer case from BAZNAS 2025 at Rp60,000/kg.
+
+## Translation rules
+- All new observations enter the existing `AgroMarketReferences` bridge as historical observations. They are excluded from default current `getStageQuote` unless the caller explicitly opts into historical observations.
+- Producer, wholesale and local-farm stages remain separate. Geography and product forms are preserved.
+- No conversion of Rp/10 buah to Rp/kg; no conversion of Rp/100 kg unless explicit. No liveweight-to-carcass conversion. Raw milk remains Rp/litre. Kramat Jati prices remain wholesale, not farmgate.
+- Local observations are not generalized into national averages. Tea is dried green tea, not green-leaf farmgate. Sheep is liveweight kgBH, not meat/carcass.
+- No endogenous game price, floor/ceiling, HPP, recipe, yield, FCR, inventory or runtime value is overwritten.
+
+## Files
+- `js/real_economic_data.js`
+- `js/market_reference.js`
+- `js/commodity_evidence_crosswalk.js`
+- `data/production/recipe-registry.json`
+- `tests/market_reference.test.js`
+- `tests/commodity-evidence-crosswalk.test.js`
+- Registry tests updated to 64 sources.
+
+## Verification
+- Code/test SHA: `e1f5fc34ba8ec97ae46c1e46df3de4aed2f72bba`.
+- Exact-SHA GitHub Actions run: `51803376908`.
+- Node test-runner, Library staging, government/fiscal regressions, livestock cost structure, all standalone Node suites, Playwright/Chromium installation passed. Browser smoke/E2E still in progress at report creation.
+- TODO percentages unchanged.
