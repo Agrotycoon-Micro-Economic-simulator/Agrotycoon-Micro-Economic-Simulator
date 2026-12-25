@@ -36,7 +36,7 @@
     const dataDocs=matched.filter(doc=>doc.transactionData);
     dataDocs.forEach(doc=>{if(doc.transactionData.reversalOfDocumentId)errors.push("reversal_document_requires_separate_reversal_reconciliation:"+doc.documentId);});
     const documentById=new Map(matched.map(doc=>[doc.documentId,doc]));
-    const requireLink=(doc,targetIds,code)=>{const refs=doc.transactionData&&doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>targetIds.has(id)))errors.push(code+":"+doc.documentId);else if(refs.some(id=>!documentById.has(id)))errors.push("related_document_reference_not_in_event_set:"+doc.documentId);};
+    const requireLink=(doc,targetIds,code)=>{const refs=doc.transactionData&&doc.transactionData.relatedDocumentIds||[];if(!refs.some(id=>targetIds.has(id)))errors.push(code+":"+doc.documentId);if(refs.some(id=>!documentById.has(id)))errors.push("related_document_reference_not_in_event_set:"+doc.documentId);};
     const byType=type=>dataDocs.filter(doc=>doc.documentType===type);
     const lineTotals=(type)=>{
       const map=new Map();
@@ -99,6 +99,7 @@
     invoicesMoney.forEach(invoice=>{
       const linkedOrderIds=(invoice.transactionData.relatedDocumentIds||[]).filter(id=>purchaseOrderIds.has(id));
       const linkedOrders=linkedOrderIds.map(id=>documentById.get(id)).filter(Boolean);
+      if(linkedOrders.length>1){errors.push("invoice_multiple_purchase_orders_require_explicit_line_allocation:"+invoice.documentId);return;}
       if(!linkedOrders.length)return;
       linkedOrders.forEach(order=>{
         const orderParty=order.transactionData.counterpartyId;
