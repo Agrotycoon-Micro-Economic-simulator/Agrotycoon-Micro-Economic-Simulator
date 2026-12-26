@@ -851,6 +851,17 @@
           "growth2023to2024Percent": 9.28
         },
         {
+          "province": "Papua Barat",
+          "values": {
+            "2020": 14616,
+            "2021": 14582,
+            "2022": 14916,
+            "2023": 14869,
+            "2024": 18365
+          },
+          "growth2023to2024Percent": 23.51
+        },
+        {
           "province": "Papua Barat Daya",
           "values": {
             "2020": null,

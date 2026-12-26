@@ -490,6 +490,7 @@ test('Kementan Tables 5.33 and 5.34 preserve missing source row, sawo source-onl
  assert.equal(data.datasets.length,2);
  assert.equal(data.datasets[0].rows.length,37);
  assert.equal(data.datasets[1].rows.length,38);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Papua Barat').values[2024],18365);
  assert.deepEqual(data.datasets[0].missingSourceRowNumbers,[33]);
  assert.equal(data.datasets[0].rows.some(x=>x.province==='Papua Barat'),false);
  assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Barat Daya').sourceRowNumber,34);
