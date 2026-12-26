@@ -1032,7 +1032,7 @@ test("broiler and BSF academic evidence is translated into denominator-preservin
   assert.equal(preview.sragenPerBird.length,2);
   const sragen=preview.sragenPerBird[0].production;
   assert.equal(sragen.perDenominatorHeadRp.productionCost,35335);
-  assert.equal(sragen.perDenominatorHeadRp.feedCost,null);
+  assert.equal(sragen.perDenominatorHeadRp.feedCost,undefined);
   assert.equal(sragen.perDenominatorHeadRp.fixedCost,2073);
   assert.equal(sragen.perDenominatorHeadRp.variableCost,33262);
   assert.equal(sragen.perDenominatorHeadRp.productionValue,39107);
