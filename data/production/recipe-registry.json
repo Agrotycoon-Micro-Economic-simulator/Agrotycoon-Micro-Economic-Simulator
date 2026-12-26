@@ -4791,6 +4791,40 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-43-5-44",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.43 dan 5.44 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T543-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.43 memuat rata-rata tahunan harga konsumen telur ayam negeri/ras per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp26.626, Rp27.196, Rp29.051, Rp31.498, Rp32.927; pertumbuhan 2023–2024 4,54%.",
+          "locator": "Tabel 5.43, halaman tercetak 145; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-43-5-44.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T544-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.44 memuat rata-rata tahunan harga konsumen telur ayam buras per provinsi 2020–2024, Rp/butir, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp3.018, Rp3.090, Rp3.168, Rp3.315, Rp3.717; pertumbuhan 2023–2024 12,13%. Produk telur ayam buras tidak dialiaskan ke telur ayam negeri/ras.",
+          "locator": "Tabel 5.44, halaman tercetak 146; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-43-5-44.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

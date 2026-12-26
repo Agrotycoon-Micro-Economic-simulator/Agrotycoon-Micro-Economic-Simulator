@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,94);
+ assert.equal(result.sourceCount,95);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -564,4 +564,21 @@ test('Kementan Tables 5.41 and 5.42 keep beef and chicken prices at consumer-mea
  assert.equal(data.datasets[1].national.values[2024],42810);
  assert.equal(data.datasets[0].marketStage,'consumer_beef');
  assert.equal(data.datasets[1].marketStage,'consumer_meat');
+});
+
+
+test('Kementan Tables 5.43 and 5.44 preserve layer egg and native egg product forms and units',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-43-5-44');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['ayam_petelur']);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-43-5-44.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],32927);
+ assert.equal(data.datasets[1].national.values[2024],3717);
+ assert.equal(data.datasets[0].marketStage,'consumer_eggs');
+ assert.equal(data.datasets[0].unit,'IDR/kg');
+ assert.equal(data.datasets[1].unit,'IDR/butir');
+ assert.equal(data.datasets[1].commodityId,null);
 });
