@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,95);
+ assert.equal(result.sourceCount,96);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -581,4 +581,22 @@ test('Kementan Tables 5.43 and 5.44 preserve layer egg and native egg product fo
  assert.equal(data.datasets[0].unit,'IDR/kg');
  assert.equal(data.datasets[1].unit,'IDR/butir');
  assert.equal(data.datasets[1].commodityId,null);
+});
+
+
+test('Kementan Tables 5.45–5.47 retain duck egg, powdered milk unit conflict and packaged milk anomalies',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-45-5-47');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,[]);
+ assert.ok(source.claims.some(c=>c.status==='not_verifiable'&&c.operationalEligibility==='blocked'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-45-5-47.json'),'utf8'));
+ assert.equal(data.datasets.length,3);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],3735);
+ assert.equal(data.datasets[1].national.values[2024],8053);
+ assert.equal(data.datasets[2].national.values[2024],45616);
+ assert.equal(data.datasets[1].unit,'IDR/10 butir');
+ assert.equal(data.datasets[2].rows.find(x=>x.province==='Kalimantan Selatan').values[2024],11862);
+ assert.equal(data.datasets[2].rows.find(x=>x.province==='Maluku Utara').values[2024],5054);
+ assert.equal(data.datasets.every(x=>x.commodityId===null),true);
 });
