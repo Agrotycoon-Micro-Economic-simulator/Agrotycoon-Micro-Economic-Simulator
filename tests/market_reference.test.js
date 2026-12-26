@@ -454,3 +454,28 @@ test("Pertamina December 2026 fuel price snapshot covers 38 provinces with dated
  assert.equal(source.primarySourceUrl,"https://pertaminapatraniaga.com/page/harga-terbaru-bbm");
  assert.equal(snapshot.coverageStatus,"secondary_report_of_official_pertamina_price_list_not_live_api");
 });
+
+
+test("BPS Indikator Pertanian 2024 adds 2022–2023 fish producer-price history without changing game prices",()=>{
+ const expected={
+  lele:{2022:25470,2023:27794},
+  nila:{2022:33475,2023:33775},
+  patin:{2022:31786,2023:28635},
+  gurami:{2022:48482,2023:52032}
+ };
+ for(const [id,years] of Object.entries(expected)){
+  const before=context.MARKET_ENGINE.getPrice(id);
+  const rows=context.AgroMarketReferences.getObservations(id,"producer");
+  for(const [period,value] of Object.entries(years)){
+   const row=rows.find(x=>x.period===period&&x.sourceId==="BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES");
+   assert.ok(row,id+" "+period);
+   assert.equal(row.value,value);
+   assert.equal(row.unit,"Rp/kg");
+   assert.equal(row.evidenceStatus,"official_historical_observation");
+   assert.equal(row.geographyLevel,"national");
+  }
+  assert.equal(context.AgroMarketReferences.getStageQuote(id,"producer"),null,"historical series must not become a current quote");
+  assert.ok(context.AgroMarketReferences.getStageQuote(id,"producer",{includeHistorical:true}));
+  assert.equal(context.MARKET_ENGINE.getPrice(id),before,"historical producer prices must not overwrite game prices");
+ }
+});

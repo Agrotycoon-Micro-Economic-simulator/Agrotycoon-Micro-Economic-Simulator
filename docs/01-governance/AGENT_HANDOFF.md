@@ -850,3 +850,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - The v1.4 schema contract was corrected to match the registry: schemaVersion const 1.4.0 and the existing claim taxonomy now includes cost_structure, elasticity, inventory, labor, methodology and scope_limitation in addition to the established types.
 - Runtime and schema tests now expect 72 source records and assert that every claimType used by the registry is permitted by the schema.
 - This closes a pre-existing contract drift; it does not promote any research claim to runtime or authorize recipe execution.
+
+## BPS historical producer-price extension — 2026-12-26
+
+- Registry v1.4.0 now contains 73 source records / 0 recipes.
+- BPS Indikator Pertanian 2024 Tables 5.5.3 and 5.6.2 have been transcribed into a research source record. Four exact fish series (lele, nila, patin, gurami) have 2022–2023 national annual producer-price observations in the existing market-reference bridge; 2024 already exists and cross-matches BPS 2024.
+- These observations carry official_historical_observation status and are excluded from default current quotes. They cannot overwrite endogenous game prices.
+- Livestock table values are preserved at their published units. Sapi/Ayam Ras category mappings remain blocked; Kambing/Domba is combined and cannot be split; egg prices are product outputs, not live-layer prices.
+- Official BPS page metadata is verified; the numeric table was extracted from a Scribd-hosted copy because direct BPS PDF download was inaccessible. 2024 fish values cross-check; 2022–2023 remain research-only pending direct official-PDF verification.

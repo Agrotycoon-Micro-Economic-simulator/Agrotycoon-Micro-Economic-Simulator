@@ -3696,6 +3696,88 @@
           "locator": "Batas ruang lingkup metode dan hasil."
         }
       ]
+    },
+    {
+      "sourceRecordId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES",
+      "sourceType": "official_statistics",
+      "title": "Agricultural Indicators 2024 (Indikator Pertanian 2024)",
+      "creatorPublisher": "Badan Pusat Statistik Republik Indonesia",
+      "sourceLocator": "https://www.bps.go.id/id/publication/2025/10/17/24c441e577645ae2699d242e/indikator-pertanian-2024.html",
+      "libraryFileId": null,
+      "publishedAt": "2025-10-17",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "lele",
+        "nila",
+        "patin",
+        "gurami",
+        "sapi_potong",
+        "ayam_pedaging",
+        "bebek",
+        "kambing",
+        "domba"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C01",
+          "claimType": "price",
+          "statement": "Harga produsen nasional ikan lele: 2022 Rp25.470/kg; 2023 Rp27.794/kg; 2024 Rp29.309/kg. Nilai 2024 cocok dengan seri BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024 yang telah terintegrasi.",
+          "locator": "Tabel 5.6.2, pp. 104–105; 2024 cross-check dengan BPS 2024 producer-price publication.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C02",
+          "claimType": "price",
+          "statement": "Harga produsen nasional ikan nila: 2022 Rp33.475/kg; 2023 Rp33.775/kg; 2024 Rp35.576/kg. Nilai 2024 cocok dengan seri BPS 2024 yang telah terintegrasi.",
+          "locator": "Tabel 5.6.2, p. 105; 2024 cross-check dengan BPS 2024 producer-price publication.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C03",
+          "claimType": "price",
+          "statement": "Harga produsen nasional ikan patin: 2022 Rp31.786/kg; 2023 Rp28.635/kg; 2024 Rp27.227/kg. Nilai 2024 cocok dengan seri BPS 2024 yang telah terintegrasi.",
+          "locator": "Tabel 5.6.2, p. 105; 2024 cross-check dengan BPS 2024 producer-price publication.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C04",
+          "claimType": "price",
+          "statement": "Harga produsen nasional ikan gurami: 2022 Rp48.482/kg; 2023 Rp52.032/kg; 2024 Rp50.700/kg. Nilai 2024 cocok dengan seri BPS 2024 yang telah terintegrasi.",
+          "locator": "Tabel 5.6.2, pp. 104–105; 2024 cross-check dengan BPS 2024 producer-price publication.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C05",
+          "claimType": "price",
+          "statement": "Tabel harga produsen peternakan 2022–2024 juga melaporkan: sapi (250 kg) Rp16.935.428/Rp17.402.663/Rp19.009.894 per ekor; ayam ras (1,5 kg) Rp49.099/Rp50.061/Rp52.111 per ekor; itik (1,5 kg) Rp73.516/Rp78.392/Rp81.346 per ekor; kambing/domba gabungan (20 kg) Rp2.477.297/Rp2.720.802/Rp2.745.164 per ekor; telur ayam buras Rp27.937/Rp29.549/Rp31.522 per 10 butir; telur ayam ras Rp26.920/Rp30.408/Rp34.045 per kg. Semua nilai tetap pada unit asli.",
+          "locator": "Tabel 5.5.3, p. 94; satuan asli per ekor, per 10 butir dan per kg.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C06",
+          "claimType": "disclaimer",
+          "statement": "Pemetaan livestock tidak seluruhnya pasti: label Sapi (250 kg) belum secara eksplisit membedakan sapi potong/perah; Ayam Ras (1,5 kg) belum secara eksplisit menyatakan pedaging; Kambing/Domba adalah satu seri gabungan sehingga tidak boleh dipecah; telur adalah produk output dan tidak boleh dipetakan ke ayam petelur hidup. Klaim-klaim mapping ini blocked sampai definisi produk dikonfirmasi.",
+          "locator": "Tabel 5.5.3 dibandingkan dengan definisi komoditas dan unit pada katalog game.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BPS-INDIKATOR-PERTANIAN-2024-PRODUCER-PRICE-SERIES-C07",
+          "claimType": "disclaimer",
+          "statement": "Halaman metadata resmi BPS mengonfirmasi publikasi, tetapi angka numerik pada tabel saat audit ditranskripsi dari salinan PDF di Scribd karena unduhan PDF resmi belum dapat diakses. Empat nilai ikan tahun 2024 cocok dengan publikasi harga produsen BPS 2024; nilai 2022–2023 tetap research-only sampai PDF resmi diverifikasi langsung.",
+          "locator": "Halaman resmi BPS: https://www.bps.go.id/id/publication/2025/10/17/24c441e577645ae2699d242e/indikator-pertanian-2024.html; salinan tabel: https://id.scribd.com/document/960510098/indikator-pertanian-2024.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
