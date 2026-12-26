@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,104);
+ assert.equal(result.sourceCount,105);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -670,4 +670,14 @@ test('peer-reviewed broiler studies preserve farm economics, statistical signifi
  const malang=data.studies.find(x=>x.studyId==='MALANG-BIOWEBCONF-2026');
  assert.equal(malang.systems[0].fcr,1.51);assert.equal(malang.costStructure.feedShareOfTotalCostPercent,'73.5–74.3');
  assert.equal(data.runtimeParametersPromoted,false);
+});
+
+
+test('West Sumatra broiler financial study preserves CAPEX, per-cycle costs and table anomalies',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1');assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.ok(source.claims.some(c=>c.status==='conflict'&&c.operationalEligibility==='blocked'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/academic-broiler-production-economics-indonesia-2025-2026.json'),'utf8'));
+ const west=data.studies.find(x=>x.studyId==='WESTSUMATRA-JUPET-2026');assert.ok(west);assert.equal(west.cases[1].totalCapitalPerBirdIDR,324807);assert.equal(west.cases[1].incomeStatement.totalCostIDRPerCycle,655678578);assert.equal(west.cases[1].feasibility.bepPriceIDRPerKg,17985);assert.equal(west.cases[1].capexIDR.total,5247000000);
+ assert.equal(west.cases[0].incomeStatement.grossProfitArithmeticDifferenceIDR,-10250);assert.equal(west.cases[1].incomeStatement.grossProfitArithmeticDifferenceIDR,3960);
+ assert.equal(west.cases[2].incomeStatement.annualLiveweightExpectedFrom5Cycles,22540);assert.equal(west.annualization.cyclesPerYear,5);assert.equal(west.cases[0].financingScenario.status,'scenario_assumption_not_verified_actual_farm_debt');
+ assert.equal(data.crossStudySynthesis.westSumatraBepPriceRangeIDRPerKg[0],17985);assert.equal(data.runtimeParametersPromoted,false);
 });

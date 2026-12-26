@@ -5261,6 +5261,71 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1",
+      "sourceType": "academic_publication",
+      "title": "Financial Efficiency of Closed House and Open House Systems in Small- and Medium-Scale Broiler Production in West Sumatra",
+      "creatorPublisher": "Apedro & Wulandari; Jurnal Peternakan, UIN Sultan Syarif Kasim Riau",
+      "sourceLocator": "https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720",
+      "libraryFileId": null,
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-CAPITAL-C01",
+          "claimType": "cost_structure",
+          "statement": "Four-farm 2×2 case study reports total capital per bird of Rp88,230 (closed-small), Rp324,807 (closed-medium), Rp65,414 (open-small) and Rp150,575 (open-medium); fixed-capital shares 64.99%, 89.75%, 57.16% and 83.51%.",
+          "locator": "Jurnal Peternakan 23(1), Table 1, pp. 29–30; DOI 10.24014/jupet.v23i1.38871.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-COST-C01",
+          "claimType": "cost_structure",
+          "statement": "Per-cycle income statement reports variable cost, depreciation, total cost and cost composition for four housing/scale cases; feed share ranges 65.69–71.67% and DOC share 16.47–24.19%.",
+          "locator": "Jurnal Peternakan 23(1), Table 2, p. 30; DOI 10.24014/jupet.v23i1.38871.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-BEP-C01",
+          "claimType": "cost",
+          "statement": "Reported R/C ratios are 1.04–1.10 and BEP price ranges Rp17,985–Rp19,553/kg across four cases.",
+          "locator": "Jurnal Peternakan 23(1), Table 3, p. 31; DOI 10.24014/jupet.v23i1.38871.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-CAPEX-C01",
+          "claimType": "cost_structure",
+          "statement": "CAPEX is itemized into building, equipment, generator and licensing; totals range Rp130.8 million to Rp5.247 billion across four cases.",
+          "locator": "Jurnal Peternakan 23(1), Table 5, p. 32; DOI 10.24014/jupet.v23i1.38871.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-FINANCE-SCENARIO-C01",
+          "claimType": "business_model",
+          "statement": "The paper displays a 60% equity/40% debt capital structure, but this is a scenario and not verified evidence of actual farm borrowing.",
+          "locator": "Jurnal Peternakan 23(1), Table 1, p. 29.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "ACADEMIC-WESTSUMATRA-TABLE-CONFLICTS-C01",
+          "claimType": "disclaimer",
+          "statement": "Gross-profit arithmetic, annual liveweight formatting, BEP volume formatting and one sensitivity R/C cell contain apparent internal inconsistencies; preserve raw values and block normalization.",
+          "locator": "Jurnal Peternakan 23(1), Tables 2–4, pp. 30–31.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }

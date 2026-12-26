@@ -69,3 +69,32 @@ The study used farm records, financial reports, interviews and field observation
 These peer-reviewed studies are stored as `academic_publication` evidence for `ayam_pedaging`. All claims remain `research_only`; arithmetic/source conflicts are `blocked`. The observed ranges are validation envelopes, not runtime constants. Do not promote FCR, mortality, harvest age, feed cost share, DOC share, profit or housing multipliers until broader multi-region/multi-cycle evidence and owner approval are available.
 
 Machine-readable dataset: `data/research/academic-broiler-production-economics-indonesia-2025-2026.json`.
+
+
+### 4. West Sumatra — financial efficiency, CAPEX and sensitivity (February 2026)
+
+**Apedro & Wulandari**, *Jurnal Peternakan* 23(1), 26–35, DOI [10.24014/jupet.v23i1.38871](https://doi.org/10.24014/jupet.v23i1.38871). [Official journal PDF](https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720).
+
+The study is a four-farm comparative case study using a 2×2 matrix: closed/open house × small/medium scale. The abstract describes approximate scales of 5,000 and 15,000 birds. Farm-cycle production and financial records were checked through interviews and supporting records where available. Five cycles/year is the paper's annualization assumption, not an observed universal cycle frequency.
+
+| Case | Total capital/farm | Capital/bird (published) | Fixed capital share | R/C | BEP price |
+|---|---:|---:|---:|---:|---:|
+| Closed-small | Rp308,804,135 | Rp88,230 | 64.99% | 1.05 | Rp19,553/kg |
+| Closed-medium | Rp5,846,520,245 | Rp324,807 | 89.75% | 1.10 | Rp17,985/kg |
+| Open-small | Rp228,950,018 | Rp65,414 | 57.16% | 1.04 | Rp19,261/kg |
+| Open-medium | Rp2,620,042,073 | Rp150,575 | 83.51% | 1.07 | Rp19,237/kg |
+
+**Per-cycle income statement (Rp):** closed-small revenue 115,886,500; variable cost 108,104,135; depreciation 2,417,778; total cost 110,521,913. Closed-medium revenue 721,848,600; variable cost 599,520,245; depreciation 56,158,333; total cost 655,678,578. Open-small revenue 90,160,000; variable cost 85,709,420; depreciation 1,120,000; total cost 86,829,420. Open-medium revenue 502,947,000; variable cost 433,047,624; depreciation 38,911,111; total cost 471,958,735.
+
+**Cost shares:** feed 65.69–71.67%; DOC 16.47–24.19%; electricity 2.26–4.88%; labor 1.59–2.88%; depreciation 1.29–8.56% across the four cases. **CAPEX:** building, equipment, generator and licensing; totals Rp130.8 million–Rp5.247 billion. The study reports 60% equity / 40% debt as a capital-structure scenario; this is not proof of actual farm borrowing.
+
+**Sensitivity:** the paper tests liveweight price −10%, feed cost +10%, and combined shocks. Small cases turn negative under the reported shocks; medium cases are more resilient, although some sensitivity cells have formatting anomalies.
+
+**Source-quality flags:** (1) closed-small published gross profit differs from revenue minus total cost by Rp10,250; (2) closed-medium differs by Rp3,960; (3) open-small and open-medium annual liveweight fields appear to omit thousands separators/zeros; (4) Table 3 BEP volume fields appear malformed; (5) one Table 4 R/C value is printed as `103,146`; (6) approximate scale denominators and the 60/40 financing split must not be treated as exact observed flock counts or actual loans. Raw values are retained; conflicting calculations are blocked.
+
+## Updated cross-study synthesis
+
+- FCR observations remain 1.51–1.63 across studies, but the Banjarmasin study found no statistically significant FCR difference between housing types.
+- Feed shares observed across the Malang and West Sumatra studies range 65.69–74.3%; DOC shares range 16.47–24.19%. These are sample-specific, not universal cost constants.
+- West Sumatra reported BEP prices Rp17,985–Rp19,553/kg and capital per bird Rp65,414–Rp324,807 across four cases. These are not portable without matching scale, output, asset scope, depreciation, price period and market contract.
+- Scale and fixed-asset dilution materially affect unit economics. Closed-house technology increases CAPEX and depreciation/electricity burden; its economic advantage depends on stable throughput and scale. Do not encode a fixed closed-house bonus.

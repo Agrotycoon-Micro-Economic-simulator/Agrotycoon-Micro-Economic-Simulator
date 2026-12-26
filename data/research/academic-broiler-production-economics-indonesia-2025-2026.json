@@ -280,6 +280,369 @@
           "handling": "research_only"
         }
       ]
+    },
+    {
+      "studyId": "WESTSUMATRA-JUPET-2026",
+      "title": "Financial Efficiency of Closed House and Open House Systems in Small- and Medium-Scale Broiler Production in West Sumatra",
+      "authors": [
+        "Henggi Apedro",
+        "Afiza Wulandari"
+      ],
+      "journal": "Jurnal Peternakan",
+      "volume": "23(1)",
+      "pages": "26–35",
+      "issueDate": "2026-02",
+      "submittedAt": "2025-12-29",
+      "revisedAt": "2026-02-13",
+      "acceptedAt": "2026-02-28",
+      "doi": "10.24014/jupet.v23i1.38871",
+      "url": "https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720",
+      "publisher": "Jurnal Peternakan, UIN Sultan Syarif Kasim Riau",
+      "peerReviewed": true,
+      "location": "West Sumatra, Indonesia",
+      "design": "Structured comparative case study of four farms in a 2×2 matrix: closed/open house × small/medium scale. Approximate scale labels in abstract are 5,000 and 15,000 birds; farm-cycle financial and production records were checked against interviews and supporting records where available.",
+      "annualization": {
+        "cyclesPerYear": 5,
+        "status": "study_assumption_for_annualized_panel_not_observed_cycle_frequency"
+      },
+      "cases": [
+        {
+          "caseId": "closed_small",
+          "housing": "closed_house",
+          "scale": "small",
+          "approxBirdsFromAbstract": 5000,
+          "totalCapitalIDR": 308804135,
+          "totalCapitalPerBirdIDR": 88230,
+          "fixedCapitalIDR": 200700000,
+          "nonFixedCapitalIDR": 108104135,
+          "fixedCapitalSharePercent": 64.99,
+          "nonFixedCapitalSharePercent": 35.01,
+          "financingScenario": {
+            "equityPercent": 60,
+            "debtPercent": 40,
+            "status": "scenario_assumption_not_verified_actual_farm_debt"
+          },
+          "incomeStatement": {
+            "liveweightKgPerCycle": 5653,
+            "priceIDRPerKg": 20500,
+            "revenueIDRPerCycle": 115886500,
+            "variableCostIDRPerCycle": 108104135,
+            "depreciationIDRPerCycle": 2417778,
+            "totalCostIDRPerCycle": 110521913,
+            "publishedGrossProfitIDRPerCycle": 5354337,
+            "calculatedRevenueMinusCostIDR": 5364587,
+            "grossProfitArithmeticDifferenceIDR": -10250,
+            "annualLiveweightPublishedRaw": "28.265",
+            "annualRevenueIDR": 579381250,
+            "annualTotalCostIDR": 552609565,
+            "annualGrossProfitIDR": 26771685
+          },
+          "costSharesPercent": {
+            "feed": 71.67,
+            "doc": 19,
+            "electricity": 4.88,
+            "labor": 2.26,
+            "depreciation": 2.19
+          },
+          "feasibility": {
+            "rcRatio": 1.05,
+            "bepPriceIDRPerKg": 19553,
+            "bepVolumeKgPerYearRaw": "8.79",
+            "bepBirdsPerYearRaw": "5.17",
+            "bepKgPerCycleRaw": "1.758",
+            "bepBirdsPerCycleRaw": "1.034"
+          },
+          "capexIDR": {
+            "building": 112000000,
+            "equipment": 70400000,
+            "generator": 13800000,
+            "licensing": 4500000,
+            "total": 200700000
+          }
+        },
+        {
+          "caseId": "closed_medium",
+          "housing": "closed_house",
+          "scale": "medium",
+          "approxBirdsFromAbstract": 15000,
+          "totalCapitalIDR": 5846520245,
+          "totalCapitalPerBirdIDR": 324807,
+          "fixedCapitalIDR": 5247000000,
+          "nonFixedCapitalIDR": 599520245,
+          "fixedCapitalSharePercent": 89.75,
+          "nonFixedCapitalSharePercent": 10.25,
+          "financingScenario": {
+            "equityPercent": 60,
+            "debtPercent": 40,
+            "status": "scenario_assumption_not_verified_actual_farm_debt"
+          },
+          "incomeStatement": {
+            "liveweightKgPerCycle": 36457,
+            "priceIDRPerKg": 19800,
+            "revenueIDRPerCycle": 721848600,
+            "variableCostIDRPerCycle": 599520245,
+            "depreciationIDRPerCycle": 56158333,
+            "totalCostIDRPerCycle": 655678578,
+            "publishedGrossProfitIDRPerCycle": 66173982,
+            "calculatedRevenueMinusCostIDR": 66170022,
+            "grossProfitArithmeticDifferenceIDR": 3960,
+            "annualLiveweightPublishedRaw": "182.285",
+            "annualRevenueIDR": 3609262800,
+            "annualTotalCostIDR": 3278392890,
+            "annualGrossProfitIDR": 330869910
+          },
+          "costSharesPercent": {
+            "feed": 68.3,
+            "doc": 16.47,
+            "electricity": 4.83,
+            "labor": 1.83,
+            "depreciation": 8.56
+          },
+          "feasibility": {
+            "rcRatio": 1.1,
+            "bepPriceIDRPerKg": 17985,
+            "bepVolumeKgPerYearRaw": "83.68",
+            "bepBirdsPerYearRaw": "40.82",
+            "bepKgPerCycleRaw": "16.736",
+            "bepBirdsPerCycleRaw": "8.164"
+          },
+          "capexIDR": {
+            "building": 3019000000,
+            "equipment": 1860000000,
+            "generator": 353000000,
+            "licensing": 15000000,
+            "total": 5247000000
+          }
+        },
+        {
+          "caseId": "open_small",
+          "housing": "open_house",
+          "scale": "small",
+          "approxBirdsFromAbstract": 5000,
+          "totalCapitalIDR": 228950018,
+          "totalCapitalPerBirdIDR": 65414,
+          "fixedCapitalIDR": 130800000,
+          "nonFixedCapitalIDR": 98150018,
+          "fixedCapitalSharePercent": 57.16,
+          "nonFixedCapitalSharePercent": 42.84,
+          "financingScenario": {
+            "equityPercent": 60,
+            "debtPercent": 40,
+            "status": "scenario_assumption_not_verified_actual_farm_debt"
+          },
+          "incomeStatement": {
+            "liveweightKgPerCycle": 4508,
+            "priceIDRPerKg": 20000,
+            "revenueIDRPerCycle": 90160000,
+            "variableCostIDRPerCycle": 85709420,
+            "depreciationIDRPerCycle": 1120000,
+            "totalCostIDRPerCycle": 86829420,
+            "publishedGrossProfitIDRPerCycle": 3330580,
+            "calculatedRevenueMinusCostIDR": 3330580,
+            "grossProfitArithmeticDifferenceIDR": 0,
+            "annualLiveweightPublishedRaw": "22.54",
+            "annualLiveweightExpectedFrom5Cycles": 22540,
+            "annualRevenueIDR": 450800000,
+            "annualTotalCostIDR": 434147100,
+            "annualGrossProfitIDR": 16652900
+          },
+          "costSharesPercent": {
+            "feed": 69.37,
+            "doc": 24.19,
+            "electricity": 2.26,
+            "labor": 2.88,
+            "depreciation": 1.29
+          },
+          "feasibility": {
+            "rcRatio": 1.04,
+            "bepPriceIDRPerKg": 19261,
+            "bepVolumeKgPerYearRaw": "5.67",
+            "bepBirdsPerYearRaw": "4.05",
+            "bepKgPerCycleRaw": "1.134",
+            "bepBirdsPerCycleRaw": "810"
+          },
+          "capexIDR": {
+            "building": 49200000,
+            "equipment": 13100000,
+            "generator": 64000000,
+            "licensing": 4500000,
+            "total": 130800000
+          }
+        },
+        {
+          "caseId": "open_medium",
+          "housing": "open_house",
+          "scale": "medium",
+          "approxBirdsFromAbstract": 15000,
+          "totalCapitalIDR": 2620042073,
+          "totalCapitalPerBirdIDR": 150575,
+          "fixedCapitalIDR": 2187500000,
+          "nonFixedCapitalIDR": 432542073,
+          "fixedCapitalSharePercent": 83.51,
+          "nonFixedCapitalSharePercent": 16.49,
+          "financingScenario": {
+            "equityPercent": 60,
+            "debtPercent": 40,
+            "status": "scenario_assumption_not_verified_actual_farm_debt"
+          },
+          "incomeStatement": {
+            "liveweightKgPerCycle": 24534,
+            "priceIDRPerKg": 20500,
+            "revenueIDRPerCycle": 502947000,
+            "variableCostIDRPerCycle": 433047624,
+            "depreciationIDRPerCycle": 38911111,
+            "totalCostIDRPerCycle": 471958735,
+            "publishedGrossProfitIDRPerCycle": 30988265,
+            "calculatedRevenueMinusCostIDR": 30988265,
+            "grossProfitArithmeticDifferenceIDR": 0,
+            "annualLiveweightPublishedRaw": "122.67",
+            "annualLiveweightExpectedFrom5Cycles": 122670,
+            "annualRevenueIDR": 2514735000,
+            "annualTotalCostIDR": 2359793675,
+            "annualGrossProfitIDR": 154941325
+          },
+          "costSharesPercent": {
+            "feed": 65.69,
+            "doc": 22.12,
+            "electricity": 2.36,
+            "labor": 1.59,
+            "depreciation": 8.25
+          },
+          "feasibility": {
+            "rcRatio": 1.07,
+            "bepPriceIDRPerKg": 19237,
+            "bepVolumeKgPerYearRaw": "68.285",
+            "bepBirdsPerYearRaw": "45.525",
+            "bepKgPerCycleRaw": "13.657",
+            "bepBirdsPerCycleRaw": "9.105"
+          },
+          "capexIDR": {
+            "building": 1112000000,
+            "equipment": 704000000,
+            "generator": 291500000,
+            "licensing": 80000000,
+            "total": 2187500000
+          }
+        }
+      ],
+      "sensitivity": [
+        {
+          "caseId": "closed_small",
+          "scenario": "price_minus_10_percent",
+          "profitIDRPerCycle": -6224063,
+          "rcRaw": "0.943",
+          "bepPriceIDRPerKg": 19551
+        },
+        {
+          "caseId": "closed_small",
+          "scenario": "feed_plus_10_percent",
+          "profitIDRPerCycle": -2556519,
+          "rcRaw": "0.978",
+          "bepPriceIDRPerKg": 20952
+        },
+        {
+          "caseId": "closed_small",
+          "scenario": "price_minus_10_and_feed_plus_10_percent",
+          "profitIDRPerCycle": -14145169,
+          "rcRaw": "0.880",
+          "bepPriceIDRPerKg": 20952
+        },
+        {
+          "caseId": "closed_medium",
+          "scenario": "price_minus_10_percent",
+          "profitIDRPerCycle": -6014838,
+          "rcRaw": "0.990",
+          "bepPriceIDRPerKg": 17985
+        },
+        {
+          "caseId": "closed_medium",
+          "scenario": "feed_plus_10_percent",
+          "profitIDRPerCycle": 21387175,
+          "rcRaw": "103,146",
+          "bepPriceIDRPerKg": 19213
+        },
+        {
+          "caseId": "closed_medium",
+          "scenario": "price_minus_10_and_feed_plus_10_percent",
+          "profitIDRPerCycle": -50797685,
+          "rcRaw": "0.927",
+          "bepPriceIDRPerKg": 19213
+        },
+        {
+          "caseId": "open_small",
+          "scenario": "price_minus_10_percent",
+          "profitIDRPerCycle": -5685420,
+          "rcRaw": "0.935",
+          "bepPriceIDRPerKg": 19261
+        },
+        {
+          "caseId": "open_small",
+          "scenario": "feed_plus_10_percent",
+          "profitIDRPerCycle": -2692777,
+          "rcRaw": "0.970",
+          "bepPriceIDRPerKg": 20597
+        },
+        {
+          "caseId": "open_small",
+          "scenario": "price_minus_10_and_feed_plus_10_percent",
+          "profitIDRPerCycle": -11708777,
+          "rcRaw": "0.873",
+          "bepPriceIDRPerKg": 20597
+        },
+        {
+          "caseId": "open_medium",
+          "scenario": "price_minus_10_percent",
+          "profitIDRPerCycle": -19306435,
+          "rcRaw": "0.959",
+          "bepPriceIDRPerKg": 19237
+        },
+        {
+          "caseId": "open_medium",
+          "scenario": "feed_plus_10_percent",
+          "profitIDRPerCycle": -14704,
+          "rcRaw": "0.999",
+          "bepPriceIDRPerKg": 20501
+        },
+        {
+          "caseId": "open_medium",
+          "scenario": "price_minus_10_and_feed_plus_10_percent",
+          "profitIDRPerCycle": -50309404,
+          "rcRaw": "0.899",
+          "bepPriceIDRPerKg": 20501
+        }
+      ],
+      "qualityFlags": [
+        {
+          "flag": "gross_profit_arithmetic_mismatch",
+          "detail": "Published gross profit for closed-small and closed-medium does not equal revenue minus total cost (differences -Rp10,250 and +Rp3,960). Annual profit values follow the published gross-profit row.",
+          "handling": "preserve_published_values_and_block_recalculated_profit_until_author_clarifies"
+        },
+        {
+          "flag": "annual_liveweight_formatting",
+          "detail": "Open-small annual liveweight is printed 22.54 and open-medium 122.67, while per-cycle output × 5 cycles yields 22,540 and 122,670; preserve raw strings and keep derived expectations separate.",
+          "handling": "do_not_overwrite_source_raw_values"
+        },
+        {
+          "flag": "bep_volume_formatting",
+          "detail": "Table 3 BEP annual/cycle kg and bird figures appear to omit thousands separators or have inconsistent scaling; retain raw strings and block normalization.",
+          "handling": "blocked"
+        },
+        {
+          "flag": "sensitivity_rc_formatting",
+          "detail": "Closed-medium feed+10% R/C ratio is printed 103,146, likely malformed; preserve raw string and block parsing.",
+          "handling": "blocked"
+        },
+        {
+          "flag": "financing_split_is_scenario",
+          "detail": "The 60% equity / 40% debt split is presented as a capital-structure scenario, not evidence of an actual farm loan contract.",
+          "handling": "do_not_treat_as_observed_loan_terms"
+        },
+        {
+          "flag": "approximate_scale_denominators",
+          "detail": "Abstract labels small/medium as about 5,000/15,000 birds; exact flock denominators are not given alongside all per-bird capital ratios.",
+          "handling": "do_not_recompute_source_per_bird_figures"
+        }
+      ]
     }
   ],
   "crossStudySynthesis": {
@@ -295,13 +658,30 @@
       2.4,
       3.95
     ],
+    "feedShareOfTotalCostRangePercent": [
+      65.69,
+      74.3
+    ],
+    "docShareOfTotalCostRangePercent": [
+      16.47,
+      24.19
+    ],
+    "westSumatraBepPriceRangeIDRPerKg": [
+      17985,
+      19553
+    ],
+    "westSumatraCapitalPerBirdRangeIDR": [
+      65414,
+      324807
+    ],
     "harvestAgeDaysObserved": [
       32
     ],
-    "feedShareOfTotalCostObservedPercent": "73.5–74.3 (Malang study only)",
-    "docShareOfTotalCostObservedPercent": "18.6–19.9 (Malang study only)",
-    "interpretation": "These ranges come from different regions, years, strains, farm sizes, housing conditions, partnership contracts and harvest weights. They are research envelopes, not interchangeable runtime constants.",
-    "closedHouseConclusion": "Closed-house averages are better in the Malang and Banjarmasin studies, but Banjarmasin reports no statistically significant difference for most performance variables. Do not apply a fixed closed-house productivity multiplier."
+    "annualCyclesAssumptionObserved": [
+      5
+    ],
+    "interpretation": "These ranges combine distinct years, locations, strains, scales, market contracts and housing types. They are evidence envelopes, not interchangeable runtime constants. The West Sumatra study annualizes at five cycles/year as a modeling assumption.",
+    "closedHouseConclusion": "Closed-house means trend better in several studies, but the Banjarmasin study found no statistically significant difference for FCR, depletion, feed intake, average body weight and harvest age. West Sumatra shows that scale and fixed-asset dilution are major determinants; no universal closed-house multiplier is justified."
   },
   "promotionGate": "research_only",
   "runtimeParametersPromoted": false
