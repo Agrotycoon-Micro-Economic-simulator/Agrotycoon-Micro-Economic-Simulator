@@ -899,7 +899,7 @@ window.REAL_ECONOMIC_DATA={
    },
    meatGoatPerHead:{
     commodity:"Kambing potong",
-    table:"Table 8.3.5",
+    table:"Table 8.3.5, printed p.118",
     denominator:"per head",
     reported:{productionValueThousandRp:660.93,productionCostThousandRp:155.39,publishedIncomeThousandRp:505.54,feedCostThousandRp:57.85,feedCostSharePct:37.23},
     costComponentsThousandRp:{feed:57.85,health:5.08,wages:17.31,fuelAndLubricants:33.16,electricityAndWater:3.58,land:25.73,livestockServices:0.96,other:11.71},
@@ -932,7 +932,7 @@ window.REAL_ECONOMIC_DATA={
    },
    nativeChickenPerHead:{
     commodity:"Ayam kampung biasa",
-    table:"Table 8.3.7",
+    table:"Table 8.3.7, printed p.120",
     denominator:"per head",
     reported:{productionValueThousandRp:34.15,productionCostThousandRp:15.61,publishedIncomeThousandRp:18.53,feedCostThousandRp:10.94,feedCostSharePct:70.05},
     costComponentsThousandRp:{feed:10.94,health:0.27,wages:0.41,fuelAndLubricants:0.28,electricityAndWater:0.40,land:2.59,livestockServices:0.02,other:0.71},

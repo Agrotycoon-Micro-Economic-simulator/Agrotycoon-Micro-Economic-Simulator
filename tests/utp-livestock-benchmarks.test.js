@@ -17,9 +17,9 @@ assert.equal(dataset.source.title, "Peternakan Dalam Angka 2025");
 assert.equal(dataset.source.releaseDate, "2026-01-09");
 assert.match(dataset.source.url, /bps\.go\.id/);
 assert.match(dataset.source.mirrorUrl, /scribd\.com/);
-assert.equal(dataset.source.qualityStatus, "official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified");
+assert.equal(dataset.source.qualityStatus, "official_catalog_and_full_text_mirror_verified_primary_pdf_image_not_verified");
 assert.equal(dataset.status, "research_reference_only");
-assert.equal(dataset.visualVerificationStatus, "official_pdf_table_images_not_yet_verified");
+assert.equal(dataset.visualVerificationStatus, "full_text_tables_8_3_1_to_8_3_10_verified_against_publication_mirror_primary_pdf_images_not_visually_verified");
 
 const beef = dataset.records.beefCattlePerHead;
 assert.equal(beef.table, "Table 8.3.1, printed p.114");
@@ -46,8 +46,13 @@ assert.equal(buffalo.reported.productionValueThousandRp, 3697.39);
 assert.equal(buffalo.reported.productionCostThousandRp, 533.97);
 assert.equal(buffalo.reported.publishedIncomeThousandRp, 3163.42);
 assert.equal(buffalo.derived.productionMinusCostThousandRp, 3163.42);
-assert.equal(buffalo.derived.costComponentSumThousandRp, 427.32);
-assert.equal(buffalo.derived.costComponentSumMinusPublishedCostThousandRp, -106.65);
+assert.equal(buffalo.costComponentsThousandRp.fuelAndLubricants, 59.16);
+assert.equal(buffalo.costComponentsThousandRp.electricityAndWater, 4.08);
+assert.equal(buffalo.costComponentsThousandRp.land, 93.09);
+assert.equal(buffalo.costComponentsThousandRp.livestockServices, 7.09);
+assert.equal(buffalo.costComponentsThousandRp.other, 59.67);
+assert.equal(buffalo.derived.costComponentSumThousandRp, 533.98);
+assert.equal(buffalo.derived.costComponentSumMinusPublishedCostThousandRp, 0.01);
 
 const goat = dataset.records.meatGoatPerHead;
 assert.equal(goat.table, "Table 8.3.5");
@@ -58,6 +63,34 @@ assert.equal(goat.reported.feedCostThousandRp, 57.85);
 assert.equal(goat.derived.productionMinusCostThousandRp, 505.54);
 assert.equal(goat.derived.costComponentSumThousandRp, 155.38);
 assert.equal(goat.derived.costComponentSumMinusPublishedCostThousandRp, -0.01);
+
+const sheep = dataset.records.meatSheepPerHead;
+assert.equal(sheep.table, "Table 8.3.6, printed p.119");
+assert.equal(sheep.reported.productionValueThousandRp, 689.79);
+assert.equal(sheep.reported.productionCostThousandRp, 242.91);
+assert.equal(sheep.reported.publishedIncomeThousandRp, 446.88);
+assert.equal(sheep.reported.feedCostThousandRp, 135.42);
+assert.equal(sheep.derived.costComponentSumThousandRp, 242.91);
+assert.equal(sheep.derived.costComponentSumMinusPublishedCostThousandRp, 0);
+
+const pig = dataset.records.pigPerHead;
+assert.equal(pig.table, "Table 8.3.4, printed p.117");
+assert.equal(pig.reported.productionCostThousandRp, 518.55);
+assert.equal(pig.reported.feedCostThousandRp, 377.24);
+assert.equal(pig.derived.costComponentSumThousandRp, 518.50);
+assert.equal(pig.derived.costComponentSumMinusPublishedCostThousandRp, -0.05);
+
+const broiler = dataset.records.broilerPer5000Heads;
+assert.equal(broiler.table, "Table 8.3.10, printed p.123");
+assert.equal(broiler.denominator, "per 5,000 heads");
+assert.equal(broiler.denominatorHeads, 5000);
+assert.equal(broiler.reported.productionValueThousandRp, 152008.05);
+assert.equal(broiler.reported.productionCostThousandRp, 126445.06);
+assert.equal(broiler.reported.publishedIncomeThousandRp, 25563.00);
+assert.equal(broiler.reported.feedCostThousandRp, 81754.62);
+assert.equal(broiler.costComponentsThousandRp.docPurchase, 32089.37);
+assert.equal(broiler.derived.costComponentSumThousandRp, 126445.07);
+assert.equal(broiler.derived.costComponentSumMinusPublishedCostThousandRp, 0.01);
 
 const nativeChicken = dataset.records.nativeChickenPerHead;
 assert.equal(nativeChicken.table, "Table 8.3.7");
@@ -118,4 +151,5 @@ for (const [recordKey, record] of Object.entries(dataset.records)) {
 }
 assert.match(dataset.note, /not Tier 1–4 recipes/i);
 assert.match(dataset.note, /not visually verified/i);
-console.log("PASS: UTP cattle benchmarks preserve source provenance, denominators, arithmetic deltas and primary-PDF verification gate.");
+assert.equal(Object.keys(dataset.records).length,10);
+console.log("PASS: BPS UTP tables 8.3.1–8.3.10 preserve source provenance, denominators, arithmetic deltas and PDF-image verification gate.");
