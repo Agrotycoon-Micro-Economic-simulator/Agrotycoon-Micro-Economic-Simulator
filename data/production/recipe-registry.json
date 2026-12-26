@@ -4890,7 +4890,7 @@
         "ayam_pedaging",
         "ayam_petelur"
       ],
-      "applicabilityScope": "producer_price_frame",
+      "applicabilityScope": "direct_observation",
       "claims": [
         {
           "claimId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-3A1-C01",
