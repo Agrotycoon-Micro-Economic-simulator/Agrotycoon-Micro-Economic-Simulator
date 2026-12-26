@@ -4541,6 +4541,41 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-29-5-30",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.29 dan 5.30 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "mangga",
+        "pepaya"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T529-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.29 memuat rata-rata tahunan harga konsumen mangga per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp17.988, Rp19.161, Rp20.083, Rp20.577, Rp22.004; pertumbuhan 2023–2024 6,93%. Varietas tidak dirinci.",
+          "locator": "Tabel 5.29, halaman tercetak 131; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-29-5-30.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T530-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.30 memuat rata-rata tahunan harga konsumen pepaya per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.655, Rp7.740, Rp8.104, Rp8.375, Rp10.314; pertumbuhan 2023–2024 23,15%.",
+          "locator": "Tabel 5.30, halaman tercetak 132; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-29-5-30.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
