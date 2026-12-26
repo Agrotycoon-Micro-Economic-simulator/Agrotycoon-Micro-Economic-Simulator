@@ -4925,6 +4925,58 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-TABLES-3B1-3B3",
+      "sourceType": "official_statistics",
+      "title": "Statistik Peternakan dan Kesehatan Hewan 2025 — Consumer Price Tables 3B.1–3B.3",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
+      "sourceLocator": "https://repository.pertanian.go.id/server/api/core/bitstreams/03657425-456b-450d-be42-11674be756d4/content",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "sapi_potong",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-3B1-C01",
+          "claimType": "price",
+          "statement": "Table 3B.1 reports annual-average consumer transaction prices for beef across 34 provinces, Rp/kg, 2020–2024. National averages: Rp118,279; Rp122,873; Rp131,792; Rp134,861; Rp135,290. Table footnote source: Bank Indonesia.",
+          "locator": "Printed page 35, Table 3B.1; data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-3B2-C01",
+          "claimType": "price",
+          "statement": "Table 3B.2 reports annual-average consumer transaction prices for broiler meat across 34 provinces, Rp/kg, 2020–2024. National averages: Rp33,475; Rp35,334; Rp36,286; Rp36,195; Rp37,277. Table footnote source: Bank Indonesia.",
+          "locator": "Printed page 36, Table 3B.2; data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-3B3-C01",
+          "claimType": "price",
+          "statement": "Table 3B.3 reports annual-average consumer transaction prices for layer eggs across 34 provinces, Rp/kg, 2020–2024. National averages: Rp25,611; Rp25,472; Rp28,308; Rp30,183; Rp30,275. Table footnote source: Bank Indonesia.",
+          "locator": "Printed page 37, Table 3B.3; data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-METHOD-C01",
+          "claimType": "methodology",
+          "statement": "Consumer prices are final retail transactions between retailers and consumers; the publication describes a 34-province frame and 82 sampled cities/regencies used for national CPI calculations.",
+          "locator": "Printed pages 29–30 and tables 3B.1–3B.3 on pages 35–37; data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

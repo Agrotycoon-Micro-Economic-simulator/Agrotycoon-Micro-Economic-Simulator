@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,97);
+ assert.equal(result.sourceCount,98);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -618,4 +618,24 @@ test('Kementan Livestock Statistics 2025 preserves selected-province producer pr
  assert.equal(data.datasets[1].rows.find(x=>x.province==='Kalimantan Timur').values[2024],26173);
  assert.equal(data.datasets[2].rows.find(x=>x.province==='Kalimantan Timur').values[2024],28201);
  assert.equal(data.datasets.every(x=>x.marketStage.startsWith('producer_')),true);
+});
+
+
+test('Kementan Livestock Statistics 2025 preserves BI consumer prices separately from BPS consumer series',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-TABLES-3B1-3B3');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json'),'utf8'));
+ assert.equal(data.datasets.length,3);
+ for(const table of data.datasets) assert.equal(table.rows.length,34);
+ assert.equal(data.datasets[0].national.values[2024],135290);
+ assert.equal(data.datasets[1].national.values[2024],37277);
+ assert.equal(data.datasets[2].national.values[2024],30275);
+ assert.equal(data.datasets[0].marketStage,'consumer_beef');
+ assert.equal(data.datasets[1].marketStage,'consumer_meat');
+ assert.equal(data.datasets[2].marketStage,'consumer_eggs');
+ assert.equal(data.crossSourceComparison[0].differencePercent,5.48);
+ assert.equal(data.crossSourceComparison[1].differencePercent,-12.92);
+ assert.equal(data.crossSourceComparison[2].differencePercent,-8.05);
 });

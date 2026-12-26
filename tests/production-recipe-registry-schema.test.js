@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 97);
+  assert.equal(registry.sourceRecords.length, 98);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -101,7 +101,11 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer4344);
   assert.deepEqual(kementanConsumer4344.commodityIds,['ayam_petelur']);
   assert.ok(kementanConsumer4344.claims.every(claim=>claim.operationalEligibility==='research_only'));
-  const kementanLivestockProducer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3');
+  const kementanLivestockConsumer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-TABLES-3B1-3B3');
+  assert.ok(kementanLivestockConsumer);
+  assert.deepEqual(kementanLivestockConsumer.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
+  assert.ok(kementanLivestockConsumer.claims.every(claim=>claim.operationalEligibility==='research_only'));
+    const kementanLivestockProducer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3');
   assert.ok(kementanLivestockProducer);
   assert.deepEqual(kementanLivestockProducer.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
   assert.ok(kementanLivestockProducer.claims.some(claim=>claim.status==='not_verifiable'&&claim.operationalEligibility==='blocked'));
