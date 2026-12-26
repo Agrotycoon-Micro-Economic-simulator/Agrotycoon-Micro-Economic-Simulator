@@ -45,3 +45,16 @@ data/research/kementan-pusdatin-livestock-producer-prices-2025.json
 ## Remaining BPS gate
 
 AT-042 remains open until numeric tables from BPS publication 06200.26009 are extracted and verified. BPS metadata confirms monthly rural producer-price survey coverage across 38 provinces, but the BPS PDF numeric tables have not yet been obtained in this pass. Kementan national monthly data must not be misrepresented as BPS provincial data.
+
+
+## Crosswalk integration checkpoint — 26 December 2026
+
+The five national series are now also exposed through the existing `REAL_ECONOMIC_DATA` registry and `AgroCommodityEvidenceCrosswalk.buildKementanPusdatinLivestockPricePreview`. The JSON research record remains the detailed source transcription; the runtime registry mirror is a typed access layer, not a new source or a replacement dataset.
+
+- Exact crosswalk mappings are limited to broiler live-animal observation → `ayam_pedaging`, and layer-egg producer observation → `ayam_petelur`.
+- The three remaining records (generic cattle, native chicken, native-chicken eggs) remain source-only because their runtime product/species identity is not yet exact enough to bind safely.
+- The `Rp/Kg/BT` label is preserved literally. No expansion, kg-liveweight inference, carcass conversion, monthly-to-annual averaging, regional factor, retail price, HPP or game price is calculated.
+- Crosswalk preview returns null for a commodity without an approved exact mapping. The unfiltered preview can inspect all five source records without forcing runtime IDs.
+- All preview records retain `runtimeEligible:false` and `gameParameterApproved:false`.
+
+Regression file: `tests/kementan-pusdatin-livestock-price-2025.test.js`. The targeted workflow now executes this regression and syntax-checks the two existing source files.
