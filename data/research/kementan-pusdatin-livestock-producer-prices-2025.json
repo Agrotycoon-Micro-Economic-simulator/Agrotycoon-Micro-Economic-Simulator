@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "KEMENTAN-PUSDATIN-LIVESTOCK-PRODUCER-PRICE-NATIONAL-2025",
+  "source": {
+    "publisher": "Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+    "publication": "Statistik Terkini Ekonomi Pertanian — Januari 2026",
+    "table": "Tabel 49",
+    "printedPage": 58,
+    "pdfPage": 72,
+    "sourceAttribution": "SIMONternak, Ditjen Peternakan dan Kesehatan Hewan",
+    "downloadDate": "2026-01-19",
+    "url": "https://satudata.pertanian.go.id/assets/docs/publikasi/8ad276efb4ac2cb3cd44855bf823c416.pdf",
+    "sourceQuality": "official_kementan_table_transcribed_from_official_pdf; underlying_simonternak_snapshot_attribution",
+    "scope": "national_monthly_producer_prices",
+    "status": "research_only",
+    "runtimeEligible": false,
+    "gameParameterApproved": false,
+    "notes": [
+      "Do not label this as BPS data. It is a Kementan Pusdatin compilation sourced from Ditjen PKH/SIMONternak.",
+      "Preserve source unit strings literally: Rp/Kg/BT for the three live-animal rows, Rp/Kg for layer eggs, and Rp/Butir for native-chicken eggs.",
+      "Do not infer BT expansion, liveweight conversion, carcass conversion, regional prices, farm-specific transaction price, or downstream retail price.",
+      "Arithmetic means are locally computed unweighted means of twelve displayed monthly values; they are not published official annual averages and must not replace monthly records.",
+      "The table's December-on-December growth rates are preserved as printed and differ from December-vs-January calculations."
+    ]
+  },
+  "records": [
+    {
+      "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-SAPI",
+      "commodityLabel": "Sapi",
+      "sourceUnit": "Rp/Kg/BT",
+      "stage": "producer_live_animal",
+      "geography": "Indonesia_national",
+      "referencePeriod": "2025-01_to_2025-12",
+      "baseline": {
+        "period": "2024-12",
+        "value": 50955,
+        "unit": "Rp/Kg/BT"
+      },
+      "monthlyObservations": [
+        {
+          "period": "2025-01",
+          "value": 51070,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-02",
+          "value": 52304,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-03",
+          "value": 54344,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-04",
+          "value": 54900,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-05",
+          "value": 55684,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-06",
+          "value": 56321,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-07",
+          "value": 55024,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-08",
+          "value": 55308,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-09",
+          "value": 55397,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-10",
+          "value": 55467,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-11",
+          "value": 55654,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-12",
+          "value": 55814,
+          "unit": "Rp/Kg/BT"
+        }
+      ],
+      "derivedAudit": {
+        "arithmeticMeanOf12MonthlyObservations": 54774,
+        "minimum": {
+          "value": 51070,
+          "period": "2025-01"
+        },
+        "maximum": {
+          "value": 56321,
+          "period": "2025-06"
+        },
+        "dec2025VsNov2025Percent": 0.29,
+        "dec2025VsDec2024Percent": 9.54,
+        "meanIsNotPublishedAnnualAverage": true
+      },
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-AYAM_BROILER",
+      "commodityLabel": "Ayam Broiler",
+      "sourceUnit": "Rp/Kg/BT",
+      "stage": "producer_live_animal",
+      "geography": "Indonesia_national",
+      "referencePeriod": "2025-01_to_2025-12",
+      "baseline": {
+        "period": "2024-12",
+        "value": 22487,
+        "unit": "Rp/Kg/BT"
+      },
+      "monthlyObservations": [
+        {
+          "period": "2025-01",
+          "value": 23639,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-02",
+          "value": 22365,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-03",
+          "value": 23101,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-04",
+          "value": 20772,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-05",
+          "value": 21175,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-06",
+          "value": 20944,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-07",
+          "value": 21379,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-08",
+          "value": 21909,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-09",
+          "value": 24579,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-10",
+          "value": 24055,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-11",
+          "value": 23641,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-12",
+          "value": 25274,
+          "unit": "Rp/Kg/BT"
+        }
+      ],
+      "derivedAudit": {
+        "arithmeticMeanOf12MonthlyObservations": 22736,
+        "minimum": {
+          "value": 20772,
+          "period": "2025-04"
+        },
+        "maximum": {
+          "value": 25274,
+          "period": "2025-12"
+        },
+        "dec2025VsNov2025Percent": 6.91,
+        "dec2025VsDec2024Percent": 12.39,
+        "meanIsNotPublishedAnnualAverage": true
+      },
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-AYAM_BURAS",
+      "commodityLabel": "Ayam Buras",
+      "sourceUnit": "Rp/Kg/BT",
+      "stage": "producer_live_animal",
+      "geography": "Indonesia_national",
+      "referencePeriod": "2025-01_to_2025-12",
+      "baseline": {
+        "period": "2024-12",
+        "value": 52808,
+        "unit": "Rp/Kg/BT"
+      },
+      "monthlyObservations": [
+        {
+          "period": "2025-01",
+          "value": 61713,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-02",
+          "value": 66215,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-03",
+          "value": 68575,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-04",
+          "value": 68289,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-05",
+          "value": 69042,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-06",
+          "value": 73381,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-07",
+          "value": 64998,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-08",
+          "value": 61626,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-09",
+          "value": 62499,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-10",
+          "value": 57465,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-11",
+          "value": 53927,
+          "unit": "Rp/Kg/BT"
+        },
+        {
+          "period": "2025-12",
+          "value": 54811,
+          "unit": "Rp/Kg/BT"
+        }
+      ],
+      "derivedAudit": {
+        "arithmeticMeanOf12MonthlyObservations": 63545,
+        "minimum": {
+          "value": 53927,
+          "period": "2025-11"
+        },
+        "maximum": {
+          "value": 73381,
+          "period": "2025-06"
+        },
+        "dec2025VsNov2025Percent": 1.64,
+        "dec2025VsDec2024Percent": 3.79,
+        "meanIsNotPublishedAnnualAverage": true
+      },
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-TELUR_AYAM_RAS",
+      "commodityLabel": "Telur Ayam Ras",
+      "sourceUnit": "Rp/Kg",
+      "stage": "producer_eggs",
+      "geography": "Indonesia_national",
+      "referencePeriod": "2025-01_to_2025-12",
+      "baseline": {
+        "period": "2024-12",
+        "value": 26064,
+        "unit": "Rp/Kg"
+      },
+      "monthlyObservations": [
+        {
+          "period": "2025-01",
+          "value": 26193,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-02",
+          "value": 26496,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-03",
+          "value": 26722,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-04",
+          "value": 25719,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-05",
+          "value": 25778,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-06",
+          "value": 26028,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-07",
+          "value": 26084,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-08",
+          "value": 25406,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-09",
+          "value": 26433,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-10",
+          "value": 26795,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-11",
+          "value": 26462,
+          "unit": "Rp/Kg"
+        },
+        {
+          "period": "2025-12",
+          "value": 27088,
+          "unit": "Rp/Kg"
+        }
+      ],
+      "derivedAudit": {
+        "arithmeticMeanOf12MonthlyObservations": 26267,
+        "minimum": {
+          "value": 25406,
+          "period": "2025-08"
+        },
+        "maximum": {
+          "value": 27088,
+          "period": "2025-12"
+        },
+        "dec2025VsNov2025Percent": 2.37,
+        "dec2025VsDec2024Percent": 3.93,
+        "meanIsNotPublishedAnnualAverage": true
+      },
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-TELUR_AYAM_BURAS",
+      "commodityLabel": "Telur Ayam Buras",
+      "sourceUnit": "Rp/Butir",
+      "stage": "producer_eggs",
+      "geography": "Indonesia_national",
+      "referencePeriod": "2025-01_to_2025-12",
+      "baseline": {
+        "period": "2024-12",
+        "value": 2564,
+        "unit": "Rp/Butir"
+      },
+      "monthlyObservations": [
+        {
+          "period": "2025-01",
+          "value": 2432,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-02",
+          "value": 2861,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-03",
+          "value": 2542,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-04",
+          "value": 2383,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-05",
+          "value": 2243,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-06",
+          "value": 2542,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-07",
+          "value": 2259,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-08",
+          "value": 2415,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-09",
+          "value": 2391,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-10",
+          "value": 2440,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-11",
+          "value": 2323,
+          "unit": "Rp/Butir"
+        },
+        {
+          "period": "2025-12",
+          "value": 2479,
+          "unit": "Rp/Butir"
+        }
+      ],
+      "derivedAudit": {
+        "arithmeticMeanOf12MonthlyObservations": 2443,
+        "minimum": {
+          "value": 2243,
+          "period": "2025-05"
+        },
+        "maximum": {
+          "value": 2861,
+          "period": "2025-02"
+        },
+        "dec2025VsNov2025Percent": 6.72,
+        "dec2025VsDec2024Percent": -3.32,
+        "meanIsNotPublishedAnnualAverage": true
+      },
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    }
+  ]
+}
