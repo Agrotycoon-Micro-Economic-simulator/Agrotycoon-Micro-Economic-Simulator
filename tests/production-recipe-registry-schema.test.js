@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 98);
+  assert.equal(registry.sourceRecords.length, 101);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -101,7 +101,14 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer4344);
   assert.deepEqual(kementanConsumer4344.commodityIds,['ayam_petelur']);
   assert.ok(kementanConsumer4344.claims.every(claim=>claim.operationalEligibility==='research_only'));
-  const kementanLivestockConsumer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-TABLES-3B1-3B3');
+  for (const id of ['YOUTUBE-VIDIQ-BROILER-FARM-CASE-2023-FKCNKnTRif0','YOUTUBE-VIDIQ-BROILER-FARM-CASE-2024-WRjOTMaxSLc','YOUTUBE-VIDIQ-BROILER-CLOSED-HOUSE-VENDOR-2024-x7uX58I2sxI']) {
+    const source=registry.sourceRecords.find(source=>source.sourceRecordId===id);
+    assert.ok(source);
+    assert.equal(source.sourceType,'online_video');
+    assert.equal(source.applicabilityScope,'unverified_media_lead');
+    assert.deepEqual(source.commodityIds,['ayam_pedaging']);
+  }
+    const kementanLivestockConsumer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-CONSUMER-PRICE-2020-2024-TABLES-3B1-3B3');
   assert.ok(kementanLivestockConsumer);
   assert.deepEqual(kementanLivestockConsumer.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
   assert.ok(kementanLivestockConsumer.claims.every(claim=>claim.operationalEligibility==='research_only'));

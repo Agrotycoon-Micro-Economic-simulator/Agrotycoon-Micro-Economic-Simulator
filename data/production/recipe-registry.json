@@ -4977,6 +4977,164 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "YOUTUBE-VIDIQ-BROILER-FARM-CASE-2023-FKCNKnTRif0",
+      "sourceType": "online_video",
+      "title": "Usia 28 Tahun Sukses, Optimalkan Nutrisi & Performa Ayam Broiler untuk Keuntungan Maksimal!",
+      "creatorPublisher": "PecahTelur",
+      "sourceLocator": "https://www.youtube.com/watch?v=FKCNKnTRif0",
+      "libraryFileId": null,
+      "publishedAt": "2023-07-03",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "YOUTUBE-BROILER-FKCN-CAPACITY-01",
+          "claimType": "capacity",
+          "statement": "Farmer self-reports a broiler operation population of approximately 12,000 birds.",
+          "locator": "YouTube FKCNKnTRif0 1:53 and 11:11; data/research/youtube-vidiq-broiler-farm-case-studies-2023-2024.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-FKCN-FEED-PHASES-01",
+          "claimType": "process",
+          "statement": "Farmer describes pre-starter 0–7 days, starter 7–21 days and finisher from day 21 to harvest.",
+          "locator": "YouTube FKCNKnTRif0 8:43–9:15.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-FKCN-FCR-01",
+          "claimType": "methodology",
+          "statement": "Daily feed allocation is based on age-specific intake guidance and flock count; body-weight gain and feed conversion are monitored, but no numeric FCR or feed tonnage is provided.",
+          "locator": "YouTube FKCNKnTRif0 9:32–10:21.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-FKCN-CYCLE-CONFLICT-01",
+          "claimType": "disclaimer",
+          "statement": "The speaker mentions seven harvests per year and later six harvests per year with cleaning/sanitation downtime; the transcript does not resolve the conflict.",
+          "locator": "YouTube FKCNKnTRif0 3:17 and 11:43–11:58.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-FKCN-MORTALITY-CONFLICT-01",
+          "claimType": "disclaimer",
+          "statement": "The speaker reports 2,000 deaths and a 12% loss. If 12,000 is the initial denominator, the arithmetic is 16.67%; the denominator/count requires clarification.",
+          "locator": "YouTube FKCNKnTRif0 10:55–11:27.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "YOUTUBE-VIDIQ-BROILER-FARM-CASE-2024-WRjOTMaxSLc",
+      "sourceType": "online_video",
+      "title": "Mending Sewa Kandang Broiler Atau Bangun Sendiri? Ini Cerita Pak Supriyadi | CHICKIN FARMILY 19",
+      "creatorPublisher": "Chickin Indonesia",
+      "sourceLocator": "https://www.youtube.com/watch?v=WRjOTMaxSLc",
+      "libraryFileId": null,
+      "publishedAt": "2024-06-18",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "real_world_business_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "YOUTUBE-BROILER-WRJ-RENT-01",
+          "claimType": "cost",
+          "statement": "Farmer self-reports rental of Rp1,000 per bird per period, negotiated from Rp1,400, with a stated 13-period minimum commitment.",
+          "locator": "YouTube WRjOTMaxSLc 11:57–12:49.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-WRJ-CAPACITY-01",
+          "claimType": "capacity",
+          "statement": "Farmer self-reports 12,000 birds in a rented house, starting from 500 birds and expanding over time.",
+          "locator": "YouTube WRjOTMaxSLc 0:19 and 9:07.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-WRJ-CAPEX-01",
+          "claimType": "business_model",
+          "statement": "Farmer describes phased construction of owned house capacity while retaining operating proceeds and avoiding bank borrowing; no actual construction budget is disclosed.",
+          "locator": "YouTube WRjOTMaxSLc 9:59–11:05.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-WRJ-HUSBANDRY-01",
+          "claimType": "process",
+          "statement": "Farmer emphasizes DOC quality, density thinning around days 28–30, water quality and litter maintenance.",
+          "locator": "YouTube WRjOTMaxSLc 2:19–2:53 and 5:11–7:28.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-WRJ-COVERAGE-01",
+          "claimType": "disclaimer",
+          "statement": "Video does not provide complete feed tonnage, FCR, mortality ledger, sale price, invoice-backed rental contract or full P&L.",
+          "locator": "Full transcript review.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "YOUTUBE-VIDIQ-BROILER-CLOSED-HOUSE-VENDOR-2024-x7uX58I2sxI",
+      "sourceType": "online_video",
+      "title": "Kandang Ayam Broiler Closed House — Peralatan Wajib yang Bikin Peternakan Lebih Efisien!",
+      "creatorPublisher": "PT Ansell Jaya Indonesia",
+      "sourceLocator": "https://www.youtube.com/watch?v=x7uX58I2sxI",
+      "libraryFileId": null,
+      "publishedAt": "2024-12-10",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "marketing_claim",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "YOUTUBE-BROILER-ANSELL-EQUIPMENT-01",
+          "claimType": "equipment",
+          "statement": "Vendor lists closed-house fans, cooling pads, automated silo/hopper/pan feeders, nipple drinkers, plastic slats, heaters and environmental controllers.",
+          "locator": "YouTube x7uX58I2sxI 1:03–5:22.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-ANSELL-ENERGY-CLAIM-01",
+          "claimType": "disclaimer",
+          "statement": "Vendor claims up to 75% electricity savings from variable-speed fans, but supplies no baseline, test protocol, meter data or independent verification.",
+          "locator": "YouTube x7uX58I2sxI 2:09–2:24.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "YOUTUBE-BROILER-ANSELL-CAPEX-GAP-01",
+          "claimType": "disclaimer",
+          "statement": "No equipment prices, installation costs, rated capacity, service life, depreciation or measured energy bill are disclosed.",
+          "locator": "Full transcript review.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }

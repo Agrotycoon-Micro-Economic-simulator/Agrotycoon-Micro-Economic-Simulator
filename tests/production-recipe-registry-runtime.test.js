@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,98);
+ assert.equal(result.sourceCount,101);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -638,4 +638,19 @@ test('Kementan Livestock Statistics 2025 preserves BI consumer prices separately
  assert.equal(data.crossSourceComparison[0].differencePercent,5.48);
  assert.equal(data.crossSourceComparison[1].differencePercent,-12.92);
  assert.equal(data.crossSourceComparison[2].differencePercent,-8.05);
+});
+
+
+test('vidIQ broiler case studies preserve self-reported costs, contradictions and vendor claims as non-runtime evidence',()=>{
+ const ids=['YOUTUBE-VIDIQ-BROILER-FARM-CASE-2023-FKCNKnTRif0','YOUTUBE-VIDIQ-BROILER-FARM-CASE-2024-WRjOTMaxSLc','YOUTUBE-VIDIQ-BROILER-CLOSED-HOUSE-VENDOR-2024-x7uX58I2sxI'];
+ for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'online_video');assert.deepEqual(source.commodityIds,['ayam_pedaging']);assert.equal(source.applicabilityScope,'unverified_media_lead');}
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/youtube-vidiq-broiler-farm-case-studies-2023-2024.json'),'utf8'));
+ assert.equal(data.videos.length,3);
+ assert.equal(data.videos[0].observations.find(x=>x.type==='conflict'&&x.statement.includes('2,000 deaths')).status,'conflict');
+ assert.equal(data.videos[1].observations.find(x=>x.type==='cost').statement.includes('Rp1,000 per bird per period'),true);
+ assert.equal(data.derivedCalculations[0].perPeriodEstimateIDR,12000000);
+ assert.equal(data.derivedCalculations[0].minimum13PeriodEstimateIDR,156000000);
+ assert.equal(data.derivedCalculations[1].calculatedLossPercent,16.67);
+ assert.equal(data.videos[2].observations.find(x=>x.type==='marketing_claim').status,'not_verifiable');
+ assert.equal(registry.sourceRecords.filter(x=>ids.includes(x.sourceRecordId)).length,3);
 });

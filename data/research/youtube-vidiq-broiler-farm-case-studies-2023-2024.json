@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "YOUTUBE-VIDIQ-BROILER-FARM-CASE-STUDIES-2023-2024",
+  "researchScope": "broiler farm operation, partnership/rental business model, housing equipment, husbandry process",
+  "accessDate": "2026-12-26",
+  "vidIQCreditsUsed": 25,
+  "searchQueries": [
+    {
+      "query": "analisa usaha ayam broiler 1000 ekor biaya DOC pakan FCR panen Indonesia",
+      "resultCount": 0,
+      "creditsUsed": 5
+    },
+    {
+      "query": "ayam broiler Indonesia",
+      "resultCount": 8,
+      "creditsUsed": 5
+    }
+  ],
+  "videos": [
+    {
+      "videoId": "FKCNKnTRif0",
+      "url": "https://www.youtube.com/watch?v=FKCNKnTRif0",
+      "title": "Usia 28 Tahun Sukses, Optimalkan Nutrisi & Performa Ayam Broiler untuk Keuntungan Maksimal!",
+      "channel": "PecahTelur",
+      "channelId": "UCe1VVEfz8b7XW37G-DeVpaw",
+      "publishedAt": "2023-07-03T10:00:15Z",
+      "duration": "PT18M47S",
+      "viewsAtAccess": 715839,
+      "likesAtAccess": 7233,
+      "commentsAtAccess": 899,
+      "subscribersAtAccess": 1580000,
+      "transcriptLanguage": "id",
+      "evidenceQuality": "farmer_case_study_self_reported",
+      "timestamps": [
+        "3:17",
+        "4:27",
+        "6:35",
+        "7:24",
+        "8:43",
+        "9:32",
+        "10:05",
+        "10:55",
+        "11:43",
+        "12:15"
+      ],
+      "observations": [
+        {
+          "type": "capacity",
+          "statement": "The farmer describes a broiler operation with a population of about 12,000 birds.",
+          "timestamp": "1:53; 11:11",
+          "status": "observed"
+        },
+        {
+          "type": "process",
+          "statement": "The farmer describes a brooding-critical period from day 0 to day 14, with continuous monitoring and environmental preparation before DOC arrival.",
+          "timestamp": "6:35–7:56",
+          "status": "observed"
+        },
+        {
+          "type": "process",
+          "statement": "Three feed phases are described: pre-starter (0–7 days), starter (7–21 days), finisher (day 21 to harvest).",
+          "timestamp": "8:43–9:15",
+          "status": "observed"
+        },
+        {
+          "type": "methodology",
+          "statement": "Daily feed allocation is said to follow age-specific feed-intake guidance multiplied by flock population; body-weight gain and feed conversion are monitored, but no numerical FCR or total feed tonnage is supplied.",
+          "timestamp": "9:32–10:21",
+          "status": "observed"
+        },
+        {
+          "type": "business_model",
+          "statement": "The farmer describes operating in a partnership arrangement using a closed-house facility.",
+          "timestamp": "4:27–5:16",
+          "status": "observed"
+        },
+        {
+          "type": "conflict",
+          "statement": "The speaker mentions seven harvests in one year at 3:17, then later describes six harvests per year and a roughly two-month cycle plus 2.5–3 weeks of cleaning/sanitation at 11:43–11:58. The transcript does not resolve the discrepancy.",
+          "timestamp": "3:17; 11:43–11:58",
+          "status": "conflict"
+        },
+        {
+          "type": "conflict",
+          "statement": "The speaker reports 2,000 deaths by day 7 and also says the loss was 12%. If the initial flock was 12,000, 2,000/12,000 is 16.67%, so the denominator or count requires clarification.",
+          "timestamp": "10:55–11:27",
+          "status": "conflict"
+        }
+      ]
+    },
+    {
+      "videoId": "WRjOTMaxSLc",
+      "url": "https://www.youtube.com/watch?v=WRjOTMaxSLc",
+      "title": "Mending Sewa Kandang Broiler Atau Bangun Sendiri? Ini Cerita Pak Supriyadi | CHICKIN FARMILY 19",
+      "channel": "Chickin Indonesia",
+      "channelId": "UCtdN-lB2wWZbFLBGERs0VGw",
+      "publishedAt": "2024-06-18T02:00:11Z",
+      "duration": "PT16M11S",
+      "viewsAtAccess": 20056,
+      "likesAtAccess": 238,
+      "commentsAtAccess": 41,
+      "subscribersAtAccess": 23100,
+      "transcriptLanguage": "id",
+      "evidenceQuality": "farmer_case_study_self_reported",
+      "timestamps": [
+        "0:19",
+        "2:19",
+        "2:35",
+        "3:26",
+        "9:07",
+        "9:59",
+        "10:16",
+        "11:57",
+        "12:32",
+        "14:31",
+        "15:03"
+      ],
+      "observations": [
+        {
+          "type": "capacity",
+          "statement": "The farmer self-reports a 12,000-bird population in a rented broiler house; he says he started at 500 birds and expanded over time.",
+          "timestamp": "0:19; 9:07",
+          "status": "observed"
+        },
+        {
+          "type": "cost",
+          "statement": "The farmer reports a rental rate of Rp1,000 per bird per period, negotiated down from Rp1,400, with a stated minimum commitment of 13 periods.",
+          "timestamp": "11:57–12:49",
+          "status": "observed"
+        },
+        {
+          "type": "business_model",
+          "statement": "The farmer describes renting the existing house while constructing owned capacity incrementally from retained operating proceeds, without taking a bank loan.",
+          "timestamp": "0:19–0:37; 9:59–11:05",
+          "status": "observed"
+        },
+        {
+          "type": "capacity",
+          "statement": "A new house with stated capacity of 8,000 birds is under construction, with another approximately 7,000 capacity planned below it.",
+          "timestamp": "9:59–10:33",
+          "status": "observed"
+        },
+        {
+          "type": "process",
+          "statement": "The farmer emphasizes DOC quality, density thinning around days 28–30, clean water management and litter maintenance.",
+          "timestamp": "2:19–2:53; 5:11–7:28",
+          "status": "observed"
+        },
+        {
+          "type": "disclaimer",
+          "statement": "The video does not provide a complete feed tonnage, FCR, mortality ledger, selling price, invoice-backed rental contract or full profit-and-loss statement.",
+          "timestamp": "full transcript review",
+          "status": "not_verifiable"
+        }
+      ]
+    },
+    {
+      "videoId": "x7uX58I2sxI",
+      "url": "https://www.youtube.com/watch?v=x7uX58I2sxI",
+      "title": "KANDANG AYAM BROILER CLOSED HOUSE - Peralatan Wajib yang Bikin Peternakan Lebih Efisien!",
+      "channel": "PT Ansell Jaya Indonesia",
+      "channelId": "UCC6GpLMfBll7edZxNAMrFdA",
+      "publishedAt": "2024-12-10T08:00:46Z",
+      "duration": "PT6M6S",
+      "viewsAtAccess": 85581,
+      "likesAtAccess": 514,
+      "commentsAtAccess": 21,
+      "subscribersAtAccess": 14700,
+      "transcriptLanguage": "id",
+      "evidenceQuality": "vendor_promotional_technical_overview",
+      "timestamps": [
+        "1:03",
+        "1:35",
+        "2:24",
+        "2:55",
+        "3:28",
+        "4:00",
+        "4:18",
+        "4:51"
+      ],
+      "observations": [
+        {
+          "type": "equipment",
+          "statement": "The video lists closed-house components: ventilation fans, cooling pads, automated feed silo/hopper/pan-feeder distribution, nipple drinkers, plastic slats, heaters and environmental controllers.",
+          "timestamp": "1:03–5:22",
+          "status": "observed"
+        },
+        {
+          "type": "marketing_claim",
+          "statement": "The vendor claims a variable-speed fan can reduce electricity consumption by up to 75% while operating continuously. No baseline, test protocol, meter data or independent verification is supplied.",
+          "timestamp": "2:09–2:24",
+          "status": "not_verifiable"
+        },
+        {
+          "type": "disclaimer",
+          "statement": "No equipment prices, installation cost, rated capacity, service life, depreciation or measured energy bill are supplied.",
+          "timestamp": "full transcript review",
+          "status": "not_verifiable"
+        }
+      ]
+    }
+  ],
+  "derivedCalculations": [
+    {
+      "calculationId": "BROILER-RENT-12K-ESTIMATE-01",
+      "inputs": {
+        "flockSize": 12000,
+        "rentalRateIDRPerBirdPerPeriod": 1000,
+        "minimumPeriods": 13
+      },
+      "formula": "flockSize * rentalRateIDRPerBirdPerPeriod",
+      "perPeriodEstimateIDR": 12000000,
+      "minimum13PeriodEstimateIDR": 156000000,
+      "assumptions": [
+        "All 12,000 birds are charged at the quoted rate in every period.",
+        "The 13-period commitment applies to the full stated flock size.",
+        "The transcript is self-reported; no invoice or contract is shown."
+      ],
+      "eligibility": "research_only"
+    },
+    {
+      "calculationId": "BROILER-MORTALITY-12K-CHECK-01",
+      "inputs": {
+        "reportedDeaths": 2000,
+        "assumedInitialFlock": 12000,
+        "speakerReportedLossPercent": 12
+      },
+      "formula": "reportedDeaths / assumedInitialFlock * 100",
+      "calculatedLossPercent": 16.67,
+      "differencePercentagePoints": 4.67,
+      "assumptions": [
+        "The 12,000 flock size is assumed to be the initial denominator; the video does not explicitly confirm this for the mortality event."
+      ],
+      "eligibility": "blocked"
+    }
+  ],
+  "limitations": [
+    "These are video transcripts and self-reported or vendor-promotional claims, not official statistics or audited business records.",
+    "No numeric FCR, total feed tonnage, feed price, DOC invoice, sale price, full mortality ledger or full P&L was obtained from these three videos.",
+    "The first farmer's annual harvest count and mortality percentage contain internal inconsistencies.",
+    "The equipment vendor's 75% energy-saving statement is unverified and must not be used as an efficiency multiplier.",
+    "No values are promoted to runtime, HPP, price floors/ceilings, recipe yields or fixed-asset cost parameters."
+  ]
+}
