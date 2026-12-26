@@ -624,7 +624,7 @@
   // Kementan annual province prices: normalize only within the same table, year and market stage.
   function buildKementanLivestockPriceTranslationPreview(data,commodityId){
     const dataset=data&&data.livestockPrices2024;
-    const tables=dataset&&Array.isArray(dataset.provincialTables)?dataset.provincialTables:[];
+    const bundle=dataset&&dataset.provincialTableBundle;\n    const tables=bundle&&Array.isArray(bundle.tables)?bundle.tables:[];
     const relevant=tables.filter(table=>table.commodityId===commodityId);
     if(!relevant.length)return null;
     const round=n=>Number(n.toFixed(8));
@@ -640,7 +640,7 @@
       const observed=regionalRows.map(row=>row.valuesByYear[year2024]).filter(Number.isFinite);
       return Object.freeze({table:table.table,printedPage:table.printedPage,commodityId:table.commodityId,productForm:table.productForm,marketStage:table.marketStage,unit:table.unit,originalDenominator:table.unit==="IDR/kgBH"?"per kilogram live body weight":"per kilogram product",years:Object.freeze(years.slice()),nationalSeries:Object.freeze(Object.assign({},nationalValues)),nationalReference2024:nationalValues[year2024]??null,provinceObservationCount2024:observed.length,sourceProvinceCoverage:regionalRows.length,minimumProvinceValue2024:observed.length?Math.min(...observed):null,maximumProvinceValue2024:observed.length?Math.max(...observed):null,regionalRows:Object.freeze(regionalRows),regionalFactorDefinition:"province annual average divided by national annual average from the same table and same year",status:"historical_same_stage_regional_factor_preview"});
     });
-    return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},dataset.source||{})),period:Object.freeze(Object.assign({},dataset.period||{})),sourceAttributionConflict:dataset.sourceAttributionConflict||null,producerDefinition:dataset.producerDefinition||null,consumerDefinition:dataset.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
+    return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},bundle.source||{})),period:Object.freeze(Object.assign({},bundle.period||{})),sourceAttributionConflict:bundle.sourceAttributionConflict||null,producerDefinition:bundle.producerDefinition||null,consumerDefinition:bundle.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
   }
   function buildAnnualProductionEvidenceTranslation(data,commodityId){
     const rows=[];

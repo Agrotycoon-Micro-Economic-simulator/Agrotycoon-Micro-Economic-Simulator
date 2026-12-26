@@ -1140,6 +1140,6 @@ test("Kementan livestock producer and consumer tables translate to year-matched 
   const beef=api.snapshot.rows.find(item=>item.commodityId==="sapi_potong").livestockPriceTranslationPreview;
   assert.equal(beef.series.find(item=>item.table==="3A.1").unit,"IDR/kgBH");assert.equal(beef.series.find(item=>item.table==="3B.1").unit,"IDR/kg");
   assert.equal(beef.series.find(item=>item.table==="3A.1").nationalReference2024,51625);assert.equal(beef.series.find(item=>item.table==="3B.1").nationalReference2024,135290);
-  assert.equal(beef.sourceAttributionConflict.includes("PIHPS Nasional"),true);assert.equal(realData.livestockPrices2024.provincialTables.length,6);
+  assert.equal(beef.sourceAttributionConflict.includes("PIHPS Nasional"),true);assert.equal(realData.livestockPrices2024.provincialTableBundle.tables.length,6);
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
 });
