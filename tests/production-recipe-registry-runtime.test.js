@@ -515,4 +515,8 @@ test('Kementan Tables 5.35 and 5.36 retain ambiguous coconut and pepper forms wi
  assert.equal(data.datasets[0].unit,'IDR/butir');
  assert.equal(data.datasets[1].unit,'IDR/ons');
  assert.equal(data.datasets.every(x=>x.commodityId===null),true);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Bangka Belitung').values[2024],7490);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Riau Kepulauan').values[2024],5374);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Kep. Bangka Belitung').values[2024],13416);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Kepulauan Riau').values[2024],12005);
 });
