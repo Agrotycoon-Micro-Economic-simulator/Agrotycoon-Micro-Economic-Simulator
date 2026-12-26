@@ -1,14 +1,24 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-updated_at: 2026-12-25
-latest_code_test_sha: 401f89e3223116c7f8171ef2ec49e640c249c071
-latest_ci_run_id: 51804979467
-latest_ci_result: in_progress_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-25-price-evidence-translation.md
+updated_at: 2026-12-26
+latest_code_test_sha: dc34155e9bd0b1653d190703cb55ae6d05e5b281
+latest_ci_run_id: 51892929450
+latest_ci_result: success_exact_sha
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-dc34155.md
 ---
 
 # Agrotycoon — status snapshot
+
+## 0. Latest verified checkpoint — 2026-12-26
+
+- Active branch: feat/production-tier-taxonomy. Latest code/test SHA: dc34155e9bd0b1653d190703cb55ae6d05e5b281.
+- Exact-SHA GitHub Actions run 51892929450: SUCCESS. All 20 configured workflow steps passed, including Node regression, standalone suites, browser smoke and E2E.
+- Research registry: schema v1.4.0, 73 source records, 0 recipes. Five new full-text journal records were added for lele/maggot/BSF; BPS Indikator Pertanian 2024 added historical producer-price evidence for lele, nila, patin and gurami.
+- Eight new 2022–2023 fish price observations are available through AgroMarketReferences only as official_historical_observation; 2024 values already existed and cross-match BPS 2024. Historical records are excluded from default current quotes. No endogenous price, basePrice, floor/ceiling, HPP, recipe, FCR or physical conversion was changed.
+- Evidence coverage remains 60/60 price rows and 60/60 annual production rows. This is not 60/60 completed economic models: translationReady remains 0/60 and complete validated Tier 1–4 models remain 0/60.
+- Current data gaps: AT-040 Kementan consumer-price tables; AT-041 direct official-PDF verification for BPS Indikator Pertanian 2024; AT-042 numeric extraction of BPS 2025 producer-price tables; AT-043 transcript-level verification of video/social evidence.
+- D-001 coconut benchmark remains immutable; D-009 null/proxy/fallback gate remains active. No runtime promotion was made.
 
 ## 1. Prioritas dan aturan kerja
 
@@ -24,10 +34,17 @@ Prioritas aktif adalah mematangkan data ekonomi, kontrak, dan integrasi engine y
 
 ## 2. Checkpoint source/test terverifikasi
 
-- Branch: `feat/production-tier-taxonomy`.
-- Latest verified code/test SHA: `945d65d54e1e44def889ec3f832c4fdeb56271e8`.
-- Exact-SHA GitHub Actions run: `51795999344`, conclusion **success**. Seluruh 20 langkah terkonfigurasi lulus, termasuk livestock cost-share translation regression, semua standalone suites, browser smoke dan E2E. Semua langkah terkonfigurasi lulus, termasuk market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, livestock cost-structure tests, standalone tests, browser smoke dan E2E.
-- Exact-SHA run `51781557958` mencakup update BPS 2023, source registry 43 sumber, seluruh standalone regression, browser smoke dan E2E.
+
+
+- Branch: feat/production-tier-taxonomy.
+
+- Latest verified code/test SHA: dc34155e9bd0b1653d190703cb55ae6d05e5b281.
+
+- Exact-SHA GitHub Actions run: 51892929450, conclusion success; all 20 configured steps passed, including market/NPC/accounting, Library staging, government document registry/integrity/reconciliation, approval resolver, inflation, fiscal ledger/adapter, benchmark guards, standalone Node suites, browser smoke and E2E.
+
+- Registry v1.4.0: 73 source records / 0 recipes. No recipe or runtime price promotion.
+
+- The historical sections below preserve earlier checkpoints; their old source counts and CI run IDs are not the current state.
 
 ## 2A. Translasi riset struktur biaya peternakan 2024
 

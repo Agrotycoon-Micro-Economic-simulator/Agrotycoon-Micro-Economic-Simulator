@@ -23,3 +23,11 @@ New source records in the canonical production evidence registry: three BPS 2025
 ## Additional research intake — feed market and corn policy
 
 The canonical registry now also includes `SPORA-FEED-DASHBOARD-2026` (official Ditjen PKH feed production/price monitoring) and `JOURNAL-ID-CORN-IMPORT-FEED-COST-2026` (2026 econometric study of corn import restrictions and feedmill cost transmission). The SPORA dashboard shows 2025 national feed production of 20,350,809 tonnes and November 2025/2026 price comparisons, but the visible price unit is unspecified; do not treat as Rp/kg. The journal estimates policy-related feed production cost increases of Rp78.28/kg broiler and Rp69.84/kg layer under its model; it is not a universal cost parameter. Both sources remain research-only/blocked pending detailed extraction and review.
+
+
+## Research intake update — 2026-12-26
+
+- Canonical production evidence registry: schema v1.4.0, 73 source records, 0 recipes.
+- Five full-text academic sources were added for lele household economics, bioflok, round-tarpaulin density, maggot farm economics and BSF nutrition on palm-kernel meal. Existing Budikdamber mapping was corrected to lele + pakcoy, not kangkung; BSF poultry-feed feasibility was reclassified as related input.
+- BPS Indikator Pertanian 2024 Tables 5.5.3 and 5.6.2 were added as a historical producer-price frame. Four fish series are recorded; eight 2022–2023 observations are integrated into the historical market-reference bridge. 2024 values cross-check with the existing BPS 2024 source.
+- Historical observations are opt-in only; no game price, HPP, recipe, yield, FCR or physical conversion was promoted. Direct official-PDF verification of the 2022–2023 values remains pending.

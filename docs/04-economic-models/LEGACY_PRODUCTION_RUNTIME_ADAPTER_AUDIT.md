@@ -75,3 +75,8 @@ No values are imputed for these gaps. D-009 remains active; NULL/blocked stays d
 A staging-only map now inventories the two active legacy transformations from `js/commodities.js` in `data/production/legacy-route-map.json`, with strict schema `legacy-route-map.schema.json`. It records only source-backed route IDs, commodity IDs, tier direction, names and declared unit labels. `processId`, `productFormId`, `actorId`, `recipeId` and `recipeRevision` remain null because no approved identity mapping exists. Both records remain `blocked_missing_recipe_and_identity`; physical conversion is false. Kelapa is recorded only in `excludedLegacyItems` under D-001 and is not an active route. This map is not a recipe registry and is not wired to the executor.
 
 The runtime API exposes `validateLegacyRouteMap()` to reject duplicate route IDs, unsupported quantity contracts, physical-conversion enablement, partial recipe bindings, or attempts to promote staging records. Regression tests validate the map and fail-closed conditions. No legacy transaction behavior is changed.
+
+
+## Source-registry count correction — 2026-12-26
+
+The source count shown in this historical audit is a snapshot from its original audit date. The current canonical registry is schema v1.4.0 with 73 source records and 0 recipes. This does not change the audit result: both legacy route identities remain blocked, no approved recipe identity exists, and no runtime physical conversion is enabled.

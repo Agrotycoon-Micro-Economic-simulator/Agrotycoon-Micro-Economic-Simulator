@@ -97,3 +97,8 @@ Belum ada BOM multi-input terhubung, batch/WIP penuh, alokasi co-product/by-prod
 - D-001 dan D-009 tetap aktif; benchmark kelapa tidak disentuh.
 - Tidak ada recipe row, physical conversion, actor/process/product-form ID, price, yield, machine cost, atau task percentage yang ditambahkan/diubah.
 - Tidak ada source code, runtime behavior, save schema, atau CI workflow yang diubah.
+
+
+## Source-registry count correction — 2026-12-26
+
+The source count shown in this historical audit is a snapshot from its original audit date. The current canonical registry is schema v1.4.0 with 73 source records and 0 recipes. This does not change the audit result: both legacy route identities remain blocked, no approved recipe identity exists, and no runtime physical conversion is enabled.

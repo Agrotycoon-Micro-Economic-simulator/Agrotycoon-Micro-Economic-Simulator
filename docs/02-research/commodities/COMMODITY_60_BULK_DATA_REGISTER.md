@@ -1579,3 +1579,20 @@ Coverage remains 60/60 catalogue IDs; annual production record count increases t
 - **Madu:** Fajar Lestari beekeeping center, Aceh Besar, 10 August 2025: madu linot Rp300.000/litre; madu hutan Rp250.000/kg. Different product forms and units, no conversion or aggregation.
 - Price evidence coverage is now 60/60 catalogue IDs. The final three entries are local/event-specific and are not national comparable series. All remain research-only historical references.
 - Registry 67 sources / 0 recipes; annual output evidence 60/60 IDs / 63 records.
+
+## 2026-12-26 — BPS historical producer-price addendum
+
+Source: BPS, *Indikator Pertanian 2024*, Tables 5.5.3 and 5.6.2. Official publication metadata: https://www.bps.go.id/id/publication/2025/10/17/24c441e577645ae2699d242e/indikator-pertanian-2024.html. Numeric table transcription used a Scribd-hosted copy; direct official-PDF verification remains pending. Four 2024 fish values cross-check the BPS 2024 producer-price series.
+
+| Commodity | 2022 (Rp/kg) | 2023 (Rp/kg) | 2024 (Rp/kg) | Game mapping |
+|---|---:|---:|---:|---|
+| Lele | 25.470 | 27.794 | 29.309 | lele |
+| Nila | 33.475 | 33.775 | 35.576 | nila |
+| Patin | 31.786 | 28.635 | 27.227 | patin |
+| Gurami | 48.482 | 52.032 | 50.700 | gurami |
+
+Eight new 2022–2023 observations are available in AgroMarketReferences as historical producer-stage evidence. The 2024 values already existed and are retained as a cross-check, not duplicated. They are excluded from default current quotes and do not alter endogenous game prices.
+
+Table 5.5.3 livestock values are retained at original units: sapi (250 kg/ekor), ayam ras (1,5 kg/ekor), itik (1,5 kg/ekor), kambing/domba combined (20 kg/ekor), telur ayam buras per 10 butir, and telur ayam ras per kg. Ambiguous mappings are blocked; combined goat/sheep values are not split; egg prices are not mapped to live ayam_petelur. No per-head price is converted to Rp/kg.
+
+Registry v1.4.0: 73 source records / 0 recipes. Price evidence remains 60/60 IDs; annual production evidence remains 60/60 IDs. These coverage counts do not imply complete Tier 1–4 models or runtime approval.
