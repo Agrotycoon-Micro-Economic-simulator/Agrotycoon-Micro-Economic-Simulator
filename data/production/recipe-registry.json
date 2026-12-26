@@ -4724,6 +4724,38 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-39-5-40",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.39 dan 5.40 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T539-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.39 memuat rata-rata tahunan harga konsumen teh per provinsi 2020–2024 dengan unit Rp/40 gram, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp4.184, Rp4.184, Rp4.169, Rp4.790, Rp4.904; pertumbuhan 2023–2024 2,38%. Bentuk produk/kemasan tidak dijelaskan dan tidak dipetakan ke teh pucuk basah.",
+          "locator": "Tabel 5.39, halaman tercetak 141; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-39-5-40.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T540-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.40 memuat rata-rata tahunan harga konsumen tembakau per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp88.990, Rp90.930, Rp94.270, Rp97.800, Rp99.120; pertumbuhan 2023–2024 1,35%. Catatan sumber menyebut bentuk tembakau shag untuk 2020–2021; kesetaraan bentuk produk dengan 2022–2024 tidak diasumsikan.",
+          "locator": "Tabel 5.40, halaman tercetak 142; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-39-5-40.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

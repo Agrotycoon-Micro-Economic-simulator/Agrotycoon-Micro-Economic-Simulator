@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,92);
+ assert.equal(result.sourceCount,93);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -532,5 +532,21 @@ test('Kementan Tables 5.37 and 5.38 preserve kemiri and refined sugar as source-
  for(const table of data.datasets) assert.equal(table.rows.length,38);
  assert.equal(data.datasets[0].national.values[2024],57930);
  assert.equal(data.datasets[1].national.values[2024],18565);
+ assert.equal(data.datasets.every(x=>x.commodityId===null),true);
+});
+
+
+test('Kementan Tables 5.39 and 5.40 retain unspecified tea form and tobacco shag period note',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-39-5-40');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,[]);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-39-5-40.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],4904);
+ assert.equal(data.datasets[1].national.values[2024],99120);
+ assert.equal(data.datasets[0].unit,'IDR/40 gram');
+ assert.equal(data.datasets[1].productFormPeriodNote.includes('shag'),true);
  assert.equal(data.datasets.every(x=>x.commodityId===null),true);
 });
