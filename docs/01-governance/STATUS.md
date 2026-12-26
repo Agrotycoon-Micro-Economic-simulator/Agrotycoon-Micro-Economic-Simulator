@@ -5,7 +5,7 @@ updated_at: 2026-12-26
 latest_code_test_sha: cbc9f7087e9b4fbc5059b26090650f9474c6392b
 latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
 latest_ci_run_id: 51928739236
-latest_ci_result: in_progress_exact_sha
+latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-26-utl-oil-palm-unit-cost-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
@@ -15,7 +15,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## 1. Verified checkpoint — 26 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`.
-- Latest code/test SHA: `cbc9f7087e9b4fbc5059b26090650f9474c6392b`. Exact-SHA GitHub Actions run `51928739236`: Node test-runner, Library staging, government/fiscal suites, source guards and standalone tests passed; browser/E2E step is still running. Do not mark exact-SHA CI complete until final run conclusion.
+- Latest code/test SHA: `cbc9f7087e9b4fbc5059b26090650f9474c6392b`. Exact-SHA GitHub Actions run `51928739236`: **SUCCESS**, including Node test-runner, Library staging, government/fiscal suites, source guards, standalone tests, browser smoke and E2E.
 - Latest raw research-data intake SHA remains `9072feda06976c45b140d6e52b1745639f95a2d4`; this translation pass did not alter the research registry or its 111 source records. Current branch HEAD after status/handoff synchronization is a documentation-only descendant of the tested code/test SHA. Fetch the branch ref before any new write.
 - Research registry v1.4.0: **111 source records / 0 recipes**.
 - Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. Observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent.
