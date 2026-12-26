@@ -4378,6 +4378,41 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-19-5-20",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.19 dan 5.20 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "mentimun",
+        "kubis"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T519-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.19 memuat rata-rata tahunan harga konsumen ketimun/mentimun per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp6.755, Rp7.166, Rp7.558, Rp8.021, Rp8.939; pertumbuhan 2023–2024 11,44%.",
+          "locator": "Tabel 5.19, halaman tercetak 121; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-19-5-20.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T520-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.20 memuat rata-rata tahunan harga konsumen kol/kubis per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp10.121, Rp10.862, Rp11.100, Rp11.365, Rp13.395; pertumbuhan 2023–2024 17,86%.",
+          "locator": "Tabel 5.20, halaman tercetak 122; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-19-5-20.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
