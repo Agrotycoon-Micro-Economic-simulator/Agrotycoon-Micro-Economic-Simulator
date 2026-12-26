@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,77);
+ assert.equal(result.sourceCount,78);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -279,4 +279,24 @@ test('Kementan Tables 5.4 and 5.5 preserve provincial consumer series and anomal
  assert.equal(data.datasets[1].rows.find(x=>x.province==='Nusa Tenggara Timur').values[2024],2078);
  assert.equal(data.datasets[1].rows.find(x=>x.province==='Maluku Utara').values[2024],null);
  assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Pegunungan').values[2024],60333);
+});
+
+
+test('Kementan Tables 5.6–5.8 expose exact commodity identities and complete provincial consumer series',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-6-5-8');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['kacang_tanah','ubi_kayu','ubi_jalar']);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-6-5-8.json'),'utf8'));
+ assert.equal(data.datasets.length,3);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],28586);
+ assert.equal(data.datasets[1].national.values[2024],6893);
+ assert.equal(data.datasets[2].national.values[2024],8871);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='DKI Jakarta').values[2024],null);
+ assert.equal(data.datasets[2].rows.find(x=>x.province==='Papua Pegunungan').values[2024],11273);
+ const mung=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-4-5-5');
+ assert.ok(mung.commodityIds.includes('kacang_hijau'));
+ const previous=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json'),'utf8'));
+ assert.equal(previous.datasets.find(x=>x.table==='5.4').commodityId,'kacang_hijau');
 });

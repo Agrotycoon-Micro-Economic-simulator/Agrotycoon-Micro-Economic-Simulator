@@ -4152,6 +4152,50 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-6-5-8",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.6–5.8 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "kacang_tanah",
+        "ubi_kayu",
+        "ubi_jalar"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T56-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.6 memuat rata-rata tahunan harga konsumen kacang tanah per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp23.957, Rp24.427, Rp25.478, Rp26.181, Rp28.586; pertumbuhan 2023–2024 9,19%.",
+          "locator": "Tabel 5.6, halaman tercetak 108; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-6-5-8.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T57-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.7 memuat rata-rata tahunan harga konsumen ketela pohon/ubi kayu per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp5.219, Rp5.164, Rp5.520, Rp5.847, Rp6.893; pertumbuhan 2023–2024 17,89%.",
+          "locator": "Tabel 5.7, halaman tercetak 109; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-6-5-8.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T58-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.8 memuat rata-rata tahunan harga konsumen ketela rambat/ubi jalar per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.344, Rp7.206, Rp7.687, Rp7.949, Rp8.871; pertumbuhan 2023–2024 11,60%.",
+          "locator": "Tabel 5.8, halaman tercetak 110; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-6-5-8.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

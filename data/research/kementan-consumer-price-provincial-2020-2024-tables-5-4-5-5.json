@@ -30,7 +30,7 @@
       "printedPage": 106,
       "productForm": "kacang hijau; grade not specified",
       "unit": "IDR/kg",
-      "commodityId": null,
+      "commodityId": "kacang_hijau",
       "rows": [
         {
           "province": "Aceh",

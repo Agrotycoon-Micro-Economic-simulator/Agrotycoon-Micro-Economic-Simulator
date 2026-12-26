@@ -13,7 +13,7 @@ Both tables are fully transcribed for all 38 provincial rows, national totals, a
 
 ## Quality and mapping controls
 
-- Kacang hijau remains unmapped to any runtime commodity ID because no exact catalog identity is approved.
+- Kacang hijau maps to the exact catalog identity `kacang_hijau`, but remains a consumer-stage historical observation only; it is not a producer/farmgate quote.
 - Kacang kedelai is associated with `kedelai` only as a consumer-stage observation; it is not a farmgate or feed-procurement quote.
 - The Nusa Tenggara Timur soybean value for 2024 is reproduced exactly as printed: Rp2,078/kg, with reported growth of -88.94%. This is an extreme break and is flagged for independent cross-check. It is not corrected, smoothed, or imputed.
 - These historical consumer prices do not define current market prices, HPP, recipes, floor/ceiling, or runtime parameters.
