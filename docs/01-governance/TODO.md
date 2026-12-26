@@ -635,3 +635,11 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Exposes per-kg components, component shares against reported cost, component-sum vs reported-cost difference, published cost/kg vs aggregate cost/yield ratio, and the published income arithmetic gap. Does not scale per-100-tree data to 4 m².
 - Source gaps remain: component sum is Rp5,680 below reported cost; published cost/kg is Rp1,290/kg while aggregate reported cost/yield is independently calculated; published income is Rp121,220 above production less cost. No reconciliation or imputation.
 - Research-only: `runtimeCostApplied:false`, `hppEligible:false`; no runtime cost, recipe, price or production parameter promotion. The `kelapa` D-001 owner benchmark is separately regression-guarded and unchanged.
+
+
+## Translation checkpoint — 2026-12-26 (UTL oil-palm unit-cost structure)
+
+- Crosswalk now exposes `utlOilPalmCostTranslationPreview` for `kelapa_sawit`, using BPS SEP 2024 UTL Table 4.2. Thousand-Rp source components are converted to Rp and normalized by the same table's 12,443.49 kg output per 100 trees.
+- The preview retains source per-100-tree denominator, per-kg cost components, cost shares, published cost/kg, aggregate cost/yield ratio, component sum gap and published income arithmetic gap. It deliberately does not convert this tree-count denominator to hectares or game area.
+- Regression asserts the UTL source arithmetic, per-kg translation, non-runtime gates and protection of the separate owner `kelapa` benchmark D-001.
+- Code/test commit `cbc9f7087e9b4fbc5059b26090650f9474c6392b`; exact-SHA Actions run `51928739236`: all Node, Library, government/fiscal, source-integrity, and standalone regression steps passed. Browser smoke/E2E still in progress at this checkpoint. Do not claim full CI success yet. TODO completion percentages unchanged.
