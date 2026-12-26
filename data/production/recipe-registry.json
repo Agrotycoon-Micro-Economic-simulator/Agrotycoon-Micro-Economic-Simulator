@@ -4413,6 +4413,56 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-21-5-23",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.21, 2.22 (sequence 5.22), dan 5.23 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "sawi"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T521-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.21 memuat rata-rata tahunan harga konsumen nangka muda per provinsi dengan kolom tahun 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.553, Rp7.628, Rp7.945, Rp8.168, Rp9.335; pertumbuhan 2023–2024 14,29%. Judul periode tercetak 2019–2023 tidak sesuai dengan kolom tahun dan dipertahankan sebagai metadata konflik.",
+          "locator": "Tabel 5.21, halaman tercetak 123; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-21-5-23.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T522-C01",
+          "claimType": "price",
+          "statement": "Tabel berlabel 2.22 (berurutan setelah 5.21 dan sebelum 5.23) memuat harga konsumen petai per provinsi 2020–2024, Rp/papan. Nilai nasional 2020–2024: Rp4.485, Rp5.659, Rp6.114, Rp6.163, Rp5.725; pertumbuhan -7,11%. Label asli 2.22 dipertahankan; petai tidak memiliki exact ID dalam katalog 60 komoditas.",
+          "locator": "Tabel berlabel 2.22, halaman tercetak 124; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-21-5-23.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T522-C02",
+          "claimType": "disclaimer",
+          "statement": "Baris Maluku pada tabel berlabel 2.22 melaporkan Rp854/papan untuk 2024 dengan pertumbuhan -89,98%; nilai dipertahankan sesuai sumber dan ditandai untuk cross-check independen.",
+          "locator": "Halaman tercetak 124; dataQualityFlags pada data/research/kementan-consumer-price-provincial-2020-2024-tables-5-21-5-23.json.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T523-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.23 memuat rata-rata tahunan harga konsumen sawi per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp10.020, Rp10.467, Rp11.230, Rp11.490, Rp12.906; pertumbuhan 2023–2024 12,32%.",
+          "locator": "Tabel 5.23, halaman tercetak 125; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-21-5-23.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
