@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 105);
+  assert.equal(registry.sourceRecords.length, 111);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -101,7 +101,10 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer4344);
   assert.deepEqual(kementanConsumer4344.commodityIds,['ayam_petelur']);
   assert.ok(kementanConsumer4344.claims.every(claim=>claim.operationalEligibility==='research_only'));
-  const westSumatra=registry.sourceRecords.find(source=>source.sourceRecordId==='ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1');
+  for (const id of ['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2']) {
+    const source=registry.sourceRecords.find(source=>source.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.equal(source.applicabilityScope,'direct_observation');
+  }
+    const westSumatra=registry.sourceRecords.find(source=>source.sourceRecordId==='ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1');
   assert.ok(westSumatra);assert.equal(westSumatra.sourceType,'academic_publication');assert.equal(westSumatra.sourceContext,'academic_study');assert.deepEqual(westSumatra.commodityIds,['ayam_pedaging']);
     for (const id of ['ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2','ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2','ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010']) {
     const source=registry.sourceRecords.find(source=>source.sourceRecordId===id);

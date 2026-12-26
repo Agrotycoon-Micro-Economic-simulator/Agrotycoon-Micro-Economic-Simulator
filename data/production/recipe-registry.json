@@ -5326,6 +5326,244 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1",
+      "sourceType": "academic_publication",
+      "title": "Analisis Kelayakan Usaha dan Strategi Pemasaran Produk Pakan Unggas berbasis Maggot BSF",
+      "creatorPublisher": "Mahardika, Rusdianto & Aisyah; EDUFORTECH, Universitas Pendidikan Indonesia",
+      "sourceLocator": "https://ejournal.upi.edu/index.php/edufortech/article/view/89435/0",
+      "publishedAt": "2026",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-UPI-HPP-C01",
+          "claimType": "cost_structure",
+          "statement": "Jember poultry-feed business case reports HPP Rp11,655/kg, selling price Rp14,000/kg, NPV Rp134,895,741, IRR 43.79%, Net B/C 1.16 and payback 1.356 years.",
+          "locator": "EDUFORTECH 11(1) (2026), abstract; DOI 10.17509/edufortech.v11i1.89435.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UPI-CAPACITY-C01",
+          "claimType": "other",
+          "statement": "Group reports 50 kg/day production, 250 kg/day machine capacity, 20% utilization, four workers, 240 operating days/year and 12,000 kg annual output; 6,000 kg maggot/year used for poultry feed.",
+          "locator": "EDUFORTECH 11(1) (2026), full text; DOI 10.17509/edufortech.v11i1.89435.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UPI-INPUTS-C01",
+          "claimType": "methodology",
+          "statement": "Inputs listed include maggot, azolla, rice bran and soybean meal; rotary dryer, grinder and pelletizer are described, but exact ingredient ratios are not disclosed.",
+          "locator": "EDUFORTECH 11(1) (2026), full text.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UPI-BOM-GATE-C01",
+          "claimType": "disclaimer",
+          "statement": "The article does not disclose a species-specific nutrient-balanced poultry feed BOM or package weight for the 8,135-package BEP.",
+          "locator": "EDUFORTECH 11(1) (2026), abstract/full text.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2",
+      "sourceType": "academic_publication",
+      "title": "Analisis Kelayakan Maggot BSF dengan Inovasi Pelet untuk Pakan: Studi Kasus Pondok Pesantren An-Nur Ngrukem",
+      "creatorPublisher": "Harli et al.; Cannarium, Universitas Khairun",
+      "sourceLocator": "https://ejournal.unkhair.ac.id/index.php/cannarium/article/view/11184",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-ANNUR-COST-C01",
+          "claimType": "cost_structure",
+          "statement": "Case reports 200 packages of 250 g (50 kg total), total cost Rp2,541,288 per production, revenue Rp4,000,000 and R/C 1.57.",
+          "locator": "Cannarium 23(2) (2025), abstract and full-text PDF; DOI 10.33387/cannarium.v23i2.11184.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-ANNUR-COST-DETAIL-C01",
+          "claimType": "cost",
+          "statement": "Published fixed cost is Rp774,288 and variable cost Rp1,767,000; listed inputs include substrate, rice bran, milk powder and packaging.",
+          "locator": "Cannarium 23(2) (2025), full-text PDF, cost tables.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-ANNUR-BEP-CONFLICT-C01",
+          "claimType": "disclaimer",
+          "statement": "Abstract reports BEP 69.35 packages, while body text states 69.35 kg; preserve both and block unit normalization.",
+          "locator": "Cannarium 23(2) (2025), abstract and full-text PDF.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1",
+      "sourceType": "academic_publication",
+      "title": "Design of A Home Industry Scale Maggot Cultivation System for Pellet Production",
+      "creatorPublisher": "Nofirza et al.; Kaunia, UIN Sultan Syarif Kasim Riau",
+      "sourceLocator": "https://ejournal.uin-suka.ac.id/saintek/kaunia/article/download/5723/3087",
+      "publishedAt": "2026-08-13",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-UINSUSKA-YIELD-C01",
+          "claimType": "other",
+          "statement": "Household-scale BSF cultivation design reports a 40-day cycle yielding 10 kg maggots per batch; product form (fresh/dry) is not clearly specified.",
+          "locator": "Kaunia 22(1) (April 2026), pp. 41–51, abstract and conclusion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UINSUSKA-COST-C01",
+          "claimType": "cost_structure",
+          "statement": "Simple cost model reports Rp64,000 per 10 kg batch, or Rp6,400/kg, compared with a stated market price Rp8,000/kg; direct labor is assumed zero for family-run operation.",
+          "locator": "Kaunia 22(1) (April 2026), pp. 48–49, Table 6.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UINSUSKA-DESIGN-C01",
+          "claimType": "methodology",
+          "statement": "Study designs a five-tier 70×166×200 cm cage and lists waste shredder, moisture control, drying, grinding and pelletizing equipment.",
+          "locator": "Kaunia 22(1) (April 2026), pp. 45–47.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UINSUSKA-TRANSFER-GATE-C01",
+          "claimType": "disclaimer",
+          "statement": "Study targets fish-feed production; family labor is costed at zero and organic substrate costs are not clearly priced. Do not transfer HPP directly to commercial poultry feed.",
+          "locator": "Kaunia 22(1) (April 2026), pp. 48–49.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4",
+      "sourceType": "academic_publication",
+      "title": "Suplementasi Tepung Maggot Black Soldier Fly (BSF) dalam Ransum Komersial terhadap Peningkatan Performa Broiler",
+      "creatorPublisher": "Mahardika, Umiarti & Suarta; Jurnal Peternakan Tropika, Universitas Udayana",
+      "sourceLocator": "https://ojs.unud.ac.id/index.php/tropika/article/download/123707/58040",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-UDAYANA-2024-TRIAL-C01",
+          "claimType": "other",
+          "statement": "64 broilers were tested for four weeks with 0%, 3%, 6% and 9% maggot meal treatments; FCR means were 1.740, 1.700, 1.532 and 1.512 respectively.",
+          "locator": "Jurnal Peternakan Tropika 12(4) (2024), pp. 21–37, Table 4.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UDAYANA-2024-SIGNIFICANCE-C01",
+          "claimType": "methodology",
+          "statement": "Paper reports significant treatment effects (P<0.05), but the detailed table significance letters show P0/P1 overlap for some outcomes; use table-specific groups and preserve abstract/table ambiguity.",
+          "locator": "Jurnal Peternakan Tropika 12(4) (2024), abstract and Table 4.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4",
+      "sourceType": "academic_publication",
+      "title": "Performance of Broiler Chicken with Addition of Maggot Flour in Feed",
+      "creatorPublisher": "Jalu, Suharsono & Sumadi; Buletin Veteriner Udayana",
+      "sourceLocator": "https://ejournal3.unud.ac.id/index.php/buletinvet/article/download/794/487",
+      "publishedAt": "2025-08-30",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-UDAYANA-2025-TRIAL-C01",
+          "claimType": "other",
+          "statement": "96 CP707 broilers were tested to 34 days; 1%, 2% and 3% maggot meal were supplemented from day 14–34. FCR means rose from 1.884 to 2.058, 2.143 and 2.245 as supplementation increased.",
+          "locator": "Buletin Veteriner Udayana 17(4) (2025), pp. 1285–1293, Table 1 and results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-UDAYANA-2025-SIGNIFICANCE-C01",
+          "claimType": "methodology",
+          "statement": "Study reports no significant effect (P>0.05) on body-weight gain or FCR; the means trend toward higher feed intake and worse FCR, so no significant harm or benefit is established.",
+          "locator": "Buletin Veteriner Udayana 17(4) (2025), abstract and discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2",
+      "sourceType": "academic_publication",
+      "title": "The Effect of BSF (Hermetia illucens) Maggot Meal in Diets on Broiler Performance and IOFC",
+      "creatorPublisher": "Rahmita, Nova & Hellyward; Andalasian Livestock, Universitas Andalas",
+      "sourceLocator": "https://alive.lppm.unand.ac.id/index.php/alive/article/download/70/66",
+      "publishedAt": "2026-07-28",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-ANDALAS-2026-TRIAL-C01",
+          "claimType": "other",
+          "statement": "100 CP707 broilers were tested with 0%, 3.75%, 7.5%, 11.25% and 15% BSF meal as fishmeal substitution; FCR values were 2.09, 2.10, 2.09, 2.02 and 2.11, with no significant effect (P>0.05).",
+          "locator": "Andalasian Livestock 3(2) (2026), pp. 208–215, Table 1.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-ANDALAS-2026-IOFC-C01",
+          "claimType": "cost",
+          "statement": "Highest IOFC mean was Rp1,097 per bird at 11.25% inclusion; treatment values were Rp1,021, Rp1,041, Rp672, Rp1,097 and Rp1,067.",
+          "locator": "Andalasian Livestock 3(2) (2026), Table 1 and abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-ANDALAS-2026-ABSTRACT-CONFLICT-C01",
+          "claimType": "disclaimer",
+          "statement": "Abstract's 672.22 g feed intake, 324.54 g BWG and 2.08 FCR are grand means across all five treatments, not the 15% treatment row; wording is ambiguous.",
+          "locator": "Andalasian Livestock 3(2) (2026), abstract and Table 1.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
