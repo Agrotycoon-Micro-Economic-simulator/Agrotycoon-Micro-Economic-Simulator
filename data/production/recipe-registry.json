@@ -5135,6 +5135,132 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2",
+      "sourceType": "academic_publication",
+      "title": "The Analysis of Production Performance and Economic of Broiler Farming in Sambirejo District, Sragen Regency, Central Java",
+      "creatorPublisher": "Budiarto et al.; Jurnal Ilmiah Peternakan Terpadu, University of Lampung",
+      "sourceLocator": "https://jurnal.fp.unila.ac.id/index.php/JIPT/article/download/9976/6197",
+      "libraryFileId": null,
+      "publishedAt": "2025-07-01",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-SRAGEN-PERFORMANCE-C01",
+          "claimType": "production_performance",
+          "statement": "Two closed-house partnership farms in Sragen reported feed intake 3.10/3.39 kg per bird, final body weight 2.04/2.12 kg, FCR 1.55/1.63 and depletion 2.4%/2.4% for populations 4,000/3,000.",
+          "locator": "JIPT 13(2), pp. 274–275, Table 1; DOI 10.23960/jipt.v13i2.p268-281.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-SRAGEN-COST-C01",
+          "claimType": "cost_structure",
+          "statement": "Per-bird fixed costs were Rp2,073/Rp2,260; variable costs Rp33,262/Rp35,453; total costs Rp35,335/Rp37,714; revenue Rp39,107/Rp40,470; net income Rp3,772/Rp2,756 for the 4,000/3,000-bird farms.",
+          "locator": "JIPT 13(2), p. 276, Table 2.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-SRAGEN-PARTNERSHIP-C01",
+          "claimType": "business_model",
+          "statement": "The nucleus company supplies DOC, feed, OVK, technical staff and marketing; the plasma farmer supplies housing, labor and operating support costs. DOC/feed/OVK and sale price are contract-set by the nucleus.",
+          "locator": "JIPT 13(2), p. 274.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-SRAGEN-NET-INCOME-CONFLICT-C01",
+          "claimType": "disclaimer",
+          "statement": "The abstract reports net-income difference Rp2,016/bird, while Table 2 net incomes Rp3,772 and Rp2,756 imply Rp1,016/bird. Do not use the difference until clarified.",
+          "locator": "JIPT 13(2), abstract p. 268 and Table 2 p. 276.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2",
+      "sourceType": "academic_publication",
+      "title": "Quantitative Productivity Analysis Of Broiler Farming Business With System Closed House And System Open House",
+      "creatorPublisher": "Pradiptha, Mudawamah & Kulsum; Jurnal Ternak, Universitas Islam Lamongan",
+      "sourceLocator": "https://jurnalpeternakan.unisla.ac.id/index.php/ternak/article/download/286/168",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-BANJARMASIN-PERFORMANCE-C01",
+          "claimType": "production_performance",
+          "statement": "Banjarmasin partner-farm records (15 replicates per system, 6,000 birds/cage) reported closed vs open house: feed intake 2.798 vs 2.832 kg/bird; ABW 1.79 vs 1.74 kg; FCR 1.555 vs 1.623; depletion 174 vs 237 birds (2.90% vs 3.95%); harvest age 32 vs 32 days; density 13 vs 9 birds/m²; IP 350 vs 323.",
+          "locator": "Jurnal Ternak 16(2), pp. 253–260; DOI 10.30736/jt.v16i2.286.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BANJARMASIN-SIGNIFICANCE-C01",
+          "claimType": "methodology",
+          "statement": "Independent t-test found no significant difference for depletion, harvest count, feed intake, ABW, FCR and harvest age (P>0.05); density and performance index were significantly different.",
+          "locator": "Jurnal Ternak 16(2), pp. 253–262; DOI 10.30736/jt.v16i2.286.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010",
+      "sourceType": "academic_publication",
+      "title": "Comparative Analysis of Production Performance and Economic Efficiency between Open and Closed House Broiler Systems under a Partnership Model in Malang Regency, Indonesia",
+      "creatorPublisher": "Febrianto et al.; BIO Web of Conferences / EDP Sciences; Universitas Brawijaya",
+      "sourceLocator": "https://scholar.ub.ac.id/en/publications/comparative-analysis-of-production-performance-and-economic-effic/",
+      "libraryFileId": null,
+      "publishedAt": "2026-02-10",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-MALANG-PERFORMANCE-C01",
+          "claimType": "production_performance",
+          "statement": "Malang partnership case study reported closed vs open house FCR 1.51 vs 1.62, final body weight 2.10 vs 2.06 kg, depletion 3.1% vs 3.6%, and performance index 421.13 vs 350.24.",
+          "locator": "BIO Web of Conferences 218, 04010 (2026), abstract; DOI 10.1051/bioconf/202621804010.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-MALANG-COST-C01",
+          "claimType": "cost_structure",
+          "statement": "Variable costs exceeded 97% of total costs; feed represented 73.5–74.3% and DOC 18.6–19.9% of total costs. Nominal total production costs were reported by small/medium/large scale but without bird-count denominators in the abstract.",
+          "locator": "BIO Web of Conferences 218, 04010 (2026), abstract; DOI 10.1051/bioconf/202621804010.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-MALANG-NORMALIZATION-GATE-C01",
+          "claimType": "disclaimer",
+          "statement": "Small/medium/large nominal cost totals lack bird-count and period denominators in the abstract; do not normalize to per-bird cost.",
+          "locator": "BIO Web of Conferences 218, 04010 (2026), abstract.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }

@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 101);
+  assert.equal(registry.sourceRecords.length, 104);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -101,7 +101,14 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer4344);
   assert.deepEqual(kementanConsumer4344.commodityIds,['ayam_petelur']);
   assert.ok(kementanConsumer4344.claims.every(claim=>claim.operationalEligibility==='research_only'));
-  for (const id of ['YOUTUBE-VIDIQ-BROILER-FARM-CASE-2023-FKCNKnTRif0','YOUTUBE-VIDIQ-BROILER-FARM-CASE-2024-WRjOTMaxSLc','YOUTUBE-VIDIQ-BROILER-CLOSED-HOUSE-VENDOR-2024-x7uX58I2sxI']) {
+  for (const id of ['ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2','ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2','ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010']) {
+    const source=registry.sourceRecords.find(source=>source.sourceRecordId===id);
+    assert.ok(source);
+    assert.equal(source.sourceType,'academic_publication');
+    assert.equal(source.sourceContext,'academic_study');
+    assert.deepEqual(source.commodityIds,['ayam_pedaging']);
+  }
+    for (const id of ['YOUTUBE-VIDIQ-BROILER-FARM-CASE-2023-FKCNKnTRif0','YOUTUBE-VIDIQ-BROILER-FARM-CASE-2024-WRjOTMaxSLc','YOUTUBE-VIDIQ-BROILER-CLOSED-HOUSE-VENDOR-2024-x7uX58I2sxI']) {
     const source=registry.sourceRecords.find(source=>source.sourceRecordId===id);
     assert.ok(source);
     assert.equal(source.sourceType,'online_video');

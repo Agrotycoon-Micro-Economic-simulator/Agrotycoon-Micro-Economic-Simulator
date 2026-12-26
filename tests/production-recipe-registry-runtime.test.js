@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,101);
+ assert.equal(result.sourceCount,104);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -653,4 +653,21 @@ test('vidIQ broiler case studies preserve self-reported costs, contradictions an
  assert.equal(data.derivedCalculations[1].calculatedLossPercent,16.67);
  assert.equal(data.videos[2].observations.find(x=>x.type==='marketing_claim').status,'not_verifiable');
  assert.equal(registry.sourceRecords.filter(x=>ids.includes(x.sourceRecordId)).length,3);
+});
+
+
+test('peer-reviewed broiler studies preserve farm economics, statistical significance and source conflicts',()=>{
+ const ids=['ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2','ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2','ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010'];
+ for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.deepEqual(source.commodityIds,['ayam_pedaging']);}
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/academic-broiler-production-economics-indonesia-2025-2026.json'),'utf8'));
+ assert.equal(data.studies.length,3);
+ const sragen=data.studies.find(x=>x.studyId==='SRAGEN-JIPT-2025');
+ assert.equal(sragen.production[0].fcr,1.55);assert.equal(sragen.economics[1].netIncomeIDRPerBird,2756);
+ assert.equal(sragen.qualityFlags.find(x=>x.flag==='abstract_table_net_income_difference_conflict').handling,'block_net_income_difference_until_author_clarifies');
+ const banjarmasin=data.studies.find(x=>x.studyId==='BANJARMASIN-JTERNAK-2025');
+ assert.equal(banjarmasin.systems[0].fcr,1.555);assert.equal(banjarmasin.systems[1].harvestAgeDays,32);
+ assert.ok(banjarmasin.statisticalFindings.notSignificant.includes('FCR'));
+ const malang=data.studies.find(x=>x.studyId==='MALANG-BIOWEBCONF-2026');
+ assert.equal(malang.systems[0].fcr,1.51);assert.equal(malang.costStructure.feedShareOfTotalCostPercent,'73.5–74.3');
+ assert.equal(data.runtimeParametersPromoted,false);
 });

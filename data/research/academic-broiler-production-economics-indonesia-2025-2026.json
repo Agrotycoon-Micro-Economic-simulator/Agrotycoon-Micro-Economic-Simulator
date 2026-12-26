@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "ACADEMIC-BROILER-PRODUCTION-ECONOMICS-INDONESIA-2025-2026",
+  "accessDate": "2026-12-26",
+  "commodityId": "ayam_pedaging",
+  "studies": [
+    {
+      "studyId": "SRAGEN-JIPT-2025",
+      "title": "The Analysis of Production Performance and Economic of Broiler Farming in Sambirejo District, Sragen Regency, Central Java",
+      "authors": [
+        "Imam Budiarto",
+        "Ali Mursyid Wahyu Mulyono",
+        "Ahimsa Kandi Sariri",
+        "Muhammad Husein",
+        "Nguyen Hoang Qui"
+      ],
+      "journal": "Jurnal Ilmiah Peternakan Terpadu",
+      "volume": "13(2)",
+      "pages": "268–281",
+      "publishedAt": "2025-07-01",
+      "doi": "10.23960/jipt.v13i2.p268-281",
+      "url": "https://jurnal.fp.unila.ac.id/index.php/JIPT/article/download/9976/6197",
+      "publisher": "University of Lampung / Indonesian Society of Animal Science",
+      "peerReviewed": true,
+      "studyPeriod": "January–March 2024",
+      "location": "Sambirejo District, Sragen, Central Java",
+      "design": "Survey and direct observation/interview of two closed-house partnership farms; Chicken Park Farm (4,000 birds) and UD Sri Mulyo Farm (3,000 birds).",
+      "production": [
+        {
+          "farm": "Chicken Park Farm",
+          "population": 4000,
+          "feedIntakeKgPerBird": 3.1,
+          "finalBodyWeightKg": 2.04,
+          "fcr": 1.55,
+          "depletionPercent": 2.4
+        },
+        {
+          "farm": "UD Sri Mulyo Farm",
+          "population": 3000,
+          "feedIntakeKgPerBird": 3.39,
+          "finalBodyWeightKg": 2.12,
+          "fcr": 1.63,
+          "depletionPercent": 2.4
+        }
+      ],
+      "economics": [
+        {
+          "farm": "Chicken Park Farm",
+          "population": 4000,
+          "fixedCostIDRPerBird": 2073,
+          "variableCostIDRPerBird": 33262,
+          "totalCostIDRPerBird": 35335,
+          "totalRevenueIDRPerBird": 39107,
+          "netIncomeIDRPerBird": 3772
+        },
+        {
+          "farm": "UD Sri Mulyo Farm",
+          "population": 3000,
+          "fixedCostIDRPerBird": 2260,
+          "variableCostIDRPerBird": 35453,
+          "totalCostIDRPerBird": 37714,
+          "totalRevenueIDRPerBird": 40470,
+          "netIncomeIDRPerBird": 2756
+        }
+      ],
+      "operations": {
+        "housing": "both farms closed-house partnership farms",
+        "coreCompanyProvides": [
+          "DOC",
+          "feed",
+          "vaccines and medicines (OVK)",
+          "technical assistance",
+          "marketing"
+        ],
+        "farmerProvides": [
+          "housing",
+          "labor",
+          "operational support costs"
+        ],
+        "strain": "MB 202 (Lohman Multi Breeder 202), Platinum grade",
+        "feedPhases": [
+          {
+            "feed": "SB10",
+            "ageDays": "1–11"
+          },
+          {
+            "feed": "SB11",
+            "ageDays": "12–21"
+          },
+          {
+            "feed": "SB12",
+            "ageDays": "22–harvest"
+          }
+        ],
+        "fixedCostComponents": [
+          "house and equipment depreciation",
+          "labor wages",
+          "land/building tax"
+        ],
+        "variableCostComponents": [
+          "DOC",
+          "feed",
+          "vaccines and medicines",
+          "rice husk",
+          "harvest wages",
+          "electricity",
+          "lime",
+          "detergent",
+          "disinfectant",
+          "incentives"
+        ]
+      },
+      "qualityFlags": [
+        {
+          "flag": "abstract_table_net_income_difference_conflict",
+          "detail": "Abstract says the net-income difference is Rp2,016/bird, but Table 2 values (Rp3,772 minus Rp2,756) yield Rp1,016/bird.",
+          "handling": "block_net_income_difference_until_author_clarifies"
+        },
+        {
+          "flag": "one_rupiah_cost_rounding",
+          "detail": "UD Sri Mulyo fixed cost Rp2,260 + variable cost Rp35,453 = Rp37,713, while Table 2 reports total cost Rp37,714.",
+          "handling": "preserve_published_values; note_rounding_or_transcription"
+        },
+        {
+          "flag": "small_case_sample",
+          "detail": "Only two farms were surveyed; both are closed-house partnership farms in one district.",
+          "handling": "do_not_generalize_as_national_distribution"
+        },
+        {
+          "flag": "feed_share_narrative_not_farm_table",
+          "detail": "The paper states feed can reach 70% of total cost in partnership farms, but does not provide a farm-specific measured feed-cost share in Table 2.",
+          "handling": "treat_as_narrative_not_measured_case_value"
+        }
+      ]
+    },
+    {
+      "studyId": "BANJARMASIN-JTERNAK-2025",
+      "title": "Quantitative Productivity Analysis Of Broiler Farming Business With System Closed House And System Open House",
+      "authors": [
+        "Muhammad Nizham Pradiptha",
+        "Mudawamah",
+        "Umi Kulsum"
+      ],
+      "journal": "Jurnal Ternak (Animal Science Journal)",
+      "volume": "16(2)",
+      "pages": "253–265",
+      "publishedAt": "2025-12-29",
+      "doi": "10.30736/jt.v16i2.286",
+      "url": "https://jurnalpeternakan.unisla.ac.id/index.php/ternak/article/download/286/168",
+      "publisher": "Universitas Islam Lamongan",
+      "peerReviewed": true,
+      "studyPeriod": "October 2023",
+      "location": "Banjarmasin, South Kalimantan",
+      "design": "Partner-farm maintenance records; 15 replications per housing type, each cage with 6,000 birds (180,000 birds total). Independent t-test.",
+      "systems": [
+        {
+          "housing": "closed_house",
+          "replications": 15,
+          "birdsPerCage": 6000,
+          "depletionHeads": 174,
+          "depletionPercent": 2.9,
+          "harvestedBirds": 5826,
+          "feedIntakeKgPerBird": 2.798,
+          "averageBodyWeightKg": 1.79,
+          "fcr": 1.555,
+          "harvestAgeDays": 32,
+          "densityBirdsPerM2": 13,
+          "performanceIndex": 350
+        },
+        {
+          "housing": "open_house",
+          "replications": 15,
+          "birdsPerCage": 6000,
+          "depletionHeads": 237,
+          "depletionPercent": 3.95,
+          "harvestedBirds": 5763,
+          "feedIntakeKgPerBird": 2.832,
+          "averageBodyWeightKg": 1.74,
+          "fcr": 1.623,
+          "harvestAgeDays": 32,
+          "densityBirdsPerM2": 9,
+          "performanceIndex": 323
+        }
+      ],
+      "statisticalFindings": {
+        "notSignificant": [
+          "depletion",
+          "harvestedBirds",
+          "feedIntake",
+          "averageBodyWeight",
+          "FCR",
+          "harvestAge"
+        ],
+        "significant": [
+          "densityBirdsPerM2",
+          "performanceIndex"
+        ],
+        "alpha": 0.05
+      },
+      "qualityFlags": [
+        {
+          "flag": "directional_means_not_significant",
+          "detail": "Closed-house averages trend better for several metrics, but the paper reports no statistically significant difference for depletion, harvest count, FI, ABW, FCR and harvest age (P>0.05).",
+          "handling": "do_not_claim_universal_closed_house_multiplier"
+        },
+        {
+          "flag": "same_harvest_age",
+          "detail": "Both housing systems averaged 32 days; no cycle-duration advantage was established in this study.",
+          "handling": "keep_harvest_age_separate_from_FCR_and_housing_type"
+        }
+      ]
+    },
+    {
+      "studyId": "MALANG-BIOWEBCONF-2026",
+      "title": "Comparative Analysis of Production Performance and Economic Efficiency between Open and Closed House Broiler Systems under a Partnership Model in Malang Regency, Indonesia",
+      "authors": [
+        "Nanang Febrianto",
+        "Nabila Nur Hidayati",
+        "Muhammad Helmi",
+        "Puji Akhiroh",
+        "Priyo Sugeng Winarto",
+        "Budi Hartono"
+      ],
+      "journal": "BIO Web of Conferences",
+      "volume": "218",
+      "article": "04010",
+      "publishedAt": "2026-02-10",
+      "doi": "10.1051/bioconf/202621804010",
+      "url": "https://scholar.ub.ac.id/en/publications/comparative-analysis-of-production-performance-and-economic-effic/",
+      "publisher": "EDP Sciences / Universitas Brawijaya",
+      "peerReviewed": true,
+      "studyPeriod": "Conference study presented 5 November 2025; publication 10 February 2026",
+      "location": "Malang Regency, East Java",
+      "design": "Case study using farm records, financial reports, direct interviews with farm managers and field observations; partnership model.",
+      "systems": [
+        {
+          "housing": "closed_house",
+          "fcr": 1.51,
+          "finalBodyWeightKg": 2.1,
+          "depletionPercent": 3.1,
+          "performanceIndex": 421.13
+        },
+        {
+          "housing": "open_house",
+          "fcr": 1.62,
+          "finalBodyWeightKg": 2.06,
+          "depletionPercent": 3.6,
+          "performanceIndex": 350.24
+        }
+      ],
+      "costStructure": {
+        "variableCostsShareOfTotalPercent": ">97",
+        "feedShareOfTotalCostPercent": "73.5–74.3",
+        "docShareOfTotalCostPercent": "18.6–19.9",
+        "nominalTotalProductionCostsIDR": {
+          "small": {
+            "closedHouse": 638900000,
+            "openHouse": 206900000
+          },
+          "medium": {
+            "closedHouse": 1596000000,
+            "openHouse": 397400000
+          },
+          "large": {
+            "closedHouse": 2243000000,
+            "openHouse": 1014000000
+          }
+        },
+        "scaleBirdCounts": "not reported in abstract; do not normalize nominal totals per bird"
+      },
+      "qualityFlags": [
+        {
+          "flag": "no_scale_denominators",
+          "detail": "Nominal cost totals are reported by small/medium/large scale but the abstract does not supply bird counts or period denominator.",
+          "handling": "do_not_convert_to_per_bird_cost"
+        },
+        {
+          "flag": "single_regency_case_study",
+          "detail": "The comparison is a partnership-model case study in Malang Regency, not a national randomized trial.",
+          "handling": "research_only"
+        }
+      ]
+    }
+  ],
+  "crossStudySynthesis": {
+    "observedFcrRange": [
+      1.51,
+      1.63
+    ],
+    "observedFeedIntakeRangeKgPerBird": [
+      2.798,
+      3.39
+    ],
+    "observedDepletionRangePercent": [
+      2.4,
+      3.95
+    ],
+    "harvestAgeDaysObserved": [
+      32
+    ],
+    "feedShareOfTotalCostObservedPercent": "73.5–74.3 (Malang study only)",
+    "docShareOfTotalCostObservedPercent": "18.6–19.9 (Malang study only)",
+    "interpretation": "These ranges come from different regions, years, strains, farm sizes, housing conditions, partnership contracts and harvest weights. They are research envelopes, not interchangeable runtime constants.",
+    "closedHouseConclusion": "Closed-house averages are better in the Malang and Banjarmasin studies, but Banjarmasin reports no statistically significant difference for most performance variables. Do not apply a fixed closed-house productivity multiplier."
+  },
+  "promotionGate": "research_only",
+  "runtimeParametersPromoted": false
+}
