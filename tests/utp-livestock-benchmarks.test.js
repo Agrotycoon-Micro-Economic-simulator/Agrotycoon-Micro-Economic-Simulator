@@ -93,7 +93,7 @@ assert.equal(broiler.derived.costComponentSumThousandRp, 126445.07);
 assert.equal(broiler.derived.costComponentSumMinusPublishedCostThousandRp, 0.01);
 
 const nativeChicken = dataset.records.nativeChickenPerHead;
-assert.equal(nativeChicken.table, "Table 8.3.7");
+assert.equal(nativeChicken.table, "Table 8.3.7, printed p.120");
 assert.equal(nativeChicken.reported.productionValueThousandRp, 34.15);
 assert.equal(nativeChicken.reported.productionCostThousandRp, 15.61);
 assert.equal(nativeChicken.reported.publishedIncomeThousandRp, 18.53);
