@@ -648,30 +648,34 @@
   function buildUtpLivestockCostPerHeadPreview(data,commodityId,unitEconomics){
     const dataset=data&&data.livestockBenchmarksUtp2024;
     const records=dataset&&dataset.records||{};
-    const mapping={sapi_potong:"beefCattlePerHead",sapi_perah:"dairyCattlePerHead",kambing:"meatGoatPerHead",domba:"meatSheepPerHead"};
+    const mapping={sapi_potong:"beefCattlePerHead",sapi_perah:"dairyCattlePerHead",kambing:"meatGoatPerHead",domba:"meatSheepPerHead",ayam_pedaging:"broilerPer5000Heads"};
     const recordKey=mapping[commodityId];
     const record=recordKey?records[recordKey]:null;
-    if(!record||record.denominator!=="per head"||!record.reported||!record.costComponentsThousandRp||
+    if(!record||!record.denominator||!record.reported||!record.costComponentsThousandRp||
        !unitEconomics||typeof unitEconomics.previewPublishedCostPerDenominatorHead!=="function")return null;
+    const denominatorHeads=Number(record.denominatorHeads||1);
+    if(!Number.isFinite(denominatorHeads)||denominatorHeads<=0)return null;
     const values={productionValue:record.reported.productionValueThousandRp,productionCost:record.reported.productionCostThousandRp,
       publishedIncome:record.reported.publishedIncomeThousandRp,feedCost:record.reported.feedCostThousandRp};
     const normalized=unitEconomics.previewPublishedCostPerDenominatorHead({sourceId:"BPS-LIVESTOCK-IN-FIGURES-2025-UTP-"+recordKey.toUpperCase(),
-      sourceLocator:record.table,referencePeriod:dataset.referencePeriod,denominator:record.denominator,denominatorHeads:1,
+      sourceLocator:record.table,referencePeriod:dataset.referencePeriod,denominator:record.denominator,denominatorHeads,
       sourceMoneyUnit:"thousand IDR",values});
     const round=n=>Number(n.toFixed(6));
     const components=Object.freeze(Object.fromEntries(Object.entries(record.costComponentsThousandRp).map(([key,value])=>[key,round(value*1000)])));
-    const componentsPerHead=Object.freeze(Object.assign({},components));
+    const componentsPerHead=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,round(value/denominatorHeads)])));
     const reportedCostRp=normalized.perDenominatorHeadRp.productionCost;
     const componentSumThousand=Number(record.derived&&record.derived.costComponentSumThousandRp);
     const componentSumRp=Number.isFinite(componentSumThousand)?round(componentSumThousand*1000):null;
     const componentDifferenceRp=Number.isFinite(Number(record.derived&&record.derived.costComponentSumMinusPublishedCostThousandRp))?round(Number(record.derived.costComponentSumMinusPublishedCostThousandRp)*1000):null;
+    const componentSumPerHeadRp=componentSumRp===null?null:round(componentSumRp/denominatorHeads);
+    const componentDifferencePerHeadRp=componentDifferenceRp===null?null:round(componentDifferenceRp/denominatorHeads);
     const shares=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,reportedCostRp>0?round(value/reportedCostRp*100):null])));
     return Object.freeze({status:"research_utp_livestock_cost_normalized_per_head",source:Object.freeze(Object.assign({},dataset.source||{})),
       sourceKey:"livestockBenchmarksUtp2024",sourceRecordKey:recordKey,commodityId,productForm:record.commodity,sourceLocator:record.table,
-      referencePeriod:dataset.referencePeriod,denominator:record.denominator,sourceVerificationStatus:dataset.source.qualityStatus,
+      referencePeriod:dataset.referencePeriod,denominator:record.denominator,denominatorHeads,sourceVerificationStatus:dataset.source.qualityStatus,
       reported:normalized,reportedProductionCostRpPerHead:reportedCostRp,costComponentsRpPerHead:componentsPerHead,
       sourceCostComponentSumThousandRp:componentSumThousand,sourceCostComponentSumRp:componentSumRp,
-      sourceCostComponentDifferenceFromReportedCostRp:componentDifferenceRp,costComponentSharesPct:shares,
+      sourceCostComponentDifferenceFromReportedCostRp:componentDifferenceRp,costComponentSumRpPerHead:componentSumPerHeadRp,costComponentDifferenceFromReportedCostRpPerHead:componentDifferencePerHeadRp,costComponentSharesPct:shares,
       costComponentShareSumPct:round(Object.values(shares).reduce((sum,value)=>sum+(value===null?0:value),0)),
       sourceDerivedAudit:Object.freeze(Object.assign({},record.derived||{})),runtimeCostApplied:false,hppEligible:false,
       perCycleCostEligible:false,physicalOutputDenominatorAvailable:false,gameParameterApproved:false,sourceObservationMutated:false});
