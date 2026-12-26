@@ -1,0 +1,560 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3",
+  "source": {
+    "publisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
+    "title": "Statistik Peternakan dan Kesehatan Hewan 2025 / Livestock and Animal Health Statistics 2025",
+    "issn": "2964-1047",
+    "volume": "4 Tahun 2025",
+    "publishedAt": "2025-12-29",
+    "url": "https://repository.pertanian.go.id/server/api/core/bitstreams/03657425-456b-450d-be42-11674be756d4/content",
+    "repositoryRecord": "https://repository.pertanian.go.id/items/9a664664-283a-4ec0-bca3-b4c499fc2149",
+    "accessedAt": "2026-12-26"
+  },
+  "period": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "frequency": "annual_average"
+  },
+  "geography": {
+    "level": "province",
+    "coverage": "source-specific central provinces only; do not infer missing province coverage"
+  },
+  "marketStage": "producer",
+  "datasets": [
+    {
+      "table": "3A.1",
+      "printedPage": 32,
+      "productForm": "sapi hidup",
+      "commodityId": "sapi_potong",
+      "marketStage": "producer_liveweight",
+      "unit": "IDR/kgBH",
+      "unitMeaning": "Rupiah per kilogram berat hidup",
+      "rows": [
+        {
+          "province": "Sumatera Utara",
+          "values": {
+            "2020": 47311,
+            "2021": 52880,
+            "2022": 57039,
+            "2023": 56475,
+            "2024": 56667
+          }
+        },
+        {
+          "province": "Sumatera Barat",
+          "values": {
+            "2020": 45475,
+            "2021": 48949,
+            "2022": 53882,
+            "2023": 54080,
+            "2024": 54033
+          }
+        },
+        {
+          "province": "Sumatera Selatan",
+          "values": {
+            "2020": 50251,
+            "2021": 52859,
+            "2022": 53542,
+            "2023": 55470,
+            "2024": 53112
+          }
+        },
+        {
+          "province": "Bengkulu",
+          "values": {
+            "2020": 46137,
+            "2021": 45393,
+            "2022": 45343,
+            "2023": 45743,
+            "2024": 47895
+          }
+        },
+        {
+          "province": "Lampung",
+          "values": {
+            "2020": 43057,
+            "2021": 47554,
+            "2022": 49450,
+            "2023": 49087,
+            "2024": 47219
+          }
+        },
+        {
+          "province": "Jawa Barat",
+          "values": {
+            "2020": 46763,
+            "2021": 49996,
+            "2022": 58259,
+            "2023": 56897,
+            "2024": 56000
+          }
+        },
+        {
+          "province": "Jawa Tengah",
+          "values": {
+            "2020": 45659,
+            "2021": 46150,
+            "2022": 49711,
+            "2023": 50357,
+            "2024": 49546
+          }
+        },
+        {
+          "province": "DI Yogyakarta",
+          "values": {
+            "2020": 44091,
+            "2021": 45763,
+            "2022": 47607,
+            "2023": 46495,
+            "2024": 47667
+          }
+        },
+        {
+          "province": "Jawa Timur",
+          "values": {
+            "2020": 45436,
+            "2021": 45594,
+            "2022": 47505,
+            "2023": 48260,
+            "2024": 50762
+          }
+        },
+        {
+          "province": "Banten",
+          "values": {
+            "2020": 44500,
+            "2021": 50413,
+            "2022": 58220,
+            "2023": 57533,
+            "2024": 56855
+          }
+        },
+        {
+          "province": "Bali",
+          "values": {
+            "2020": 40849,
+            "2021": 42144,
+            "2022": 43725,
+            "2023": 44244,
+            "2024": 42833
+          }
+        },
+        {
+          "province": "Nusa Tenggara Barat",
+          "values": {
+            "2020": 50387,
+            "2021": 50715,
+            "2022": 50469,
+            "2023": 50268,
+            "2024": 49511
+          }
+        },
+        {
+          "province": "Nusa Tenggara Timur",
+          "values": {
+            "2020": 32714,
+            "2021": 34461,
+            "2022": 41144,
+            "2023": 40464,
+            "2024": 40800
+          }
+        },
+        {
+          "province": "Kalimantan Selatan",
+          "values": {
+            "2020": 51181,
+            "2021": 51736,
+            "2022": 59122,
+            "2023": 60086,
+            "2024": 59415
+          }
+        },
+        {
+          "province": "Kalimantan Timur",
+          "values": {
+            "2020": 46461,
+            "2021": 48468,
+            "2022": 59357,
+            "2023": 60967,
+            "2024": 63663
+          }
+        },
+        {
+          "province": "Sulawesi Selatan",
+          "values": {
+            "2020": 44948,
+            "2021": 45563,
+            "2022": 48069,
+            "2023": 48702,
+            "2024": 50027
+          }
+        }
+      ],
+      "national": {
+        "values": {
+          "2020": 45326,
+          "2021": 47415,
+          "2022": 51403,
+          "2023": 51571,
+          "2024": 51625
+        }
+      }
+    },
+    {
+      "table": "3A.2",
+      "printedPage": 33,
+      "productForm": "ayam broiler hidup/livebird",
+      "commodityId": "ayam_pedaging",
+      "marketStage": "producer_livebird",
+      "unit": "IDR/kgBH",
+      "unitMeaning": "Rupiah per kilogram berat hidup",
+      "rows": [
+        {
+          "province": "Sumatera Utara",
+          "values": {
+            "2020": 18270,
+            "2021": 19606,
+            "2022": 19393,
+            "2023": 20505,
+            "2024": 22576
+          }
+        },
+        {
+          "province": "Sumatera Barat",
+          "values": {
+            "2020": 18647,
+            "2021": 20837,
+            "2022": 18970,
+            "2023": 20007,
+            "2024": 21781
+          }
+        },
+        {
+          "province": "Sumatera Selatan",
+          "values": {
+            "2020": 20095,
+            "2021": 19571,
+            "2022": 20636,
+            "2023": 21096,
+            "2024": 21440
+          }
+        },
+        {
+          "province": "Lampung",
+          "values": {
+            "2020": 19756,
+            "2021": 20188,
+            "2022": 19463,
+            "2023": 20696,
+            "2024": 21933
+          }
+        },
+        {
+          "province": "Jawa Barat",
+          "values": {
+            "2020": 17942,
+            "2021": 18963,
+            "2022": 19520,
+            "2023": 21375,
+            "2024": 22631
+          }
+        },
+        {
+          "province": "Jawa Tengah",
+          "values": {
+            "2020": 16645,
+            "2021": 17943,
+            "2022": 17959,
+            "2023": 19578,
+            "2024": 19944
+          }
+        },
+        {
+          "province": "DI Yogyakarta",
+          "values": {
+            "2020": 17644,
+            "2021": 18892,
+            "2022": 18714,
+            "2023": 20588,
+            "2024": 20640
+          }
+        },
+        {
+          "province": "Jawa Timur",
+          "values": {
+            "2020": 17463,
+            "2021": 18656,
+            "2022": 18671,
+            "2023": 19991,
+            "2024": 20238
+          }
+        },
+        {
+          "province": "Banten",
+          "values": {
+            "2020": 18397,
+            "2021": 19418,
+            "2022": 19523,
+            "2023": 20875,
+            "2024": 22349
+          }
+        },
+        {
+          "province": "Bali",
+          "values": {
+            "2020": 19556,
+            "2021": 21727,
+            "2022": 22274,
+            "2023": 22503,
+            "2024": 22611
+          }
+        },
+        {
+          "province": "Nusa Tenggara Barat",
+          "values": {
+            "2020": 21701,
+            "2021": 22271,
+            "2022": 22572,
+            "2023": 22292,
+            "2024": 22631
+          }
+        },
+        {
+          "province": "Kalimantan Selatan",
+          "values": {
+            "2020": 21162,
+            "2021": 22531,
+            "2022": 23482,
+            "2023": 24222,
+            "2024": 22018
+          }
+        },
+        {
+          "province": "Kalimantan Timur",
+          "values": {
+            "2020": 23015,
+            "2021": 24317,
+            "2022": 25801,
+            "2023": 26895,
+            "2024": 26173
+          }
+        },
+        {
+          "province": "Sulawesi Selatan",
+          "values": {
+            "2020": 20758,
+            "2021": 20820,
+            "2022": 20198,
+            "2023": 21350,
+            "2024": 21973
+          }
+        }
+      ],
+      "national": {
+        "values": {
+          "2020": 19361,
+          "2021": 20410,
+          "2022": 20513,
+          "2023": 21570,
+          "2024": 22067
+        }
+      }
+    },
+    {
+      "table": "3A.3",
+      "printedPage": 34,
+      "productForm": "telur ayam ras petelur/layer",
+      "commodityId": "ayam_petelur",
+      "marketStage": "producer_layer_egg",
+      "unit": "IDR/kg",
+      "rows": [
+        {
+          "province": "Sumatera Utara",
+          "values": {
+            "2020": 18828,
+            "2021": 19859,
+            "2022": 21606,
+            "2023": 23037,
+            "2024": 23386
+          }
+        },
+        {
+          "province": "Sumatera Barat",
+          "values": {
+            "2020": 20043,
+            "2021": 19899,
+            "2022": 23527,
+            "2023": 24311,
+            "2024": 24296
+          }
+        },
+        {
+          "province": "Sumatera Selatan",
+          "values": {
+            "2020": 19493,
+            "2021": 18882,
+            "2022": 22889,
+            "2023": 24716,
+            "2024": 24869
+          }
+        },
+        {
+          "province": "Lampung",
+          "values": {
+            "2020": 21023,
+            "2021": 20796,
+            "2022": 25017,
+            "2023": 25639,
+            "2024": 25963
+          }
+        },
+        {
+          "province": "Kepulauan Riau",
+          "values": {
+            "2020": 20906,
+            "2021": 22237,
+            "2022": 25860,
+            "2023": 27506,
+            "2024": 28095
+          }
+        },
+        {
+          "province": "Jawa Barat",
+          "values": {
+            "2020": 21028,
+            "2021": 19899,
+            "2022": 24672,
+            "2023": 24715,
+            "2024": 24128
+          }
+        },
+        {
+          "province": "Jawa Tengah",
+          "values": {
+            "2020": 20631,
+            "2021": 19328,
+            "2022": 24736,
+            "2023": 25042,
+            "2024": 24756
+          }
+        },
+        {
+          "province": "DI Yogyakarta",
+          "values": {
+            "2020": 20442,
+            "2021": 19299,
+            "2022": 24546,
+            "2023": 24852,
+            "2024": 24563
+          }
+        },
+        {
+          "province": "Jawa Timur",
+          "values": {
+            "2020": 20089,
+            "2021": 18867,
+            "2022": 24282,
+            "2023": 24612,
+            "2024": 24180
+          }
+        },
+        {
+          "province": "Banten",
+          "values": {
+            "2020": 21674,
+            "2021": 20082,
+            "2022": 25361,
+            "2023": 25601,
+            "2024": 25366
+          }
+        },
+        {
+          "province": "Bali",
+          "values": {
+            "2020": 20242,
+            "2021": 20497,
+            "2022": 24712,
+            "2023": 25770,
+            "2024": 26003
+          }
+        },
+        {
+          "province": "Nusa Tenggara Barat",
+          "values": {
+            "2020": 21877,
+            "2021": 22452,
+            "2022": 25988,
+            "2023": 27470,
+            "2024": 27169
+          }
+        },
+        {
+          "province": "Kalimantan Selatan",
+          "values": {
+            "2020": 22831,
+            "2021": 22241,
+            "2022": 26853,
+            "2023": 27815,
+            "2024": 27508
+          }
+        },
+        {
+          "province": "Kalimantan Timur",
+          "values": {
+            "2020": 23617,
+            "2021": 23561,
+            "2022": 27297,
+            "2023": 28270,
+            "2024": 28201
+          }
+        },
+        {
+          "province": "Sulawesi Selatan",
+          "values": {
+            "2020": 20430,
+            "2021": 19862,
+            "2022": 24490,
+            "2023": 24820,
+            "2024": 24598
+          }
+        }
+      ],
+      "national": {
+        "values": {
+          "2020": 20877,
+          "2021": 20517,
+          "2022": 24789,
+          "2023": 25612,
+          "2024": 25539
+        }
+      }
+    }
+  ],
+  "methodology": {
+    "producerPriceDefinition": "Farm-gate price obtained by livestock farmers before transport, distribution or other added costs.",
+    "producerPriceSource": "Directorate General of Livestock and Animal Health Services, according to the source footnotes for Tables 3A.1–3A.3.",
+    "consumerPriceSource": "Bank Indonesia, according to technical note 1.",
+    "sourceAttributionConflict": "Technical note 6 also states that producer and consumer price data in the book were downloaded from PIHPS Nasional as of 22 April 2025. Preserve this general note alongside the table-specific source footnotes; do not resolve the attribution conflict without further evidence.",
+    "coverage": "Producer prices are collected in selected production-centre provinces, not all 38 provinces. The rows in each table are the source's actual coverage; no missing provinces are fabricated."
+  },
+  "dataQualityFlags": [
+    {
+      "flag": "source_attribution_note_conflict",
+      "detail": "Table footnotes attribute producer price series to Ditjen PKH, while technical note 6 says producer and consumer price data were downloaded from PIHPS Nasional as of 22 April 2025.",
+      "handling": "preserve_both_statements_and_require_source_clarification_before_exclusive_attribution"
+    }
+  ],
+  "extractionNotes": [
+    "These are 2020–2024 annual-average observations published in the 2025 book, not 2025 price observations.",
+    "Producer-stage prices are not consumer prices, liveweight and carcass/meat prices are not interchangeable, and eggs remain a distinct per-kg producer product.",
+    "Coverage is selected production-centre provinces only; table row counts are 16, 14 and 15 respectively.",
+    "No missing province is imputed; no game-price, HPP, floor/ceiling, recipe or runtime parameter is derived."
+  ]
+}

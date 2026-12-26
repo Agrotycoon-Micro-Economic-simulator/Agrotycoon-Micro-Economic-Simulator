@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,96);
+ assert.equal(result.sourceCount,97);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -599,4 +599,23 @@ test('Kementan Tables 5.45–5.47 retain duck egg, powdered milk unit conflict a
  assert.equal(data.datasets[2].rows.find(x=>x.province==='Kalimantan Selatan').values[2024],11862);
  assert.equal(data.datasets[2].rows.find(x=>x.province==='Maluku Utara').values[2024],5054);
  assert.equal(data.datasets.every(x=>x.commodityId===null),true);
+});
+
+
+test('Kementan Livestock Statistics 2025 preserves selected-province producer prices and farm-gate stages',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
+ assert.ok(source.claims.some(c=>c.status==='not_verifiable'&&c.operationalEligibility==='blocked'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json'),'utf8'));
+ assert.equal(data.datasets[0].rows.length,16);
+ assert.equal(data.datasets[1].rows.length,14);
+ assert.equal(data.datasets[2].rows.length,15);
+ assert.equal(data.datasets[0].national.values[2024],51625);
+ assert.equal(data.datasets[1].national.values[2024],22067);
+ assert.equal(data.datasets[2].national.values[2024],25539);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Nusa Tenggara Timur').values[2024],40800);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Kalimantan Timur').values[2024],26173);
+ assert.equal(data.datasets[2].rows.find(x=>x.province==='Kalimantan Timur').values[2024],28201);
+ assert.equal(data.datasets.every(x=>x.marketStage.startsWith('producer_')),true);
 });

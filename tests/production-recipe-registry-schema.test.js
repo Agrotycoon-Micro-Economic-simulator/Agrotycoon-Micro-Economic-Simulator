@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 96);
+  assert.equal(registry.sourceRecords.length, 97);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -101,7 +101,11 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer4344);
   assert.deepEqual(kementanConsumer4344.commodityIds,['ayam_petelur']);
   assert.ok(kementanConsumer4344.claims.every(claim=>claim.operationalEligibility==='research_only'));
-  const kementanConsumer4547=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-45-5-47');
+  const kementanLivestockProducer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3');
+  assert.ok(kementanLivestockProducer);
+  assert.deepEqual(kementanLivestockProducer.commodityIds,['sapi_potong','ayam_pedaging','ayam_petelur']);
+  assert.ok(kementanLivestockProducer.claims.some(claim=>claim.status==='not_verifiable'&&claim.operationalEligibility==='blocked'));
+    const kementanConsumer4547=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-45-5-47');
   assert.ok(kementanConsumer4547);
   assert.deepEqual(kementanConsumer4547.commodityIds,[]);
   assert.ok(kementanConsumer4547.claims.some(claim=>claim.status==='not_verifiable'&&claim.operationalEligibility==='blocked'));

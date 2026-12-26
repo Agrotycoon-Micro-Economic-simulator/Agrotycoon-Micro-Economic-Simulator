@@ -4873,6 +4873,58 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-TABLES-3A1-3A3",
+      "sourceType": "official_statistics",
+      "title": "Statistik Peternakan dan Kesehatan Hewan 2025 — Producer Price Tables 3A.1–3A.3",
+      "creatorPublisher": "Direktorat Jenderal Peternakan dan Kesehatan Hewan, Kementerian Pertanian Republik Indonesia",
+      "sourceLocator": "https://repository.pertanian.go.id/server/api/core/bitstreams/03657425-456b-450d-be42-11674be756d4/content",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "sapi_potong",
+        "ayam_pedaging",
+        "ayam_petelur"
+      ],
+      "applicabilityScope": "producer_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-3A1-C01",
+          "claimType": "price",
+          "statement": "Table 3A.1 reports annual-average producer/farm-gate prices for live cattle across 16 production-centre provinces for 2020–2024, Rp/kgBH. National averages: Rp45,326; Rp47,415; Rp51,403; Rp51,571; Rp51,625.",
+          "locator": "Printed page 32, Table 3A.1; data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-3A2-C01",
+          "claimType": "price",
+          "statement": "Table 3A.2 reports annual-average producer/farm-gate prices for live broiler chickens across 14 production-centre provinces for 2020–2024, Rp/kgBH. National averages: Rp19,361; Rp20,410; Rp20,513; Rp21,570; Rp22,067.",
+          "locator": "Printed page 33, Table 3A.2; data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-3A3-C01",
+          "claimType": "price",
+          "statement": "Table 3A.3 reports annual-average producer prices for layer eggs across 15 production-centre provinces for 2020–2024, Rp/kg. National averages: Rp20,877; Rp20,517; Rp24,789; Rp25,612; Rp25,539.",
+          "locator": "Printed page 34, Table 3A.3; data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-LIVESTOCK-PRODUCER-PRICE-2020-2024-METHOD-C01",
+          "claimType": "disclaimer",
+          "statement": "The publication defines producer price as the farm-gate price received by farmers before transport/distribution/added costs. Table footnotes attribute producer data to Ditjen PKH, while technical note 6 also mentions PIHPS as the download source for producer and consumer price data; source attribution is preserved as a conflict.",
+          "locator": "Printed pages 29–30 and table footnotes on pages 32–34; data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
