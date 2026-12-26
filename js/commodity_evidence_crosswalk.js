@@ -643,6 +643,29 @@
     });
     return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},bundle.source||{})),period:Object.freeze(Object.assign({},bundle.period||{})),sourceAttributionConflict:bundle.sourceAttributionConflict||null,producerDefinition:bundle.producerDefinition||null,consumerDefinition:bundle.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
   }
+  // Kementan Pusdatin national monthly series; preserve source units and never derive regional factors.
+  function buildKementanPusdatinLivestockPricePreview(data,commodityId){
+    const dataset=data&&data.kementanPusdatinLivestockProducerPrices2025;
+    if(!dataset||!Array.isArray(dataset.records))return null;
+    const mapping={ayam_broiler:"ayam_pedaging",telur_ayam_ras:"ayam_petelur"};
+    const selected=dataset.records.filter(record=>commodityId==null||mapping[record.key]===commodityId);
+    const records=selected.map(record=>Object.freeze({
+      recordKey:record.key,commodityLabel:record.label,mappedCommodityId:mapping[record.key]||null,
+      productForm:record.stage==="producer_live_animal"?"live_animal_form_unspecified":"eggs",
+      sourceUnit:record.unit,marketStage:record.stage,geography:"Indonesia_national",
+      baseline:Object.freeze(Object.assign({},record.baseline)),
+      monthlyObservations:Object.freeze(dataset.periods.map((period,index)=>Object.freeze({period,value:record.values[index],unit:record.unit}))),
+      source:Object.freeze(Object.assign({},dataset.source)),
+      translationUse: mapping[record.key]===commodityId&&commodityId!=null?"national_same_stage_observation_only":"source_only_unmapped_no_inference",
+      runtimeEligible:false,gameParameterApproved:false,regionalFactorCalculated:false,
+      unitConversionApplied:false,sourceObservationMutated:false
+    }));
+    return Object.freeze({status:"research_only_national_monthly_producer_price_preview",
+      commodityId:commodityId||null,source:Object.freeze(Object.assign({},dataset.source)),
+      periods:Object.freeze(dataset.periods.slice()),records:Object.freeze(records),
+      sourceRecordCount:records.length,nationalSeriesOnly:true,regionalFactorsCalculated:false,
+      runtimePriceApplied:false,gameParameterApproved:false,runtimeEligible:false});
+  }
   // Normalize exact BPS UTP per-head livestock observations using the existing denominator helper.
   // Only exact species/form mappings are included; source-period head averages are not per-cycle HPP.
   function buildUtpLivestockCostPerHeadPreview(data,commodityId,unitEconomics){
@@ -906,6 +929,7 @@
       const livestockCostStructureApi=root.AgroLivestockCostStructure||null;
       const broilerAcademicEvidence=item.id==="ayam_pedaging"&&livestockCostStructureApi&&typeof livestockCostStructureApi.getBroilerAcademicEvidence==="function"
         ?livestockCostStructureApi.getBroilerAcademicEvidence():null;
+      const kementanPusdatinLivestockPricePreview=buildKementanPusdatinLivestockPricePreview(root.REAL_ECONOMIC_DATA||{},item.id);
       const broilerAcademicTranslationPreview=broilerAcademicEvidence
         ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null):null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
@@ -953,6 +977,7 @@
         annualProductionEvidence,
         livestockPriceTranslationPreview,
         utpLivestockCostPerHeadPreview,
+        kementanPusdatinLivestockPricePreview,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
          utlOilPalmCostTranslationPreview,
@@ -1076,7 +1101,7 @@
     return translator.translateEvidenceToGameParameter(evidence,design);
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildKementanLivestockPriceTranslationPreview,buildUtpLivestockCostPerHeadPreview,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildKementanLivestockPriceTranslationPreview,buildKementanPusdatinLivestockPricePreview,buildUtpLivestockCostPerHeadPreview,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
