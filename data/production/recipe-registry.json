@@ -869,15 +869,14 @@
       "sourceType": "academic_publication",
       "title": "Efektivitas Maggot (Hermetia illucens) sebagai Pakan Lele dengan Metode Budikdamber",
       "creatorPublisher": "Kurniawan & Agustin — Jurnal Agroekoteknologi dan Agribisnis, Polbangtan Bogor",
-      "sourceLocator": "https://sinta.kemdiktisaintek.go.id/journals/profile/9439",
+      "sourceLocator": "https://doi.org/10.51852/bv40xe75",
       "libraryFileId": null,
       "publishedAt": "2025-12-31",
       "accessedAt": "2026-12-25",
       "sourceContext": "academic_study",
       "verificationStatus": "corroborated",
       "commodityIds": [
-        "lele",
-        "kangkung"
+        "lele"
       ],
       "applicabilityScope": "direct_observation",
       "claims": [
@@ -904,6 +903,46 @@
           "locator": "SINTA official journal profile 9439, article listing lines 37–40; secondary ResearchGate copy noted for metadata discrepancy.",
           "status": "corroborated",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C04",
+          "claimType": "process",
+          "statement": "Unit maggot menggunakan rumah 4 × 2 m dengan ruang pembesaran dan ruang peneluran; panen larva sekitar 14–15 hari. Ini deskripsi proses skala penelitian, bukan desain kapasitas komersial.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, metode budidaya maggot."
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C05",
+          "claimType": "business_model",
+          "statement": "Eksperimen budikdamber menggunakan 9 ember berkapasitas 80 L dengan 60 L air dan 60 ekor lele per ember; tiga perlakuan pakan (pelet, maggot segar, campuran 50:50), masing-masing tiga ulangan; benih 9–10 cm; pakan dua kali/hari sebesar 3% biomassa; penggantian air 30 L tiap dua minggu; pengamatan sampai 19 minggu.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, metode budikdamber dan rancangan perlakuan."
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C06",
+          "claimType": "yield",
+          "statement": "Bobot akhir rata-rata yang dilaporkan: pelet 151,52 g/ekor; maggot segar 129,72 g/ekor; campuran 50:50 140,70 g/ekor. Artikel menyatakan tidak berbeda nyata pada pengujian akhir; ini bukan bukti ekuivalensi biologis dan tidak memberikan FCR atau biaya pakan.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, tabel pertumbuhan lele dan hasil uji statistik."
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C07",
+          "claimType": "disclaimer",
+          "statement": "Tanaman pendamping yang diuji adalah pakcoy, bukan kangkung. Jangan petakan klaim hasil pakcoy ke komoditas kangkung. Studi tidak menyediakan HPP, biaya maggot, BOM pelet, CAPEX, FCR atau biaya usaha lengkap.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, bagian budikdamber dan tanaman pakcoy."
+        },
+        {
+          "claimId": "JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025-C08",
+          "claimType": "disclaimer",
+          "statement": "Terdapat konflik metadata DOI: indeks/publisher mencantumkan 10.51852/bv40xe75, sedangkan halaman judul PDF mencetak 10.51852/638msh59. Kedua identitas harus dipertahankan sebagai discrepancy sampai publisher mengonfirmasi.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Publisher index/DOI resolver dibandingkan dengan halaman judul PDF."
         }
       ]
     },
@@ -1531,12 +1570,52 @@
           "locator": "Abstract and full-text PDF link; detailed cost-boundary extraction pending.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C04",
+          "claimType": "capacity",
+          "statement": "Mesin memiliki kapasitas rancangan 250 kg pakan per hari; produksi rencana aktual 50 kg/hari, sehingga utilisasi kapasitas 20%. Basis studi: 240 hari produksi/tahun dan output pakan 12.000 kg/tahun.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, bagian kapasitas produksi dan analisis usaha; 50 kg/hari × 240 hari."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C05",
+          "claimType": "business_model",
+          "statement": "Operasi memakai 4 pekerja; waktu kerja 5 jam 25 menit/hari; dua batch/hari; proses penggilingan sekitar 90 menit per batch. Angka merupakan kasus studi usaha pakan unggas, bukan standar pabrik.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, uraian proses produksi dan tenaga kerja."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C06",
+          "claimType": "ingredient",
+          "statement": "Bahan yang disebut: maggot BSF, azolla, bungkil kedelai dari limbah tempe, dan dedak padi. Studi menyebut 6.000 kg maggot/tahun dipakai sebagai input pakan dan produksi maggot 12.000 kg/tahun; rasio resep, kadar air, basis segar/kering dan alokasi sisa maggot tidak dipublikasikan secara memadai.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, uraian bahan baku dan kapasitas produksi maggot."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C07",
+          "claimType": "cost",
+          "statement": "Studi melaporkan investasi awal Rp27.368.000, HPP pakan Rp11.655/kg, harga jual Rp14.000/kg, BEP 8.135 kemasan, NPV Rp134.895.741, IRR 43,79%, Net B/C 1,16, payback period 1,356 tahun, horizon 10 tahun dan diskonto 5,75%. Nilai adalah kasus pabrik pakan unggas; tidak ada rincian BOM dan rincian biaya per komponen yang cukup untuk transfer langsung.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Full text, tabel analisis kelayakan dan HPP."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-FEED-FEASIBILITY-2026-C08",
+          "claimType": "disclaimer",
+          "statement": "Klaim margin 20% pada artikel setara markup sekitar 20,12% atas HPP (14.000/11.655−1), tetapi gross margin terhadap harga jual hanya sekitar 16,75% ((14.000−11.655)/14.000). Jangan simpan 20% sebagai gross margin. Rincian bahan, mesin, depresiasi, energi, upah per pos dan BOM belum lengkap.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Rekalkulasi dari HPP dan harga jual yang dilaporkan; full text, tabel kelayakan."
         }
       ],
       "commodityIds": [
         "ayam_pedaging"
       ],
-      "applicabilityScope": "direct_observation"
+      "applicabilityScope": "related_input"
     },
     {
       "sourceRecordId": "SPORA-FEED-DASHBOARD-2026",
@@ -3284,6 +3363,339 @@
         "madu"
       ],
       "applicabilityScope": "subsector_macro"
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-LELE-PALEMBANG-2026",
+      "sourceType": "academic_publication",
+      "title": "Profitability Under Cost Intensity: Evidence from Catfish Farming in Palembang, Indonesia",
+      "creatorPublisher": "Anilda Satya Ningrum, Desi Aryani, Mohamad Amin — Saintek Perikanan, Vol. 22 No. 1, pp. 68–75 (2026)",
+      "sourceLocator": "https://doi.org/10.14710/ijfst.22.1.68-75",
+      "publishedAt": "2026-02-03",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C01",
+          "claimType": "business_model",
+          "statement": "Survei kuantitatif terhadap 60 rumah tangga pembudidaya lele yang dipilih purposive di Sukarami (17), Sematang Borang (17), Gandus (13) dan Plaju (13), Kota Palembang; data lapangan Januari–Juni 2025; kolam tanah dengan hapa; siklus sekitar 3–4 bulan dan empat siklus/tahun.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode dan lokasi penelitian, pp. 69–70."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C02",
+          "claimType": "quantity",
+          "statement": "Rata-rata panen yang dilaporkan 1.385 kg per rumah tangga per siklus; harga jual rata-rata Rp17.000/kg; penerimaan kotor Rp23.545.000/siklus.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 4, p. 72; 1.385 kg × Rp17.000/kg = Rp23.545.000."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C03",
+          "claimType": "cost",
+          "statement": "Biaya variabel per siklus: benih Rp3.063.000; pakan Rp4.236.400; obat/suplemen Rp316.000; tenaga kerja upahan Rp507.000; listrik Rp375.500; kemasan Rp165.000; transportasi Rp210.500; total Rp8.873.400.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 2, p. 71."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C04",
+          "claimType": "cost",
+          "statement": "Biaya tetap berupa depresiasi per siklus: hapa Rp450.000; ayakan grading Rp41.500; timbangan Rp31.292; baskom plastik Rp13.280; total Rp536.072.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 1, p. 70."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C05",
+          "claimType": "cost",
+          "statement": "Total biaya tercatat Rp9.409.472/siklus; pendapatan bersih yang dilaporkan Rp14.135.528/siklus; pendapatan bersih tahunan Rp56.542.113 untuk empat siklus.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 3–4, pp. 71–72."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C06",
+          "claimType": "cost",
+          "statement": "Biaya per kg pada basis biaya yang dilaporkan = Rp9.409.472 ÷ 1.385 kg = sekitar Rp6.793,84/kg. Ini hanya reported-cost basis, bukan HPP ekonomi penuh karena tenaga kerja keluarga tidak dinilai dan biaya lahan/kolam tidak dihitung.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Turunan aritmetika dari Tabel 3 dan Tabel 4, pp. 71–72."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C07",
+          "claimType": "disclaimer",
+          "statement": "Ada konflik pangsa biaya: abstrak/kesimpulan menyebut pakan dan benih 94,30% dari total biaya, sedangkan Tabel 3 menunjukkan 94,30% adalah pangsa seluruh biaya variabel terhadap total; pakan+benih = 82,26% dari biaya variabel atau sekitar 77,58% dari total biaya setelah dihitung ulang. Gunakan angka tabel, bukan klaim pangsa abstrak.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Perbandingan Tabel 2–3 dengan abstrak/kesimpulan; rekalkulasi 7.299.400 ÷ 9.409.472."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-PALEMBANG-2026-C08",
+          "claimType": "disclaimer",
+          "statement": "Biaya keluarga tidak dimonetisasi; biaya tetap hanya depresiasi alat yang tercantum. Tidak ada biaya sewa/nilai lahan, pembangunan kolam, opportunity cost tenaga keluarga atau penggantian aset penuh. Pendapatan bersih studi tidak boleh diperlakukan sebagai laba ekonomi penuh.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Metode biaya dan tabel biaya tetap, pp. 70–72."
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024",
+      "sourceType": "academic_publication",
+      "title": "Evaluasi Manajemen Pemberian Pakan pada Pembesaran Ikan Lele dengan Sistem Bioflok pada Skala Lapang",
+      "creatorPublisher": "Julie Ekasari, Muhammad Ilham Labulal Banin, Ichsan Achmad Fauzi, Apriana Vinasiyam — Saintek Perikanan, Vol. 20 No. 2, pp. 59–66 (August 2024)",
+      "sourceLocator": "https://ejournal.undip.ac.id/index.php/saintek/article/download/52669/26801",
+      "publishedAt": "2024-08",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C01",
+          "claimType": "business_model",
+          "statement": "Eksperimen di Farm Cikeas Garden, Bogor: delapan bak terpal bundar berdiameter 3 m, volume awal air 2,5 m³; empat perlakuan dengan dua ulangan; 150 ekor/m³ untuk konvensional dan 500 ekor/m³ untuk bioflok; uji manajemen pakan selama 42 hari.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode penelitian, pp. 60–61."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C02",
+          "claimType": "process",
+          "statement": "Persiapan bioflok per bak 2,5 m³: kaporit 10 mg/L; probiotik komersial 25 g; amonium sulfat 25 g; molase 250 mL (karbon 40%, target C/N 10); aerasi kuat tujuh hari dan empat titik aerasi. Pakan konvensional empat kali/hari, bioflok dua kali/hari; pakan HP 32–34% protein dan LP 12–14%.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode pemeliharaan dan persiapan bioflok, p. 60."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C03",
+          "claimType": "yield",
+          "statement": "Hasil teknis KHP/KLP/BHP/BLP: FCR 1,03/1,39/1,16/1,31; survival 89,0%/88,3%/80,9%/80,5%; produktivitas 14,5/11,4/32,8/29,0 kg/m³. Pakan tinggi protein 33,4% dan rendah 13,7%.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 1–2 dan pembahasan, pp. 61–63."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C04",
+          "claimType": "price",
+          "statement": "Model usaha menggunakan harga jual berdasarkan grade: ukuran konsumsi Rp18.000/kg, palang Rp16.000/kg dan big size Rp13.000/kg. Ini harga asumsi kasus studi, bukan seri harga nasional atau harga transaksi 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 4, p. 64."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C05",
+          "claimType": "cost",
+          "statement": "Model ekonomi 20 kolam, empat siklus/tahun dan siklus 70 hari. Perlakuan BHP melaporkan biaya tetap tahunan Rp61.933.000, biaya variabel Rp266.912.383, total biaya Rp328.845.383, penerimaan Rp353.258.640, keuntungan tahunan Rp24.413.257, R/C 1,07 dan payback period 1,51 tahun.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 4 dan pembahasan, p. 64."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024-C06",
+          "claimType": "disclaimer",
+          "statement": "Analisis usaha adalah model berbasis informasi teknis eksperimen, bukan audit transaksi dari 20 kolam komersial yang diaudit. Biaya pakan Rp11.331/kg ikan untuk BHP adalah biaya pakan per kg output, bukan total HPP. Tidak tersedia BOM input lengkap, rincian CAPEX/depresiasi per aset dan rekonsiliasi transaksi aktual.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Metode analisis usaha dan Tabel 4, pp. 60 dan 64."
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-LELE-ROUND-POND-2025",
+      "sourceType": "academic_publication",
+      "title": "The Effect of Stocking Density on the Growth, Survival Rate, and Production of Catfish (Clarias gariepinus) in Round Tarpaulin Ponds",
+      "creatorPublisher": "Fauziyah, A. M.; Prayogo, P.; Sari, P. D. W.; et al. — Journal of Aquaculture and Fish Health, Vol. 14 No. 2 (June 2025)",
+      "sourceLocator": "https://doi.org/10.20473/jafh.v14i2.65654",
+      "publishedAt": "2025-06-18",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C01",
+          "claimType": "business_model",
+          "statement": "Penelitian September–November 2023 selama 80 hari memakai 12 kolam terpal bundar diameter 3 m dengan tinggi air 0,8 m; empat kepadatan 250, 500, 750 dan 1.000 ekor/m³; tiga ulangan per perlakuan; benih 7–8 cm dengan bobot awal 2,7±0,2 g.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode penelitian, PDF pp. 3–4."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C02",
+          "claimType": "process",
+          "statement": "Pakan komersial minimum 31% protein, tiga kali sehari; feeding rate 6% biomassa pada hari 1–20, 4% hari 21–35 dan 3% hari 36–80; probiotik 10 mL/kg pakan.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode pemeliharaan, PDF pp. 3–4."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C03",
+          "claimType": "yield",
+          "statement": "FCR untuk kepadatan 250/500/750/1.000 ekor/m³: 0,91/0,95/1,02/1,12; survival rate: 92,10%/85,97%/77,07%/67,07%; SGR: 4,78/4,28/3,97/3,65% per hari.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 1 dan hasil penelitian."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C04",
+          "claimType": "cost",
+          "statement": "Pada perlakuan 500 ekor/m³, working capital yang dilaporkan Rp3.039.700, gross income Rp4.298.667 dan selisih setelah working capital Rp1.258.967. Komponen working capital yang terlihat hanya benih, pakan, serta obat/probiotik; interpretasikan sebagai surplus setelah working capital, bukan laba bersih penuh.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 2–3 dan rumus analisis pendapatan."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C05",
+          "claimType": "disclaimer",
+          "statement": "Working capital tidak memasukkan tenaga kerja, listrik, air, depresiasi, aset/kolam, lahan/sewa, kemasan dan transportasi; nilai income tidak setara laba ekonomi atau HPP penuh.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel 2–3 dan metode analisis usaha."
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-ROUND-POND-2025-C06",
+          "claimType": "disclaimer",
+          "statement": "Ada konflik denominator produksi: abstrak/Tabel 1 memberi label kg/m³, tetapi rumus metode mendefinisikan produksi per luas kolam (m²); angka produksi agregat Tabel 3 tidak dapat direkonsiliasi dengan volume tiga ulangan. Jangan gunakan angka kg/m³ 22,8–36,9 untuk kalibrasi sebelum koreksi denominator dari penulis.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Rumus produksi pada metode dibandingkan dengan label Tabel 1 dan produksi agregat Tabel 3."
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-MAGGOT-FARM-2018",
+      "sourceType": "academic_publication",
+      "title": "Analisis Usaha Budidaya Maggot sebagai Alternatif Pakan Lele",
+      "creatorPublisher": "Muhammad Fauzi, Evi Sari — Industria: Jurnal Teknologi dan Manajemen Agroindustri, Vol. 7 No. 1, pp. 39–46 (2018); field case January–March 2016",
+      "sourceLocator": "https://doi.org/10.21776/ub.industria.2018.007.01.5",
+      "publishedAt": "2018",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C01",
+          "claimType": "process",
+          "statement": "Kasus budidaya maggot di Desa Jungke, Karas, Magetan (observasi Jan–Mar 2016): 100 kg media terdiri dari 60 kg ampas tahu, 30 kg kotoran ternak dan 10 kg ikan asin; larva segar dipanen sekitar 14 hari.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode dan tabel komposisi media, pp. 40–43."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C02",
+          "claimType": "yield",
+          "statement": "Artikel melaporkan hasil 60–70 kg maggot segar dari 100 kg media; perhitungan HPP memakai 60 kg output. Ini bukan rasio konversi bahan kering; kadar air dan sisa media tidak disajikan lengkap.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Hasil produksi dan analisis biaya, pp. 43–45."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C03",
+          "claimType": "cost",
+          "statement": "Biaya media yang dirinci: ampas tahu Rp43.500, ikan asin Rp110.000, kotoran ternak Rp25.000; total bahan Rp178.500; tenaga kerja Rp100.000/siklus. Jumlah item menjadi Rp278.500, sedangkan artikel memakai total Rp278.000.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Tabel 2–4, pp. 43–45; penjumlahan item biaya."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C04",
+          "claimType": "cost",
+          "statement": "HPP yang dihitung artikel sekitar Rp4.633/kg dari Rp278.000 ÷ 60 kg; jika memakai jumlah item Rp278.500, hasilnya sekitar Rp4.641,67/kg. Semua nominal merupakan harga kasus 2016 dan tidak memasukkan depresiasi alat.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Tabel biaya dan rumus HPP, pp. 44–45."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C05",
+          "claimType": "cost",
+          "statement": "Investasi alat dilaporkan Rp1.028.000, tetapi penjumlahan baris item pada tabel menghasilkan sekitar Rp1.244.000; selisih Rp216.000. Jangan gunakan total CAPEX sampai tabel diklarifikasi.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Tabel 3 peralatan, p. 44; rekalkulasi jumlah item."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C06",
+          "claimType": "business_model",
+          "statement": "Perhitungan pakan lele memakai 400 benih ukuran 3–5 cm dan 250 kg pelet per siklus; skenario 50:50 menggunakan 125 kg pelet dan 125 kg maggot segar. Artikel melaporkan penghematan Rp483.334 atau 22,74% dibanding seluruh pelet, berdasarkan harga nominal 2016.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Tabel perbandingan biaya pakan, pp. 45–46."
+        },
+        {
+          "claimId": "JOURNAL-ID-MAGGOT-FARM-2018-C07",
+          "claimType": "disclaimer",
+          "statement": "Tidak ada FCR, biomassa panen lele, mortalitas, konsumsi energi/air, depresiasi, penggantian indukan, pengelolaan limbah atau pendapatan ikan. Studi hanya mendukung struktur kasus maggot dan substitusi biaya pakan historis, bukan HPP budidaya lele lengkap.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Batas isi artikel dan tabel analisis usaha."
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015",
+      "sourceType": "academic_publication",
+      "title": "Development and Nutritional Content of Black Soldier Fly Larvae (Hermetia illucens) on Palm Kernel Meal",
+      "creatorPublisher": "Rachmawati et al. — Journal of Entomology Indonesia, Vol. 7 No. 1, pp. 28–41; online record 2015, issue metadata 2010",
+      "sourceLocator": "https://doi.org/10.5994/jei.7.1.28",
+      "publishedAt": "2015-09-28",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015-C01",
+          "claimType": "process",
+          "statement": "Larva BSF dipelihara dengan bungkil inti sawit (palm kernel meal/PKM); rasio lapangan yang dilaporkan sekitar 3 kg PKM untuk 1 kg maggot segar. Ini khusus substrat PKM, bukan limbah campuran rumah tangga.",
+          "status": "observed",
+          "operationalEligibility": "research_only",
+          "locator": "Metode dan ringkasan hasil lapangan."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015-C02",
+          "claimType": "yield",
+          "statement": "Kadar air maggot segar dilaporkan 63,72% (bahan kering 36,28%); artikel juga menyebut 3 kg maggot segar setara 1 kg maggot kering. Kedua angka hanya pendekatan: 3 kg × 36,28% = 1,0884 kg bahan kering, sehingga rasio tepat perlu verifikasi.",
+          "status": "conflict",
+          "operationalEligibility": "blocked",
+          "locator": "Hasil kadar air dan konversi segar-kering."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015-C03",
+          "claimType": "ingredient",
+          "statement": "Profil proksimat menurut umur larva dilaporkan untuk hari 5, 10, 15, 20 dan prepupa hari 25; sampel dikeringkan sebelum analisis. Basis pelaporan protein/lemak/abu tidak cukup jelas untuk langsung dipakai sebagai formulasi ransum; simpan sebagai referensi nutrisi research-only.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked",
+          "locator": "Tabel komposisi nutrisi dan metode analisis proksimat."
+        },
+        {
+          "claimId": "JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015-C04",
+          "claimType": "disclaimer",
+          "statement": "Studi menggunakan PKM sebagai substrat dan tidak memberikan biaya produksi, harga input, CAPEX, FCR lele atau formulasi pelet komersial. Jangan gabungkan hasilnya dengan rasio hasil dari substrat ampas tahu/kotoran/ikan asin tanpa model substrat terpisah.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only",
+          "locator": "Batas ruang lingkup metode dan hasil."
+        }
+      ]
     }
   ]
 }

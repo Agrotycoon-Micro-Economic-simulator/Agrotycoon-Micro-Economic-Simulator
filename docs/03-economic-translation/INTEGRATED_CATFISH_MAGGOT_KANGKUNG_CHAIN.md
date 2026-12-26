@@ -168,3 +168,35 @@ Keep these fields null/blocked until supported by a source or explicit owner-app
 7. Unknowns remain null and block any unsupported profitability claim.
 8. Tests cover mass balance, feed substitution, own-production cost, internal transfer, cost allocation, waste, inventory, depreciation, payroll, menu BOM and consolidation.
 9. No runtime parameter is promoted from video or research without the required owner approval and evidence gates.
+
+## 24. Full-text evidence translation preview — 2026-12-26
+
+### 24.1 Tiga arketipe budidaya lele yang tidak boleh digabung
+
+| Kasus | Basis teknis/operasi | Angka ekonomi yang dilaporkan | Batas penggunaan |
+|---|---|---|---|
+| Palembang, rumah tangga (data 2025; publikasi 2026) | 60 rumah tangga; kolam tanah/hapa; 1.385 kg per siklus; 3–4 bulan; empat siklus/tahun | Harga jual Rp17.000/kg; penerimaan Rp23.545.000; total biaya tercatat Rp9.409.472; pendapatan bersih Rp14.135.528 per siklus; biaya tercatat turunan Rp6.793,84/kg | Tenaga keluarga tidak dihargai; lahan/kolam dan opportunity cost tidak lengkap; bukan laba ekonomi penuh. Tabel biaya salah menyebut 94,30% sebagai pakan+benih; tabel menunjukkan 94,30% biaya variabel dan pakan+benih 77,58% total biaya setelah hitung ulang. |
+| Cikeas Garden, bioflok (2024) | 150 ekor/m³ konvensional vs 500 ekor/m³ bioflok; FCR 1,03–1,39; produktivitas 11,4–32,8 kg/m³; model usaha 20 kolam, 4 siklus/tahun, 70 hari | BHP: biaya tahunan Rp328.845.383; penerimaan Rp353.258.640; laba tahunan Rp24.413.257; R/C 1,07; payback 1,51 tahun; harga grade Rp18.000/16.000/13.000 per kg | Model ekonomi dibangun dari data eksperimen, bukan audit 20 kolam komersial. Biaya pakan Rp11.331/kg ikan bukan total HPP. |
+| Situbondo, kolam terpal bundar (data 2023; publikasi 2025) | 12 kolam; 80 hari; 250–1.000 ekor/m³; FCR 0,91–1,12; survival 92,10%–67,07% | Pada 500 ekor/m³, working capital Rp3.039.700, gross income Rp4.298.667, surplus setelah working capital Rp1.258.967 per agregat perlakuan | Tidak memasukkan tenaga kerja, listrik, aset, depresiasi dan lahan; unit produksi kg/m³ konflik dengan rumus kg/m². Angka densitas produksi diblokir. |
+
+### 24.2 Rantai maggot dan pakan
+
+- **Maggot Magetan (observasi 2016, publikasi 2018):** 100 kg media terdiri dari ampas tahu 60 kg, kotoran ternak 30 kg, ikan asin 10 kg; hasil 60–70 kg maggot segar sekitar 14 hari. Artikel menggunakan 60 kg untuk HPP Rp4.633/kg, tetapi total biaya item Rp278.500, bukan Rp278.000. Investasi alat dilaporkan Rp1.028.000, sementara jumlah baris alat sekitar Rp1.244.000. Dua angka ini diblokir sebagai konflik; nominal 2016 tidak dipakai sebagai harga 2026.
+- **BSF pada PKM (online record 2015):** 3 kg PKM/kg maggot segar; kadar air maggot segar 63,72%. Klaim 3 kg segar = 1 kg kering tidak persis cocok dengan kadar air tersebut. Data nutrisi proksimat tidak dipakai dalam formulasi sampai basis analisis dipastikan.
+- **Budikdamber 2025:** 5,2 kg media + 250 g larva awal menghasilkan 850 g maggot pada campuran residu beras, limbah sayur dan ampas kelapa setelah sekitar 15 hari. Lele diuji dengan pelet, maggot segar dan campuran 50:50 selama 19 minggu. Tidak ada biaya, FCR atau komposisi nutrisi yang cukup untuk BOM. Tanaman yang diuji pakcoy, bukan kangkung.
+- **Pabrik pakan BSF 2026:** produksi rencana 50 kg/hari pada kapasitas mesin 250 kg/hari; 4 pekerja; HPP Rp11.655/kg; harga jual Rp14.000/kg; investasi awal Rp27.368.000. Bahan: maggot, azolla, bungkil kedelai dari limbah tempe dan dedak. Ini pakan unggas, bukan pakan lele; rasio resep dan rincian biaya tidak tersedia. Margin 20% adalah markup, bukan gross margin.
+
+### 24.3 Translasi yang boleh dilakukan sekarang
+
+1. Simpan masing-masing studi sebagai **case archetype** dengan geografi, periode, skala, product form, denominator dan batas biaya yang terpisah.
+2. Turunkan hanya rasio yang dapat direkalkulasi dari tabel dan simpan formula serta flag konflik; biaya tercatat Palembang Rp6.793,84/kg adalah biaya pada batas biaya studi, bukan HPP penuh.
+3. Gunakan FCR/survival/kapasitas hanya sebagai research evidence. Jangan mengubahnya menjadi recipe, physical conversion, game price, HPP runtime atau parameter semua provinsi.
+4. Jangan gabungkan harga BPS nasional lele 2024 Rp29.309/kg dengan harga studi Rp13.000–20.000/kg menjadi satu rata-rata. Grade, wilayah, periode, sistem dan basis transaksi berbeda; lakukan product-form/grade reconciliation terlebih dahulu.
+5. Tidak ada promosi runtime pada batch ini. Source registry 72/0; 0/60 model ekonomi Tier 1–4 tervalidasi; crosswalk price translationReady tetap false.
+
+### 24.4 Gap berikutnya
+
+- Ekstrak numerik publikasi harga produsen BPS 2025; metadata publikasi ada, tetapi tabel numeriknya belum tersedia/terekstrak pada checkpoint ini.
+- Ekstrak 47 tabel harga konsumen dalam buku Kementan Statistik Harga Komoditas Pertanian 2025 (seri 2020–2024); jangan salah label sebagai harga tahun 2025.
+- Verifikasi transkrip video usaha nyata. Video Library yang sudah diperiksa menyatakan angka ilustrasi, bukan data aktual; kandidat YouTube baru belum menjadi evidence tanpa transkrip dan validasi independen.
+- Lengkapi biaya maggot segar/kering, moisture basis, BOM pelet, energi, tenaga kerja, aset, depresiasi, mortalitas, hasil ikan dan produk samping sebelum menyusun HPP penuh.

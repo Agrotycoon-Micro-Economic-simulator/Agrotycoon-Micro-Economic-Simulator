@@ -225,3 +225,26 @@ test('read-only commodity evidence query returns tagged records and defensive co
  assert.equal(api.getResearchEvidence('').status,'invalid');
  assert.equal(api.getResearchEvidence('unknown_commodity').recordCount,0);
 });
+
+
+test('lele and maggot full-text evidence is queryable but remains research-only or blocked',()=>{
+ const loaded=api.acceptRegistry(registry);
+ assert.equal(loaded.status,'loaded');
+ const lele=api.getResearchEvidence('lele');
+ const expected=['JOURNAL-ID-LELE-PALEMBANG-2026','JOURNAL-ID-LELE-BIOFLOC-CIKEAS-2024','JOURNAL-ID-LELE-ROUND-POND-2025','JOURNAL-ID-MAGGOT-FARM-2018','JOURNAL-ID-BSF-PALM-KERNEL-NUTRITION-2015'];
+ for(const id of expected) assert.ok(lele.sourceRecords.some(source=>source.sourceRecordId===id),id+' must be available for lele evidence query');
+ const budikdamber=lele.sourceRecords.find(source=>source.sourceRecordId==='JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025');
+ assert.deepEqual(budikdamber.commodityIds,['lele'],'pakcoy evidence must not be mapped to kangkung');
+ assert.ok(!api.getResearchEvidence('kangkung').sourceRecords.some(source=>source.sourceRecordId==='JOURNAL-ID-CATFISH-BSFL-BUDIKDAMBER-2025'));
+ const maggot=lele.sourceRecords.find(source=>source.sourceRecordId==='JOURNAL-ID-MAGGOT-FARM-2018');
+ assert.ok(maggot.claims.some(c=>c.status==='conflict'&&c.operationalEligibility==='blocked'));
+ const roundPond=lele.sourceRecords.find(source=>source.sourceRecordId==='JOURNAL-ID-LELE-ROUND-POND-2025');
+ assert.ok(roundPond.claims.some(c=>c.claimId.endsWith('C06')&&c.status==='conflict'&&c.operationalEligibility==='blocked'));
+ const broiler=api.getResearchEvidence('ayam_pedaging').sourceRecords.find(source=>source.sourceRecordId==='JOURNAL-ID-BSF-FEED-FEASIBILITY-2026');
+ assert.equal(broiler.applicabilityScope,'related_input');
+ assert.ok(broiler.claims.every(c=>c.operationalEligibility!=='owner_approved'));
+ for(const id of expected){
+  const source=lele.sourceRecords.find(x=>x.sourceRecordId===id);
+  assert.ok(source.claims.every(c=>['research_only','blocked'].includes(c.operationalEligibility)),id+' must not promote runtime claims');
+ }
+});

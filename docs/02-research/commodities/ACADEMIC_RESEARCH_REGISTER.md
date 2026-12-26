@@ -188,3 +188,17 @@ Sumber: [USDA FAS, GAIN ID2026-0049, 11 Desember 2026](https://apps.fas.usda.gov
 
 - Run `51743163850` on `bf6a72dc41b62cbf2bb0e85309e13d58b5ada2eb` failed only in the schema test's explicit C03 assertion, which still expected `research_only` despite the record being corrected to `blocked`. Runtime test and the registry's general conflict gate already enforce the correct rule.
 - Updated the stale assertion to expect `blocked`. No data rule or validator changed. New exact-SHA CI pending.
+
+## Full-text extraction batch — 2026-12-26: lele, maggot, dan pakan
+
+Semua angka di bawah masuk sebagai bukti penelitian, bukan parameter runtime. Studi yang berbeda tidak boleh dirata-ratakan karena lokasi, skala, periode, denominator, sistem budidaya dan batas biaya berbeda.
+
+1. **Lele rumah tangga Palembang (2026; data lapangan Jan–Jun 2025).** 60 rumah tangga, kolam tanah/hapa, rata-rata 1.385 kg/siklus, harga jual Rp17.000/kg, biaya tercatat Rp9.409.472/siklus dan pendapatan bersih Rp14.135.528/siklus. Keluarga tidak dibebani upah; biaya lahan/kolam tidak lengkap. Tabel biaya memiliki konflik pangsa: 94,30% adalah seluruh biaya variabel terhadap total, bukan pangsa pakan+benih. DOI: https://doi.org/10.14710/ijfst.22.1.68-75.
+2. **Lele bioflok Cikeas Garden (2024).** Delapan bak eksperimen, 150 ekor/m³ konvensional dan 500 ekor/m³ bioflok; FCR 1,03–1,39; produktivitas 11,4–32,8 kg/m³. Model usaha 20 kolam/empat siklus/tahun; perlakuan bioflok-protein tinggi melaporkan laba tahunan Rp24.413.257 dan payback 1,51 tahun. Model usaha adalah extrapolasi dari eksperimen; feed cost/kg bukan total HPP. PDF: https://ejournal.undip.ac.id/index.php/saintek/article/download/52669/26801.
+3. **Lele kolam terpal bundar Situbondo (2025; penelitian Sep–Nov 2023).** 12 kolam, 80 hari, kepadatan 250–1.000 ekor/m³; FCR 0,91–1,12 dan survival 92,10%–67,07%. Pada 500 ekor/m³, surplus setelah working capital Rp1.258.967 per agregat perlakuan. Working capital tidak memasukkan biaya tetap/tenaga/energi; satuan produksi kg/m³ bertentangan dengan rumus metode yang menyebut kg/m². DOI: https://doi.org/10.20473/jafh.v14i2.65654.
+4. **Budidaya maggot sebagai pakan lele (2018; harga kasus 2016).** 100 kg media (60 kg ampas tahu, 30 kg kotoran ternak, 10 kg ikan asin) menghasilkan 60–70 kg maggot segar sekitar 14 hari. Artikel melaporkan HPP Rp4.633/kg dan penghematan biaya pakan 22,74% pada skenario 50:50, tetapi penjumlahan biaya dan total CAPEX alat tidak cocok dengan rincian tabel. DOI: https://doi.org/10.21776/ub.industria.2018.007.01.5.
+5. **Nutrisi BSF pada bungkil inti sawit (online record 2015; issue metadata 2010).** Rasio lapangan sekitar 3 kg PKM/kg maggot segar; kadar air segar 63,72%. Konversi 3 kg segar menjadi 1 kg kering tidak persis cocok dengan kadar air yang sama; basis proksimat perlu dikonfirmasi sebelum masuk formula ransum. DOI: https://doi.org/10.5994/jei.7.1.28.
+
+**Koreksi sumber yang sudah ada:** studi Budikdamber 2025 diuji sebagai lele + pakcoy, bukan lele + kangkung; mapping komoditas dikoreksi menjadi lele saja. Studi kelayakan pakan BSF 2026 adalah pabrik pakan unggas sehingga scope diubah menjadi related_input untuk ayam pedaging, bukan observasi langsung performa ayam.
+
+**Gate translasi:** source registry sekarang 72 source records / 0 recipe. Seluruh klaim baru research_only atau blocked. Tidak ada recipe, HPP penuh, FCR baru, yield komersial, price band, CAPEX runtime atau physical conversion yang dipromosikan.

@@ -830,3 +830,16 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Earlier run `51795877599` failed only on strict floating-point assertion; fixed using 1e-9 tolerance without changing source observations. Do not report the failed run as success.
 - Latest status: `docs/01-governance/STATUS.md`; TODO percentages unchanged; registry 46 source records / 0 recipes. No runtime prices, nominal HPP, recipes, yields, FCR, stock/cash or fiscal posting activated.
 - Commit report: `docs/01-governance/commit-reports/2026-12-25-livestock-cost-share-index-translation.md`.
+
+## Latest research continuation — 2026-12-26 lele/maggot full-text evidence
+
+- Active branch remains feat/production-tier-taxonomy; do not touch main or merge the divergent main history. Pre-update HEAD was 4a6e151eac52ffd80e11e1ad4698647506b7e82f.
+- Before this batch, latest code/test SHA 401f89e3223116c7f8171ef2ec49e640c249c071 completed Actions run 51804979467 successfully. This new source/test commit must be checked on its exact SHA before reporting it green.
+- Research evidence registry expanded to 72 source records / 0 recipes. New full-text records cover Palembang household lele economics (2026 publication, 2025 field data), Cikeas biofloc lele (2024), Situbondo round-tarpaulin stocking density (2025), Magetan maggot production economics (2018, nominal 2016 prices), and BSF nutrient development on palm-kernel meal (online record 2015).
+- Existing Budikdamber source now records the 5.2 kg substrate + 250 g initial larvae → 850 g maggot case, 9-bucket lele design and final fish weights. It is mapped to lele only because the companion crop is pakcoy, not kangkung. Preserve the PDF/publisher DOI discrepancy.
+- Existing 2026 BSF feed feasibility source now has full-text production capacity, labor, investment, HPP and selling-price claims. Applicability scope corrected to related_input for ayam_pedaging; it is a poultry-feed factory case, not a direct broiler performance observation.
+- Research translation is archetype-based, not an average: Palembang household hapa; Cikeas biofloc; Situbondo round tarpaulin; separate maggot substrate cases. All claims remain research_only or blocked. Preserve arithmetic/unit conflicts and cost boundaries.
+- Do not convert Palembang cash-cost Rp6,793.84/kg into full HPP; family labor and land/pond opportunity cost are excluded. Do not use Situbondo income as net profit; it subtracts working capital only. Do not use Magetan 2016 nominal HPP or equipment CAPEX until arithmetic is reconciled. Do not use PKM nutrient percentages in feed formula until dry-matter basis is verified.
+- 2025 Kementan consumer price book has 47 tables for historical 2020–2024 consumer prices; AT-040 added for extraction. BPS 2025 numeric price tables remain pending. No proxy, imputation or synthetic values are allowed under D-009.
+- No runtime price, recipe, physical conversion, FCR, yield, CAPEX, game anchor or owner approval was changed. D-001 es-kelapa benchmark remains immutable. 60/60 price evidence and 60/60 annual production observations do not imply 60/60 translated models; translationReady remains 0/60.
+- Library video LIB-VIDEO-001 remains illustration-only. Public YouTube candidates found via vidIQ remain unverified until transcript extraction and independent corroboration.
