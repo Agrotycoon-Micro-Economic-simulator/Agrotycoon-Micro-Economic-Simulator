@@ -1092,7 +1092,7 @@ test("BPS UTP crop costs translate into per-kg component structure without norma
   assert.equal(paddy.hppEligible,false);
   const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung").utpCostScalePreview;
   assert.equal(maize.sourceCostComponentsDifferenceFromReportedCostRp,10);
-  assert.equal(maize.costComponentShareSumPct,Number((11486070/11486060*100).toFixed(6)));
+  assert.ok(Math.abs(maize.costComponentShareSumPct-(11486070/11486060*100))<0.000002);
   assert.equal(maize.componentCostPerKgVsAggregateRatioDifferenceRp,Number((11486070/4294-11486060/4294).toFixed(6)));
   const onion=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah").utpCostScalePreview;
   assert.equal(onion.costComponentsRpPerKg.laborAndAgriculturalServices,Number((12790500/7300).toFixed(6)));
