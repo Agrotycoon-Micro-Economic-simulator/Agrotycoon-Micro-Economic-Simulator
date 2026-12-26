@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,75);
+ assert.equal(result.sourceCount,76);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -247,4 +247,20 @@ test('lele and maggot full-text evidence is queryable but remains research-only 
   const source=lele.sourceRecords.find(x=>x.sourceRecordId===id);
   assert.ok(source.claims.every(c=>['research_only','blocked'].includes(c.operationalEligibility)),id+' must not promote runtime claims');
  }
+});
+
+test('Kementan provincial consumer-price tables are complete historical research evidence only',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-2-5-3');
+ assert.ok(source);
+ assert.equal(source.verificationStatus,'reviewed_unverified');
+ assert.ok(source.claims.every(x=>x.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets){ assert.equal(table.rows.length,38); assert.deepEqual(Object.keys(table.rows[0].values),['2020','2021','2022','2023','2024']); }
+ assert.equal(data.datasets[0].national.values[2024],15349);
+ assert.equal(data.datasets[1].national.values[2024],8941);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='DKI Jakarta').values[2024],null);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Pegunungan').values[2023],null);
+ assert.equal(source.commodityIds.includes('padi'),false,'consumer rice must not map to raw paddy');
+ assert.ok(data.extractionNotes.some(x=>x.includes('not interchangeable')));
 });

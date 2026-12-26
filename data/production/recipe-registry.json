@@ -4076,6 +4076,40 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-2-5-3",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.2 dan 5.3 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jagung"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T52-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.2 memuat rata-rata tahunan harga konsumen beras per provinsi untuk 2020–2024, dalam Rp/kg, termasuk 38 baris provinsi dan total nasional. Nilai nasional: 2020 Rp11.536; 2021 Rp11.348; 2022 Rp11.554; 2023 Rp12.754; 2024 Rp15.349; pertumbuhan 2023–2024 20,35%. Grade beras tidak dinyatakan. Ini bukan harga gabah/padi atau harga produsen.",
+          "locator": "Tabel 5.2, halaman tercetak 104; machine-readable data/research/kementan-consumer-price-provincial-2020-2024.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T53-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.3 memuat rata-rata tahunan harga konsumen jagung pipilan per provinsi untuk 2020–2024, dalam Rp/kg, termasuk 38 baris provinsi dan total nasional. Nilai nasional: 2020 Rp7.223; 2021 Rp7.410; 2022 Rp7.694; 2023 Rp7.937; 2024 Rp8.941; pertumbuhan 2023–2024 12,65%. Kadar air/grade tidak dinyatakan; seri ini tidak disamakan dengan harga petani JPK KA14 atau pembelian feedmill.",
+          "locator": "Tabel 5.3, halaman tercetak 105; machine-readable data/research/kementan-consumer-price-provincial-2020-2024.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
