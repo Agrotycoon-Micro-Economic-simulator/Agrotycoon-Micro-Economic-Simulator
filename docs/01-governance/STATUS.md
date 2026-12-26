@@ -15,7 +15,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## 1. Verified checkpoint — 26 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`.
-- Latest code/test SHA: `cbc9f7087e9b4fbc5059b26090650f9474c6392b`. Exact-SHA GitHub Actions run `51928739236`: **SUCCESS**, including Node test-runner, Library staging, government/fiscal suites, source guards, standalone tests, browser smoke and E2E.
+- Latest code/test SHA: `7022e82715e583e6b29732fa21d44503d9624edd`. Exact-SHA GitHub Actions run `51931444090`: **SUCCESS**, including Node regressions, UTP/UTL audit tests, syntax checks, browser smoke and E2E. Branch HEAD `b26ae87ad86af3f9af0484632a2e6558cc85e9f5` is a documentation-only descendant.
 - Latest raw research-data intake SHA remains `9072feda06976c45b140d6e52b1745639f95a2d4`; this translation pass did not alter the research registry or its 111 source records. Current branch HEAD after status/handoff synchronization is a documentation-only descendant of the tested code/test SHA. Fetch the branch ref before any new write.
 - Research registry v1.4.0: **111 source records / 0 recipes**.
 - Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. Observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent.
@@ -26,7 +26,8 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 - BSF feed production studies report distinct products/scales: poultry-feed HPP Rp11,655/kg with Rp27.368m modeled investment and 50 kg/day; generic pellet output 50 kg/run with a BEP-unit conflict; household maggot cultivation 10 kg/40-day batch at Rp6,400/kg but zero-valued family labor and unclear product form. Do not compare or average these HPP values.
 - Three broiler feeding trials produce inconsistent results: Udayana 2024 3/6/9% inclusion showed improved FCR means; Udayana 2025 1/2/3% supplementation showed a non-significant adverse FCR trend; Andalas 2026 0–15% fishmeal substitution showed no significant performance effect. No universal inclusion rate or complete nutrient-balanced BOM is approved.
 - AT-041 remains open: official BPS *Indikator Pertanian 2024* page metadata and exact download endpoint are verified (publication 05100.25018; catalogue 5102001; 17 October 2025; PDF 19.86 MB), but the PDF binary could not be retrieved in the current environment. Tables 5.5.3 and 5.6.2 remain secondary-copy evidence.
-- AT-042 remains open: BPS 2025 producer-price publication metadata identified, but numeric tables have not been extracted from the official PDF. Kementan 2025 book observations are 2020–2024 and do not replace 2025 data.
+- AT-042 remains open: BPS *Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2025*, catalog 7103013/publication 06200.26009, released 24 April 2026; official metadata confirms monthly rural producer-price survey coverage in 38 provinces. Numeric tables are not yet extracted/verified from the official PDF. Kementan 2025 book observations are 2020–2024 and do not replace 2025 data.
+- AT-044 added: housing CAPEX and player-selectable livestock waste routes (legal disposal, raw sale, compost, biogas, bio-slurry/digestate and validated alternatives). Four Indonesian case studies registered research-only; no standard CAPEX/OPEX or runtime value approved.
 - AT-043 remains open: the three-video pilot covers broiler only; more commodities and social platforms still require timestamped evidence. vidIQ usage for the bounded pilot was 25 credits.
 - Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value, CAPEX, depreciation, inclusion percentage or runtime quote was promoted.**
 - Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing source extraction does not complete unit economics.
@@ -107,3 +108,13 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - BPS/Kementan reconciliation: `docs/02-research/official-statistics/BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md`
 - Livestock-price report: `docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md`
 - Broiler/BSF report: `docs/01-governance/commit-reports/2026-12-26-broiler-and-bsf-feed-research-expansion.md`
+
+
+### 1.4 Owner scope addition — housing CAPEX and waste-to-value
+
+- Added four Indonesia-specific case studies and a machine-readable research register in `data/research/livestock-housing-waste-biogas-compost-cases-2024-2026.json`.
+- Housing evidence: close-house layer design reported Rp5,804,164,080 building investment over 538.2 m² + 772.2 m² floors; capacity and full equipment scope remain missing, so no per-bird conversion.
+- Waste/biogas evidence: Karawang installation cost Rp32,470,000; Pinrang two installations Rp82,410,000 and Rp75,375,000 with separately reported first-year OPEX; Sleman integrated design reports 9.24 m³ biogas/day and estimated energy and bio-slurry value. These are distinct case scopes and not comparable standard costs.
+- All figures remain research-only. Need full-text extraction of manure input, herd size, TS/VS, gas yield, CAPEX breakdown, OPEX, realized sales, subsidies, digestate quality and operating uptime before normalization.
+- Player options are registered as future economic choices: compliant disposal, raw manure sale, compost, biogas + digestate, and other proven processes. Model costs, capacity, mass balance, compliance, avoided cost and accounting separately; do not double count sales and savings.
+- AT-044 is new; AT-006/AT-008/AT-013/AT-020/AT-039 percentages unchanged. No runtime implementation or parameter promotion.
