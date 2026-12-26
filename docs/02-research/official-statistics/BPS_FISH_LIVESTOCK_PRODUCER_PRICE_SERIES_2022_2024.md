@@ -46,3 +46,29 @@ All values are national annual producer-price averages in Rp/kg. Product size/gr
 - Official BPS publication page: https://www.bps.go.id/id/publication/2025/10/17/24c441e577645ae2699d242e/indikator-pertanian-2024.html
 - Numeric table copy used for transcription: https://id.scribd.com/document/960510098/indikator-pertanian-2024
 - Existing cross-check source: BPS Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2024, already recorded in the repository.
+
+## 2026-12-26 — official BPS endpoint and independent Kementan cross-check
+
+The official BPS English publication page for *Agricultural Indicators 2024* is:
+
+- [BPS publication page](https://www.bps.go.id/en/publication/2025/10/17/24c441e577645ae2699d242e/agricultural-indicators-2024.html)
+- Publication number: `05100.25018`; catalogue: `5102001`; release date: 17 October 2025; PDF size shown by BPS: 19.86 MB.
+- The official page's **Download Publication** anchor resolves to the BPS API endpoint: [official BPS PDF endpoint](https://web-api.bps.go.id/download.php?f=LbS9K6yqGpCZveFsYcYhKG16aXJkSWZ1bzVhUEZ0V0JZQnJIWFNwVkdOM3pVWTFPWU1vWHlVS3VmbXo3cW1LSU1tbFFJUlNYMDFxbTlnS3dCdVhISlp3TkZ6elg2cCsyRGZmTUdER2M1Zm1iSHlmbm9KOVZVK2xQMUoyYk5pV3ZrODNDWDlNVVZEb0ZyNjdsYkQyOHdGTWZVYWdmUnh2RDlKaVlmT2hpS1gvUjFjRDhaeTRJeFVlY3RnMXBJbmxnWmRGdXcxZUJsMnUwTE5JSVhERnlTbWxoeExqQnl3eXZRekxyTHRtV0F5Mzdvd3pGemhxOEZDQW9RWU5tUGxGdkJFMWwvWmFLVG5EQ1cxQ0g%3D).
+- Retrieval limitation: the official page metadata and exact download endpoint were confirmed, but the PDF binary could not be retrieved by the current tool environment. Therefore Tables 5.5.3 and 5.6.2 have **not** been directly inspected from the official BPS PDF. The existing numeric transcription remains secondary-copy evidence and must not be marked official-PDF-verified. AT-041 remains open.
+
+### Independent official Kementan series now added
+
+The official Kementan *Statistik Peternakan dan Kesehatan Hewan 2025* book provides producer-price Tables 3A.1–3A.3 (Ditjen PKH attribution) and consumer-price Tables 3B.1–3B.3 (Bank Indonesia attribution), all for 2020–2024. See:
+
+- `docs/02-research/official-statistics/KEMENTAN_LIVESTOCK_PRODUCER_PRICE_2020_2024_TABLES_3A1_3A3.md`
+- `docs/02-research/official-statistics/KEMENTAN_LIVESTOCK_CONSUMER_PRICE_2020_2024_TABLES_3B1_3B3.md`
+
+### Provisional cross-source differences — 2024
+
+| Product | BPS secondary-copy value | BPS unit basis | Kementan official 3A value | Normalized BPS indicator | Difference |
+|---|---:|---|---:|---:|---:|
+| Sapi | Rp19,009,894 | per head, 250 kg reference | Rp51,625/kg liveweight | Rp76,039.58/kg | +47.30% |
+| Ayam ras | Rp52,111 | per bird, 1.5 kg reference | Rp22,067/kg livebird | Rp34,740.67/kg | +57.43% |
+| Telur ayam ras | Rp34,045 | per kg | Rp25,539/kg | Rp34,045/kg | +33.30% |
+
+These are diagnostic comparisons only. The BPS values above are not yet verified from the official PDF; the cattle and broiler normalizations use the printed reference weights; product definitions and survey coverage may differ. Do not average, substitute or translate these differences into game prices. Direct BPS PDF inspection is still required.
