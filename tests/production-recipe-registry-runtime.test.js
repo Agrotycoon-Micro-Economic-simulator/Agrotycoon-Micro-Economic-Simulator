@@ -660,7 +660,7 @@ test('peer-reviewed broiler studies preserve farm economics, statistical signifi
  const ids=['ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2','ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2','ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010'];
  for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.deepEqual(source.commodityIds,['ayam_pedaging']);}
  const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/academic-broiler-production-economics-indonesia-2025-2026.json'),'utf8'));
- assert.equal(data.studies.length,3);
+ assert.equal(data.studies.length,4);
  const sragen=data.studies.find(x=>x.studyId==='SRAGEN-JIPT-2025');
  assert.equal(sragen.production[0].fcr,1.55);assert.equal(sragen.economics[1].netIncomeIDRPerBird,2756);
  assert.equal(sragen.qualityFlags.find(x=>x.flag==='abstract_table_net_income_difference_conflict').handling,'block_net_income_difference_until_author_clarifies');
