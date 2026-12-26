@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 67);
+  assert.equal(registry.sourceRecords.length, 72);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -131,4 +131,12 @@ test('legacy route map schema and data preserve the staging-only fail-closed con
   assert.ok(legacyRouteSchema.$defs.record.properties.productFormId.type.includes('null'));
   assert.equal(legacyRouteMap.records.length, 2);
   assert.ok(legacyRouteMap.records.every(route => route.status === 'blocked_missing_recipe_and_identity' && route.physicalConversionEnabled === false));
+});
+
+
+test('registry schema version and claim taxonomy match all current source records',()=>{
+  assert.equal(schema.properties.schemaVersion.const,registry.schemaVersion);
+  const allowed=new Set(schema.$defs.sourceClaim.properties.claimType.enum);
+  const used=new Set(registry.sourceRecords.flatMap(source=>source.claims.map(claim=>claim.claimType)));
+  for(const claimType of used) assert.ok(allowed.has(claimType),'schema missing claim type: '+claimType);
 });

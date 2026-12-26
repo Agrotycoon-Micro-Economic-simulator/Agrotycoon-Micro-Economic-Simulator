@@ -15,7 +15,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.3.0"
+      "const": "1.4.0"
     },
     "registryId": {
       "type": "string",
@@ -663,7 +663,13 @@
             "business_model",
             "game_mechanic",
             "disclaimer",
-            "other"
+            "other",
+            "cost_structure",
+            "elasticity",
+            "inventory",
+            "labor",
+            "methodology",
+            "scope_limitation"
           ]
         },
         "statement": {

@@ -843,3 +843,10 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - 2025 Kementan consumer price book has 47 tables for historical 2020–2024 consumer prices; AT-040 added for extraction. BPS 2025 numeric price tables remain pending. No proxy, imputation or synthetic values are allowed under D-009.
 - No runtime price, recipe, physical conversion, FCR, yield, CAPEX, game anchor or owner approval was changed. D-001 es-kelapa benchmark remains immutable. 60/60 price evidence and 60/60 annual production observations do not imply 60/60 translated models; translationReady remains 0/60.
 - Library video LIB-VIDEO-001 remains illustration-only. Public YouTube candidates found via vidIQ remain unverified until transcript extraction and independent corroboration.
+
+## Schema synchronization correction — 2026-12-26
+
+- The current recipe registry is schemaVersion 1.4.0 with 72 source records and 0 recipes.
+- The v1.4 schema contract was corrected to match the registry: schemaVersion const 1.4.0 and the existing claim taxonomy now includes cost_structure, elasticity, inventory, labor, methodology and scope_limitation in addition to the established types.
+- Runtime and schema tests now expect 72 source records and assert that every claimType used by the registry is permitted by the schema.
+- This closes a pre-existing contract drift; it does not promote any research claim to runtime or authorize recipe execution.
