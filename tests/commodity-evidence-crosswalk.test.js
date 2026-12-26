@@ -1143,3 +1143,24 @@ test("Kementan livestock producer and consumer tables translate to year-matched 
   assert.equal(beef.sourceAttributionConflict.includes("PIHPS Nasional"),true);assert.equal(realData.livestockPrices2024.provincialTableBundle.tables.length,6);
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
 });
+
+test("BPS UTP livestock cost structures normalize exact per-head records without turning period averages into per-cycle HPP",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const expected={sapi_potong:{cost:716120,feed:342250,componentSum:716130,delta:10},sapi_perah:{cost:5094660,feed:4074740,componentSum:5094650,delta:-10},kambing:{cost:155390,feed:57850,componentSum:155380,delta:-10}};
+  for(const [id,values] of Object.entries(expected)){
+    const row=api.snapshot.rows.find(item=>item.commodityId===id),preview=row.utpLivestockCostPerHeadPreview;
+    assert.ok(preview,id+" must expose an exact UTP per-head translation");
+    assert.equal(preview.reported.perDenominatorHeadRp.productionCost,values.cost);
+    assert.equal(preview.reported.perDenominatorHeadRp.feedCost,values.feed);
+    assert.equal(preview.sourceCostComponentSumRp,values.componentSum);
+    assert.equal(preview.sourceCostComponentDifferenceFromReportedCostRp,values.delta);
+    assert.equal(preview.denominator,"per head");
+    assert.equal(preview.runtimeCostApplied,false);assert.equal(preview.hppEligible,false);
+    assert.equal(preview.perCycleCostEligible,false);assert.equal(preview.physicalOutputDenominatorAvailable,false);
+    assert.equal(preview.gameParameterApproved,false);
+  }
+  const beef=api.snapshot.rows.find(item=>item.commodityId==="sapi_potong").utpLivestockCostPerHeadPreview;
+  assert.equal(beef.sourceVerificationStatus,"official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified");
+  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="domba").utpLivestockCostPerHeadPreview,null);
+  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="bebek").utpLivestockCostPerHeadPreview,null);
+});

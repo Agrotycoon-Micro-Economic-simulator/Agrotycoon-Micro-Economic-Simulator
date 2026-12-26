@@ -643,6 +643,39 @@
     });
     return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},bundle.source||{})),period:Object.freeze(Object.assign({},bundle.period||{})),sourceAttributionConflict:bundle.sourceAttributionConflict||null,producerDefinition:bundle.producerDefinition||null,consumerDefinition:bundle.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
   }
+  // Normalize exact BPS UTP per-head livestock observations using the existing denominator helper.
+  // Only exact species/form mappings are included; source-period head averages are not per-cycle HPP.
+  function buildUtpLivestockCostPerHeadPreview(data,commodityId,unitEconomics){
+    const dataset=data&&data.livestockBenchmarksUtp2024;
+    const records=dataset&&dataset.records||{};
+    const mapping={sapi_potong:"beefCattlePerHead",sapi_perah:"dairyCattlePerHead",kambing:"meatGoatPerHead"};
+    const recordKey=mapping[commodityId];
+    const record=recordKey?records[recordKey]:null;
+    if(!record||record.denominator!=="per head"||!record.reported||!record.costComponentsThousandRp||
+       !unitEconomics||typeof unitEconomics.previewPublishedCostPerDenominatorHead!=="function")return null;
+    const values={productionValue:record.reported.productionValueThousandRp,productionCost:record.reported.productionCostThousandRp,
+      publishedIncome:record.reported.publishedIncomeThousandRp,feedCost:record.reported.feedCostThousandRp};
+    const normalized=unitEconomics.previewPublishedCostPerDenominatorHead({sourceId:"BPS-LIVESTOCK-IN-FIGURES-2025-UTP-"+recordKey.toUpperCase(),
+      sourceLocator:record.table,referencePeriod:dataset.referencePeriod,denominator:record.denominator,denominatorHeads:1,
+      sourceMoneyUnit:"thousand IDR",values});
+    const round=n=>Number(n.toFixed(6));
+    const components=Object.freeze(Object.fromEntries(Object.entries(record.costComponentsThousandRp).map(([key,value])=>[key,round(value*1000)])));
+    const componentsPerHead=Object.freeze(Object.assign({},components));
+    const reportedCostRp=normalized.perDenominatorHeadRp.productionCost;
+    const componentSumThousand=Number(record.derived&&record.derived.costComponentSumThousandRp);
+    const componentSumRp=Number.isFinite(componentSumThousand)?round(componentSumThousand*1000):null;
+    const componentDifferenceRp=Number.isFinite(Number(record.derived&&record.derived.costComponentSumMinusPublishedCostThousandRp))?round(Number(record.derived.costComponentSumMinusPublishedCostThousandRp)*1000):null;
+    const shares=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,reportedCostRp>0?round(value/reportedCostRp*100):null])));
+    return Object.freeze({status:"research_utp_livestock_cost_normalized_per_head",source:Object.freeze(Object.assign({},dataset.source||{})),
+      sourceKey:"livestockBenchmarksUtp2024",sourceRecordKey:recordKey,commodityId,productForm:record.commodity,sourceLocator:record.table,
+      referencePeriod:dataset.referencePeriod,denominator:record.denominator,sourceVerificationStatus:dataset.source.qualityStatus,
+      reported:normalized,reportedProductionCostRpPerHead:reportedCostRp,costComponentsRpPerHead:componentsPerHead,
+      sourceCostComponentSumThousandRp:componentSumThousand,sourceCostComponentSumRp:componentSumRp,
+      sourceCostComponentDifferenceFromReportedCostRp:componentDifferenceRp,costComponentSharesPct:shares,
+      costComponentShareSumPct:round(Object.values(shares).reduce((sum,value)=>sum+(value===null?0:value),0)),
+      sourceDerivedAudit:Object.freeze(Object.assign({},record.derived||{})),runtimeCostApplied:false,hppEligible:false,
+      perCycleCostEligible:false,physicalOutputDenominatorAvailable:false,gameParameterApproved:false,sourceObservationMutated:false});
+  }
   function buildAnnualProductionEvidenceTranslation(data,commodityId){
     const rows=[];
     const add=(record)=>{
@@ -769,6 +802,7 @@
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const annualProductionEvidence=buildAnnualProductionEvidenceTranslation(root.REAL_ECONOMIC_DATA||{},item.id);
       const livestockPriceTranslationPreview=buildKementanLivestockPriceTranslationPreview(root.REAL_ECONOMIC_DATA||{},item.id);
+      const utpLivestockCostPerHeadPreview=buildUtpLivestockCostPerHeadPreview(root.REAL_ECONOMIC_DATA||{},item.id,root.AgroUnitEconomics||null);
       const broilerUtpDataset=(root.REAL_ECONOMIC_DATA||{}).utpBroilerBenchmark2024;
       const broilerReported=broilerUtpDataset&&broilerUtpDataset.reported;
       const broilerOriginal=broilerUtpDataset&&broilerUtpDataset.reconciliation&&broilerUtpDataset.reconciliation.earlierSepTable2_10Transcription;
@@ -914,6 +948,7 @@
         kementanRegionalPriceEvidence,
         annualProductionEvidence,
         livestockPriceTranslationPreview,
+        utpLivestockCostPerHeadPreview,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
          utlOilPalmCostTranslationPreview,
@@ -1037,7 +1072,7 @@
     return translator.translateEvidenceToGameParameter(evidence,design);
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildKementanLivestockPriceTranslationPreview,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildKementanLivestockPriceTranslationPreview,buildUtpLivestockCostPerHeadPreview,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;
