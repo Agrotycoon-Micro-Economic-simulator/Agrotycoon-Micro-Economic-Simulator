@@ -902,7 +902,7 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 ## Latest verified checkpoint — 2026-12-26
 
 - Current branch: `feat/production-tier-taxonomy`. Before the next write, re-fetch the branch HEAD and read `docs/01-governance/STATUS.md`, `DECISIONS.md`, and `TODO.md`.
-- Latest code/test SHA: `b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e`; exact-SHA Actions run `51908516289` passed all 23 configured steps. Current HEAD `f6548b9ab3ea0f1800735d843e0f13a1e7a07803` is a documentation-only descendant.
+- Latest code/test SHA: `b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e`; exact-SHA Actions run `51908516289` passed all 23 configured steps. Current HEAD is a documentation-only descendant of the tested code/data SHA; fetch the branch ref before the next write.
 - AT-040 is complete: all Kementan Tables 5.1–5.47 extracted as 2020–2024 historical consumer-price observations. Registry v1.4.0 has 96 source records / 0 recipes. Full status, exact row coverage, quality flags and next tasks are in `docs/01-governance/STATUS.md` and `docs/handoff/2026-12.md`.
 - This does not complete the 60-commodity Tier 1–4 economic models. Translation readiness remains 0/60. All new claims are research-only or blocked; no runtime price, HPP, recipe, yield, FCR, or game parameter was promoted.
 - Next work: AT-041 direct BPS PDF verification; AT-042 BPS 2025 producer-price numeric extraction; AT-043 timestamped YouTube/vidIQ/social-media evidence. Do not skip these gates or start unrelated UI/gameplay work.

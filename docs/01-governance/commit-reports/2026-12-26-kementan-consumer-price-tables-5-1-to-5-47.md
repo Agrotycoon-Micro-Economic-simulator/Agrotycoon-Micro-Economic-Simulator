@@ -19,7 +19,7 @@
 
 - Data/test commits are documented individually in `docs/01-governance/commit-reports/2026-12-26-<sha7>.md`. The initial failed regression attempts and their corrections are explicitly recorded; failed SHAs are not accepted checkpoints.
 - Latest code/test SHA: `b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e`. Exact-SHA GitHub Actions run `51908516289`: **SUCCESS**, all 23 configured steps passed, including standalone Node regression suites and browser/E2E.
-- Current branch HEAD after report/status/handoff documentation commits: `f6548b9ab3ea0f1800735d843e0f13a1e7a07803`; these are documentation-only descendants of the tested code/data SHA.
+- Status/handoff synchronization commit: `fd71a6ba22c3cc6120e531bce3992ef488165522` (documentation-only descendant of the tested code/data SHA).
 
 ## Next work and non-completion gates
 
