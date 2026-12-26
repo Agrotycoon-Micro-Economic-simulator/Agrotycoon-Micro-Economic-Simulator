@@ -643,3 +643,14 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - The preview retains source per-100-tree denominator, per-kg cost components, cost shares, published cost/kg, aggregate cost/yield ratio, component sum gap and published income arithmetic gap. It deliberately does not convert this tree-count denominator to hectares or game area.
 - Regression asserts the UTL source arithmetic, per-kg translation, non-runtime gates and protection of the separate owner `kelapa` benchmark D-001.
 - Code/test commit `cbc9f7087e9b4fbc5059b26090650f9474c6392b`; exact-SHA Actions run `51928739236`: all configured Node, Library, government/fiscal, source-integrity, standalone, browser smoke and E2E checks passed. TODO completion percentages unchanged.
+
+
+## Translation checkpoint — 2026-12-26 (Kementan livestock producer and consumer prices)
+
+- Integrated the full provincial contents of Kementan *Statistik Peternakan dan Kesehatan Hewan 2025*, Tables 3A.1–3A.3 and 3B.1–3B.3, into the existing `livestockPrices2024` evidence object. The six source tables contain 147 province rows and 2020–2024 annual averages; the source files remain separately preserved under `data/research/`.
+- Added `buildKementanLivestockPriceTranslationPreview` to the existing `AgroCommodityEvidenceCrosswalk`. It derives province/national factors separately for each same-year, same-table series. Original source observations and annual denominators remain intact.
+- Producer and consumer stages are never merged: live cattle vs beef, live broiler vs broiler meat, and layer-egg producer vs consumer. No carcass conversion, retail margin, processing loss, or causal regional price explanation is inferred.
+- Coverage remains source-specific: 16 provinces for live cattle, 14 for live broiler, 15 for layer eggs; 34 provinces for each consumer series. Missing province coverage is not filled. The attribution conflict in the publication's notes is retained.
+- Corrected the legacy printed page locator for producer Table 3A.1/live cattle from page 33 to page 32, consistent with the source transcription; added regression coverage.
+- Crosswalk tests assert all six tables, same-year factor arithmetic, product/stage/unit boundaries, source attribution caveat, and D-001 coconut benchmark protection. Workflow also now syntax-checks research/crosswalk runtime sources before livestock regressions.
+- Code/data/test SHA `16b4b96b5b9c086a21ffe128bcffb2fc6b241d39`; exact-SHA Actions run `51929910692` passed all configured Node, Library, government/fiscal, source-integrity, standalone, browser smoke and E2E steps. AT-004/AT-006 progress percentages unchanged; translation readiness remains 0/60.

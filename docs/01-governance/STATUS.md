@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: cbc9f7087e9b4fbc5059b26090650f9474c6392b
+latest_code_test_sha: 16b4b96b5b9c086a21ffe128bcffb2fc6b241d39
 latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
-latest_ci_run_id: 51928739236
+latest_ci_run_id: 51929910692
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-utl-oil-palm-unit-cost-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -31,6 +31,18 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 - Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value, CAPEX, depreciation, inclusion percentage or runtime quote was promoted.**
 - Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing source extraction does not complete unit economics.
 - New translation pass: broiler journal evidence is now normalized by its original denominators (Sragen per bird/cycle; West Sumatra per kg liveweight/cycle) and BSF business cases have separate per-kg/per-package previews. Three feeding trials remain treatment-specific. Conflicts and incomparable forms are preserved; no game parameter, recipe, HPP runtime value or BOM is promoted.
+
+### 1.1 Translation checkpoint — Kementan livestock producer/consumer prices
+
+- Code/test SHA: `16b4b96b5b9c086a21ffe128bcffb2fc6b241d39`; exact-SHA GitHub Actions run `51929910692`: **SUCCESS**, including syntax checks, all standalone Node regressions, browser smoke and E2E.
+- Expanded the existing `livestockPrices2024` research record with the six complete Kementan provincial tables 3A.1–3A.3 and 3B.1–3B.3: 147 province rows, each preserving annual observations for 2020–2024.
+- Crosswalk preview now computes each province's factor against the national annual average from the same table and year. This yields 735 possible province-year factor calculations across the six tables, without replacing source values.
+- Producer and consumer forms remain distinct: live cattle (IDR/kgBH) vs beef (IDR/kg); live broiler (IDR/kgBH) vs broiler meat (IDR/kg); layer eggs remain two separate producer/consumer tables. No liveweight-to-carcass conversion, processing yield, retail margin or cross-stage spread is inferred.
+- 2024 national references: live cattle Rp51,625/kgBH; beef Rp135,290/kg; live broiler Rp22,067/kgBH; broiler meat Rp37,277/kg; layer egg producer Rp25,539/kg; layer egg consumer Rp30,275/kg. These are annual historical averages, not current quotes.
+- Preserved source-specific producer coverage (16/14/15 provinces) and 34-province consumer coverage; no absent provinces are fabricated. Preserved the publication's attribution note conflict between table footnotes and technical note 6 (PIHPS Nasional download dated 22 April 2025).
+- Corrected the legacy live-cattle producer page locator from printed page 33 to page 32 to align with source table 3A.1; the source table and regression now assert the corrected locator.
+- All previews remain research-only: `runtimePriceApplied:false`, `gamePriceParameterApproved:false`, `translationReady:false`; no game prices, bounds, HPP, recipes, yields or runtime values were promoted. Existing D-001 coconut owner benchmark remains protected.
+- No AT-004/AT-006 completion percentage was raised. Three commodities now expose additional historical producer/consumer price series; Tier 1–4 validation remains 0/60.
 
 ## 2. Active priorities and open gates
 
