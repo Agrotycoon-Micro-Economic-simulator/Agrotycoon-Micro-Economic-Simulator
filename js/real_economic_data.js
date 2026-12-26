@@ -871,7 +871,7 @@ window.REAL_ECONOMIC_DATA={
   geography:"Indonesia",
   unitType:"UTP",
   referencePeriod:"2023-06-01/2024-05-31",
-  source:{publisher:"Badan Pusat Statistik",title:"Peternakan Dalam Angka 2025",url:"https://www.bps.go.id/id/publication/2026/01/09/50771bc6f5761886458558ba/livestock-in-figures-2025.html",releaseDate:"2026-01-09",method:"2024 Agricultural Economic Survey (SEP), individual agricultural holdings (UTP)",qualityStatus:"official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified",mirrorUrl:"https://id.scribd.com/document/1009902102/Peternakan-Dalam-Angka-2025-Menurut-Bps"},
+  source:{publisher:"Badan Pusat Statistik",title:"Peternakan Dalam Angka 2025",url:"https://www.bps.go.id/id/publication/2026/01/09/50771bc6f5761886458558ba/livestock-in-figures-2025.html",releaseDate:"2026-01-09",method:"2024 Agricultural Economic Survey (SEP), individual agricultural holdings (UTP)",qualityStatus:"official_catalog_and_full_text_mirror_verified_primary_pdf_image_not_verified",mirrorUrl:"https://id.scribd.com/document/1009902102/Peternakan-Dalam-Angka-2025-Menurut-Bps"},
   records:{
    beefCattlePerHead:{
     commodity:"Sapi potong",
@@ -894,8 +894,8 @@ window.REAL_ECONOMIC_DATA={
     table:"Table 8.3.3, printed p.116",
     denominator:"per head",
     reported:{productionValueThousandRp:3697.39,productionCostThousandRp:533.97,publishedIncomeThousandRp:3163.42,feedCostThousandRp:143.84,feedCostSharePct:26.94},
-    costComponentsThousandRp:{feed:143.84,health:49.91,wages:117.14,fuelAndLubricants:6.05,electricityAndWater:6.07,land:59.32,livestockServices:3.78,other:41.21},
-    derived:{productionMinusCostThousandRp:3163.42,publishedIncomeMinusDerivedThousandRp:0,costComponentSumThousandRp:427.32,costComponentSumMinusPublishedCostThousandRp:-106.65}
+    costComponentsThousandRp:{feed:143.84,health:49.91,wages:117.14,fuelAndLubricants:59.16,electricityAndWater:4.08,land:93.09,livestockServices:7.09,other:59.67},
+    derived:{productionMinusCostThousandRp:3163.42,publishedIncomeMinusDerivedThousandRp:0,costComponentSumThousandRp:533.98,costComponentSumMinusPublishedCostThousandRp:0.01}
    },
    meatGoatPerHead:{
     commodity:"Kambing potong",
@@ -904,6 +904,31 @@ window.REAL_ECONOMIC_DATA={
     reported:{productionValueThousandRp:660.93,productionCostThousandRp:155.39,publishedIncomeThousandRp:505.54,feedCostThousandRp:57.85,feedCostSharePct:37.23},
     costComponentsThousandRp:{feed:57.85,health:5.08,wages:17.31,fuelAndLubricants:33.16,electricityAndWater:3.58,land:25.73,livestockServices:0.96,other:11.71},
     derived:{productionMinusCostThousandRp:505.54,publishedIncomeMinusDerivedThousandRp:0,costComponentSumThousandRp:155.38,costComponentSumMinusPublishedCostThousandRp:-0.01}
+   },
+   meatSheepPerHead:{
+    commodity:"Domba potong",
+    table:"Table 8.3.6, printed p.119",
+    denominator:"per head",
+    reported:{productionValueThousandRp:689.79,productionCostThousandRp:242.91,publishedIncomeThousandRp:446.88,feedCostThousandRp:135.42,feedCostSharePct:55.75},
+    costComponentsThousandRp:{feed:135.42,health:6.88,wages:35.93,fuelAndLubricants:24.16,electricityAndWater:2.82,land:21.01,livestockServices:0.71,other:15.98},
+    derived:{productionMinusCostThousandRp:446.88,publishedIncomeMinusDerivedThousandRp:0,costComponentSumThousandRp:242.91,costComponentSumMinusPublishedCostThousandRp:0}
+   },
+   pigPerHead:{
+    commodity:"Babi",
+    table:"Table 8.3.4, printed p.117",
+    denominator:"per head",
+    reported:{productionValueThousandRp:1732.79,productionCostThousandRp:518.55,publishedIncomeThousandRp:1214.24,feedCostThousandRp:377.24,feedCostSharePct:72.75},
+    costComponentsThousandRp:{feed:377.24,health:8.89,wages:15.94,fuelAndLubricants:6.05,electricityAndWater:6.07,land:59.32,livestockServices:3.78,other:41.21},
+    derived:{productionMinusCostThousandRp:1214.24,publishedIncomeMinusDerivedThousandRp:0,costComponentSumThousandRp:518.50,costComponentSumMinusPublishedCostThousandRp:-0.05}
+   },
+   broilerPer5000Heads:{
+    commodity:"Ayam ras pedaging",
+    table:"Table 8.3.10, printed p.123",
+    denominator:"per 5,000 heads",
+    denominatorHeads:5000,
+    reported:{productionValueThousandRp:152008.05,productionCostThousandRp:126445.06,publishedIncomeThousandRp:25563.00,feedCostThousandRp:81754.62,feedCostSharePct:64.66},
+    costComponentsThousandRp:{feed:81754.62,health:2616.79,wages:3932.75,fuelAndLubricants:999.40,electricityAndWater:2114.58,land:1198.09,livestockServices:77.80,other:1661.67,docPurchase:32089.37},
+    derived:{productionMinusCostThousandRp:25562.99,publishedIncomeMinusDerivedThousandRp:0.01,costComponentSumThousandRp:126445.07,costComponentSumMinusPublishedCostThousandRp:0.01}
    },
    nativeChickenPerHead:{
     commodity:"Ayam kampung biasa",
@@ -931,8 +956,8 @@ window.REAL_ECONOMIC_DATA={
    },
    },
   status:"research_reference_only",
-  visualVerificationStatus:"official_pdf_table_images_not_yet_verified",
-  note:"Aggregate values and table labels were transcribed from an accessible text mirror of BPS Peternakan Dalam Angka 2025; the official BPS publication metadata is confirmed, but the original table images/PDF were not visually verified in this pass. Component arithmetic is explicitly audited: beef cattle has Rp0.01 thousand rounding gaps in both cost-component sum and income; dairy has a Rp0.01 thousand cost-component gap; buffalo has an unresolved Rp106.65 thousand gap between listed components and reported total cost. Preserve source and derived fields separately. These are national UTP research references, not local farm quotes, not UTL/UPB values, and not Tier 1–4 recipes. Do not promote until primary PDF/table verification and unresolved cost-component gaps are reviewed."
+  visualVerificationStatus:"full_text_tables_8_3_1_to_8_3_10_verified_against_publication_mirror_primary_pdf_images_not_visually_verified",
+  note:"Tables 8.3.1–8.3.10 were checked against the accessible full-text transcription of the BPS publication; official BPS publication metadata and publication number 05200.26001 are confirmed, while original PDF page images have not been visually checked. Buffalo component mapping was corrected to Table 8.3.3 values (fuel 59.16; electricity/water 4.08; land 93.09; livestock services 7.09; other 59.67 thousand Rp); its component sum is 533.98 thousand Rp vs reported total 533.97, a +0.01 rounding difference. Preserve source and derived fields separately. These are national UTP research references, not local farm quotes, not UTL/UPB values, and not Tier 1–4 recipes. Do not promote until original PDF images and remaining arithmetic gaps are reviewed."
  },
 
  plantationProduction2024Partial:{

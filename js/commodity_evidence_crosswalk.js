@@ -648,7 +648,7 @@
   function buildUtpLivestockCostPerHeadPreview(data,commodityId,unitEconomics){
     const dataset=data&&data.livestockBenchmarksUtp2024;
     const records=dataset&&dataset.records||{};
-    const mapping={sapi_potong:"beefCattlePerHead",sapi_perah:"dairyCattlePerHead",kambing:"meatGoatPerHead"};
+    const mapping={sapi_potong:"beefCattlePerHead",sapi_perah:"dairyCattlePerHead",kambing:"meatGoatPerHead",domba:"meatSheepPerHead"};
     const recordKey=mapping[commodityId];
     const record=recordKey?records[recordKey]:null;
     if(!record||record.denominator!=="per head"||!record.reported||!record.costComponentsThousandRp||

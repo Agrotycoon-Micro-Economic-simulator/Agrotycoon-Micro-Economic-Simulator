@@ -1146,7 +1146,7 @@ test("Kementan livestock producer and consumer tables translate to year-matched 
 
 test("BPS UTP livestock cost structures normalize exact per-head records without turning period averages into per-cycle HPP",()=>{
   const {api}=loadRuntimeCrosswalk();
-  const expected={sapi_potong:{cost:716120,feed:342250,componentSum:716130,delta:10},sapi_perah:{cost:5094660,feed:4074740,componentSum:5094650,delta:-10},kambing:{cost:155390,feed:57850,componentSum:155380,delta:-10}};
+  const expected={sapi_potong:{cost:716120,feed:342250,componentSum:716130,delta:10},sapi_perah:{cost:5094660,feed:4074740,componentSum:5094650,delta:-10},kambing:{cost:155390,feed:57850,componentSum:155380,delta:-10},domba:{cost:242910,feed:135420,componentSum:242910,delta:0}};
   for(const [id,values] of Object.entries(expected)){
     const row=api.snapshot.rows.find(item=>item.commodityId===id),preview=row.utpLivestockCostPerHeadPreview;
     assert.ok(preview,id+" must expose an exact UTP per-head translation");
@@ -1160,7 +1160,9 @@ test("BPS UTP livestock cost structures normalize exact per-head records without
     assert.equal(preview.gameParameterApproved,false);
   }
   const beef=api.snapshot.rows.find(item=>item.commodityId==="sapi_potong").utpLivestockCostPerHeadPreview;
-  assert.equal(beef.sourceVerificationStatus,"official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified");
-  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="domba").utpLivestockCostPerHeadPreview,null);
+  assert.equal(beef.sourceVerificationStatus,"official_catalog_and_full_text_mirror_verified_primary_pdf_image_not_verified");
+  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="domba").utpLivestockCostPerHeadPreview.sourceRecordKey,"meatSheepPerHead");
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="bebek").utpLivestockCostPerHeadPreview,null);
+  const buffalo=api.snapshot.rows.find(item=>item.commodityId==="sapi_potong").utpLivestockCostPerHeadPreview;
+  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="sapi_perah").utpLivestockCostPerHeadPreview.reported.perDenominatorHeadRp.productionCost,5094660);
 });
