@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e
-latest_research_data_sha: b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e
-latest_ci_run_id: 51908516289
+latest_code_test_sha: 461213124346ad5cbe26172301245db55b5dc396
+latest_research_data_sha: 461213124346ad5cbe26172301245db55b5dc396
+latest_ci_run_id: 51910469687
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-consumer-price-tables-5-1-to-5-47.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -15,21 +15,25 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## 1. Verified checkpoint — 26 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`.
-- Latest code/test SHA: `b2a1413fc4abfdad2f22c3c3e80ece4e299bcb9e`. Exact-SHA GitHub Actions run `51908516289`: **SUCCESS**. All 23 configured steps passed, including market/NPC/inventory accounting, Library staging gates, government/fiscal regressions, standalone Node suites, Playwright/Chromium setup, browser smoke and E2E.
+- Latest code/test SHA: `461213124346ad5cbe26172301245db55b5dc396`. Exact-SHA GitHub Actions run `51910469687`: **SUCCESS**, including standalone Node regression and browser/E2E.
 - Current branch HEAD is a documentation-only descendant of the latest tested code/data SHA; fetch the branch ref before any new write. No code or research values changed after the tested SHA.
-- Research registry v1.4.0: **96 source records / 0 recipes**.
-- Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. The reference observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent. National aggregates, source units, product forms, stage, geography, published growth and NULLs are retained.
-- Source-quality exceptions are preserved rather than silently repaired: Table 5.26 (wortel) duplicates every province/year and national value from Table 5.9 (bawang merah); Table 5.33 skips source row 33 and prints -100% growth alongside unavailable prices; Table 5.21 has a period-title/column mismatch; the petai table is printed as 2.22 between 5.21 and 5.23; Table 5.46 labels powdered milk in Rp/10 butir; other extreme values remain flagged for independent cross-check.
-- Exact catalogue mapping is used only where product identity and stage fit. Unmatched forms remain source-only; no proxy alias is introduced.
-- All new Kementan claims remain `research_only`, except explicit anomaly disclaimers marked `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, FCR, physical conversion, inventory value, or runtime quote was promoted.**
-- Coverage remains distinct from model completion: 60/60 catalogue price-evidence and annual-production rows do not imply validated unit economics. `translationReady=0/60`; fully validated Tier 1–4 economic models remain **0/60** (AT-006 design/model work is still in progress).
+- Research registry v1.4.0: **98 source records / 0 recipes**.
+- Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. Observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent.
+- Supplementary official Kementan *Statistik Peternakan dan Kesehatan Hewan 2025* data is now transcribed: producer Tables 3A.1–3A.3 (live cattle, live broiler, layer eggs; selected province coverage 16/14/15) and consumer Tables 3B.1–3B.3 (beef, broiler meat, layer eggs; 34 provinces). These are also 2020–2024 historical averages, not 2025 observations.
+- Producer-price footnotes attribute Tables 3A.1–3A.3 to Ditjen PKH; technical note 6 additionally mentions PIHPS download. This attribution nuance is preserved and blocked from exclusive interpretation. Consumer Tables 3B.1–3B.3 are attributed to Bank Indonesia and describe final retail transactions.
+- 2024 BI consumer values differ from BPS-attributed Tables 5.41–5.43: beef +5.48%, broiler meat -12.92%, layer eggs -8.05%. Preserve both sources and their 34- versus 38-province frames; do not average or substitute.
+- AT-041 remains open: official BPS *Indikator Pertanian 2024* page metadata and exact download endpoint are verified (publication 05100.25018; catalogue 5102001; 17 October 2025; PDF 19.86 MB), but the PDF binary could not be retrieved in the current environment. Tables 5.5.3 and 5.6.2 have not been directly checked against the official PDF; the current numeric copy remains secondary-copy evidence.
+- AT-042 remains open: BPS 2025 producer-price publication metadata identified, but numeric tables have not been extracted from the official PDF. Kementan 2025 book observations are 2020–2024 and do not replace 2025 data.
+- AT-043 remains open: timestamped video/vidIQ/social-media evidence has not yet passed verification.
+- Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value or runtime quote was promoted.**
+- Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing official-statistics extraction does not complete unit economics.
 
 ## 2. Active priorities and open gates
 
 | ID | Work | Progress | State |
 |---|---|---:|---|
 | AT-040 | Extract and classify Kementan consumer-price Tables 5.1–5.47 | 100% | done |
-| AT-041 | Direct official-PDF verification for BPS Indikator Pertanian 2024 Tables 5.5.3 and 5.6.2 | 50% | in progress |
+| AT-041 | Direct official-PDF verification for BPS Indikator Pertanian 2024 Tables 5.5.3 and 5.6.2 | 50% | blocked pending PDF binary |
 | AT-042 | Numeric extraction of BPS 2025 producer-price tables | 25% | in progress |
 | AT-043 | Timestamped YouTube/vidIQ/social-media transcript verification | 15% | in progress |
 | AT-006 | Complete validated Tier 1–4 economic models for 60 commodities | 15% task progress; 0/60 validated | in progress |
@@ -54,6 +58,9 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - Monthly handoff: `docs/handoff/2026-12.md`
 - Economic data translation protocol: `docs/03-economic-translation/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`
 - Kementan official-statistics index: `docs/02-research/official-statistics/README.md`
-- Kementan machine-readable observations: `data/research/kementan-consumer-price-provincial-2020-2024*.json`
-- Full extraction report: `docs/01-governance/commit-reports/2026-12-26-kementan-consumer-price-tables-5-1-to-5-47.md`
-- Per-commit reports: `docs/01-governance/commit-reports/2026-12-26-<sha7>.md`
+- Kementan consumer observations: `data/research/kementan-consumer-price-provincial-2020-2024*.json`
+- Kementan livestock producer observations: `data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json`
+- Kementan livestock consumer observations: `data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json`
+- BPS/Kementan reconciliation: `docs/02-research/official-statistics/BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md`
+- Full AT-040 report: `docs/01-governance/commit-reports/2026-12-26-kementan-consumer-price-tables-5-1-to-5-47.md`
+- Livestock-price report: `docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md`

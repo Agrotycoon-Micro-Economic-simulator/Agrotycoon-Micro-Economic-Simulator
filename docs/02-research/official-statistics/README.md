@@ -29,3 +29,11 @@ The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.
 - Table-level extraction notes: `KEMENTAN_CONSUMER_PRICE_TABLE_5_1_2020_2024.md`, `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024.md`, `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024_TABLES_5_4_5_5.md`, and the grouped `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024_TABLES_5_6_5_8.md` through `...TABLES_5_45_5_47.md` files.
 - Keep unmatched product forms source-only; preserve unit/product-form conflicts, exact source labels, missing source row 33 in Table 5.33, and the exact duplicate Table 5.26 vs Table 5.9. Do not use consumer series as producer/farmgate prices.
 - All claims remain `research_only` or `blocked`; no runtime price/HPP/recipe/game parameter was promoted. See the consolidated commit report for exact CI and commit lineage.
+
+
+## Supplementary livestock price evidence — Kementan 2025 book
+
+- [Producer Tables 3A.1–3A.3](KEMENTAN_LIVESTOCK_PRODUCER_PRICE_2020_2024_TABLES_3A1_3A3.md): live cattle, live broiler and layer eggs; 2020–2024; selected production-centre provinces (16/14/15).
+- [Consumer Tables 3B.1–3B.3](KEMENTAN_LIVESTOCK_CONSUMER_PRICE_2020_2024_TABLES_3B1_3B3.md): beef, broiler meat and layer eggs; 2020–2024; 34 provinces; Bank Indonesia attribution.
+- [BPS/Kementan cross-source reconciliation](BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md): provisional comparison of BPS secondary-copy 2024 values and directly inspected Kementan producer series. Keep sources separate; no averaging or runtime promotion.
+- [BPS Indikator Pertanian 2024 access status](BPS_FISH_LIVESTOCK_PRODUCER_PRICE_SERIES_2022_2024.md): official metadata and download endpoint located; PDF binary still required for direct verification.

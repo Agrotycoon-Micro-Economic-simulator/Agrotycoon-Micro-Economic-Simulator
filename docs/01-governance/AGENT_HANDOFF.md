@@ -906,3 +906,13 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - AT-040 is complete: all Kementan Tables 5.1–5.47 extracted as 2020–2024 historical consumer-price observations. Registry v1.4.0 has 96 source records / 0 recipes. Full status, exact row coverage, quality flags and next tasks are in `docs/01-governance/STATUS.md` and `docs/handoff/2026-12.md`.
 - This does not complete the 60-commodity Tier 1–4 economic models. Translation readiness remains 0/60. All new claims are research-only or blocked; no runtime price, HPP, recipe, yield, FCR, or game parameter was promoted.
 - Next work: AT-041 direct BPS PDF verification; AT-042 BPS 2025 producer-price numeric extraction; AT-043 timestamped YouTube/vidIQ/social-media evidence. Do not skip these gates or start unrelated UI/gameplay work.
+
+
+## Latest verified checkpoint — 2026-12-26 (livestock source expansion)
+
+- Latest code/test SHA: `461213124346ad5cbe26172301245db55b5dc396`; exact-SHA Actions run `51910469687` passed including browser/E2E. Documentation-only updates follow this tested SHA; fetch the branch ref before writing.
+- Registry v1.4.0: 98 source records / 0 recipes. AT-040 remains 47/47 complete. Six official Kementan livestock tables 3A.1–3A.3 and 3B.1–3B.3 have been added as separate producer and consumer series, 2020–2024.
+- AT-041 remains open: BPS *Indikator Pertanian 2024* official metadata and exact download endpoint found, but PDF binary retrieval is blocked; do not claim direct PDF verification. Ask for the official PDF upload if needed.
+- AT-042 remains open: BPS 2025 producer-price numeric tables not yet extracted. Kementan book 2025 contains 2020–2024 observations, not 2025 observations.
+- AT-043 remains open: timestamped video/vidIQ/social evidence. AT-006 remains 0/60 fully validated Tier 1–4 models.
+- All new values are research-only or blocked. No runtime price/HPP/game parameter promotion.
