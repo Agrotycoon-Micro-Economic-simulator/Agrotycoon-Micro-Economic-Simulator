@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,76);
+ assert.equal(result.sourceCount,77);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -263,4 +263,20 @@ test('Kementan provincial consumer-price tables are complete historical research
  assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Pegunungan').values[2023],null);
  assert.equal(source.commodityIds.includes('padi'),false,'consumer rice must not map to raw paddy');
  assert.ok(data.extractionNotes.some(x=>x.includes('not interchangeable')));
+});
+
+
+test('Kementan Tables 5.4 and 5.5 preserve provincial consumer series and anomalous source value',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-4-5-5');
+ assert.ok(source);
+ assert.ok(source.claims.some(c=>c.status==='not_verifiable'&&c.operationalEligibility==='blocked'));
+ assert.ok(source.claims.filter(c=>c.claimType==='price').every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],26793);
+ assert.equal(data.datasets[1].national.values[2024],16708);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Nusa Tenggara Timur').values[2024],2078);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Maluku Utara').values[2024],null);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Pegunungan').values[2024],60333);
 });

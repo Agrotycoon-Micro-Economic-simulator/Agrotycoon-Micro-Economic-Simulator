@@ -4110,6 +4110,48 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-4-5-5",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.4 dan 5.5 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "kedelai"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T54-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.4 memuat rata-rata tahunan harga konsumen kacang hijau per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp22.370, Rp23.852, Rp24.808, Rp25.434, Rp26.793; pertumbuhan 2023–2024 5,34%. Grade tidak dinyatakan; data dipertahankan sebagai sumber tanpa alias runtime.",
+          "locator": "Tabel 5.4, halaman tercetak 106; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T55-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.5 memuat rata-rata tahunan harga konsumen kacang kedelai per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp14.159, Rp14.910, Rp15.510, Rp16.229, Rp16.708; pertumbuhan 2023–2024 2,95%. Ini harga konsumen, bukan harga produsen atau bahan baku pakan.",
+          "locator": "Tabel 5.5, halaman tercetak 107; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T55-C02",
+          "claimType": "disclaimer",
+          "statement": "Baris Nusa Tenggara Timur pada Tabel 5.5 melaporkan Rp2.078/kg untuk 2024 dan pertumbuhan -88,94%; angka dipertahankan sesuai sumber dan ditandai sebagai patahan ekstrem yang memerlukan cross-check independen. Tidak dilakukan smoothing, imputasi, atau koreksi.",
+          "locator": "Tabel 5.5, halaman tercetak 107; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json, dataQualityFlags.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
