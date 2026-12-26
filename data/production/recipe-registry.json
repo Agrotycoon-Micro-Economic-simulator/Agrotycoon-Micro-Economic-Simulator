@@ -4507,6 +4507,40 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-27-5-28",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.27 dan 5.28 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "jeruk"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T527-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.27 memuat rata-rata tahunan harga konsumen apel per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp39.314, Rp38.988, Rp39.302, Rp40.249, Rp43.487; pertumbuhan 2023–2024 8,04%. Tidak ada exact ID apel dalam katalog 60 komoditas sehingga tetap source-only.",
+          "locator": "Tabel 5.27, halaman tercetak 129; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-27-5-28.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T528-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.28 memuat rata-rata tahunan harga konsumen jeruk per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp16.658, Rp17.585, Rp18.162, Rp18.806, Rp19.840; pertumbuhan 2023–2024 5,50%.",
+          "locator": "Tabel 5.28, halaman tercetak 130; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-27-5-28.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
