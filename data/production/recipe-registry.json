@@ -4266,6 +4266,41 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-13-5-14",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.13 dan 5.14 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "cabai_merah",
+        "cabai_rawit"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T513-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.13 memuat rata-rata tahunan harga konsumen cabai merah per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp36.542, Rp42.194, Rp51.104, Rp47.630, Rp56.374; pertumbuhan 2023–2024 18,36%. Varietas tidak dirinci.",
+          "locator": "Tabel 5.13, halaman tercetak 115; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-13-5-14.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T514-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.14 memuat rata-rata tahunan harga konsumen cabai rawit per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp38.754, Rp54.952, Rp58.367, Rp54.705, Rp64.201; pertumbuhan 2023–2024 17,36%.",
+          "locator": "Tabel 5.14, halaman tercetak 116; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-13-5-14.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

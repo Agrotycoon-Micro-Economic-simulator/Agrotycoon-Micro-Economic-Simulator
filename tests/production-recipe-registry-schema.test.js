@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 80);
+  assert.equal(registry.sourceRecords.length, 81);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -41,6 +41,10 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(kementanConsumer1112);
   assert.deepEqual(kementanConsumer1112.commodityIds,['bayam']);
   assert.ok(kementanConsumer1112.claims.every(claim=>claim.operationalEligibility==='research_only'));
+  const kementanConsumer1314=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-13-5-14');
+  assert.ok(kementanConsumer1314);
+  assert.deepEqual(kementanConsumer1314.commodityIds,['cabai_merah','cabai_rawit']);
+  assert.ok(kementanConsumer1314.claims.every(claim=>claim.operationalEligibility==='research_only'));
   const utp=registry.sourceRecords.find(source=>source.sourceRecordId==='BPS-SEP-2024-UTP-CROP-COST');
   assert.ok(utp);
   assert.equal(utp.applicabilityScope,'individual_agricultural_holding_utp_own_harvest');
