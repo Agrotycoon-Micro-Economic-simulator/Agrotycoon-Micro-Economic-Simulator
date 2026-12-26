@@ -4463,6 +4463,50 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-24-5-26",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.24–5.26 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "terong",
+        "tomat",
+        "wortel"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T524-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.24 memuat rata-rata tahunan harga konsumen terung per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.926, Rp8.653, Rp9.310, Rp9.576, Rp10.674; pertumbuhan 2023–2024 11,47%.",
+          "locator": "Tabel 5.24, halaman tercetak 126; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-24-5-26.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T525-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.25 memuat rata-rata tahunan harga konsumen tomat per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp11.296, Rp12.018, Rp12.659, Rp12.928, Rp18.120; pertumbuhan 2023–2024 40,16%.",
+          "locator": "Tabel 5.25, halaman tercetak 127; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-24-5-26.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T526-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.26 berlabel wortel melaporkan nilai nasional 2024 Rp19.800/kg dan pertumbuhan 16,55%, tetapi seluruh 38 baris provinsi dan lima tahun identik dengan Tabel 5.9 bawang merah. Nilai disimpan persis sebagai sumber, namun diblokir sebagai bukti harga wortel independen sampai ada koreksi resmi atau konfirmasi independen.",
+          "locator": "Tabel 5.26, halaman tercetak 128; dibandingkan dengan Tabel 5.9 halaman tercetak 111; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-24-5-26.json.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }

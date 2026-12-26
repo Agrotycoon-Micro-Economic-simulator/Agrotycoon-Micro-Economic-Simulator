@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,85);
+ assert.equal(result.sourceCount,86);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -413,4 +413,22 @@ test('Kementan Tables 5.21–5.23 preserve label/period conflicts, petai unit, a
  assert.equal(data.datasets[1].unit,'IDR/papan');
  assert.equal(data.datasets[1].rows.find(x=>x.province==='Maluku').values[2024],854);
  assert.equal(data.datasets[2].commodityId,'sawi');
+});
+
+
+test('Kementan Tables 5.24–5.26 preserve eggplant/tomato and block duplicate carrot series',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-24-5-26');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['terong','tomat','wortel']);
+ assert.ok(source.claims.some(c=>c.status==='not_verifiable'&&c.operationalEligibility==='blocked'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-24-5-26.json'),'utf8'));
+ assert.equal(data.datasets.length,3);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],10674);
+ assert.equal(data.datasets[1].national.values[2024],18120);
+ assert.equal(data.datasets[2].national.values[2024],19800);
+ const earlier=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-9-5-10.json'),'utf8'));
+ const onion=earlier.datasets.find(x=>x.table==='5.9');
+ assert.deepEqual(data.datasets[2].rows,onion.rows,'Table 5.26 exact duplicate of Table 5.9 must remain blocked');
+ assert.deepEqual(data.datasets[2].national,onion.national);
 });
