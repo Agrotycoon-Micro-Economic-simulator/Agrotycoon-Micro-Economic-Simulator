@@ -3,10 +3,10 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
 latest_code_test_sha: 7022e82715e583e6b29732fa21d44503d9624edd
-latest_research_data_sha: df229e0fe95d22e4ced2396a55fb63882b293d34
+latest_research_data_sha: 3e57d7cf79a77a845f87b72bb9529e69c63bf7a7
 latest_ci_run_id: 51931444090
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-livestock-housing-waste-to-value-research.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-2025-livestock-producer-price-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
