@@ -4343,6 +4343,41 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-17-5-18",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.17 dan 5.18 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "kangkung",
+        "kentang"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T517-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.17 memuat rata-rata tahunan harga konsumen kangkung per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.772, Rp8.233, Rp8.661, Rp9.133, Rp9.807; pertumbuhan 2023–2024 7,38%.",
+          "locator": "Tabel 5.17, halaman tercetak 119; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-17-5-18.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T518-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.18 memuat rata-rata tahunan harga konsumen kentang per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp16.311, Rp16.125, Rp16.449, Rp18.002, Rp22.121; pertumbuhan 2023–2024 22,88%.",
+          "locator": "Tabel 5.18, halaman tercetak 120; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-17-5-18.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
