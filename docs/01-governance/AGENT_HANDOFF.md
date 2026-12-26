@@ -916,3 +916,13 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - AT-042 remains open: BPS 2025 producer-price numeric tables not yet extracted. Kementan book 2025 contains 2020–2024 observations, not 2025 observations.
 - AT-043 remains open: timestamped video/vidIQ/social evidence. AT-006 remains 0/60 fully validated Tier 1–4 models.
 - All new values are research-only or blocked. No runtime price/HPP/game parameter promotion.
+
+
+## Latest verified checkpoint — 2026-12-26 (broiler and BSF feed evidence)
+
+- Latest code/test SHA: `9072feda06976c45b140d6e52b1745639f95a2d4`; exact-SHA Actions run `51913066682` passed including browser/E2E. Docs-only synchronization follows; fetch branch ref before writing.
+- Registry v1.4.0: 111 source records / 0 recipes. AT-040 remains 47/47 complete.
+- Added 3 YouTube/vidIQ broiler transcripts (25 vidIQ credits), 4 academic broiler economics studies and 6 BSF/maggot business/feeding-trial studies. All claims are research_only or blocked; no recipe or runtime parameter promoted.
+- Broiler study ranges are not defaults. Closed-house performance is not universally significant. Maggot inclusion results conflict by trial design; no universal percentage or nutrient-balanced BOM exists.
+- AT-041 remains open: official BPS *Indikator Pertanian 2024* PDF binary not retrieved; request upload for direct verification. AT-042 remains open: BPS 2025 producer-price numeric tables not extracted. AT-043 remains 15% pending broader commodities and social platforms. AT-006 remains 0/60 fully validated Tier 1–4 models.
+- Do not raise task progress from source count alone. No game price, HPP, FCR, depletion, yield, inclusion, CAPEX, depreciation or runtime default may be promoted without source-specific translation and owner gate.

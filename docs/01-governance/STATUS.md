@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: 461213124346ad5cbe26172301245db55b5dc396
-latest_research_data_sha: 461213124346ad5cbe26172301245db55b5dc396
-latest_ci_run_id: 51910469687
+latest_code_test_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
+latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
+latest_ci_run_id: 51913066682
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-broiler-and-bsf-feed-research-expansion.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -15,18 +15,21 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## 1. Verified checkpoint — 26 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`.
-- Latest code/test SHA: `461213124346ad5cbe26172301245db55b5dc396`. Exact-SHA GitHub Actions run `51910469687`: **SUCCESS**, including standalone Node regression and browser/E2E.
-- Current branch HEAD is a documentation-only descendant of the latest tested code/data SHA; fetch the branch ref before any new write. No code or research values changed after the tested SHA.
-- Research registry v1.4.0: **98 source records / 0 recipes**.
+- Latest code/test SHA: `9072feda06976c45b140d6e52b1745639f95a2d4`. Exact-SHA GitHub Actions run `51913066682`: **SUCCESS**, including standalone Node regression and browser/E2E.
+- Current branch HEAD after documentation synchronization is a documentation-only descendant of this tested SHA. Fetch the branch ref before any new write.
+- Research registry v1.4.0: **111 source records / 0 recipes**.
 - Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. Observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent.
-- Supplementary official Kementan *Statistik Peternakan dan Kesehatan Hewan 2025* data is now transcribed: producer Tables 3A.1–3A.3 (live cattle, live broiler, layer eggs; selected province coverage 16/14/15) and consumer Tables 3B.1–3B.3 (beef, broiler meat, layer eggs; 34 provinces). These are also 2020–2024 historical averages, not 2025 observations.
-- Producer-price footnotes attribute Tables 3A.1–3A.3 to Ditjen PKH; technical note 6 additionally mentions PIHPS download. This attribution nuance is preserved and blocked from exclusive interpretation. Consumer Tables 3B.1–3B.3 are attributed to Bank Indonesia and describe final retail transactions.
-- 2024 BI consumer values differ from BPS-attributed Tables 5.41–5.43: beef +5.48%, broiler meat -12.92%, layer eggs -8.05%. Preserve both sources and their 34- versus 38-province frames; do not average or substitute.
-- AT-041 remains open: official BPS *Indikator Pertanian 2024* page metadata and exact download endpoint are verified (publication 05100.25018; catalogue 5102001; 17 October 2025; PDF 19.86 MB), but the PDF binary could not be retrieved in the current environment. Tables 5.5.3 and 5.6.2 have not been directly checked against the official PDF; the current numeric copy remains secondary-copy evidence.
+- Supplementary official Kementan *Statistik Peternakan dan Kesehatan Hewan 2025* data is transcribed: producer Tables 3A.1–3A.3 (live cattle, live broiler, layer eggs; selected province coverage 16/14/15) and consumer Tables 3B.1–3B.3 (beef, broiler meat, layer eggs; 34 provinces), all historical 2020–2024.
+- Additional broiler research now includes 3 timestamped YouTube/vidIQ videos, 4 peer-reviewed Indonesian production-economics studies (Sragen, Banjarmasin, Malang, West Sumatra), 3 BSF/maggot feed-production business studies and 3 broiler feeding trials. All are claim-level linked and research-only/blocked.
+- Broiler study envelopes: FCR 1.51–1.63; depletion 2.4–3.95%; feed intake 2.798–3.39 kg/bird; feed cost share 65.69–74.3%; DOC share 16.47–24.19%; West Sumatra BEP price Rp17,985–19,553/kg and capital per bird Rp65,414–324,807. These are distinct study samples, not interchangeable runtime constants.
+- Closed-house results are not universally significant: the Banjarmasin study found no statistically significant difference for FCR, depletion, feed intake, average body weight or harvest age. No fixed closed-house multiplier is approved.
+- BSF feed production studies report distinct products/scales: poultry-feed HPP Rp11,655/kg with Rp27.368m modeled investment and 50 kg/day; generic pellet output 50 kg/run with a BEP-unit conflict; household maggot cultivation 10 kg/40-day batch at Rp6,400/kg but zero-valued family labor and unclear product form. Do not compare or average these HPP values.
+- Three broiler feeding trials produce inconsistent results: Udayana 2024 3/6/9% inclusion showed improved FCR means; Udayana 2025 1/2/3% supplementation showed a non-significant adverse FCR trend; Andalas 2026 0–15% fishmeal substitution showed no significant performance effect. No universal inclusion rate or complete nutrient-balanced BOM is approved.
+- AT-041 remains open: official BPS *Indikator Pertanian 2024* page metadata and exact download endpoint are verified (publication 05100.25018; catalogue 5102001; 17 October 2025; PDF 19.86 MB), but the PDF binary could not be retrieved in the current environment. Tables 5.5.3 and 5.6.2 remain secondary-copy evidence.
 - AT-042 remains open: BPS 2025 producer-price publication metadata identified, but numeric tables have not been extracted from the official PDF. Kementan 2025 book observations are 2020–2024 and do not replace 2025 data.
-- AT-043 remains open: timestamped video/vidIQ/social-media evidence has not yet passed verification.
-- Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value or runtime quote was promoted.**
-- Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing official-statistics extraction does not complete unit economics.
+- AT-043 remains open: the three-video pilot covers broiler only; more commodities and social platforms still require timestamped evidence. vidIQ usage for the bounded pilot was 25 credits.
+- Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value, CAPEX, depreciation, inclusion percentage or runtime quote was promoted.**
+- Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing source extraction does not complete unit economics.
 
 ## 2. Active priorities and open gates
 
@@ -37,6 +40,8 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 | AT-042 | Numeric extraction of BPS 2025 producer-price tables | 25% | in progress |
 | AT-043 | Timestamped YouTube/vidIQ/social-media transcript verification | 15% | in progress |
 | AT-006 | Complete validated Tier 1–4 economic models for 60 commodities | 15% task progress; 0/60 validated | in progress |
+| AT-021 | Cross-source evidence quality, provenance and NULL integrity | 65% | in progress |
+| AT-039 | Make-or-buy, sourcing, CAPEX and asset-accounting contracts | 20% | in progress |
 
 The authoritative task register is `docs/01-governance/TODO.md`. Detailed source locators, anomalies, commit lineage and next steps are in `docs/handoff/2026-12.md`.
 
@@ -58,9 +63,11 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - Monthly handoff: `docs/handoff/2026-12.md`
 - Economic data translation protocol: `docs/03-economic-translation/ECONOMIC_DATA_TRANSLATION_PROTOCOL.md`
 - Kementan official-statistics index: `docs/02-research/official-statistics/README.md`
-- Kementan consumer observations: `data/research/kementan-consumer-price-provincial-2020-2024*.json`
-- Kementan livestock producer observations: `data/research/kementan-livestock-producer-price-2020-2024-tables-3a1-3a3.json`
-- Kementan livestock consumer observations: `data/research/kementan-livestock-consumer-price-2020-2024-tables-3b1-3b3.json`
+- Market intelligence index: `docs/02-research/market-intelligence/README.md`
+- Broiler video/vidIQ case studies: `docs/02-research/market-intelligence/YOUTUBE_VIDIQ_BROILER_FARM_CASE_STUDIES_2023_2024.md`
+- Broiler production economics: `docs/02-research/market-intelligence/ACADEMIC_BROILER_PRODUCTION_ECONOMICS_2025_2026.md`
+- BSF feed production and feeding trials: `docs/02-research/market-intelligence/BSF_MAGGOT_FEED_PRODUCTION_AND_BROILER_TRIALS_2024_2026.md`
+- Machine-readable BSF evidence: `data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json`
 - BPS/Kementan reconciliation: `docs/02-research/official-statistics/BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md`
-- Full AT-040 report: `docs/01-governance/commit-reports/2026-12-26-kementan-consumer-price-tables-5-1-to-5-47.md`
 - Livestock-price report: `docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md`
+- Broiler/BSF report: `docs/01-governance/commit-reports/2026-12-26-broiler-and-bsf-feed-research-expansion.md`
