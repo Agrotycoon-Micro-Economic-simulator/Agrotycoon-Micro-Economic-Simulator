@@ -1149,7 +1149,7 @@ test("BPS UTP tables 8.3.1-8.3.10 preserve all ten species, denominators, and au
   const {realData,api}=loadRuntimeCrosswalk();
   const records=realData.livestockBenchmarksUtp2024.records;
   assert.equal(Object.keys(records).length,10);
-  const expectedTables=["Table 8.3.1, printed p.114","Table 8.3.2, printed p.115","Table 8.3.3, printed p.116","Table 8.3.4, printed p.117","Table 8.3.5","Table 8.3.6, printed p.119","Table 8.3.7","Table 8.3.8, printed p.121","Table 8.3.9, printed p.122","Table 8.3.10, printed p.123"];
+  const expectedTables=["Table 8.3.1, printed p.114","Table 8.3.2, printed p.115","Table 8.3.3, printed p.116","Table 8.3.4, printed p.117","Table 8.3.5, printed p.118","Table 8.3.6, printed p.119","Table 8.3.7","Table 8.3.8, printed p.121","Table 8.3.9, printed p.122","Table 8.3.10, printed p.123"];
   for(const locator of expectedTables)assert.ok(Object.values(records).some(record=>record.table===locator),locator+" must be retained");
   const buffalo=records.meatBuffaloPerHead;
   assert.equal(buffalo.reported.productionCostThousandRp,533.97);

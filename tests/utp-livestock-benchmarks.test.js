@@ -55,7 +55,7 @@ assert.equal(buffalo.derived.costComponentSumThousandRp, 533.98);
 assert.equal(buffalo.derived.costComponentSumMinusPublishedCostThousandRp, 0.01);
 
 const goat = dataset.records.meatGoatPerHead;
-assert.equal(goat.table, "Table 8.3.5");
+assert.equal(goat.table, "Table 8.3.5, printed p.118");
 assert.equal(goat.reported.productionValueThousandRp, 660.93);
 assert.equal(goat.reported.productionCostThousandRp, 155.39);
 assert.equal(goat.reported.publishedIncomeThousandRp, 505.54);
