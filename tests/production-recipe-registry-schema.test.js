@@ -73,7 +73,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(spora.claims.some(claim=>claim.operationalEligibility==='blocked'));
   const corn=registry.sourceRecords.find(source=>source.sourceRecordId==='JOURNAL-ID-CORN-IMPORT-FEED-COST-2026');
   assert.ok(corn.claims.every(claim=>claim.operationalEligibility==='research_only'||claim.operationalEligibility==='blocked'));
-  assert.ok(registry.sourceRecords.filter(source => source.sourceRecordId.startsWith('BPS-') || source.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(source => source.claims.every(claim => claim.operationalEligibility === 'research_only')));
+  assert.ok(registry.sourceRecords.filter(source => source.sourceRecordId.startsWith('BPS-') || source.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(source => source.claims.every(claim => claim.status === 'conflict' || claim.status === 'not_verifiable' ? claim.operationalEligibility === 'blocked' : claim.operationalEligibility === 'research_only')));
   assert.ok(registry.sourceRecords.some((source) => source.sourceRecordId === 'ACADEMIC-OPS-001' && source.sourceType === 'academic_publication'));
   assert.ok(registry.sourceRecords.every(source => Array.isArray(source.commodityIds) && source.applicabilityScope));
   assert.ok(schema.$defs.sourceRecord.properties.commodityIds);

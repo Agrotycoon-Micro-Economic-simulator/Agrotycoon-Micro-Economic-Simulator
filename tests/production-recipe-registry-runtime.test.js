@@ -83,7 +83,7 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(bpsCorn.claims.every(c=>c.operationalEligibility==='research_only'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'));
  assert.ok(registry.sourceRecords.filter(x=>['SPORA-FEED-DASHBOARD-2026','JOURNAL-ID-CORN-IMPORT-FEED-COST-2026'].includes(x.sourceRecordId)).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only'||c.operationalEligibility==='blocked')));
- assert.ok(registry.sourceRecords.filter(x=>x.sourceRecordId.startsWith('BPS-')||x.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(x=>x.claims.every(c=>c.operationalEligibility==='research_only')));
+ assert.ok(registry.sourceRecords.filter(x=>x.sourceRecordId.startsWith('BPS-')||x.sourceRecordId.startsWith('JOURNAL-ID-BSF-')).every(x=>x.claims.every(c=>c.status==='conflict'||c.status==='not_verifiable'?c.operationalEligibility==='blocked':c.operationalEligibility==='research_only')));
 });
 
 test('academic shop case remains research-only evidence',()=>{
