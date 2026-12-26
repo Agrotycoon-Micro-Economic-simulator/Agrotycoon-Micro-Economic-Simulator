@@ -4756,6 +4756,41 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-41-5-42",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.41 dan 5.42 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "sapi_potong",
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T541-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.41 memuat rata-rata tahunan harga konsumen daging sapi per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp109.640, Rp112.870, Rp117.218, Rp120.411, Rp128.258; pertumbuhan 2023–2024 6,52%. Tahap pasar consumer_beef, bukan harga sapi hidup.",
+          "locator": "Tabel 5.41, halaman tercetak 143; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-41-5-42.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T542-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.42 memuat rata-rata tahunan harga konsumen daging ayam per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp36.419, Rp37.809, Rp40.008, Rp40.323, Rp42.810; pertumbuhan 2023–2024 6,17%. Tahap pasar consumer_meat, bukan harga live-bird.",
+          "locator": "Tabel 5.42, halaman tercetak 144; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-41-5-42.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
