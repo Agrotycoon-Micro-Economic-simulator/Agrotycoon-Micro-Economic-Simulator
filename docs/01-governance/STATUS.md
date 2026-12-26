@@ -2,25 +2,25 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: 68bed13bbd0002df5b00f6f210c22b243719d9b9
-latest_research_data_sha: 50c8ec3d328f0ae9d5718c274c52aaaa404145de
-latest_research_data_sha: 9fb95f07d886431ab2d0589974aedb5d6ced8a5b
-latest_ci_run_id: 51892929450
+latest_code_test_sha: 0968f761edabc496fa1ab61bd2d22df5366f1f25
+latest_research_data_sha: 0968f761edabc496fa1ab61bd2d22df5366f1f25
+latest_ci_run_id: 51905829116
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-dc34155.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-consumer-price-tables-5-1-to-5-5.md
 ---
 
 # Agrotycoon — status snapshot
 
 ## 0. Latest verified checkpoint — 2026-12-26
 
-- Active branch: feat/production-tier-taxonomy. Latest code/test SHA: dc34155e9bd0b1653d190703cb55ae6d05e5b281.
-- Exact-SHA GitHub Actions run 51892929450: SUCCESS. All 20 configured workflow steps passed, including Node regression, standalone suites, browser smoke and E2E.
-- Research registry: schema v1.4.0, 75 source records, 0 recipes. Added full-text Saintek Perikanan 2026 study on BSF maggot flour + cassava pulp for catfish; two conflicts remain blocked (30-day duration vs date range; FCR significance statement). Five new full-text journal records were added for lele/maggot/BSF; BPS Indikator Pertanian 2024 added historical producer-price evidence for lele, nila, patin and gurami.
-- Eight new 2022–2023 fish price observations are available through AgroMarketReferences only as official_historical_observation; 2024 values already existed and cross-match BPS 2024. Historical records are excluded from default current quotes. No endogenous price, basePrice, floor/ceiling, HPP, recipe, FCR or physical conversion was changed.
+- Active branch: `feat/production-tier-taxonomy`. Current branch HEAD and exact-SHA-tested code/test SHA: `0968f761edabc496fa1ab61bd2d22df5366f1f25`.
+- Exact-SHA GitHub Actions run `51905829116`: SUCCESS. All 20 configured workflow steps passed, including Node regression, registry schema/runtime tests, standalone suites, browser smoke and E2E.
+- Research registry: schema v1.4.0, 77 source records / 0 recipes. Kementan consumer-price Tables 5.1–5.5 are transcribed for historical 2020–2024 observations; Tables 5.2–5.5 retain 38 provincial rows per table, national totals, original product forms, units and NULLs.
+- Kementan observations are consumer-stage historical prices sourced from BPS, not producer/farmgate prices, current quotes, owner transactions, or automatic game-price inputs. Kacang hijau remains unmapped; beras is not aliased to raw padi; jagung pipilan and kedelai remain consumer-stage observations. NTT soybean 2024 Rp2.078/kg / -88,94% is preserved and flagged for independent cross-check.
+- All Kementan claims remain `research_only`, except the NTT soybean anomaly disclaimer (`blocked`). No price anchor, HPP, floor/ceiling, recipe, physical conversion, or runtime market quote was changed.
 - Evidence coverage remains 60/60 price rows and 60/60 annual production rows. This is not 60/60 completed economic models: translationReady remains 0/60 and complete validated Tier 1–4 models remain 0/60.
-- Current data gaps: AT-040 Kementan consumer-price tables (Table 5.1 of 47 extracted; Tables 5.2–5.47 remain open); AT-041 direct official-PDF verification for BPS Indikator Pertanian 2024; AT-042 numeric extraction of BPS 2025 producer-price tables; AT-043 transcript-level verification of video/social evidence.
-- D-001 coconut benchmark remains immutable; D-009 null/proxy/fallback gate remains active. No runtime promotion was made. Exact-SHA CI run 51904635733 for code/test SHA 68bed13bbd0002df5b00f6f210c22b243719d9b9: SUCCESS. All 20 configured workflow steps passed, including browser smoke and E2E. Earlier runs 51904304682, 51904474627 and 51904573271 exposed sequential count/fixture assertions; each correction is retained in commit reports.
+- Current data gaps: AT-040 remaining Kementan consumer-price Tables 5.6–5.47; AT-041 direct official-PDF verification for BPS Indikator Pertanian 2024; AT-042 numeric extraction of BPS 2025 producer-price tables; AT-043 timestamped video/social transcript verification.
+- D-001 coconut benchmark remains immutable; D-009 null/proxy/fallback gate remains active. The 2020–2024 Kementan tables are historical observations, not "2025 prices"; BPS 2025 producer-price extraction is a separate task.
 
 ## 1. Prioritas dan aturan kerja
 
