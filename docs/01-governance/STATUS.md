@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: 0892e920586233f86f69990e2e6a73cecaa95e43
+latest_code_test_sha: 7022e82715e583e6b29732fa21d44503d9624edd
 latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
-latest_ci_run_id: 51930190318
+latest_ci_run_id: 51931444090
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-utp-livestock-per-head-cost-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-bps-utp-livestock-full-table-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
