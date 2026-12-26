@@ -17,7 +17,7 @@ test("Kementan Pusdatin 2025 national livestock price series preserve source and
   assert.equal(dataset.source.table, "Tabel 49");
   assert.equal(dataset.source.geography, "Indonesia_national");
   assert.equal(dataset.records.length, 5);
-  assert.deepEqual(dataset.periods, Array.from({ length: 12 }, (_, i) => "2025-" + String(i + 1).padStart(2, "0")));
+  assert.equal(Array.from(dataset.periods).join(","), Array.from({ length: 12 }, (_, i) => "2025-" + String(i + 1).padStart(2, "0")).join(","));
   const expected = {
     sapi: ["Rp/Kg/BT", 50955, 51070, 55814],
     ayam_broiler: ["Rp/Kg/BT", 22487, 23639, 25274],
