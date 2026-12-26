@@ -664,3 +664,15 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Cost component sums and published totals remain distinct: beef cattle +Rp10; dairy -Rp10; goat -Rp10. Shares are based on published total cost and are not forced to 100%.
 - Source quality remains `official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified`; primary BPS PDF/table-image verification is still required. Per-head reference-period amounts are not per production cycle or per kg and are not HPP.
 - Regression verifies the three exact mappings, Rp/head conversion, component arithmetic, source-verification caveat and fail-closed runtime/HPP/per-cycle gates. Exact-SHA Actions run `51930190318` on SHA `0892e920586233f86f69990e2e6a73cecaa95e43` passed syntax checks, standalone Node tests, browser smoke and E2E. AT-004/AT-006 percentages unchanged; validated Tier 1–4 models remain 0/60.
+
+
+## Translation checkpoint — 2026-12-26 (BPS UTP full livestock cost tables 8.3.1–8.3.10)
+
+- Expanded `livestockBenchmarksUtp2024.records` to all ten BPS *Peternakan Dalam Angka 2025* tables 8.3.1–8.3.10. Full-text values and table locators are checked against the accessible publication copy; official BPS publication metadata/catalog number 05200.26001 is confirmed. Original PDF page images are still not visually checked.
+- Corrected contaminated buffalo Table 8.3.3 components. Correct source components (thousand Rp): feed 143.84; health 49.91; wages 117.14; fuel/lubricants 59.16; electricity/water 4.08; land 93.09; livestock services 7.09; other 59.67. Sum 533.98 vs reported cost 533.97 (+0.01). Old erroneous components were taken from pig values; do not reuse.
+- Added sheep Table 8.3.6 (cost 242.91; feed 135.42 thousand Rp/head), pig Table 8.3.4 (518.55; feed 377.24), and broiler Table 8.3.10 (126,445.06; feed 81,754.62 thousand Rp per 5,000 heads; DOC purchase 32,089.37). Existing records cover beef cattle, dairy cattle, buffalo, goat, native chicken, laying duck and Muscovy duck.
+- Source arithmetic is audited separately: buffalo +0.01; pig -0.05; beef +0.01; dairy -0.01; goat -0.01; sheep 0; native chicken +0.01; laying duck 0; Muscovy duck 0; broiler +0.01 thousand Rp. Preserve the printed totals and component sums; never silently balance.
+- `buildUtpLivestockCostPerHeadPreview` now maps exact rows for `sapi_potong`, `sapi_perah`, `kambing`, `domba`, and `ayam_pedaging`. The broiler row preserves source denominator per 5,000 heads and normalizes with the existing denominator helper to a per-head research preview; it is not a cycle HPP.
+- Runtime/HPP/per-cycle/physical-output/game-approval gates remain false. No buffalo/pig/native chicken/duck cross-mapping to another species. AT-004/AT-006 percentages unchanged; validated Tier 1–4 models remain 0/60.
+- Exact-SHA GitHub Actions run `51931444090` passed on code/test SHA `7022e82715e583e6b29732fa21d44503d9624edd`, including Node suites, UTP/UTL audit tests, syntax checks, browser smoke and E2E.
+

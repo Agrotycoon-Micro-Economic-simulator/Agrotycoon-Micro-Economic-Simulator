@@ -55,6 +55,18 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 - No proxy mapping for domba, bebek, native chicken, Muscovy duck or buffalo. They remain unmapped because the present record's species/product form or denominator does not match the catalog item.
 - All previews remain `runtimeCostApplied:false`, `hppEligible:false`, `perCycleCostEligible:false`, `physicalOutputDenominatorAvailable:false`, and `gameParameterApproved:false`. AT-004/AT-006 progress unchanged; validated Tier 1–4 models remain 0/60.
 
+### 1.3 Translation checkpoint — BPS UTP full livestock cost tables 8.3.1–8.3.10
+
+- Code/test SHA: `7022e82715e583e6b29732fa21d44503d9624edd`; exact-SHA GitHub Actions run `51931444090`: **SUCCESS**, including syntax checks, Node regressions, Library/government/fiscal/source-integrity checks, browser smoke and E2E.
+- Expanded the existing BPS UTP research registry to all ten tables 8.3.1–8.3.10: beef cattle, dairy cattle, buffalo, pig, meat goat, sheep, native chicken, laying duck, Muscovy duck, and broiler. All source values remain in thousand Rp, with original source denominator and 2024 SEP period preserved.
+- Corrected buffalo Table 8.3.3 component mapping: fuel 59.16; electricity/water 4.08; land 93.09; livestock services 7.09; other 59.67 thousand Rp. Component sum is 533.98 vs reported total 533.97 (+0.01), not the prior contaminated 427.32 / -106.65 record.
+- Audited remaining arithmetic without forcing reconciliation: pig components 518.50 vs total 518.55 (-0.05); beef +0.01; dairy -0.01; goat -0.01; sheep 0; native chicken +0.01; laying duck 0; Muscovy duck 0; broiler +0.01 thousand Rp. Source-reported totals and component sums remain distinct.
+- Crosswalk now maps exact catalog matches for `sapi_potong`, `sapi_perah`, `kambing`, `domba`, and `ayam_pedaging`. Broiler source denominator remains per 5,000 heads; existing denominator helper converts nominal amounts to per-head preview while preserving source denominator and denominatorHeads=5000.
+- 2024 published cost references: beef Rp716,120/head; dairy Rp5,094,660/head; buffalo Rp533,970/head; pig Rp518,550/head; goat Rp155,390/head; sheep Rp242,910/head; native chicken Rp15,610/head; Muscovy duck Rp20,750/head; laying duck Rp75,420,460/1,000 heads; broiler Rp126,445,060/5,000 heads. Feed components respectively: Rp342,250; Rp4,074,740; Rp143,840; Rp377,240; Rp57,850; Rp135,420; Rp10,940; Rp15,560; Rp60,009,130/1,000 heads; Rp81,754,620/5,000 heads.
+- Source verification was upgraded from catalog-only/secondary snippets to full-text table checks against an accessible copy of the BPS publication (publication number 05200.26001). Official BPS catalog metadata is confirmed; original PDF page images have **not** been visually checked. Quality status: `official_catalog_and_full_text_mirror_verified_primary_pdf_image_not_verified`.
+- No proxy mappings for buffalo, pig, native chicken, laying duck or Muscovy duck to unrelated catalog IDs. No production cycle, age class, physical output kg, carcass yield, feed conversion, or per-cycle HPP inferred.
+- All crosswalk previews remain research-only: `runtimeCostApplied:false`, `hppEligible:false`, `perCycleCostEligible:false`, `physicalOutputDenominatorAvailable:false`, `gameParameterApproved:false`. AT-004/AT-006 percentages unchanged; validated Tier 1–4 models remain 0/60.
+
 ## 2. Active priorities and open gates
 
 | ID | Work | Progress | State |
