@@ -853,7 +853,7 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 ## BPS historical producer-price extension — 2026-12-26
 
-- Registry v1.4.0 now contains 73 source records / 0 recipes.
+- Registry v1.4.0 now contains 74 source records / 0 recipes.
 - BPS Indikator Pertanian 2024 Tables 5.5.3 and 5.6.2 have been transcribed into a research source record. Four exact fish series (lele, nila, patin, gurami) have 2022–2023 national annual producer-price observations in the existing market-reference bridge; 2024 already exists and cross-matches BPS 2024.
 - These observations carry official_historical_observation status and are excluded from default current quotes. They cannot overwrite endogenous game prices.
 - Livestock table values are preserved at their published units. Sapi/Ayam Ras category mappings remain blocked; Kambing/Domba is combined and cannot be split; egg prices are product outputs, not live-layer prices.
@@ -872,3 +872,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Commit history was reviewed through recent branch commits and the current report archive; 419 historical commit-report files were indexed, with current/relevant reports read. Not all 419 archival reports were individually opened. No open issues or pull requests were found in the repository check. Main remains divergent; do not merge it into the active feature branch.
 - The canonical current monthly handoff is docs/handoff/2026-12.md. docs/01-governance/handoff/2026-12.md is a preserved legacy snapshot.
 - D-001 coconut benchmark remains immutable; D-009 null/proxy/fallback gate remains active. The final commit after this checkpoint is documentation-only; the code/test SHA above is the latest CI-verified revision.
+
+## Latest research intake — 2026-12-26
+
+- Research/data HEAD: `9fb95f07d886431ab2d0589974aedb5d6ced8a5b`; latest code/test SHA remains `dc34155e9bd0b1653d190703cb55ae6d05e5b281` until a code/test change is made.
+- Registry v1.4.0: 74 source records / 0 recipes.
+- Added Rudini et al. (2026), Saintek Perikanan 22(2), DOI 10.14710/ijfst.22.2.160-166; full-text claims cover catfish diet treatment, feed processing, growth and FCR. Conflicting duration and FCR significance claims are blocked; no cost, proximate analysis or runtime recipe is inferred.
+- Exact-SHA Actions run `51904304682` is the required CI gate for this research commit; do not claim pass until it completes.
+- Current major data gaps remain AT-040 (47 Kementan consumer-price tables), AT-041 (direct BPS 2024 PDF verification), AT-042 (numeric extraction of BPS 2025 producer-price tables), AT-043 (timestamped video/social transcripts and triangulation). TranslationReady remains 0/60; complete validated Tier 1–4 models remain 0/60.
