@@ -4301,6 +4301,48 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-15-5-16",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.15 dan 5.16 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "kacang_panjang"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T515-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.15 memuat rata-rata tahunan harga konsumen kacang merah per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp25.964, Rp27.052, Rp28.470, Rp29.662, Rp33.049; pertumbuhan 2023–2024 11,42%. Tidak ada exact catalogue ID sehingga data tetap source-only.",
+          "locator": "Tabel 5.15, halaman tercetak 117; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-15-5-16.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T515-C02",
+          "claimType": "disclaimer",
+          "statement": "Baris Sumatera Barat pada Tabel 5.15 melaporkan harga konsumen kacang merah 2024 Rp3.214/kg dan pertumbuhan -87,37%. Nilai dipertahankan sesuai sumber dan ditandai sebagai patahan ekstrem yang memerlukan cross-check independen; tidak dilakukan koreksi atau smoothing.",
+          "locator": "Tabel 5.15, halaman tercetak 117; dataQualityFlags pada data/research/kementan-consumer-price-provincial-2020-2024-tables-5-15-5-16.json.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T516-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.16 memuat rata-rata tahunan harga konsumen kacang panjang per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp9.390, Rp9.990, Rp10.341, Rp10.919, Rp11.954; pertumbuhan 2023–2024 9,48%.",
+          "locator": "Tabel 5.16, halaman tercetak 118; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-15-5-16.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
