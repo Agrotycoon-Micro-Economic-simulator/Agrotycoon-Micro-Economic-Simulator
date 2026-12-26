@@ -1144,6 +1144,36 @@ test("Kementan livestock producer and consumer tables translate to year-matched 
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
 });
 
+
+test("BPS UTP tables 8.3.1-8.3.10 preserve all ten species, denominators, and audited component totals",()=>{
+  const {realData,api}=loadRuntimeCrosswalk();
+  const records=realData.livestockBenchmarksUtp2024.records;
+  assert.equal(Object.keys(records).length,10);
+  const expectedTables=["Table 8.3.1, printed p.114","Table 8.3.2, printed p.115","Table 8.3.3, printed p.116","Table 8.3.4, printed p.117","Table 8.3.5","Table 8.3.6, printed p.119","Table 8.3.7","Table 8.3.8, printed p.121","Table 8.3.9, printed p.122","Table 8.3.10, printed p.123"];
+  for(const locator of expectedTables)assert.ok(Object.values(records).some(record=>record.table===locator),locator+" must be retained");
+  const buffalo=records.meatBuffaloPerHead;
+  assert.equal(buffalo.reported.productionCostThousandRp,533.97);
+  assert.equal(buffalo.costComponentsThousandRp.fuelAndLubricants,59.16);
+  assert.equal(buffalo.costComponentsThousandRp.electricityAndWater,4.08);
+  assert.equal(buffalo.costComponentsThousandRp.land,93.09);
+  assert.equal(buffalo.costComponentsThousandRp.livestockServices,7.09);
+  assert.equal(buffalo.costComponentsThousandRp.other,59.67);
+  assert.equal(buffalo.derived.costComponentSumThousandRp,533.98);
+  assert.equal(buffalo.derived.costComponentSumMinusPublishedCostThousandRp,0.01);
+  const pig=records.pigPerHead;
+  assert.equal(pig.reported.productionCostThousandRp,518.55);
+  assert.equal(pig.derived.costComponentSumThousandRp,518.50);
+  assert.equal(pig.derived.costComponentSumMinusPublishedCostThousandRp,-0.05);
+  const broiler=records.broilerPer5000Heads;
+  assert.equal(broiler.denominator,"per 5,000 heads");
+  assert.equal(broiler.denominatorHeads,5000);
+  assert.equal(broiler.reported.productionCostThousandRp,126445.06);
+  assert.equal(broiler.costComponentsThousandRp.docPurchase,32089.37);
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="domba").utpLivestockCostPerHeadPreview.reported.perDenominatorHeadRp.productionCost,242910);
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging").utpLivestockCostPerHeadPreview,null);
+  assert.equal(realData.livestockBenchmarksUtp2024.visualVerificationStatus,"full_text_tables_8_3_1_to_8_3_10_verified_against_publication_mirror_primary_pdf_images_not_visually_verified");
+});
+
 test("BPS UTP livestock cost structures normalize exact per-head records without turning period averages into per-cycle HPP",()=>{
   const {api}=loadRuntimeCrosswalk();
   const expected={sapi_potong:{cost:716120,feed:342250,componentSum:716130,delta:10},sapi_perah:{cost:5094660,feed:4074740,componentSum:5094650,delta:-10},kambing:{cost:155390,feed:57850,componentSum:155380,delta:-10},domba:{cost:242910,feed:135420,componentSum:242910,delta:0}};
