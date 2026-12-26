@@ -889,3 +889,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - AT-040: official Kementan 2025 price book PDF opened. Table 5.1 (25 national consumer series, 2020–2024) extracted; 46 provincial consumer tables remain. All claims are research_only; no price runtime promotion.
 - Exact-SHA CI run `51904573271` failed because a pre-existing test expected Rp2.474.816,46 million while the source registry correctly says Rp2.473.816,46 million. Corrected assertion in `68bed13bbd0002df5b00f6f210c22b243719d9b9`. New exact-SHA run `51904635733` is queued; verify before claiming success.
 - Previous run `51904304682` failed because the source count test remained 73 after registry reached 74; run `51904474627` passed the count fix but exposed the unrelated BPS cost assertion. The latest test correction addresses that second issue.
+
+
+## Library media audit checkpoint — 2026-12-26
+
+- See `docs/02-research/commodities/LIBRARY_MEDIA_AUDIT_2026-12-26.md` for current image/screenshot classification and findings.
+- Ten prototype screenshots, map mockup, Game Update Board and Sim Companies store screenshot have been visually reviewed. All are design/gameplay references, not empirical price or business evidence.
+- Two GIF stickers are decorative. The 7.24 MB MP4 remains untranscribed and pending frame/context review.
+- Retrieval of the 223-page `data game.docx` text is complete, but full semantic/arithmetical audit of all pages is not complete; do not overclaim AT-001 completion.
