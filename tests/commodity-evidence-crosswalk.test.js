@@ -1102,3 +1102,23 @@ test("BPS UTP crop costs translate into per-kg component structure without norma
   assert.equal(chili.runtimeCostApplied,false);
   assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kelapa").utpCostScalePreview,null);
 });
+
+
+test("BPS UTL oil-palm costs translate from per-100-tree denominator to per-kg without reconciling source gaps",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const palm=api.snapshot.rows.find(row=>row.commodityId==="kelapa_sawit");
+  const preview=palm.utlOilPalmCostTranslationPreview;
+  assert.ok(preview);
+  assert.equal(preview.originalDenominator,"per 100 trees harvested by Other Agricultural Holdings (UTL)");
+  assert.equal(preview.sourceYieldKgPer100Trees,12443.49);
+  assert.equal(preview.sourceProductionCostRp,13218160);
+  assert.equal(preview.costComponentsRpPerKg.wagesAndAgriculturalServices,Number((4598780/12443.49).toFixed(6)));
+  assert.equal(preview.costComponentsRpPerKg.rentAndEstimatedRent,Number((3927800/12443.49).toFixed(6)));
+  assert.equal(preview.sourceCostComponentDifferenceFromReportedCostRp,-5680);
+  assert.equal(preview.publishedCostRpPerKg,1290);
+  assert.equal(preview.aggregateCostToYieldRatioRpPerKg,Number((13218160/12443.49).toFixed(6)));
+  assert.equal(preview.publishedIncomeMinusProductionLessCostThousandRp,121.22);
+  assert.equal(preview.runtimeCostApplied,false);
+  assert.equal(preview.hppEligible,false);
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
+});

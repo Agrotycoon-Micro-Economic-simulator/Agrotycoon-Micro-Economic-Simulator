@@ -627,3 +627,11 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Source component arithmetic differences remain: jagung, bawang merah, and cabai rawit each report component sums Rp10 above published total; padi components reconcile. Cost shares are not forced to 100%.
 - Product-form/grade/moisture gates remain. Unmapped chili forms are not merged into generic `cabai_merah`; kelapa's per-100-tree denominator is not scaled and D-001 owner coconut benchmark remains unchanged.
 - All outputs remain `runtimeCostApplied:false`, `hppEligible:false`; no price, recipe, yield runtime, inventory, or game-cost parameter is promoted. TODO completion percentages remain unchanged. Exact-SHA Actions run `51926426317` on implementation SHA `1af5173bf247c051446faec355c9cf1e356da5c9` succeeded; precision assertion follow-up SHA `1d3856e24eedd434a1a98186dfc23d11fffa20c3` also passed full Actions run `51926577111`.
+
+
+## Translation checkpoint — 2026-12-26 (UTL oil-palm cost structure)
+
+- Extended the existing `AgroCommodityEvidenceCrosswalk` with a dedicated preview for `kelapa_sawit` using BPS SEP 2024 UTL Table 4.2, printed page 32. It converts source thousand-Rp fields to Rp and divides each component cost per 100 harvested trees by the same source's 12,443.49 kg output per 100 trees.
+- Exposes per-kg components, component shares against reported cost, component-sum vs reported-cost difference, published cost/kg vs aggregate cost/yield ratio, and the published income arithmetic gap. Does not scale per-100-tree data to 4 m².
+- Source gaps remain: component sum is Rp5,680 below reported cost; published cost/kg is Rp1,290/kg while aggregate reported cost/yield is independently calculated; published income is Rp121,220 above production less cost. No reconciliation or imputation.
+- Research-only: `runtimeCostApplied:false`, `hppEligible:false`; no runtime cost, recipe, price or production parameter promotion. The `kelapa` D-001 owner benchmark is separately regression-guarded and unchanged.

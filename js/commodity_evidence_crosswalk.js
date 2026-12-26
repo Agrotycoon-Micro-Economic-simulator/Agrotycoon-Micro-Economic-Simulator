@@ -581,6 +581,46 @@
     });
   }
 
+  function buildUtlOilPalmCostTranslationPreview(dataset){
+    const record=dataset&&dataset.reported,components=dataset&&dataset.costComponentsThousandRp;
+    const yieldKg=Number(record&&record.productivityKgPer100Trees);
+    const reportedCostThousand=Number(record&&record.productionCostThousandRp);
+    if(!record||!components||!Number.isFinite(yieldKg)||yieldKg<=0||
+       !Number.isFinite(reportedCostThousand)||reportedCostThousand<=0)return null;
+    const round=n=>Number(n.toFixed(6));
+    const componentRp=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,value===null?null:round(Number(value)*1000)])));
+    const componentRpPerKg=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,round(Number(value)*1000/yieldKg)])));
+    const componentSharesPct=Object.freeze(Object.fromEntries(Object.entries(components).map(([key,value])=>[key,round(Number(value)/reportedCostThousand*100)])));
+    const componentShareSumPct=Object.values(componentSharesPct).reduce((sum,value)=>sum+value,0);
+    const reportedCostRp=round(reportedCostThousand*1000);
+    const componentTotalThousand=Number(dataset.derivedAudit&&dataset.derivedAudit.costComponentSumThousandRp);
+    const componentSumRp=Number.isFinite(componentTotalThousand)?round(componentTotalThousand*1000):null;
+    const aggregateCostPerKgRp=round(reportedCostRp/yieldKg);
+    const publishedCostPerKgRp=Number.isFinite(Number(record.costThousandRpPerKg))?round(Number(record.costThousandRpPerKg)*1000):null;
+    const componentSumPerKgRp=componentSumRp===null?null:round(componentSumRp/yieldKg);
+    return Object.freeze({
+      status:"research_cost_normalized_from_utl_per_100_trees_to_liveweight_kg",
+      source:{publisher:dataset.source&&dataset.source.publisher,title:dataset.source&&dataset.source.title,
+        url:dataset.source&&(dataset.source.officialPublisherPageUrl||dataset.source.url),table:dataset.source&&dataset.source.table,
+        printedPage:dataset.source&&dataset.source.printedPage,period:dataset.referencePeriod,
+        geography:dataset.geography,unitType:dataset.unitType,denominator:dataset.denominator},
+      originalDenominator:dataset.denominator,sourceYieldKgPer100Trees:yieldKg,
+      sourceProductionCostThousandRp:reportedCostThousand,sourceProductionCostRp:reportedCostRp,
+      costComponentsRp:componentRp,costComponentsRpPerKg:componentRpPerKg,costComponentSharesPct:componentSharesPct,
+      costComponentShareSumPct:round(componentShareSumPct),
+      sourceCostComponentSumThousandRp:componentTotalThousand,sourceCostComponentSumRp:componentSumRp,
+      sourceCostComponentDifferenceFromReportedCostRp:componentSumRp===null?null:round(componentSumRp-reportedCostRp),
+      componentSumCostPerKgRp:componentSumPerKgRp,aggregateCostToYieldRatioRpPerKg:aggregateCostPerKgRp,
+      publishedCostRpPerKg:publishedCostPerKgRp,
+      publishedCostVsAggregateRatioDifferenceRpPerKg:publishedCostPerKgRp===null?null:round(aggregateCostPerKgRp-publishedCostPerKgRp),
+      componentSumVsAggregateRatioDifferenceRpPerKg:componentSumPerKgRp===null?null:round(componentSumPerKgRp-aggregateCostPerKgRp),
+      productionMinusCostThousandRp:dataset.derivedAudit&&dataset.derivedAudit.productionMinusPublishedCostThousandRp,
+      publishedIncomeMinusProductionLessCostThousandRp:dataset.derivedAudit&&dataset.derivedAudit.publishedIncomeMinusProductionMinusCostThousandRp,
+      runtimeCostApplied:false,gameCostParameterApproved:false,hppEligible:false,sourceObservationMutated:false,
+      note:"Per kg adalah hasil pembagian biaya per 100 pohon dengan produktivitas kg per 100 pohon pada sumber yang sama. Bukan HPP final; biaya hilir, imputasi yang belum diestimasi, dan kelengkapan komponen tetap harus diperiksa. Ketidaksesuaian total biaya, jumlah komponen, biaya/kg terbitan, dan pendapatan dipertahankan."
+    });
+  }
+
   function buildAnnualProductionEvidenceTranslation(data,commodityId){
     const rows=[];
     const add=(record)=>{
@@ -737,6 +777,8 @@
           runtimeEligible:false,gameCostParameterApproved:false
         }):null;
       const utpCropBenchmarkDataset=(root.REAL_ECONOMIC_DATA||{}).utpCropBenchmarks2024;
+      const utlOilPalmBenchmarkDataset=(root.REAL_ECONOMIC_DATA||{}).utlOilPalmBenchmark2024||null;
+      const utlOilPalmCostTranslationPreview=item.id==="kelapa_sawit"?buildUtlOilPalmCostTranslationPreview(utlOilPalmBenchmarkDataset):null;
       const utpCropBenchmarkEvidence=utpCropBenchmarkDataset&&utpCropBenchmarkDataset.records
         ?utpCropBenchmarkDataset.records[item.id]||null:null;
       const regionalCostDriverEvidence=buildRegionalCostDriverEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
@@ -850,6 +892,7 @@
         annualProductionEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
+         utlOilPalmCostTranslationPreview,
         utpBroilerCostPerDenominatorHeadPreview:broilerCostPerDenominatorHeadPreview,
         broilerAcademicEvidence:broilerAcademicEvidence?Object.freeze(broilerAcademicEvidence):null,
         broilerAcademicTranslationPreview,
