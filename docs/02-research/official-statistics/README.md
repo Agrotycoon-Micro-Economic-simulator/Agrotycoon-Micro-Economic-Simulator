@@ -37,3 +37,13 @@ The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.
 - [Consumer Tables 3B.1–3B.3](KEMENTAN_LIVESTOCK_CONSUMER_PRICE_2020_2024_TABLES_3B1_3B3.md): beef, broiler meat and layer eggs; 2020–2024; 34 provinces; Bank Indonesia attribution.
 - [BPS/Kementan cross-source reconciliation](BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md): provisional comparison of BPS secondary-copy 2024 values and directly inspected Kementan producer series. Keep sources separate; no averaging or runtime promotion.
 - [BPS Indikator Pertanian 2024 access status](BPS_FISH_LIVESTOCK_PRODUCER_PRICE_SERIES_2022_2024.md): official metadata and download endpoint located; PDF binary still required for direct verification.
+
+
+## 2026-12-26 — Kementan Pusdatin 2025 national livestock producer-price series
+
+- Official Kementan Pusdatin *Statistik Terkini Ekonomi Pertanian — Januari 2026*, Table 49, printed p.58/PDF p.72, transcribed for five national livestock producer-price series (sapi, ayam broiler, ayam buras, telur ayam ras, telur ayam buras), December 2024 baseline and monthly January–December 2025.
+- Source attribution printed in the table: SIMONternak, Ditjen PKH; download date 19 January 2026. This is a separate Kementan series, not the BPS publication 06200.26009.
+- Exact source units retained: Rp/Kg/BT for three live-animal rows, Rp/Kg for layer eggs, Rp/Butir for native-chicken eggs. No expansion of BT, regional interpolation, carcass conversion, or retail-stage inference.
+- Machine-readable records: `data/research/kementan-pusdatin-livestock-producer-prices-2025.json`; extraction and arithmetic audit: `KEMENTAN_PUSDATIN_LIVESTOCK_PRODUCER_PRICES_2025.md`.
+- The unweighted mean of 12 displayed monthly values is marked as a derived QA statistic, not an official annual average. December/December growth rates are preserved as printed.
+- AT-042 remains open for direct numeric extraction from the BPS 2025 publication and province-level validation.
