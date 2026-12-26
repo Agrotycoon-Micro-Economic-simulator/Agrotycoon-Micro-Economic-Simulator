@@ -676,3 +676,12 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Runtime/HPP/per-cycle/physical-output/game-approval gates remain false. No buffalo/pig/native chicken/duck cross-mapping to another species. AT-004/AT-006 percentages unchanged; validated Tier 1–4 models remain 0/60.
 - Exact-SHA GitHub Actions run `51931444090` passed on code/test SHA `7022e82715e583e6b29732fa21d44503d9624edd`, including Node suites, UTP/UTL audit tests, syntax checks, browser smoke and E2E.
 
+
+
+## Owner scope addition — 2026-12-26 (AT-044)
+
+| ID | Pekerjaan / cakupan | Progres | Status | Bukti yang sudah ada | Kriteria 100% / sisa utama |
+|---|---|---:|---|---|---|
+| AT-044 | Model CAPEX kandang dan pilihan pengelolaan limbah peternakan: buang, jual, kompos, biogas, bio-slurry/digestate, dan pemanfaatan turunan lain yang terbukti | 5% | in_progress | Empat kasus Indonesia dicatat dalam `LIVESTOCK_HOUSING_WASTE_BIOGAS_COMPOST_CASES_2024_2026.md` dan JSON research: desain close-house layer, tiga studi biogas/limbah sapi. Bukti awal meliputi CAPEX kandang Rp5,804 miliar untuk desain 1.310,4 m²; instalasi biogas Rp32,47 juta; dua instalasi kelompok Rp82,41 juta/Rp75,375 juta; dan rancangan terpadu 9,24 m³ biogas/hari. Denominator dan scope berbeda; tidak comparable sebagai tarif standar. | Model tiap spesies/sistem dengan kapasitas kandang, luas, material, alat, utilitas, umur manfaat, salvage/depresiasi, perawatan, manure/urine/bedding/air, TS/VS, pengumpulan, kapasitas pengolahan, CAPEX/OPEX, tenaga/energi/air/bahan, yield/kualitas produk, residu, emisi/kepatuhan, transport, penjualan, avoided cost, mass/energy balance, BEP/NPV/IRR/sensitivitas, cashflow dan double-entry. Pemain dapat memilih rute per batch/volume; cegah double counting pendapatan dan penghematan. Semua nilai harus bersumber dan teruji; belum ada runtime implementation/approval. |
+
+AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin mengaktifkan fitur atau menetapkan biaya standar. Hubungkan dengan AT-006, AT-008, AT-013, AT-020, AT-039, dan AT-021. Persentase tugas induk tidak dinaikkan.
