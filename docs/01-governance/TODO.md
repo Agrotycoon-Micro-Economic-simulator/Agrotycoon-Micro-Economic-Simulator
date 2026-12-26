@@ -654,3 +654,13 @@ This supplement clarifies acceptance criteria without changing existing task IDs
 - Corrected the legacy printed page locator for producer Table 3A.1/live cattle from page 33 to page 32, consistent with the source transcription; added regression coverage.
 - Crosswalk tests assert all six tables, same-year factor arithmetic, product/stage/unit boundaries, source attribution caveat, and D-001 coconut benchmark protection. Workflow also now syntax-checks research/crosswalk runtime sources before livestock regressions.
 - Code/data/test SHA `16b4b96b5b9c086a21ffe128bcffb2fc6b241d39`; exact-SHA Actions run `51929910692` passed all configured Node, Library, government/fiscal, source-integrity, standalone, browser smoke and E2E steps. AT-004/AT-006 progress percentages unchanged; translation readiness remains 0/60.
+
+
+## Translation checkpoint — 2026-12-26 (BPS UTP livestock per-head cost)
+
+- Added `buildUtpLivestockCostPerHeadPreview` to the existing `AgroCommodityEvidenceCrosswalk`, reusing `AgroUnitEconomics.previewPublishedCostPerDenominatorHead`. No replacement engine or parallel cost calculator.
+- Exact mapped records only: BPS UTP beef cattle `sapi_potong` (Table 8.3.1), dairy cattle `sapi_perah` (Table 8.3.2), and meat goat `kambing` (Table 8.3.5). Other records are not force-mapped to domba/bebek/native chicken/buffalo because species or product-form alignment is not proven.
+- Converts source thousand Rp to Rp per reported head for 2023-06-01 through 2024-05-31. Published cost per head: beef cattle Rp716,120; dairy cattle Rp5,094,660; meat goat Rp155,390. Feed cost per head: Rp342,250; Rp4,074,740; Rp57,850 respectively.
+- Cost component sums and published totals remain distinct: beef cattle +Rp10; dairy -Rp10; goat -Rp10. Shares are based on published total cost and are not forced to 100%.
+- Source quality remains `official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified`; primary BPS PDF/table-image verification is still required. Per-head reference-period amounts are not per production cycle or per kg and are not HPP.
+- Regression verifies the three exact mappings, Rp/head conversion, component arithmetic, source-verification caveat and fail-closed runtime/HPP/per-cycle gates. Exact-SHA Actions run `51930190318` on SHA `0892e920586233f86f69990e2e6a73cecaa95e43` passed syntax checks, standalone Node tests, browser smoke and E2E. AT-004/AT-006 percentages unchanged; validated Tier 1–4 models remain 0/60.

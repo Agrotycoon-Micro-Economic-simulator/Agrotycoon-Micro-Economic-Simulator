@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: 16b4b96b5b9c086a21ffe128bcffb2fc6b241d39
+latest_code_test_sha: 0892e920586233f86f69990e2e6a73cecaa95e43
 latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
-latest_ci_run_id: 51929910692
+latest_ci_run_id: 51930190318
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-utp-livestock-per-head-cost-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -43,6 +43,17 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 - Corrected the legacy live-cattle producer page locator from printed page 33 to page 32 to align with source table 3A.1; the source table and regression now assert the corrected locator.
 - All previews remain research-only: `runtimePriceApplied:false`, `gamePriceParameterApproved:false`, `translationReady:false`; no game prices, bounds, HPP, recipes, yields or runtime values were promoted. Existing D-001 coconut owner benchmark remains protected.
 - No AT-004/AT-006 completion percentage was raised. Three commodities now expose additional historical producer/consumer price series; Tier 1–4 validation remains 0/60.
+
+### 1.2 Translation checkpoint — BPS UTP livestock cost per head
+
+- Code/test SHA: `0892e920586233f86f69990e2e6a73cecaa95e43`; exact-SHA GitHub Actions run `51930190318`: **SUCCESS**, including syntax checks, all standalone Node regressions, browser smoke and E2E.
+- Added `utpLivestockCostPerHeadPreview` to the existing commodity crosswalk for three exact source/catalog matches only: beef cattle (`sapi_potong`), dairy cattle (`sapi_perah`), and meat goats (`kambing`).
+- Reused the existing `AgroUnitEconomics.previewPublishedCostPerDenominatorHead` helper. Source amounts in thousand Rp are converted to nominal Rp per reported head for BPS UTP reference period 2023-06-01 through 2024-05-31. This is not a production-cycle, per-kg, or per-lot HPP.
+- Per-head published production costs: beef cattle Rp716,120; dairy cattle Rp5,094,660; meat goat Rp155,390. Feed component references: Rp342,250; Rp4,074,740; Rp57,850 respectively.
+- Component arithmetic remains separate: beef cattle component sum Rp716,130 (+Rp10 vs reported cost); dairy Rp5,094,650 (-Rp10); meat goat Rp155,380 (-Rp10). Shares are calculated against the published total cost and are not forced to sum to 100%.
+- The BPS catalog metadata is confirmed, but the original table PDF/images are not yet visually verified; the record retains `official_catalog_confirmed_secondary_table_transcription_not_primary_pdf_verified`. No unverified source value is treated as a runtime fact.
+- No proxy mapping for domba, bebek, native chicken, Muscovy duck or buffalo. They remain unmapped because the present record's species/product form or denominator does not match the catalog item.
+- All previews remain `runtimeCostApplied:false`, `hppEligible:false`, `perCycleCostEligible:false`, `physicalOutputDenominatorAvailable:false`, and `gameParameterApproved:false`. AT-004/AT-006 progress unchanged; validated Tier 1–4 models remain 0/60.
 
 ## 2. Active priorities and open gates
 
