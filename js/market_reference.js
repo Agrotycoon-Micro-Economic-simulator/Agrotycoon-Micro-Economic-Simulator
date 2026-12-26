@@ -20,7 +20,7 @@
       commodityId,stage,value:missing?null:value,unit:row.unit||null,
       period:row.period||null,geography:row.geography||row.geographicScope||null,
       geographyLevel:row.geographyLevel||null,source:row.source||row.sourceLabel||null,
-      sourceUrl:row.sourceUrl||null,evidenceStatus:status,frequency:row.frequency||null,
+      sourceUrl:row.sourceUrl||null,sourceId:row.sourceId||null,evidenceStatus:status,frequency:row.frequency||null,
       qualityStatus:row.qualityStatus||null,note:row.note||null,
       referenceProvince:row.referenceProvince||null,derivation:row.derivation||null,
       markupAppliedPct:row.markupAppliedPct==null?null:Number(row.markupAppliedPct),
@@ -66,7 +66,8 @@
     });
     (Array.isArray(chain.officialSnapshots)?chain.officialSnapshots:[]).forEach(row=>{
       if(!row||!row.commodityId||!row.stage)return;
-      add({value:row.value,unit:row.unit,period:row.period,geographicScope:row.geographicScope,
+      add({value:row.value,unit:row.unit,period:row.period,geography:row.geography,geographyLevel:row.geographyLevel,geographicScope:row.geographicScope,
+        frequency:row.frequency,productForm:row.productForm,qualityStatus:row.qualityStatus,sourceId:row.sourceId,
         source:row.source,sourceUrl:row.sourceUrl,type:row.status,note:row.note},row.stage,row.commodityId);
     });
 
