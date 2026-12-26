@@ -880,3 +880,12 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Added Rudini et al. (2026), Saintek Perikanan 22(2), DOI 10.14710/ijfst.22.2.160-166; full-text claims cover catfish diet treatment, feed processing, growth and FCR. Conflicting duration and FCR significance claims are blocked; no cost, proximate analysis or runtime recipe is inferred.
 - Exact-SHA Actions run `51904304682` is the required CI gate for this research commit; do not claim pass until it completes.
 - Current major data gaps remain AT-040 (47 Kementan consumer-price tables), AT-041 (direct BPS 2024 PDF verification), AT-042 (numeric extraction of BPS 2025 producer-price tables), AT-043 (timestamped video/social transcripts and triangulation). TranslationReady remains 0/60; complete validated Tier 1–4 models remain 0/60.
+
+
+## Latest verified work continuation — 2026-12-26
+
+- Current branch HEAD: `68bed13bbd0002df5b00f6f210c22b243719d9b9` (test correction after data intake).
+- Research data SHA: `50c8ec3d328f0ae9d5718c274c52aaaa404145de` (registry v1.4.0, 75 source records / 0 recipes).
+- AT-040: official Kementan 2025 price book PDF opened. Table 5.1 (25 national consumer series, 2020–2024) extracted; 46 provincial consumer tables remain. All claims are research_only; no price runtime promotion.
+- Exact-SHA CI run `51904573271` failed because a pre-existing test expected Rp2.474.816,46 million while the source registry correctly says Rp2.473.816,46 million. Corrected assertion in `68bed13bbd0002df5b00f6f210c22b243719d9b9`. New exact-SHA run `51904635733` is queued; verify before claiming success.
+- Previous run `51904304682` failed because the source count test remained 73 after registry reached 74; run `51904474627` passed the count fix but exposed the unrelated BPS cost assertion. The latest test correction addresses that second issue.
