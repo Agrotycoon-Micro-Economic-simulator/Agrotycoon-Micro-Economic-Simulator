@@ -2,7 +2,6 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-current_branch_head: f4404ba4741a2b3c6703aef8fa46bb416f272e97
 latest_code_test_sha: 0968f761edabc496fa1ab61bd2d22df5366f1f25
 latest_research_data_sha: 0968f761edabc496fa1ab61bd2d22df5366f1f25
 latest_ci_run_id: 51905829116
@@ -15,7 +14,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 
 ## 1. Verified checkpoint — 26 December 2026
 
-- Active branch: `feat/production-tier-taxonomy`. Current branch HEAD `f4404ba4741a2b3c6703aef8fa46bb416f272e97` is documentation-only after the tested data/test commit.
+- Active branch: `feat/production-tier-taxonomy`. Later commits after the tested revision are documentation-only status/handoff updates.
 - Latest exact-SHA code/test: `0968f761edabc496fa1ab61bd2d22df5366f1f25`. GitHub Actions run `51905829116`: SUCCESS; all 20 configured steps passed, including registry/schema/runtime, standalone suites, browser smoke and E2E.
 - Research registry v1.4.0: **77 source records / 0 recipes**.
 - Kementan *Statistik Harga Komoditas Pertanian 2025*: Tables 5.1–5.5 extracted for historical 2020–2024 data. Table 5.1 has 25 national product series; Tables 5.2–5.5 have 38 province rows each plus national aggregates. All product forms, stages, units and NULLs are retained. AT-040 progress: **11% (5/47 tables)**.
