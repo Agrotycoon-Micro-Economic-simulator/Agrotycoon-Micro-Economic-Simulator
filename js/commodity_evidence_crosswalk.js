@@ -621,6 +621,27 @@
     });
   }
 
+  // Kementan annual province prices: normalize only within the same table, year and market stage.
+  function buildKementanLivestockPriceTranslationPreview(data,commodityId){
+    const dataset=data&&data.livestockPrices2024;
+    const tables=dataset&&Array.isArray(dataset.provincialTables)?dataset.provincialTables:[];
+    const relevant=tables.filter(table=>table.commodityId===commodityId);
+    if(!relevant.length)return null;
+    const round=n=>Number(n.toFixed(8));
+    const series=relevant.map(table=>{
+      const years=dataset.period&&dataset.period.years||[2020,2021,2022,2023,2024];
+      const nationalValues=table.national&&table.national.values||{};
+      const regionalRows=table.rows.map(row=>{
+        const valuesByYear=Object.fromEntries(years.map(year=>[String(year),Object.prototype.hasOwnProperty.call(row.values,String(year))?row.values[String(year)]:null]));
+        const factorByYear=Object.fromEntries(years.map(year=>{const national=nationalValues[String(year)],value=row.values[String(year)];return [String(year),Number.isFinite(value)&&Number.isFinite(national)&&national>0?round(value/national):null];}));
+        return Object.freeze({province:row.province,valuesByYear:Object.freeze(valuesByYear),regionalFactorByYear:Object.freeze(factorByYear)});
+      });
+      const year2024=String(years[years.length-1]);
+      const observed=regionalRows.map(row=>row.valuesByYear[year2024]).filter(Number.isFinite);
+      return Object.freeze({table:table.table,printedPage:table.printedPage,commodityId:table.commodityId,productForm:table.productForm,marketStage:table.marketStage,unit:table.unit,originalDenominator:table.unit==="IDR/kgBH"?"per kilogram live body weight":"per kilogram product",years:Object.freeze(years.slice()),nationalSeries:Object.freeze(Object.assign({},nationalValues)),nationalReference2024:nationalValues[year2024]??null,provinceObservationCount2024:observed.length,sourceProvinceCoverage:regionalRows.length,minimumProvinceValue2024:observed.length?Math.min(...observed):null,maximumProvinceValue2024:observed.length?Math.max(...observed):null,regionalRows:Object.freeze(regionalRows),regionalFactorDefinition:"province annual average divided by national annual average from the same table and same year",status:"historical_same_stage_regional_factor_preview"});
+    });
+    return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},dataset.source||{})),period:Object.freeze(Object.assign({},dataset.period||{})),sourceAttributionConflict:dataset.sourceAttributionConflict||null,producerDefinition:dataset.producerDefinition||null,consumerDefinition:dataset.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
+  }
   function buildAnnualProductionEvidenceTranslation(data,commodityId){
     const rows=[];
     const add=(record)=>{
@@ -746,6 +767,7 @@
       const historicalRegionalPriceEvidence=buildHistoricalRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const kementanRegionalPriceEvidence=buildKementanRegionalPriceEvidence(root.REAL_ECONOMIC_DATA||{},item.id);
       const annualProductionEvidence=buildAnnualProductionEvidenceTranslation(root.REAL_ECONOMIC_DATA||{},item.id);
+      const livestockPriceTranslationPreview=buildKementanLivestockPriceTranslationPreview(root.REAL_ECONOMIC_DATA||{},item.id);
       const broilerUtpDataset=(root.REAL_ECONOMIC_DATA||{}).utpBroilerBenchmark2024;
       const broilerReported=broilerUtpDataset&&broilerUtpDataset.reported;
       const broilerOriginal=broilerUtpDataset&&broilerUtpDataset.reconciliation&&broilerUtpDataset.reconciliation.earlierSepTable2_10Transcription;
@@ -890,6 +912,7 @@
         historicalRegionalPriceEvidence,
         kementanRegionalPriceEvidence,
         annualProductionEvidence,
+        livestockPriceTranslationPreview,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
          utlOilPalmCostTranslationPreview,
@@ -1013,7 +1036,7 @@
     return translator.translateEvidenceToGameParameter(evidence,design);
   }
   const catalog=typeof COMMODITIES!=="undefined"&&Array.isArray(COMMODITIES)?COMMODITIES:[];
-  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
+  const api=Object.freeze({buildCrosswalk,buildRegionalPriceEvidence,buildHistoricalRegionalPriceEvidence,buildKementanRegionalPriceEvidence,buildKementanLivestockPriceTranslationPreview,buildRegionalSupplyEvidence,buildRegionalCostDriverEvidence,buildGameTranslationPreview,translateEvidenceBackedParameter,defaultEvidence,
     evidenceByCommodity:Object.freeze(evidenceByCommodity),researchMap,regionalPriceDriverCandidates:REGIONAL_PRICE_DRIVER_CANDIDATES,
     snapshot:catalog.length?buildCrosswalk(catalog):null});
   root.AgroCommodityEvidenceCrosswalk=api;

@@ -1122,3 +1122,24 @@ test("BPS UTL oil-palm costs translate from per-100-tree denominator to per-kg w
   assert.equal(preview.hppEligible,false);
   assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
 });
+
+test("Kementan livestock producer and consumer tables translate to year-matched regional factors without mixing market stages",()=>{
+  const {api,realData}=loadRuntimeCrosswalk();
+  const expected={sapi_potong:{producer:"3A.1",consumer:"3B.1"},ayam_pedaging:{producer:"3A.2",consumer:"3B.2"},ayam_petelur:{producer:"3A.3",consumer:"3B.3"}};
+  for(const [commodityId,tables] of Object.entries(expected)){
+    const row=api.snapshot.rows.find(item=>item.commodityId===commodityId),preview=row.livestockPriceTranslationPreview;
+    assert.ok(preview,commodityId+" must expose full Kementan price series");
+    assert.equal(preview.status,"historical_producer_consumer_series_translated_to_same_year_regional_factors");
+    assert.equal(preview.runtimePriceApplied,false);assert.equal(preview.gamePriceParameterApproved,false);assert.equal(preview.translationReady,false);assert.equal(preview.crossStageMarginCalculated,false);
+    const producer=preview.series.find(item=>item.table===tables.producer),consumer=preview.series.find(item=>item.table===tables.consumer);
+    assert.ok(producer);assert.ok(consumer);assert.equal(producer.marketStage.startsWith("producer"),true);assert.equal(consumer.marketStage.startsWith("consumer"),true);
+    assert.equal(producer.regionalRows.length,producer.sourceProvinceCoverage);assert.equal(consumer.regionalRows.length,consumer.sourceProvinceCoverage);
+    assert.equal(producer.nationalReference2024,producer.nationalSeries["2024"]);assert.equal(consumer.nationalReference2024,consumer.nationalSeries["2024"]);
+    for(const item of [producer,consumer])for(const province of item.regionalRows){const value=province.valuesByYear["2024"],factor=province.regionalFactorByYear["2024"];if(value===null)assert.equal(factor,null);else assert.equal(factor,Number((value/item.nationalReference2024).toFixed(8)));}
+  }
+  const beef=api.snapshot.rows.find(item=>item.commodityId==="sapi_potong").livestockPriceTranslationPreview;
+  assert.equal(beef.series.find(item=>item.table==="3A.1").unit,"IDR/kgBH");assert.equal(beef.series.find(item=>item.table==="3B.1").unit,"IDR/kg");
+  assert.equal(beef.series.find(item=>item.table==="3A.1").nationalReference2024,51625);assert.equal(beef.series.find(item=>item.table==="3B.1").nationalReference2024,135290);
+  assert.equal(beef.sourceAttributionConflict.includes("PIHPS Nasional"),true);assert.equal(realData.livestockPrices2024.provincialTables.length,6);
+  assert.equal(api.snapshot.rows.find(item=>item.commodityId==="kelapa").ownerBenchmark.wholeCoconutRetailPrice,13000);
+});
