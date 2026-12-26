@@ -1076,3 +1076,29 @@ test("crosswalk exposes the broiler research translation without promoting it to
   assert.equal(broiler.broilerAcademicTranslationPreview.recipeEligible,false);
   assert.equal(broiler.translationReady,false);
 });
+
+
+test("BPS UTP crop costs translate into per-kg component structure without normalizing source differences",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const paddy=api.snapshot.rows.find(row=>row.commodityId==="padi").utpCostScalePreview;
+  assert.ok(paddy);
+  assert.equal(paddy.costComponentsRpPerKg.seed,Number((689970/4635).toFixed(6)));
+  assert.equal(paddy.costComponentSharesPct.seed,Number((689970/15287590*100).toFixed(6)));
+  assert.equal(paddy.sourceCostComponentsSumRpPerKg,Number((15287590/4635).toFixed(6)));
+  assert.equal(paddy.publishedCostRpPerKg,3590);
+  assert.equal(paddy.aggregateCostToYieldRatioRpPerKg,Number((15287590/4635).toFixed(6)));
+  assert.equal(paddy.costPerKgReconciliation.status,"different_statistical_aggregates_preserved_not_reconciled");
+  assert.equal(paddy.runtimeCostApplied,false);
+  assert.equal(paddy.hppEligible,false);
+  const maize=api.snapshot.rows.find(row=>row.commodityId==="jagung").utpCostScalePreview;
+  assert.equal(maize.sourceCostComponentsDifferenceFromReportedCostRp,10);
+  assert.equal(maize.costComponentShareSumPct,Number((11486070/11486060*100).toFixed(6)));
+  assert.equal(maize.componentCostPerKgVsAggregateRatioDifferenceRp,Number((11486070/4294-11486060/4294).toFixed(6)));
+  const onion=api.snapshot.rows.find(row=>row.commodityId==="bawang_merah").utpCostScalePreview;
+  assert.equal(onion.costComponentsRpPerKg.laborAndAgriculturalServices,Number((12790500/7300).toFixed(6)));
+  assert.equal(onion.costComponentsRpPerKg.landRentAndImputed,Number((11644370/7300).toFixed(6)));
+  const chili=api.snapshot.rows.find(row=>row.commodityId==="cabai_rawit").utpCostScalePreview;
+  assert.equal(chili.costComponentsRpPerKg.pesticides,Number((4812020/3700).toFixed(6)));
+  assert.equal(chili.runtimeCostApplied,false);
+  assert.equal(api.snapshot.rows.find(row=>row.commodityId==="kelapa").utpCostScalePreview,null);
+});

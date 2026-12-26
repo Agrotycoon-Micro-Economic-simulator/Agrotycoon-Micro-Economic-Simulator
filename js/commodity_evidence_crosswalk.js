@@ -533,6 +533,13 @@
       ?record.costComponentsDifferenceFromReportedCostRp:null;
     const sourceCostPerKg=Number.isFinite(record.costRpPerKg)?record.costRpPerKg:null;
     const aggregateRatio=costHa/yieldHa;
+    const costComponentsRpPerKg=record.costComponentsRp&&typeof record.costComponentsRp==="object"
+      ?Object.freeze(Object.fromEntries(Object.entries(record.costComponentsRp).map(([key,value])=>[key,value===null?null:round(Number(value)/yieldHa)]))):null;
+    const costComponentSharesPct=record.costComponentsRp&&typeof record.costComponentsRp==="object"
+      ?Object.freeze(Object.fromEntries(Object.entries(record.costComponentsRp).map(([key,value])=>[key,value===null?null:round(Number(value)/costHa*100)]))):null;
+    const costComponentShareSumPct=costComponentSharesPct
+      ?Object.values(costComponentSharesPct).reduce((sum,value)=>sum+(value===null?0:value),0):null;
+    const componentCostPerKg=Number.isFinite(sourceComponentSum)?round(sourceComponentSum/yieldHa):null;
     const formGate=String(record.runtimeMappingStatus||"").includes("quality_gate")||
       String(record.runtimeMappingStatus||"").includes("form_grade_gate")||
       String(record.runtimeMappingStatus||"").includes("cultivar_gate")||
@@ -558,8 +565,14 @@
         status:sourceCostPerKg===null?"published_cost_per_kg_unavailable":"different_statistical_aggregates_preserved_not_reconciled"
       }),
       costComponentsPerGameAreaRp:componentCosts,
+      costComponentsRpPerKg,
+      costComponentSharesPct,
+      costComponentShareSumPct,
       sourceCostComponentsSumRp:sourceComponentSum,
       sourceCostComponentsDifferenceFromReportedCostRp:componentDifference,
+      sourceCostComponentsSumRpPerKg:componentCostPerKg,
+      componentCostPerKgVsAggregateRatioDifferenceRp:componentCostPerKg===null?null:round(componentCostPerKg-aggregateRatio),
+      componentCostPerKgMethod:"each published component cost per hectare divided by the same source's physical yield kg per hectare; not an independently observed HPP",
       productFormGate:formGate,
       translationMethod:"BPS per-hectare cost and yield scaled by existing game areaM2 / 10000; no game-balance multiplier",
       runtimeCostApplied:false,gameCostParameterApproved:false,hppEligible:false,
