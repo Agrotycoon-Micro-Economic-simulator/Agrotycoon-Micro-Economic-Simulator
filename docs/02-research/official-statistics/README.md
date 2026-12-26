@@ -19,4 +19,13 @@ Translation destination: 03-economic-translation for validated regional supply, 
 
 ## Kementan consumer-price table 5.1 (2020–2024)
 
-The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.103 / PDF p.129) contains 25 national average consumer-price series for 2020–2024, BPS-sourced. Numeric values and source-unit preservation: `KEMENTAN_CONSUMER_PRICE_TABLE_5_1_2020_2024.md`. Tables 5.2–5.47 remain open for provincial extraction. This is historical consumer-price evidence, not 2025 price data or runtime quote.
+The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.103 / PDF p.129) contains 25 national average consumer-price series for 2020–2024, BPS-sourced. Numeric values and source-unit preservation: `KEMENTAN_CONSUMER_PRICE_TABLE_5_1_2020_2024.md`. Tables 5.1–5.47 are now complete: Table 5.1 has 25 national product series; Tables 5.2–5.47 contain 46 provincial tables, 45 with 38 visible rows and Table 5.33 with 37 visible rows because source row number 33 is absent. Annual reference years are 2020–2024. Full table-level files and quality notes are linked below. This is historical consumer-price evidence, not 2025 spot-price data or runtime quote.
+
+
+## 2026-12-26 — Kementan consumer-price extraction complete (AT-040 47/47)
+
+- Official source: [Kementan Statistik Harga Komoditas Pertanian 2025 PDF](https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf), underlying tables sourced from BPS.
+- Machine-readable observations: `data/research/kementan-consumer-price-provincial-2020-2024*.json`.
+- Table-level extraction notes: `KEMENTAN_CONSUMER_PRICE_TABLE_5_1_2020_2024.md`, `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024.md`, `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024_TABLES_5_4_5_5.md`, and the grouped `KEMENTAN_CONSUMER_PRICE_PROVINCIAL_2020_2024_TABLES_5_6_5_8.md` through `...TABLES_5_45_5_47.md` files.
+- Keep unmatched product forms source-only; preserve unit/product-form conflicts, exact source labels, missing source row 33 in Table 5.33, and the exact duplicate Table 5.26 vs Table 5.9. Do not use consumer series as producer/farmgate prices.
+- All claims remain `research_only` or `blocked`; no runtime price/HPP/recipe/game parameter was promoted. See the consolidated commit report for exact CI and commit lineage.
