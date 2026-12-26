@@ -1,0 +1,931 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "KEMENTAN-CONSUMER-PRICE-PROVINCIAL-2020-2024-TABLES-5-31-5-32",
+  "source": {
+    "publisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia",
+    "title": "Statistik Harga Komoditas Pertanian 2025",
+    "publishedAt": "2025-12-29",
+    "url": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+    "sourceOfTables": "Badan Pusat Statistik",
+    "accessedAt": "2026-12-26"
+  },
+  "period": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "frequency": "annual_average"
+  },
+  "geography": {
+    "level": "province",
+    "coverage": "38 province rows as printed in source; missing values retained as null"
+  },
+  "marketStage": "consumer",
+  "datasets": [
+    {
+      "table": "5.31",
+      "printedPage": 133,
+      "productForm": "pisang; variety not specified",
+      "unit": "IDR/kg",
+      "commodityId": "pisang",
+      "rows": [
+        {
+          "province": "Aceh",
+          "values": {
+            "2020": 11021,
+            "2021": 11239,
+            "2022": 11456,
+            "2023": 11863,
+            "2024": 12414
+          },
+          "growth2023to2024Percent": 4.64
+        },
+        {
+          "province": "Sumatera Utara",
+          "values": {
+            "2020": 9844,
+            "2021": 10150,
+            "2022": 10517,
+            "2023": 11144,
+            "2024": 11819
+          },
+          "growth2023to2024Percent": 6.06
+        },
+        {
+          "province": "Sumatera Barat",
+          "values": {
+            "2020": 10088,
+            "2021": 10632,
+            "2022": 11014,
+            "2023": 11423,
+            "2024": 1164
+          },
+          "growth2023to2024Percent": -89.81
+        },
+        {
+          "province": "Riau",
+          "values": {
+            "2020": 11094,
+            "2021": 11228,
+            "2022": 11581,
+            "2023": 11657,
+            "2024": 12115
+          },
+          "growth2023to2024Percent": 3.93
+        },
+        {
+          "province": "Jambi",
+          "values": {
+            "2020": 10588,
+            "2021": 10738,
+            "2022": 10907,
+            "2023": 11072,
+            "2024": 11496
+          },
+          "growth2023to2024Percent": 3.83
+        },
+        {
+          "province": "Sumatera Selatan",
+          "values": {
+            "2020": 9028,
+            "2021": 8635,
+            "2022": 8857,
+            "2023": 8959,
+            "2024": 9438
+          },
+          "growth2023to2024Percent": 5.35
+        },
+        {
+          "province": "Bengkulu",
+          "values": {
+            "2020": 6288,
+            "2021": 6014,
+            "2022": 5727,
+            "2023": 6108,
+            "2024": 6554
+          },
+          "growth2023to2024Percent": 7.3
+        },
+        {
+          "province": "Lampung",
+          "values": {
+            "2020": 7769,
+            "2021": 6821,
+            "2022": 6530,
+            "2023": 6780,
+            "2024": 7462
+          },
+          "growth2023to2024Percent": 10.06
+        },
+        {
+          "province": "Kep. Bangka Belitung",
+          "values": {
+            "2020": 12933,
+            "2021": 12923,
+            "2022": 12716,
+            "2023": 12111,
+            "2024": 13091
+          },
+          "growth2023to2024Percent": 8.09
+        },
+        {
+          "province": "Kepulauan Riau",
+          "values": {
+            "2020": 9273,
+            "2021": 9787,
+            "2022": 9479,
+            "2023": 9441,
+            "2024": 9639
+          },
+          "growth2023to2024Percent": 2.1
+        },
+        {
+          "province": "DKI Jakarta",
+          "values": {
+            "2020": 17769,
+            "2021": 18988,
+            "2022": 20359,
+            "2023": 19885,
+            "2024": 18639
+          },
+          "growth2023to2024Percent": -6.27
+        },
+        {
+          "province": "Jawa Barat",
+          "values": {
+            "2020": 8667,
+            "2021": 8528,
+            "2022": 8290,
+            "2023": 8359,
+            "2024": 8962
+          },
+          "growth2023to2024Percent": 7.21
+        },
+        {
+          "province": "Jawa Tengah",
+          "values": {
+            "2020": 14928,
+            "2021": 14097,
+            "2022": 13584,
+            "2023": 14378,
+            "2024": 1501
+          },
+          "growth2023to2024Percent": -89.56
+        },
+        {
+          "province": "D. I. Yogyakarta",
+          "values": {
+            "2020": 21593,
+            "2021": 18971,
+            "2022": 19004,
+            "2023": 19101,
+            "2024": 20457
+          },
+          "growth2023to2024Percent": 7.1
+        },
+        {
+          "province": "Jawa Timur",
+          "values": {
+            "2020": 14571,
+            "2021": 14168,
+            "2022": 14676,
+            "2023": 14791,
+            "2024": 15801
+          },
+          "growth2023to2024Percent": 6.83
+        },
+        {
+          "province": "Banten",
+          "values": {
+            "2020": 11070,
+            "2021": 11086,
+            "2022": 11853,
+            "2023": 12773,
+            "2024": 12376
+          },
+          "growth2023to2024Percent": -3.11
+        },
+        {
+          "province": "Bali",
+          "values": {
+            "2020": 16580,
+            "2021": 14158,
+            "2022": 14030,
+            "2023": 14558,
+            "2024": 16521
+          },
+          "growth2023to2024Percent": 13.48
+        },
+        {
+          "province": "Nusa Tenggara Barat",
+          "values": {
+            "2020": 14737,
+            "2021": 14935,
+            "2022": 13759,
+            "2023": 13007,
+            "2024": 12744
+          },
+          "growth2023to2024Percent": -2.02
+        },
+        {
+          "province": "Nusa Tenggara Timur",
+          "values": {
+            "2020": 10848,
+            "2021": 9999,
+            "2022": 9952,
+            "2023": 10456,
+            "2024": 11874
+          },
+          "growth2023to2024Percent": 13.56
+        },
+        {
+          "province": "Kalimantan Barat",
+          "values": {
+            "2020": 8802,
+            "2021": 8389,
+            "2022": 8657,
+            "2023": 9051,
+            "2024": 9364
+          },
+          "growth2023to2024Percent": 3.46
+        },
+        {
+          "province": "Kalimantan Tengah",
+          "values": {
+            "2020": 8185,
+            "2021": 8463,
+            "2022": 8918,
+            "2023": 9123,
+            "2024": 9548
+          },
+          "growth2023to2024Percent": 4.66
+        },
+        {
+          "province": "Kalimantan Selatan",
+          "values": {
+            "2020": 9542,
+            "2021": 9606,
+            "2022": 9909,
+            "2023": 10337,
+            "2024": 11014
+          },
+          "growth2023to2024Percent": 6.55
+        },
+        {
+          "province": "Kalimantan Timur",
+          "values": {
+            "2020": 10824,
+            "2021": 11251,
+            "2022": 11305,
+            "2023": 11873,
+            "2024": 13843
+          },
+          "growth2023to2024Percent": 16.59
+        },
+        {
+          "province": "Kalimantan Utara",
+          "values": {
+            "2020": 9607,
+            "2021": 10380,
+            "2022": 10522,
+            "2023": 10548,
+            "2024": 11203
+          },
+          "growth2023to2024Percent": 6.21
+        },
+        {
+          "province": "Sulawesi Utara",
+          "values": {
+            "2020": 9858,
+            "2021": 10473,
+            "2022": 10703,
+            "2023": 10687,
+            "2024": 10207
+          },
+          "growth2023to2024Percent": -4.49
+        },
+        {
+          "province": "Sulawesi Tengah",
+          "values": {
+            "2020": 6365,
+            "2021": 6747,
+            "2022": 7030,
+            "2023": 7526,
+            "2024": 7660
+          },
+          "growth2023to2024Percent": 1.78
+        },
+        {
+          "province": "Sulawesi Selatan",
+          "values": {
+            "2020": 8693,
+            "2021": 8064,
+            "2022": 8487,
+            "2023": 8909,
+            "2024": 9698
+          },
+          "growth2023to2024Percent": 8.86
+        },
+        {
+          "province": "Sulawesi Tenggara",
+          "values": {
+            "2020": 7148,
+            "2021": 8097,
+            "2022": 8051,
+            "2023": 7985,
+            "2024": 8353
+          },
+          "growth2023to2024Percent": 4.61
+        },
+        {
+          "province": "Gorontalo",
+          "values": {
+            "2020": 7047,
+            "2021": 7427,
+            "2022": 7630,
+            "2023": 8350,
+            "2024": 8939
+          },
+          "growth2023to2024Percent": 7.05
+        },
+        {
+          "province": "Sulawesi Barat",
+          "values": {
+            "2020": 5886,
+            "2021": 5785,
+            "2022": 5754,
+            "2023": 6677,
+            "2024": 8139
+          },
+          "growth2023to2024Percent": 21.9
+        },
+        {
+          "province": "Maluku",
+          "values": {
+            "2020": 9717,
+            "2021": 9041,
+            "2022": 9802,
+            "2023": 10227,
+            "2024": 10987
+          },
+          "growth2023to2024Percent": 7.43
+        },
+        {
+          "province": "Maluku Utara",
+          "values": {
+            "2020": 7843,
+            "2021": 7897,
+            "2022": 9034,
+            "2023": 9713,
+            "2024": 10298
+          },
+          "growth2023to2024Percent": 6.02
+        },
+        {
+          "province": "Papua Barat",
+          "values": {
+            "2020": 10365,
+            "2021": 10920,
+            "2022": 11115,
+            "2023": 11580,
+            "2024": 11609
+          },
+          "growth2023to2024Percent": 0.25
+        },
+        {
+          "province": "Papua Barat Daya",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 12436
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua",
+          "values": {
+            "2020": 15038,
+            "2021": 15331,
+            "2022": 15309,
+            "2023": 15744,
+            "2024": 14479
+          },
+          "growth2023to2024Percent": -8.03
+        },
+        {
+          "province": "Papua Selatan",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 22074
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua Tengah",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 18870
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua Pegunungan",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 23535
+          },
+          "growth2023to2024Percent": null
+        }
+      ],
+      "national": {
+        "values": {
+          "2020": 10694,
+          "2021": 10617,
+          "2022": 10780,
+          "2023": 11065,
+          "2024": 12377
+        },
+        "growth2023to2024Percent": 11.86
+      }
+    },
+    {
+      "table": "5.32",
+      "printedPage": 134,
+      "productForm": "salak; variety not specified",
+      "unit": "IDR/kg",
+      "commodityId": null,
+      "rows": [
+        {
+          "province": "Aceh",
+          "values": {
+            "2020": 13444,
+            "2021": 13264,
+            "2022": 13494,
+            "2023": 13738,
+            "2024": 14836
+          },
+          "growth2023to2024Percent": 7.99
+        },
+        {
+          "province": "Sumatera Utara",
+          "values": {
+            "2020": 11653,
+            "2021": 11907,
+            "2022": 12418,
+            "2023": 12667,
+            "2024": 12748
+          },
+          "growth2023to2024Percent": 0.64
+        },
+        {
+          "province": "Sumatera Barat",
+          "values": {
+            "2020": 12227,
+            "2021": 11585,
+            "2022": 11545,
+            "2023": 12006,
+            "2024": 11964
+          },
+          "growth2023to2024Percent": -0.35
+        },
+        {
+          "province": "Riau",
+          "values": {
+            "2020": 13255,
+            "2021": 13033,
+            "2022": 13601,
+            "2023": 13833,
+            "2024": 14009
+          },
+          "growth2023to2024Percent": 1.27
+        },
+        {
+          "province": "Jambi",
+          "values": {
+            "2020": 13547,
+            "2021": 13491,
+            "2022": 13619,
+            "2023": 14454,
+            "2024": 13989
+          },
+          "growth2023to2024Percent": -3.22
+        },
+        {
+          "province": "Sumatera Selatan",
+          "values": {
+            "2020": 12281,
+            "2021": 12707,
+            "2022": 12166,
+            "2023": 12655,
+            "2024": 12725
+          },
+          "growth2023to2024Percent": 0.55
+        },
+        {
+          "province": "Bengkulu",
+          "values": {
+            "2020": 12008,
+            "2021": 11991,
+            "2022": 12842,
+            "2023": 13287,
+            "2024": 12956
+          },
+          "growth2023to2024Percent": -2.49
+        },
+        {
+          "province": "Lampung",
+          "values": {
+            "2020": 10752,
+            "2021": 11080,
+            "2022": 11334,
+            "2023": 11712,
+            "2024": 11594
+          },
+          "growth2023to2024Percent": -1.01
+        },
+        {
+          "province": "Kep. Bangka Belitung",
+          "values": {
+            "2020": 13761,
+            "2021": 14442,
+            "2022": 16244,
+            "2023": 16077,
+            "2024": 15993
+          },
+          "growth2023to2024Percent": -0.52
+        },
+        {
+          "province": "Kepulauan Riau",
+          "values": {
+            "2020": 21750,
+            "2021": 21019,
+            "2022": 22034,
+            "2023": 22101,
+            "2024": 23341
+          },
+          "growth2023to2024Percent": 5.61
+        },
+        {
+          "province": "DKI Jakarta",
+          "values": {
+            "2020": 13373,
+            "2021": 12969,
+            "2022": 13904,
+            "2023": 13685,
+            "2024": 14645
+          },
+          "growth2023to2024Percent": 7.01
+        },
+        {
+          "province": "Jawa Barat",
+          "values": {
+            "2020": 9131,
+            "2021": 9208,
+            "2022": 9138,
+            "2023": 9023,
+            "2024": 9211
+          },
+          "growth2023to2024Percent": 2.08
+        },
+        {
+          "province": "Jawa Tengah",
+          "values": {
+            "2020": 7482,
+            "2021": 6999,
+            "2022": 7281,
+            "2023": 7662,
+            "2024": 8049
+          },
+          "growth2023to2024Percent": 5.05
+        },
+        {
+          "province": "D. I. Yogyakarta",
+          "values": {
+            "2020": 8933,
+            "2021": 7872,
+            "2022": 9242,
+            "2023": 9004,
+            "2024": 9606
+          },
+          "growth2023to2024Percent": 6.69
+        },
+        {
+          "province": "Jawa Timur",
+          "values": {
+            "2020": 8539,
+            "2021": 8310,
+            "2022": 8438,
+            "2023": 8928,
+            "2024": 9088
+          },
+          "growth2023to2024Percent": 1.79
+        },
+        {
+          "province": "Banten",
+          "values": {
+            "2020": 10881,
+            "2021": 10686,
+            "2022": 10475,
+            "2023": 10936,
+            "2024": 12246
+          },
+          "growth2023to2024Percent": 11.98
+        },
+        {
+          "province": "Bali",
+          "values": {
+            "2020": 12397,
+            "2021": 12801,
+            "2022": 13090,
+            "2023": 12893,
+            "2024": 14167
+          },
+          "growth2023to2024Percent": 9.88
+        },
+        {
+          "province": "Nusa Tenggara Barat",
+          "values": {
+            "2020": 15988,
+            "2021": 15343,
+            "2022": 15615,
+            "2023": 15921,
+            "2024": 15329
+          },
+          "growth2023to2024Percent": -3.72
+        },
+        {
+          "province": "Nusa Tenggara Timur",
+          "values": {
+            "2020": 22341,
+            "2021": 22124,
+            "2022": 21436,
+            "2023": 22234,
+            "2024": 21557
+          },
+          "growth2023to2024Percent": -3.04
+        },
+        {
+          "province": "Kalimantan Barat",
+          "values": {
+            "2020": 19158,
+            "2021": 19158,
+            "2022": 17556,
+            "2023": 18046,
+            "2024": 18302
+          },
+          "growth2023to2024Percent": 1.42
+        },
+        {
+          "province": "Kalimantan Tengah",
+          "values": {
+            "2020": 16326,
+            "2021": 16025,
+            "2022": 16636,
+            "2023": 16158,
+            "2024": 16691
+          },
+          "growth2023to2024Percent": 3.3
+        },
+        {
+          "province": "Kalimantan Selatan",
+          "values": {
+            "2020": 13764,
+            "2021": 14911,
+            "2022": 15559,
+            "2023": 15431,
+            "2024": 16196
+          },
+          "growth2023to2024Percent": 4.96
+        },
+        {
+          "province": "Kalimantan Timur",
+          "values": {
+            "2020": 14884,
+            "2021": 14179,
+            "2022": 14527,
+            "2023": 15068,
+            "2024": 18067
+          },
+          "growth2023to2024Percent": 19.9
+        },
+        {
+          "province": "Kalimantan Utara",
+          "values": {
+            "2020": 17766,
+            "2021": 19052,
+            "2022": 20458,
+            "2023": 20402,
+            "2024": 21862
+          },
+          "growth2023to2024Percent": 7.16
+        },
+        {
+          "province": "Sulawesi Utara",
+          "values": {
+            "2020": 11431,
+            "2021": 11385,
+            "2022": 14114,
+            "2023": 14007,
+            "2024": 15392
+          },
+          "growth2023to2024Percent": 9.89
+        },
+        {
+          "province": "Sulawesi Tengah",
+          "values": {
+            "2020": 12503,
+            "2021": 13175,
+            "2022": 13713,
+            "2023": 15105,
+            "2024": 14932
+          },
+          "growth2023to2024Percent": -1.15
+        },
+        {
+          "province": "Sulawesi Selatan",
+          "values": {
+            "2020": 10065,
+            "2021": 10488,
+            "2022": 10579,
+            "2023": 10609,
+            "2024": 12268
+          },
+          "growth2023to2024Percent": 15.64
+        },
+        {
+          "province": "Sulawesi Tenggara",
+          "values": {
+            "2020": 11548,
+            "2021": 13375,
+            "2022": 14422,
+            "2023": 15174,
+            "2024": 14776
+          },
+          "growth2023to2024Percent": -2.62
+        },
+        {
+          "province": "Gorontalo",
+          "values": {
+            "2020": 12752,
+            "2021": 14886,
+            "2022": 14872,
+            "2023": 13315,
+            "2024": 12384
+          },
+          "growth2023to2024Percent": -6.99
+        },
+        {
+          "province": "Sulawesi Barat",
+          "values": {
+            "2020": 8756,
+            "2021": 8789,
+            "2022": 9610,
+            "2023": 10946,
+            "2024": 12103
+          },
+          "growth2023to2024Percent": 10.57
+        },
+        {
+          "province": "Maluku",
+          "values": {
+            "2020": 16800,
+            "2021": 17241,
+            "2022": 19199,
+            "2023": 18791,
+            "2024": 21416
+          },
+          "growth2023to2024Percent": 13.97
+        },
+        {
+          "province": "Maluku Utara",
+          "values": {
+            "2020": 15675,
+            "2021": 15930,
+            "2022": 17716,
+            "2023": 18288,
+            "2024": 18164
+          },
+          "growth2023to2024Percent": -0.68
+        },
+        {
+          "province": "Papua Barat",
+          "values": {
+            "2020": 15468,
+            "2021": 16335,
+            "2022": 16622,
+            "2023": 16572,
+            "2024": 21304
+          },
+          "growth2023to2024Percent": 28.55
+        },
+        {
+          "province": "Papua Barat Daya",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 16299
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua",
+          "values": {
+            "2020": 16492,
+            "2021": 17046,
+            "2022": 16217,
+            "2023": 15971,
+            "2024": 15927
+          },
+          "growth2023to2024Percent": -0.28
+        },
+        {
+          "province": "Papua Selatan",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": null
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua Tengah",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": 20883
+          },
+          "growth2023to2024Percent": null
+        },
+        {
+          "province": "Papua Pegunungan",
+          "values": {
+            "2020": null,
+            "2021": null,
+            "2022": null,
+            "2023": null,
+            "2024": null
+          },
+          "growth2023to2024Percent": null
+        }
+      ],
+      "national": {
+        "values": {
+          "2020": 13445,
+          "2021": 13612,
+          "2022": 14109,
+          "2023": 14315,
+          "2024": 15139
+        },
+        "growth2023to2024Percent": 5.76
+      }
+    }
+  ],
+  "dataQualityFlags": [
+    {
+      "table": "5.31",
+      "province": "Sumatera Barat",
+      "field": "2024",
+      "sourceValue": 1164,
+      "sourceGrowthPercent": -89.81,
+      "flag": "extreme_break_requires_independent_cross_check",
+      "handling": "preserve_source_value_and_growth; do_not_smooth_or_impute"
+    },
+    {
+      "table": "5.31",
+      "province": "Jawa Tengah",
+      "field": "2024",
+      "sourceValue": 1501,
+      "sourceGrowthPercent": -89.56,
+      "flag": "extreme_break_requires_independent_cross_check",
+      "handling": "preserve_source_value_and_growth; do_not_smooth_or_impute"
+    }
+  ],
+  "extractionNotes": [
+    "Annual average consumer prices, not producer/farmgate or current transaction quotes.",
+    "Printed dashes are null, never zero; no province/year values are imputed.",
+    "Pisang maps to exact catalogue identity pisang, consumer stage only.",
+    "Salak has no exact ID in the current 60-commodity catalogue and remains source-only.",
+    "Sumatera Barat and Jawa Tengah 2024 banana values are retained exactly as printed and flagged for independent cross-check.",
+    "No game-price calibration, HPP, floor/ceiling, recipe, or runtime promotion is authorized."
+  ]
+}

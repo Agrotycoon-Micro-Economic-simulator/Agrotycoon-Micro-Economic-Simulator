@@ -4576,6 +4576,48 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-31-5-32",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.31 dan 5.32 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "pisang"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T531-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.31 memuat rata-rata tahunan harga konsumen pisang per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp10.694, Rp10.617, Rp10.780, Rp11.065, Rp12.377; pertumbuhan 2023–2024 11,86%. Varietas tidak dirinci.",
+          "locator": "Tabel 5.31, halaman tercetak 133; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-31-5-32.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T531-C02",
+          "claimType": "disclaimer",
+          "statement": "Tabel 5.31 melaporkan harga pisang 2024 Rp1.164/kg di Sumatera Barat (-89,81%) dan Rp1.501/kg di Jawa Tengah (-89,56%). Keduanya dipertahankan persis sesuai sumber dan ditandai sebagai patahan ekstrem yang memerlukan cross-check independen.",
+          "locator": "Tabel 5.31, halaman tercetak 133; dataQualityFlags pada data/research/kementan-consumer-price-provincial-2020-2024-tables-5-31-5-32.json.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T532-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.32 memuat rata-rata tahunan harga konsumen salak per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp13.445, Rp13.612, Rp14.109, Rp14.315, Rp15.139; pertumbuhan 2023–2024 5,76%. Salak tidak memiliki exact ID dalam katalog 60 komoditas sehingga tetap source-only.",
+          "locator": "Tabel 5.32, halaman tercetak 134; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-31-5-32.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
