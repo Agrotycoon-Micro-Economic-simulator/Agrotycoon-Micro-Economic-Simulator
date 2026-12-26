@@ -649,6 +649,7 @@
     if(!dataset||!Array.isArray(dataset.records))return null;
     const mapping={ayam_broiler:"ayam_pedaging",telur_ayam_ras:"ayam_petelur"};
     const selected=dataset.records.filter(record=>commodityId==null||mapping[record.key]===commodityId);
+    if(commodityId!=null&&!selected.length)return null;
     const records=selected.map(record=>Object.freeze({
       recordKey:record.key,commodityLabel:record.label,mappedCommodityId:mapping[record.key]||null,
       productForm:record.stage==="producer_live_animal"?"live_animal_form_unspecified":"eggs",
