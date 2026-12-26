@@ -624,7 +624,8 @@
   // Kementan annual province prices: normalize only within the same table, year and market stage.
   function buildKementanLivestockPriceTranslationPreview(data,commodityId){
     const dataset=data&&data.livestockPrices2024;
-    const bundle=dataset&&dataset.provincialTableBundle;\n    const tables=bundle&&Array.isArray(bundle.tables)?bundle.tables:[];
+    const bundle=dataset&&dataset.provincialTableBundle;
+    const tables=bundle&&Array.isArray(bundle.tables)?bundle.tables:[];
     const relevant=tables.filter(table=>table.commodityId===commodityId);
     if(!relevant.length)return null;
     const round=n=>Number(n.toFixed(8));
