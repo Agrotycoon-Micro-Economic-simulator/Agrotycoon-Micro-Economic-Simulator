@@ -5154,7 +5154,7 @@
       "claims": [
         {
           "claimId": "ACADEMIC-SRAGEN-PERFORMANCE-C01",
-          "claimType": "production_performance",
+          "claimType": "other",
           "statement": "Two closed-house partnership farms in Sragen reported feed intake 3.10/3.39 kg per bird, final body weight 2.04/2.12 kg, FCR 1.55/1.63 and depletion 2.4%/2.4% for populations 4,000/3,000.",
           "locator": "JIPT 13(2), pp. 274–275, Table 1; DOI 10.23960/jipt.v13i2.p268-281.",
           "status": "observed",
@@ -5204,7 +5204,7 @@
       "claims": [
         {
           "claimId": "ACADEMIC-BANJARMASIN-PERFORMANCE-C01",
-          "claimType": "production_performance",
+          "claimType": "other",
           "statement": "Banjarmasin partner-farm records (15 replicates per system, 6,000 birds/cage) reported closed vs open house: feed intake 2.798 vs 2.832 kg/bird; ABW 1.79 vs 1.74 kg; FCR 1.555 vs 1.623; depletion 174 vs 237 birds (2.90% vs 3.95%); harvest age 32 vs 32 days; density 13 vs 9 birds/m²; IP 350 vs 323.",
           "locator": "Jurnal Ternak 16(2), pp. 253–260; DOI 10.30736/jt.v16i2.286.",
           "status": "observed",
@@ -5238,7 +5238,7 @@
       "claims": [
         {
           "claimId": "ACADEMIC-MALANG-PERFORMANCE-C01",
-          "claimType": "production_performance",
+          "claimType": "other",
           "statement": "Malang partnership case study reported closed vs open house FCR 1.51 vs 1.62, final body weight 2.10 vs 2.06 kg, depletion 3.1% vs 3.6%, and performance index 421.13 vs 350.24.",
           "locator": "BIO Web of Conferences 218, 04010 (2026), abstract; DOI 10.1051/bioconf/202621804010.",
           "status": "observed",
