@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,78);
+ assert.equal(result.sourceCount,79);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -299,4 +299,21 @@ test('Kementan Tables 5.6–5.8 expose exact commodity identities and complete p
  assert.ok(mung.commodityIds.includes('kacang_hijau'));
  const previous=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-4-5-5.json'),'utf8'));
  assert.equal(previous.datasets.find(x=>x.table==='5.4').commodityId,'kacang_hijau');
+});
+
+
+test('Kementan Tables 5.9 and 5.10 preserve provincial onion and garlic consumer-price series',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-9-5-10');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['bawang_merah','bawang_putih']);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-9-5-10.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],19800);
+ assert.equal(data.datasets[1].national.values[2024],43881);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua').growth2023to2024Percent,null);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='Papua Pegunungan').values[2024],78410);
+ const mung=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-4-5-5');
+ assert.deepEqual(mung.commodityIds,['kacang_hijau','kedelai']);
 });

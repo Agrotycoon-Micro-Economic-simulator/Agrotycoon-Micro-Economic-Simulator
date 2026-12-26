@@ -4123,6 +4123,7 @@
       "sourceContext": "official_statistic",
       "verificationStatus": "reviewed_unverified",
       "commodityIds": [
+        "kacang_hijau",
         "kedelai"
       ],
       "applicabilityScope": "national_price_frame",
@@ -4192,6 +4193,41 @@
           "claimType": "price",
           "statement": "Tabel 5.8 memuat rata-rata tahunan harga konsumen ketela rambat/ubi jalar per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp7.344, Rp7.206, Rp7.687, Rp7.949, Rp8.871; pertumbuhan 2023–2024 11,60%.",
           "locator": "Tabel 5.8, halaman tercetak 110; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-6-5-8.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-9-5-10",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.9 dan 5.10 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "bawang_merah",
+        "bawang_putih"
+      ],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T59-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.9 memuat rata-rata tahunan harga konsumen bawang merah per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp16.560, Rp16.406, Rp16.384, Rp16.988, Rp19.800; pertumbuhan 2023–2024 16,55%.",
+          "locator": "Tabel 5.9, halaman tercetak 111; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-9-5-10.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T510-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.10 memuat rata-rata tahunan harga konsumen bawang putih per provinsi 2020–2024, Rp/kg, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp34.636, Rp30.271, Rp30.713, Rp35.173, Rp43.881; pertumbuhan 2023–2024 24,76%.",
+          "locator": "Tabel 5.10, halaman tercetak 112; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-9-5-10.json.",
           "status": "observed",
           "operationalEligibility": "research_only"
         }
