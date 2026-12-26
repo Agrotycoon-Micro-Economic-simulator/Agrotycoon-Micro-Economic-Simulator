@@ -4660,6 +4660,38 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-35-5-36",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.35 dan 5.36 Harga Konsumen Provinsi 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia; underlying source: BPS",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "libraryFileId": null,
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T535-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.35 memuat rata-rata tahunan harga konsumen kelapa tua per provinsi 2020–2024, Rp/butir, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp4.815, Rp5.139, Rp5.268, Rp5.308, Rp6.061; pertumbuhan 2023–2024 14,19%. Identitas kelapa tua tidak diasumsikan sama dengan benchmark kelapa obat atau komoditas kelapa game tanpa pemetaan eksplisit.",
+          "locator": "Tabel 5.35, halaman tercetak 137; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-35-5-36.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T536-C01",
+          "claimType": "price",
+          "statement": "Tabel 5.36 memuat rata-rata tahunan harga konsumen lada/merica per provinsi 2020–2024, Rp/ons, 38 baris provinsi dan total nasional. Nilai nasional 2020–2024: Rp11.247, Rp10.999, Rp11.441, Rp11.405, Rp11.822; pertumbuhan 2023–2024 3,66%. Varietas lada tidak ditentukan sehingga tidak dipetakan ke lada putih atau lada hitam.",
+          "locator": "Tabel 5.36, halaman tercetak 138; data/research/kementan-consumer-price-provincial-2020-2024-tables-5-35-5-36.json.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

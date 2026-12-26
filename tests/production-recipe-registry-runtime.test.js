@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,90);
+ assert.equal(result.sourceCount,91);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -499,4 +499,20 @@ test('Kementan Tables 5.33 and 5.34 preserve missing source row, sawo source-onl
  assert.equal(data.datasets[0].rows.find(x=>x.province==='Sulawesi Barat').values[2024],null);
  assert.equal(data.datasets[0].rows.find(x=>x.province==='Sulawesi Barat').growth2023to2024Percent,-100);
  assert.equal(data.datasets[1].commodityId,'semangka');
+});
+
+
+test('Kementan Tables 5.35 and 5.36 retain ambiguous coconut and pepper forms without forced mapping',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-35-5-36');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,[]);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-35-5-36.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],6061);
+ assert.equal(data.datasets[1].national.values[2024],11822);
+ assert.equal(data.datasets[0].unit,'IDR/butir');
+ assert.equal(data.datasets[1].unit,'IDR/ons');
+ assert.equal(data.datasets.every(x=>x.commodityId===null),true);
 });
