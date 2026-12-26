@@ -200,3 +200,16 @@ Keep these fields null/blocked until supported by a source or explicit owner-app
 - Ekstrak 47 tabel harga konsumen dalam buku Kementan Statistik Harga Komoditas Pertanian 2025 (seri 2020–2024); jangan salah label sebagai harga tahun 2025.
 - Verifikasi transkrip video usaha nyata. Video Library yang sudah diperiksa menyatakan angka ilustrasi, bukan data aktual; kandidat YouTube baru belum menjadi evidence tanpa transkrip dan validasi independen.
 - Lengkapi biaya maggot segar/kering, moisture basis, BOM pelet, energi, tenaga kerja, aset, depresiasi, mortalitas, hasil ikan dan produk samping sebelum menyusun HPP penuh.
+
+## 24.5 Studi full-text baru: lele–tepung maggot BSF–onggok (2026)
+
+**Sumber:** Rudini, Febriyani, Saputra & Kurniawati, *Saintek Perikanan* 22(2), 160–166 (2026), DOI 10.14710/ijfst.22.2.160-166. PDF resmi jurnal: https://ejournal.undip.ac.id/index.php/saintek/article/download/82741/30752.
+
+- Eksperimen di Trimo Harjo, Sumatera Selatan; 360 benih lele, 12 unit × 30 ekor; empat perlakuan, tiga ulangan. Tanggal 16 Desember 2024–16 Januari 2025 berhadapan dengan pernyataan durasi 30 hari; konflik dipertahankan.
+- P0: pakan komersial. P1: 75% tepung maggot BSF + 25% onggok; P2: 50:50; P3: 25:75. Tiap formula menambahkan 20 g binder tapioka, 20 g premix dan 10 g minyak ikan untuk batch 1.000 g. Tepung maggot dibuat dari larva segar yang dikeringkan 60–70°C hingga berat konstan lalu digiling.
+- Feeding rate 5% biomassa/hari, tiga kali/hari. FCR P0/P1/P2/P3: 1,00/1,66/2,33/3,00. Pertambahan bobot absolut: 10,66/8,66/6,00/4,33 g. P1 adalah perlakuan substitusi terbaik di antara P1–P3, tetapi kontrol P0 tetap mencatat pertumbuhan tertinggi.
+- Nutrient proximate test untuk P1–P3 tidak dilakukan. Tidak ada harga bahan, biaya energi/tenaga kerja, mortalitas terukur per perlakuan, capex, depresiasi atau HPP. Ini bukti teknis komposisi uji, bukan bukti ekonomi dan bukan resep runtime.
+- Konflik inferensi: abstrak menyatakan FCR tidak berbeda signifikan, sedangkan diskusi/kesimpulan menyatakan FCR dipengaruhi signifikan; superskrip DMRT Tabel 5 mengelompokkan P0/P1 dan P2/P3. Klaim signifikansi FCR diblokir.
+- Implikasi translasi: masukkan sebagai case-study formulation terpisah untuk bahan pakan kering. Jangan menyamakan tepung maggot dengan maggot segar, jangan mengasumsikan kg substitusi satu banding satu, dan jangan mengubah FCR studi menjadi default seluruh usaha lele.
+
+Registry bertambah menjadi 74 source records / 0 recipes. Semua klaim tetap research_only kecuali konflik durasi dan signifikansi yang blocked. Tidak ada harga, HPP, BOM runtime, yield maggot, konversi fisik, parameter game atau persentase TODO yang dipromosikan.

@@ -3786,6 +3786,81 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026",
+      "sourceType": "academic_publication",
+      "title": "Utilization of Black Soldier Fly Maggot (Hermetia illucens) and Cassava Pulp (Manihot esculenta) as Alternative Feed for the Growth of African Catfish (Clarias gariepinus)",
+      "creatorPublisher": "Mahmud Rudini, Uun Febriyani, Rizki Saputra, Eka Candra Kurniawati — Saintek Perikanan: Indonesian Journal of Fisheries Science and Technology, Vol. 22 No. 2, pp. 160–166, June 2026; DOI 10.14710/ijfst.22.2.160-166",
+      "sourceLocator": "https://ejournal.undip.ac.id/index.php/saintek/article/download/82741/30752",
+      "publishedAt": "2026-06-13",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "lele",
+        "maggot",
+        "singkong"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C01",
+          "claimType": "methodology",
+          "statement": "Eksperimen lapang di Desa Trimo Harjo, Kecamatan Semendawai Suku III, Sumatera Selatan; periode dilaporkan 16 Desember 2024–16 Januari 2025. Desain RAL/CRD empat perlakuan dengan tiga ulangan; 360 benih lele dalam 12 unit (30 ekor/unit). Artikel menyebut durasi pemeliharaan 30 hari, sementara rentang tanggal kalender yang dicantumkan adalah 31 hari inklusif; durasi tepat perlu klarifikasi.",
+          "locator": "Metode penelitian, pp. 160–162; PDF pp. 1–2.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C02",
+          "claimType": "process",
+          "statement": "P0 memakai pakan komersial SAFIR HG-2. P1: 75% tepung maggot BSF + 25% onggok/ampas tapioka; P2: 50% tepung maggot + 50% onggok; P3: 25% tepung maggot + 75% onggok. Tiap formulasi ditambah 20 g tepung tapioka sebagai binder, 20 g premix dan 10 g minyak ikan untuk batch akhir yang dinyatakan 1.000 g. Maggot segar dicuci, dikeringkan oven 60–70°C hingga berat konstan, lalu digiling; adonan dicetak manual, dikukus 10–15 menit dan dikeringkan udara.",
+          "locator": "Metode formulasi dan pembuatan pakan, p. 161; PDF p. 1.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C03",
+          "claimType": "quantity",
+          "statement": "Setiap unit berisi 30 ikan; total 360 ikan pada 12 unit. Pakan diberikan tiga kali sehari pada 09.00, 14.00, dan 19.00 WIB, dengan feeding rate 5% dari biomassa ikan per hari dan disesuaikan berkala berdasarkan biomassa unit.",
+          "locator": "Metode pemberian pakan dan populasi, pp. 161–162; PDF pp. 1–2.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C04",
+          "claimType": "yield",
+          "statement": "Tabel 1 melaporkan pertambahan bobot absolut P0/P1/P2/P3 masing-masing 10,66/8,66/6,00/4,33 g; pertambahan panjang 6,23/5,33/3,33/2,33 cm; FCR 1,00/1,66/2,33/3,00. P1 75% tepung maggot + 25% onggok merupakan perlakuan substitusi dengan hasil tertinggi di antara P1–P3, tetapi bukan yang tertinggi dibanding kontrol P0.",
+          "locator": "Tabel 1, pp. 162–163; PDF p. 3.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C05",
+          "claimType": "disclaimer",
+          "statement": "Artikel menyatakan FCR tidak berbeda signifikan pada abstrak, sedangkan bagian diskusi/kesimpulan menyebut formulasi berpengaruh signifikan terhadap FCR; tabel DMRT memberi superskrip P0/P1 sama dan P2/P3 sama. Klaim signifikansi FCR dipertahankan sebagai konflik dan tidak digunakan sebagai fakta inferensial yang sudah terselesaikan.",
+          "locator": "Abstrak p. 160; pembahasan/Tabel 5 dan kesimpulan pp. 163–164; PDF pp. 0, 3–4.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C06",
+          "claimType": "methodology",
+          "statement": "Penulis menyatakan analisis proksimat pakan formulasi P1–P3 tidak dilakukan; komposisi nutrisi alternatif dijelaskan secara kualitatif dari literatur. Pakan kontrol memiliki spesifikasi pabrikan 31–33% protein, 3–5% lemak, 4–6% serat kasar, 10–13% abu dan 11–13% kadar air.",
+          "locator": "Metode nutrisi pakan, p. 161; PDF p. 1.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JOURNAL-ID-LELE-BSFL-CASSAVA-2026-C07",
+          "claimType": "disclaimer",
+          "statement": "Tidak tersedia harga bahan, biaya produksi formulasi, biaya tenaga kerja/energi, biaya mesin, depresiasi, mortalitas per perlakuan, atau BOM komersial lengkap. Studi ini tidak membuktikan penghematan biaya, HPP, substitusi massal pelet komersial, atau profitabilitas usaha. Rasio perlakuan adalah komposisi pakan eksperimen berbasis tepung, bukan rasio maggot segar terhadap pelet.",
+          "locator": "Keseluruhan metode/hasil dan bagian keterbatasan/kesimpulan, pp. 161–164; PDF pp. 1–4.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }

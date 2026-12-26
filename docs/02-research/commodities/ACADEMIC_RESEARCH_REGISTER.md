@@ -202,3 +202,5 @@ Semua angka di bawah masuk sebagai bukti penelitian, bukan parameter runtime. St
 **Koreksi sumber yang sudah ada:** studi Budikdamber 2025 diuji sebagai lele + pakcoy, bukan lele + kangkung; mapping komoditas dikoreksi menjadi lele saja. Studi kelayakan pakan BSF 2026 adalah pabrik pakan unggas sehingga scope diubah menjadi related_input untuk ayam pedaging, bukan observasi langsung performa ayam.
 
 **Gate translasi:** source registry sekarang 72 source records / 0 recipe. Seluruh klaim baru research_only atau blocked. Tidak ada recipe, HPP penuh, FCR baru, yield komersial, price band, CAPEX runtime atau physical conversion yang dipromosikan.
+
+| JOURNAL-ID-LELE-BSFL-CASSAVA-2026 | Rudini et al. (2026), Saintek Perikanan 22(2), 160–166; DOI 10.14710/ijfst.22.2.160-166 | Lele, tepung maggot BSF, onggok; eksperimen 360 ikan, 4 formulasi, FCR dan pertumbuhan | Full-text diperiksa; 7 klaim dicatat; konflik durasi dan signifikansi FCR diblokir; tanpa biaya/HPP/nutrient proximate test; research-only. |
