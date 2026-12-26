@@ -3,7 +3,7 @@
 Date: 2026-12-26
 Branch: feat/production-tier-taxonomy
 Translation implementation commit: 90a19b244f6ef2df536463a7c85973fef36e7238
-Follow-up integrity/test correction: pending commit
+Follow-up test correction: `8412be9c18558013721cb949d52d70461f542a56`
 Research registry at source intake: v1.4.0, 111 source records, 0 recipes
 
 ## Scope
@@ -27,7 +27,7 @@ All results are derived research previews only: `runtimeEligible:false`, `gamePa
 
 ## Verification
 
-The source/test commit `90a19b244f6ef2df536463a7c85973fef36e7238` triggered Actions run `51925851632`; it was queued when this report was prepared. Exact-SHA result must be recorded after completion. This follow-up corrects test and crosswalk exposure issues found by diff review; no acceptance gate is weakened.
+The first implementation commit `90a19b244f6ef2df536463a7c85973fef36e7238` failed run `51925851632` because the test insertion contained escaped newline characters. Follow-up commit `f3a51d20e4514834d7ba2798ad14dd386b3e3929` failed run `51925971168` on the same malformed test line. Corrective commit `8412be9c18558013721cb949d52d70461f542a56` passed exact-SHA Actions run `51926022280`: all configured Node regression, Library staging, government/fiscal suites, standalone tests, browser smoke and E2E passed. The test was corrected and the crosswalk output field was added; no production acceptance gate was weakened.
 
 ## Remaining work
 

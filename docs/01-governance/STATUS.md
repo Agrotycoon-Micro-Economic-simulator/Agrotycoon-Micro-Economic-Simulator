@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-26
-latest_code_test_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
+latest_code_test_sha: 8412be9c18558013721cb949d52d70461f542a56
 latest_research_data_sha: 9072feda06976c45b140d6e52b1745639f95a2d4
-latest_ci_run_id: 51913066682
+latest_ci_run_id: 51926022280
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-broiler-and-bsf-feed-research-expansion.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-26-broiler-bsf-unit-economics-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -15,8 +15,8 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## 1. Verified checkpoint — 26 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`.
-- Latest code/test SHA: `9072feda06976c45b140d6e52b1745639f95a2d4`. Exact-SHA GitHub Actions run `51913066682`: **SUCCESS**, including standalone Node regression and browser/E2E.
-- Current branch HEAD after documentation synchronization is a documentation-only descendant of this tested SHA. Fetch the branch ref before any new write.
+- Latest code/test SHA: `8412be9c18558013721cb949d52d70461f542a56`. Exact-SHA GitHub Actions run `51926022280`: **SUCCESS**, including all configured Node regression, standalone suites, browser smoke and E2E.
+- Latest raw research-data intake SHA remains `9072feda06976c45b140d6e52b1745639f95a2d4`; this translation pass did not alter the research registry or its 111 source records. Current branch HEAD after status/handoff synchronization is a documentation-only descendant of the tested code/test SHA. Fetch the branch ref before any new write.
 - Research registry v1.4.0: **111 source records / 0 recipes**.
 - Kementan *Statistik Harga Komoditas Pertanian 2025*: **Tables 5.1–5.47 complete (47/47)**. Observations are annual averages for **2020–2024**, not current 2025 prices. Table 5.1 contains 25 national product series. Tables 5.2–5.47 contain 46 province tables: 45 have 38 visible rows; Table 5.33 has 37 visible rows because source row number 33 is absent.
 - Supplementary official Kementan *Statistik Peternakan dan Kesehatan Hewan 2025* data is transcribed: producer Tables 3A.1–3A.3 (live cattle, live broiler, layer eggs; selected province coverage 16/14/15) and consumer Tables 3B.1–3B.3 (beef, broiler meat, layer eggs; 34 provinces), all historical 2020–2024.
