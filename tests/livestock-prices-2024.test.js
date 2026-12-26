@@ -23,7 +23,7 @@ assert.equal(data.source.qualityStatus, "official_ministry_pdf_table_text_verifi
 assert.equal(data.source.tables.length, 6);
 
 const expected = {
-  liveCattleProducer: { value: 51625, table: "3A.1", page: 33, high: 63663, low: 40800 },
+  liveCattleProducer: { value: 51625, table: "3A.1", page: 32, high: 63663, low: 40800 },
   liveBroilerProducer: { value: 22067, table: "3A.2", page: 33, high: 26173, low: 19944 },
   layerEggProducer: { value: 25539, table: "3A.3", page: 34, high: 28201, low: 23386 },
   beefConsumer: { value: 135290, table: "3B.1", page: 35, high: 162398, low: 99488 },

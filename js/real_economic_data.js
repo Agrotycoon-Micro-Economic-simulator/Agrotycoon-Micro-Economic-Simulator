@@ -847,7 +847,7 @@ window.REAL_ECONOMIC_DATA={
    url:"https://ditjenpkh.pertanian.go.id/storage/master/file/DBAZgfzg_Buku_Statistik_2025_ISSN.pdf",
    publicationYear:2025,
    tables:[
-    {id:"3A.1",printedPage:33,marketStage:"producer",series:"live cattle price",sourceAgency:"Direktorat Jenderal Peternakan dan Kesehatan Hewan"},
+    {id:"3A.1",printedPage:32,marketStage:"producer",series:"live cattle price",sourceAgency:"Direktorat Jenderal Peternakan dan Kesehatan Hewan"},
     {id:"3A.2",printedPage:33,marketStage:"producer",series:"live broiler price",sourceAgency:"Direktorat Jenderal Peternakan dan Kesehatan Hewan"},
     {id:"3A.3",printedPage:34,marketStage:"producer",series:"layer egg price",sourceAgency:"Direktorat Jenderal Peternakan dan Kesehatan Hewan"},
     {id:"3B.1",printedPage:35,marketStage:"consumer",series:"beef price",sourceAgency:"Bank Indonesia"},
@@ -857,7 +857,7 @@ window.REAL_ECONOMIC_DATA={
    qualityStatus:"official_ministry_pdf_table_text_verified_not_current_price"
   },
   records:{
-   liveCattleProducer:{commodity:"sapi hidup",marketStage:"producer",valueRpPerKg:51625,unit:"Rp/kg live weight",table:"3A.1",printedPage:33,regionalHigh:{province:"Kalimantan Timur",valueRpPerKg:63663},regionalLow:{province:"Nusa Tenggara Timur",valueRpPerKg:40800}},
+   liveCattleProducer:{commodity:"sapi hidup",marketStage:"producer",valueRpPerKg:51625,unit:"Rp/kg live weight",table:"3A.1",printedPage:32,regionalHigh:{province:"Kalimantan Timur",valueRpPerKg:63663},regionalLow:{province:"Nusa Tenggara Timur",valueRpPerKg:40800}},
    liveBroilerProducer:{commodity:"ayam broiler hidup",marketStage:"producer",valueRpPerKg:22067,unit:"Rp/kg live weight",table:"3A.2",printedPage:33,regionalHigh:{province:"Kalimantan Timur",valueRpPerKg:26173},regionalLow:{province:"Jawa Tengah",valueRpPerKg:19944}},
    layerEggProducer:{commodity:"telur ayam ras",marketStage:"producer",valueRpPerKg:25539,unit:"Rp/kg",table:"3A.3",printedPage:34,regionalHigh:{province:"Kalimantan Timur",valueRpPerKg:28201},regionalLow:{province:"Sumatera Utara",valueRpPerKg:23386}},
    beefConsumer:{commodity:"daging sapi",marketStage:"consumer",valueRpPerKg:135290,unit:"Rp/kg",table:"3B.1",printedPage:35,regionalHigh:{province:"Kalimantan Selatan",valueRpPerKg:162398},regionalLow:{province:"Kepulauan Riau",valueRpPerKg:99488}},
