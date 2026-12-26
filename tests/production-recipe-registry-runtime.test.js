@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,79);
+ assert.equal(result.sourceCount,80);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -316,4 +316,20 @@ test('Kementan Tables 5.9 and 5.10 preserve provincial onion and garlic consumer
  assert.equal(data.datasets[1].rows.find(x=>x.province==='Papua Pegunungan').values[2024],78410);
  const mung=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-4-5-5');
  assert.deepEqual(mung.commodityIds,['kacang_hijau','kedelai']);
+});
+
+
+test('Kementan Tables 5.11 and 5.12 preserve bayam mapping and unmapped buncis series',()=>{
+ const source=registry.sourceRecords.find(x=>x.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-11-5-12');
+ assert.ok(source);
+ assert.deepEqual(source.commodityIds,['bayam']);
+ assert.ok(source.claims.every(c=>c.operationalEligibility==='research_only'));
+ const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/kementan-consumer-price-provincial-2020-2024-tables-5-11-5-12.json'),'utf8'));
+ assert.equal(data.datasets.length,2);
+ for(const table of data.datasets) assert.equal(table.rows.length,38);
+ assert.equal(data.datasets[0].national.values[2024],11149);
+ assert.equal(data.datasets[1].national.values[2024],17509);
+ assert.equal(data.datasets[0].rows.find(x=>x.province==='Papua Pegunungan').values[2024],19853);
+ assert.equal(data.datasets[1].rows.find(x=>x.province==='DKI Jakarta').values[2024],15361);
+ assert.equal(data.datasets[1].commodityId,null);
 });
