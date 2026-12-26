@@ -31,4 +31,4 @@ This is a derived source-based farm-gate cost structure, not a complete downstre
 
 ## Verification
 
-Exact-SHA CI result will be added after the source/test commit completes.
+Implementation SHA `1af5173bf247c051446faec355c9cf1e356da5c9` passed exact-SHA GitHub Actions run `51926426317`. A follow-up test precision adjustment is in SHA `1d3856e24eedd434a1a98186dfc23d11fffa20c3`; exact-SHA run `51926577111` also passed all configured Node regression, Library staging, government/fiscal suites, standalone tests, browser smoke and E2E.
