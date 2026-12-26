@@ -150,6 +150,6 @@ for (const [recordKey, record] of Object.entries(dataset.records)) {
   assert.equal(record.status ?? dataset.status, "research_reference_only", `${recordKey} remains research-only and cannot be promoted implicitly`);
 }
 assert.match(dataset.note, /not Tier 1–4 recipes/i);
-assert.match(dataset.note, /not visually verified/i);
+assert.match(dataset.note, /not been visually checked/i);
 assert.equal(Object.keys(dataset.records).length,10);
 console.log("PASS: BPS UTP tables 8.3.1–8.3.10 preserve source provenance, denominators, arithmetic deltas and PDF-image verification gate.");
