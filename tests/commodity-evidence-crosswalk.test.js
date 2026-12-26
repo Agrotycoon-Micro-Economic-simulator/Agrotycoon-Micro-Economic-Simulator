@@ -7,7 +7,7 @@ const vm=require("node:vm");
 function loadRuntimeCrosswalk(){
   const context=vm.createContext({});
   context.window=context;
-  for(const file of ["data.js","commodities.js","market_engine.js","real_economic_data.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
+  for(const file of ["data.js","commodities.js","market_engine.js","real_economic_data.js","livestock_cost_structure.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
     const filename=path.join(__dirname,"..","js",file);
     vm.runInContext(fs.readFileSync(filename,"utf8"),context,{filename:file});
   }
@@ -1018,4 +1018,49 @@ test("BPS UTP production costs are normalized to the existing game land module w
  }
  assert.equal(byId("kelapa").utpCostScalePreview,null,"100-tree UTP denominator cannot be scaled as per-hectare data and owner coconut benchmark stays protected");
  assert.equal(byId("cabai_merah").utpCostScalePreview,null,"unmatched large/curly red-chili forms must not be merged into generic red chili");
+});
+
+
+test("broiler and BSF academic evidence is translated into denominator-preserving research previews only",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  const evidence=broiler.broilerAcademicEvidence;
+  const preview=broiler.broilerAcademicTranslationPreview;
+  assert.ok(evidence);
+  assert.equal(evidence.sourceRecords.length,4);
+  assert.equal(preview.status,"derived_research_translation_preview");
+  assert.equal(preview.sragenPerBird.length,2);
+  const sragen=preview.sragenPerBird[0].production;
+  assert.equal(sragen.perDenominatorHeadRp.productionCost,35335);
+  assert.equal(sragen.perDenominatorHeadRp.feedCost,null);
+  assert.equal(sragen.perDenominatorHeadRp.fixedCost,2073);
+  assert.equal(sragen.perDenominatorHeadRp.variableCost,33262);
+  assert.equal(sragen.perDenominatorHeadRp.productionValue,39107);
+  assert.equal(sragen.perDenominatorHeadRp.publishedIncome,3772);
+  assert.equal(sragen.runtimeEligible,false);
+  const west=preview.westSumatraPerKg.find(x=>x.caseId==="open_small");
+  assert.equal(west.totalCostRpPerKg,86829420/4508);
+  assert.equal(west.calculatedProfitRpPerCycle,3330580);
+  assert.equal(west.grossProfitDifferenceRpPerCycle,0);
+  const closedSmall=preview.westSumatraPerKg.find(x=>x.caseId==="closed_small");
+  assert.equal(closedSmall.grossProfitDifferenceRpPerCycle,-10250);
+  const upi=preview.bsfBusinessCases.find(x=>x.caseId==="UPI_JEMBER_POULTRY_FEED");
+  assert.equal(upi.grossSpreadRpPerKg,2345);
+  assert.ok(Math.abs(upi.markupOnCostPct-20.12012012012012)<1e-10);
+  assert.ok(Math.abs(upi.grossMarginOnSalesPct-16.75)<1e-10);
+  const annur=preview.bsfBusinessCases.find(x=>x.caseId==="ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET");
+  assert.equal(annur.hppRpPerKg,50825.76);
+  assert.equal(annur.sellingPriceRpPerKg,80000);
+  assert.equal(annur.bepReportedAbstract,69.35);
+  assert.equal(annur.bepReportedBody,69.35);
+  const household=preview.bsfBusinessCases.find(x=>x.caseId==="UINSUSKA_HOUSEHOLD_MAGGOT");
+  assert.equal(household.grossSpreadRpPerKg,1600);
+  assert.equal(household.laborCostRp,0);
+  assert.equal(preview.feedingTrials.length,3);
+  assert.equal(preview.runtimeEligible,false);
+  assert.equal(preview.gameParameterApproved,false);
+  assert.equal(preview.recipeEligible,false);
+  assert.equal(preview.empiricalObservationsMutated,false);
+  assert.equal(preview.banjarmasin.statisticalFinding.includes("No significant difference"),true);
+  assert.equal(broiler.translationReady,false);
 });

@@ -619,6 +619,67 @@
     return Object.freeze(rows);
   }
 
+
+  // Translate study-specific broiler/BSF evidence into comparable unit-economics previews.
+  // This is a derived research view, not a game parameter, recipe or runtime quote.
+  function buildBroilerAcademicTranslationPreview(evidence,unitEconomics){
+    if(!evidence||!unitEconomics||typeof unitEconomics.previewPublishedCostPerDenominatorHead!=="function")return null;
+    const sragenPerBird=evidence.sragen.map(farm=>{
+      const unit=unitEconomics.previewPublishedCostPerDenominatorHead({
+        sourceId:"ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2",
+        sourceLocator:"Table 2; "+farm.farm+"; per bird per cycle",
+        referencePeriod:"2024-01/2024-03",denominator:"per bird per production cycle",
+        denominatorHeads:1,sourceMoneyUnit:"IDR",
+        values:{productionValue:farm.revenueRpPerBird,productionCost:farm.totalCostRpPerBird,publishedIncome:farm.publishedNetIncomeRpPerBird,fixedCost:farm.fixedCostRpPerBird,variableCost:farm.variableCostRpPerBird}
+      });
+      return Object.freeze({farm:farm.farm,production:unit,componentSumRpPerBird:farm.componentSumRpPerBird??null,componentTotalDifferenceRpPerBird:farm.componentTotalDifferenceRpPerBird??null});
+    });
+    const westSumatraPerKg=evidence.westSumatra.cases.map(row=>{
+      const derivedProfit=row.revenueRpPerCycle-row.totalCostRpPerCycle;
+      return Object.freeze({
+        caseId:row.caseId,housing:row.housing,scale:row.scale,
+        liveweightKgPerCycle:row.liveweightKgPerCycle,
+        revenueRpPerKg:row.revenueRpPerCycle/row.liveweightKgPerCycle,
+        variableCostRpPerKg:row.variableCostRpPerCycle/row.liveweightKgPerCycle,
+        depreciationRpPerKg:row.depreciationRpPerCycle/row.liveweightKgPerCycle,
+        totalCostRpPerKg:row.totalCostRpPerCycle/row.liveweightKgPerCycle,
+        calculatedProfitRpPerCycle:derivedProfit,publishedGrossProfitRpPerCycle:row.publishedGrossProfitRpPerCycle,
+        grossProfitDifferenceRpPerCycle:row.publishedGrossProfitRpPerCycle-derivedProfit,
+        bepPriceRpPerKg:row.bepPriceRpPerKg,capitalPerBirdPublishedRp:row.capitalPerBirdPublishedRp,
+        runtimeEligible:false
+      });
+    });
+    const bsf=evidence.bsfBusinessCases.map(row=>{
+      if(row.caseId==="UPI_JEMBER_POULTRY_FEED"){
+        return Object.freeze({...row,grossSpreadRpPerKg:row.sellingPriceRpPerKg-row.hppRpPerKg,
+          markupOnCostPct:(row.sellingPriceRpPerKg/row.hppRpPerKg-1)*100,
+          grossMarginOnSalesPct:(row.sellingPriceRpPerKg-row.hppRpPerKg)/row.sellingPriceRpPerKg*100,
+          runtimeEligible:false});
+      }
+      if(row.caseId==="ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET"){
+        const costPerKg=row.totalCostRpPerRun/row.productionRunKg,revenuePerKg=row.revenueRpPerRun/row.productionRunKg;
+        return Object.freeze({...row,hppRpPerKg:costPerKg,sellingPriceRpPerKg:revenuePerKg,
+          grossSpreadRpPerKg:revenuePerKg-costPerKg,hppRpPerPackage:costPerKg*row.packageWeightKg,
+          sellingPriceRpPerPackage:revenuePerKg*row.packageWeightKg,runtimeEligible:false});
+      }
+      return Object.freeze({...row,grossSpreadRpPerKg:row.marketPriceRpPerKg-row.hppRpPerKg,runtimeEligible:false});
+    });
+    return Object.freeze({
+      status:"derived_research_translation_preview",
+      method:"study-specific denominator-preserving arithmetic; no pooling across incomparable cases",
+      sourceRecords:evidence.sourceRecords,
+      sragenPerBird:Object.freeze(sragenPerBird),
+      banjarmasin:evidence.banjarmasin,
+      malang:evidence.malang,
+      westSumatraPerKg:Object.freeze(westSumatraPerKg),
+      bsfBusinessCases:Object.freeze(bsf),
+      feedingTrials:evidence.feedingTrials,
+      observedEnvelope:Object.freeze({fcr:[1.51,2.245],broilerFeedSharePct:[64.66,74.3],westSumatraBepRpPerKg:[17985,19553]}),
+      limitations:evidence.limitations,
+      runtimeEligible:false,gameParameterApproved:false,recipeEligible:false,empiricalObservationsMutated:false
+    });
+  }
+
   function buildCrosswalk(catalog){
     if(!Array.isArray(catalog)) throw new TypeError("Commodity catalog must be an array.");
     const seen=new Set();
@@ -727,6 +788,10 @@
       const livestockEnterpriseCensusEvidence=livestockEnterpriseCensusApi&&typeof livestockEnterpriseCensusApi.getEnterpriseCensusEvidenceForCommodity==="function"
         ?livestockEnterpriseCensusApi.getEnterpriseCensusEvidenceForCommodity(item.id):null;
       const livestockCostStructureApi=root.AgroLivestockCostStructure||null;
+      const broilerAcademicEvidence=item.id==="ayam_pedaging"&&livestockCostStructureApi&&typeof livestockCostStructureApi.getBroilerAcademicEvidence==="function"
+        ?livestockCostStructureApi.getBroilerAcademicEvidence():null;
+      const broilerAcademicTranslationPreview=broilerAcademicEvidence
+        ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null):null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
         ?livestockCostStructureApi.getProfileForCommodity(item.id):null;
       const livestockCostCompositionPreview=livestockCostStructureEvidence&&root.AgroUnitEconomics&&

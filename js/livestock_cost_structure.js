@@ -178,6 +178,68 @@
     ]),
     runtimeEligible:false,gamePriceTranslationAllowed:false
   });
+
+  // Claim-level academic broiler production and BSF-feed evidence (research-only).
+  // Values retain each study's own unit, denominator, geography and period.
+  const broilerAcademicEvidence=Object.freeze({
+    commodityId:"ayam_pedaging",
+    sourceRecords:Object.freeze([
+      {sourceRecordId:"ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2",claimIds:["ACADEMIC-SRAGEN-PERFORMANCE-C01","ACADEMIC-SRAGEN-COST-C01","ACADEMIC-SRAGEN-PARTNERSHIP-C01","ACADEMIC-SRAGEN-NET-INCOME-CONFLICT-C01"],doi:"10.23960/jipt.v13i2.p268-281",locator:"Jurnal Ilmiah Peternakan Terpadu 13(2), 268–281; Table 2; study Jan–Mar 2024",url:"https://jurnal.fp.unila.ac.id/index.php/JIPT/article/download/9976/6197"},
+      {sourceRecordId:"ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2",claimIds:["ACADEMIC-BANJARMASIN-PERFORMANCE-C01","ACADEMIC-BANJARMASIN-SIGNIFICANCE-C01"],doi:"10.30736/jt.v16i2.286",locator:"Jurnal Ternak 16(2), 253–265; production comparison table; study Oct 2023",url:"https://jurnalpeternakan.unisla.ac.id/index.php/ternak/article/download/286/168"},
+      {sourceRecordId:"ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010",claimIds:["ACADEMIC-MALANG-PERFORMANCE-C01","ACADEMIC-MALANG-COST-C01","ACADEMIC-MALANG-NORMALIZATION-GATE-C01"],doi:"10.1051/bioconf/202621804010",locator:"BIO Web of Conferences 218, 04010; publication 10 Feb 2026",url:"https://scholar.ub.ac.id/en/publications/comparative-analysis-of-production-performance-and-economic-effic/"},
+      {sourceRecordId:"ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1",claimIds:["ACADEMIC-WESTSUMATRA-CAPITAL-C01","ACADEMIC-WESTSUMATRA-COST-C01","ACADEMIC-WESTSUMATRA-BEP-C01","ACADEMIC-WESTSUMATRA-CAPEX-C01","ACADEMIC-WESTSUMATRA-FINANCE-SCENARIO-C01","ACADEMIC-WESTSUMATRA-TABLE-CONFLICTS-C01"],doi:"10.24014/jupet.v23i1.38871",locator:"Jurnal Peternakan 23(1), 26–35; four-farm 2×2 comparison; Feb 2026",url:"https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720"}
+    ]),
+    sragen:Object.freeze([
+      {farm:"Chicken Park Farm",populationBirds:4000,feedIntakeKgPerBird:3.10,finalBodyWeightKgPerBird:2.04,fcr:1.55,depletionPct:2.40,fixedCostRpPerBird:2073,variableCostRpPerBird:33262,totalCostRpPerBird:35335,revenueRpPerBird:39107,publishedNetIncomeRpPerBird:3772,netIncomeDifferenceFromAbstractRpPerBird:null,partnershipInputs:["DOC","feed","vaccines_medicines","technical_staff","marketing"],farmerInputs:["housing","labor","operational_support"]},
+      {farm:"UD Sri Mulyo Farm",populationBirds:3000,feedIntakeKgPerBird:3.39,finalBodyWeightKgPerBird:2.12,fcr:1.63,depletionPct:2.40,fixedCostRpPerBird:2260,variableCostRpPerBird:35453,totalCostRpPerBird:37714,revenueRpPerBird:40470,publishedNetIncomeRpPerBird:2756,componentSumRpPerBird:37713,componentTotalDifferenceRpPerBird:1,partnershipInputs:["DOC","feed","vaccines_medicines","technical_staff","marketing"],farmerInputs:["housing","labor","operational_support"]}
+    ]),
+    banjarmasin:Object.freeze({
+      studyLocation:"Banjarmasin, South Kalimantan",studyPeriod:"2023-10",replicationsPerSystem:15,birdsPerCage:6000,harvestAgeDays:32,
+      closedHouse:Object.freeze({feedIntakeKgPerBird:2.798,averageBodyWeightKg:1.79,fcr:1.555,depletionHeads:174,depletionPct:2.90,harvestedBirds:5826,densityBirdsPerM2:13,performanceIndex:350}),
+      openHouse:Object.freeze({feedIntakeKgPerBird:2.832,averageBodyWeightKg:1.74,fcr:1.623,depletionHeads:237,depletionPct:3.95,harvestedBirds:5763,densityBirdsPerM2:9,performanceIndex:323}),
+      statisticalFinding:"No significant difference (P>0.05) in depletion, harvested birds, feed intake, average body weight, FCR or harvest age; density and performance index differed significantly."
+    }),
+    malang:Object.freeze({
+      studyLocation:"Malang Regency, East Java",publicationDate:"2026-02-10",
+      closedHouse:Object.freeze({fcr:1.51,finalBodyWeightKg:2.10,depletionPct:3.1,performanceIndex:421.13}),
+      openHouse:Object.freeze({fcr:1.62,finalBodyWeightKg:2.06,depletionPct:3.6,performanceIndex:350.24}),
+      variableCostShareLowerBoundPct:97,feedCostShareRangePct:Object.freeze([73.5,74.3]),docCostShareRangePct:Object.freeze([18.6,19.9]),
+      nominalCostByScaleRp:Object.freeze({small:Object.freeze({closedHouse:638900000,openHouse:206900000}),medium:Object.freeze({closedHouse:1596000000,openHouse:397400000}),large:Object.freeze({closedHouse:2243000000,openHouse:1014000000})}),
+      denominatorStatus:"bird counts and reference period absent from abstract; nominal totals must not be normalized per bird or per cycle"
+    }),
+    westSumatra:Object.freeze({
+      studyLocation:"West Sumatra, Indonesia",cyclesPerYear:5,cyclesPerYearStatus:"study_annualization_assumption_not_observed_universal_frequency",
+      cases:Object.freeze([
+        {caseId:"closed_small",housing:"closed_house",scale:"small",approxBirds:5000,capitalPerBirdPublishedRp:88230,totalCapitalRp:308804135,fixedCapitalSharePct:64.99,liveweightKgPerCycle:5653,liveweightPriceRpPerKg:20500,revenueRpPerCycle:115886500,variableCostRpPerCycle:108104135,depreciationRpPerCycle:2417778,totalCostRpPerCycle:110521913,publishedGrossProfitRpPerCycle:5354337,rcRatio:1.05,bepPriceRpPerKg:19553,feedSharePct:71.67,docSharePct:19.00,electricitySharePct:4.88,laborSharePct:2.26,depreciationSharePct:2.19,capexRp:{building:112000000,equipment:70400000,generator:13800000,licensing:4500000}},
+        {caseId:"closed_medium",housing:"closed_house",scale:"medium",approxBirds:15000,capitalPerBirdPublishedRp:324807,totalCapitalRp:5846520245,fixedCapitalSharePct:89.75,liveweightKgPerCycle:36457,liveweightPriceRpPerKg:19800,revenueRpPerCycle:721848600,variableCostRpPerCycle:599520245,depreciationRpPerCycle:56158333,totalCostRpPerCycle:655678578,publishedGrossProfitRpPerCycle:66173982,rcRatio:1.10,bepPriceRpPerKg:17985,feedSharePct:68.30,docSharePct:16.47,electricitySharePct:4.83,laborSharePct:1.83,depreciationSharePct:8.56,capexRp:{building:3019000000,equipment:1860000000,generator:353000000,licensing:15000000}},
+        {caseId:"open_small",housing:"open_house",scale:"small",approxBirds:5000,capitalPerBirdPublishedRp:65414,totalCapitalRp:228950018,fixedCapitalSharePct:57.16,liveweightKgPerCycle:4508,liveweightPriceRpPerKg:20000,revenueRpPerCycle:90160000,variableCostRpPerCycle:85709420,depreciationRpPerCycle:1120000,totalCostRpPerCycle:86829420,publishedGrossProfitRpPerCycle:3330580,rcRatio:1.04,bepPriceRpPerKg:19261,feedSharePct:69.37,docSharePct:24.19,electricitySharePct:2.26,laborSharePct:2.88,depreciationSharePct:1.29,capexRp:{building:49200000,equipment:13100000,generator:64000000,licensing:4500000}},
+        {caseId:"open_medium",housing:"open_house",scale:"medium",approxBirds:15000,capitalPerBirdPublishedRp:150575,totalCapitalRp:2620042073,fixedCapitalSharePct:83.51,liveweightKgPerCycle:24534,liveweightPriceRpPerKg:20500,revenueRpPerCycle:502947000,variableCostRpPerCycle:433047624,depreciationRpPerCycle:38911111,totalCostRpPerCycle:471958735,publishedGrossProfitRpPerCycle:30988265,rcRatio:1.07,bepPriceRpPerKg:19237,feedSharePct:65.69,docSharePct:22.12,electricitySharePct:2.36,laborSharePct:1.59,depreciationSharePct:8.25,capexRp:{building:1112000000,equipment:704000000,generator:291500000,licensing:80000000}}
+      ]),
+      financingScenario:Object.freeze({equityPct:60,debtPct:40,status:"scenario_only_not_observed_loan_contract"}),
+      sourceConflicts:Object.freeze(["closed_small published gross profit differs from revenue minus total cost by -Rp10,250","closed_medium published gross profit differs from revenue minus total cost by +Rp3,960","annual liveweight and BEP volume table formatting anomalies are not normalized"])
+    }),
+    bsfBusinessCases:Object.freeze([
+      {sourceRecordId:"ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1",caseId:"UPI_JEMBER_POULTRY_FEED",productForm:"poultry_feed_pellet_with_BSF",location:"Sukamakmur, Jember",actualOutputKgPerDay:50,machineCapacityKgPerDay:250,utilizationPct:20,workingDaysPerYear:240,annualOutputDerivedKg:12000,hppRpPerKg:11655,sellingPriceRpPerKg:14000,investmentRp:27368000,workers:4,reportedWorkHoursPerDay:5.4167,inputs:["BSF_maggot","azolla","rice_bran","soybean_meal"],maggotUseKgPerYear:6000,discountRatePct:5.75,projectLifeYears:10,formulationRatios:null,nutrientSpecification:null},
+      {sourceRecordId:"ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2",caseId:"ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET",productForm:"generic_feed_pellet_not_broiler_specific",location:"An-Nur Ngrukem",productionRunKg:50,packageWeightKg:0.25,packagesPerRun:200,totalCostRpPerRun:2541288,revenueRpPerRun:4000000,fixedCostRpPerRun:774288,variableCostRpPerRun:1767000,bePReportedAbstract:69.35,bepAbstractUnit:"packages",bepReportedBody:69.35,bepBodyUnit:"kg",costPeriod:null},
+      {sourceRecordId:"ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1",caseId:"UINSUSKA_HOUSEHOLD_MAGGOT",productForm:"maggot_fresh_or_dried_basis_unclear",location:"Pekanbaru",cycleDays:40,outputKgPerBatch:10,totalCostRpPerBatch:64000,hppRpPerKg:6400,marketPriceRpPerKg:8000,laborCostRp:0,laborTreatment:"family_labor_assumed_zero_not_economic_zero",substrateCostingStatus:"collection_and_transport_not_fully_costed",targetUse:"fish_feed"}
+    ]),
+    feedingTrials:Object.freeze([
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4",study:"Udayana 2024",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBird:2770.20,finalBodyWeightGram:1622.25,fcr:1.740},{inclusionPct:3,feedIntakeGramPerBird:2792.20,finalBodyWeightGram:1689.50,fcr:1.700},{inclusionPct:6,feedIntakeGramPerBird:2804.26,finalBodyWeightGram:1877.50,fcr:1.532},{inclusionPct:9,feedIntakeGramPerBird:2822.60,finalBodyWeightGram:1915.50,fcr:1.512}]),significance:"Reported treatment effects; abstract significance wording is broader than some table letter groups."},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4",study:"Udayana 2025",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBird:2523.88,bodyWeightGainGramPerBird:1339.50,fcr:1.884},{inclusionPct:1,feedIntakeGramPerBird:2646.54,bodyWeightGainGramPerBird:1285.83,fcr:2.058},{inclusionPct:2,feedIntakeGramPerBird:2747.92,bodyWeightGainGramPerBird:1282.50,fcr:2.143},{inclusionPct:3,feedIntakeGramPerBird:2755.33,bodyWeightGainGramPerBird:1227.13,fcr:2.245}]),significance:"No statistically significant effect on body-weight gain or FCR (P>0.05); means are not proof of harm."},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2",study:"Andalas 2026",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBirdWeek:650.40,weightGainGramPerBirdWeek:311.69,fcr:2.09,iofcRpPerBird:1021},{inclusionPct:3.75,feedIntakeGramPerBirdWeek:680.00,weightGainGramPerBirdWeek:323.69,fcr:2.10,iofcRpPerBird:1041},{inclusionPct:7.5,feedIntakeGramPerBirdWeek:675.81,weightGainGramPerBirdWeek:324.30,fcr:2.09,iofcRpPerBird:672},{inclusionPct:11.25,feedIntakeGramPerBirdWeek:659.71,weightGainGramPerBirdWeek:328.95,fcr:2.02,iofcRpPerBird:1097},{inclusionPct:15,feedIntakeGramPerBirdWeek:695.15,weightGainGramPerBirdWeek:334.06,fcr:2.11,iofcRpPerBird:1067}]),significance:"No significant effect (P>0.05) for feed intake, gain or FCR; abstract grand means are distinct from treatment rows."}
+    ]),
+    limitations:Object.freeze([
+      "These are study-specific observations, not national parameters or a universal farm profile.",
+      "No closed-house multiplier is supported: Banjarmasin differences for FCR, depletion, feed intake, body weight and age were not significant.",
+      "Malang nominal cost totals lack bird-count and period denominators; do not normalize them.",
+      "West Sumatra five cycles/year is an annualization assumption, not an observed universal cycle frequency; published profit arithmetic conflicts in two cases.",
+      "BSF business cases differ in product form, labor valuation, cost boundary, period and output scale; do not average HPP values.",
+      "Feeding-trial inclusion levels conflict by study and formulation; no nutrient-balanced broiler BOM is available."
+    ]),
+    runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+  });
+  function getBroilerAcademicEvidence(){return broilerAcademicEvidence;}
+
   function getEnterpriseCensusEvidenceForCommodity(commodityId){
     const count=enterpriseMetrics.cultivationCompanyCounts[commodityId];
     const breeding=enterpriseMetrics.breedingCompanyCounts[commodityId];
@@ -197,7 +259,7 @@
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025,dairyEnterprise2025});
+  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,broilerAcademicEvidence,getBroilerAcademicEvidence,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025,dairyEnterprise2025});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});

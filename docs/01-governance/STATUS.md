@@ -29,7 +29,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 - AT-042 remains open: BPS 2025 producer-price publication metadata identified, but numeric tables have not been extracted from the official PDF. Kementan 2025 book observations are 2020–2024 and do not replace 2025 data.
 - AT-043 remains open: the three-video pilot covers broiler only; more commodities and social platforms still require timestamped evidence. vidIQ usage for the bounded pilot was 25 credits.
 - Registry claims remain `research_only` or explicit `blocked`. **No game price, basePrice, floor/ceiling, HPP, recipe, yield, FCR, physical conversion, inventory value, CAPEX, depreciation, inclusion percentage or runtime quote was promoted.**
-- Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing source extraction does not complete unit economics.
+- Translation readiness remains `0/60`; fully validated Tier 1–4 economic models remain **0/60**. Completing source extraction does not complete unit economics.\n- New translation pass: broiler journal evidence is now normalized by its original denominators (Sragen per bird/cycle; West Sumatra per kg liveweight/cycle) and BSF business cases have separate per-kg/per-package previews. Three feeding trials remain treatment-specific. Conflicts and incomparable forms are preserved; no game parameter, recipe, HPP runtime value or BOM is promoted.
 
 ## 2. Active priorities and open gates
 
