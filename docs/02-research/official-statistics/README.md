@@ -15,3 +15,8 @@ Translation destination: 03-economic-translation for validated regional supply, 
 - Eight fish observations for 2022–2023 are integrated into AgroMarketReferences as `official_historical_observation`; 2024 values cross-check the existing BPS 2024 series. Default current quotes and endogenous game prices are unchanged.
 - Official BPS publication metadata is verified; numeric extraction used a Scribd copy because direct official PDF download was unavailable. Direct-PDF verification remains AT-041.
 - Separate pending work: AT-040 extracts 47 Kementan consumer-price tables (historical 2020–2024); AT-042 extracts numeric BPS 2025 producer-price tables.
+
+
+## Kementan consumer-price table 5.1 (2020–2024)
+
+The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.103 / PDF p.129) contains 25 national average consumer-price series for 2020–2024, BPS-sourced. Numeric values and source-unit preservation: `KEMENTAN_CONSUMER_PRICE_TABLE_5_1_2020_2024.md`. Tables 5.2–5.47 remain open for provincial extraction. This is historical consumer-price evidence, not 2025 price data or runtime quote.

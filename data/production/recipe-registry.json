@@ -3861,6 +3861,221 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "KEMENTAN-CONSUMER-PRICE-2020-2024-TABLE-5-1",
+      "sourceType": "official_statistics",
+      "title": "Statistik Harga Komoditas Pertanian 2025 — Tabel 5.1 Harga Konsumen Nasional 2020–2024",
+      "creatorPublisher": "Pusat Data dan Sistem Informasi Pertanian, Sekretariat Jenderal, Kementerian Pertanian Republik Indonesia",
+      "sourceLocator": "https://satudata.pertanian.go.id/assets/docs/publikasi/c9c87ec57f8a22249659ace0dc306047.pdf",
+      "publishedAt": "2025-12-29",
+      "accessedAt": "2026-12-26",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "national_price_frame",
+      "claims": [
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C01",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional beras (Rp/kg): 2020 Rp11,536; 2021 Rp11,348; 2022 Rp11,554; 2023 Rp12,754; 2024 Rp15,349; pertumbuhan terbitan 2023–2024 20.35%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C02",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional jagung pipilan (Rp/kg): 2020 Rp7,223; 2021 Rp7,410; 2022 Rp7,694; 2023 Rp7,937; 2024 Rp8,941; pertumbuhan terbitan 2023–2024 12.65%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C03",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional kacang hijau (Rp/kg): 2020 Rp22,370; 2021 Rp23,852; 2022 Rp24,808; 2023 Rp25,434; 2024 Rp26,793; pertumbuhan terbitan 2023–2024 5.34%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C04",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional kacang kedelai (Rp/kg): 2020 Rp14,159; 2021 Rp14,910; 2022 Rp15,510; 2023 Rp16,229; 2024 Rp16,708; pertumbuhan terbitan 2023–2024 2.95%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C05",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional kacang tanah (Rp/kg): 2020 Rp23,957; 2021 Rp24,427; 2022 Rp25,478; 2023 Rp26,181; 2024 Rp28,586; pertumbuhan terbitan 2023–2024 9.19%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C06",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional ketela pohon (Rp/kg): 2020 Rp5,219; 2021 Rp5,164; 2022 Rp5,520; 2023 Rp5,847; 2024 Rp6,893; pertumbuhan terbitan 2023–2024 17.89%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C07",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional ketela rambat (Rp/kg): 2020 Rp7,344; 2021 Rp7,206; 2022 Rp7,687; 2023 Rp7,949; 2024 Rp8,871; pertumbuhan terbitan 2023–2024 11.6%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C08",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional kentang (Rp/kg): 2020 Rp16,311; 2021 Rp16,125; 2022 Rp16,449; 2023 Rp18,002; 2024 Rp22,121; pertumbuhan terbitan 2023–2024 22.88%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C09",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional cabe merah (Rp/kg): 2020 Rp36,542; 2021 Rp42,194; 2022 Rp51,104; 2023 Rp47,630; 2024 Rp56,374; pertumbuhan terbitan 2023–2024 18.36%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C10",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional cabe rawit (Rp/kg): 2020 Rp38,754; 2021 Rp54,952; 2022 Rp58,367; 2023 Rp54,705; 2024 Rp64,201; pertumbuhan terbitan 2023–2024 17.36%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C11",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional bawang merah (Rp/kg): 2020 Rp37,494; 2021 Rp30,641; 2022 Rp36,345; 2023 Rp34,864; 2024 Rp39,746; pertumbuhan terbitan 2023–2024 14%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C12",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional bawang putih (Rp/kg): 2020 Rp34,636; 2021 Rp30,271; 2022 Rp30,713; 2023 Rp35,173; 2024 Rp43,881; pertumbuhan terbitan 2023–2024 24.76%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C13",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional mangga (Rp/kg): 2020 Rp17,988; 2021 Rp19,161; 2022 Rp20,083; 2023 Rp20,577; 2024 Rp22,004; pertumbuhan terbitan 2023–2024 6.93%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C14",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional pisang (Rp/kg): 2020 Rp10,694; 2021 Rp10,617; 2022 Rp10,780; 2023 Rp11,065; 2024 Rp12,377; pertumbuhan terbitan 2023–2024 11.86%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C15",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional jeruk (Rp/kg): 2020 Rp16,658; 2021 Rp17,585; 2022 Rp18,162; 2023 Rp18,806; 2024 Rp19,840; pertumbuhan terbitan 2023–2024 5.5%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C16",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional salak (Rp/kg): 2020 Rp13,445; 2021 Rp13,612; 2022 Rp14,109; 2023 Rp14,315; 2024 Rp15,139; pertumbuhan terbitan 2023–2024 5.76%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C17",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional apel (Rp/kg): 2020 Rp39,314; 2021 Rp38,988; 2022 Rp39,302; 2023 Rp40,249; 2024 Rp43,487; pertumbuhan terbitan 2023–2024 8.04%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C18",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional gula pasir (Rp/kg): 2020 Rp15,844; 2021 Rp14,937; 2022 Rp15,393; 2023 Rp15,828; 2024 Rp18,565; pertumbuhan terbitan 2023–2024 17.29%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C19",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional tembakau (Rp/butir): 2020 Rp88,990; 2021 Rp90,930; 2022 Rp94,270; 2023 Rp97,800; 2024 Rp99,120; pertumbuhan terbitan 2023–2024 1.35%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C20",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional kemiri (Rp/kg): 2020 Rp49,390; 2021 Rp48,720; 2022 Rp48,630; 2023 Rp52,270; 2024 Rp57,930; pertumbuhan terbitan 2023–2024 10.83%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C21",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional teh (Rp/40 gram): 2020 Rp4,184; 2021 Rp4,184; 2022 Rp4,169; 2023 Rp4,790; 2024 Rp4,904; pertumbuhan terbitan 2023–2024 2.38%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C22",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional lada/merica (Rp/kg): 2020 Rp11,247; 2021 Rp10,999; 2022 Rp11,441; 2023 Rp11,405; 2024 Rp11,822; pertumbuhan terbitan 2023–2024 3.66%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C23",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional daging sapi (Rp/kg): 2020 Rp109,640; 2021 Rp112,870; 2022 Rp117,218; 2023 Rp120,411; 2024 Rp128,258; pertumbuhan terbitan 2023–2024 6.52%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C24",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional daging ayam (Rp/kg): 2020 Rp36,419; 2021 Rp37,809; 2022 Rp40,008; 2023 Rp40,323; 2024 Rp42,810; pertumbuhan terbitan 2023–2024 6.17%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KEMENTAN-CONSUMER-PRICE-2020-2024-T51-C25",
+          "claimType": "price",
+          "statement": "Harga konsumen nasional telur ayam ras (Rp/kg): 2020 Rp26,626; 2021 Rp27,196; 2022 Rp29,051; 2023 Rp31,498; 2024 Rp32,927; pertumbuhan terbitan 2023–2024 4.54%. Ini observasi historis konsumen nasional, bukan harga produsen, harga transaksi aktual owner, atau current quote.",
+          "locator": "Tabel 5.1, halaman tercetak 103, PDF p.129.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
