@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "INDONESIA-LIVESTOCK-FACILITY-WASTE-CASE-STUDIES-2024-2026",
+  "curatedAt": "2026-12-26",
+  "status": "research_only",
+  "runtimeEligible": false,
+  "gameParameterApproved": false,
+  "records": [
+    {
+      "recordId": "UNY-LEDOK-MAKMUR-INTEGRATED-BIOGAS-COMPOST",
+      "source": "Center UNY case study",
+      "title": "Perencanaan Sistem Pengelolaan Limbah Terpadu Berbasis Biogas dan Kompos pada Peternakan Sapi Komunal — Ledok Makmur Banjeng, Sleman",
+      "url": "https://journal.uny.ac.id/publications/center/article/view/2857",
+      "evidenceClass": "case_study_design_estimate",
+      "species": "cattle",
+      "values": [
+        {"metric":"biogas_design_output","value":9.24,"unit":"m3/day","status":"reported"},
+        {"metric":"lpg_equivalent","value":1.42,"unit":"3kg_cylinder/day","status":"reported"},
+        {"metric":"household_energy_saving","value":10266000,"unit":"IDR/year","status":"reported_avoided_cost"},
+        {"metric":"bio_slurry_economic_value","value":26980000,"unit":"IDR/year","status":"reported_value_added"},
+        {"metric":"combined_economic_potential","value":37246800,"unit":"IDR/year","status":"reported_combined_potential_not_verified_cash_revenue"}
+      ],
+      "missing": ["livestock_headcount","manure_mass_per_day","TS_VS","digester_CAPEX_detail","OPEX_detail","bio_slurry_quality","realized_sales"],
+      "runtimeEligible": false
+    },
+    {
+      "recordId": "KRAJAN-KARAWANG-COWDUNG-BIOGAS",
+      "source": "Sobana & Sundaya, JRIEB 4(1)",
+      "title": "Pemanfaatan Kotoran Ternak Sapi menjadi Biogas di Kampung Krajan Karawang",
+      "doi": "10.29313/jrieb.v4i1.3697",
+      "url": "https://journals.unisba.ac.id/index.php/JRIEB/article/view/3697",
+      "evidenceClass": "implementation_case_abstract",
+      "values": [
+        {"metric":"installation_cost","value":32470000,"unit":"IDR","status":"reported"},
+        {"metric":"participants","value":15,"unit":"people","status":"reported"}
+      ],
+      "missing": ["digester_capacity","manure_input","gas_volume","OPEX","energy_substitution"],
+      "qualityNotes": ["Abstract temperature-pressure relationship has unclear unit interpretation; verify full text before conversion."],
+      "runtimeEligible": false
+    },
+    {
+      "recordId": "DUAMPANUA-PINRANG-BIOGAS-INVESTMENT-2024",
+      "source": "Mimbar Agribisnis 10(1), 2024, pp.914-920",
+      "title": "Biogas installation economics, Duampanua, Pinrang",
+      "url": "https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf",
+      "evidenceClass": "group_owned_case_investment",
+      "values": [
+        {"metric":"installation_1_CAPEX","value":82410000,"unit":"IDR","status":"reported"},
+        {"metric":"installation_2_CAPEX","value":75375000,"unit":"IDR","status":"reported"},
+        {"metric":"installation_1_year1_OPEX","value":15300000,"unit":"IDR/year","status":"reported"},
+        {"metric":"installation_2_year1_OPEX","value":18000000,"unit":"IDR/year","status":"reported"},
+        {"metric":"installation_1_cattle_feed_input","value":150,"unit":"kg/day_for_8_cattle","status":"reported"},
+        {"metric":"installation_2_cattle_feed_input","value":200,"unit":"kg/day_for_12_cattle","status":"reported"}
+      ],
+      "missing": ["manure_input","digester_volume","gas_yield","digestate_yield","complete_labor_scope","grant_value"],
+      "qualityNotes": ["Group installations were government-assisted; OPEX includes livestock-feed-related items and must not be treated as waste-processing OPEX."],
+      "runtimeEligible": false
+    },
+    {
+      "recordId": "POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",
+      "source": "Jurnal Rekayasa Konstruksi 3(1), 2024",
+      "title": "Analisis Kelayakan Finansial Pembangunan Kandang Ayam Petelur Sistem Close House",
+      "url": "https://jrk.politala.ac.id/index.php/JRK/article/download/2/2/246",
+      "evidenceClass": "facility_design_estimate",
+      "values": [
+        {"metric":"building_investment","value":5804164080,"unit":"IDR","status":"reported"},
+        {"metric":"floor_1_area","value":538.2,"unit":"m2","status":"reported"},
+        {"metric":"floor_2_area","value":772.2,"unit":"m2","status":"reported"},
+        {"metric":"reported_average_building_cost","value":4429307,"unit":"IDR/m2","status":"reported"},
+        {"metric":"planned_project_life","value":15,"unit":"years","status":"reported"}
+      ],
+      "missing": ["effective_bird_capacity","full_equipment_CAPEX","actual_build_cost","maintenance_series"],
+      "runtimeEligible": false
+    }
+  ]
+}
