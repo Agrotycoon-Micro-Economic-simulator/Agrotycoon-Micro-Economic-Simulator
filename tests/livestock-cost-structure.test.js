@@ -29,7 +29,8 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(api.getProfileForCommodity("lele"),null);
   assert.equal(api.getProfileForCommodity("kerbau").mappingStatus,"unmapped_source_category");
   assert.equal(api.getProfileForCommodity("babi").mappingStatus,"unmapped_source_category");
-  assert.equal(api.getProfileForCommodity("bebek").mappingStatus,"product_form_and_production_system_variant");\n  const academic=api.getBroilerAcademicEvidence();\n  assert.equal(academic.sragen.length,2);\n  assert.equal(academic.westSumatra.cases.length,4);\n  assert.equal(academic.bsfBusinessCases.length,3);\n  assert.equal(academic.feedingTrials.length,3);\n  assert.equal(academic.runtimeEligible,false);\n  assert.equal(academic.gameParameterApproved,false);\n  assert.equal(academic.recipeEligible,false);
+  assert.equal(api.getProfileForCommodity("bebek").mappingStatus,"product_form_and_production_system_variant");
+  const academic=api.getBroilerAcademicEvidence();\n  assert.equal(academic.sragen.length,2);\n  assert.equal(academic.westSumatra.cases.length,4);\n  assert.equal(academic.bsfBusinessCases.length,3);\n  assert.equal(academic.feedingTrials.length,3);\n  assert.equal(academic.runtimeEligible,false);\n  assert.equal(academic.gameParameterApproved,false);\n  assert.equal(academic.recipeEligible,false);
   assert.equal(api.getProfileForCommodity("domba").costSharesPct.feed,55.75);
   assert.equal(api.getProfileForCommodity("domba").conflictingNarrativeFeedSharePct,55.77);
   assert.equal(api.getProfileForCommodity("kambing").sourceShareSumPct,100.11);

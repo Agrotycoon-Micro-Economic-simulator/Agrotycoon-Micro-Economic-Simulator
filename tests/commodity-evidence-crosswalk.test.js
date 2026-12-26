@@ -1064,3 +1064,15 @@ test("broiler and BSF academic evidence is translated into denominator-preservin
   assert.equal(preview.banjarmasin.statisticalFinding.includes("No significant difference"),true);
   assert.equal(broiler.translationReady,false);
 });
+
+
+test("crosswalk exposes the broiler research translation without promoting it to game data",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  assert.ok(broiler.broilerAcademicEvidence);
+  assert.ok(broiler.broilerAcademicTranslationPreview);
+  assert.equal(broiler.broilerAcademicTranslationPreview.runtimeEligible,false);
+  assert.equal(broiler.broilerAcademicTranslationPreview.gameParameterApproved,false);
+  assert.equal(broiler.broilerAcademicTranslationPreview.recipeEligible,false);
+  assert.equal(broiler.translationReady,false);
+});
