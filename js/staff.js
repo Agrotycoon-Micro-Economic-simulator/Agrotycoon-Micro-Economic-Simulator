@@ -39,6 +39,7 @@
   if(input.workerType!=="employee")return {ok:true,status:"outside_employee_scope",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false};
   if(!["micro_small","other","medium_large"].includes(input.businessScale))return {ok:false,status:"business_scale_required",message:"businessScale harus micro_small, other, atau medium_large.",runtimeEligible:false};
   if(serviceMonths>=12)return {ok:true,status:"wage_structure_scale_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Masa kerja 1 tahun atau lebih memerlukan struktur dan skala upah; preview ini tidak menghitung skala tersebut."};
+  if(input.businessScale==="medium_large")return {ok:true,status:"sectoral_wage_mapping_required",benchmark,minimumWageRp:null,referenceAmountRp:benchmark.amountRp,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Medium/large enterprises may be subject to UMSK/UMSP; map KBLI, location and the applicable sectoral decision before comparison."};
   if(input.businessScale==="micro_small"){
    if(benchmark.province==="Banten"&&Number(input.year)===2027){
     if(input.bipartiteAgreement!==true)return {ok:true,status:"bipartite_agreement_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Banten 2027: usaha mikro/kecil dikecualikan dari UMK; upah berdasarkan kesepakatan dan sekurang-kurangnya 50% UMK."};
