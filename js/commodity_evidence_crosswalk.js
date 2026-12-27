@@ -827,9 +827,57 @@
       }
       if(row.caseId==="ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET"){
         const costPerKg=row.totalCostRpPerRun/row.productionRunKg,revenuePerKg=row.revenueRpPerRun/row.productionRunKg;
+        const fixedPerKg=row.fixedCostRpPerRun/row.productionRunKg,variablePerKg=row.variableCostRpPerRun/row.productionRunKg;
+        const fixedBreakdownPerKg=Object.freeze({
+          electricity:row.fixedCostBreakdown.electricityRp/row.productionRunKg,
+          labor:row.fixedCostBreakdown.laborRp/row.productionRunKg,
+          depreciation:row.fixedCostBreakdown.depreciationRp/row.productionRunKg
+        });
+        const variableBreakdownPerKg=Object.freeze({
+          substrate:row.variableCostBreakdown.substrate.costRp/row.productionRunKg,
+          riceBran:row.variableCostBreakdown.riceBran.costRp/row.productionRunKg,
+          milkPowder:row.variableCostBreakdown.milkPowder.costRp/row.productionRunKg,
+          packaging:row.variableCostBreakdown.packaging.costRp/row.productionRunKg
+        });
+        const impliedBepPackages=row.bepRevenueReportedRp/(revenuePerKg*row.packageWeightKg);
         return Object.freeze({...row,hppRpPerKg:costPerKg,sellingPriceRpPerKg:revenuePerKg,
           grossSpreadRpPerKg:revenuePerKg-costPerKg,hppRpPerPackage:costPerKg*row.packageWeightKg,
-          sellingPriceRpPerPackage:revenuePerKg*row.packageWeightKg,runtimeEligible:false});
+          sellingPriceRpPerPackage:revenuePerKg*row.packageWeightKg,
+          costCompositionPerKg:Object.freeze({fixed:fixedPerKg,variable:variablePerKg,total:costPerKg,
+            fixedBreakdown:fixedBreakdownPerKg,variableBreakdown:variableBreakdownPerKg}),
+          costCompositionPerPackage:Object.freeze({fixed:fixedPerKg*row.packageWeightKg,
+            variable:variablePerKg*row.packageWeightKg,total:costPerKg*row.packageWeightKg}),
+          revenueCostRatioDerived:row.revenueRpPerRun/row.totalCostRpPerRun,
+          grossSurplusRpPerRun:row.revenueRpPerRun-row.totalCostRpPerRun,
+          grossSurplusRpPerKg:revenuePerKg-costPerKg,
+          bepReconciliation:Object.freeze({abstractValue:row.bePReportedAbstract,abstractUnit:row.bepAbstractUnit,
+            bodyValue:row.bepReportedBody,bodyUnit:row.bepBodyUnit,revenueRp:row.bepRevenueReportedRp,
+            revenueImpliedPackages:impliedBepPackages,abstractPackageRevenueRp:row.bePReportedAbstract*revenuePerKg*row.packageWeightKg,
+            unitConflict:true}),
+          normalizationStatus:"conditional_arithmetic_only_cost_period_alignment_unresolved",
+          fixedCostPeriodAlignmentVerified:false,comparableUnitCostEligible:false,
+          runtimeEligible:false,recipeEligible:false,gameParameterApproved:false});
+      }
+      if(row.caseId==="UINSUSKA_HOUSEHOLD_MAGGOT"){
+        const costComponentsPerKg=Object.freeze({
+          maggotEggs:row.costBreakdown.maggotEggsRp/row.outputKgPerBatch,
+          variableOverhead:row.costBreakdown.variableOverheadRp/row.outputKgPerBatch,
+          fixedOverhead:row.costBreakdown.fixedOverheadRp/row.outputKgPerBatch,
+          directLabor:row.costBreakdown.directLaborRp/row.outputKgPerBatch
+        });
+        return Object.freeze({...row,
+          costComponentsPerKg,
+          costComponentSumPerKg:Object.values(costComponentsPerKg).reduce((sum,value)=>sum+value,0),
+          marketPurchaseValueRpPerKg:row.marketPriceRpPerKg,
+          avoidedPurchaseCostRpPerKg:row.avoidedPurchaseCostRpPerBatch/row.outputKgPerBatch,
+          avoidedPurchaseSavingPct:row.avoidedPurchaseCostRpPerBatch/row.marketPurchaseValueRpPerBatch*100,
+          avoidedPurchaseSavingIsCashRevenue:false,
+          cycleOutputKgPerDayEquivalent:row.outputKgPerBatch/row.cycleDays,
+          annualizationAllowed:false,
+          laborOpportunityCostIncluded:false,
+          substrateLogisticsFullyCosted:false,
+          productMassBasisVerified:false,
+          recipeEligible:false,runtimeEligible:false,gameParameterApproved:false});
       }
       return Object.freeze({...row,grossSpreadRpPerKg:row.marketPriceRpPerKg-row.hppRpPerKg,runtimeEligible:false});
     });
