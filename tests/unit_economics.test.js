@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const economics = require("../js/unit_economics.js");
 const tariffDataset = require("../data/research/indonesia-business-electricity-tariff-benchmark-2026.json");
 const dryerListings = require("../data/research/indonesia-industrial-dryer-market-listings-2026.json");
+const wasteEquipmentListings = require("../data/research/indonesia-organic-waste-processing-market-listings-2026.json");
 
 const gameEvidence = { kind: "game_parameter", sourceUrl: "js/data.js", period: "current game config", geography: "game scenario" };
 const scenario = {
@@ -352,4 +353,21 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   const hinoka = dryerListings.observations.find(item => item.observationId === "DRYER-HINOKA-HJMM100MDR-INDOTRADING-2025-12");
   assert.equal(hinoka.vatStatus, "excluded");
   assert.equal(hinoka.dimensionsMm.length, 6000);
+}
+
+
+{
+  assert.equal(wasteEquipmentListings.observations.length, 15);
+  const kps = wasteEquipmentListings.observations.find(item => item.observationId === "KPS-1000L-BIODIGESTER-PACKAGE-KENCANA-2026");
+  assert.equal(kps.listedPriceIDR, 21539950);
+  assert.equal(kps.organicWasteCapacityKgPerDay, 25);
+  assert.equal(kps.claimedBiogasOutputM3PerDay, null);
+  assert.equal(kps.grinder.capacityClaimKgPerDay, 75);
+  const bd3000 = wasteEquipmentListings.observations.find(item => item.observationId === "BD-3000L-KENCANA-2026");
+  assert.equal(bd3000.listedPriceIDR, 11939950);
+  assert.equal(bd3000.biogasOutputM3PerDaySellerClaim, 6);
+  assert.equal(bd3000.installationIncluded, false);
+  const shredder = wasteEquipmentListings.observations.find(item => item.observationId === "COMPOST-SHREDDER-TYPE150-ASTRO-2026");
+  assert.equal(shredder.capacityKgPerHourSellerClaim, 800);
+  assert.equal(shredder.stockAtListing, 0);
 }
