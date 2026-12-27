@@ -67,13 +67,24 @@ The full text also exposes an internal frass-price conflict: prose says Rp3,000/
 - Best reported condition: 10 rpm for 60 minutes; final moisture 9.08%; HPP Rp26,316/kg; BEP 263 kg/year. The abstract states the moisture met SNI 01-2715-1996.
 - Full-text endpoint redirected to repository authentication during this review. Heater energy, inlet moisture, output mass per batch and HPP component breakdown are unavailable; kWh/batch, electricity cost and comparable CAPEX remain null. The abstract's SNI moisture statement is not independent validation of microbial lethality, water activity or feed safety.
 
-## 2.4 Updated evidence inventory
+## 2.4 Asiry et al. 2026 — vegetable/fruit waste, chitin and frass co-products
 
-The machine-readable research JSON now contains **7 nutrient/composition studies, 1 substrate study, 2 processing studies, 8 feeding trials and 1 international model-based economic study**. The canonical evidence registry contains **127 source records / 0 recipes**. These additions remain research-only or blocked; no chitin coefficient, frass price, dryer energy rate, HPP, CAPEX, feed BOM or runtime parameter is promoted.
+**Source:** *Bulletin of Entomological Research* 116(3), 355–370; DOI `10.1017/S0007485326100777`; Saudi Arabia. Full text tables are accessible through the research copy.
 
-## 2.5 Research translation status
+- Five substrate treatments: 0%, 25%, 50%, 75%, 100% vegetable/fruit waste (VFW) replacing laying-hen feed on an as-is wet-mass basis. Each treatment had six replicates × 200 larvae, 1.5 kg substrate/replicate, treatment from day 7 to day 23, substrate moisture standardized near 65%, and a single feed event at day 7. Temperature 27 ± 0.5°C; RH 70 ± 5%; 16:8 light:dark.
+- Table 4: substrate reduction increased 67.2%, 78.7%, 82.9%, 89.4%, 89.4% across 0–100% VFW, while feed conversion worsened from 4.31 to 6.06, 6.99, 9.59 and 9.82 g feed/g gain. Survival was 97–99% with no significant treatment effect (p=0.567). **Substrate reduction is not FCR**: the higher waste-reduction ratio does not mean better larval feed efficiency.
+- Table 5 chitin (% dry basis) by substrate was 5.51 ± 2.11, 5.73 ± 2.26, 4.88 ± 1.47, 5.21 ± 1.72 and 5.02 ± 1.78. Stage-specific values show larvae 3.54 ± 0.102% and prepupae 7.10 ± 0.785%; substrate × stage interaction was significant (p<0.0001). The study's method and species/stage basis differ from Matsakidou et al. 2024; do not pool the percentages.
+- Table 8 frass total nutrients (g/kg DM) across 0/25/50/75/100% VFW: N 14.20/14.03/14.98/15.65/16.26; P 26.59/27.26/27.26/27.38/27.27; K 33.21/37.72/37.74/37.38/39.02. These are total concentrations, not plant-available fractions or proof of field fertiliser efficacy.
+- Table 9 economic efficiency: 357.4%, 276.7%, 286.1%, 256.8%, 360.6%. The study's formula is (total revenue − feeding cost)/feeding cost; breeding and other costs were held constant. This is a feed-only comparative metric, not complete farm net profit, HPP or a commercial business margin. Prices are Saudi riyal, not Indonesian market evidence.
+- The authors recommend up to 75% VFW as a balance; 100% VFW raised substrate reduction but increased crude fibre to 12.96% and impaired FCR. Do not convert this into an Indonesian recipe or universal substrate rule.
 
-The machine-readable research JSON now has **7 nutrient/composition studies**, **1 substrate-mapping study** and **2 processing studies**. The crosswalk exposes nutrient, substrate and processing studies as separate collections. The canonical evidence registry now contains **127 source records / 0 recipes**.
+## 2.5 Updated evidence inventory
+
+The machine-readable research JSON now contains **7 nutrient/composition studies, 2 substrate studies, 2 processing studies, 8 feeding trials and 1 international model-based economic study**. The canonical evidence registry contains **128 source records / 0 recipes**. These additions remain research-only or blocked; no chitin coefficient, frass price, dryer energy rate, HPP, CAPEX, feed BOM or runtime parameter is promoted.
+
+## 2.6 Research translation status
+
+The machine-readable research JSON now has **7 nutrient/composition studies**, **2 substrate studies** and **2 processing studies**. The crosswalk exposes nutrient, substrate and processing studies as separate collections. The canonical evidence registry now contains **127 source records / 0 recipes**.
 
 No amino-acid-balanced ration, digestible-protein BOM, universal AMEn coefficient, chitin coefficient, substrate conversion yield, drying energy rate, HPP, CAPEX or runtime parameter is promoted.
 
