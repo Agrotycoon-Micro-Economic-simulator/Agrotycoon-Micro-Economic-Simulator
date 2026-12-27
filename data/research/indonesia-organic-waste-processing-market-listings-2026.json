@@ -1,0 +1,333 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "INDONESIA-ORGANIC-WASTE-PROCESSING-MARKET-LISTINGS-2026",
+  "accessDate": "2026-12-27",
+  "currency": "IDR",
+  "evidenceClass": "marketplace_asking_price_and_seller_claim",
+  "notes": [
+    "All prices and capacities are seller/listing observations, not formal quotations, audited purchases or independent performance tests.",
+    "VAT treatment differs. Kencanaonline biogas page explicitly excludes 11% VAT, installation, civil works and mobilization; KPS package listing VAT and installation scope are not fully specified in the captured page.",
+    "Biodigester product names, tank volume, feedstock acceptance and seller-reported biogas outputs are not independently verified. Preserve seller claim scope; do not derive gas yield per kg from these listings.",
+    "KPS 1000L package lists a 25 kg/day organic-waste conversion capacity, while the included FMM 1200 ML grinder is separately described as capable of 75 kg/day. These are different subsystem capacities.",
+    "Compost shredder capacity is a seller claim; product listing reported stock 0 at the time of capture.",
+    "No listed equipment has been accepted for BSF frass, insect substrate, slurry or feed-grade use."
+  ],
+  "observations": [
+    {
+      "observationId": "KPS-1000L-BIODIGESTER-PACKAGE-KENCANA-2026",
+      "product": "Biodigester Pencerna Sampah KPS 1000 L",
+      "seller": "Kencanaonline / Sampah.biz product listing",
+      "url": "https://kencanaonline.com/produk/biodigester-digester-pencerna-sampah-biogas-sawah-portabel-padi-polibeg-slurry-biogas-bahan-bakar-kompor-rumah-kolam-portabel-biogas-rumah-digester-biogas-portabel-raktor-biogas-pupuk-reakto/",
+      "listedPriceIDR": 21539950,
+      "priceUnit": "package",
+      "vatStatus": "not_stated_on_captured_product_page",
+      "digesterVolumeL": 1000,
+      "organicWasteCapacityKgPerDay": 25,
+      "claimedBiogasOutputM3": null,
+      "claimedBiogasOutputTimeBasis": null,
+      "includedComponents": [
+        "BD 1000 L HDPE digester",
+        "FMM 1200 ML food-waste grinder",
+        "MP 1270 biogas purification",
+        "1 m3 gas holder",
+        "gas piping and fittings",
+        "single-burner biogas stove",
+        "portable probiotic pond and pump",
+        "vertical aquatic plant rack",
+        "rice grow-bag package"
+      ],
+      "grinder": {
+        "ratedPowerW": 560,
+        "voltage": 220,
+        "capacityClaimKgPerDay": 75,
+        "particleSizeMm": 3,
+        "speedRpm": 1420
+      },
+      "technicalLimitations": [
+        "Seller text says the package can produce 1 m3 biogas but does not state a clear daily basis.",
+        "Package includes fish/vegetable/rice co-benefit modules; do not treat as a bare digester price.",
+        "No installation, warranty, methane quality or BSF-specific substrate test evidence captured."
+      ],
+      "evidenceStatus": "observed_marketplace_asking_price_and_seller_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-1000L-KENCANA-2026",
+      "product": "Digester Biogas BD 1000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 17939950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 1000,
+      "biogasOutputM3PerDay": null,
+      "installationIncluded": null,
+      "technicalLimitations": [
+        "Category page does not show a product-specific daily output for this model.",
+        "Installation, civil works and mobilization are excluded from the general category pricing notes."
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-1150L-KENCANA-2026",
+      "product": "Biodigester BD 1150 L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 13379950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 1150,
+      "biogasOutputM3PerDay": null,
+      "installationIncluded": null,
+      "technicalLimitations": [
+        "Product-specific daily gas output and feedstock capacity not captured."
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-3000L-KENCANA-2026",
+      "product": "Digester Biogas BD 3000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 11939950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent",
+      "digesterVolumeL": 3000,
+      "biogasOutputM3PerDaySellerClaim": 6,
+      "feedstockCapacityKgPerDay": null,
+      "installationIncluded": false,
+      "standardPackage": [
+        "manometer",
+        "hose",
+        "valve",
+        "PVC piping",
+        "methane activator",
+        "biogas stove"
+      ],
+      "exclusions": [
+        "11% VAT",
+        "installation",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price_and_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-5000L-KENCANA-2026",
+      "product": "Digester Biogas BD 5000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 21539950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent",
+      "digesterVolumeL": 5000,
+      "biogasOutputM3PerDaySellerClaim": 9,
+      "feedstockCapacityKgPerDay": null,
+      "installationIncluded": false,
+      "standardPackage": [
+        "manometer",
+        "hose",
+        "valve",
+        "PVC piping",
+        "methane activator",
+        "biogas stove"
+      ],
+      "exclusions": [
+        "11% VAT",
+        "installation",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price_and_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-7000L-KENCANA-2026",
+      "product": "Digester Biogas BD 7000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 29939950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent",
+      "digesterVolumeL": 7000,
+      "biogasOutputM3PerDaySellerClaim": 12,
+      "feedstockCapacityKgPerDay": null,
+      "installationIncluded": false,
+      "exclusions": [
+        "11% VAT",
+        "installation",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price_and_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BD-9000L-KENCANA-2026",
+      "product": "Digester Biogas BD 9000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 35939950,
+      "priceUnit": "unit",
+      "vatStatus": "excluded_11_percent",
+      "digesterVolumeL": 9000,
+      "biogasOutputM3PerDaySellerClaim": 18,
+      "feedstockCapacityKgPerDay": null,
+      "installationIncluded": false,
+      "exclusions": [
+        "11% VAT",
+        "installation",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price_and_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BIOELECTRIC-BD3000L-KENCANA-2026",
+      "product": "Instalasi Bio Elektrik BD 3000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 39539950,
+      "priceUnit": "installation package",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 3000,
+      "electricityOutputKWhPerDay": null,
+      "exclusions": [
+        "11% VAT",
+        "installation scope details not captured",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BIOELECTRIC-BD5000L-KENCANA-2026",
+      "product": "Instalasi Bio Elektrik BD 5000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 53939950,
+      "priceUnit": "installation package",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 5000,
+      "electricityOutputKWhPerDay": null,
+      "exclusions": [
+        "11% VAT",
+        "installation scope details not captured",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BIOELECTRIC-BD7000L-KENCANA-2026",
+      "product": "Instalasi Bio Elektrik BD 7000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 69539950,
+      "priceUnit": "installation package",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 7000,
+      "electricityOutputKWhPerDay": null,
+      "exclusions": [
+        "11% VAT",
+        "installation scope details not captured",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "BIOELECTRIC-BD9000L-KENCANA-2026",
+      "product": "Instalasi Bio Elektrik BD 9000L",
+      "seller": "Kencanaonline",
+      "url": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+      "listedPriceIDR": 75539950,
+      "priceUnit": "installation package",
+      "vatStatus": "excluded_11_percent_on_category_page",
+      "digesterVolumeL": 9000,
+      "electricityOutputKWhPerDay": null,
+      "exclusions": [
+        "11% VAT",
+        "installation scope details not captured",
+        "civil works",
+        "mobilization"
+      ],
+      "evidenceStatus": "observed_supplier_listing_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "COMPOST-SHREDDER-TYPE150-ASTRO-2026",
+      "product": "Mesin Pencacah Kompos / Pemilah Sampah Organik-Anorganik Type 150",
+      "seller": "PT Astro Pandu Perkasa",
+      "marketplace": "Indotrading",
+      "url": "https://www.indotrading.com/ptastropanduperkasa/mesin-pencacah-komposmesin-pemilah-sampah-organik-dan-anorganik-type-150-p1796083.aspx",
+      "listedPriceIDR": 24975000,
+      "priceUnit": "unit",
+      "vatStatus": "included",
+      "listingUpdatedAt": "2026-02-10",
+      "location": "Kali Deres, Jakarta Barat",
+      "capacityKgPerHourSellerClaim": 800,
+      "driveOptions": [
+        "diesel 8 HP",
+        "electric motor 5.5–10 HP"
+      ],
+      "dimensionsCm": [
+        210,
+        70,
+        120
+      ],
+      "stockAtListing": 0,
+      "evidenceStatus": "observed_marketplace_asking_price_and_seller_claim",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "COMPOST-CHOPPER-CD-APPO500E-CHANGDONG-2026",
+      "product": "Mesin Pencacah Kompos CD-APPO500 E",
+      "seller": "PT. Changdong Indonesia Utama",
+      "marketplace": "Indonetwork",
+      "url": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+      "listedPriceIDR": 27750000,
+      "priceUnit": "unit",
+      "vatStatus": "not_stated_on_product_snippet",
+      "listingUpdatedAt": "2026-11-22",
+      "capacityKgPerHour": null,
+      "evidenceStatus": "observed_marketplace_asking_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "HAMMERMILL-CD-HM250-CHANGDONG-2026",
+      "product": "Mesin Hammer Mill CD-HM250",
+      "seller": "PT. Changdong Indonesia Utama",
+      "marketplace": "Indonetwork",
+      "url": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+      "listedPriceIDR": 25000000,
+      "priceUnit": "unit",
+      "vatStatus": "not_stated_on_product_snippet",
+      "listingUpdatedAt": "2026-10-20",
+      "capacityKgPerHour": null,
+      "evidenceStatus": "observed_marketplace_asking_price",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "observationId": "ORGANIC-WASTE-PRESS-CHANGDONG-2026",
+      "product": "Mesin Press Sampah Organik",
+      "seller": "PT. Changdong Indonesia Utama",
+      "marketplace": "Indonetwork",
+      "url": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+      "listedPriceIDR": 65000000,
+      "priceUnit": "unit",
+      "vatStatus": "not_stated_on_product_snippet",
+      "listingUpdatedAt": "2026-09-17",
+      "capacityKgPerHour": null,
+      "evidenceStatus": "observed_marketplace_asking_price",
+      "operationalEligibility": "research_only"
+    }
+  ]
+}
