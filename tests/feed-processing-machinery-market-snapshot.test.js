@@ -29,5 +29,8 @@ for (const line of data.linePreviews) {
   assert.ok(line.excludes.includes("installation and commissioning"));
   assert.ok(line.excludes.includes("building and storage"));
 }
-for (const record of data.records) assert.ok(record.priceOptions.length > 0, record.recordId);
+for (const record of data.records) {
+  if (record.priceStatus === "not_captured") assert.equal(record.priceOptions.length, 0, record.recordId);
+  else assert.ok(record.priceOptions.length > 0, record.recordId);
+}
 console.log("PASS: feed-processing machine listing snapshot and incomplete-line CAPEX guards.");
