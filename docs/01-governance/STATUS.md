@@ -3,9 +3,9 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
 latest_code_test_sha: 2295145c962e24c229d9c1eea16b87b4ea0d8929
-latest_code_candidate_sha: bab3fbfeda807b51732ad858acf5fa977e75a61c
-candidate_ci_run_id: 52138575537
-candidate_ci_status: in_progress_on_preceding_candidate_sha
+latest_code_candidate_sha: 1e6e44cf1c655a18d417b514bf8ad80a882cbd7c
+candidate_ci_run_id: 52138703944
+candidate_ci_status: in_progress_exact_sha_node_pass_browser_pending
 latest_bsf_trial_data_sha: 1cb86e2b761c931fa54e35bec7115438c137db11
 latest_research_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -40,5 +40,5 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 - Existing `js/livestock_cost_structure.js` now exposes read-only case-specific facility/waste economic previews for the Politala layer close-house building, Sleman integrated cattle biogas/compost design, and Pinrang group biogas installations. Preview values preserve source denominators, conflicting annual benefits, unmeasured gas yield and CAPEX/OPEX scope limits. No runtime eligibility, default CAPEX, depreciation, waste yield or game parameter is granted.
 - The broader `tests/commodity-evidence-crosswalk.test.js` remains outside configured CI pending AT-005/AT-010 reconciliation; do not claim it is clean.
 - Next: obtain the primary UMSK 2027 attachment and resolve Kabupaten Bekasi KBLI 10801; obtain written equipment RFQs and technical sheets; acceptance-test machines using actual BSF substrate/frass; verify JP ceiling, JKK risk class and BPJS Health micro/small base; add PPh 21 and 2027 THR only after official inputs; continue translation of remaining commodities. Unknown values remain null.
-- Latest code candidate `bab3fbfeda807b51732ad858acf5fa977e75a61c` extends the existing livestock cost-structure module with case-specific facility/waste previews and regression assertions. Candidate CI run `52138575537` is in progress on preceding candidate SHA `1fea1aef33a75217aa3c2bf89c297abe479fa6e9`; the latest candidate SHA is not yet CI-verified.
+- Latest code candidate `bab3fbfeda807b51732ad858acf5fa977e75a61c` extends the existing livestock cost-structure module with case-specific facility/waste previews and regression assertions. Exact-SHA candidate CI run `52138703944` is in progress on `1e6e44cf1c655a18d417b514bf8ad80a882cbd7c`; all Node regression stages passed, browser smoke/E2E are pending.
 
