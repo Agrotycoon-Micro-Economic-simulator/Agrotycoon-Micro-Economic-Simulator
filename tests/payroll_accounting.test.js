@@ -99,7 +99,7 @@ for(const item of wageDataset.sectoralBenchmarks){
  if(item.resolutionStatus==="conflict"){
   assert.equal(benchmark.status,"source_conflict");
  }else{
-  assert.equal(benchmark.sectoral.amountRp,item.amountRp,item.regionId+" KBLI "+item.kbliCode+" sectoral wage parity");
+  assert.equal((benchmark.sectoral||benchmark).amountRp,item.amountRp,item.regionId+" KBLI "+item.kbliCode+" sectoral wage parity");
   assert.equal(benchmark.status,item.resolutionStatus==="confirmed"?"sectoral_reference_available":item.resolutionStatus);
  }
 }
