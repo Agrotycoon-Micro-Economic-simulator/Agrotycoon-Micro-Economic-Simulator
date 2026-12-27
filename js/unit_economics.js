@@ -26,6 +26,83 @@
     return "incomplete-provenance";
   }
 
+  const electricityTariffEvidence = Object.freeze({
+    kind: "official_statistic",
+    sourceId: "PLN-BUSINESS-ELECTRICITY-TARIFF-Q4-2026",
+    sourceUrl: "https://jdih.esdm.go.id/dokumen/download?id=Permen+ESDM+Nomor+7+Tahun+2024.pdf",
+    confirmationUrl: "https://www.pln.co.id/tarif-listrik-triwulan-iv-2026-tetap",
+    period: "2026-Q4",
+    geography: "Indonesia; PLN business tariff classes"
+  });
+
+  const businessElectricityTariffs = Object.freeze({
+    B1_450VA: Object.freeze({ plnClass: "B-1/TR", connectedPowerKva: 0.45, regularFixedChargeRpPerKvaMonth: 23500, regularBlocks: Object.freeze([{ limit: 30, rate: 254 }, { limit: Infinity, rate: 420 }]), prepaidRate: 535 }),
+    B1_900VA: Object.freeze({ plnClass: "B-1/TR", connectedPowerKva: 0.9, regularFixedChargeRpPerKvaMonth: 26500, regularBlocks: Object.freeze([{ limit: 108, rate: 420 }, { limit: Infinity, rate: 465 }]), prepaidRate: 630 }),
+    B1_1300VA: Object.freeze({ plnClass: "B-1/TR", connectedPowerKva: 1.3, rate: 966, minimumBilling: true }),
+    B1_2200_5500VA: Object.freeze({ plnClass: "B-1/TR", minConnectedPowerKva: 2.2, maxConnectedPowerKva: 5.5, rate: 1100, minimumBilling: true }),
+    B2_6600VA_200KVA: Object.freeze({ plnClass: "B-2/TR", minConnectedPowerKva: 6.6, maxConnectedPowerKva: 200, rate: 1444.70, minimumBilling: true })
+  });
+
+  function calculateElectricityBillPreview(input) {
+    if (!input || typeof input !== "object") throw new Error("electricity meter input is required.");
+    if (!finiteNonNegative(input.monthlyKWh)) throw new Error("monthlyKWh must be a finite number >= 0.");
+    if (!["regular", "prepaid"].includes(input.billingMode)) throw new Error("billingMode must be regular or prepaid.");
+    const tariff = businessElectricityTariffs[input.tariffClass];
+    if (!tariff) throw new Error("Unsupported tariffClass; B-3 WBP/LWBP needs a separate load-profile calculation.");
+    let connectedPowerKva = tariff.connectedPowerKva;
+    if (tariff.minConnectedPowerKva != null) {
+      connectedPowerKva = input.connectedPowerKva;
+      if (!Number.isFinite(connectedPowerKva) || connectedPowerKva < tariff.minConnectedPowerKva || connectedPowerKva > tariff.maxConnectedPowerKva) {
+        throw new Error("connectedPowerKva is required and must fit the selected PLN tariff class.");
+      }
+    } else if (input.connectedPowerKva != null && Math.abs(input.connectedPowerKva - connectedPowerKva) > 1e-9) {
+      throw new Error("connectedPowerKva conflicts with the selected fixed PLN tariff class.");
+    }
+
+    let energyChargeRp = 0;
+    let fixedLoadChargeRp = 0;
+    let minimumBillRp = 0;
+    if (input.billingMode === "prepaid") {
+      const rate = tariff.prepaidRate != null ? tariff.prepaidRate : tariff.rate;
+      if (!Number.isFinite(rate)) throw new Error("Prepaid tariff is unavailable for this class.");
+      energyChargeRp = input.monthlyKWh * rate;
+    } else if (tariff.regularBlocks) {
+      let remaining = input.monthlyKWh;
+      let previousLimit = 0;
+      for (const block of tariff.regularBlocks) {
+        const blockQuantity = Math.max(0, Math.min(remaining, block.limit - previousLimit));
+        energyChargeRp += blockQuantity * block.rate;
+        remaining -= blockQuantity;
+        previousLimit = block.limit;
+        if (remaining <= 0) break;
+      }
+      fixedLoadChargeRp = tariff.regularFixedChargeRpPerKvaMonth * connectedPowerKva;
+    } else {
+      energyChargeRp = input.monthlyKWh * tariff.rate;
+      if (tariff.minimumBilling) minimumBillRp = 40 * connectedPowerKva * tariff.rate;
+    }
+    const amountBeforeLocalAdjustmentsRp = fixedLoadChargeRp + Math.max(energyChargeRp, minimumBillRp);
+    return Object.freeze({
+      status: "source_backed_tariff_preview",
+      tariffClass: input.tariffClass,
+      plnClass: tariff.plnClass,
+      billingMode: input.billingMode,
+      tariffPeriod: "2026-Q4",
+      connectedPowerKva,
+      monthlyKWh: input.monthlyKWh,
+      energyChargeRp,
+      fixedLoadChargeRp,
+      minimumBillRp,
+      minimumBillApplied: minimumBillRp > energyChargeRp,
+      amountBeforeLocalAdjustmentsRp,
+      currency: "IDR",
+      evidence: electricityTariffEvidence,
+      exclusions: Object.freeze(["PPJ/local taxes", "administration and payment fees", "connection charges", "reactive-energy excess where applicable", "other invoice-specific adjustments"]),
+      runtimeEligible: false,
+      hppAutoApplied: false
+    });
+  }
+
   function allocatePublishedCostStructure(totalProductionCost, profile) {
     if (!finiteNonNegative(totalProductionCost) || totalProductionCost <= 0) {
       throw new Error("totalProductionCost must be a finite number greater than zero.");
@@ -297,6 +374,12 @@
       if (!Number.isInteger(asset.usefulLifeMonths) || asset.usefulLifeMonths <= 0) errors.push("capex[" + i + "].usefulLifeMonths wajib integer > 0");
       if (asset.scope && !["stand", "upstream", "chain"].includes(asset.scope)) errors.push("capex[" + i + "].scope tidak dikenal");
     });
+    if (scenario.electricityMetersMonthly != null && !Array.isArray(scenario.electricityMetersMonthly)) errors.push("electricityMetersMonthly wajib berupa array bila diisi");
+    if (Array.isArray(scenario.electricityMetersMonthly)) scenario.electricityMetersMonthly.forEach((meter, i) => {
+      if (!meter || typeof meter.id !== "string" || !meter.id.trim()) errors.push("electricityMetersMonthly[" + i + "].id wajib diisi");
+      if (!["stand", "upstream", "chain"].includes(meter.scope)) errors.push("electricityMetersMonthly[" + i + "].scope wajib stand, upstream, atau chain");
+      try { calculateElectricityBillPreview(meter); } catch (error) { errors.push("electricityMetersMonthly[" + i + "] " + error.message); }
+    });
     if (scenario.logisticsCosts != null && !Array.isArray(scenario.logisticsCosts)) errors.push("logisticsCosts wajib berupa array bila diisi");
     if (Array.isArray(scenario.logisticsCosts)) scenario.logisticsCosts.forEach((cost, i) => {
       if (!cost || typeof cost.id !== "string" || !cost.id.trim()) errors.push("logisticsCosts[" + i + "].id wajib diisi");
@@ -361,7 +444,7 @@
     const standFixedCost = scenario.fixedCostsMonthly.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.amountPerMonth), 0);
     const depreciation = scenario.capex.reduce((sum, asset) => sum + asset.amount / asset.usefulLifeMonths, 0);
     const standDepreciation = scenario.capex.reduce((sum, asset) => sum + (asset.scope === "upstream" ? 0 : asset.amount / asset.usefulLifeMonths), 0);
-    const standCashCosts = standInputCost + variableCost + standLogisticsCost + standFixedCost;
+    const standCashCosts = standInputCost + standVariableCost + standLogisticsCost + standFixedCost;
     const integratedCashCosts = integratedInputCost + variableCost + logisticsCost + fixedCost;
     const opportunityCosts = opportunityInputCost + variableCost + logisticsCost + fixedCost + depreciation;
     const accountingCosts = integratedInputCost + variableCost + logisticsCost + fixedCost + depreciation;
@@ -371,7 +454,7 @@
     for (const cost of scenario.variableCosts) evidence.push(evidenceStatus(cost.evidence));
     for (const cost of scenario.fixedCostsMonthly) evidence.push(evidenceStatus(cost.evidence));
     for (const asset of scenario.capex) evidence.push(evidenceStatus(asset.evidence));
-    for (const cost of logisticsCosts) evidence.push(evidenceStatus(cost.evidence));
+    for (const cost of logisticsCosts) evidence.push(evidenceStatus(cost.evidence));\n    for (const meter of electricityBreakdown) evidence.push(meter.evidenceStatus);
     const evidenceComplete = evidence.length > 0 && evidence.every(status => status === "source-backed");
     const evidenceUnknown = evidence.length === 0 || evidence.some(status => status === "unknown" || status === "incomplete-provenance");
 
@@ -387,7 +470,7 @@
         standOnlyCashInputCostMonthly: standInputCost,
         integratedInputCostMonthly: integratedInputCost,
         opportunityCostOfInputsMonthly: opportunityInputCost,
-        otherVariableCostMonthly: variableCost,
+        otherVariableCostMonthly: otherVariableCost,\n        electricityCostMonthly: electricityCost,\n        standElectricityCostMonthly: standElectricityCost,
         logisticsCostMonthly: logisticsCost,
         standLogisticsCostMonthly: standLogisticsCost,
         integratedLogisticsCostMonthly: logisticsCost,
@@ -420,6 +503,6 @@
     };
   }
 
-  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, allocatePublishedCostStructure, previewPublishedCostShareIndex, previewPublishedCostPerDenominatorHead });
+  root.AgroUnitEconomics = Object.freeze({ validateScenario, calculate, evidenceStatus, combineEvidenceStatuses, normalizeSourcingMode, sourcingCostComponents, calculateElectricityBillPreview, businessElectricityTariffs, allocatePublishedCostStructure, previewPublishedCostShareIndex, previewPublishedCostPerDenominatorHead });
   if (typeof module !== "undefined" && module.exports) module.exports = root.AgroUnitEconomics;
 })(typeof window !== "undefined" ? window : globalThis);
