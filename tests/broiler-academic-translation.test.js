@@ -53,8 +53,8 @@ for (const row of westSumatra) {
   assert.equal(row.costCompositionPerKg.doc, row.totalCostRpPerKg * row.costCompositionSharesPct.doc / 100);
   assert.equal(row.runtimeEligible, false);
 }
-assert.equal(westSumatra[0].costCompositionPerKg.feed, westSumatra[0].totalCostRpPerKg * 0.7167);
-assert.equal(westSumatra[1].costCompositionPerKg.depreciation, westSumatra[1].totalCostRpPerKg * 0.0856);
+assert.ok(Math.abs(westSumatra[0].costCompositionPerKg.feed - westSumatra[0].totalCostRpPerKg * 0.7167) < 1e-8);
+assert.ok(Math.abs(westSumatra[1].costCompositionPerKg.depreciation - westSumatra[1].totalCostRpPerKg * 0.0856) < 1e-8);
 
 const upi = Array.from(preview.bsfBusinessCases).find(row => row.caseId === "UPI_JEMBER_POULTRY_FEED");
 const annur = Array.from(preview.bsfBusinessCases).find(row => row.caseId === "ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET");
