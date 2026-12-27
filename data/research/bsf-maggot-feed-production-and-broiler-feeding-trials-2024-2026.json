@@ -1939,6 +1939,399 @@
           "The study reports 14-day cycle outputs; annual throughput, seasonality, utilization and year-round waste supply are not established."
         ]
       }
+    },
+    {
+      "studyId": "BSF-VFW-SUBSTRATE-CHITIN-FRASS-ECONOMICS-ASIRY-2026",
+      "title": "Substrate and stage effects on growth, composition, frass traits, and economic efficiency in black soldier fly (Hermetia illucens)",
+      "authors": [
+        "Khalid Ali Asiry",
+        "Youssef Abdelwahab Attia",
+        "Fulvia Bovera",
+        "Nicola F. Addeo",
+        "Abdullah Garullah Al-Ghamdi",
+        "Shatha Ibrahim Alqurashi",
+        "Rashed Abdullah Alhotan",
+        "Anas Al-Fiqi",
+        "Omer Hosni Ibrahim",
+        "Majed Salum Alrefaei"
+      ],
+      "journal": "Bulletin of Entomological Research",
+      "volume": 116,
+      "issue": 3,
+      "pages": "355-370",
+      "publishedYear": 2026,
+      "publishedOnline": "2026-02-20",
+      "doi": "10.1017/S0007485326100777",
+      "url": "https://www.cambridge.org/core/journals/bulletin-of-entomological-research/article/abs/substrate-and-stage-effects-on-growth-composition-frass-traits-and-economic-efficiency-in-black-soldier-fly-hermetia-illucens/E40BBC44DBBFC00A73DEE871E30EB22A",
+      "fullTextUrl": "https://www.researchgate.net/publication/400996758_Substrate_and_stage_effects_on_growth_composition_frass_traits_and_economic_efficiency_in_black_soldier_fly_Hermetia_illucens",
+      "geography": "Jeddah, Saudi Arabia; laboratory colony and vegetable/fruit market waste",
+      "design": {
+        "treatmentsPctVFW": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "substrateComponents": [
+          "laying-hen feed",
+          "vegetable and fruit waste"
+        ],
+        "mixBasis": "wet/as-is mass",
+        "additivesPerKg": {
+          "saccharomycesCerevisiaeG": 1.5,
+          "bacillusSubtilisG": 0.3,
+          "antitoxinG": 2.5
+        },
+        "substrateMoistureTargetPct": 65,
+        "substrateMassKgPerReplicate": 1.5,
+        "replicatesPerTreatment": 6,
+        "larvaePerReplicate": 200,
+        "ageAtTreatmentStartDays": 7,
+        "harvestAgeDays": 23,
+        "feedingSchedule": "single substrate feeding at day 7; no additional feed during days 7–23",
+        "environment": {
+          "temperatureC": 27,
+          "temperatureSDC": 0.5,
+          "relativeHumidityPct": 70,
+          "relativeHumiditySDPct": 5,
+          "lightDarkHours": [
+            16,
+            8
+          ]
+        },
+        "experimentDays": 16
+      },
+      "substrateCompositionPct": {
+        "layingHenFeed": [
+          100,
+          75,
+          50,
+          25,
+          0
+        ],
+        "vegetableFruitWaste": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "dryMatter": [
+          93.6,
+          92.2,
+          91.6,
+          90.8,
+          90.8
+        ],
+        "crudeProtein": [
+          16.33,
+          15.97,
+          16.66,
+          16.15,
+          16.73
+        ],
+        "etherExtract": [
+          3.67,
+          5.79,
+          5.55,
+          6.37,
+          6.32
+        ],
+        "crudeFiber": [
+          2.01,
+          3.58,
+          6.63,
+          9.74,
+          12.96
+        ],
+        "crudeAsh": [
+          14,
+          12.5,
+          12.6,
+          12.5,
+          11.8
+        ],
+        "nitrogenFreeExtract": [
+          63.99,
+          62.16,
+          58.56,
+          55.24,
+          52.19
+        ]
+      },
+      "performance": {
+        "feedIntakeGPerReplicate": [
+          517,
+          708,
+          843,
+          1077,
+          1149
+        ],
+        "substrateReductionPct": [
+          67.2,
+          78.7,
+          82.9,
+          89.4,
+          89.4
+        ],
+        "feedConversionGFeedPerGGain": [
+          4.31,
+          6.06,
+          6.99,
+          9.59,
+          9.82
+        ],
+        "feedConversionEfficiencyPct": [
+          23.5,
+          16.7,
+          14.3,
+          10.8,
+          10.5
+        ],
+        "survivalPct": [
+          99,
+          97,
+          98,
+          99,
+          98
+        ],
+        "pValues": {
+          "feedIntake": "<0.0001",
+          "substrateReduction": "<0.0001",
+          "feedConversion": "<0.0001",
+          "survival": 0.567
+        }
+      },
+      "chitinPctDryBasis": {
+        "bySubstrateTreatment": [
+          {
+            "vfwPct": 0,
+            "mean": 5.51,
+            "sd": 2.11
+          },
+          {
+            "vfwPct": 25,
+            "mean": 5.73,
+            "sd": 2.26
+          },
+          {
+            "vfwPct": 50,
+            "mean": 4.88,
+            "sd": 1.47
+          },
+          {
+            "vfwPct": 75,
+            "mean": 5.21,
+            "sd": 1.72
+          },
+          {
+            "vfwPct": 100,
+            "mean": 5.02,
+            "sd": 1.78
+          }
+        ],
+        "stageMainEffect": {
+          "larvae": {
+            "mean": 3.54,
+            "sd": 0.102
+          },
+          "prepupae": {
+            "mean": 7.1,
+            "sd": 0.785
+          }
+        },
+        "stageBySubstrate": [
+          {
+            "stage": "larvae",
+            "vfwPct": 0,
+            "mean": 3.46,
+            "sd": 0.118
+          },
+          {
+            "stage": "larvae",
+            "vfwPct": 25,
+            "mean": 3.54,
+            "sd": 0.046
+          },
+          {
+            "stage": "larvae",
+            "vfwPct": 50,
+            "mean": 3.57,
+            "sd": 0.027
+          },
+          {
+            "stage": "larvae",
+            "vfwPct": 75,
+            "mean": 3.59,
+            "sd": 0.162
+          },
+          {
+            "stage": "larvae",
+            "vfwPct": 100,
+            "mean": 3.54,
+            "sd": 0.043
+          },
+          {
+            "stage": "prepupae",
+            "vfwPct": 0,
+            "mean": 7.55,
+            "sd": 0.292
+          },
+          {
+            "stage": "prepupae",
+            "vfwPct": 25,
+            "mean": 7.92,
+            "sd": 0.183
+          },
+          {
+            "stage": "prepupae",
+            "vfwPct": 50,
+            "mean": 6.19,
+            "sd": 0.842
+          },
+          {
+            "stage": "prepupae",
+            "vfwPct": 75,
+            "mean": 6.84,
+            "sd": 0.579
+          },
+          {
+            "stage": "prepupae",
+            "vfwPct": 100,
+            "mean": 7,
+            "sd": 0.477
+          }
+        ],
+        "pValues": {
+          "substrate": "<0.0001",
+          "stage": "<0.0001",
+          "interaction": "<0.0001"
+        },
+        "method": "chitin hydrolysis to glucosamine/acetate, LC-MS/MS and acetate measurement; calculation based on demineralised/deproteinised mass relative to initial dry biomass"
+      },
+      "frassNutrients": {
+        "dryMatterPct": [
+          77.2,
+          75.5,
+          76.7,
+          77.2,
+          77.5
+        ],
+        "crudeProteinPct": [
+          8.87,
+          8.76,
+          9.36,
+          9.78,
+          10.2
+        ],
+        "etherExtractPct": [
+          1.28,
+          1.37,
+          1.39,
+          1.41,
+          1.6
+        ],
+        "crudeFiberPct": [
+          17.9,
+          17.2,
+          17.1,
+          17.1,
+          16.4
+        ],
+        "organicMatterGPerKgDM": [
+          369.1,
+          361,
+          372.5,
+          380.4,
+          383
+        ],
+        "totalNGPerKgDM": [
+          14.2,
+          14.03,
+          14.98,
+          15.65,
+          16.26
+        ],
+        "totalPGPerKgDM": [
+          26.59,
+          27.26,
+          27.26,
+          27.38,
+          27.27
+        ],
+        "totalKGPerKgDM": [
+          33.21,
+          37.72,
+          37.74,
+          37.38,
+          39.02
+        ],
+        "treatmentVfwPct": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "limitation": "Total nutrient content only; no nutrient-solubility, plant-available fraction, pot trial or field fertiliser efficacy was measured."
+      },
+      "economics": {
+        "currency": "Saudi riyal (SR)",
+        "substratePriceSRPerTonne": [
+          1800,
+          1550,
+          1300,
+          1050,
+          800
+        ],
+        "biomassPriceSRPerTonne": 1000,
+        "feedingCostSRPerAnimal": [
+          0.0047,
+          0.0057,
+          0.0056,
+          0.0057,
+          0.0047
+        ],
+        "totalRevenueSRPerAnimal": [
+          0.0214,
+          0.0214,
+          0.0216,
+          0.0204,
+          0.0216
+        ],
+        "netRevenueSRPerAnimal": [
+          0.0167,
+          0.0157,
+          0.016,
+          0.0147,
+          0.0169
+        ],
+        "economicEfficiencyPct": [
+          357.4,
+          276.7,
+          286.1,
+          256.8,
+          360.6
+        ],
+        "economicEfficiencyPValue": 0.021,
+        "exchangeRateSource": "1 USD = 3.756 SR (study-reported)",
+        "formula": "(total revenue - feeding cost) / feeding cost × 100",
+        "scope": "Only feeding cost is varied; breeding cost, BSFL cost and other costs are held constant across treatments."
+      },
+      "interpretation": {
+        "maximumRecommendedVFWPct": 75,
+        "reason": "100% VFW worsened FCR and increased crude fibre to 12.96%; authors recommend up to 75% VFW as the balance between growth efficiency, nutrient recycling and frass value.",
+        "separateMetrics": "Substrate reduction/bioconversion and feed conversion (FCR) are not interchangeable. Higher substrate reduction does not mean better feed conversion."
+      },
+      "limitations": [
+        "Saudi laboratory trial, not Indonesian commercial farm evidence; do not convert SR prices to IDR/game prices.",
+        "Small-scale laboratory conditions: 1.5 kg substrate per replicate, 200 larvae, six replicates, one feed at day 7; not commercial throughput or full production-cycle economics.",
+        "Economic efficiency includes feeding cost only; not net farm margin, HPP or complete business profit.",
+        "Frass NPK values are total nutrient concentrations, not plant-available fractions or proven fertiliser efficacy.",
+        "Chitin assay differs from other studies; retain study-specific method, substrate, and life-stage basis. Do not pool chitin percentages across studies.",
+        "Substrate reduction and feed conversion are separate performance metrics."
+      ]
     }
   ],
   "processingStudies": [
