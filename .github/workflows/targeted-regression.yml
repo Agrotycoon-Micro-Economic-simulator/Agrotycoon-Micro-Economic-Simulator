@@ -73,8 +73,8 @@ jobs:
           node --check js/commodity_evidence_crosswalk.js
       - name: Run official 2024 livestock cost-structure translation regression
         run: node --test tests/livestock-cost-structure.test.js
-      - name: Run broiler academic and feeding-trial envelope regression
-        run: node --test tests/commodity-evidence-crosswalk.test.js
+      - name: Run focused broiler academic and feeding-trial envelope regression
+        run: node tests/broiler-academic-translation.test.js
       - name: Run livestock housing and waste case arithmetic regression
         run: node tests/livestock-housing-waste-case-studies.test.js
       - name: Run all standalone Node regression tests
