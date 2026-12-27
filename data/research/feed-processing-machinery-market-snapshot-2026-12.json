@@ -267,6 +267,161 @@
       "notes": [
         "Vertical screw circulation, hot-air heater and blower; maximum temperature 160°C; product page live price Rp16.990.000. A search-index snippet showed a stale Rp15.990.000; live page price is retained."
       ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-FS02-2026",
+      "stage": "material_handling_conveying",
+      "product": "Agrowindo AGR-FS02 portable screw conveyor",
+      "priceOptions": [
+        {
+          "amount": 7990000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.tokomesin.com/shop/mesin-screw-conveyor-portable-untuk-pindahkan-tepung-dan-granule-agrowindo-agr-fs02"
+        }
+      ],
+      "capacity": null,
+      "power": {
+        "value": 1700,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "Screw diameter 100 mm; length 2 m. Capacity not stated; no throughput inferred."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-FS10-2026",
+      "stage": "material_handling_conveying",
+      "product": "Agrowindo AGR-FS10 flexible screw conveyor",
+      "priceOptions": [
+        {
+          "amount": 12990000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.tokomesin.com/shop/mesin-flexible-screw-conveyor-10-meter-untuk-memindah-tepung-dan-biji-bijian-agrowindo-agr-fs10"
+        }
+      ],
+      "capacity": {
+        "min": 4000,
+        "max": 6000,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 4500,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "10 m flexible screw conveyor; 100 mm pipe. Published 4–6 t/hour is supplier claim, not independently tested."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-MSP-JK99-2026",
+      "stage": "bag_closing_stitching",
+      "product": "Maksindo MSP-JK99 portable bag sewing machine",
+      "priceOptions": [],
+      "priceStatus": "not_captured",
+      "capacity": null,
+      "power": {
+        "value": 195,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "Supplier YouTube description states 1,500–1,700 stitches/min and 3.2 kg. Listing price not captured; no price imputed."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-LPA35-2026",
+      "stage": "floating_feed_extrusion",
+      "product": "Agrowindo AGR-LPA35 electric floating fish-feed extruder",
+      "priceOptions": [
+        {
+          "amount": 27990000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-pelet-ikan-terapung-kapasitas-kecil-elektrik-agrowindo-agr-lpa35"
+        }
+      ],
+      "capacity": {
+        "min": 20,
+        "max": 35,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 6000,
+        "unit": "W",
+        "voltage": "380V",
+        "phase": 3
+      },
+      "notes": [
+        "Dedicated floating-fish-feed extrusion route with heater, automatic temperature control and adjustable feeder. Die sizes 1.5, 2 and 2.5 mm. Post-extrusion drying is still required; do not treat as equivalent to sink-pellet press."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-DEX150-2026",
+      "stage": "floating_feed_extrusion",
+      "product": "Agrowindo AGR-DEX150 diesel floating-feed extruder",
+      "priceOptions": [
+        {
+          "amount": 49900000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-pelet-apung-serbaguna-agr-dex150"
+        }
+      ],
+      "capacity": {
+        "min": 100,
+        "max": 150,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 22,
+        "unit": "HP",
+        "fuel": "diesel"
+      },
+      "notes": [
+        "Supplier page contains conflicting claims: summary says up to 180 kg/hour and diesel 35 HP, detailed specification says 100–150 kg/hour and diesel 22 HP. Preserve detailed spec and contradiction; confirm with quotation before any sizing. Product page also describes integrated mixing/heating/cutting features, but scope is not verified as complete line."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-PL200-2026",
+      "stage": "sink_pellet_press",
+      "product": "Agrowindo AGR-PL200 electric pellet press",
+      "priceOptions": [
+        {
+          "amount": 9615000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-cetak-pelet-pakan-ikan-dan-ternak-listrik-agr-pl220"
+        }
+      ],
+      "capacity": {
+        "min": 60,
+        "max": 80,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 3000,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "Supplier page title/spec identifies AGR-PL200; URL slug contains PL220. 4 mm die; supplier recommends feed moisture 12–20% (about 15% initial recommendation). Sink/standard pellet press, not floating-feed extruder."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-ROT300-2026",
+      "stage": "sink_pellet_press",
+      "product": "Agrowindo AGR-ROT300 industrial rotary roller pelletizer",
+      "priceOptions": [
+        {
+          "amount": 53990000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/jual-mesin/mesin-pertanian/mesin-cetak-pelet"
+        }
+      ],
+      "capacity": null,
+      "power": null,
+      "notes": [
+        "Category listing price Rp53,990,000. Exact capacity, power, die, and included accessories not present in captured listing; no specs inferred."
+      ]
     }
   ],
   "linePreviews": [
@@ -368,7 +523,11 @@
     "Forage/silage route: chopping and storage/fermentation equipment are separate from a dry-grain pellet line; a chopper is not automatically required for every pellet recipe.",
     "BSF/maggot route requires validated washing/heat-treatment/drying/grinding and moisture controls before formulation/pelletizing; the listed generic pellet dryer does not prove BSF process suitability.",
     "Line throughput cannot be inferred from the highest single-machine kg/hour rating. Batch sizes, cycle times, moisture, changeovers, downtime and the bottleneck stage are missing.",
-    "Do not add chopper, mill, mixer, pelletizer and dryer prices into one universal CAPEX package; players may buy feed externally, self-produce ingredients, or own only selected process stages."
+    "Do not add chopper, mill, mixer, pelletizer and dryer prices into one universal CAPEX package; players may buy feed externally, self-produce ingredients, or own only selected process stages.",
+    "Material-handling equipment (screw conveyors) is an optional transfer stage. Keep model-specific price/specs and supplier-claimed capacity separate; do not add it to every player's machine set.",
+    "Bag closing/stitching is a downstream packaging stage. MSP-JK99 price was not captured; preserve the machine as an identified option with null price rather than inventing a cost.",
+    "Floating-feed extrusion (AGR-LPA35 / AGR-DEX150) is a separate process route from standard sink-pellet pressing (AGR-PL200 / AGR-ROT300 / AGR-LET150B). Do not combine capacities or assume identical recipe, moisture, heat, drying, or energy requirements.",
+    "AGR-DEX150 supplier page has conflicting capacity and diesel-power statements (up to 180 kg/hour and 35 HP vs detailed specification 100–150 kg/hour and 22 HP); require supplier confirmation before equipment sizing."
   ],
   "missing": [
     "supplier quotations and tax/freight terms",
@@ -382,12 +541,18 @@
     "warranty and after-sales service scope",
     "verified duty cycle and batch cycle times",
     "actual line throughput and utilization",
-    "BSF-specific heat-treatment process validation"
+    "BSF-specific heat-treatment process validation",
+    "MSP-JK99 current price and current listing page",
+    "AGR-ROT300 rated capacity, motor power, die configuration and included accessories",
+    "AGR-DEX150 supplier-confirmed capacity and diesel power",
+    "AGR-FS02 tested conveying rate and material-specific performance",
+    "floating-extruder drying/cooling/quality-control line scope"
   ],
   "qualityNotes": [
     "Live product pages and regional prices differ; preserve each listing rather than averaging.",
     "Maksindo AGR-PDR15 search result showed Rp15.990.000 while live product page showed Rp16.990.000; current snapshot uses the live page price.",
     "The listed line subtotals are not full facility CAPEX and must not be promoted to game CAPEX or depreciable asset cost without freight, tax, installation, electrical, building, auxiliary equipment and useful-life evidence.",
-    "The selected line contains a 50 kg/batch mixer and dryer and a 150 kg/hour pelletizer; actual throughput cannot be calculated without batch cycle and drying time."
+    "The selected line contains a 50 kg/batch mixer and dryer and a 150 kg/hour pelletizer; actual throughput cannot be calculated without batch cycle and drying time.",
+    "Added optional conveying, bag stitching, standard sink-pellet pressing and floating-feed extrusion records. No price was fabricated for MSP-JK99; AGR-DEX150 conflicting capacity/power claims are explicitly retained."
   ]
 }
