@@ -84,10 +84,60 @@ The following are local supplier/manufacturer leads surfaced in the Jakarta–Be
 - Warranty, service response, spare parts, consumables, preventive maintenance schedule and expected useful life.
 - Acceptance test using the actual BSF material and target moisture; do not accept catalogue capacity as demonstrated capacity.
 
-## 5. Current data gates
+## 5. Waste-treatment options: composting, biodigester and bioelectric listings
+
+The following observations support a future player choice between disposal, composting and anaerobic digestion. These are seller listings and seller performance claims, not independent engineering validation.
+
+| Option / product | Displayed price | Capacity or seller claim | Important exclusions / gaps |
+|---|---:|---|---|
+| Kencanaonline KPS 1000 L integrated package | Rp21,539,950 | Seller states 25 kg organic waste/day; package includes 1,000 L digester, food-waste grinder, purifier, 1 m³ gas holder, stove, probiotic pond and plant modules | Seller's 1 m³ biogas claim has no clear time basis; VAT and installation scope need confirmation |
+| Kencanaonline BD 3000 L | Rp11,939,950 | Seller claims 6 m³ biogas/day | Feedstock mass basis absent; excludes 11% VAT, installation, civil works and mobilization |
+| Kencanaonline BD 5000 L | Rp21,539,950 | Seller claims 9 m³ biogas/day | Same exclusions; no independent gas test |
+| Kencanaonline BD 7000 L | Rp29,939,950 | Seller claims 12 m³ biogas/day | Same exclusions; no independent gas test |
+| Kencanaonline BD 9000 L | Rp35,939,950 | Seller claims 18 m³ biogas/day | Same exclusions; no independent gas test |
+| Bioelectric installation packages BD 3000/5000/7000/9000 L | Rp39,539,950 / Rp53,939,950 / Rp69,539,950 / Rp75,539,950 | Package labels indicate bioelectric installations | Electrical output kWh/day, generator rating, parasitic load and installation scope not captured |
+| PT Astro Pandu Perkasa Type 150 compost shredder/separator | Rp24,975,000 incl. VAT | Seller claims ~800 kg/hour; diesel 8 HP or electric 5.5–10 HP | Listing showed stock 0; not validated on BSF substrate/frass |
+| Changdong CD-APPO500 E compost chopper | Rp27,750,000 | No throughput captured | VAT status and technical sheet missing |
+| Changdong CD-HM250 hammer mill | Rp25,000,000 | No throughput captured | Not a substitute for composting or digestion; product use/mesh unknown |
+| Changdong organic-waste press | Rp65,000,000 | No throughput captured | Pressing function only; liquid handling and cake destination unknown |
+
+The KPS 1000 L listing reports 25 kg/day for the digester package but separately claims 75 kg/day for its included FMM grinder. These are different subsystem capacities and must not be merged. The page says the package can produce 1 m³ biogas but does not state whether this is per day, per batch or another basis. Preserve output-time basis as null.
+
+The BD series page claims 6/9/12/18 m³ biogas per day for 3,000/5,000/7,000/9,000 L models respectively. It states that standard fittings, activator and a biogas stove are included, but prices exclude 11% VAT, installation, civil works and mobilization. It does not provide a feedstock mass basis, retention time, volatile-solids loading or independent gas-quality test. Do not derive biogas yield per kg from tank volume or seller output claims.
+
+Sources:
+- KPS 1000 L product page: https://kencanaonline.com/produk/biodigester-digester-pencerna-sampah-biogas-sawah-portabel-padi-polibeg-slurry-biogas-bahan-bakar-kompor-rumah-kolam-portabel-biogas-rumah-digester-biogas-portabel-raktor-biogas-pupuk-reakto/
+- Kencanaonline biodigester and bioelectric category: https://kencanaonline.com/biodigester-reaktor-biogas/
+- Type 150 compost shredder: https://www.indotrading.com/ptastropanduperkasa/mesin-pencacah-komposmesin-pemilah-sampah-organik-dan-anorganik-type-150-p1796083.aspx
+- Changdong product listing: https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729
+
+### Jakarta biogas engineering leads — RFQ required
+
+| Candidate | Location | Potential scope | Contact / status |
+|---|---|---|---|
+| PT Organics | Rukan Exclusive, Bukit Golf Mediterania, Pantai Indah Kapuk, Jakarta Utara | Anaerobic digestion, biogas conditioning and upgrading | +62 21 55965958; project scale and feedstock fit to confirm |
+| PT Prima Agri Indo | Sentral Senayan II, Jakarta Pusat | B2B biogas and waste-to-energy infrastructure | +62 21 22521515; ask for farm-scale project references |
+| EnviTec Biogas representative office | World Trade Center 5, Jl. Jenderal Sudirman, Jakarta Selatan | Biogas plant engineering and project delivery | +62 21 25985261; likely project-specific scope |
+| PT Asia Biogas Indonesia | Lobby Setiabudi 2, Jl. HR Rasuna Said, Jakarta Selatan | Agricultural/industrial waste-to-biogas engineering | +62 21 52906985; confirm smallholder scale minimum |
+| Gree Energy / PT Gree Services Indonesia | South Quarter, Tower B, Cilandak, Jakarta Selatan | Agro-industrial wastewater and waste-to-energy projects | +62 21 40127001; industrial scale, not assumed suitable for a farm |
+
+These firms are leads for technical consultation, not proof that a small farm installation is commercially available at the displayed online package prices.
+
+### Additional biodigester RFQ requirements
+
+- Feedstock acceptance: manure type, BSF frass, food waste, crop residue, moisture and particle size; explicit prohibited substrates.
+- Daily feedstock mass (kg/day), total solids (TS), volatile solids (VS), organic loading rate, C/N, pH, hydraulic retention time and operating temperature.
+- Measured biogas m³/day and methane percentage, test duration, feedstock mass/VS denominator, gas pressure and H₂S removal.
+- Digestate/slurry quantity, total solids, nutrient analysis, pathogen/hygiene status, dewatering requirement and disposal/use route.
+- Auxiliary electricity, water, heating, pumps, mixing, gas storage, flare/safety, operator labor and consumables.
+- Delivered CAPEX: VAT, civil works, excavation, foundation, shelter, installation, commissioning, transport, permits and contingencies.
+- OPEX: maintenance, activator, pump/seal replacement, media, cleaning, safety inspections, gas quality monitoring and useful life.
+- Acceptance test at the actual farm and waste composition before recording any gas yield or operating cost.
+
+## 6. Current data gates
 
 - Tariff rates: official source-backed for Q4 2026; research-only.
 - Machine kWh/batch: null unless measured or supported by a technical test.
-- Supplier quotations and landed CAPEX: null; public asking prices are observations only, not quotations.
+- Supplier quotations and landed CAPEX: null; public asking prices and seller performance claims are observations only, not quotations.
 - Local PPJ and other invoice charges: null pending exact local evidence.
 - No dryer HPP, recipe, cost default or runtime parameter is promoted by this benchmark.
