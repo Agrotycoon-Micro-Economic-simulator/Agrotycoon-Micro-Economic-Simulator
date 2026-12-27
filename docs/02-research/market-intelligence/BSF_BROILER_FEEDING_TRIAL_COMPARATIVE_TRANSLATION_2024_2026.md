@@ -266,3 +266,39 @@ IOFCC rises from Rp4,324/kg live weight at R1 to Rp4,479 (R2, +3.58%) and Rp4,80
 - Dörper, A., Berman, H. M., Gort, G., van Harn, J., Dicke, M., & Veldkamp, T. (2024). *Effects of different black soldier fly larvae products on slow-growing broiler performance and carcass characteristics*. Poultry Science, 103(4), 103481. https://doi.org/10.1016/j.psj.2024.103481
 - Brah, N., Moussa, H. O., Zounon, F., Abdoulaye, O., & Amadou, L. (2025). *Live Black Soldier Fly Larvae Ingestion In Broiler Chickens Growth Performance and Carcass Quality Characteristics*. International Journal of Poultry Science, 24, 85–90. https://doi.org/10.3923/ijps.2025.85.90
 - Permana, I. G., Suci, D. M., Yuwono, A. S., Firdaus, Y., Mawarni, S. R., & Rosmalia, A. (2024). *Supplementing broiler diets with black soldier fly (Hermetia illucens) as a protein source: Performance, carcass traits, viscera organ, and economic perspectives*. Journal of Advanced Veterinary Research, 14(6), 959–963.
+
+## 2.4 Chitin, substrate-dependent nutrient quality and drying-energy evidence
+
+### Kaewtapee et al. 2025 — substrate-specific BSFL composition
+
+A study using ten caecectomised laying hens compared BSFL reared on chicken feed, tofu residue, cassava pulp and pineapple peel. Estimated chitin was 48, 46, 42 and 59 g/kg DM respectively. Harvest ages were day 17 for chicken-feed/tofu-residue larvae, day 20 for cassava-pulp larvae and day 23 for pineapple-peel larvae. The average amino-acid digestibility difference between chicken-feed and pineapple-peel larvae was 8.2 percentage points; all amino acids except histidine differed significantly.
+
+**Transfer restriction:** this is a laying-hen digestibility assay, not a broiler assay. Chitin is estimated rather than a direct quantitative chitin assay, and exact treatment-level amino-acid coefficients are not all present in the accessible abstract. It is evidence that substrate changes larval nutrient quality, not a direct broiler SID parameter.
+
+### Bonomini et al. 2024 — in-vitro chitin fractionation
+
+The INFOGEST simulated gastrointestinal digestion study reported 84.0% protein solubilization and 61.1% degree of hydrolysis for protein isolate, compared with 38.4% and 41.2% for the chitin-rich fraction. This supports treating chitin-rich fractions as a separate processing output, but it is not an in-vivo broiler digestibility coefficient and cannot be translated into a universal chitin penalty.
+
+### Mungchu et al. 2026 — rotating-tray hot-air drying
+
+A 12 kg batch dryer (six trays × 2 kg) was tested at 50/60/70 °C and 0/5/10 rpm, with three replicates per condition. Fresh larvae moisture was 64.83 ± 2.00% wet basis; the engineering endpoint was approximately 10% wet basis. Key comparisons:
+
+| Condition | Drying time | Total electricity |
+|---|---:|---:|
+| 60 °C, 10 rpm | 10 h | 9.350 kWh |
+| 70 °C, 10 rpm | 6.5 h | 9.328 kWh |
+
+Specific energy consumption was 4.61 and 4.60 MJ/kg water removed, respectively. The 70 °C/10 rpm condition was fastest; 60 °C/10 rpm had nearly equivalent energy efficiency at a lower temperature.
+
+**Transfer restriction:** these are equipment- and batch-specific engineering results. Microbial lethality, water activity, nutrient retention, digestibility, lipid oxidation and commercial feed suitability were not evaluated. No universal kWh/kg coefficient or safety approval is inferred.
+
+## 2.5 Updated machine-readable research inventory
+
+- Feeding trials: 8 (unchanged).
+- Nutrient/digestibility studies: 6.
+- Substrate mapping studies: 1.
+- Processing-energy studies: 1.
+- International model-based economic studies: 1.
+- Canonical evidence registry: 125 source records / 0 recipes.
+
+No chitin penalty coefficient, cross-species digestibility parameter, universal dryer energy rate, nutrient-balanced BOM, HPP, CAPEX or runtime parameter is promoted.
