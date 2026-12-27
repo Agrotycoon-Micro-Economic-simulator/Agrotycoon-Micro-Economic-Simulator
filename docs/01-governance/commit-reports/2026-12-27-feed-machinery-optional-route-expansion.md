@@ -35,7 +35,7 @@ Starting HEAD: `c04e9c5981f47820868546ad622cac96599c664d`
 
 - Dataset: 17 records; test asserts new records, missing-price semantics and conflict preservation.
 - Workflow: `.github/workflows/targeted-regression.yml` already includes the machinery regression.
-- CI status: pending exact-SHA Actions run at report creation.
+- Initial exact-SHA run `52071687226` failed at the machinery test because the legacy assertion required a non-empty price list for every record, conflicting with the explicit unknown-price state for MSP-JK99. The test was corrected to allow an empty list only when `priceStatus=not_captured`. Exact-SHA rerun `52071766904` on `453999ce5b1b97d491dfb4d5c0500f6bb2901e3c` passed the machinery regression, all standalone Node suites and is currently in browser/E2E verification.
 - AT-006 and AT-021 progress unchanged; Tier 1–4 validated models remain 0/60.
 
 ## Commit sequence
@@ -46,3 +46,6 @@ Starting HEAD: `c04e9c5981f47820868546ad622cac96599c664d`
 - TODO: `08e63bf0900876cb85d2c99f9e677ab9df9f693f`
 - Handoff: `be0b220a5f7e40b13b687f07ffdf9b1bb172e3ad`
 - STATUS: `180a41935f97f5413713baa375996b01586f0d07`
+
+
+CI verification update: run `52071766904` remains in progress at the browser/E2E stage; do not report full workflow success until its final conclusion is recorded.
