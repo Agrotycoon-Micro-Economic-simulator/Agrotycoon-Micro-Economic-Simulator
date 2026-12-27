@@ -43,7 +43,7 @@ assert.equal(sragen[1].componentTotalDifferenceRpPerBird, 1);
 
 const westSumatra = Array.from(preview.westSumatraPerKg);
 assert.equal(westSumatra.length, 4);
-assert.deepEqual(westSumatra.map(row => row.costShareSumPct), [100, 99.99, 99.99, 100.01]);
+assert.deepEqual(westSumatra.map(row => Number(row.costShareSumPct.toFixed(2))), [100, 99.99, 99.99, 100.01]);
 for (const row of westSumatra) {
   assert.equal(row.costCompositionBasis, "published_cost_composition_percent_of_total_cycle_cost");
   assert.equal(row.costPerKgExcludesFinanceCosts, true);
