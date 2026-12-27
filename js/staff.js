@@ -95,7 +95,7 @@
   const cappedHealthBase=Number.isFinite(healthBase)?Math.min(healthBase,12000000):null;
   const healthEmployer=cappedHealthBase==null?null:round(cappedHealthBase*0.04);
   const healthEmployee=cappedHealthBase==null?null:round(cappedHealthBase*0.01);
-  const tkBase=input.bpjsKetenagakerjaanWageBaseRp==null?w:input.bpjsKetenagakerjaanWageBaseRp;
+  const tkBase=input.bpjsKetenagakerjaanWageBaseRp==null?wage:input.bpjsKetenagakerjaanWageBaseRp;
   if(!Number.isFinite(tkBase)||tkBase<0)missingInputs.push("BPJS Ketenagakerjaan wage base");
   const jhtEmployer=Number.isFinite(tkBase)?round(tkBase*0.037):null;
   const jhtEmployee=Number.isFinite(tkBase)?round(tkBase*0.02):null;
