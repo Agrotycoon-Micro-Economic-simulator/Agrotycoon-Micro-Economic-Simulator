@@ -1,6 +1,7 @@
 // Run with: node tests/unit_economics.test.js
 const assert = require("node:assert/strict");
 const economics = require("../js/unit_economics.js");
+const tariffDataset = require("../data/research/indonesia-business-electricity-tariff-benchmark-2026.json");
 
 const gameEvidence = { kind: "game_parameter", sourceUrl: "js/data.js", period: "current game config", geography: "game scenario" };
 const scenario = {
@@ -326,4 +327,15 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   assert.equal(result.ok, false);
   assert.equal(result.metrics, null);
   assert.ok(result.errors.some(error => error.includes("connectedPowerKva")));
+}
+
+
+{
+  const benchmark = tariffDataset.utilityCostBenchmarks[0];
+  assert.equal(benchmark.effectivePeriod, "2026-10-01/2026-12-31");
+  assert.equal(benchmark.classes.find(item => item.tariffClass === "B1_1300VA").regular.rateRpPerKWh, 966);
+  assert.equal(benchmark.classes.find(item => item.tariffClass === "B2_6600VA_200KVA").regular.rateRpPerKWh, 1444.70);
+  assert.equal(benchmark.classes.find(item => item.tariffClass === "B3_ABOVE_200KVA").calculationStatus, "not_implemented_requires_load_profile_and_K");
+  assert.equal(economics.businessElectricityTariffs.B1_1300VA.rate, 966);
+  assert.equal(economics.businessElectricityTariffs.B2_6600VA_200KVA.rate, 1444.70);
 }
