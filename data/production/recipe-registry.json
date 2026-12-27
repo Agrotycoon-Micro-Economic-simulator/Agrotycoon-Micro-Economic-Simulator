@@ -6124,7 +6124,7 @@
       "sourceRecordId": "ACADEMIC-BSFL-CHITIN-LIFE-STAGE-FUTUREFOODS-2024",
       "sourceType": "academic_publication",
       "title": "Compositional, volatile, and structural features of Hermetia illucens (black soldier fly) flours: The effect of population and life stages",
-      "creatorPublisher": "Future Foods 9 (June 2024), Article 100320",
+      "creatorPublisher": "A. Matsakidou, S. I. Sarivasiliou, M. A. Pissia, C. I. Rumbos, C. G. Athanassiou & A. Paraskevopoulou; Future Foods 9 (June 2024), Article 100320",
       "sourceLocator": "https://doi.org/10.1016/j.fufo.2024.100320",
       "publishedAt": "2024-06",
       "accessedAt": "2026-12-27",
@@ -6145,7 +6145,7 @@
         },
         {
           "claimId": "ACADEMIC-FUTUREFOODS-BSF-CHITIN-CONFLICT-C01",
-          "claimType": "conflict",
+          "claimType": "other",
           "statement": "Results narrative reports 8.89%, 10.17% and 13.80% dry basis, differing from Table 1 values; retain both transcriptions pending source-image/author reconciliation.",
           "locator": "Future Foods 9 (2024), Results section 3.1 narrative compared with Table 1.",
           "status": "conflict",
