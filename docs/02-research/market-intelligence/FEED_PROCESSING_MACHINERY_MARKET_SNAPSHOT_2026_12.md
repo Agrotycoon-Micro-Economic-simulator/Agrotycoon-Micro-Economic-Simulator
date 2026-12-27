@@ -44,3 +44,28 @@ These are only the sum of four listed machines. They exclude cooler, conveyor/el
 ## Missing evidence and gate
 
 Supplier quotations, tax/freight, installation, commissioning, electrical power, building, auxiliary equipment, maintenance/spares, useful life, utilization, batch cycle times and actual line throughput remain missing. All records remain research-only and runtime-ineligible.
+
+
+## Additional optional process equipment — captured 27 December 2026
+
+| Process stage | Model | Published listing price | Capacity / power |
+|---|---|---:|---|
+| Material handling | Agrowindo AGR-FS02 portable screw conveyor | Rp7.990.000 | 2 m; 1.7 kW; 220 V; capacity not stated |
+| Material handling | Agrowindo AGR-FS10 flexible screw conveyor | Rp12.990.000 | 10 m; supplier claim 4–6 t/hour; 4.5 kW; 220 V |
+| Bag closing/stitching | Maksindo MSP-JK99 | Not captured | 195 W; 220 V; 1,500–1,700 stitches/min (supplier video description) |
+| Floating-feed extrusion | Agrowindo AGR-LPA35 | Rp27.990.000 | 20–35 kg/hour; 6 kW; 380 V, 3-phase |
+| Floating-feed extrusion | Agrowindo AGR-DEX150 diesel | Rp49.900.000 | Detailed specification 100–150 kg/hour, diesel 22 HP; page summary conflicts |
+| Standard/sink pellet pressing | Agrowindo AGR-PL200 | Rp9.615.000 | 60–80 kg/hour; 3 kW; 220 V; 4 mm die |
+| Standard/sink pellet pressing | Agrowindo AGR-ROT300 industrial rotary roller | Rp53.990.000 | Capacity and power not captured |
+
+Sources: [AGR-FS02](https://www.tokomesin.com/shop/mesin-screw-conveyor-portable-untuk-pindahkan-tepung-dan-granule-agrowindo-agr-fs02), [AGR-FS10](https://www.tokomesin.com/shop/mesin-flexible-screw-conveyor-10-meter-untuk-memindah-tepung-dan-biji-bijian-agrowindo-agr-fs10), [MSP-JK99 supplier video](https://www.youtube.com/watch?v=e_3E-vzpk2o), [AGR-LPA35](https://www.maksindo.com/product/mesin-pelet-ikan-terapung-kapasitas-kecil-elektrik-agrowindo-agr-lpa35), [AGR-DEX150](https://www.maksindo.com/product/mesin-pelet-apung-serbaguna-agr-dex150), [AGR-PL200](https://www.maksindo.com/product/mesin-cetak-pelet-pakan-ikan-dan-ternak-listrik-agr-pl220), [Maksindo pellet category listing including AGR-ROT300](https://www.maksindo.com/jual-mesin/mesin-pertanian/mesin-cetak-pelet).
+
+### Route separation and data-quality controls
+
+- AGR-FS02 and AGR-FS10 are transfer equipment, not production-capacity guarantees for the complete line. AGR-FS10's 4–6 t/hour is a supplier-published claim, not independently measured throughput.
+- MSP-JK99 is recorded as a packaging option, but its current price was not captured. Its price remains null/not captured; no substitute price is used.
+- AGR-LPA35 and AGR-DEX150 are floating-feed extruders. Their heat, pressure, starch, moisture, feeder, die and post-extrusion drying requirements differ from standard/sink pellet pressing. They must not be treated as drop-in substitutes for AGR-PL200, AGR-ROT300 or AGR-LET150B.
+- AGR-DEX150's supplier page conflicts: summary claims up to 180 kg/hour and 35 HP, while its detailed specification states 100–150 kg/hour and 22 HP. Both claims remain visible; obtain a written supplier quotation/specification before sizing.
+- AGR-PL200 supplier URL slug contains “PL220” although the page title and specification identify PL200. Keep this source-label inconsistency.
+- AGR-ROT300 has a listing price but no verified capacity/power in the captured category page. Do not infer its rating.
+- These additions are separate optional assets, not a new universal machine-set subtotal. No new total line CAPEX is calculated because route compatibility, accessory scope, bottleneck cycles and missing machine specs remain unresolved.
