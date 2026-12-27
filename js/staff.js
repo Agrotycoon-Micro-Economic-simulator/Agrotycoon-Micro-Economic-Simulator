@@ -27,7 +27,8 @@
    kota_tangerang_selatan:Object.freeze({amountRp:5556970,kind:"UMK",province:"Banten",area:"Kota Tangerang Selatan",sourceId:"WAGE-2027-TANGSEL",sourceUrl:"https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"}),
    kabupaten_bandung_barat:Object.freeze({amountRp:4321021,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Bandung Barat",sourceId:"WAGE-2027-KABUPATEN-BANDUNG-BARAT",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
    kabupaten_subang:Object.freeze({amountRp:4005385,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Subang",sourceId:"WAGE-2027-KABUPATEN-SUBANG",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
-   kabupaten_sukabumi:Object.freeze({amountRp:4116542,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Sukabumi",sourceId:"WAGE-2027-KABUPATEN-SUKABUMI",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"})
+   kabupaten_sukabumi:Object.freeze({amountRp:4116542,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Sukabumi",sourceId:"WAGE-2027-KABUPATEN-SUKABUMI",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
+   kabupaten_cianjur:Object.freeze({amountRp:3600000,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Cianjur",sourceId:"WAGE-2027-KABUPATEN-CIANJUR",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"})
   })
  });
  function minimumWageBenchmark(regionId,year){
