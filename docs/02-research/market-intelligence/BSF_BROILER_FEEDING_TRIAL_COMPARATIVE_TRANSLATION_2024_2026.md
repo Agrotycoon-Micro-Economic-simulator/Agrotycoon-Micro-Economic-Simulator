@@ -13,6 +13,48 @@ For each reported numeric outcome:
 
 The machine-readable implementation is exposed through the existing `buildBroilerAcademicTranslationPreview` in `js/commodity_evidence_crosswalk.js`, backed by the trial evidence registry in `js/livestock_cost_structure.js`. Original observations remain unchanged in the research JSON. Trial outcomes, nutrient assays and model-based economic outputs remain separate evidence classes.
 
+
+## 2.1 New nutrient and digestibility evidence — 2025–2026
+
+Three additional primary broiler assays are now represented as distinct product-specific nutrient studies. They do not modify the eight feeding-trial comparisons.
+
+### Mahmoud & Ravindran 2025 — pre-pupae meal
+
+- AME: 18.2 MJ/kg DM; AMEn: 16.7 MJ/kg DM.
+- SID: lysine 83%, methionine 89%, threonine 82%, valine 82%, tryptophan 85%, arginine 87%; mean all amino acids 82%.
+- The assay tested pre-pupae meal, not a generic larvae meal. Product life stage and assay age remain explicit.
+
+### Alafif et al. 2025 — full-fat BSFL from three waste streams
+
+| Stream | AME (MJ/kg DM) | AMEn (MJ/kg DM) |
+|---|---:|---:|
+| A | 23.14 | 22.95 |
+| H | 24.54 | 24.34 |
+| L | 22.53 | 22.35 |
+
+Overall SID amino-acid range was 86.77–89.17%. SID ranges: lysine 89.14–90.15%, methionine 88.66–90.02%, threonine 81.48–84.76%, valine 87.38–90.01%. No significant AA-digestibility difference was found among the tested waste streams. AME/AMEn values remain stream-specific; do not average them into one feed value.
+
+### Kaewtapee et al. 2026 — microwave-dried BSFL
+
+- Composition on DM basis: crude protein 391 g/kg, ether extract 95 g/kg, ash 112 g/kg, NDF 165 g/kg and ADF 90 g/kg.
+- SID crude protein 89%; essential amino-acid SID ranged 90–96% (histidine 90%; threonine 96%).
+- Tryptophan was not determined and remains null.
+- The assay used 90 Cobb 500 broilers; ileal digesta were collected at day 35. The tested BSFL were microwave-dried at 500 W for 10–12 minutes.
+
+These results cannot be treated as a single common BSF nutrient matrix: product life stage, substrate stream, processing, assay design and broiler age differ.
+
+## 2.2 Indonesian organic-substrate mapping — Surabaya and Sidoarjo
+
+Fitriana et al. (2025), *Jurnal Presipitasi* 22(3), mapped market, bakery and rejected F&B waste streams using field observation, interviews and a four-day waste-composition sampling window. The accessible abstract reports 16.16 tonnes/day potential substrate, 44.61 tonnes fresh larvae, 53.85 tonnes frass and profit between Rp58.1 million and Rp969.6 million.
+
+**Critical denominator gate:** the accessible abstract does not align the output periods and denominators to the daily substrate figure. Therefore no substrate-to-larvae conversion ratio, frass yield, annual output, or normalized profit is calculated. The four-day waste mix is not treated as year-round municipal composition. Full-text table and period reconciliation remain required.
+
+## 2.3 Research translation status
+
+The machine-readable research JSON now has **four nutrient studies** and **one substrate-mapping study**. The crosswalk exposes nutrient and substrate studies as separate collections. The canonical evidence registry now contains **122 source records / 0 recipes**.
+
+No amino-acid-balanced ration, digestible-protein BOM, universal AMEn coefficient, chitin coefficient, substrate conversion yield, drying energy rate, HPP, CAPEX or runtime parameter is promoted.
+
 ## 1. Udayana 2024 — commercial ration supplemented with BSF meal
 
 **Source:** Mahardika, Umiarti & Suarta, *Jurnal Peternakan Tropika* 12(4), 21–37 (2024), study April–May 2023, Tengkudak, Tabanan, Bali. Source PDF Tables 2 and 4.
