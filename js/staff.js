@@ -61,6 +61,59 @@
   const minimumWageRp=benchmark.amountRp;
   return {ok:true,status:wage<minimumWageRp?"below_minimum_benchmark":"at_or_above_minimum_benchmark",benchmark,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"Monthly statutory UMP/UMK comparison only; excludes employer payroll overhead and sectoral minimum wage checks."};
  }
+ function previewThrEntitlement(input){
+  if(!input||typeof input!=="object"||!Number.isFinite(input.monthlyWageBaseRp)||input.monthlyWageBaseRp<0||!Number.isInteger(input.serviceMonths)||input.serviceMonths<0)return {ok:false,status:"invalid_input",runtimeEligible:false};
+  const wage=input.monthlyWageBaseRp,months=input.serviceMonths;
+  if(months<1)return {ok:true,status:"not_yet_eligible",serviceMonths:months,thrEntitlementRp:0,monthlyAccrualRp:0,runtimeEligible:false};
+  const thrEntitlementRp=Math.round(wage*(months>=12?1:months/12)*100)/100;
+  return {ok:true,status:"thr_entitlement_preview",serviceMonths:months,monthlyWageBaseRp:wage,thrEntitlementRp,monthlyAccrualRp:Math.round((wage/12)*100)/100,paymentRule:"Pay in full no later than 7 days before the relevant religious holiday.",sourceId:"SE-MENAKER-THR-2026",runtimeEligible:false,note:"For daily/piece-rate workers, normalize the one-month wage base using the applicable regulation before calling this preview; 2027 circular must be refreshed when issued."};
+ }
+ function previewOvertimeCost(input){
+  if(!input||typeof input!=="object"||!Number.isFinite(input.monthlyWageBaseRp)||input.monthlyWageBaseRp<=0||!Array.isArray(input.overtimeHoursByDay)||!input.overtimeHoursByDay.length||input.overtimeHoursByDay.length>7)return {ok:false,status:"invalid_input",runtimeEligible:false};
+  if(input.employeeConsent!==true||input.employerOrder!==true)return {ok:false,status:"authorization_required",runtimeEligible:false,note:"UU 27/2026 requires employee consent and written/digital employer order."};
+  const hours=input.overtimeHoursByDay;
+  if(hours.some(h=>!Number.isFinite(h)||h<0)||hours.some(h=>h>4)||hours.reduce((a,b)=>a+b,0)>18)return {ok:false,status:"ordinary_overtime_limits_exceeded",runtimeEligible:false,note:"Ordinary limit is 4 hours/day and 18 hours/week; sector-specific exceptions are not modelled."};
+  const hourlyWageRp=input.monthlyWageBaseRp/173;
+  const weightedHours=hours.reduce((sum,h)=>sum+Math.min(h,1)*1.5+Math.max(0,h-1)*2,0);
+  const overtimePayRp=Math.round(hourlyWageRp*weightedHours*100)/100;
+  return {ok:true,status:"ordinary_workday_overtime_preview",monthlyWageBaseRp:input.monthlyWageBaseRp,hourlyWageRp:Math.round(hourlyWageRp*100)/100,overtimeHours:hours.reduce((a,b)=>a+b,0),weightedHours:Math.round(weightedHours*10000)/10000,overtimePayRp,sourceId:"UU-27-2026-PASAL-115-117",runtimeEligible:false,note:"Ordinary workdays only. Rest-day/public-holiday multipliers and sector exceptions require separate rules. Wage base is basic wage plus fixed allowances divided by 173."};
+ }
+ function previewEmployerPayrollCost(input){
+  if(!input||typeof input!=="object"||!Number.isFinite(input.monthlyWageBaseRp)||input.monthlyWageBaseRp<0)return {ok:false,status:"invalid_input",runtimeEligible:false};
+  if(!["micro_small","other","medium_large"].includes(input.businessScale))return {ok:false,status:"business_scale_required",runtimeEligible:false};
+  const round=value=>Math.round(value*100)/100;
+  const wage=input.monthlyWageBaseRp;
+  const benchmark=minimumWageBenchmark(input.regionId,input.year);
+  let healthBase=input.bpjsKesehatanWageBaseRp;
+  if(healthBase==null){
+   if(input.businessScale==="micro_small")healthBase=wage;
+   else if(benchmark)healthBase=Math.max(wage,benchmark.amountRp);
+  }
+  const missingInputs=[];
+  if(!Number.isFinite(healthBase)||healthBase<0)missingInputs.push("BPJS Kesehatan wage base or region/year benchmark");
+  const cappedHealthBase=Number.isFinite(healthBase)?Math.min(healthBase,12000000):null;
+  const healthEmployer=cappedHealthBase==null?null:round(cappedHealthBase*0.04);
+  const healthEmployee=cappedHealthBase==null?null:round(cappedHealthBase*0.01);
+  const tkBase=input.bpjsKetenagakerjaanWageBaseRp==null?w:input.bpjsKetenagakerjaanWageBaseRp;
+  if(!Number.isFinite(tkBase)||tkBase<0)missingInputs.push("BPJS Ketenagakerjaan wage base");
+  const jhtEmployer=Number.isFinite(tkBase)?round(tkBase*0.037):null;
+  const jhtEmployee=Number.isFinite(tkBase)?round(tkBase*0.02):null;
+  const jkkRates={very_low:0.0024,low:0.0054,medium:0.0089,high:0.0127,very_high:0.0174};
+  const jkkRate=jkkRates[input.jkkRiskClass];
+  if(jkkRate==null)missingInputs.push("JKK workplace risk class");
+  const jkkEmployer=Number.isFinite(tkBase)&&jkkRate!=null?round(tkBase*jkkRate):null;
+  const jkmEmployer=Number.isFinite(tkBase)?round(tkBase*0.003):null;
+  let jpEmployer=0,jpEmployee=0;
+  if(typeof input.jpApplicable!=="boolean")missingInputs.push("JP applicability");
+  else if(input.jpApplicable){
+   if(!Number.isFinite(input.jpWageBaseRp)||input.jpWageBaseRp<0)missingInputs.push("JP contribution wage base (current ceiling is not verified)");
+   else {jpEmployer=round(input.jpWageBaseRp*0.02);jpEmployee=round(input.jpWageBaseRp*0.01);}
+  }
+  const knownEmployer=[healthEmployer,jhtEmployer,jkkEmployer,jkmEmployer,jpEmployer].filter(Number.isFinite).reduce((a,b)=>a+b,0);
+  const knownEmployee=[healthEmployee,jhtEmployee,jpEmployee].filter(Number.isFinite).reduce((a,b)=>a+b,0);
+  const complete=missingInputs.length===0;
+  return {ok:true,status:complete?"payroll_overhead_preview_complete":"payroll_overhead_preview_partial",businessScale:input.businessScale,regionId:input.regionId||null,year:input.year||null,monthlyWageBaseRp:wage,bpjsKesehatan:{wageBaseRp:cappedHealthBase,employerRate:0.04,employerRp:healthEmployer,employeeRate:0.01,employeeRp:healthEmployee,ceilingRp:12000000},bpjsKetenagakerjaan:{wageBaseRp:tkBase,JHT:{employerRate:0.037,employerRp:jhtEmployer,employeeRate:0.02,employeeRp:jhtEmployee},JKK:{riskClass:input.jkkRiskClass||null,employerRate:jkkRate==null?null:jkkRate,employerRp:jkkEmployer},JKM:{employerRate:0.003,employerRp:jkmEmployer},JP:{applicable:input.jpApplicable==null?null:input.jpApplicable,employerRate:input.jpApplicable?0.02:0,employerRp:jpEmployer,employeeRate:input.jpApplicable?0.01:0,employeeRp:jpEmployee,wageBaseRp:input.jpWageBaseRp==null?null:input.jpWageBaseRp},JKP:{additionalEmployerRp:0,additionalEmployeeRp:0}},knownEmployerContributionsMonthlyRp:round(knownEmployer),knownEmployeeDeductionsMonthlyRp:round(knownEmployee),employerTotalMonthlyRp:complete?round(knownEmployer):null,employeeDeductionsMonthlyRp:complete?round(knownEmployee):null,missingInputs,runtimeEligible:false,hppAutoApplied:false,note:"Preview only. JKK risk class and JP applicability/wage base require verified inputs; BPJS Health micro/small lower-base actuarial value remains unmodelled."};
+ }
  const SECTORAL_WAGE_BENCHMARKS = Object.freeze([
   ["kota_bekasi","10732","Industri makanan dari cokelat dan kembang gula",6052861.25,"confirmed"],
   ["kota_bekasi","10740","Industri makaroni, mi dan produk sejenis",6052861.25,"confirmed"],
@@ -107,5 +160,5 @@
  function money(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
  function render(){ensure();const list=document.getElementById("employee-list"),count=document.getElementById("staff"),wage=document.getElementById("staff-wages"),payable=document.getElementById("staff-payables"),controls=document.getElementById("staff-controls");if(!list)return;const active=S.employees.filter(e=>e.active);if(count)count.textContent=String(active.length);if(wage)wage.textContent=money(active.reduce((a,e)=>a+e.dailyWage,0))+"/hari";if(payable)payable.textContent=money(S.finance.payablesPayroll||0);list.innerHTML=active.length?active.map(e=>'<div class="staff-row"><span><b>'+escapeHtml(e.name)+'</b><br><small>'+escapeHtml(e.role)+' · '+money(e.dailyWage)+'/hari</small></span><button type="button" onclick="AgroStaff.dismissAndRefresh(\''+e.id+'\')">Nonaktifkan</button></div>').join(""):'<p class="muted">Belum ada karyawan aktif.</p>';if(controls)controls.innerHTML=ROLES.map(r=>'<button type="button" '+(S.level<r.level?'disabled':'')+' onclick="AgroStaff.hireAndRefresh(\''+r.id+'\')">Rekrut '+r.name+' · '+money(r.dailyWage)+'/hari (Lv '+r.level+')</button>').join(" "); }
  function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
- root.AgroStaff={roles:ROLES,minimumWageBenchmarks:MINIMUM_WAGE_BENCHMARKS,sectoralWageBenchmarks:SECTORAL_WAGE_BENCHMARKS,minimumWageBenchmark,sectoralWageBenchmark,previewMinimumWageCompliance,ensure,hire,dismiss,payroll,render,hireAndRefresh(id){const r=hire(id);if(typeof msg==="function")msg(r.message);render();return r;},dismissAndRefresh(id){const r=dismiss(id);if(typeof msg==="function")msg(r.message);render();return r;}};
+ root.AgroStaff={roles:ROLES,minimumWageBenchmarks:MINIMUM_WAGE_BENCHMARKS,sectoralWageBenchmarks:SECTORAL_WAGE_BENCHMARKS,minimumWageBenchmark,sectoralWageBenchmark,previewMinimumWageCompliance,previewThrEntitlement,previewOvertimeCost,previewEmployerPayrollCost,ensure,hire,dismiss,payroll,render,hireAndRefresh(id){const r=hire(id);if(typeof msg==="function")msg(r.message);render();return r;},dismissAndRefresh(id){const r=dismiss(id);if(typeof msg==="function")msg(r.message);render();return r;}};
 })(typeof window!=="undefined"?window:this);
