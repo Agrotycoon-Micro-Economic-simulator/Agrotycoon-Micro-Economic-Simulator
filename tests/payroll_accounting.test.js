@@ -34,7 +34,9 @@ assert.equal(repayment.accounting.debit,25000);assert.equal(repayment.accounting
 assert.equal(S.gold,0);assert.equal(S.dayLog.cashOut,25000);assert.equal(S.finance.payablesPayroll,125000);
 console.log("PASS: paid wages, accrued unpaid wages, and arrears repayment have balanced accounting postings.");
 
-assert.equal(wageDataset.benchmarks.length,12);
+assert.equal(wageDataset.benchmarks.length,18);
+assert.equal(wageDataset.sectoralBenchmarks.length,23);
+assert.equal(window.AgroStaff.sectoralWageBenchmarks.length,23);
 for(const item of wageDataset.benchmarks){
  const benchmark=window.AgroStaff.minimumWageBenchmark(item.regionId,item.year);
  assert.equal(benchmark.amountRp,item.amountRp,item.regionId+" "+item.year+" wage dataset parity");
@@ -90,5 +92,52 @@ const jabarLarge=window.AgroStaff.previewMinimumWageCompliance({
 assert.equal(jabarLarge.status,"sectoral_wage_mapping_required");
 assert.equal(jabarLarge.minimumWageRp,null);
 assert.equal(jabarLarge.referenceAmountRp,6480058);
+
+
+for(const item of wageDataset.sectoralBenchmarks){
+ const benchmark=window.AgroStaff.sectoralWageBenchmark(item.regionId,item.kbliCode,item.year);
+ if(item.resolutionStatus==="conflict"){
+  assert.equal(benchmark.status,"source_conflict");
+ }else{
+  assert.equal(benchmark.sectoral.amountRp,item.amountRp,item.regionId+" KBLI "+item.kbliCode+" sectoral wage parity");
+  assert.equal(benchmark.status,item.resolutionStatus==="confirmed"?"sectoral_reference_available":item.resolutionStatus);
+ }
+}
+const kotaBekasiFeed=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2026,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:6000000,kbliCode:"10801"
+});
+assert.equal(kotaBekasiFeed.status,"below_sectoral_minimum");
+assert.equal(kotaBekasiFeed.minimumWageRp,6052861.25);
+const subangBroiler=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_subang",year:2026,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:3800000,kbliCode:"01461"
+});
+assert.equal(subangBroiler.status,"below_sectoral_minimum");
+assert.equal(subangBroiler.minimumWageRp,3907759);
+const kabBekasiMilk=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_bekasi",year:2026,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:6000000,kbliCode:"10510"
+});
+assert.equal(kabBekasiMilk.status,"sectoral_source_conflict");
+assert.equal(kabBekasiMilk.minimumWageRp,null);
+const kabBekasiFeed=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_bekasi",year:2026,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:6000000,kbliCode:"10801"
+});
+assert.equal(kabBekasiFeed.status,"sectoral_below_umk_conflict");
+assert.equal(kabBekasiFeed.minimumWageRp,null);
+const bandungBaratChicken=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_bandung_barat",year:2026,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:4100000,kbliCode:"46322"
+});
+assert.equal(bandungBaratChicken.status,"at_or_above_sectoral_minimum");
+assert.equal(bandungBaratChicken.minimumWageRp,4002665.03);
+const subang2027Large=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_subang",year:2027,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:5,monthlyWageRp:5000000,kbliCode:"01461"
+});
+assert.equal(subang2027Large.status,"sectoral_wage_mapping_required");
+
 assert.equal(window.AgroStaff.roles[0].dailyWage,75000,"experimental daily wage must not be overwritten by monthly statutory benchmark");
 console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; experimental daily wage roles remain unchanged.");
