@@ -119,6 +119,15 @@ const trialRows = Array.from(preview.feedingTrials);
 assert.equal(trialRows.length, 3, "each feeding trial must remain a separate study");
 assert.deepEqual(trialRows.map(row => row.study), ["Udayana 2024", "Udayana 2025", "Andalas 2026"]);
 assert.equal(trialRows.every(row => row.crossStudyPoolingAllowed === false && row.runtimeEligible === false && row.recipeEligible === false), true);
+assert.equal(trialRows[0].design.birds, 64);
+assert.equal(trialRows[0].design.durationWeeks, 4);
+assert.equal(trialRows[0].design.productForm, "dried BSF maggot meal");
+assert.equal(trialRows[1].design.treatmentStartDay, 14);
+assert.equal(trialRows[1].design.harvestAgeDays, 34);
+assert.equal(trialRows[2].design.harvestAgeWeeks, 7);
+assert.equal(trialRows[2].design.measurementPeriod, "feed intake and body-weight gain per bird per week; IOFC per bird");
+assert.equal(trialRows[0].treatments[0].comparisonToControl.controlTreatmentId, "P0");
+assert.equal(trialRows[2].treatments[0].comparisonToControl.controlTreatmentId, "RA");
 
 const udayana2024 = trialRows[0];
 const u2024P2 = udayana2024.treatments[2];
