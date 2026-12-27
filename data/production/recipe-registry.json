@@ -37,7 +37,8 @@
     "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll.",
     "2026-12-27 legal update: UU No. 27 Tahun 2026 (effective 28 Oct 2026) now governs wage preview rules. Pasal 144 sets a national 50% UMP/UMK agreement floor for qualifying micro/small enterprises; Pasal 142 requires UMSK above UMK; Pasal 115–117 provides overtime rules. Older Banten/Jabar micro-small regional wording is historical where inconsistent.",
     "Correction: micro/small 50% wage floor is now a national rule under UU No. 27 Tahun 2026 Pasal 144, effective 28 October 2026; Banten 2027 is aligned, not unique. Historical 2026 regional wording is superseded where inconsistent.",
-    "2026-12-27 added official payroll overhead source: Perpres 117/2026 JKN, BPJS Ketenagakerjaan PPU rates, Kemnaker 2026 THR circular and UU 27/2026 overtime rules. Registry now 133 source records / 0 recipes. JP ceiling, micro/small BPJS Health lower base, JKK risk class and public-holiday overtime remain unresolved."
+    "2026-12-27 added official payroll overhead source: Perpres 117/2026 JKN, BPJS Ketenagakerjaan PPU rates, Kemnaker 2026 THR circular and UU 27/2026 overtime rules. Registry now 133 source records / 0 recipes. JP ceiling, micro/small BPJS Health lower base, JKK risk class and public-holiday overtime remain unresolved.",
+    "PPh 21 is explicitly out of scope for the 2026 employer payroll overhead preview; gross-up and withholding require separate taxpayer and payroll inputs."
   ],
   "sourceRecords": [
     {
@@ -7146,8 +7147,16 @@
         {
           "claimId": "PAYROLL-OVERHEAD-UNKNOWN-C01",
           "claimType": "scope_limitation",
-          "statement": "JP wage ceiling, BPJS Health micro/small lower wage base, JKK risk-class mapping, daily/piece-rate THR normalization, 2027 THR circular and public-holiday/rest-day overtime multipliers are not fully resolved; keep null and block automatic payroll totals until inputs and rules are verified.",
+          "statement": "JP wage ceiling, BPJS Health micro/small lower base, JKK risk-class mapping, PPh 21 withholding/gross-up, daily/piece-rate THR normalization, 2027 THR circular and public-holiday/rest-day overtime multipliers are not fully resolved; keep null and block automatic payroll totals until inputs and rules are verified.",
           "locator": "Current official BPJS, Perpres 117/2026, Kemnaker 2026 circular and UU 27/2026 sources.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "PAYROLL-PPH21-OUT-OF-SCOPE-C01",
+          "claimType": "scope_limitation",
+          "statement": "PPh 21 withholding and gross-up are not included in this employer payroll overhead preview; they require PTKP, taxpayer status, TER, payroll period and gross/net scheme inputs.",
+          "locator": "Payroll overhead dataset implementationGates; PPh 21 calculation rules are not modelled in this release.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
