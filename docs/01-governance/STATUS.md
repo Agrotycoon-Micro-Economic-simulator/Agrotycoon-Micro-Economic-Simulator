@@ -2,11 +2,12 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: 7da92bf43f27810119d980a6c2030836adc30967
-latest_research_data_sha: fca02e2a62e209baeb010bdfdc47972c090f5718
-latest_ci_run_id: 52078818248
+latest_code_test_sha: 3adb2b447900bc207c8b0f7f9f2004e635350902
+latest_research_data_sha: 4d5bb8a6ef2699279ff61a677d2ac64b6131bccb
+latest_bsf_trial_data_sha: 4624ddd2c1e7843710a5933455a04d0cf828adb6
+latest_ci_run_id: 52081177212
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-broiler-feeding-trial-comparative-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-live-larvae-and-indonesian-feed-cost-expansion.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -14,8 +15,10 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 
 ## Latest verified checkpoint — 27 December 2026
 
-- Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `0e28768e2561bbf528e41f38839cbb1eb67e638a` passed exact-SHA Actions run `52077746907` SUCCESS, including An-Nur and UIN Suska BSF cost translation, all standalone Node suites, browser smoke and E2E. Earlier broiler West Sumatra cost composition and Jember BSF financial translation remain covered by their previous exact-SHA successful runs. Documentation-only descendants record the report, TODO and handoff.
-- Three BSF broiler feeding trials now expose per-treatment deltas against their own zero-inclusion controls, with original measurement denominators and source design metadata. Udayana 2024 Table 4 significance groups are preserved per outcome; Udayana 2025 full-precision FCR and non-significant result are retained; Andalas 2026 weekly metrics and per-bird IOFC remain distinct. Exact-SHA Actions run `52078818248` passed on code/test SHA `7da92bf43f27810119d980a6c2030836adc30967`, including research-JSON consistency assertions.
+- Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `3adb2b447900bc207c8b0f7f9f2004e635350902` passed exact-SHA Actions run `52081177212` SUCCESS, including all standalone Node suites, focused BSF academic translation, browser smoke and E2E. Later TODO, STATUS, handoff and commit-report commits are documentation-only descendants. Documentation-only descendants record the report, TODO and handoff.
+- Eight BSF broiler feeding trials now remain separate in the research JSON and crosswalk: Udayana 2024/2025, Andalas 2026, Universitas Brawijaya 2025, Lithuania 2026, Dörper 2024 live larvae vs meal/oil, Brah 2025 live-larvae dose, and Permana-IPB 2024 performance/economics. Treatment deltas preserve each study's control, product form, time period and denominator. The crosswalk now honors explicit `controlTreatmentId`, so IPB R1 is the matched 0% BSF mixed-ration control and R0 remains a separate commercial-finisher benchmark.
+- BSF research now includes one broiler AME/nutrient assay (defatted meal, full-fat meal and larvae fat) and one Dutch model-based supply-chain economic study, alongside the eight feeding trials. Dörper's 67.6% live-larvae moisture is sample-specific; its 3.086 kg fresh/kg DM conversion is derived and blocked from universal use. Permana-IPB's feed-cost comparison assumes BSF meal priced at soybean meal; table/text reduction mismatch and per-bird cost non-monotonicity remain explicit. IOFC per bird and IOFCC per kg live weight are separate metrics.
+- Canonical production recipe evidence registry v1.4.0 now contains **118 source records / 0 recipes**. Research JSON SHA `4624ddd2c1e7843710a5933455a04d0cf828adb6`; canonical source-registry SHA `4d5bb8a6ef2699279ff61a677d2ac64b6131bccb`.
 - Broiler West Sumatra 2026 now exposes per-kg liveweight cost composition for four closed/open × small/medium cases. BSF Jember feed-business evidence now includes production run-rate, maggot mass intensity, ten-year cashflow, BEP/NPV/IRR/Net B/C/payback and sensitivity scenarios. Both remain research-only; ingredient BOM and maggot moisture basis are unresolved, and no HPP/recipe/CAPEX/finance/game parameter is approved.
 - An-Nur generic BSF pellet evidence now includes per-kg/per-package cost-component previews, process/facility stages and BEP reconciliation; the fixed-cost/depreciation monthly period is not reconciled with the output period, so its derived unit HPP is blocked from comparable calibration. UIN Suska household BSF cultivation now includes 40-day/10kg batch, five-tier cage design, operating envelope, component cost per kg and avoided-purchase savings. Family labor, substrate logistics and fresh/dry mass basis remain unresolved; no game parameter is approved.
 - Feed machinery supplier dataset now contains 17 options across forage preparation, milling/mixing, dry pellet press/drying, floating-feed extrusion, conveying and bag stitching. The four-machine dry-pellet subtotal remains Rp40.78m–Rp41.67m (Andaro alternative Rp49.83m); it is not complete facility CAPEX. AGR-DEX150 spec conflict, missing MSP-JK99 price and missing AGR-ROT300 capacity/power remain explicit.
