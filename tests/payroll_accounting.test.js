@@ -157,6 +157,7 @@ assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKK.employerRateByRiskCl
 assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKM.employerRate,0.003);
 assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JP.wageCeilingRpPerMonth,null);
 assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKP.additionalEmployerRate,0);
+assert.ok(payrollOverheadDataset.implementationGates.some(item=>item.startsWith("PPh 21")));
 
 const payrollCost=window.AgroStaff.previewEmployerPayrollCost({
  monthlyWageBaseRp:6000000,regionId:"kota_bekasi",year:2027,businessScale:"other",
