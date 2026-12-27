@@ -139,3 +139,11 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - Arithmetic means of the 12 monthly observations are stored only as QA statistics, not official annual averages. Published December/December growth is preserved as printed.
 - Machine-readable dataset: `data/research/kementan-pusdatin-livestock-producer-prices-2025.json`. All rows are research-only, runtime disabled and game-parameter unapproved.
 - AT-042 remains open: direct numeric extraction of BPS publication 06200.26009 and province-level reconciliation are still required. Kementan series is a separate supplemental source.
+
+
+## 2026-12-27 — feed machinery optional-route evidence update
+
+- Research dataset now contains 17 equipment listings/options across forage preparation, dry-ingredient milling/mixing, standard pellet pressing/drying, floating-feed extrusion, material handling and bag stitching.
+- Optional conveyor and packaging assets are separate from production equipment; floating-feed extruders are not treated as interchangeable with standard/sink pellet presses.
+- Unresolved supplier claims are preserved: AGR-DEX150 conflicting capacity/power; MSP-JK99 price absent; AGR-ROT300 capacity/power absent. No line throughput or complete facility CAPEX is inferred.
+- Research-only gate remains active; no runtime or owner-approved parameter changed. AT-006 and AT-021 progress unchanged; 0/60 validated Tier 1–4 models.
