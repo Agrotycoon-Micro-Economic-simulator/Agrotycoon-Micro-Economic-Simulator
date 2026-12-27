@@ -485,7 +485,62 @@
     if(!p)return null;
     return Object.freeze({commodityId,...source,...p,categories,runtimeEligible:false,gamePriceTranslationAllowed:false});
   }
-  const api=Object.freeze({source,categories,profiles,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,broilerAcademicEvidence,getBroilerAcademicEvidence,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025,dairyEnterprise2025});
+  // Case-specific facility and waste-treatment translations. These are read-only research previews,
+  // not generic CAPEX/OPEX rates, production coefficients, or runtime choices.
+  const facilityWasteEvidence=Object.freeze({
+    politalaLayerCloseHouse:Object.freeze({
+      caseId:"POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",
+      sourceId:"POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",
+      sourceUrl:"https://journal.politala.ac.id/index.php/jrk/article/view/2024",
+      sourceLocator:"Jurnal Rekayasa Konstruksi 3(1), 2024; investment and floor-area tables",
+      referenceYear:2024,facilityType:"two_storey_layer_closed_house_building",
+      buildingInvestmentRp:5804164080,floorAreaM2:1310.4,
+      calculatedBuildingCostRpPerM2:5804164080/1310.4,
+      reportedBuildingCostRpPerM2:4429307,plannedProjectLifeYears:15,
+      effectiveBirdCapacity:null,fullEquipmentCapexRp:null,maintenanceSeries:null,
+      denominator:"building_floor_area_m2",
+      limits:Object.freeze(["Design-specific two-storey facility; not a national construction rate.","Bird capacity and full equipment CAPEX are not reported; no per-bird CAPEX or depreciation per bird can be derived.","Project life is a planning horizon, not proof of component useful lives or accounting depreciation policy."]),
+      runtimeEligible:false,gameParameterApproved:false
+    }),
+    slemanIntegratedBiogas:Object.freeze({
+      caseId:"UNY-LEDOK-MAKMUR-INTEGRATED-BIOGAS-COMPOST",
+      sourceId:"UNY-LEDOK-MAKMUR-INTEGRATED-BIOGAS-COMPOST",
+      sourceUrl:"https://journal.uny.ac.id/publications/center/article/view/2857",
+      sourceLocator:"Full text pp.7-12; Ledok Makmur Banjeng, Sleman",
+      referenceYear:2024,facilityType:"communal_cattle_manure_biogas_and_bioslurry_design",
+      cattleHead:33,manureKgPerHeadPerDay:7,manureInputKgPerDay:231,
+      dilutionWaterKgPerDay:231,slurryInputM3PerDay:0.462,hydraulicRetentionTimeDays:30,
+      digesterDesignCapacityM3:13.86,biogasYieldFactorM3PerKgManure:0.04,
+      biogasDesignOutputM3PerDay:9.24,biogasOutputPerHeadM3PerDay:0.28,
+      siteAreaM2:35,
+      alternatives:Object.freeze([
+        Object.freeze({technology:"fixed_dome",initialCapitalRp:61597092,annualMaintenanceRp:597790.92,firstYearOpexRp:5831400,firstYearTotalCostRp:68026283,reportedBenefitCostRatio:4.53,reportedBreakEvenYears:2,firstYearCostPerHeadRp:68026283/33,firstYearCostPerAnnualManureKgRp:68026283/(231*365)}),
+        Object.freeze({technology:"covered_lagoon",initialCapitalRp:63359997,annualMaintenanceRp:615420,firstYearOpexRp:5831400,firstYearTotalCostRp:69806817,reportedBenefitCostRatio:4.52,reportedBreakEvenYears:2,firstYearCostPerHeadRp:69806817/33,firstYearCostPerAnnualManureKgRp:69806817/(231*365)})
+      ]),
+      annualValue:Object.freeze({abstractCombinedRp:37246800,detailedCombinedRp:37346800,abstractLpgRp:10266000,detailedLpgRp:10366000,abstractBioslurryRp:26980000,detailedBioslurryRp:26980800,verifiedCashRevenue:false}),
+      limits:Object.freeze(["Manure rate and headcount are interview/design-case evidence, not universal coefficients.","0.04 m3/kg is a cited reference factor, not measured site yield.","Energy savings and bio-slurry values are modeled avoided cost/value, not verified cash receipts.","Abstract and detailed annual values conflict; preserve both.","Labor, transport, urine, washwater, TS/VS, gas quality, slurry quality, realized sales and component-level RAB are incomplete.","First-year total includes capital, maintenance and OPEX; it is not recurring OPEX or HPP."]),
+      runtimeEligible:false,gameParameterApproved:false
+    }),
+    pinrangBiogas:Object.freeze({
+      caseId:"DUAMPANUA-PINRANG-BIOGAS-INVESTMENT-2024",
+      sourceId:"DUAMPANUA-PINRANG-BIOGAS-INVESTMENT-2024",
+      sourceUrl:"https://jurnal.unigal.ac.id/mimbaragribisnis/article/view/12671",
+      sourceLocator:"Andi Sitti Halimah (2024), Mimbar Agribisnis 10(1), pp.914-920; pp.4-6",
+      referenceYear:2024,facilityType:"government_assisted_group_cattle_manure_biogas",
+      alternatives:Object.freeze([
+        Object.freeze({installation:1,cattleHead:8,manureInputKgPerDay:170,reportedGasCapacityM3PerDay:10,referenceGasPotentialM3PerDay:170*0.04,capexRp:82410000,year1OpexRp:15300000,year1PaidLaborRp:7200000,year1CattleFeedCostRp:8100000,capexPerHeadRp:82410000/8}),
+        Object.freeze({installation:2,cattleHead:12,manureInputKgPerDay:225,reportedGasCapacityM3PerDay:13,referenceGasPotentialM3PerDay:225*0.04,capexRp:75375000,year1OpexRp:18000000,year1PaidLaborRp:7200000,year1CattleFeedCostRp:10800000,capexPerHeadRp:75375000/12})
+      ]),
+      referenceGasYieldM3PerKgManure:0.04,
+      limits:Object.freeze(["Government-assisted group installations; CAPEX is not a market turnkey quotation.","Reference gas potential differs from reported installed capacity and is not actual measured output.","Year-one OPEX includes cattle feed; separate feed from digester operating costs.","Unpaid group labor, grant value, fertilizer bag mass, measured gas yield and actual sales are missing."]),
+      runtimeEligible:false,gameParameterApproved:false
+    })
+  });
+  function getFacilityWasteEconomicPreview(caseId){
+    const row=facilityWasteEvidence[String(caseId||"")];
+    return row||null;
+  }
+  const api=Object.freeze({source,categories,profiles,facilityWasteEvidence,getFacilityWasteEconomicPreview,getProfileForCommodity,enterpriseCensusSource,enterpriseMetrics,enterpriseCostProfiles,getEnterpriseCensusEvidenceForCommodity,broilerAcademicEvidence,getBroilerAcademicEvidence,enterpriseCensus2023,enterpriseCensus2024Methodology,enterpriseCensus2025,dairyEnterprise2025});
   if(root.REAL_ECONOMIC_DATA&&typeof root.REAL_ECONOMIC_DATA==="object"){
     root.REAL_ECONOMIC_DATA.livestockCostStructure2024=Object.freeze({source,period:"2024",unit:source.unit,denominator:source.denominator,categories,records:profiles});
     root.REAL_ECONOMIC_DATA.livestockEnterpriseCensus2024=Object.freeze({source:enterpriseCensusSource,period:"2024",collectionYear:"2025",metrics:enterpriseMetrics,nationalCostSharesPct:enterpriseMetrics.nationalCostSharesPct,costProfiles:enterpriseCostProfiles});
