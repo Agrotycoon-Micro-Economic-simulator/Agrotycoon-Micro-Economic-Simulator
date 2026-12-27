@@ -6013,6 +6013,111 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-SUBSTRATE-AA-KAEWTAPEE-2025-IJAS-24-1",
+      "sourceType": "academic_publication",
+      "title": "Evaluation of amino acid digestibility of black soldier fly larvae reared on different substrates in caecectomised laying hens",
+      "creatorPublisher": "Kaewtapee et al.; Italian Journal of Animal Science 24(1), 1189-1198",
+      "sourceLocator": "https://doi.org/10.1080/1828051X.2025.2505205",
+      "publishedAt": "2025-05-20",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-SUBSTRATE-CHITIN-C01",
+          "claimType": "ingredient",
+          "statement": "Estimated chitin in BSFL reared on chicken feed, tofu residue, cassava pulp and pineapple peel was 48, 46, 42 and 59 g/kg DM respectively; pineapple-peel larvae had higher estimated chitin and lower amino-acid digestibility than chicken-feed larvae.",
+          "locator": "Italian Journal of Animal Science 24(1) (2025), abstract and discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-SUBSTRATE-HARVEST-C01",
+          "claimType": "yield",
+          "statement": "Reported harvest ages were day 17 for chicken-feed/tofu-residue larvae, day 20 for cassava-pulp larvae and day 23 for pineapple-peel larvae.",
+          "locator": "Italian Journal of Animal Science 24(1) (2025), discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-LAYING-HEN-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "Amino-acid digestibility was measured in caecectomised laying hens, not broilers; estimated chitin and cross-species coefficients are not direct broiler feed parameters.",
+          "locator": "Italian Journal of Animal Science 24(1) (2025), methods and study design.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-CHITIN-IN-VITRO-BONOMINI-2024-FRI-196",
+      "sourceType": "academic_publication",
+      "title": "Black soldier fly (Hermetia illucens L.) whole and fractionated larvae: In vitro protein digestibility and effect of lipid and chitin removal",
+      "creatorPublisher": "Bonomini, Prandi & Caligiani; Food Research International 196, 115102",
+      "sourceLocator": "https://doi.org/10.1016/j.foodres.2024.115102",
+      "publishedAt": "2024-11",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-BONOMINI-CHITIN-PROTEIN-SOLUBILIZATION-C01",
+          "claimType": "ingredient",
+          "statement": "In an INFOGEST in-vitro digestion assay, protein isolate achieved 84.0% protein solubilization and 61.1% degree of hydrolysis, while the chitin-rich fraction achieved 38.4% and 41.2% respectively.",
+          "locator": "Food Research International 196 (2024), abstract; DOI 10.1016/j.foodres.2024.115102.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BONOMINI-IN-VITRO-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "The INFOGEST experiment is in-vitro and fractionation-specific; it does not establish in-vivo broiler SID or a whole-larvae chitin penalty coefficient.",
+          "locator": "Food Research International 196 (2024), methods and abstract.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-DRYING-ENERGY-MUNGCHU-2026-INSECTS-17-10",
+      "sourceType": "academic_publication",
+      "title": "Drying Kinetics, Apparent Moisture Diffusivity, and Energy Performance of Black Soldier Fly Larvae in a Rotating-Tray Hot-Air Dryer",
+      "creatorPublisher": "Mungchu et al.; Insects 17(10), 984",
+      "sourceLocator": "https://doi.org/10.3390/insects17100984",
+      "publishedAt": "2026-09-23",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-MUNGCHU-DRYER-BATCH-ENERGY-C01",
+          "claimType": "cost_structure",
+          "statement": "A 12 kg BSFL batch dryer at 60 C and 10 rpm consumed 9.350 kWh over 10 h; at 70 C and 10 rpm it consumed 9.328 kWh over 6.5 h. Specific energy consumption was 4.61 and 4.60 MJ/kg water removed respectively.",
+          "locator": "Insects 17(10) (2026), abstract, Methods and Table 1; DOI 10.3390/insects17100984.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-MUNGCHU-DRYER-QUALITY-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "The study did not evaluate microbial lethality, water activity, nutrient retention, protein digestibility, lipid oxidation or commercial food/feed suitability; its values apply to the tested 12 kg dryer batch and operating conditions.",
+          "locator": "Insects 17(10) (2026), abstract and limitations.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
