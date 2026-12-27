@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 130);
+  assert.equal(registry.sourceRecords.length, 131);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -28,6 +28,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PLN-BUSINESS-ELECTRICITY-TARIFF-Q4-2026'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'INDONESIA-INDUSTRIAL-DRYER-MARKET-LISTINGS-2026'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'INDONESIA-ORGANIC-WASTE-PROCESSING-MARKET-LISTINGS-2026'));
   const kementanConsumer=registry.sourceRecords.find(source=>source.sourceRecordId==='KEMENTAN-CONSUMER-PRICE-2020-2024-TABLES-5-2-5-3');
   assert.ok(kementanConsumer);
   assert.equal(kementanConsumer.verificationStatus,'reviewed_unverified');
