@@ -28,7 +28,8 @@
     "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion.",
     "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted.",
     "2026-12-27 added Asiry et al. 2026 Saudi laboratory trial: five laying-hen-feed/VFW mixtures, six replicates × 200 larvae, 1.5 kg substrate/replicate, 16-day test; full Table 4 FCR/substrate reduction, Table 5 stage-by-substrate chitin, Table 8 frass total NPK and Table 9 feed-only economic efficiency captured. Higher VFW increased substrate reduction but worsened FCR; 100% VFW raised fibre and impaired feed conversion. Saudi currency and feed-only economic scope remain research-only; no Indonesia prices, HPP, farm profit, recipe or runtime coefficients promoted.",
-    "2026-12-27 added official PLN business tariff schedule for Q4 2026, cross-checked against PLN's no-adjustment announcement. B-1 450/900 VA block and load charges, B-1 1300/2200–5500 VA, B-2 6600 VA–200 kVA and B-3 WBP/LWBP formula captured. Tariff is period-bound; local PPJ/admin charges excluded. This source does not supply machine kWh consumption, HPP, or a game parameter."
+    "2026-12-27 added official PLN business tariff schedule for Q4 2026, cross-checked against PLN's no-adjustment announcement. B-1 450/900 VA block and load charges, B-1 1300/2200–5500 VA, B-2 6600 VA–200 kVA and B-3 WBP/LWBP formula captured. Tariff is period-bound; local PPJ/admin charges excluded. This source does not supply machine kWh consumption, HPP, or a game parameter.",
+    "2026-12-27 added seven Indonesian dryer asking-price observations from Indonetwork, Indotrading and PT Raja Ampat Indotim. Prices are unverified listings with mixed VAT treatment and mostly unknown capacity/energy; they are not formal quotes, landed CAPEX, BSF suitability or runtime defaults. Registry now 130 source records / 0 recipes."
   ],
   "sourceRecords": [
     {
@@ -6339,6 +6340,84 @@
           "claimType": "disclaimer",
           "statement": "The published base tariff does not by itself include location-specific PPJ, administration fees, connection charges or all possible reactive-energy adjustments; the tariff class must be read from the actual PLN subscription.",
           "locator": "Permen ESDM No. 7/2024, Lampiran III; invoice-specific charges require local evidence.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "INDONESIA-INDUSTRIAL-DRYER-MARKET-LISTINGS-2026",
+      "sourceType": "marketplace_listing",
+      "title": "Indonesian industrial dryer marketplace and supplier asking-price observations",
+      "creatorPublisher": "Indonetwork, Indotrading, PT. Raja Ampat Indotim supplier product page",
+      "sourceLocator": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729; https://www.indotrading.com/changdongindonesia/mesin-rotary-dryer-changdong-cdi-rd06-p1812119.aspx; https://www.indotrading.com/hinokajayamachinery/mesin-rotary-dryer-p226876.aspx; https://www.rajaampatindotim.com/mesin-pengering-199654; https://www.indotrading.com/hinokaalsindoteknik",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "market_price_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "DRYER-CHANGDONG-CDI-MRD06-PRICE-C01",
+          "claimType": "price",
+          "statement": "Indonetwork listed Changdong CDI-MRD06 rotary dryer at Rp98,000,000 per unit; listing updated 17 February 2026; VAT status not stated in captured listing.",
+          "locator": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-CHANGDONG-CDI-RD06-PRICE-C01",
+          "claimType": "price",
+          "statement": "Indotrading listed Changdong CDI-RD06 rotary dryer at Rp108,780,000 per unit including VAT; listing updated 1 March 2026.",
+          "locator": "https://www.indotrading.com/changdongindonesia/mesin-rotary-dryer-changdong-cdi-rd06-p1812119.aspx",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-HINOKA-HJMM100MDR-PRICE-C01",
+          "claimType": "price",
+          "statement": "Indotrading listed Hinoka HJmM 100 MDR rotary dryer at Rp140,000,000 per unit excluding VAT; listing updated 15 December 2025; captured dimensions 6,000 × 1,000 mm but no verified capacity or energy use.",
+          "locator": "https://www.indotrading.com/hinokajayamachinery/mesin-rotary-dryer-p226876.aspx",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-RAI-RD700-PRICE-C01",
+          "claimType": "price",
+          "statement": "PT Raja Ampat Indotim product page displayed RAI-RD700 rotary dryer at Rp97,117,118 per unit excluding VAT; capacity and energy were not captured.",
+          "locator": "https://www.rajaampatindotim.com/mesin-pengering-199654",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-RAI-BD750D-PRICE-C01",
+          "claimType": "price",
+          "statement": "PT Raja Ampat Indotim product page displayed RAI-BD 750 D flat-bed dryer at Rp84,234,235 per unit excluding VAT; capacity and energy were not captured.",
+          "locator": "https://www.rajaampatindotim.com/mesin-pengering-199654",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-RAI-PTB1500-PRICE-C01",
+          "claimType": "price",
+          "statement": "PT Raja Ampat Indotim product page displayed RAI-PTB 1500 flat-bed dryer at Rp123,873,874 per unit excluding VAT; capacity and energy were not captured.",
+          "locator": "https://www.rajaampatindotim.com/mesin-pengering-199654",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-HINOKA-HAT309RD-PRICE-C01",
+          "claimType": "price",
+          "statement": "Indotrading listed Hinoka HAT 309 RD rotary dryer at Rp147,000,000 per unit excluding VAT; listing updated 13 July 2026; capacity and energy were not disclosed in captured listing.",
+          "locator": "https://www.indotrading.com/hinokaalsindoteknik",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "DRYER-MARKETPLACE-CAPACITY-LIMIT-C01",
+          "claimType": "scope_limitation",
+          "statement": "The captured asking-price listings do not establish BSF wet-larvae throughput, batch capacity, inlet/outlet moisture, kWh/batch, thermal fuel consumption, installation, warranty or delivered CAPEX; they are not formal quotations or accepted transaction prices.",
+          "locator": "Cross-review of the seven listed product observations; technical fields are null in the research dataset.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
