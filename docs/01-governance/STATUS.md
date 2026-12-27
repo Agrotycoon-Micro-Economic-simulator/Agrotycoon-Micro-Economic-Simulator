@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: 3adb2b447900bc207c8b0f7f9f2004e635350902
+latest_code_test_sha: fac388bd62debf079a6d4eb3e39bc5c9d44e8924
 latest_research_data_sha: 738157247c93fb00bd596202fb87b8a682571f79
 latest_bsf_trial_data_sha: 738157247c93fb00bd596202fb87b8a682571f79
-latest_ci_run_id: 52081177212
-latest_ci_result: success_exact_sha
+latest_ci_run_id: 52088300010
+latest_ci_result: pending_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-live-larvae-and-indonesian-feed-cost-expansion.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
