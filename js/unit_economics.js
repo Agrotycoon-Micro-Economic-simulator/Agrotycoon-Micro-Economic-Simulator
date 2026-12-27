@@ -506,6 +506,7 @@
       },
       inputBreakdown,
       logisticsBreakdown,
+      electricityBreakdown,
       assumptions: {
         currency: scenario.currency || "IDR",
         wasteRate: scenario.wasteRate,
