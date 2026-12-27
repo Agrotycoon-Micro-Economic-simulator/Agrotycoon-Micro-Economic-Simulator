@@ -47,3 +47,11 @@ The official Kementan 2025 price book was opened directly. Table 5.1 (printed p.
 - Machine-readable records: `data/research/kementan-pusdatin-livestock-producer-prices-2025.json`; extraction and arithmetic audit: `KEMENTAN_PUSDATIN_LIVESTOCK_PRODUCER_PRICES_2025.md`.
 - The unweighted mean of 12 displayed monthly values is marked as a derived QA statistic, not an official annual average. December/December growth rates are preserved as printed.
 - AT-042 remains open for direct numeric extraction from the BPS 2025 publication and province-level validation.
+
+
+## 2026-12-27 — BPS rural-price survey 2025 metadata
+
+- `BPS_RURAL_PRICE_SURVEY_METADATA_2025.md` and `data/research/bps-rural-price-survey-metadata-2025.json` preserve SIRUSA activity 88253, 38-province scope, 400 declared sample regencies/cities, the displayed 401-row locality-list discrepancy, multi-stage purposive non-probability sampling, sample/observation units, quality controls, personnel and three distinct farm-gate/BPPBM/KRT variable families.
+- This is survey-design metadata, not numeric price observations. BPS publication 06200.26009 remains unextracted at numeric-table level; no values were inferred or imported from Kementan.
+- Distinct activity ID 82527 (Survei Harga Produsen di Indonesia) is explicitly not joined to activity 88253.
+- A dedicated regression guards the discrepancy, variable IDs/scopes and non-runtime gate.
