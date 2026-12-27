@@ -13,3 +13,4 @@ Destination: relevant design requirements in 05-game-design and validation gates
 - Machine-readable evidence: `data/research/youtube-vidiq-broiler-farm-case-studies-2023-2024.json`, `data/research/academic-broiler-production-economics-indonesia-2025-2026.json`, `data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json`.
 
 - [Broiler West Sumatra cost-composition translation](BROILER_WEST_SUMATRA_COST_COMPOSITION_TRANSLATION_2026.md): four-case per-kg liveweight cost decomposition from published cycle totals and cost shares; derived research preview only.
+- [BSF poultry-feed production and financial translation](BSF_POULTRY_FEED_FINANCIAL_TRANSLATION_2026.md): Jember case with capacity/utilization, maggot mass intensity, HPP/spread, investment, NPV/IRR/BEP, ten-year cashflow and sensitivity conflicts; research-only, no BOM or runtime promotion.
