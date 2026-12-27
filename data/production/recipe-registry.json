@@ -36,7 +36,8 @@
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
     "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll.",
     "2026-12-27 legal update: UU No. 27 Tahun 2026 (effective 28 Oct 2026) now governs wage preview rules. Pasal 144 sets a national 50% UMP/UMK agreement floor for qualifying micro/small enterprises; Pasal 142 requires UMSK above UMK; Pasal 115–117 provides overtime rules. Older Banten/Jabar micro-small regional wording is historical where inconsistent.",
-    "Correction: micro/small 50% wage floor is now a national rule under UU No. 27 Tahun 2026 Pasal 144, effective 28 October 2026; Banten 2027 is aligned, not unique. Historical 2026 regional wording is superseded where inconsistent."
+    "Correction: micro/small 50% wage floor is now a national rule under UU No. 27 Tahun 2026 Pasal 144, effective 28 October 2026; Banten 2027 is aligned, not unique. Historical 2026 regional wording is superseded where inconsistent.",
+    "2026-12-27 added official payroll overhead source: Perpres 117/2026 JKN, BPJS Ketenagakerjaan PPU rates, Kemnaker 2026 THR circular and UU 27/2026 overtime rules. Registry now 133 source records / 0 recipes. JP ceiling, micro/small BPJS Health lower base, JKK risk class and public-holiday overtime remain unresolved."
   ],
   "sourceRecords": [
     {
@@ -7039,6 +7040,116 @@
           "locator": "UU No. 27 Tahun 2026, Pasal 115–117; effective 28 October 2026.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "INDONESIA-EMPLOYER-PAYROLL-OVERHEAD-2026",
+      "sourceType": "official_statistics",
+      "title": "Indonesia employer payroll overhead: BPJS, THR and overtime legal benchmarks",
+      "creatorPublisher": "JDIH Sekretariat Negara, BPJS Ketenagakerjaan, JDIH Kemnaker",
+      "sourceLocator": "https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+Perpres+Nomor+117+Tahun+2026.pdf&fl=P20672&l=uploads; https://www.bpjsketenagakerjaan.go.id/landing-pages/pu; https://jdih.kemnaker.go.id/peraturan/detail/2983/surat-edaran-menteri-nomor-m-3-hk-04-00-iii-2026; https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "BPJS-HEALTH-PPU-RATE-2026-C01",
+          "claimType": "cost",
+          "statement": "Perpres No. 117/2026 sets PPU JKN contributions at 5% of monthly wage: 4% employer and 1% employee.",
+          "locator": "Perpres 117/2026, Pasal 117.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-HEALTH-PPU-CAP-2026-C01",
+          "claimType": "cost",
+          "statement": "Perpres No. 117/2026 caps the PPU JKN wage base at Rp12,000,000/month and sets the lower base at UMP/UMK, with a micro/small enterprise exception whose floor awaits actuarial determination.",
+          "locator": "Perpres 117/2026, Pasal 122.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-JHT-RATE-C01",
+          "claimType": "cost",
+          "statement": "BPJS Ketenagakerjaan JHT contribution is 5.7% of wage: 3.7% employer and 2% employee.",
+          "locator": "BPJS Ketenagakerjaan official Penerima Upah page, JHT section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-JKK-RATE-C01",
+          "claimType": "cost",
+          "statement": "JKK contribution is employer-paid and ranges from 0.24% to 1.74% of wage according to workplace risk class.",
+          "locator": "BPJS Ketenagakerjaan official Penerima Upah page, JKK section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-JKM-RATE-C01",
+          "claimType": "cost",
+          "statement": "JKM contribution is 0.3% of monthly wage and paid by employer.",
+          "locator": "BPJS Ketenagakerjaan official Penerima Upah page, JKM section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-JP-RATE-C01",
+          "claimType": "cost",
+          "statement": "JP contribution is 3% of wage: 2% employer and 1% employee; BPJS page describes mandatory JP for formal workers in medium and large companies. Current 2026 wage ceiling is not verified in this dataset.",
+          "locator": "BPJS Ketenagakerjaan official Penerima Upah page, JP section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BPJS-JKP-NO-ADDITIONAL-C01",
+          "claimType": "methodology",
+          "statement": "JKP does not add a separate employer or employee contribution; BPJS states it is funded by the Central Government and sourced from JKK.",
+          "locator": "BPJS Ketenagakerjaan official Penerima Upah page, JKP section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "THR-MINIMUM-SERVICE-2026-C01",
+          "claimType": "cost",
+          "statement": "Kemnaker 2026 THR circular requires payment for employees with at least one month continuous service; entitlement is one month wage for service at least 12 months and proportional for service below 12 months.",
+          "locator": "SE Menaker No. M/3/HK.04.00/III/2026, 2 March 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "THR-PAYMENT-DEADLINE-2026-C01",
+          "claimType": "methodology",
+          "statement": "THR must be paid in full, not in installments, no later than seven days before the religious holiday.",
+          "locator": "SE Menaker No. M/3/HK.04.00/III/2026, 2 March 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-WORKING-TIME-C01",
+          "claimType": "methodology",
+          "statement": "UU No. 27/2026 sets ordinary work time at 7 hours/day and 40 hours/week for a six-day week or 8 hours/day and 40 hours/week for a five-day week.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 115.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-OVERTIME-PAY-C01",
+          "claimType": "cost",
+          "statement": "UU No. 27/2026 requires employee consent and written/digital employer instruction for overtime; ordinary limits are 4 hours/day and 18 hours/week; first overtime hour is 1.5× hourly wage and each subsequent hour 2×; hourly wage is basic wage plus fixed allowances divided by 173.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 116–117.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PAYROLL-OVERHEAD-UNKNOWN-C01",
+          "claimType": "scope_limitation",
+          "statement": "JP wage ceiling, BPJS Health micro/small lower wage base, JKK risk-class mapping, daily/piece-rate THR normalization, 2027 THR circular and public-holiday/rest-day overtime multipliers are not fully resolved; keep null and block automatic payroll totals until inputs and rules are verified.",
+          "locator": "Current official BPJS, Perpres 117/2026, Kemnaker 2026 circular and UU 27/2026 sources.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
         }
       ]
     }
