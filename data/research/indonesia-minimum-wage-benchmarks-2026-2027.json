@@ -173,6 +173,20 @@
       "province": "Banten",
       "rule": "A company unable to meet UMK may request an exception; the decision specifies bipartite agreement and external audit requirements.",
       "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    },
+    {
+      "ruleId": "JABAR-MICRO-SMALL-2026",
+      "year": 2026,
+      "province": "Jawa Barat",
+      "rule": "The 2026 Jabar UMK decision excepts micro and small enterprises from the UMK floor; the decision does not state a numeric minimum percentage for this exception.",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"
+    },
+    {
+      "ruleId": "JABAR-UMSK-2027-PENDING",
+      "year": 2027,
+      "province": "Jawa Barat",
+      "rule": "Jawa Barat issued a separate UMSK 2027 decision; sectoral rates must be mapped to KBLI, region and business scale before any applicable wage floor can be calculated. The full sector table is not yet ingested.",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/info/produk/66667"
     }
   ],
   "exclusions": [
@@ -180,6 +194,7 @@
     "THR, BPJS employer contributions, overtime, allowances, transport, meals, recruitment, training and paid leave are not included.",
     "Sectoral minimum wages (UMSK/UMSP) are not represented; they require KBLI and region-specific sector matching.",
     "Daily experimental game wages are not automatically replaced by these legal monthly benchmarks.",
-    "For micro/small enterprise eligibility outside the explicit Banten rules captured here, legal review is required."
+    "For micro/small enterprise eligibility outside the explicit Banten rules captured here, legal review is required.",
+    "Jawa Barat UMSK 2027 has a separate sectoral decision and is not included in the 12 base UMP/UMK values; exact KBLI mapping is pending."
   ]
 }
