@@ -810,7 +810,24 @@
       westSumatraPerKg:Object.freeze(westSumatraPerKg),
       bsfBusinessCases:Object.freeze(bsf),
       feedingTrials:evidence.feedingTrials,
-      observedEnvelope:Object.freeze({fcr:[1.51,2.245],broilerFeedSharePct:[64.66,74.3],westSumatraBepRpPerKg:[17985,19553]}),
+      observedEnvelope:Object.freeze({
+        commercialFarmPerformance:Object.freeze({
+          fcr:[1.51,1.63],
+          sourceStudies:Object.freeze(["MALANG-BIOWEBCONF-2026","SRAGEN-JIPT-2025","BANJARMASIN-JTERNAK-2025"]),
+          interpretation:"Farm production studies only; distinct locations, housing systems, scales and study periods."
+        }),
+        feedingTrialTreatments:Object.freeze({
+          fcr:[1.512,2.245357],
+          sourceStudies:Object.freeze(["UDAYANA-BROILER-BSF-2024","UDAYANA-BROILER-BSF-2025","ANDALAS-BROILER-BSF-2026"]),
+          interpretation:"Treatment-level trial outcomes; not interchangeable with commercial farm performance and not a runtime target."
+        }),
+        broilerFeedSharePct:Object.freeze({
+          range:[65.69,74.3],
+          sourceStudies:Object.freeze(["WESTSUMATRA-JUPET-2026","MALANG-BIOWEBCONF-2026"]),
+          interpretation:"Study-specific feed cost shares; not a universal default."
+        }),
+        westSumatraBepRpPerKg:[17985,19553]
+      }),
       limitations:evidence.limitations,
       runtimeEligible:false,gameParameterApproved:false,recipeEligible:false,empiricalObservationsMutated:false
     });
