@@ -933,6 +933,7 @@
       bsfBusinessCases:Object.freeze(bsf),
       feedingTrials:Object.freeze(feedingTrialComparisons),
       nutrientStudies:evidence.nutrientStudies||Object.freeze([]),
+      substrateStudies:evidence.substrateStudies||Object.freeze([]),
       economicStudies:evidence.economicStudies||Object.freeze([]),
       observedEnvelope:Object.freeze({
         commercialFarmPerformance:Object.freeze({
