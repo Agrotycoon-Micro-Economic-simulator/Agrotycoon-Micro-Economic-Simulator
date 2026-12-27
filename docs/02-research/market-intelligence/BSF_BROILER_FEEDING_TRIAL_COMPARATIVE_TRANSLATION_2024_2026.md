@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This note translates five BSF broiler feeding trials into treatment-level differences against each study's own zero-inclusion control, and separately registers product-specific nutrient/energy assays and an international supply-chain economic model. It does not pool trials. Each study differs in strain, age, ration design, intervention definition, observation period, product form, and denominator.
+This note translates eight BSF broiler feeding trials into treatment-level differences against each study's own zero-inclusion control, and separately registers product-specific nutrient/energy assays and an international supply-chain economic model. It does not pool trials. Each study differs in strain, age, ration design, intervention definition, observation period, product form, and denominator.
 
 For each reported numeric outcome:
 
@@ -154,14 +154,61 @@ The products were tested in a broiler substitution bioassay; values are product-
 
 These euro values must not be converted into Indonesian game prices, local HPP or CAPEX. The valid translation is structural: model substrate price/collection, larvae yield, processing energy, drying/milling, insect oil/frass co-products, feed formulation, bird performance, carcass yield and product-market premium as separate cost/revenue drivers, with scenario-specific sensitivity. The negative substrate price represents a paid/negative-cost substrate assumption, not a normal commodity purchase price.
 
-## 8. Cross-study interpretation and limits
+## 8. Dörper et al. 2024 — live larvae versus meal, oil and meal+oil
 
-1. The studies do not establish one universal inclusion level. Udayana 2024 reports statistically separated outcomes at some levels; Udayana 2025 reports no significant BW gain/FCR effect and adverse mean trends; Andalas 2026 reports no significant intake/BWG/FCR effect under a fish-meal substitution design; the 2025 UB additive trial reports improved means at low additive levels; and the 2026 Lithuania trial reports a poorer whole-trial FCR for 3% meal, with the 5% group statistically overlapping control.
+**Source:** Dörper et al., *Poultry Science* 103(4), Article 103481, DOI 10.1016/j.psj.2024.103481. Trial conducted in the Netherlands with slow-growing male Hubbard JA757 broilers.
+
+- 1,728 birds; nine diet programs; eight replicate pens per treatment; 49 days; starter, grower and finisher phases.
+- Treatment types: conventional control; live larvae; BSF meal+oil in a 2:1 ratio; meal-only; oil-only. Low/high inclusion replaced 5%/10% of expected daily dry-matter feed intake, not 5%/10% as-fed ration mass.
+- Diets were formulated to be isoenergetic and balanced for digestible essential amino acids. Live larvae were fed separately with complementary pellets; meal and oil were incorporated into feed.
+- FCR ranking reported: live larvae lowest, meal+oil next, meal-only/oil-only intermediate, control highest. Higher inclusion had lower FCR than lower inclusion. Exact treatment FCR means are not transcribed because the source reports the result graphically; all exact numeric FCR fields remain null.
+- Mortality did not differ significantly by treatment (P=0.749), diet type (P=0.850), inclusion level (P=0.189), or interaction (P=0.474).
+
+**Product-form laboratory data:** pooled live-larvae sample moisture 67.6%, true protein 39.2% of DM and crude fat 26.9% of DM. Moisture implies 32.4% DM. Derived conversion is 1 kg DM = 3.086 kg fresh larvae for this sample only. This is a sample-specific mass-balance observation, not a universal fresh-to-dry conversion. The paper reports true protein, not crude protein; do not relabel the value.
+
+## 9. Brah et al. 2025 — live larvae dose per bird
+
+**Source:** Brah et al., *International Journal of Poultry Science* 24 (2025), 85–90, DOI 10.3923/ijps.2025.85.90.
+
+- 80 unsexed COBB 500 broilers starting at 21 days; 28-day trial; 20 batches of four birds; five replicate batches per treatment.
+- Treatments: 0, 3, 6 or 9 g live BSF larvae per bird per day, supplied before the commercial feed.
+- Feed intake and FCR were not significantly affected (P>0.05); live body weight and ADG increased significantly (P<0.05) with higher live-larvae dose. Empty gizzard weight was the only reported carcass/organ trait significantly affected.
+- The accessible article page does not expose numeric treatment means for FCR, ADG or feed intake. Those values remain null. Do not convert grams/bird/day into a percentage of the ration without feed dry-matter intake.
+
+This study is evidence for a separate live-larvae feeding method, not a meal-substitution formula or an economic saving.
+
+## 10. Permana et al. 2024 — IPB Indonesian broiler performance and feed-cost case
+
+**Source:** Permana et al., *Journal of Advanced Veterinary Research* 14(6) (2024), 959–963, Tables 1, 3 and 5. The study used BSF meal supplied by PT Biomagg Indonesia; larvae were harvested at 15 days, cleaned and oven-dried at 60°C for 12 hours.
+
+- 200 Cobb broilers; four treatments; five replicates of ten birds; 35 days. Starter diet was common through day 21; treatment finisher diets ran from day 22 to 35.
+- R0: 100% commercial finisher benchmark.
+- R1: matched 0% BSF mixed-ration control (40% commercial finisher, 50% corn, 10% rice bran).
+- R2: 7.5% BSF meal (32.5% commercial finisher, 50% corn, 10% rice bran).
+- R3: 15% BSF meal (25% commercial finisher, 50% corn, 10% rice bran).
+
+Use R1, not R0, as the matched control for the BSF substitution comparison.
+
+| Treatment | BSF meal | FCR | Finisher feed cost | Total feed cost/bird | IOFCC |
+|---|---:|---:|---:|---:|---:|
+| R1 matched control | 0% | 1.66 | Rp5,804/kg | Rp21,043 | Rp4,324/kg live weight |
+| R2 | 7.5% | 1.63 | Rp5,721/kg | Rp21,424 | Rp4,479/kg live weight |
+| R3 | 15% | 1.58 | Rp5,638/kg | Rp20,505 | Rp4,804/kg live weight |
+
+Relative to R1, R2 FCR is −0.03 (−1.81%) and R3 is −0.08 (−4.82%); the study reports no significant FCR effect (P>0.05). Finisher-feed cost/kg from the table is −1.43% (R2) and −2.86% (R3), while the article text reports −1.25% and −2.51%. Preserve the text/table discrepancy. Total feed cost per bird is not monotonic: R2 costs Rp381 (+1.81%) more than R1, while R3 costs Rp538 (−2.56%) less. This demonstrates why a lower finisher price/kg cannot be assumed to lower per-bird cost without including feed consumption.
+
+IOFCC rises from Rp4,324/kg live weight at R1 to Rp4,479 (R2, +3.58%) and Rp4,804 (R3, +11.10%), but the abstract reports no significant treatment difference in IOFCC. IOFCC is income over feed and chick cost, not net farm profit.
+
+**Critical economic assumption:** the authors assumed BSF meal price equal to soybean meal price because BSF production cost fluctuated and supply was limited. Therefore the apparent cost reduction is conditional on that assumption; it is not a verified BSF purchase price or an independent Indonesian market quotation. Do not transfer it into game HPP or a fixed BSF price.
+
+## 11. Cross-study interpretation and limits
+
+1. The studies do not establish one universal inclusion level. Udayana 2024 reports statistically separated outcomes at some levels; Udayana 2025 reports no significant BW gain/FCR effect and adverse mean trends; Andalas 2026 reports no significant intake/BWG/FCR effect under fish-meal substitution; the 2025 UB additive trial reports improved means at low additive levels; the 2026 Lithuania trial reports a poorer whole-trial FCR for 3% meal, with the 5% group statistically overlapping control; Dörper 2024 reports a favorable qualitative FCR ranking for live larvae and meal+oil on a DM basis; Brah 2025 reports live-larvae dose effects on BW/ADG but not FI/FCR; and Permana-IPB 2024 reports no significant FCR or IOFCC difference with a soybean-price assumption.
 2. Udayana 2024 and 2025 use maggot flour/meal added to commercial rations; Andalas 2026 replaces a defined fish-meal share. These are different formulation interventions.
 3. The Udayana 2024 and 2025 outcomes are per bird over their respective study/treatment periods; Andalas intake and gain are weekly per bird. They must not be directly pooled or ranked without a separately validated normalization model.
 4. IOFC values are study-specific and depend on local feed cost, sale price and the study's economic boundary. They are not transferable as current game prices or profit parameters.
-5. Nutrient evidence now includes study-specific defatted-meal laboratory analysis and a broiler AME assay for defatted meal, full-fat meal and larvae fat. The 2025 UB study's rearing-media composition must not be mislabeled as larvae composition. None of these sources supplies a local batch-specific, digestible amino-acid-balanced production recipe.
-6. No fresh-to-dry conversion, digestibility adjustment, amino-acid balancing, Indonesian feed-price substitution, local CAPEX/OPEX, mortality adjustment, carcass yield, or runtime FCR is inferred.
+5. Nutrient evidence now includes study-specific defatted-meal laboratory analysis, an AME assay for defatted meal/full-fat meal/larvae fat, and a live-larvae pooled-sample moisture/protein/fat profile. Fresh larvae, meal, defatted meal, oil and meal+oil remain separate product forms. The 2025 UB study's rearing-media composition must not be mislabeled as larvae composition. None of these sources supplies a complete local batch-specific, digestible amino-acid-balanced production recipe.
+6. No universal fresh-to-dry conversion, digestibility adjustment, amino-acid balancing, Indonesian BSF market price, local CAPEX/OPEX, mortality adjustment, carcass yield, or runtime FCR is inferred.
 
 **Implementation gates:** `runtimeEligible=false`, `recipeEligible=false`, `gameParameterApproved=false`, and `crossStudyPoolingAllowed=false` for all trial comparisons. Inclusion percentages are experimental evidence levels only. No runtime price, HPP, feed BOM, ingredient ratio, FCR target or owner-approved game parameter is changed.
 
@@ -174,3 +221,6 @@ These euro values must not be converted into Indonesian game prices, local HPP o
 - Nutautaitė, M., et al. (2026). *Effects of black soldier fly (Hermetia illucens) larvae meal on growth performance, serum biochemical parameters, and intestinal characteristics in broiler chickens*. Frontiers in Animal Science. https://doi.org/10.3389/fanim.2026.2015084
 - Chobanova, S., et al. (2024). *Metabolizable Energy Value of Fat and Meals Obtained from Black Soldier Fly Larvae (Hermetia illucens) for Broiler Chickens*. Poultry, 3(3), 298–306. https://doi.org/10.3390/poultry3030022
 - Leipertz, M., Hogeveen, H., & Saatkamp, H. (2024). *Economic impact of inclusion of black soldier fly products in broiler diets: A comparison between conventional and higher animal welfare production systems in the Netherlands*. Poultry Science, 103(12), 104411. https://doi.org/10.1016/j.psj.2024.104411
+- Dörper, A., Berman, H. M., Gort, G., van Harn, J., Dicke, M., & Veldkamp, T. (2024). *Effects of different black soldier fly larvae products on slow-growing broiler performance and carcass characteristics*. Poultry Science, 103(4), 103481. https://doi.org/10.1016/j.psj.2024.103481
+- Brah, N., Moussa, H. O., Zounon, F., Abdoulaye, O., & Amadou, L. (2025). *Live Black Soldier Fly Larvae Ingestion In Broiler Chickens Growth Performance and Carcass Quality Characteristics*. International Journal of Poultry Science, 24, 85–90. https://doi.org/10.3923/ijps.2025.85.90
+- Permana, I. G., Suci, D. M., Yuwono, A. S., Firdaus, Y., Mawarni, S. R., & Rosmalia, A. (2024). *Supplementing broiler diets with black soldier fly (Hermetia illucens) as a protein source: Performance, carcass traits, viscera organ, and economic perspectives*. Journal of Advanced Veterinary Research, 14(6), 959–963.
