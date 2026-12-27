@@ -684,11 +684,11 @@ test('West Sumatra broiler financial study preserves CAPEX, per-cycle costs and 
 
 
 test('BSF maggot production economics and broiler feeding trials remain separate research-only evidence',()=>{
- const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2'];
+ const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2','ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7','ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084'];
  for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.equal(source.applicabilityScope,'direct_observation');}
  const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json'),'utf8'));
- assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,3);
+ assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,5);assert.equal(data.nutrientStudies.length,1);assert.equal(data.economicStudies.length,1);
  assert.equal(data.businessCases[0].finance.hppIDRPerKg,11655);assert.equal(data.businessCases[1].derivedChecks.hppIDRPerPackage,12706.44);assert.equal(data.businessCases[2].cost.hppIDRPerKg,6400);
- assert.equal(data.feedingTrials[0].treatments[2].fcr,1.532);assert.equal(data.feedingTrials[1].treatments[3].fcr,2.245357);assert.equal(data.feedingTrials[2].treatments[3].iofcIDRPerBird,1097);
+ assert.equal(data.feedingTrials[0].treatments[2].fcr,1.532);assert.equal(data.feedingTrials[1].treatments[3].fcr,2.245357);assert.equal(data.feedingTrials[2].treatments[3].iofcIDRPerBird,1097);assert.equal(data.feedingTrials[3].treatments[4].fcr,1.50);assert.equal(data.feedingTrials[4].treatments[2].fcrWholeTrial,1.74);
  assert.equal(data.runtimeParametersPromoted,false);assert.equal(data.recipesCreated,0);
 });
