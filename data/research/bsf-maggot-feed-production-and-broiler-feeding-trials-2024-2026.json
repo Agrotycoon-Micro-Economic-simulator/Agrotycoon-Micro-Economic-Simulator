@@ -1672,6 +1672,73 @@
           "handling": "retain_fraction_identity"
         }
       ]
+    },
+    {
+      "studyId": "BSF-CHITIN-POPULATION-LIFE-STAGE-FUTUREFOODS-2024",
+      "title": "Compositional, volatile, and structural features of Hermetia illucens (black soldier fly) flours: The effect of population and life stages",
+      "authors": [
+        "A. K. (authors listed in source metadata; full author list not yet transcribed)"
+      ],
+      "journal": "Future Foods",
+      "volume": "9",
+      "articleNumber": "100320",
+      "publishedYear": 2024,
+      "doi": "10.1016/j.fufo.2024.100320",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666833524000261",
+      "studyType": "direct analytical chitin assay and proximate composition; freeze-dried BSF flour",
+      "design": {
+        "populations": [
+          "Greek wild-derived population",
+          "Portuguese commercial population"
+        ],
+        "lifeStages": [
+          "late-instar larvae",
+          "pupae"
+        ],
+        "rearingDiet": "wheat bran and cornmeal 1:1 with 60% water",
+        "sampleMassG": 500,
+        "analyticalReplicates": 3,
+        "chitinMethod": "defatting with hexane; acid/alkali treatment; gravimetric alkali-chitin recovery"
+      },
+      "chitinResults": {
+        "table1PctDryBasis": {
+          "greekLarvae": {
+            "mean": 8.4,
+            "sd": 0.2
+          },
+          "portugueseLarvae": {
+            "mean": 9.74,
+            "sd": 0.66
+          },
+          "portuguesePupae": {
+            "mean": 13.05,
+            "sd": 0.68
+          }
+        },
+        "narrativePctDryBasis": {
+          "greekLarvae": 8.89,
+          "portugueseLarvae": 10.17,
+          "portuguesePupae": 13.8
+        },
+        "reportedSignificance": "Population difference between larvae was not significant (p>0.05); Portuguese pupae chitin was significantly higher than Portuguese larvae (p<0.05)."
+      },
+      "qualityFlags": [
+        {
+          "flag": "table_narrative_chitin_value_conflict",
+          "detail": "Results narrative reports 8.89%, 10.17% and 13.80% dry basis; Table 1 reports 8.40±0.20%, 9.74±0.66% and 13.05±0.68%.",
+          "handling": "retain_both_transcriptions; do_not_select_single_calibration_value_without_author_or_table_image_reconciliation"
+        },
+        {
+          "flag": "substrate_and_population_scope",
+          "detail": "Both populations were reared on the same wheat-bran/cornmeal artificial diet; this paper does not estimate chitin response to commercial organic waste substrates.",
+          "handling": "do_not_transfer_to_market_waste_or_feed_streams"
+        },
+        {
+          "flag": "not_broiler_digestibility",
+          "detail": "The study measured composition and structure, not broiler growth, SID or feed conversion.",
+          "handling": "no_broiler_chitin_penalty_or_feed_inclusion_parameter"
+        }
+      ]
     }
   ],
   "economicStudies": [
@@ -1763,11 +1830,6 @@
       },
       "qualityFlags": [
         {
-          "flag": "output_period_denominator_unresolved",
-          "detail": "Abstract reports 16.16 tonnes/day substrate potential and 44.61 tonnes fresh larvae plus 53.85 tonnes frass, but does not clearly align the output period and denominator to the daily substrate figure.",
-          "handling": "do_not_calculate_bioconversion_yield_or_mass_balance"
-        },
-        {
           "flag": "profit_period_and_scenario_unresolved",
           "detail": "Profit range Rp58.1-969.6 million is not sufficiently specified in the accessible abstract for annual/monthly or per-site normalization.",
           "handling": "retain_as_unscaled_reported_range_only"
@@ -1776,8 +1838,102 @@
           "flag": "waste_composition_sampling_window",
           "detail": "Waste composition was sampled over four days; do not treat proportions as year-round municipal composition.",
           "handling": "retain_short_sampling_period"
+        },
+        {
+          "flag": "cycle_basis_resolved_from_full_text",
+          "detail": "Full text Tables 6, 8, 9 and 10 establish 16.16 tonnes/day substrate potential and 226.216 tonnes per 14-day cycle, with wet/dry larvae and frass outputs reported in Table 8.",
+          "handling": "use_14_day_cycle_as_study_specific_mass_balance; do_not_generalize"
+        },
+        {
+          "flag": "frass_price_internal_conflict",
+          "detail": "Table 9 prose says Rp3,000/kg while the price cell is Rp32,000/kg; reported revenue divided by 53,853 kg implies Rp3,000/kg.",
+          "handling": "retain_conflicting_source_value; block frass price calibration"
+        },
+        {
+          "flag": "scaled_capex_opex_scenario",
+          "detail": "Table 10 full-scale investment/O&M are extrapolated scenario values with distinct fresh/dried product cost boundaries, not verified facility quotes.",
+          "handling": "research_only; do_not_promote_capex_or_hpp"
         }
-      ]
+      ],
+      "cycleBasis": {
+        "cycleDays": 14,
+        "reportedSubstrateTonnesPerCycle": 226.22,
+        "morePreciseSubstrateTonnesPerCycle": 226.216,
+        "substratePotentialTonnesPerDay": 16.16,
+        "reportedTable8Total": {
+          "wetLarvaeTonnes": 44.61,
+          "dryLarvaeTonnes": 16.03,
+          "wetFrassTonnes": 53.85,
+          "dryFrassTonnes": 20.72
+        },
+        "cityRows": {
+          "surabaya": {
+            "substrateTonnesPer14Days": 176.45,
+            "wetLarvaeTonnes": 34.79,
+            "dryLarvaeTonnes": 12.5,
+            "wetFrassTonnes": 42,
+            "dryFrassTonnes": 16.16
+          },
+          "sidoarjo": {
+            "substrateTonnesPer14Days": 49.77,
+            "wetLarvaeTonnes": 9.81,
+            "dryLarvaeTonnes": 3.53,
+            "wetFrassTonnes": 11.85,
+            "dryFrassTonnes": 4.56
+          }
+        },
+        "derivedMassRatiosPctOfSubstrate": {
+          "wetLarvae": 19.72,
+          "dryLarvae": 7.09,
+          "wetFrass": 23.81,
+          "dryFrass": 9.16,
+          "derivation": "Table 8 total output divided by 226.216 tonnes substrate per 14-day cycle; study-specific, not a universal biological conversion factor."
+        },
+        "interpretation": "Full text resolves the cycle basis: 226.216 tonnes substrate per 14-day cycle, equivalent to about 16.16 tonnes/day. Table 8 reports wet/dry larvae and frass outputs. The rounded daily and cycle totals differ by rounding (16.16×14=226.24 vs 226.216)."
+      },
+      "economicScenarios": {
+        "sourcePricesIDRPerKg": {
+          "freshLarvae": 10000,
+          "driedLarvae": 85000,
+          "frassNarrative": 3000,
+          "frassTablePrinted": 32000,
+          "frassRevenueImpliedByTable": 3000
+        },
+        "perCycle": {
+          "freshLarvae": {
+            "quantityKg": 44608,
+            "revenueIDR": 446076876
+          },
+          "driedLarvae": {
+            "quantityKg": 16025,
+            "revenueIDR": 1362140161
+          },
+          "freshFrass": {
+            "quantityKg": 53853,
+            "revenueIDR": 161557704
+          }
+        },
+        "scaledScenario": {
+          "freshLarvae": {
+            "investmentIDR": 10633410718,
+            "operatingMaintenanceIDR": 549545681,
+            "incomeIDR": 607634580,
+            "profitIDR": 58088900
+          },
+          "driedLarvae": {
+            "investmentIDR": 15646863333,
+            "operatingMaintenanceIDR": 554091330,
+            "incomeIDR": 1523697865,
+            "profitIDR": 969606535
+          }
+        },
+        "limitations": [
+          "Table 9 prose reports frass price Rp3,000/kg, but the price cell is printed Rp32,000/kg; Table 9 revenue Rp161,557,704 for 53,853 kg implies Rp3,000/kg. Preserve Rp32,000 as a source conflict and do not use it as a market price.",
+          "Table 10 full-scale investment and O&M are scenario projections based on pilot cost methodology, not a verified supplier quotation or audited operating account.",
+          "Fresh-larvae and dried-larvae scenarios exclude or include different process costs; compare only within their stated scenario boundaries.",
+          "The study reports 14-day cycle outputs; annual throughput, seasonality, utilization and year-round waste supply are not established."
+        ]
+      }
     }
   ],
   "processingStudies": [
@@ -1889,6 +2045,51 @@
           "detail": "Higher temperatures shortened drying but nutritional retention was not measured.",
           "handling": "retain_as_energy_performance_only"
         }
+      ]
+    },
+    {
+      "studyId": "IPB-ROTARY-DRYER-MAGGOT-PERFORMANCE-ALGHIFARI-2026",
+      "title": "Uji Performansi Mesin Pengering Tipe Rotary Dryer untuk Pengeringan Maggot Black Soldier Fly",
+      "authors": [
+        "Muhamad Dava Al Ghifari"
+      ],
+      "supervisor": [
+        "Agus Sutejo"
+      ],
+      "institution": "IPB University",
+      "publicationType": "undergraduate thesis",
+      "publishedYear": 2026,
+      "url": "https://repository.ipb.ac.id/handle/123456789/179665",
+      "studyType": "indirect-heated batch rotary dryer performance and production-cost evaluation",
+      "design": {
+        "rotationalSpeedRpm": [
+          10,
+          15,
+          20
+        ],
+        "dryingTimeMinutes": [
+          30,
+          45,
+          60
+        ],
+        "replicatesPerCondition": 3,
+        "motorRatedPowerW": 200,
+        "nominalTheoreticalCapacityKgPerBatch": 22.81
+      },
+      "reportedBestCondition": {
+        "rotationalSpeedRpm": 10,
+        "dryingTimeMinutes": 60,
+        "finalMoisturePct": 9.08,
+        "standardReference": "SNI 01-2715-1996",
+        "actualOperationalCapacityKgPerBatch": 4,
+        "reportedHppIDRPerKg": 26316,
+        "breakEvenProductionKgPerYear": 263
+      },
+      "limitations": [
+        "Full-text PDF endpoint redirects to repository authentication; only the repository abstract/metadata was accessible in this review.",
+        "Heater energy, batch inlet moisture, batch outlet mass, cycle energy and detailed HPP component breakdown are not exposed in the abstract; kWh/batch and comparable drying cost remain null.",
+        "Actual capacity 4 kg/batch is substantially below theoretical 22.81 kg/batch due to 200 W motor torque limitation and material friction; do not use theoretical capacity as actual throughput.",
+        "SNI moisture compliance in the abstract does not independently establish microbial lethality, water activity, oxidation stability or feed safety."
       ]
     }
   ]
