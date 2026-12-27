@@ -29,7 +29,8 @@
     "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted.",
     "2026-12-27 added Asiry et al. 2026 Saudi laboratory trial: five laying-hen-feed/VFW mixtures, six replicates × 200 larvae, 1.5 kg substrate/replicate, 16-day test; full Table 4 FCR/substrate reduction, Table 5 stage-by-substrate chitin, Table 8 frass total NPK and Table 9 feed-only economic efficiency captured. Higher VFW increased substrate reduction but worsened FCR; 100% VFW raised fibre and impaired feed conversion. Saudi currency and feed-only economic scope remain research-only; no Indonesia prices, HPP, farm profit, recipe or runtime coefficients promoted.",
     "2026-12-27 added official PLN business tariff schedule for Q4 2026, cross-checked against PLN's no-adjustment announcement. B-1 450/900 VA block and load charges, B-1 1300/2200–5500 VA, B-2 6600 VA–200 kVA and B-3 WBP/LWBP formula captured. Tariff is period-bound; local PPJ/admin charges excluded. This source does not supply machine kWh consumption, HPP, or a game parameter.",
-    "2026-12-27 added seven Indonesian dryer asking-price observations from Indonetwork, Indotrading and PT Raja Ampat Indotim. Prices are unverified listings with mixed VAT treatment and mostly unknown capacity/energy; they are not formal quotes, landed CAPEX, BSF suitability or runtime defaults. Registry now 130 source records / 0 recipes."
+    "2026-12-27 added seven Indonesian dryer asking-price observations from Indonetwork, Indotrading and PT Raja Ampat Indotim. Prices are unverified listings with mixed VAT treatment and mostly unknown capacity/energy; they are not formal quotes, landed CAPEX, BSF suitability or runtime defaults. Registry now 130 source records / 0 recipes.",
+    "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes."
   ],
   "sourceRecords": [
     {
@@ -6418,6 +6419,188 @@
           "claimType": "scope_limitation",
           "statement": "The captured asking-price listings do not establish BSF wet-larvae throughput, batch capacity, inlet/outlet moisture, kWh/batch, thermal fuel consumption, installation, warranty or delivered CAPEX; they are not formal quotations or accepted transaction prices.",
           "locator": "Cross-review of the seven listed product observations; technical fields are null in the research dataset.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "INDONESIA-ORGANIC-WASTE-PROCESSING-MARKET-LISTINGS-2026",
+      "sourceType": "marketplace_listing",
+      "title": "Indonesian biodigester, composting, shredding and organic-waste press market observations",
+      "creatorPublisher": "Kencanaonline, Indotrading / PT Astro Pandu Perkasa, Indonetwork / PT Changdong Indonesia Utama",
+      "sourceLocator": "https://kencanaonline.com/produk/biodigester-digester-pencerna-sampah-biogas-sawah-portabel-padi-polibeg-slurry-biogas-bahan-bakar-kompor-rumah-kolam-portabel-biogas-rumah-digester-biogas-portabel-raktor-biogas-pupuk-reakto/; https://kencanaonline.com/biodigester-reaktor-biogas/; https://www.indotrading.com/ptastropanduperkasa/mesin-pencacah-komposmesin-pemilah-sampah-organik-dan-anorganik-type-150-p1796083.aspx; https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "market_price_observation",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "unverified_media_lead",
+      "claims": [
+        {
+          "claimId": "KPS-1000L-BIODIGESTER-PACKAGE-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "KPS 1000L biodigester package was displayed at Rp21,539,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/produk/biodigester-digester-pencerna-sampah-biogas-sawah-portabel-padi-polibeg-slurry-biogas-bahan-bakar-kompor-rumah-kolam-portabel-biogas-rumah-digester-biogas-portabel-raktor-biogas-pupuk-reakto/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-1000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 1000L digester was displayed at Rp17,939,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-1150L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 1150L biodigester was displayed at Rp13,379,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-3000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 3000L digester was displayed at Rp11,939,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-5000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 5000L digester was displayed at Rp21,539,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-7000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 7000L digester was displayed at Rp29,939,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BD-9000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 9000L digester was displayed at Rp35,939,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BIOELECTRIC-BD3000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 3000L bioelectric installation was displayed at Rp39,539,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BIOELECTRIC-BD5000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 5000L bioelectric installation was displayed at Rp53,939,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BIOELECTRIC-BD7000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 7000L bioelectric installation was displayed at Rp69,539,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BIOELECTRIC-BD9000L-KENCANA-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "BD 9000L bioelectric installation was displayed at Rp75,539,950 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://kencanaonline.com/biodigester-reaktor-biogas/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "COMPOST-SHREDDER-TYPE150-ASTRO-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "Type 150 compost shredder/separator was displayed at Rp24,975,000 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://www.indotrading.com/ptastropanduperkasa/mesin-pencacah-komposmesin-pemilah-sampah-organik-dan-anorganik-type-150-p1796083.aspx",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "COMPOST-CHOPPER-CD-APPO500E-CHANGDONG-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "CD-APPO500 E compost chopper was displayed at Rp27,750,000 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "HAMMERMILL-CD-HM250-CHANGDONG-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "CD-HM250 hammer mill was displayed at Rp25,000,000 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ORGANIC-WASTE-PRESS-CHANGDONG-2026-PRICE-C01",
+          "claimType": "price",
+          "statement": "Organic waste press was displayed at Rp65,000,000 per unit/package in a public supplier or marketplace listing; VAT treatment and quotation validity must be read from the corresponding listing, and this is not a purchase quote.",
+          "locator": "https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KPS-1000L-ORGANIC-WASTE-CAPACITY-C01",
+          "claimType": "capacity",
+          "statement": "Kencanaonline's KPS 1000L product page claims an organic-waste conversion capacity of 25 kg/day; its included FMM grinder is separately described as 75 kg/day, so subsystem and digester capacities must not be conflated.",
+          "locator": "Kencanaonline KPS 1000L product page, product description and specification.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "KPS-1000L-GAS-OUTPUT-BASIS-C01",
+          "claimType": "scope_limitation",
+          "statement": "The KPS 1000L product page says it can produce 1 m3 biogas but does not state a clear time basis; do not treat this as 1 m3/day.",
+          "locator": "Kencanaonline KPS 1000L product page, included digester description.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BD-3000-9000L-OUTPUT-C01",
+          "claimType": "capacity",
+          "statement": "Kencanaonline category page seller claims daily biogas output of 6, 9, 12 and 18 m3/day for BD 3000L, BD 5000L, BD 7000L and BD 9000L respectively; feedstock mass basis and independent test evidence are not supplied.",
+          "locator": "Kencanaonline Biodigester & Reaktor Biogas category page, capacity and daily output section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BIOGAS-CAPEX-EXCLUSIONS-C01",
+          "claimType": "scope_limitation",
+          "statement": "Kencanaonline states listed digester prices exclude 11% VAT, installation, civil works (excavation, pond and shelter) and mobilization; optional grinder, purifier, pumps, compressor and gas flow meter may add cost.",
+          "locator": "Kencanaonline Biodigester & Reaktor Biogas category page, notes and package options.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "COMPOST-TYPE150-CAPACITY-C01",
+          "claimType": "capacity",
+          "statement": "Indotrading listing claims Type 150 compost shredder/separator capacity approximately 800 kg/hour with diesel 8 HP or electric motor 5.5–10 HP; listing showed stock 0 and update 10 February 2026.",
+          "locator": "Indotrading PT Astro Pandu Perkasa Type 150 listing.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WASTE-EQUIPMENT-NONCOMPARABILITY-C01",
+          "claimType": "disclaimer",
+          "statement": "Seller listings have mixed scopes and unverified capacities; they do not establish BSF frass suitability, digestate quality, biogas yield per kg, compost yield, kWh consumption, warranty or delivered CAPEX.",
+          "locator": "Cross-review of 15 public market observations; unknown technical fields remain null.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
