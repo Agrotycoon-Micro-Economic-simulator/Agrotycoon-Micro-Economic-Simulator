@@ -95,6 +95,36 @@ Source: https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.p
 
 **New national legal source:** UU No. 27 Tahun 2026, Articles 115–117 (working time and overtime), 140 (UMP/UMK and tenure), 142 (sectoral wage above regional floor), 144 (micro/small 50% agreement floor) and 146 (wage structure and scale): https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf.
 
+### Employer payroll overhead: BPJS, THR and overtime
+
+The existing `js/staff.js` now exposes separate research-preview helpers for employer payroll overhead, THR entitlement and ordinary-workday overtime. These are not automatically posted into payroll or HPP.
+
+| Component | Employer | Employee | Basis / gate |
+|---|---:|---:|---|
+| BPJS Kesehatan (PPU) | 4% | 1% | 5% total; wage base capped at Rp12m/month. Non-micro/small lower base uses UMP/UMK; micro/small lower base remains null pending actuarial determination under Perpres 117/2026. |
+| JHT | 3.7% | 2% | Monthly wage base |
+| JKK | 0.24–1.74% | 0% | Employer-paid; exact rate requires verified workplace risk class |
+| JKM | 0.3% | 0% | Employer-paid |
+| JP | 2% | 1% | BPJS describes mandatory JP for formal workers in medium/large companies; current 2026 wage ceiling not verified, so explicit capped wage base is required |
+| JKP | No additional contribution | No additional contribution | BPJS states no separate contribution; funded by Central Government and sourced from JKK |
+
+**THR:** the 2026 Kemnaker circular requires payment for employees with at least one month continuous service. Service of 12 months or more receives one month of wage; 1–11 months receives a proportional amount (service months / 12 × one month wage). It must be paid in full, not installments, no later than seven days before the religious holiday. The 2027 circular had not been published as of 27 December 2026.
+
+**Overtime under UU No. 27 Tahun 2026:** ordinary working time is 7 hours/day and 40 hours/week for a six-day schedule, or 8 hours/day and 40 hours/week for a five-day schedule. Overtime requires employee consent and written/digital employer instruction; ordinary limits are 4 hours/day and 18 hours/week. The first overtime hour is 1.5× hourly wage and each following hour is 2×. Hourly wage base is (basic wage + fixed allowances) / 173. Rest-day/public-holiday multipliers and sector-specific exceptions are separate and are not implemented in the ordinary-workday preview.
+
+**Engine gates**
+- `previewEmployerPayrollCost` calculates BPJS employer/employee components but returns a partial total when JKK risk class, JP applicability or JP capped wage base is missing.
+- `previewThrEntitlement` returns entitlement and monthly accrual separately; it does not create a cash payment.
+- `previewOvertimeCost` requires consent and written/digital order and blocks ordinary hours above 4/day or 18/week.
+- JKK risk class is never inferred from commodity/KBLI. JP ceiling, BPJS Health micro/small lower base, daily/piece-rate THR normalization, 2027 THR circular and holiday/rest-day overtime remain null or blocked.
+- Existing experimental daily wages and payroll cash are unchanged. No statutory overhead is automatically added to game HPP or runtime.
+
+**Official sources**
+- Perpres 117/2026 JKN: https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+Perpres+Nomor+117+Tahun+2026.pdf&fl=P20672&l=uploads.
+- BPJS Ketenagakerjaan PPU contribution rates: https://www.bpjsketenagakerjaan.go.id/landing-pages/pu.
+- Kemnaker THR circular 2026: https://jdih.kemnaker.go.id/peraturan/detail/2983/surat-edaran-menteri-nomor-m-3-hk-04-00-iii-2026.
+- UU 27/2026 overtime: https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf (Articles 115–117).
+
 ### Existing staff-engine integration
 
 The existing `js/staff.js` now exposes `minimumWageBenchmark(regionId, year)`, `sectoralWageBenchmark(regionId, kbliCode, year)` and `previewMinimumWageCompliance(...)`. The helper applies the national 50% UMP/UMK agreement floor to qualifying micro/small enterprises nationwide, handles wage-structure-and-scale cases for 1+ year service, and uses exact Jabar 2026 UMSK rows only where unambiguous and above UMK. It does not change daily wages or payroll automatically.
