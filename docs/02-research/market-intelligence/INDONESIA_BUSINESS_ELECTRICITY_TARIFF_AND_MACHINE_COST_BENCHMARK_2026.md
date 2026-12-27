@@ -116,7 +116,7 @@ The existing `js/staff.js` now exposes separate research-preview helpers for emp
 - `previewEmployerPayrollCost` calculates BPJS employer/employee components but returns a partial total when JKK risk class, JP applicability or JP capped wage base is missing.
 - `previewThrEntitlement` returns entitlement and monthly accrual separately; it does not create a cash payment.
 - `previewOvertimeCost` requires consent and written/digital order and blocks ordinary hours above 4/day or 18/week.
-- JKK risk class is never inferred from commodity/KBLI. JP ceiling, BPJS Health micro/small lower base, daily/piece-rate THR normalization, 2027 THR circular and holiday/rest-day overtime remain null or blocked.
+- JKK risk class is never inferred from commodity/KBLI. JP ceiling, BPJS Health micro/small lower base, PPh 21 gross-up/withholding, daily/piece-rate THR normalization, 2027 THR circular and holiday/rest-day overtime remain null or blocked.
 - Existing experimental daily wages and payroll cash are unchanged. No statutory overhead is automatically added to game HPP or runtime.
 
 **Official sources**
