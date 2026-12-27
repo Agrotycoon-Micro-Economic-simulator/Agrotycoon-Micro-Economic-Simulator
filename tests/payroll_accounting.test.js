@@ -182,10 +182,16 @@ assert.ok(partialPayroll.missingInputs.includes("JP applicability"));
 
 const microPayroll=window.AgroStaff.previewEmployerPayrollCost({
  monthlyWageBaseRp:2800000,regionId:"kota_tangerang",year:2027,businessScale:"micro_small",
- jkkRiskClass:"low",jpApplicable:false
+ bpjsKesehatanWageBaseRp:2800000,jkkRiskClass:"low",jpApplicable:false
 });
 assert.equal(microPayroll.bpjsKesehatan.wageBaseRp,2800000);
 assert.equal(microPayroll.bpjsKesehatan.employerRp,112000);
+const microPayrollUnknownHealthBase=window.AgroStaff.previewEmployerPayrollCost({
+ monthlyWageBaseRp:2800000,regionId:"kota_tangerang",year:2027,businessScale:"micro_small",
+ jkkRiskClass:"low",jpApplicable:false
+});
+assert.equal(microPayrollUnknownHealthBase.status,"payroll_overhead_preview_partial");
+assert.ok(microPayrollUnknownHealthBase.missingInputs.some(x=>x.includes("micro/small wage base")));
 
 const thr=window.AgroStaff.previewThrEntitlement({monthlyWageBaseRp:6000000,serviceMonths:6});
 assert.equal(thr.thrEntitlementRp,3000000);
