@@ -6177,7 +6177,7 @@
       "claims": [
         {
           "claimId": "ACADEMIC-IPB-ROTARY-DRYER-CAPACITY-C01",
-          "claimType": "production_capacity",
+          "claimType": "capacity",
           "statement": "Repository abstract reports an indirect-heated batch rotary dryer with actual operating capacity 4 kg/batch versus theoretical 22.81 kg/batch; a 200 W motor torque limitation and material friction were cited.",
           "locator": "IPB University repository abstract, thesis metadata and abstract lines.",
           "status": "observed",
