@@ -1196,3 +1196,20 @@ test("BPS UTP livestock cost structures normalize exact per-head records without
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="bebek").utpLivestockCostPerHeadPreview,null);
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="sapi_perah").utpLivestockCostPerHeadPreview.reported.perDenominatorHeadRp.productionCost,5094660);
 });
+
+
+test("broiler translation keeps commercial farm performance separate from feeding-trial treatment envelopes",()=>{
+  const {api}=loadRuntimeCrosswalk();
+  const broiler=api.snapshot.rows.find(row=>row.commodityId==="ayam_pedaging");
+  const preview=broiler.broilerAcademicTranslationPreview;
+  assert.ok(preview);
+  assert.deepEqual(preview.observedEnvelope.commercialFarmPerformance.fcr,[1.51,1.63]);
+  assert.deepEqual(preview.observedEnvelope.feedingTrialTreatments.fcr,[1.512,2.245357]);
+  assert.notDeepEqual(preview.observedEnvelope.commercialFarmPerformance.fcr,preview.observedEnvelope.feedingTrialTreatments.fcr);
+  assert.deepEqual(preview.observedEnvelope.broilerFeedSharePct.range,[65.69,74.3]);
+  assert.equal(preview.observedEnvelope.commercialFarmPerformance.sourceStudies.length,3);
+  assert.equal(preview.observedEnvelope.feedingTrialTreatments.sourceStudies.length,3);
+  assert.equal(preview.runtimeEligible,false);
+  assert.equal(preview.gameParameterApproved,false);
+  assert.equal(preview.recipeEligible,false);
+});
