@@ -34,7 +34,7 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.sragen.length,2);
   assert.equal(academic.westSumatra.cases.length,4);
   assert.equal(academic.bsfBusinessCases.length,3);
-  assert.equal(academic.feedingTrials.length,5);
+  assert.equal(academic.feedingTrials.length,8);
   assert.equal(academic.nutrientStudies.length,1);
   assert.equal(academic.nutrientStudies[0].products[0].ameMJPerKgDM,18.20);
   assert.equal(academic.economicStudies.length,1);
