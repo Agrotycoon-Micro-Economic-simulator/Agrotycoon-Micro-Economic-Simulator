@@ -121,6 +121,9 @@ const source2025 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYAN
 const sourceAndalas = bsfResearch.feedingTrials.find(row => row.studyId === "ANDALAS-BROILER-BSF-2026");
 const sourceUB = bsfResearch.feedingTrials.find(row => row.studyId === "UB-BROILER-MDBSFM-2025");
 const sourceLithuania = bsfResearch.feedingTrials.find(row => row.studyId === "LITHUANIA-BROILER-BSF-2026");
+const sourceDorper = bsfResearch.feedingTrials.find(row => row.studyId === "DORPER-SLOW-BROILER-BSF-PRODUCTS-2024");
+const sourceBrah = bsfResearch.feedingTrials.find(row => row.studyId === "BRAH-LIVE-BSF-BROILER-2025");
+const sourcePermana = bsfResearch.feedingTrials.find(row => row.studyId === "PERMANA-IPB-BROILER-BSF-ECONOMIC-2024");
 assert.deepEqual(source2024.treatments.map(row => row.bodyWeightGainGPerBird), [1593.25, 1642.5, 1830.25, 1868]);
 assert.deepEqual(source2024.treatments.map(row => row.statisticalGroups.fcr), ["a", "a", "b", "bc"]);
 assert.deepEqual(source2025.treatments.map(row => row.fcr), [1.884192, 2.058231, 2.142625, 2.245357]);
@@ -129,12 +132,18 @@ assert.deepEqual(sourceUB.treatments.map(row => row.fcr), [1.60, 1.57, 1.55, 1.5
 assert.equal(sourceUB.qualityFlags.find(row => row.flag === "substrate_nutrients_not_larvae_nutrients").handling, "do_not_use_table_1_as_maggot_meal_nutrient_specification");
 assert.deepEqual(sourceLithuania.treatments.map(row => row.fcrWholeTrial), [1.69, 1.78, 1.74]);
 assert.equal(sourceLithuania.nutrientProfileSource.crudeProteinPercent, 39.05);
+assert.equal(sourceDorper.nutrientProfileSource.liveLarvaeMoisturePercent, 67.6);
+assert.equal(sourceDorper.derivedMetrics.dryMatterFraction, 0.324);
+assert.equal(sourceBrah.treatments[3].fcr, null);
+assert.equal(sourcePermana.controlTreatmentId, "R1");
+assert.equal(sourcePermana.treatments[2].finisherFeedCostIDRPerKg, 5721);
+assert.equal(sourcePermana.qualityFlags.find(row => row.flag === "feed_cost_text_vs_table_conflict").handling, "retain_source_text_and_table_calculation_separately");
 assert.equal(bsfResearch.nutrientStudies[0].testProducts[0].amenMJPerKgDM, 17.40);
 assert.equal(bsfResearch.economicStudies[0].scenarios.breakEvenPriceEURPerTonneDryMatter.defattedMeal, 618);
 
 const trialRows = Array.from(preview.feedingTrials);
-assert.equal(trialRows.length, 5, "each feeding trial must remain a separate study");
-assert.deepEqual(trialRows.map(row => row.study), ["Udayana 2024", "Udayana 2025", "Andalas 2026", "Universitas Brawijaya microwave-dried BSF 2025", "Lithuania defatted BSF meal 2026"]);
+assert.equal(trialRows.length, 8, "each feeding trial must remain a separate study");
+assert.deepEqual(trialRows.map(row => row.study), ["Udayana 2024", "Udayana 2025", "Andalas 2026", "Universitas Brawijaya microwave-dried BSF 2025", "Lithuania defatted BSF meal 2026", "Dörper et al. 2024 — live larvae vs meal/oil products", "Brah et al. 2025 — live larvae dose trial", "Permana et al. 2024 — IPB broiler BSF performance and economics"]);
 assert.equal(trialRows.every(row => row.crossStudyPoolingAllowed === false && row.runtimeEligible === false && row.recipeEligible === false), true);
 assert.equal(trialRows[0].design.birds, 64);
 assert.equal(trialRows[0].design.durationWeeks, 4);
@@ -153,6 +162,15 @@ assert.equal(trialRows[4].design.productForm, "defatted BSF larvae meal powder")
 assert.equal(trialRows[4].treatments[0].comparisonToControl.fcr.absoluteDelta, 0);
 assert.ok(Math.abs(trialRows[4].treatments[1].comparisonToControl.fcr.absoluteDelta - 0.09) < 1e-12);
 assert.equal(trialRows[4].treatments[2].statisticalGroups.fcr, "ab");
+assert.equal(trialRows[5].treatments[1].comparisonToControl.fcr, null);
+assert.equal(trialRows[5].treatments[1].comparisonToControl.controlTreatmentId, "CONTROL");
+assert.equal(trialRows[6].treatments[3].comparisonToControl.fcr, null);
+assert.equal(trialRows[7].treatments[2].comparisonToControl.controlTreatmentId, "R1");
+assert.equal(trialRows[7].treatments[2].comparisonToControl.fcr.absoluteDelta, -0.03);
+assert.equal(trialRows[7].treatments[2].comparisonToControl.finisherFeedCost.absoluteDelta, -83);
+assert.equal(trialRows[7].treatments[2].comparisonToControl.totalFeedCost.absoluteDelta, 381);
+assert.equal(trialRows[7].treatments[2].comparisonToControl.iofc.absoluteDelta, 155);
+assert.match(trialRows[7].comparisonBasis, /R1 is the 0% BSF mixed-ration control/);
 assert.equal(trialRows[0].treatments[0].comparisonToControl.controlTreatmentId, "P0");
 assert.equal(trialRows[2].treatments[0].comparisonToControl.controlTreatmentId, "RA");
 
