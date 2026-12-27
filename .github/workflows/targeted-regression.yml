@@ -72,6 +72,7 @@ jobs:
       - name: Syntax-check corrected research and crosswalk runtime sources
         run: |
           node --check js/real_economic_data.js
+          node --check js/livestock_cost_structure.js
           node --check js/commodity_evidence_crosswalk.js
       - name: Run official 2024 livestock cost-structure translation regression
         run: node --test tests/livestock-cost-structure.test.js
