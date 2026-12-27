@@ -50,8 +50,9 @@
    if(!sectoral)return {ok:true,status:"sectoral_wage_mapping_required",benchmark,minimumWageRp:null,referenceAmountRp:benchmark.amountRp,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Medium/large enterprises may be subject to UMSK/UMSP; map KBLI, location and the applicable sectoral decision before comparison."};
    if(sectoral.status==="source_conflict")return {ok:true,status:"sectoral_source_conflict",benchmark,sectoral,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"The official UMSK table contains duplicate conflicting rows for this locality/KBLI."};
    if(sectoral.status==="below_umk_conflict")return {ok:true,status:"sectoral_below_umk_conflict",benchmark,sectoral,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"The captured UMSK value is below the base UMK reference; legal reconciliation is required."};
+   if(sectoral.status==="secondary_copy_pending_primary_attachment")return {ok:true,status:"sectoral_primary_attachment_verification_required",benchmark,sectoral,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"2027 UMSK row was transcribed from a secondary-hosted copy; verify the primary official signed attachment before comparing payroll."};
    const minimumWageRp=sectoral.amountRp;
-   return {ok:true,status:wage<minimumWageRp?"below_sectoral_minimum":"at_or_above_sectoral_minimum",benchmark,sectoral,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"2026 Jabar UMSK reference for exact KBLI and locality; verify legal enterprise scale and current decision before payroll use."};
+   return {ok:true,status:wage<minimumWageRp?"below_sectoral_minimum":"at_or_above_sectoral_minimum",benchmark,sectoral,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:String(input.year)+" Jabar UMSK reference for exact KBLI and locality; research preview only, not an automatic payroll or runtime rate."};
   }
   if(input.businessScale==="micro_small"){
    if(input.bipartiteAgreement!==true)return {ok:true,status:"bipartite_agreement_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"UU No. 27 Tahun 2026 Pasal 144: qualifying micro/small enterprises use a wage agreement with a floor of 50% of the applicable UMP/UMK; verify legal business-scale eligibility."};
@@ -139,10 +140,17 @@
   ["kabupaten_subang","10740","Industri makaroni dan mi",4145339,"confirmed"],
   ["kabupaten_sukabumi","01441","Peternakan unggas",4023522.30,"confirmed"],
   ["kabupaten_sukabumi","10510","Industri pengolahan susu segar dan krim",4023522.30,"confirmed"]
- ].map(([regionId,kbliCode,sectorName,amountRp,resolutionStatus])=>Object.freeze({year:2026,regionId,kbliCode,sectorName,amountRp,resolutionStatus,sourceId:"JABAR-UMSK-2026-REVISED",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",runtimeEligible:false})));
+ ].map(([regionId,kbliCode,sectorName,amountRp,resolutionStatus])=>Object.freeze({year:2026,regionId,kbliCode,sectorName,amountRp,resolutionStatus,sourceId:"JABAR-UMSK-2026-REVISED",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",runtimeEligible:false})).concat([
+  ["kota_bekasi","10801","Industri ransum pakan hewan",6515698,"secondary_copy_pending_primary_attachment"],
+  ["kota_bekasi","10750","Industri makanan dan masakan olahan",6515698,"secondary_copy_pending_primary_attachment"],
+  ["kabupaten_bekasi","10801","Industri ransum pakan hewan",6311284,"below_umk_conflict"],
+  ["kabupaten_subang","01461","Budidaya ayam ras pedaging",4103147,"secondary_copy_pending_primary_attachment"],
+  ["kabupaten_subang","01468","Pembibitan ayam ras",4103147,"secondary_copy_pending_primary_attachment"],
+  ["kabupaten_sukabumi","01468","Pembibitan ayam ras",4240038,"secondary_copy_pending_primary_attachment"],
+  ["kabupaten_cianjur","01468","Pembibitan ayam ras",3783000,"secondary_copy_pending_primary_attachment"]
+ ].map(([regionId,kbliCode,sectorName,amountRp,resolutionStatus])=>Object.freeze({year:2027,regionId,kbliCode,sectorName,amountRp,resolutionStatus,sourceId:"JABAR-UMSK-2027-SECONDARY-COPY",sourceUrl:"https://ppid.jabarprov.go.id/pages/berita/1033",runtimeEligible:false})))));
  function sectoralWageBenchmark(regionId,kbliCode,year){
-  if(Number(year)!==2026)return null;
-  const matches=SECTORAL_WAGE_BENCHMARKS.filter(item=>item.regionId===String(regionId||"")&&item.kbliCode===String(kbliCode||""));
+  const matches=SECTORAL_WAGE_BENCHMARKS.filter(item=>item.year===Number(year)&&item.regionId===String(regionId||"")&&item.kbliCode===String(kbliCode||""));
   if(!matches.length)return null;
   if(matches.length>1)return Object.freeze({status:"source_conflict",records:Object.freeze(matches),runtimeEligible:false});
   const row=matches[0],base=minimumWageBenchmark(regionId,year);
