@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: PENDING_BPS_METADATA_CI
+latest_code_test_sha: 0961e7940c7bb9e344e8ba110771c184fc18f096
 latest_research_data_sha: a77b7a677faecb2cc03918bd1c79c1cb61f75b31
-latest_ci_run_id: PENDING_BPS_METADATA_CI
-latest_ci_result: pending_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-27-feed-processing-machinery-market-snapshot.md
+latest_ci_run_id: 52074304371
+latest_ci_result: success_exact_sha
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bps-rural-price-survey-metadata.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -14,7 +14,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 
 ## Latest verified checkpoint — 27 December 2026
 
-- Active branch: `feat/production-tier-taxonomy`. Previous machinery code/test SHA `453999ce5b1b97d491dfb4d5c0500f6bb2901e3c` passed exact-SHA Actions run `52071766904` SUCCESS. New BPS survey-metadata data/test additions are pending their own exact-SHA CI.
+- Active branch: `feat/production-tier-taxonomy`. Previous machinery code/test SHA `453999ce5b1b97d491dfb4d5c0500f6bb2901e3c` passed exact-SHA Actions run `52071766904` SUCCESS. New BPS survey-metadata data/test additions passed exact-SHA Actions run `52074304371` on SHA `0961e7940c7bb9e344e8ba110771c184fc18f096`, including the dedicated metadata regression, all standalone Node suites, browser smoke and E2E.
 - Feed machinery supplier dataset now contains 17 options across forage preparation, milling/mixing, dry pellet press/drying, floating-feed extrusion, conveying and bag stitching. The four-machine dry-pellet subtotal remains Rp40.78m–Rp41.67m (Andaro alternative Rp49.83m); it is not complete facility CAPEX. AGR-DEX150 spec conflict, missing MSP-JK99 price and missing AGR-ROT300 capacity/power remain explicit.
 - New official metadata translation: BPS SIRUSA activity 88253, *Survei Harga Perdesaan di Indonesia 2025*. It records 38 provinces, 400 sample kabupaten/kota in prose, but the displayed locality list is numbered 1–401; the mismatch is retained unresolved. Sampling is multi-stage purposive non-probability; sample unit kecamatan; observation units farmers, farm workers and traders/service providers. Three variable families are explicitly separated: farm-gate output, BPPBM inputs/capital/labor/transport, and KRT rural household consumption.
 - This metadata is survey design only. It does not contain the numeric observations in BPS publication 06200.26009. The official numeric PDF/tables remain not retrieved; no 2025 BPS prices were inferred from Kementan or search snippets. Activity 82527 (general producer-price survey) is not joined to activity 88253.
