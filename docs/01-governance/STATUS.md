@@ -7,7 +7,7 @@ latest_research_data_sha: 738157247c93fb00bd596202fb87b8a682571f79
 latest_bsf_trial_data_sha: 738157247c93fb00bd596202fb87b8a682571f79
 latest_ci_run_id: 52088300010
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-live-larvae-and-indonesian-feed-cost-expansion.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-nutrient-chitin-substrate-drying-expansion.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
