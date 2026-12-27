@@ -2,8 +2,8 @@
 
 Date: 2026-12-27  
 Branch: `feat/production-tier-taxonomy`  
-Code/test SHA: `44924c9d1fb8586c60fc6c451d766d3b79546ed4`  
-Exact-SHA GitHub Actions run: `52078566735` — **SUCCESS**
+Code/test SHA: `7da92bf43f27810119d980a6c2030836adc30967`  
+Exact-SHA GitHub Actions run: `52078818248` — **SUCCESS**
 
 ## Scope completed
 
@@ -14,7 +14,8 @@ Translated the three existing broiler BSF feeding trials into treatment-vs-contr
 3. **Andalas 2026:** retained weekly per-bird feed intake and gain, FCR, per-bird IOFC, and the fish-meal substitution levels separately from final-ration BSF inclusion percentages.
 4. **Crosswalk:** added same-study zero-inclusion-control deltas and percentage deltas for available metrics. Missing metrics remain null. Study source URL/locator, design, species/strain, trial duration, treatment period, product form and measurement basis are exposed alongside the comparisons.
 5. **Tests:** expanded `tests/broiler-academic-translation.test.js` to verify denominators, design metadata, statistical groups, comparison arithmetic, missing IOFC in Udayana 2025, and research-only gates.
-6. **Research documentation:** added `docs/02-research/market-intelligence/BSF_BROILER_FEEDING_TRIAL_COMPARATIVE_TRANSLATION_2024_2026.md` and indexed it in the market-intelligence README.
+6. **Research-data integrity:** the focused regression now reads the research JSON and asserts that its source-reported 2024 gains/statistical groups, 2025 full-precision FCR values and Andalas IOFC values match the existing translated evidence registry.
+7. **Research documentation:** added `docs/02-research/market-intelligence/BSF_BROILER_FEEDING_TRIAL_COMPARATIVE_TRANSLATION_2024_2026.md` and indexed it in the market-intelligence README.
 
 ## Main translated results
 
@@ -34,7 +35,7 @@ Publisher full texts and tables were checked:
 ## Validation and correction log
 
 - First focused test run exposed a strict floating-point equality assertion: an expected delta of 34.06 was represented as 34.0600000000004. The assertion was corrected to use a numerical tolerance; source observations and calculations were not rounded or altered.
-- Exact-SHA Actions run `52078566735` on `44924c9d1fb8586c60fc6c451d766d3b79546ed4` completed **SUCCESS**, including syntax checks, focused broiler/BSF regression, all other configured Node regressions, standalone tests, browser smoke and E2E.
+- Exact-SHA Actions run `52078818248` on `7da92bf43f27810119d980a6c2030836adc30967` completed **SUCCESS**, including syntax checks, focused broiler/BSF regression with research-JSON consistency assertions, all other configured Node regressions, standalone tests, browser smoke and E2E.
 - Earlier intermediate runs failed at the same focused test during development; the final exact-SHA run passed.
 
 ## Gates and TODO
