@@ -741,3 +741,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **Legal correction 2026-12-27:** do not treat micro/small 50% wage floor as Banten-specific. UU No. 27 Tahun 2026 Pasal 144 sets the national agreement floor at 50% of applicable UMP/UMK; regional 2026 wording is historical where inconsistent.
+
+
+- **Payroll scope gate:** PPh 21 withholding/gross-up is explicitly excluded from the BPJS/THR/overtime preview. Requires PTKP, taxpayer status, TER, payroll period and gross/net scheme. Do not silently treat employee withholding as employer contribution.
