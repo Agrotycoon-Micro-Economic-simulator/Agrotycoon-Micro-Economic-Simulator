@@ -11,3 +11,5 @@ Destination: relevant design requirements in 05-game-design and validation gates
 - [Academic broiler production economics](ACADEMIC_BROILER_PRODUCTION_ECONOMICS_2025_2026.md): four Indonesian studies covering FCR, depletion, partnership economics, fixed/variable costs, CAPEX, depreciation, BEP and sensitivity.
 - [BSF maggot feed production and broiler feeding trials](BSF_MAGGOT_FEED_PRODUCTION_AND_BROILER_TRIALS_2024_2026.md): three feed/maggot business cases and three feeding trials. No complete ration BOM; no universal maggot inclusion rate.
 - Machine-readable evidence: `data/research/youtube-vidiq-broiler-farm-case-studies-2023-2024.json`, `data/research/academic-broiler-production-economics-indonesia-2025-2026.json`, `data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json`.
+
+- [Broiler West Sumatra cost-composition translation](BROILER_WEST_SUMATRA_COST_COMPOSITION_TRANSLATION_2026.md): four-case per-kg liveweight cost decomposition from published cycle totals and cost shares; derived research preview only.
