@@ -295,7 +295,7 @@
     "THR, BPJS employer contributions, overtime, allowances, transport, meals, recruitment, training and paid leave are not included.",
     "Sectoral minimum wages (UMSK/UMSP) are not represented; they require KBLI and region-specific sector matching.",
     "Daily experimental game wages are not automatically replaced by these legal monthly benchmarks.",
-    "For micro/small enterprise eligibility outside the explicit Banten rules captured here, legal review is required.",
+    "Micro/small enterprise wages follow UU No. 27 Tahun 2026 Pasal 144 nationwide: agreement and a floor of at least 50% of applicable UMP/UMK, subject to legal micro/small classification.",
     "Jawa Barat UMSK 2027 has a separate sectoral decision and is not included in the 12 base UMP/UMK values; exact KBLI mapping is pending.",
     "Jawa Barat UMSK 2026 selected KBLI values are included for reference, but not automatically applied as a payroll floor until employer scale, KBLI, locality and any conflicting table rows are verified.",
     "For payroll after 28 October 2026, apply UU No. 27 Tahun 2026 as the newer national rule: micro/small wage agreement floor is 50% of applicable UMP/UMK; older 2026 regional decision wording is historical where inconsistent."
