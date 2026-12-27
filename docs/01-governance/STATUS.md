@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: 0961e7940c7bb9e344e8ba110771c184fc18f096
-latest_research_data_sha: a77b7a677faecb2cc03918bd1c79c1cb61f75b31
-latest_ci_run_id: 52074304371
+latest_code_test_sha: 5efd1f1df975f3d44016406ae72e4a2c6bd5725f
+latest_research_data_sha: a5259ef17f5ed43cad86186700792b464e0b01ff
+latest_ci_run_id: 52077171078
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bps-rural-price-survey-metadata.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-broiler-and-bsf-economic-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -14,7 +14,8 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 
 ## Latest verified checkpoint — 27 December 2026
 
-- Active branch: `feat/production-tier-taxonomy`. Previous machinery code/test SHA `453999ce5b1b97d491dfb4d5c0500f6bb2901e3c` passed exact-SHA Actions run `52071766904` SUCCESS. New BPS survey-metadata data/test additions passed exact-SHA Actions run `52074304371` on SHA `0961e7940c7bb9e344e8ba110771c184fc18f096`, including the dedicated metadata regression, all standalone Node suites, browser smoke and E2E.
+- Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `5efd1f1df975f3d44016406ae72e4a2c6bd5725f` passed exact-SHA Actions run `52077171078` SUCCESS, including broiler West Sumatra per-kg cost composition, BSF poultry-feed financial translation, all standalone Node suites, browser smoke and E2E. Documentation-only descendants record the report, TODO and handoff.
+- Broiler West Sumatra 2026 now exposes per-kg liveweight cost composition for four closed/open × small/medium cases. BSF Jember feed-business evidence now includes production run-rate, maggot mass intensity, ten-year cashflow, BEP/NPV/IRR/Net B/C/payback and sensitivity scenarios. Both remain research-only; ingredient BOM and maggot moisture basis are unresolved, and no HPP/recipe/CAPEX/finance/game parameter is approved.
 - Feed machinery supplier dataset now contains 17 options across forage preparation, milling/mixing, dry pellet press/drying, floating-feed extrusion, conveying and bag stitching. The four-machine dry-pellet subtotal remains Rp40.78m–Rp41.67m (Andaro alternative Rp49.83m); it is not complete facility CAPEX. AGR-DEX150 spec conflict, missing MSP-JK99 price and missing AGR-ROT300 capacity/power remain explicit.
 - New official metadata translation: BPS SIRUSA activity 88253, *Survei Harga Perdesaan di Indonesia 2025*. It records 38 provinces, 400 sample kabupaten/kota in prose, but the displayed locality list is numbered 1–401; the mismatch is retained unresolved. Sampling is multi-stage purposive non-probability; sample unit kecamatan; observation units farmers, farm workers and traders/service providers. Three variable families are explicitly separated: farm-gate output, BPPBM inputs/capital/labor/transport, and KRT rural household consumption.
 - This metadata is survey design only. It does not contain the numeric observations in BPS publication 06200.26009. The official numeric PDF/tables remain not retrieved; no 2025 BPS prices were inferred from Kementan or search snippets. Activity 82527 (general producer-price survey) is not joined to activity 88253.
