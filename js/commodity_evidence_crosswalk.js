@@ -911,6 +911,7 @@
       });
       return Object.freeze({
         sourceRecordId:study.sourceRecordId,study:study.study,
+        sourceUrl:study.sourceUrl,sourceLocator:study.sourceLocator,design:study.design,
         treatments:Object.freeze(comparisonRows),significance:study.significance,
         comparisonBasis:"each treatment compared only with the zero-inclusion control in the same study",
         crossStudyPoolingAllowed:false,runtimeEligible:false,recipeEligible:false,
