@@ -2,11 +2,11 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: 0e28768e2561bbf528e41f38839cbb1eb67e638a
-latest_research_data_sha: a5259ef17f5ed43cad86186700792b464e0b01ff
-latest_ci_run_id: 52077746907
+latest_code_test_sha: 44924c9d1fb8586c60fc6c451d766d3b79546ed4
+latest_research_data_sha: fca02e2a62e209baeb010bdfdc47972c090f5718
+latest_ci_run_id: 52078566735
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-27-annur-uinsuska-bsf-cost-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-bsf-broiler-feeding-trial-comparative-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
@@ -15,6 +15,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ## Latest verified checkpoint — 27 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `0e28768e2561bbf528e41f38839cbb1eb67e638a` passed exact-SHA Actions run `52077746907` SUCCESS, including An-Nur and UIN Suska BSF cost translation, all standalone Node suites, browser smoke and E2E. Earlier broiler West Sumatra cost composition and Jember BSF financial translation remain covered by their previous exact-SHA successful runs. Documentation-only descendants record the report, TODO and handoff.
+- Three BSF broiler feeding trials now expose per-treatment deltas against their own zero-inclusion controls, with original measurement denominators and source design metadata. Udayana 2024 Table 4 significance groups are preserved per outcome; Udayana 2025 full-precision FCR and non-significant result are retained; Andalas 2026 weekly metrics and per-bird IOFC remain distinct. Exact-SHA Actions run `52078566735` passed on code/test SHA `44924c9d1fb8586c60fc6c451d766d3b79546ed4`.
 - Broiler West Sumatra 2026 now exposes per-kg liveweight cost composition for four closed/open × small/medium cases. BSF Jember feed-business evidence now includes production run-rate, maggot mass intensity, ten-year cashflow, BEP/NPV/IRR/Net B/C/payback and sensitivity scenarios. Both remain research-only; ingredient BOM and maggot moisture basis are unresolved, and no HPP/recipe/CAPEX/finance/game parameter is approved.
 - An-Nur generic BSF pellet evidence now includes per-kg/per-package cost-component previews, process/facility stages and BEP reconciliation; the fixed-cost/depreciation monthly period is not reconciled with the output period, so its derived unit HPP is blocked from comparable calibration. UIN Suska household BSF cultivation now includes 40-day/10kg batch, five-tier cage design, operating envelope, component cost per kg and avoided-purchase savings. Family labor, substrate logistics and fresh/dry mass basis remain unresolved; no game parameter is approved.
 - Feed machinery supplier dataset now contains 17 options across forage preparation, milling/mixing, dry pellet press/drying, floating-feed extrusion, conveying and bag stitching. The four-machine dry-pellet subtotal remains Rp40.78m–Rp41.67m (Andaro alternative Rp49.83m); it is not complete facility CAPEX. AGR-DEX150 spec conflict, missing MSP-JK99 price and missing AGR-ROT300 capacity/power remain explicit.
@@ -115,6 +116,7 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - Broiler video/vidIQ case studies: `docs/02-research/market-intelligence/YOUTUBE_VIDIQ_BROILER_FARM_CASE_STUDIES_2023_2024.md`
 - Broiler production economics: `docs/02-research/market-intelligence/ACADEMIC_BROILER_PRODUCTION_ECONOMICS_2025_2026.md`
 - BSF feed production and feeding trials: `docs/02-research/market-intelligence/BSF_MAGGOT_FEED_PRODUCTION_AND_BROILER_TRIALS_2024_2026.md`
+- BSF broiler treatment-vs-control translation: `docs/02-research/market-intelligence/BSF_BROILER_FEEDING_TRIAL_COMPARATIVE_TRANSLATION_2024_2026.md`
 - Machine-readable BSF evidence: `data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json`
 - BPS/Kementan reconciliation: `docs/02-research/official-statistics/BPS_KEMENTAN_2024_PRODUCER_PRICE_CROSS_SOURCE_RECONCILIATION.md`
 - Livestock-price report: `docs/01-governance/commit-reports/2026-12-26-kementan-livestock-price-tables-3a1-3b3.md`
