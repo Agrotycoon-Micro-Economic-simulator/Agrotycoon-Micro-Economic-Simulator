@@ -40,7 +40,11 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.nutrientStudies[1].ameMJPerKgDM,18.2);
   assert.equal(academic.nutrientStudies[2].products[1].amenMJPerKgDM,24.34);
   assert.equal(academic.nutrientStudies[3].standardizedIlealDigestibilityPct.tryptophan,null);
-  assert.equal(academic.substrateStudies.length,1);
+  assert.equal(academic.substrateStudies.length,2);
+  assert.equal(academic.substrateStudies[1].performance.feedConversionGFeedPerGGain[4],9.82);
+  assert.equal(academic.substrateStudies[1].chitinPctDryBasis.prepupaeBySubstrate[1],7.92);
+  assert.equal(academic.substrateStudies[1].frassNPKGPerKgDM.potassium[4],39.02);
+  assert.equal(academic.substrateStudies[1].economicEfficiencyPct[3],256.8);
   assert.equal(academic.substrateStudies[0].reportedSubstratePotentialTonnesPerDay,16.16);
   assert.equal(academic.substrateStudies[0].cycleDays,14);
   assert.equal(academic.substrateStudies[0].reportedMassBalance.wetLarvaeTonnes,44.61);
