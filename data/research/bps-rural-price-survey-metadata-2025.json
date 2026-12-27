@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "BPS-RURAL-PRICE-SURVEY-METADATA-2025",
+  "source": {
+    "publisher": "Badan Pusat Statistik (BPS), Direktorat Statistik Harga",
+    "title": "Metadata Kegiatan Statistik — Survei Harga Perdesaan di Indonesia 2025",
+    "activityId": 88253,
+    "metadataUrl": "https://sirusa.web.bps.go.id/metadata/kegiatan/5a51e675-8173-b222-0e30-5a3a0f7e54c6",
+    "relatedPublication": {
+      "title": "Statistik Harga Produsen Pertanian Subsektor Peternakan dan Perikanan 2025",
+      "publicationNumber": "06200.26009",
+      "catalogNumber": "7103013",
+      "publicationUrl": "https://www.bps.go.id/id/publication/2026/04/24/471c9fc5982e7c8927c362f8/statistik-harga-produsen-pertanian-subsektor-peternakan-dan-perikanan-2025.html",
+      "releaseDate": "2026-04-24",
+      "statedCoverage": "Monthly rural producer-price survey in 38 provinces"
+    },
+    "accessedAt": "2026-12-27",
+    "evidenceClass": "official_metadata",
+    "numericPriceTablesRetrieved": false
+  },
+  "survey": {
+    "year": 2025,
+    "name": "Survei Harga Perdesaan di Indonesia",
+    "activityId": 88253,
+    "frequency": "monthly",
+    "collectionType": "longitudinal_panel",
+    "collectionMethod": [
+      "interview"
+    ],
+    "instrument": "PAPI",
+    "declaredProvinceCoverage": 38,
+    "declaredSampleRegencyCityCount": 400,
+    "listedGeographyRows": 401,
+    "geographyCountDiscrepancy": {
+      "status": "unresolved",
+      "note": "Metadata prose declares 400 sample kabupaten/kota, while the displayed geography list is numbered 1 through 401. Preserve both source facts; do not silently drop or add a locality."
+    },
+    "declaredSampleUnit": "kecamatan",
+    "observationUnits": [
+      "petani",
+      "buruh_tani",
+      "pedagang_penyedia_jasa"
+    ],
+    "samplingDesign": "multi_stage_phase",
+    "finalStageSampling": "non_probability",
+    "selectionMethod": "purposive_sampling",
+    "qualityControls": [
+      "supervision",
+      "revisit"
+    ],
+    "nonresponseAdjustment": true,
+    "personnel": {
+      "supervisors": 403,
+      "enumerators": 819
+    },
+    "publicationFrequency": {
+      "farmer_terms_of_trade": "monthly",
+      "rural_producer_and_consumer_prices": "annual"
+    },
+    "resultLevels": [
+      "national",
+      "province",
+      "subsector"
+    ]
+  },
+  "variables": [
+    {
+      "id": 269365,
+      "name": "Harga komoditas pertanian",
+      "scope": "farm_gate_producer_output",
+      "referenceTime": "month_of_enumeration",
+      "definition": "Transaction price of agricultural production at farmer level (farm gate)."
+    },
+    {
+      "id": 269592,
+      "name": "Harga komoditas komponen BPPBM",
+      "scope": "production_cost_and_capital_goods_inputs",
+      "referenceTime": "month_of_enumeration",
+      "definition": "Prices paid by farmers for production inputs, capital goods, transport services and labor services."
+    },
+    {
+      "id": 272127,
+      "name": "Harga komoditas komponen KRT",
+      "scope": "rural_household_consumption",
+      "referenceTime": "month_of_enumeration",
+      "definition": "Prices of goods and services consumed daily by rural farm households."
+    }
+  ],
+  "interpretationControls": [
+    "Farm-gate output prices, BPPBM input/capital prices, and KRT household-consumption prices are separate variable families; never merge their stages or denominators.",
+    "The rural-price survey uses multi-stage purposive non-probability sampling. Do not assume simple random sampling or infer a population-weighted mean from the metadata.",
+    "The 2025 metadata supports the survey design and variable semantics; it does not contain the numeric price observations from publication 06200.26009.",
+    "The publication catalogue states 38-province monthly coverage, but the numeric 2025 publication PDF/tables remain not retrieved and not transcribed.",
+    "Do not join activity 82527 (Survei Harga Produsen di Indonesia) to this rural farm-gate publication: it is a distinct producer-price survey metadata record."
+  ],
+  "status": {
+    "researchOnly": true,
+    "runtimeEligible": false,
+    "gameParameterApproved": false,
+    "numericExtractionStatus": "blocked_official_pdf_not_retrieved",
+    "ownerApprovalRequiredForGameParameters": true
+  }
+}
