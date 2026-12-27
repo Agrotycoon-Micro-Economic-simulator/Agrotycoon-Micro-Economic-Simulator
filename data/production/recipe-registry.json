@@ -6614,7 +6614,7 @@
       "sourceType": "official_statistics",
       "title": "Official UMP/UMK monthly minimum wage benchmarks for Jabodetabek, 2026–2027",
       "creatorPublisher": "JDIH DKI Jakarta, JDIH Jawa Barat, JDIH Banten",
-      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf",
+      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033",
       "accessedAt": "2026-12-27",
       "sourceContext": "official_statistic",
       "verificationStatus": "corroborated",
@@ -6748,6 +6748,22 @@
           "locator": "Scope of UMP/UMK decrees and separate UMSK/UMSP instruments.",
           "status": "observed",
           "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "WAGE-JABAR-MICRO-SMALL-2026-C01",
+          "claimType": "scope_limitation",
+          "statement": "Jawa Barat 2026 UMK decision excepts micro and small enterprises from the UMK floor; the decision does not specify a numeric percentage floor for that exception.",
+          "locator": "Kepgub Jawa Barat No. 561.7/Kep.862-Kesra/2025, Diktum Keenam.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-JABAR-UMSK-2027-C01",
+          "claimType": "scope_limitation",
+          "statement": "Jawa Barat's 2027 UMSK decision covers 470 sectors across 20 regencies/cities and applies to medium and/or large-scale companies; exact wage values require matching KBLI and district/city from the decision attachment.",
+          "locator": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026; official PPID release 27 November 2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
         }
       ]
     }
