@@ -99,3 +99,14 @@ Exact-SHA Actions run **52088300010** passed on code/test SHA `fac388bd62debf079
 - Canonical evidence registry: v1.4.0, 127 source records / 0 recipes.
 - Existing livestock evidence API exposes the new chitin and IPB dryer studies and the resolved Fitriana 14-day mass balance. Regression coverage now asserts these values and preserves the source conflicts.
 - No recipe, chitin penalty, frass price, universal conversion yield, dryer kWh/batch, HPP, CAPEX, feed BOM or runtime parameter was promoted.
+
+
+### Asiry et al. 2026 — VFW substrate, chitin, frass and feed economics
+
+- *Bulletin of Entomological Research* 116(3), 355–370; DOI `10.1017/S0007485326100777`; Saudi laboratory trial.
+- Compared 0/25/50/75/100% vegetable-and-fruit waste replacing laying-hen feed; six replicates × 200 larvae; 1.5 kg wet substrate per replicate; day 7–23; substrate moisture standardized to ~65%.
+- Table 4: substrate reduction 67.2/78.7/82.9/89.4/89.4%, while FCR worsened 4.31/6.06/6.99/9.59/9.82 g feed/g gain; survival 97–99%. Higher substrate reduction is not better FCR.
+- Table 5: substrate-level chitin 5.51/5.73/4.88/5.21/5.02% DM; larvae 3.54% and prepupae 7.10%; substrate-stage interaction p<0.0001. Retain assay-specific values; do not pool with other chitin studies.
+- Table 8 frass total N/P/K ranges: N 14.03–16.26, P 26.59–27.38, K 33.21–39.02 g/kg DM. No plant-available fraction or field fertiliser efficacy measured.
+- Table 9 feed-only economic efficiency 256.8–360.6%; other costs were held constant. Saudi riyal values and feeding-cost-only formula are not Indonesian HPP or complete farm profit.
+- Added to the existing substrate evidence collection, canonical source registry and regression tests. No Indonesian price, recipe, HPP, chitin penalty, frass sales price or runtime parameter promoted.
