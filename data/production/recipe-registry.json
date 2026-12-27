@@ -5859,6 +5859,160 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-PREPUPAE-AME-SID-MAHMOUD-2025-BPS-66-5",
+      "sourceType": "academic_publication",
+      "title": "The apparent metabolisable energy and ileal amino digestibility of black soldier fly (Hermetia illucens) pre-pupae meal for broiler chickens",
+      "creatorPublisher": "Mahmoud & Ravindran; British Poultry Science 66(5)",
+      "sourceLocator": "https://doi.org/10.1080/00071668.2025.2467938",
+      "publishedAt": "2025-10",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-MAHMOUD-BSFP-AME-C01",
+          "claimType": "ingredient",
+          "statement": "Broiler pre-pupae meal AME was 18.2 MJ/kg DM and AMEn 16.7 MJ/kg DM; SID coefficients were lysine 83%, methionine 89%, threonine 82%, valine 82%, tryptophan 85%, arginine 87%, and mean amino acids 82%.",
+          "locator": "British Poultry Science 66(5) (2025), abstract; DOI 10.1080/00071668.2025.2467938.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-MAHMOUD-BSFP-STAGE-C01",
+          "claimType": "disclaimer",
+          "statement": "The tested product is pre-pupae meal; its life stage and assay-specific digestibility must remain separate from generic larval meal evidence.",
+          "locator": "British Poultry Science 66(5) (2025), study scope and methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-FULLFAT-AME-SID-ALAFIF-2025-PS-104-10",
+      "sourceType": "academic_publication",
+      "title": "Assessment of apparent metabolizable energy, and ileal amino acid digestibility of full-fat black soldier fly larvae (Hermetia illucens) in broiler chickens",
+      "creatorPublisher": "Alafif et al.; Poultry Science 104(10), 105506",
+      "sourceLocator": "https://doi.org/10.1016/j.psj.2025.105506",
+      "publishedAt": "2025-10",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-ALAFIF-BSFL-AME-STREAMS-C01",
+          "claimType": "ingredient",
+          "statement": "Full-fat BSFL AME/AMEn were 23.14/22.95, 24.54/24.34 and 22.53/22.35 MJ/kg DM for waste streams A, H and L respectively.",
+          "locator": "Poultry Science 104(10) (2025), abstract; DOI 10.1016/j.psj.2025.105506.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ALAFIF-BSFL-SID-C01",
+          "claimType": "ingredient",
+          "statement": "Across tested waste streams, overall SID of amino acids ranged 86.77-89.17%; lysine 89.14-90.15%, methionine 88.66-90.02%, threonine 81.48-84.76%, and valine 87.38-90.01%.",
+          "locator": "Poultry Science 104(10) (2025), abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ALAFIF-BSFL-STREAM-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "AME values are retained by substrate stream; digestibility differences among the three streams were not significant. Do not pool product energy values or claim stream-level digestibility effects.",
+          "locator": "Poultry Science 104(10) (2025), abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-SID-KAEWTAPEE-2026-ANIMALS-16-3",
+      "sourceType": "academic_publication",
+      "title": "Standardized Ileal Digestibility of Protein and Amino Acids in Black Soldier Fly Larvae and Duckweed in Broiler Chickens",
+      "creatorPublisher": "Kaewtapee et al.; Animals 16(3), 461",
+      "sourceLocator": "https://doi.org/10.3390/ani16030461",
+      "publishedAt": "2026-02-01",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-BSFL-COMPOSITION-C01",
+          "claimType": "ingredient",
+          "statement": "Kasetsart microwave-dried BSFL sample contained 391 g/kg DM crude protein, 95 g/kg DM ether extract, 112 g/kg DM ash, 165 g/kg DM NDF and 90 g/kg DM ADF.",
+          "locator": "Animals 16(3) (2026), Table 1 and Results; DOI 10.3390/ani16030461.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-BSFL-SID-C01",
+          "claimType": "ingredient",
+          "statement": "BSFL crude-protein SID was 89.0%; essential amino-acid SID ranged 90.0-96.0%, with histidine 90.0% and threonine 96.0%. Tryptophan was not determined.",
+          "locator": "Animals 16(3) (2026), abstract and Results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-KAEWTAPEE-BSFL-AGE-PROCESS-C01",
+          "claimType": "disclaimer",
+          "statement": "The assay used microwave-dried Kasetsart BSFL and ileal collection at broiler day 35; product batch, processing and bird age must be retained.",
+          "locator": "Animals 16(3) (2026), Methods and Discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-SUBSTRATE-MAPPING-FITRIANA-2025-PRESIPITASI-22-3",
+      "sourceType": "academic_publication",
+      "title": "Mapping the Potential of Organic Waste as a Bioconversion Substrate for Black Soldier Fly Larvae (BSFL) in Surabaya City and Sidoarjo Regency",
+      "creatorPublisher": "Fitriana et al.; Jurnal Presipitasi 22(3), 865-880",
+      "sourceLocator": "https://doi.org/10.14710/presipitasi.v22i3.865-880",
+      "publishedAt": "2025-11-30",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-FITRIANA-SUBSTRATE-POTENTIAL-C01",
+          "claimType": "yield",
+          "statement": "Regional mapping reports 16.16 tonnes/day potential organic substrate, alongside reported fresh larvae output 44.61 tonnes and frass 53.85 tonnes; output period and denominator are not clearly aligned in the accessible abstract.",
+          "locator": "Jurnal Presipitasi 22(3) (2025), abstract; DOI 10.14710/presipitasi.v22i3.865-880.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-FITRIANA-SUBSTRATE-COMPOSITION-C01",
+          "claimType": "ingredient",
+          "statement": "Four-day waste sampling reported market-waste categories including dark green vegetables 26.5%, other vegetables 64.1%, year-round fruits 53.9%, and rejected bread averaging 2.6-2.7 kg/day.",
+          "locator": "Jurnal Presipitasi 22(3) (2025), abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-FITRIANA-MASS-BALANCE-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "Do not derive substrate-to-larvae conversion, frass ratio, annual output or normalized profit until output periods, scenario basis and denominators are reconciled from the full article.",
+          "locator": "Jurnal Presipitasi 22(3) (2025), accessible abstract; methods/tables require full-text verification.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
