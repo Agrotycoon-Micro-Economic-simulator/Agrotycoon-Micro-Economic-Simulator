@@ -38,7 +38,41 @@ The existing `js/unit_economics.js` now has a tariff-preview helper and accepts 
 
 The adapter is evidence-backed but remains preview-only: `runtimeEligible=false`; it does not create a tariff class automatically, does not infer kWh, and does not add local taxes. B-3 WBP/LWBP calculation remains deliberately unsupported until the actual load profile and K factor are supplied.
 
-## 3. Publicly displayed dryer asking prices — not quotations
+## 3. Official monthly UMP/UMK baseline — 2026 and 2027
+
+The 2027 decisions have already been signed and become effective **1 January 2027**. Because the current project date is 27 December 2026, retain both 2026 and 2027 values as separate year-specific records; do not use the 2027 values for payroll dated in 2026.
+
+| Region | Instrument | 2026 monthly floor | 2027 monthly floor |
+|---|---|---:|---:|
+| DKI Jakarta | UMP | Rp5,729,876 | Rp6,136,941 |
+| Kota Bekasi | UMK | Rp5,999,443 | Rp6,480,058 |
+| Kabupaten Bekasi | UMK | Rp5,938,885 | Rp6,427,656 |
+| Kota Tangerang | UMK | Rp5,399,405.69 | Rp5,750,389.31 |
+| Kabupaten Tangerang | UMK | Rp5,210,377 | Rp5,580,783 |
+| Kota Tangerang Selatan | UMK | Rp5,247,870 | Rp5,556,970 |
+
+**Primary legal sources**
+- DKI Jakarta: Kepgub No. 1142/2025 (2026) and No. 1270/2026 (2027): https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026 and https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf.
+- Jawa Barat: Kepgub No. 561/Kep.862-Kesra/2025 (2026) and No. 561/Kep.740-Kesra/2026 (2027): https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf and https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf.
+- Banten: Kepgub No. 703/2025 (2026) and No. 714/2026 (2027): https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf and https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf.
+
+### Translation and legal-scope rules
+
+1. The cited UMP/UMK decisions apply to employees with service under one year. For service of one year or more, employers must use a wage structure and scale; do not treat the UMK as the complete wage schedule for experienced employees.
+2. Banten's 2026 decision excepts micro and small enterprises from UMK by agreement between employer and worker; its 2026 decree does not state a numeric 50% floor.
+3. Banten's 2027 decision excepts micro and small enterprises from UMK and states that agreed wages must be at least 50% of the applicable UMK. It also provides an exception-request route with bipartite agreement and external audit requirements for qualifying companies.
+4. Do not generalize Banten's special rule to DKI or Jawa Barat without checking the applicable national and regional rules and confirming the business's legal scale classification.
+5. Sectoral minimum wages (UMSK/UMSP) are not included. Before applying them, map the enterprise's actual KBLI, location, business scale and sectoral decision.
+6. UMP/UMK is monthly wage floor evidence, not total employer payroll cost. THR, BPJS employer contributions, overtime, paid leave, meal/transport allowances, recruitment, training and replacement labor remain separate cost lines.
+7. Do not divide the monthly amount into a daily wage automatically. Actual work schedule, payroll basis, paid leave and statutory rules must be modelled separately.
+
+### Existing staff-engine integration
+
+The existing `js/staff.js` now exposes `minimumWageBenchmark(regionId, year)` and `previewMinimumWageCompliance(...)`. The helper is a source-backed compliance preview for the covered regions only. It distinguishes under-one-year employees, wage-structure-and-scale cases, Banten micro/small agreements and unverified micro/small legal regimes elsewhere.
+
+The current role `dailyWage` values remain experimental game assumptions and are **not overwritten** by monthly UMP/UMK data. The preview does not change hiring, payroll, game cash, employee wage or runtime eligibility. Payroll overhead and UMSK remain separate pending data.
+
+## 4. Publicly displayed dryer asking prices — not quotations
 
 A separate scan of Indonesian listings found the following asking prices. They are not normalized CAPEX because VAT status, capacity, throughput and installation scope differ.
 
@@ -63,7 +97,7 @@ The Changdong CDI-MRD06 listing also shows related equipment prices: CD-APPO500 
 
 **Interpretation:** the seven dryer prices are useful as a procurement lead range only. They are not an equipment price range for a comparable capacity class: some are rotary, some flat-bed, tax treatment differs, and the listings do not establish wet-larvae batch capacity or energy use. Do not average, price-normalize per kg/hour, or assign any as CAPEX defaults.
 
-## 4. Machine and supplier research leads — not quotations
+## 5. Machine and supplier research leads — not quotations
 
 The following are local supplier/manufacturer leads surfaced in the Jakarta–Bekasi–Tangerang area. Listings establish business presence or broad product categories only; they do **not** establish a BSF-compatible machine model, price, throughput, energy consumption, food/feed-grade suitability, warranty, spare-parts support or delivered CAPEX.
 
@@ -84,7 +118,7 @@ The following are local supplier/manufacturer leads surfaced in the Jakarta–Be
 - Warranty, service response, spare parts, consumables, preventive maintenance schedule and expected useful life.
 - Acceptance test using the actual BSF material and target moisture; do not accept catalogue capacity as demonstrated capacity.
 
-## 5. Waste-treatment options: composting, biodigester and bioelectric listings
+## 6. Waste-treatment options: composting, biodigester and bioelectric listings
 
 The following observations support a future player choice between disposal, composting and anaerobic digestion. These are seller listings and seller performance claims, not independent engineering validation.
 
@@ -134,7 +168,7 @@ These firms are leads for technical consultation, not proof that a small farm in
 - OPEX: maintenance, activator, pump/seal replacement, media, cleaning, safety inspections, gas quality monitoring and useful life.
 - Acceptance test at the actual farm and waste composition before recording any gas yield or operating cost.
 
-## 6. Current data gates
+## 7. Current data gates
 
 - Tariff rates: official source-backed for Q4 2026; research-only.
 - Machine kWh/batch: null unless measured or supported by a technical test.
