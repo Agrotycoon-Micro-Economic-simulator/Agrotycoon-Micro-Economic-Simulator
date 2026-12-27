@@ -169,7 +169,9 @@ assert.equal(trialRows[7].treatments[2].comparisonToControl.controlTreatmentId, 
 assert.ok(Math.abs(trialRows[7].treatments[2].comparisonToControl.fcr.absoluteDelta - (-0.03)) < 1e-12);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.finisherFeedCost.absoluteDelta, -83);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.totalFeedCost.absoluteDelta, 381);
-assert.equal(trialRows[7].treatments[2].comparisonToControl.iofc.absoluteDelta, 155);
+assert.equal(trialRows[7].treatments[2].comparisonToControl.iofcc.absoluteDelta, 155);
+assert.equal(trialRows[2].treatments[3].comparisonToControl.iofc.unit, "IDR_per_bird");
+assert.equal(trialRows[7].treatments[2].comparisonToControl.iofcc.unit, "IDR_per_kg_live_weight");
 assert.match(trialRows[7].comparisonBasis, /R1 is the 0% BSF mixed-ration control/);
 assert.equal(trialRows[0].treatments[0].comparisonToControl.controlTreatmentId, "P0");
 assert.equal(trialRows[2].treatments[0].comparisonToControl.controlTreatmentId, "RA");
