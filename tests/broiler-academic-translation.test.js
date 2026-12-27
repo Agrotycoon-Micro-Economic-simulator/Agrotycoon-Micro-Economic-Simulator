@@ -41,6 +41,21 @@ assert.equal(sragen[0].production.perDenominatorHeadRp.productionValue, 39107);
 assert.equal(sragen[0].production.perDenominatorHeadRp.publishedIncome, 3772);
 assert.equal(sragen[1].componentTotalDifferenceRpPerBird, 1);
 
+const westSumatra = Array.from(preview.westSumatraPerKg);
+assert.equal(westSumatra.length, 4);
+assert.deepEqual(westSumatra.map(row => row.costShareSumPct), [100, 99.99, 99.99, 100.01]);
+for (const row of westSumatra) {
+  assert.equal(row.costCompositionBasis, "published_cost_composition_percent_of_total_cycle_cost");
+  assert.equal(row.costPerKgExcludesFinanceCosts, true);
+  const componentTotal = Object.values(row.costCompositionPerKg).reduce((sum, value) => sum + value, 0);
+  assert.ok(Math.abs(componentTotal - row.totalCostRpPerKg) <= row.totalCostRpPerKg * 0.00011);
+  assert.equal(row.costCompositionPerKg.feed, row.totalCostRpPerKg * row.costCompositionSharesPct.feed / 100);
+  assert.equal(row.costCompositionPerKg.doc, row.totalCostRpPerKg * row.costCompositionSharesPct.doc / 100);
+  assert.equal(row.runtimeEligible, false);
+}
+assert.equal(westSumatra[0].costCompositionPerKg.feed, westSumatra[0].totalCostRpPerKg * 0.7167);
+assert.equal(westSumatra[1].costCompositionPerKg.depreciation, westSumatra[1].totalCostRpPerKg * 0.0856);
+
 const upi = Array.from(preview.bsfBusinessCases).find(row => row.caseId === "UPI_JEMBER_POULTRY_FEED");
 const annur = Array.from(preview.bsfBusinessCases).find(row => row.caseId === "ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET");
 const household = Array.from(preview.bsfBusinessCases).find(row => row.caseId === "UINSUSKA_HOUSEHOLD_MAGGOT");
