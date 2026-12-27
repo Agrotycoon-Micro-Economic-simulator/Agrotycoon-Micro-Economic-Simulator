@@ -799,10 +799,31 @@
     });
     const bsf=evidence.bsfBusinessCases.map(row=>{
       if(row.caseId==="UPI_JEMBER_POULTRY_FEED"){
-        return Object.freeze({...row,grossSpreadRpPerKg:row.sellingPriceRpPerKg-row.hppRpPerKg,
+        const grossSpreadRpPerKg=row.sellingPriceRpPerKg-row.hppRpPerKg;
+        const annualOutputKg=row.actualOutputKgPerDay*row.workingDaysPerYear;
+        const annualRunRate=Object.freeze({
+          basis:"reported_daily_output_x_reported_working_days",
+          outputKg:annualOutputKg,
+          revenueRp:annualOutputKg*row.sellingPriceRpPerKg,
+          productionCostAtReportedHppRp:annualOutputKg*row.hppRpPerKg,
+          grossSpreadRp:annualOutputKg*grossSpreadRpPerKg,
+          grossMarginOnSalesPct:grossSpreadRpPerKg/row.sellingPriceRpPerKg*100,
+          outputMatchesPublishedAnnualOutput:annualOutputKg===row.annualOutputDerivedKg
+        });
+        const productionInputIntensity=Object.freeze({
+          reportedMaggotKgPerYear:row.maggotUseKgPerYear,
+          reportedFeedOutputKgPerYear:annualOutputKg,
+          maggotKgPerKgFeedOutput:row.maggotUseKgPerYear/annualOutputKg,
+          maggotMassBasis:row.maggotMassBasis,
+          formulationRatiosAvailable:false,
+          nutrientSpecificationAvailable:false,
+          recipeEligible:false
+        });
+        return Object.freeze({...row,grossSpreadRpPerKg,
           markupOnCostPct:(row.sellingPriceRpPerKg/row.hppRpPerKg-1)*100,
-          grossMarginOnSalesPct:(row.sellingPriceRpPerKg-row.hppRpPerKg)/row.sellingPriceRpPerKg*100,
-          runtimeEligible:false});
+          grossMarginOnSalesPct:grossSpreadRpPerKg/row.sellingPriceRpPerKg*100,
+          annualRunRate,productionInputIntensity,financialModel:row.financialModel||null,
+          runtimeEligible:false,recipeEligible:false,gameParameterApproved:false});
       }
       if(row.caseId==="ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET"){
         const costPerKg=row.totalCostRpPerRun/row.productionRunKg,revenuePerKg=row.revenueRpPerRun/row.productionRunKg;
