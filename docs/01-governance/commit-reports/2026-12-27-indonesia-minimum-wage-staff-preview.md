@@ -54,3 +54,14 @@ Dataset `data/research/indonesia-minimum-wage-benchmarks-2026-2027.json` contain
 - Existing staff model now exposes `sectoralWageBenchmark(regionId, kbliCode, year)` and exact comparison for medium/large employees under one year where a source row is unique and not below base UMK.
 - Kab. Bekasi KBLI 10510 is duplicated with two different amounts; Kab. Bekasi KBLI 10801 is below base UMK. Both are preserved and block comparison.
 - Jabar 2027 UMSK covers 470 sectors across 20 localities, but its full KBLI rate attachment is not yet ingested; no 2027 sectoral amount is inferred.
+
+
+## UU 27/2026 and payroll overhead
+
+- Replaced regional micro/small exception handling with the national 50% UMP/UMK agreement floor under UU 27/2026 Pasal 144 (effective 28 October 2026).
+- Added BPJS, THR and overtime data in `data/research/indonesia-employer-payroll-overhead-benchmarks-2026.json`.
+- Added existing staff-model previews: `previewEmployerPayrollCost`, `previewThrEntitlement`, `previewOvertimeCost`.
+- BPJS Health: 4% employer / 1% employee, wage cap Rp12m; micro/small lower base remains null pending actuarial determination.
+- BPJS TK: JHT 3.7/2%, JKK employer 0.24–1.74% by risk class, JKM 0.3%, JP 2/1% with unverified 2026 cap, JKP no separate contribution.
+- THR and overtime previews are separate from regular payroll. Ordinary overtime requires consent and written/digital order and applies 4h/day, 18h/week, 1.5× first hour and 2× following hours.
+- No statutory payroll amount is automatically added to experimental daily wages, payroll cash, HPP or runtime. Missing risk class, JP ceiling/base, micro/small BPJS Health floor and 2027 THR circular remain gates.
