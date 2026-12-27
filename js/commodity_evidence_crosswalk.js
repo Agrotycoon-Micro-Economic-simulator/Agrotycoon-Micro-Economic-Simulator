@@ -772,13 +772,25 @@
     });
     const westSumatraPerKg=evidence.westSumatra.cases.map(row=>{
       const derivedProfit=row.revenueRpPerCycle-row.totalCostRpPerCycle;
+      const totalCostRpPerKg=row.totalCostRpPerCycle/row.liveweightKgPerCycle;
+      const costCompositionSharesPct=Object.freeze({
+        feed:row.feedSharePct,doc:row.docSharePct,electricity:row.electricitySharePct,
+        labor:row.laborSharePct,depreciation:row.depreciationSharePct
+      });
+      const costShareSumPct=Object.values(costCompositionSharesPct).reduce((sum,value)=>sum+value,0);
+      const costCompositionPerKg=Object.freeze(Object.fromEntries(
+        Object.entries(costCompositionSharesPct).map(([key,sharePct])=>[key,totalCostRpPerKg*sharePct/100])
+      ));
       return Object.freeze({
         caseId:row.caseId,housing:row.housing,scale:row.scale,
         liveweightKgPerCycle:row.liveweightKgPerCycle,
         revenueRpPerKg:row.revenueRpPerCycle/row.liveweightKgPerCycle,
         variableCostRpPerKg:row.variableCostRpPerCycle/row.liveweightKgPerCycle,
         depreciationRpPerKg:row.depreciationRpPerCycle/row.liveweightKgPerCycle,
-        totalCostRpPerKg:row.totalCostRpPerCycle/row.liveweightKgPerCycle,
+        totalCostRpPerKg,
+        costCompositionBasis:"published_cost_composition_percent_of_total_cycle_cost",
+        costCompositionSharesPct,costCompositionPerKg,costShareSumPct,costShareDeltaPct:costShareSumPct-100,
+        costPerKgExcludesFinanceCosts:true,
         calculatedProfitRpPerCycle:derivedProfit,publishedGrossProfitRpPerCycle:row.publishedGrossProfitRpPerCycle,
         grossProfitDifferenceRpPerCycle:row.publishedGrossProfitRpPerCycle-derivedProfit,
         bepPriceRpPerKg:row.bepPriceRpPerKg,capitalPerBirdPublishedRp:row.capitalPerBirdPublishedRp,
