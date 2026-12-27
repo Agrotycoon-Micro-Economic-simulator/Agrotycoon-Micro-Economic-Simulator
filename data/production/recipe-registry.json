@@ -26,7 +26,8 @@
     "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities.",
     "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned.",
     "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion.",
-    "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted."
+    "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted.",
+    "2026-12-27 added Asiry et al. 2026 Saudi laboratory trial: five laying-hen-feed/VFW mixtures, six replicates × 200 larvae, 1.5 kg substrate/replicate, 16-day test; full Table 4 FCR/substrate reduction, Table 5 stage-by-substrate chitin, Table 8 frass total NPK and Table 9 feed-only economic efficiency captured. Higher VFW increased substrate reduction but worsened FCR; 100% VFW raised fibre and impaired feed conversion. Saudi currency and feed-only economic scope remain research-only; no Indonesia prices, HPP, farm profit, recipe or runtime coefficients promoted."
   ],
   "sourceRecords": [
     {
@@ -6195,6 +6196,69 @@
           "claimType": "disclaimer",
           "statement": "Abstract does not disclose heater energy, batch inlet moisture, cycle energy or HPP component breakdown; kWh/batch and comparable energy cost remain unknown.",
           "locator": "IPB University repository abstract; full-text unavailable through public endpoint.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-SUBSTRATE-FRASS-CHITIN-ASIRY-2026-BER-116-3",
+      "sourceType": "academic_publication",
+      "title": "Substrate and stage effects on growth, composition, frass traits, and economic efficiency in black soldier fly (Hermetia illucens)",
+      "creatorPublisher": "Khalid Ali Asiry, Youssef Abdelwahab Attia, Fulvia Bovera, Nicola F. Addeo, Abdullah Garullah Al-Ghamdi, Shatha Ibrahim Alqurashi, Rashed Abdullah Alhotan, Anas Al-Fiqi, Omer Hosni Ibrahim & Majed Salum Alrefaei; Bulletin of Entomological Research 116(3), 355–370",
+      "sourceLocator": "https://doi.org/10.1017/S0007485326100777",
+      "publishedAt": "2026-02-20",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-ASIRY-VFW-SUBSTRATE-PERFORMANCE-C01",
+          "claimType": "process",
+          "statement": "A Saudi laboratory trial compared 0%, 25%, 50%, 75% and 100% vegetable/fruit waste (VFW) mixed with laying-hen feed on an as-is mass basis; each treatment used six replicates of 200 larvae with 1.5 kg substrate per replicate from day 7 to day 23.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Methods and Tables 1–4.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ASIRY-VFW-FCR-C01",
+          "claimType": "yield",
+          "statement": "Substrate reduction rose from 67.2% at 0% VFW to 89.4% at 75–100% VFW, while feed conversion worsened from 4.31 to 9.59–9.82 g feed/g gain; survival remained 97–99%.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Table 4.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ASIRY-VFW-CHITIN-C01",
+          "claimType": "ingredient",
+          "statement": "Direct chitin analysis reported substrate- and stage-dependent values; the substrate × developmental-stage interaction was significant (p<0.0001), and prepupae had higher chitin than larvae.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Table 5 and Methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ASIRY-FRASS-NPK-C01",
+          "claimType": "yield",
+          "statement": "Frass total N, P and K concentrations varied with substrate; at 100% VFW the reported values were 16.26, 27.27 and 39.02 g/kg dry matter respectively.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Table 8.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-ASIRY-FEEDING-ECONOMICS-C01",
+          "claimType": "cost_structure",
+          "statement": "The economic comparison varies feed cost and insect biomass revenue only; other breeding and production costs are held constant. Reported economic efficiency is not complete farm profit or HPP.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Methods and Table 9.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "ACADEMIC-ASIRY-CROSS-REGION-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "The study is a Saudi laboratory trial using laying-hen feed and vegetable/fruit market waste; its substrate prices, biological coefficients and economic outcomes are not Indonesian commercial parameters.",
+          "locator": "Bulletin of Entomological Research 116(3) (2026), Methods, Table 1 and Table 9.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
