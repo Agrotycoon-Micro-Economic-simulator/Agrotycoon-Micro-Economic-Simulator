@@ -439,7 +439,16 @@
     const logisticsCost = logisticsBreakdown.reduce((sum, item) => sum + item.monthlyCost, 0);
     const standLogisticsCost = logisticsBreakdown.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.monthlyCost), 0);
     const variableCostPerProducedUnit = scenario.variableCosts.reduce((sum, item) => sum + item.costPerProducedUnit, 0);
-    const variableCost = variableCostPerProducedUnit * productionUnits;
+    const otherVariableCost = variableCostPerProducedUnit * productionUnits;
+    const electricityMeters = Array.isArray(scenario.electricityMetersMonthly) ? scenario.electricityMetersMonthly : [];
+    const electricityBreakdown = electricityMeters.map(meter => {
+      const bill = calculateElectricityBillPreview(meter);
+      return Object.freeze({ id: meter.id, scope: meter.scope, ...bill, evidenceStatus: evidenceStatus(bill.evidence) });
+    });
+    const electricityCost = electricityBreakdown.reduce((sum, item) => sum + item.amountBeforeLocalAdjustmentsRp, 0);
+    const standElectricityCost = electricityBreakdown.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.amountBeforeLocalAdjustmentsRp), 0);
+    const variableCost = otherVariableCost + electricityCost;
+    const standVariableCost = otherVariableCost + standElectricityCost;
     const fixedCost = scenario.fixedCostsMonthly.reduce((sum, item) => sum + item.amountPerMonth, 0);
     const standFixedCost = scenario.fixedCostsMonthly.reduce((sum, item) => sum + (item.scope === "upstream" ? 0 : item.amountPerMonth), 0);
     const depreciation = scenario.capex.reduce((sum, asset) => sum + asset.amount / asset.usefulLifeMonths, 0);
@@ -454,7 +463,8 @@
     for (const cost of scenario.variableCosts) evidence.push(evidenceStatus(cost.evidence));
     for (const cost of scenario.fixedCostsMonthly) evidence.push(evidenceStatus(cost.evidence));
     for (const asset of scenario.capex) evidence.push(evidenceStatus(asset.evidence));
-    for (const cost of logisticsCosts) evidence.push(evidenceStatus(cost.evidence));\n    for (const meter of electricityBreakdown) evidence.push(meter.evidenceStatus);
+    for (const cost of logisticsCosts) evidence.push(evidenceStatus(cost.evidence));
+    for (const meter of electricityBreakdown) evidence.push(meter.evidenceStatus);
     const evidenceComplete = evidence.length > 0 && evidence.every(status => status === "source-backed");
     const evidenceUnknown = evidence.length === 0 || evidence.some(status => status === "unknown" || status === "incomplete-provenance");
 
@@ -470,7 +480,9 @@
         standOnlyCashInputCostMonthly: standInputCost,
         integratedInputCostMonthly: integratedInputCost,
         opportunityCostOfInputsMonthly: opportunityInputCost,
-        otherVariableCostMonthly: otherVariableCost,\n        electricityCostMonthly: electricityCost,\n        standElectricityCostMonthly: standElectricityCost,
+        otherVariableCostMonthly: otherVariableCost,
+        electricityCostMonthly: electricityCost,
+        standElectricityCostMonthly: standElectricityCost,
         logisticsCostMonthly: logisticsCost,
         standLogisticsCostMonthly: standLogisticsCost,
         integratedLogisticsCostMonthly: logisticsCost,
