@@ -45,13 +45,35 @@ These results cannot be treated as a single common BSF nutrient matrix: product 
 
 ## 2.2 Indonesian organic-substrate mapping — Surabaya and Sidoarjo
 
-Fitriana et al. (2025), *Jurnal Presipitasi* 22(3), mapped market, bakery and rejected F&B waste streams using field observation, interviews and a four-day waste-composition sampling window. The accessible abstract reports 16.16 tonnes/day potential substrate, 44.61 tonnes fresh larvae, 53.85 tonnes frass and profit between Rp58.1 million and Rp969.6 million.
+Fitriana et al. (2025), *Jurnal Presipitasi* 22(3), mapped market, bakery and rejected F&B waste streams using field observation, interviews and a four-day waste-composition sampling window. Full text Tables 6 and 8 resolve the production basis: **226.216 tonnes of wet substrate per 14-day cycle** (rounded Table 8 total 226.22 tonnes), equivalent to about 16.16 tonnes/day. Table 8 reports 44.61 tonnes wet larvae, 16.03 tonnes dry larvae, 53.85 tonnes wet frass and 20.72 tonnes dry frass. Table 9 gives more precise product quantities: 44,608 kg wet larvae, 16,025 kg dry larvae and 53,853 kg wet frass. The corresponding study-specific mass ratios are approximately 19.72%, 7.09%, 23.81% and 9.16% of wet substrate input, respectively. These are **one regional case's 14-day modelled mass outputs**, not universal BSF conversion coefficients.
 
-**Critical denominator gate:** the accessible abstract does not align the output periods and denominators to the daily substrate figure. Therefore no substrate-to-larvae conversion ratio, frass yield, annual output, or normalized profit is calculated. The four-day waste mix is not treated as year-round municipal composition. Full-text table and period reconciliation remain required.
+The full text also exposes an internal frass-price conflict: prose says Rp3,000/kg, while Table 9's price cell prints Rp32,000/kg; the reported Rp161,557,704 revenue for 53,853 kg implies Rp3,000/kg. The printed Rp32,000 value is retained as a conflict and blocked from price calibration. Table 10 scales pilot-based investment/O&M assumptions to a full-capacity case (fresh-larvae scenario investment Rp10.633bn and O&M Rp549.546m; dried-larvae scenario investment Rp15.647bn and O&M Rp554.091m). These are extrapolated scenario outputs, not supplier quotations or audited accounts; fresh and dried scenarios also have different cost boundaries. No annual output or year-round substrate supply is inferred. The four-day waste mix is not treated as year-round municipal composition.
+
+
+
+## 2.4 Direct chitin assay and Indonesian rotary-dryer performance
+
+### Matsakidou et al. 2024 — direct chitin measurement by population and life stage
+
+- *Future Foods* 9 (2024), Article 100320; DOI `10.1016/j.fufo.2024.100320`.
+- Samples were late-instar larvae from Greek wild-derived and Portuguese commercial populations, plus Portuguese pupae. Both populations were reared on the same wheat-bran/cornmeal (1:1) artificial diet with 60% water; samples were freeze-dried.
+- Chitin was measured directly after hexane defatting, acid/alkali treatment and gravimetric recovery of alkali-chitin.
+- Table 1 reports dry-basis chitin: Greek larvae 8.40 ± 0.20%; Portuguese larvae 9.74 ± 0.66%; Portuguese pupae 13.05 ± 0.68%. The Results narrative instead reports 8.89%, 10.17% and 13.80%. Both transcriptions are retained as a source-internal discrepancy; do not choose a calibration point until the source table/image or author clarification is reconciled.
+- Larval population differences were not significant (p>0.05); pupae were significantly higher than Portuguese larvae (p<0.05). The assay did not measure broiler digestibility, growth, FCR or response to organic-waste substrate. It is a direct composition assay, not a broiler chitin penalty coefficient.
+
+### Al Ghifari 2026 — IPB indirect-heated batch rotary dryer
+
+- Repository abstract: actual operational capacity 4 kg/batch versus theoretical 22.81 kg/batch; the reported limitation was 200 W motor torque and material friction.
+- Best reported condition: 10 rpm for 60 minutes; final moisture 9.08%; HPP Rp26,316/kg; BEP 263 kg/year. The abstract states the moisture met SNI 01-2715-1996.
+- Full-text endpoint redirected to repository authentication during this review. Heater energy, inlet moisture, output mass per batch and HPP component breakdown are unavailable; kWh/batch, electricity cost and comparable CAPEX remain null. The abstract's SNI moisture statement is not independent validation of microbial lethality, water activity or feed safety.
+
+## 2.5 Updated evidence inventory
+
+The machine-readable research JSON now contains **7 nutrient/composition studies, 1 substrate study, 2 processing studies, 8 feeding trials and 1 international model-based economic study**. The canonical evidence registry contains **127 source records / 0 recipes**. These additions remain research-only or blocked; no chitin coefficient, frass price, dryer energy rate, HPP, CAPEX, feed BOM or runtime parameter is promoted.
 
 ## 2.3 Research translation status
 
-The machine-readable research JSON now has **four nutrient studies** and **one substrate-mapping study**. The crosswalk exposes nutrient and substrate studies as separate collections. The canonical evidence registry now contains **122 source records / 0 recipes**.
+The machine-readable research JSON now has **7 nutrient/composition studies**, **1 substrate-mapping study** and **2 processing studies**. The crosswalk exposes nutrient, substrate and processing studies as separate collections. The canonical evidence registry now contains **127 source records / 0 recipes**.
 
 No amino-acid-balanced ration, digestible-protein BOM, universal AMEn coefficient, chitin coefficient, substrate conversion yield, drying energy rate, HPP, CAPEX or runtime parameter is promoted.
 
