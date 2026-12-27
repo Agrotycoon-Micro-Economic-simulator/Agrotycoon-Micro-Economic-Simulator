@@ -147,3 +147,10 @@ The authoritative task register is `docs/01-governance/TODO.md`. Detailed source
 - Optional conveyor and packaging assets are separate from production equipment; floating-feed extruders are not treated as interchangeable with standard/sink pellet presses.
 - Unresolved supplier claims are preserved: AGR-DEX150 conflicting capacity/power; MSP-JK99 price absent; AGR-ROT300 capacity/power absent. No line throughput or complete facility CAPEX is inferred.
 - Research-only gate remains active; no runtime or owner-approved parameter changed. AT-006 and AT-021 progress unchanged; 0/60 validated Tier 1–4 models.
+
+
+## 2026-12-27 — optional feed machinery regression verification
+
+- Exact code/test SHA `453999ce5b1b97d491dfb4d5c0500f6bb2901e3c`; GitHub Actions run `52071766904` completed **SUCCESS**, including the new 17-record machinery regression, all standalone Node tests, browser smoke and E2E.
+- An initial run `52071687226` exposed a test-policy mismatch for the explicitly uncaptured MSP-JK99 price; corrected by allowing an empty price list only for `priceStatus=not_captured`. No price was imputed.
+- Later documentation-only commits do not change the tested code/data/test SHA. No runtime parameter or task percentage changed.
