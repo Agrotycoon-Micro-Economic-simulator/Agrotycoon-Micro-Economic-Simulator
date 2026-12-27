@@ -33,7 +33,8 @@
     "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes.",
     "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes.",
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
-    "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes."
+    "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
+    "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll."
   ],
   "sourceRecords": [
     {
@@ -6614,7 +6615,7 @@
       "sourceType": "official_statistics",
       "title": "Official UMP/UMK monthly minimum wage benchmarks for Jabodetabek, 2026–2027",
       "creatorPublisher": "JDIH DKI Jakarta, JDIH Jawa Barat, JDIH Banten",
-      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",
       "accessedAt": "2026-12-27",
       "sourceContext": "official_statistic",
       "verificationStatus": "corroborated",
@@ -6763,6 +6764,246 @@
           "statement": "Jawa Barat's 2027 UMSK decision covers 470 sectors across 20 regencies/cities and applies to medium and/or large-scale companies; exact wage values require matching KBLI and district/city from the decision attachment.",
           "locator": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026; official PPID release 27 November 2026.",
           "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KABUPATEN-BANDUNG-BARAT-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Bandung Barat UMK 2026 is Rp3,984,711 per month, effective 2026-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KABUPATEN-SUBANG-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Subang UMK 2026 is Rp3,737,482 per month, effective 2026-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KABUPATEN-SUKABUMI-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Sukabumi UMK 2026 is Rp3,831,926 per month, effective 2026-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KABUPATEN-BANDUNG-BARAT-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Bandung Barat UMK 2027 is Rp4,321,021 per month, effective 2027-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KABUPATEN-SUBANG-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Subang UMK 2027 is Rp4,005,385 per month, effective 2027-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KABUPATEN-SUKABUMI-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Sukabumi UMK 2027 is Rp4,116,542 per month, effective 2027-01-01.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KOTA-BEKASI-KBLI-10732-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kota_bekasi, KBLI 10732 (Industri makanan dari cokelat dan kembang gula) is listed at Rp6,052,861.25 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-13 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KOTA-BEKASI-KBLI-10740-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kota_bekasi, KBLI 10740 (Industri makaroni, mi dan produk sejenis) is listed at Rp6,052,861.25 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-13 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KOTA-BEKASI-KBLI-10750-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kota_bekasi, KBLI 10750 (Industri makanan dan masakan olahan) is listed at Rp6,052,861.25 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-13 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KOTA-BEKASI-KBLI-10801-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kota_bekasi, KBLI 10801 (Industri ransum makanan hewan) is listed at Rp6,052,861.25 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-13 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KOTA-BEKASI-KBLI-10799-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kota_bekasi, KBLI 10799 (Industri produk makanan lainnya) is listed at Rp6,037,878.92 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 24-43 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-CONFLICT-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp5,981,990 per month; table status conflict.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 2 states Rp5,981,990; row 80 repeats KBLI 10510 under a grouped Rp5,898,611.49 cell",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-CONFLICT-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp5,898,611.49 per month; table status conflict.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 80 grouped value; conflicts with row 2 for same KBLI/locality",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10710-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10710 (Industri produk roti dan kue) is listed at Rp5,981,990 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-12 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10750-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10750 (Industri makanan dan masakan olahan) is listed at Rp5,981,990 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-12 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10771-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10771 (Industri kecap) is listed at Rp5,981,990 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; rows 1-12 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10801-BELOW_UMK_CONFLICT-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10801 (Industri ransum makanan hewan) is listed at Rp5,898,611.49 per month; table status below_umk_conflict.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 91 grouped value is below the Kab. Bekasi 2026 UMK Rp5,938,885; do not use as effective floor without legal reconciliation",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BANDUNG-BARAT-KBLI-10510-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bandung_barat, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp4,002,665.03 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 5 rows 3-4 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BANDUNG-BARAT-KBLI-10590-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bandung_barat, KBLI 10590 (Industri pengolahan produk susu lainnya) is listed at Rp4,002,665.03 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 5 rows 3-4 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BANDUNG-BARAT-KBLI-10740-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bandung_barat, KBLI 10740 (Industri makaroni dan mi) is listed at Rp4,002,665.03 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 5 rows 1-6 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BANDUNG-BARAT-KBLI-10791-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bandung_barat, KBLI 10791 (Industri makanan bayi) is listed at Rp4,002,665.03 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 5 rows 1-6 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-BANDUNG-BARAT-KBLI-46322-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_bandung_barat, KBLI 46322 (Perdagangan besar daging ayam dan daging ayam olahan) is listed at Rp4,002,665.03 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 5 row 11",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUBANG-KBLI-01468-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_subang, KBLI 01468 (Pembibitan ayam ras) is listed at Rp3,907,759 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 10 rows 1-6 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUBANG-KBLI-01461-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_subang, KBLI 01461 (Budidaya ayam ras pedaging) is listed at Rp3,907,759 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 10 rows 1-6 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUBANG-KBLI-10633-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_subang, KBLI 10633 (Industri tepung beras dan tepung jagung) is listed at Rp4,145,339 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 10 rows 9-11 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUBANG-KBLI-10621-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_subang, KBLI 10621 (Industri pati ubi kayu) is listed at Rp4,145,339 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 10 rows 9-11 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUBANG-KBLI-10740-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_subang, KBLI 10740 (Industri makaroni dan mi) is listed at Rp4,145,339 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 10 rows 9-11 grouped value",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUKABUMI-KBLI-01441-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_sukabumi, KBLI 01441 (Peternakan unggas) is listed at Rp4,023,522.3 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 14 row 5",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2026-KABUPATEN-SUKABUMI-KBLI-10510-CONFIRMED-C01",
+          "claimType": "cost",
+          "statement": "Jawa Barat 2026 UMSK for kabupaten_sukabumi, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp4,023,522.3 per month; table status confirmed.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; section 14 row 4",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "JABAR-UMSK-2026-REVISED-C01",
+          "claimType": "methodology",
+          "statement": "Kepgub Jawa Barat No. 561.7/Kep.675-Kesra/2026, adopted 11 November 2026, replaces the prior 2025 UMSK decision and provides locality-specific KBLI rates; a duplicate Kabupaten Bekasi KBLI 10510 row and one UMSK amount below the base UMK are preserved as conflicts.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",
+          "status": "observed",
           "operationalEligibility": "research_only"
         }
       ]
