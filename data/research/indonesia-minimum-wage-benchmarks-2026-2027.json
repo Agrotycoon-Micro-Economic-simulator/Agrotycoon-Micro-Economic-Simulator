@@ -202,6 +202,19 @@
       "effectiveDate": "2027-01-01",
       "instrument": "Kepgub Jawa Barat No. 561/Kep.740-Kesra/2026",
       "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kabupaten_cianjur",
+      "province": "Jawa Barat",
+      "area": "Kabupaten Cianjur",
+      "instrumentType": "UMK",
+      "amountRp": 3600000,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Jawa Barat No. 561/Kep.740-Kesra/2026",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+      "resolutionStatus": "confirmed",
+      "operationalEligibility": "research_only"
     }
   ],
   "legalRules": [
@@ -251,7 +264,7 @@
       "ruleId": "JABAR-UMSK-2027-PENDING",
       "year": 2027,
       "province": "Jawa Barat",
-      "rule": "Jawa Barat established 2027 UMSK through Kepgub No. 561.7/Kep.749-Kesra/2026, covering 470 sectors in 20 regencies/cities and applying to medium and/or large enterprises; exact sector rates and KBLI mapping must be taken from the decision attachment before payroll comparison.",
+      "rule": "Kepgub No. 561.7/Kep.749-Kesra/2026 establishes 2027 UMSK for 470 sectors across 20 localities, effective 1 January 2027 and applicable to medium/large enterprises. Selected Agrotycoon-relevant KBLI rows were extracted from a secondary-hosted copy of the signed attachment; exact rate comparisons remain blocked pending primary official attachment verification. Kabupaten Bekasi KBLI 10801 is additionally blocked because the captured value is below the published UMK.",
       "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033"
     },
     {
@@ -298,7 +311,8 @@
     "Micro/small enterprise wages follow UU No. 27 Tahun 2026 Pasal 144 nationwide: agreement and a floor of at least 50% of applicable UMP/UMK, subject to legal micro/small classification.",
     "Jawa Barat UMSK 2027 has a separate sectoral decision and is not included in the 12 base UMP/UMK values; exact KBLI mapping is pending.",
     "Jawa Barat UMSK 2026 selected KBLI values are included for reference, but not automatically applied as a payroll floor until employer scale, KBLI, locality and any conflicting table rows are verified.",
-    "For payroll after 28 October 2026, apply UU No. 27 Tahun 2026 as the newer national rule: micro/small wage agreement floor is 50% of applicable UMP/UMK; older 2026 regional decision wording is historical where inconsistent."
+    "For payroll after 28 October 2026, apply UU No. 27 Tahun 2026 as the newer national rule: micro/small wage agreement floor is 50% of applicable UMP/UMK; older 2026 regional decision wording is historical where inconsistent.",
+    "Jawa Barat UMSK 2027 selected Agrotycoon-relevant rows are research-only because exact attachment values were read from a secondary-hosted copy; official PPID verifies decree metadata and scope but primary JDIH attachment verification is pending. Kabupaten Bekasi KBLI 10801 captured UMSK below UMK is blocked."
   ],
   "sectoralSource": {
     "instrument": "Kepgub Jawa Barat No. 561.7/Kep.675-Kesra/2026",
@@ -652,6 +666,130 @@
       "resolutionStatus": "confirmed",
       "sourceTableNote": "section 14 row 4",
       "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kota_bekasi",
+      "kbliCode": "10801",
+      "sectorName": "Industri ransum pakan hewan",
+      "amountRp": 6515698,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kota Bekasi rows 1–23; grouped rate",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kota_bekasi",
+      "kbliCode": "10750",
+      "sectorName": "Industri makanan dan masakan olahan",
+      "amountRp": 6515698,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kota Bekasi rows 1–23; grouped rate",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kabupaten_bekasi",
+      "kbliCode": "10801",
+      "sectorName": "Industri ransum pakan hewan",
+      "amountRp": 6311284,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "below_umk_conflict",
+      "sourceTableNote": "lampiran Kabupaten Bekasi row 100 group; captured amount below UMK 2027 Rp6.427.656",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kabupaten_subang",
+      "kbliCode": "01461",
+      "sectorName": "Budidaya ayam ras pedaging",
+      "amountRp": 4103147,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kabupaten Subang rows 1–6; grouped rate",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kabupaten_subang",
+      "kbliCode": "01468",
+      "sectorName": "Pembibitan ayam ras",
+      "amountRp": 4103147,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kabupaten Subang rows 1–6; grouped rate",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kabupaten_sukabumi",
+      "kbliCode": "01468",
+      "sectorName": "Pembibitan ayam ras",
+      "amountRp": 4240038,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kabupaten Sukabumi; grouped rate",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "province": "Jawa Barat",
+      "regionId": "kabupaten_cianjur",
+      "kbliCode": "01468",
+      "sectorName": "Pembibitan ayam ras",
+      "amountRp": 3783000,
+      "currency": "IDR",
+      "unit": "monthly",
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "sourceDocumentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "resolutionStatus": "secondary_copy_pending_primary_attachment",
+      "sourceTableNote": "lampiran Kabupaten Cianjur row 3",
+      "operationalEligibility": "research_only"
+    }
+  ],
+  "sectoralSources2027": [
+    {
+      "instrument": "Kepgub Jawa Barat No. 561.7/Kep.749-Kesra/2026",
+      "adoptedAt": "2026-11-27",
+      "effectiveDate": "2027-01-01",
+      "coverage": "470 sectors across 20 regencies/cities; medium and/or large enterprises",
+      "officialNoticeUrl": "https://ppid.jabarprov.go.id/pages/berita/1033",
+      "documentCopyUrl": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+      "verificationNote": "Official West Java PPID confirms decree number, date, coverage, effective date and enterprise scope. The full signed attachment was found as a secondary-hosted copy; exact row amounts remain blocked pending the primary JDIH/official attachment copy. One Kabupaten Bekasi KBLI 10801 captured amount is below the published UMK and is blocked independently.",
+      "sourceStatus": "official_notice_confirmed_secondary_attachment_copy_pending"
     }
   ]
 }
