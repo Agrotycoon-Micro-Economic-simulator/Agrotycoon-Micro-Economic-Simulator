@@ -65,5 +65,29 @@ assert.equal(pinrang.derivedChecks.financialCriteria.installation1Table5NetBC, 1
 assert.ok(pinrang.missing.includes("actual_site_biogas_yield_measurement"));
 assert.ok(pinrang.missing.includes("fertilizer_bag_mass"));
 
+const livestockCosts = require("../js/livestock_cost_structure.js");
+const politalaPreview = livestockCosts.getFacilityWasteEconomicPreview("politalaLayerCloseHouse");
+assert.equal(politalaPreview.buildingInvestmentRp, 5804164080);
+assert.equal(Math.round(politalaPreview.calculatedBuildingCostRpPerM2), 4429307);
+assert.equal(politalaPreview.effectiveBirdCapacity, null);
+assert.equal(politalaPreview.runtimeEligible, false);
+const slemanPreview = livestockCosts.getFacilityWasteEconomicPreview("slemanIntegratedBiogas");
+assert.equal(slemanPreview.manureInputKgPerDay, 231);
+assert.equal(slemanPreview.digesterDesignCapacityM3, 13.86);
+assert.equal(slemanPreview.biogasDesignOutputM3PerDay, 9.24);
+assert.equal(slemanPreview.alternatives[0].firstYearTotalCostRp, 68026283);
+assert.equal(slemanPreview.alternatives[1].firstYearTotalCostRp, 69806817);
+assert.equal(slemanPreview.annualValue.abstractCombinedRp, 37246800);
+assert.equal(slemanPreview.annualValue.detailedCombinedRp, 37346800);
+assert.equal(slemanPreview.annualValue.verifiedCashRevenue, false);
+const pinrangPreview = livestockCosts.getFacilityWasteEconomicPreview("pinrangBiogas");
+assert.equal(pinrangPreview.alternatives[0].referenceGasPotentialM3PerDay, 6.8);
+assert.equal(pinrangPreview.alternatives[0].reportedGasCapacityM3PerDay, 10);
+assert.equal(pinrangPreview.alternatives[1].referenceGasPotentialM3PerDay, 9);
+assert.equal(pinrangPreview.alternatives[1].reportedGasCapacityM3PerDay, 13);
+assert.equal(pinrangPreview.alternatives[0].year1CattleFeedCostRp, 8100000);
+assert.equal(pinrangPreview.runtimeEligible, false);
+assert.equal(livestockCosts.getFacilityWasteEconomicPreview("unknown"), null);
+
 for (const record of data.records) assert.equal(record.runtimeEligible, false, record.recordId);
 console.log("PASS: housing/waste case arithmetic, denominator gaps and research-only gates.");
