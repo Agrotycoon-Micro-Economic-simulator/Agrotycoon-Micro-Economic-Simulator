@@ -885,8 +885,8 @@
     const feedingTrialComparisons=evidence.feedingTrials.map(study=>{
       const control=study.treatments[0]||null;
       const metrics=[
-        ["feedIntake",["feedIntakeGramPerBird","feedIntakeGramPerBirdWeek"],"g_per_bird_per_study_period"],
-        ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek"],"g_per_bird_per_study_period"],
+        ["feedIntake",["feedIntakeGramPerBird","feedIntakeGramPerBirdWeek","feedIntakeGramPerBirdDay"],"g_per_bird_per_study_period"],
+        ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek","bodyWeightGainGramPerBirdDay"],"g_per_bird_per_study_period"],
         ["finalBodyWeight",["finalBodyWeightGram"],"g_per_bird_at_harvest"],
         ["fcr",["fcr"],"kg_feed_per_kg_gain"],
         ["iofc",["iofcRpPerBird"],"IDR_per_bird"]
@@ -903,7 +903,7 @@
           comparisonToControl[metricName]=Object.freeze({
             value,controlValue:baseline,absoluteDelta:delta,
             percentDelta:baseline===0?null:delta/baseline*100,
-            unit:key.endsWith("Week")?"g_per_bird_per_week":unit
+            unit:key.endsWith("Week")?"g_per_bird_per_week":key.endsWith("Day")?"g_per_bird_per_day":unit
           });
         }
         return Object.freeze({...treatment,comparisonToControl:Object.freeze(comparisonToControl),
@@ -928,6 +928,8 @@
       westSumatraPerKg:Object.freeze(westSumatraPerKg),
       bsfBusinessCases:Object.freeze(bsf),
       feedingTrials:Object.freeze(feedingTrialComparisons),
+      nutrientStudies:evidence.nutrientStudies||Object.freeze([]),
+      economicStudies:evidence.economicStudies||Object.freeze([]),
       observedEnvelope:Object.freeze({
         commercialFarmPerformance:Object.freeze({
           fcr:[1.51,1.63],
@@ -935,8 +937,8 @@
           interpretation:"Farm production studies only; distinct locations, housing systems, scales and study periods."
         }),
         feedingTrialTreatments:Object.freeze({
-          fcr:[1.512,2.245357],
-          sourceStudies:Object.freeze(["UDAYANA-BROILER-BSF-2024","UDAYANA-BROILER-BSF-2025","ANDALAS-BROILER-BSF-2026"]),
+          fcr:[1.50,2.245357],
+          sourceStudies:Object.freeze(["UDAYANA-BROILER-BSF-2024","UDAYANA-BROILER-BSF-2025","ANDALAS-BROILER-BSF-2026","UB-BROILER-MDBSFM-2025","LITHUANIA-BROILER-BSF-2026"]),
           interpretation:"Treatment-level trial outcomes; not interchangeable with commercial farm performance and not a runtime target."
         }),
         broilerFeedSharePct:Object.freeze({
