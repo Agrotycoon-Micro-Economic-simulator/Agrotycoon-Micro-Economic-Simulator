@@ -34,7 +34,8 @@
     "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes.",
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
-    "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll."
+    "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll.",
+    "2026-12-27 legal update: UU No. 27 Tahun 2026 (effective 28 Oct 2026) now governs wage preview rules. Pasal 144 sets a national 50% UMP/UMK agreement floor for qualifying micro/small enterprises; Pasal 142 requires UMSK above UMK; Pasal 115–117 provides overtime rules. Older Banten/Jabar micro-small regional wording is historical where inconsistent."
   ],
   "sourceRecords": [
     {
@@ -6615,7 +6616,7 @@
       "sourceType": "official_statistics",
       "title": "Official UMP/UMK monthly minimum wage benchmarks for Jabodetabek, 2026–2027",
       "creatorPublisher": "JDIH DKI Jakarta, JDIH Jawa Barat, JDIH Banten",
-      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",
+      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
       "accessedAt": "2026-12-27",
       "sourceContext": "official_statistic",
       "verificationStatus": "corroborated",
@@ -7003,6 +7004,38 @@
           "claimType": "methodology",
           "statement": "Kepgub Jawa Barat No. 561.7/Kep.675-Kesra/2026, adopted 11 November 2026, replaces the prior 2025 UMSK decision and provides locality-specific KBLI rates; a duplicate Kabupaten Bekasi KBLI 10510 row and one UMSK amount below the base UMK are preserved as conflicts.",
           "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-UMP-UNDER-ONE-YEAR-C01",
+          "claimType": "methodology",
+          "statement": "UU No. 27 Tahun 2026 Pasal 140 states UMP/UMK applies to workers with service under one year; workers with service one year or more are governed by the employer's wage structure and scale under Pasal 146.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 140 and Pasal 146; effective 28 October 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-MICRO-SMALL-50-PCT-C01",
+          "claimType": "scope_limitation",
+          "statement": "UU No. 27 Tahun 2026 Pasal 144 exempts micro/small enterprises from the ordinary minimum wage provisions but requires agreed wages to be at least 50% of the applicable UMP/UMK; legal business-scale classification must be verified.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 144; effective 28 October 2026.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-UMSK-ABOVE-UMK-C01",
+          "claimType": "methodology",
+          "statement": "UU No. 27 Tahun 2026 Pasal 142 requires UMSP to exceed UMP and UMSK to exceed UMK; a captured UMSK value below the applicable UMK is blocked as a source/legal conflict.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 142.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UU27-2026-OVERTIME-C01",
+          "claimType": "methodology",
+          "statement": "UU No. 27 Tahun 2026 Pasal 115–117 defines 40-hour workweeks, ordinary overtime consent and written/digital employer order, usual 4-hour/day and 18-hour/week limits, first overtime hour at 1.5×, following hours at 2×, and hourly wage base of basic wage plus fixed allowance divided by 173.",
+          "locator": "UU No. 27 Tahun 2026, Pasal 115–117; effective 28 October 2026.",
           "status": "observed",
           "operationalEligibility": "research_only"
         }
