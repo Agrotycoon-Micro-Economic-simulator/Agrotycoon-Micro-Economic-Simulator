@@ -130,7 +130,7 @@ assert.equal(sourceUB.qualityFlags.find(row => row.flag === "substrate_nutrients
 assert.deepEqual(sourceLithuania.treatments.map(row => row.fcrWholeTrial), [1.69, 1.78, 1.74]);
 assert.equal(sourceLithuania.nutrientProfileSource.crudeProteinPercent, 39.05);
 assert.equal(bsfResearch.nutrientStudies[0].testProducts[0].amenMJPerKgDM, 17.40);
-assert.equal(bsfResearch.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM, 618);
+assert.equal(bsfResearch.economicStudies[0].scenarios.breakEvenPriceEURPerTonneDryMatter.defattedMeal, 618);
 
 const trialRows = Array.from(preview.feedingTrials);
 assert.equal(trialRows.length, 5, "each feeding trial must remain a separate study");
