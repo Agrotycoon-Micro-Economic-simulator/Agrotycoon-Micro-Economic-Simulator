@@ -49,4 +49,4 @@ The official BPS publication 06200.26009 catalogue page confirms its identity, r
 ## Verification
 
 - Exact workflow run: `52074304371`, triggered on workflow commit `0961e7940c7bb9e344e8ba110771c184fc18f096`.
-- Status at report creation: queued; exact-SHA conclusion pending.
+- Completed **SUCCESS**. Dedicated BPS metadata regression, all standalone Node regression suites, browser smoke and E2E passed on exact workflow/source/test SHA `0961e7940c7bb9e344e8ba110771c184fc18f096`. Subsequent commit-report/STATUS/handoff changes are documentation-only descendants.
