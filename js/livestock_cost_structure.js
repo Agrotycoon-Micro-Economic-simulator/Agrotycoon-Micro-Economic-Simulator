@@ -219,7 +219,46 @@
       sourceConflicts:Object.freeze(["closed_small published gross profit differs from revenue minus total cost by -Rp10,250","closed_medium published gross profit differs from revenue minus total cost by +Rp3,960","annual liveweight and BEP volume table formatting anomalies are not normalized"])
     }),
     bsfBusinessCases:Object.freeze([
-      {sourceRecordId:"ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1",caseId:"UPI_JEMBER_POULTRY_FEED",productForm:"poultry_feed_pellet_with_BSF",location:"Sukamakmur, Jember",actualOutputKgPerDay:50,machineCapacityKgPerDay:250,utilizationPct:20,workingDaysPerYear:240,annualOutputDerivedKg:12000,hppRpPerKg:11655,sellingPriceRpPerKg:14000,investmentRp:27368000,workers:4,reportedWorkHoursPerDay:5.4167,inputs:["BSF_maggot","azolla","rice_bran","soybean_meal"],maggotUseKgPerYear:6000,discountRatePct:5.75,projectLifeYears:10,formulationRatios:null,nutrientSpecification:null},
+      {sourceRecordId:"ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1",caseId:"UPI_JEMBER_POULTRY_FEED",productForm:"poultry_feed_pellet_with_BSF",location:"Sukamakmur, Jember",actualOutputKgPerDay:50,machineCapacityKgPerDay:250,utilizationPct:20,workingDaysPerYear:240,annualOutputDerivedKg:12000,hppRpPerKg:11655,sellingPriceRpPerKg:14000,investmentRp:27368000,workers:4,reportedWorkHoursPerDay:5.4167,batchesPerDay:2,grindingMinutesPerBatch:90,inputs:["BSF_maggot","azolla","rice_bran","soybean_meal"],maggotProductionKgPerYear:12000,maggotUseKgPerYear:6000,maggotMassBasis:"not_specified_fresh_or_dried",discountRatePct:5.75,projectLifeYears:10,formulationRatios:null,nutrientSpecification:null,financialModel:Object.freeze({
+        productionDaysPerYear:240,annualProductionKg:12000,packageWeightKg:1,projectStart:"2025-01",preOperation:"2024-10",capitalSource:"100_percent_owner_capital",
+        reportedAnnualRevenueNarrativeRp:166991522,reportedAnnualRevenueIncludesPphPct:0.5,
+        reportedBepPackages:8135,reportedBepRevenueRp:113776972.71,reportedNpvRp:134895741,reportedIrrPct:43.79,
+        reportedNetBc:1.16,reportedPaybackYears:1.356,reportedFirstYearSalesPackages:10200,
+        reportedFirstYearSalesRevenueRp:142800000,reportedFirstYearNarrativeCostRp:143115074,
+        reportedTotalPresentValueCashFlowRp:162263741,reportedInitialInvestmentRp:27368000,
+        annualCashFlow:Object.freeze([
+          {year:0,revenueRp:null,costRp:27368000,netBenefitRp:-27368000,discountFactor:1,presentValueRp:-27368000},
+          {year:1,revenueRp:142800000,costRp:139858896,netBenefitRp:2941104,discountFactor:0.945626478,presentValueRp:2781186},
+          {year:2,revenueRp:151200000,costRp:139958896,netBenefitRp:11241104,discountFactor:0.894209435,presentValueRp:10051901},
+          {year:3,revenueRp:159600000,costRp:140158896,netBenefitRp:19441104,discountFactor:0.845588118,presentValueRp:16439166},
+          {year:4,revenueRp:168000000,costRp:139958896,netBenefitRp:28041104,discountFactor:0.799610514,presentValueRp:22421961},
+          {year:5,revenueRp:168000000,costRp:140270896,netBenefitRp:27729104,discountFactor:0.756132873,presentValueRp:20966887},
+          {year:6,revenueRp:168000000,costRp:140258896,netBenefitRp:27741104,discountFactor:0.715019266,presentValueRp:19835424},
+          {year:7,revenueRp:168000000,costRp:139858896,netBenefitRp:28141104,discountFactor:0.67614115,presentValueRp:19027358},
+          {year:8,revenueRp:168000000,costRp:139958896,netBenefitRp:28041104,discountFactor:0.639376974,presentValueRp:17928836},
+          {year:9,revenueRp:168000000,costRp:139858896,netBenefitRp:28141104,discountFactor:0.604611795,presentValueRp:17014443},
+          {year:10,revenueRp:168000000,costRp:140370896,netBenefitRp:27629104,discountFactor:0.571736922,presentValueRp:15796579}
+        ].map(Object.freeze)),
+        sensitivity:Object.freeze({
+          salesDecline:Object.freeze([
+            {changePct:5,bepPackages:8555,bepRevenueRp:119648814.20,npvRp:52294058.69,irrPct:63,netBc:1.96,paybackYears:1.726},
+            {changePct:10,bepPackages:9075.4,bepRevenueRp:126927147.86,npvRp:16882108.55,irrPct:26,netBc:1.86,paybackYears:3.647},
+            {changePct:11,bepPackages:16126.5,bepRevenueRp:225543060.21,npvRp:-12351661.67,irrPct:-10,netBc:0.14,paybackYears:13.259}
+          ].map(Object.freeze)),
+          variableCostIncrease:Object.freeze([
+            {changePct:15,bepPackages:9301,bepRevenueRp:130077840.93,npvRp:34228513.46,irrPct:36,netBc:1.108,paybackYears:2.025},
+            {changePct:20,bepPackages:9767,bepRevenueRp:136601489.26,npvRp:20476018.22,irrPct:36,netBc:1.08,paybackYears:2.77},
+            {changePct:28,bepPackages:10619,bepRevenueRp:148519109.46,npvRp:-1527974.18,irrPct:8,netBc:1.04,paybackYears:6.71}
+          ].map(Object.freeze))
+        }),
+        sourceConflicts:Object.freeze([
+          "Narrative annual revenue Rp166,991,522 including 0.5% PPh differs from 12,000 kg x Rp14,000 = Rp168,000,000 run-rate arithmetic.",
+          "NPV table year-1 revenue Rp142,800,000 represents 10,200 one-kg packages, while the financial assumptions list 12,000 kg annual output.",
+          "Narrative first-year cost Rp143,115,074 differs from NPV table year-1 cost Rp139,858,896.",
+          "HPP Rp11,655 x 12,000 kg = Rp139,860,000, differing by Rp1,104 from NPV table year-1 cost.",
+          "At 28% cost increase, NPV is negative although Net B/C 1.04 and IRR 8% remain above the stated 1.0 and 5.75% thresholds; retain the mixed indicators."
+        ])
+      })},
       {sourceRecordId:"ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2",caseId:"ANNUR_GENERIC_LIVESTOCK_AQUACULTURE_PELLET",productForm:"generic_feed_pellet_not_broiler_specific",location:"An-Nur Ngrukem",productionRunKg:50,packageWeightKg:0.25,packagesPerRun:200,totalCostRpPerRun:2541288,revenueRpPerRun:4000000,fixedCostRpPerRun:774288,variableCostRpPerRun:1767000,bePReportedAbstract:69.35,bepAbstractUnit:"packages",bepReportedBody:69.35,bepBodyUnit:"kg",costPeriod:null},
       {sourceRecordId:"ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1",caseId:"UINSUSKA_HOUSEHOLD_MAGGOT",productForm:"maggot_fresh_or_dried_basis_unclear",location:"Pekanbaru",cycleDays:40,outputKgPerBatch:10,totalCostRpPerBatch:64000,hppRpPerKg:6400,marketPriceRpPerKg:8000,laborCostRp:0,laborTreatment:"family_labor_assumed_zero_not_economic_zero",substrateCostingStatus:"collection_and_transport_not_fully_costed",targetUse:"fish_feed"}
     ]),
