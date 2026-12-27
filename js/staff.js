@@ -86,13 +86,12 @@
   const benchmark=minimumWageBenchmark(input.regionId,input.year);
   let healthBase=input.bpjsKesehatanWageBaseRp;
   if(healthBase==null){
-   if(input.businessScale==="micro_small")healthBase=wage;
-   else if(benchmark)healthBase=Math.max(wage,benchmark.amountRp);
+   if(input.businessScale!=="micro_small"&&benchmark)healthBase=Math.max(wage,benchmark.amountRp);
   }else if(input.businessScale!=="micro_small"&&benchmark){
    healthBase=Math.max(healthBase,benchmark.amountRp);
   }
   const missingInputs=[];
-  if(!Number.isFinite(healthBase)||healthBase<0)missingInputs.push("BPJS Kesehatan wage base or region/year benchmark");
+  if(!Number.isFinite(healthBase)||healthBase<0)missingInputs.push(input.businessScale==="micro_small"?"BPJS Kesehatan micro/small wage base (actuarial floor pending)":"BPJS Kesehatan wage base or region/year benchmark");
   const cappedHealthBase=Number.isFinite(healthBase)?Math.min(healthBase,12000000):null;
   const healthEmployer=cappedHealthBase==null?null:round(cappedHealthBase*0.04);
   const healthEmployee=cappedHealthBase==null?null:round(cappedHealthBase*0.01);
