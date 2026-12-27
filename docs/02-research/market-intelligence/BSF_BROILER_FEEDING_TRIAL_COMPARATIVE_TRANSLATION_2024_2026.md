@@ -51,7 +51,7 @@ The full text also exposes an internal frass-price conflict: prose says Rp3,000/
 
 
 
-## 2.4 Direct chitin assay and Indonesian rotary-dryer performance
+## 2.3 Direct chitin assay and Indonesian rotary-dryer performance
 
 ### Matsakidou et al. 2024 — direct chitin measurement by population and life stage
 
@@ -67,11 +67,11 @@ The full text also exposes an internal frass-price conflict: prose says Rp3,000/
 - Best reported condition: 10 rpm for 60 minutes; final moisture 9.08%; HPP Rp26,316/kg; BEP 263 kg/year. The abstract states the moisture met SNI 01-2715-1996.
 - Full-text endpoint redirected to repository authentication during this review. Heater energy, inlet moisture, output mass per batch and HPP component breakdown are unavailable; kWh/batch, electricity cost and comparable CAPEX remain null. The abstract's SNI moisture statement is not independent validation of microbial lethality, water activity or feed safety.
 
-## 2.5 Updated evidence inventory
+## 2.4 Updated evidence inventory
 
 The machine-readable research JSON now contains **7 nutrient/composition studies, 1 substrate study, 2 processing studies, 8 feeding trials and 1 international model-based economic study**. The canonical evidence registry contains **127 source records / 0 recipes**. These additions remain research-only or blocked; no chitin coefficient, frass price, dryer energy rate, HPP, CAPEX, feed BOM or runtime parameter is promoted.
 
-## 2.3 Research translation status
+## 2.5 Research translation status
 
 The machine-readable research JSON now has **7 nutrient/composition studies**, **1 substrate-mapping study** and **2 processing studies**. The crosswalk exposes nutrient, substrate and processing studies as separate collections. The canonical evidence registry now contains **127 source records / 0 recipes**.
 
