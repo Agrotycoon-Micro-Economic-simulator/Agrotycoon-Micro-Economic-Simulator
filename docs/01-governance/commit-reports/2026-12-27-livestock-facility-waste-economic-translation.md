@@ -3,7 +3,7 @@
 Date: 2026-12-27  
 Branch: `feat/production-tier-taxonomy`  
 Code candidate SHA: `bab3fbfeda807b51732ad858acf5fa977e75a61c`  
-CI: run `52138575537` is in progress on preceding candidate SHA `1fea1aef33a75217aa3c2bf89c297abe479fa6e9`; latest candidate is not yet CI-verified.
+CI: exact-SHA run `52138703944` is in progress on `1e6e44cf1c655a18d417b514bf8ad80a882cbd7c`; all Node regression stages passed, browser smoke/E2E are pending.
 
 ## Scope delivered
 
@@ -36,4 +36,4 @@ Extended the existing `js/livestock_cost_structure.js` research-preview module. 
 
 - Extended `tests/livestock-housing-waste-case-studies.test.js` to validate the existing module preview, arithmetic, source URL, source conflicts and runtime-disabled gates.
 - No runtime option, game CAPEX default, depreciation schedule, universal manure/gas conversion, compost yield, digestate price, HPP, or waste-treatment revenue is promoted.
-- Latest candidate head is `bab3fbfeda807b51732ad858acf5fa977e75a61c`; candidate CI run `52138575537` was queued/in progress on the immediately preceding code/test SHA and must not be reported as exact-SHA success for the latest head.
+- Latest candidate head is `1e6e44cf1c655a18d417b514bf8ad80a882cbd7c`; exact-SHA CI run `52138703944` has passed all Node regression stages. Browser smoke/E2E remain pending; do not report overall CI success yet.
