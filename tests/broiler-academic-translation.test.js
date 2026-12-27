@@ -115,6 +115,15 @@ assert.equal(household.facilityDesign.tierCount, 5);
 assert.equal(household.facilityDesign.temperatureRangeC[0], 27);
 assert.equal(household.runtimeEligible, false);
 
+const bsfResearch = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json"), "utf8"));
+const source2024 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2024");
+const source2025 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2025");
+const sourceAndalas = bsfResearch.feedingTrials.find(row => row.studyId === "ANDALAS-BROILER-BSF-2026");
+assert.deepEqual(source2024.treatments.map(row => row.bodyWeightGainGPerBird), [1593.25, 1642.5, 1830.25, 1868]);
+assert.deepEqual(source2024.treatments.map(row => row.statisticalGroups.fcr), ["a", "a", "b", "bc"]);
+assert.deepEqual(source2025.treatments.map(row => row.fcr), [1.884192, 2.058231, 2.142625, 2.245357]);
+assert.deepEqual(sourceAndalas.treatments.map(row => row.iofcIDRPerBird), [1021, 1041, 672, 1097, 1067]);
+
 const trialRows = Array.from(preview.feedingTrials);
 assert.equal(trialRows.length, 3, "each feeding trial must remain a separate study");
 assert.deepEqual(trialRows.map(row => row.study), ["Udayana 2024", "Udayana 2025", "Andalas 2026"]);
