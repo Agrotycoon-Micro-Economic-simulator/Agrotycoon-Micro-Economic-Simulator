@@ -72,6 +72,12 @@ const banten2026=window.AgroStaff.previewMinimumWageCompliance({
 });
 assert.equal(banten2026.status,"micro_small_agreement_review_required");
 assert.equal(banten2026.minimumWageRp,null);
+const jabar2026Micro=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2026,workerType:"employee",businessScale:"micro_small",
+ serviceMonths:4,monthlyWageRp:3000000
+});
+assert.equal(jabar2026Micro.status,"micro_small_exception_review_required");
+assert.equal(jabar2026Micro.minimumWageRp,null);
 const jakartaMicro=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"jakarta",year:2027,workerType:"employee",businessScale:"micro_small",
  serviceMonths:4,monthlyWageRp:3000000
