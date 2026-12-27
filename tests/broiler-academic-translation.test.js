@@ -115,6 +115,36 @@ assert.equal(household.facilityDesign.tierCount, 5);
 assert.equal(household.facilityDesign.temperatureRangeC[0], 27);
 assert.equal(household.runtimeEligible, false);
 
+const trialRows = Array.from(preview.feedingTrials);
+assert.equal(trialRows.length, 3, "each feeding trial must remain a separate study");
+assert.deepEqual(trialRows.map(row => row.study), ["Udayana 2024", "Udayana 2025", "Andalas 2026"]);
+assert.equal(trialRows.every(row => row.crossStudyPoolingAllowed === false && row.runtimeEligible === false && row.recipeEligible === false), true);
+
+const udayana2024 = trialRows[0];
+const u2024P2 = udayana2024.treatments[2];
+assert.equal(udayana2024.treatments[0].bodyWeightGainGramPerBird, 1593.25);
+assert.equal(u2024P2.bodyWeightGainGramPerBird, 1830.25);
+assert.equal(u2024P2.statisticalGroups.fcr, "b");
+assert.equal(udayana2024.treatments[3].statisticalGroups.fcr, "bc");
+assert.equal(u2024P2.comparisonToControl.feedIntake.absoluteDelta, 34.06);
+assert.equal(u2024P2.comparisonToControl.bodyWeightGain.absoluteDelta, 237);
+assert.ok(Math.abs(u2024P2.comparisonToControl.fcr.absoluteDelta - (-0.208)) < 1e-12);
+assert.ok(Math.abs(u2024P2.comparisonToControl.bodyWeightGain.percentDelta - ((237 / 1593.25) * 100)) < 1e-12);
+
+const udayana2025 = trialRows[1];
+const u2025P3 = udayana2025.treatments[3];
+assert.equal(u2025P3.comparisonToControl.bodyWeightGain.absoluteDelta, -112.37);
+assert.ok(Math.abs(u2025P3.comparisonToControl.fcr.absoluteDelta - 0.361165) < 1e-12);
+assert.equal(u2025P3.comparisonToControl.iofc, null);
+
+const andalas2026 = trialRows[2];
+const andalasRD = andalas2026.treatments[3];
+assert.equal(andalasRD.comparisonToControl.feedIntake.unit, "g_per_bird_per_week");
+assert.ok(Math.abs(andalasRD.comparisonToControl.bodyWeightGain.absoluteDelta - 17.26) < 1e-12);
+assert.equal(andalasRD.comparisonToControl.iofc.absoluteDelta, 76);
+assert.ok(Math.abs(andalasRD.comparisonToControl.iofc.percentDelta - (76 / 1021 * 100)) < 1e-12);
+assert.equal(andalas2026.treatments[0].comparisonToControl.iofc.absoluteDelta, 0);
+
 assert.equal(preview.runtimeEligible, false);
 assert.equal(preview.gameParameterApproved, false);
 assert.equal(preview.recipeEligible, false);
