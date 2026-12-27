@@ -6617,9 +6617,9 @@
     {
       "sourceRecordId": "INDONESIA-MINIMUM-WAGE-BENCHMARKS-2026-2027",
       "sourceType": "official_statistics",
-      "title": "Official UMP/UMK monthly minimum wage benchmarks for Jabodetabek, 2026–2027",
+      "title": "Official UMP/UMK benchmarks and selected West Java UMSK 2026–2027",
       "creatorPublisher": "JDIH DKI Jakarta, JDIH Jawa Barat, JDIH Banten",
-      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf",
+      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf; https://ppid.jabarprov.go.id/pages/berita/1033; https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
       "accessedAt": "2026-12-27",
       "sourceContext": "official_statistic",
       "verificationStatus": "corroborated",
@@ -7041,6 +7041,78 @@
           "locator": "UU No. 27 Tahun 2026, Pasal 115–117; effective 28 October 2026.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-KOTA-BEKASI-10801-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kota Bekasi, KBLI 10801, at Rp6,515,698 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-KOTA-BEKASI-10750-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kota Bekasi, KBLI 10750, at Rp6,515,698 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-KAB-BEKASI-10801-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kabupaten Bekasi, KBLI 10801, at Rp6,311,284 per month. blocked: captured value below UMK 2027 Rp6,427,656. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "UMSK-2027-SUBANG-01461-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kabupaten Subang, KBLI 01461, at Rp4,103,147 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-SUBANG-01468-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kabupaten Subang, KBLI 01468, at Rp4,103,147 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-SUKABUMI-01468-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kabupaten Sukabumi, KBLI 01468, at Rp4,240,038 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-CIANJUR-01468-C01",
+          "claimType": "cost",
+          "statement": "West Java 2027 UMSK captured for Kabupaten Cianjur, KBLI 01468, at Rp3,783,000 per month. secondary attachment copy; pending primary JDIH verification. Research-only; do not apply as payroll floor until the primary official attachment is verified.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033; secondary attachment transcription: https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "UMSK-2027-PRIMARY-ATTACHMENT-GATE-C01",
+          "claimType": "scope_limitation",
+          "statement": "The official West Java PPID release confirms Kepgub 561.7/Kep.749-Kesra/2026, 470 sectors in 20 localities, effective 1 January 2027 for medium/large enterprises. Exact values were transcribed from a secondary-hosted copy; primary JDIH attachment verification is pending.",
+          "locator": "https://ppid.jabarprov.go.id/pages/berita/1033",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "UMSK-2027-KAB-BEKASI-10801-LEGAL-CONFLICT-C01",
+          "claimType": "methodology",
+          "statement": "The secondary copy associates Kabupaten Bekasi KBLI 10801 with Rp6,311,284/month, below UMK 2027 Rp6,427,656. The value is blocked pending primary attachment verification and legal reconciliation; do not compare as an effective sectoral floor.",
+          "locator": "https://id.scribd.com/document/1102193790/KeputusanGubernur-Upah-Miinimum-Sektoral-Kabupat-281126-2026-11-28-09-14-44-392804-pdf; UMK source https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "blocked"
         }
       ]
     },
