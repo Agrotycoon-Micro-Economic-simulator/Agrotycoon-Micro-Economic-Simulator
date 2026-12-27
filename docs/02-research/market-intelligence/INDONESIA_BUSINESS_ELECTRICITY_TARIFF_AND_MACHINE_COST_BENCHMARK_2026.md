@@ -38,7 +38,32 @@ The existing `js/unit_economics.js` now has a tariff-preview helper and accepts 
 
 The adapter is evidence-backed but remains preview-only: `runtimeEligible=false`; it does not create a tariff class automatically, does not infer kWh, and does not add local taxes. B-3 WBP/LWBP calculation remains deliberately unsupported until the actual load profile and K factor are supplied.
 
-## 3. Machine and supplier research leads — not quotations
+## 3. Publicly displayed dryer asking prices — not quotations
+
+A separate scan of Indonesian listings found the following asking prices. They are not normalized CAPEX because VAT status, capacity, throughput and installation scope differ.
+
+| Listing / model | Displayed price | VAT status | Listing date | Known technical basis |
+|---|---:|---|---|---|
+| Changdong CDI-MRD06 (Indonetwork) | Rp98,000,000 | Not stated | 17 Feb 2026 | Rotary dryer; capacity and kWh/batch null |
+| Changdong CDI-RD06 (Indotrading) | Rp108,780,000 | Included | 1 Mar 2026 | Grain dryer category; capacity and kWh/batch null |
+| Hinoka HJmM 100 MDR | Rp140,000,000 | Excluded | 15 Dec 2025 | 6,000 × 1,000 mm dimensions; throughput/energy null |
+| Raja Ampat Indotim RAI-RD700 | Rp97,117,118 | Excluded | Page observed 27 Dec 2026 | Capacity and energy not captured |
+| Raja Ampat Indotim RAI-BD 750 D | Rp84,234,235 | Excluded | Page observed 27 Dec 2026 | Flat-bed dryer; capacity and energy not captured |
+| Raja Ampat Indotim RAI-PTB 1500 | Rp123,873,874 | Excluded | Page observed 27 Dec 2026 | Flat-bed dryer; capacity and energy not captured |
+| Hinoka HAT 309 RD | Rp147,000,000 | Excluded | 13 Jul 2026 | Rotary dryer; throughput/energy null |
+
+Sources:
+- Changdong CDI-MRD06 listing: https://www.indonetwork.co.id/product/mesin-rotary-dryer-cdimrd06-7566729
+- Changdong CDI-RD06 listing: https://www.indotrading.com/changdongindonesia/mesin-rotary-dryer-changdong-cdi-rd06-p1812119.aspx
+- Hinoka HJmM 100 MDR: https://www.indotrading.com/hinokajayamachinery/mesin-rotary-dryer-p226876.aspx
+- Raja Ampat Indotim dryer catalogue: https://www.rajaampatindotim.com/mesin-pengering-199654
+- Hinoka HAT 309 RD: https://www.indotrading.com/hinokaalsindoteknik
+
+The Changdong CDI-MRD06 listing also shows related equipment prices: CD-APPO500 E compost chopper Rp27,750,000 (updated 22 Nov 2026), CD-HM250 hammer mill Rp25,000,000 (updated 20 Oct 2026), organic-waste press Rp65,000,000 (updated 17 Sep 2026). These are ancillary machinery listings, not confirmed components of a BSF production line.
+
+**Interpretation:** the seven dryer prices are useful as a procurement lead range only. They are not an equipment price range for a comparable capacity class: some are rotary, some flat-bed, tax treatment differs, and the listings do not establish wet-larvae batch capacity or energy use. Do not average, price-normalize per kg/hour, or assign any as CAPEX defaults.
+
+## 4. Machine and supplier research leads — not quotations
 
 The following are local supplier/manufacturer leads surfaced in the Jakarta–Bekasi–Tangerang area. Listings establish business presence or broad product categories only; they do **not** establish a BSF-compatible machine model, price, throughput, energy consumption, food/feed-grade suitability, warranty, spare-parts support or delivered CAPEX.
 
@@ -59,10 +84,10 @@ The following are local supplier/manufacturer leads surfaced in the Jakarta–Be
 - Warranty, service response, spare parts, consumables, preventive maintenance schedule and expected useful life.
 - Acceptance test using the actual BSF material and target moisture; do not accept catalogue capacity as demonstrated capacity.
 
-## 4. Current data gates
+## 5. Current data gates
 
 - Tariff rates: official source-backed for Q4 2026; research-only.
 - Machine kWh/batch: null unless measured or supported by a technical test.
-- Supplier quotations and landed CAPEX: null; supplier leads are not quotations.
+- Supplier quotations and landed CAPEX: null; public asking prices are observations only, not quotations.
 - Local PPJ and other invoice charges: null pending exact local evidence.
 - No dryer HPP, recipe, cost default or runtime parameter is promoted by this benchmark.
