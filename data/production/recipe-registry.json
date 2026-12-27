@@ -6855,7 +6855,7 @@
           "operationalEligibility": "research_only"
         },
         {
-          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-CONFLICT-C01",
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-ROW2-C01",
           "claimType": "cost",
           "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp5,981,990 per month; table status conflict.",
           "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 2 states Rp5,981,990; row 80 repeats KBLI 10510 under a grouped Rp5,898,611.49 cell",
@@ -6863,7 +6863,7 @@
           "operationalEligibility": "blocked"
         },
         {
-          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-CONFLICT-C01",
+          "claimId": "UMSK-2026-KABUPATEN-BEKASI-KBLI-10510-ROW80-C01",
           "claimType": "cost",
           "statement": "Jawa Barat 2026 UMSK for kabupaten_bekasi, KBLI 10510 (Industri pengolahan susu segar dan krim) is listed at Rp5,898,611.49 per month; table status conflict.",
           "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf; row 80 grouped value; conflicts with row 2 for same KBLI/locality",
