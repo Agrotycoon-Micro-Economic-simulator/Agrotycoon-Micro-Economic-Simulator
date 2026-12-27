@@ -46,6 +46,7 @@
     return {ok:true,status:wage<minimumWageRp?"below_special_floor":"at_or_above_special_floor",benchmark,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"Banten 2027 micro/small agreement floor preview; verify legal enterprise eligibility."};
    }
    if(benchmark.province==="Banten"&&Number(input.year)===2026)return {ok:true,status:"micro_small_agreement_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Banten 2026 exempts micro/small enterprises by agreement; this decree does not specify a numeric percentage floor."};
+   if(benchmark.province==="Jawa Barat"&&Number(input.year)===2026)return {ok:true,status:"micro_small_exception_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Jawa Barat 2026 UMK decision excepts micro/small enterprises; no numeric percentage floor is stated in that decision."};
    return {ok:true,status:"micro_small_regime_legal_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Micro/small enterprise wage regime requires separate legal eligibility review; no automatic UMK comparison."};
   }
   const minimumWageRp=benchmark.amountRp;
