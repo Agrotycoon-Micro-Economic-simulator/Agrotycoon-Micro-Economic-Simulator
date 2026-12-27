@@ -71,3 +71,31 @@ Exact-SHA Actions run **52088300010** passed on code/test SHA `fac388bd62debf079
 3. Reconcile Surabaya/Sidoarjo substrate and output periods from full paper tables before any mass balance.
 4. Collect Indonesia-specific measured electricity tariffs, dryer batch capacities, labor time, machine CAPEX and maintenance evidence.
 5. Find observed Indonesian supplier quotations for fresh larvae, dried larvae, defatted meal and larvae oil, with moisture and product-grade basis.
+
+
+## Addendum — 27 December 2026 full-text and Indonesian process follow-up
+
+### Fitriana et al. 2025 — full-text period reconciliation
+
+- Full text Tables 6/8/9/10 resolve the cycle: 226.216 tonnes wet substrate per 14-day cycle (rounded table total 226.22 t), corresponding to approximately 16.16 t/day.
+- Table 8 output: 44.61 t wet larvae, 16.03 t dry larvae, 53.85 t wet frass and 20.72 t dry frass. Table 9 uses more precise quantities 44,608 kg, 16,025 kg and 53,853 kg for wet larvae, dry larvae and wet frass. Derived study-specific ratios are 19.72%, 7.09%, 23.81% and 9.16% of wet substrate; these are not universal yields.
+- Table 9 frass price conflict: narrative says Rp3,000/kg; printed cell says Rp32,000/kg; reported revenue implies Rp3,000/kg. Conflict is retained and price calibration blocked.
+- Table 10 full-scale investment/O&M values are pilot-cost extrapolations, not verified supplier quotes or audited accounts. Fresh and dried product scenarios have different cost boundaries; no annualization or HPP promotion.
+
+### Matsakidou et al. 2024 — direct chitin assay
+
+- Future Foods 9, Article 100320, DOI `10.1016/j.fufo.2024.100320`; direct gravimetric alkali-chitin assay after hexane defatting and acid/alkali treatment.
+- Table 1 dry-basis chitin: Greek larvae 8.40±0.20%, Portuguese larvae 9.74±0.66%, Portuguese pupae 13.05±0.68%. Results narrative reports 8.89%, 10.17% and 13.80%; source-internal conflict is preserved.
+- Both populations were reared on wheat bran/cornmeal artificial diet. This is not a waste-substrate comparison or broiler digestibility trial.
+
+### Al Ghifari 2026 — IPB rotary dryer
+
+- Repository abstract reports 4 kg/batch actual capacity versus 22.81 kg/batch theoretical capacity, attributed to a 200 W motor torque limitation and material friction.
+- Best reported setting: 10 rpm, 60 minutes, final moisture 9.08%, HPP Rp26,316/kg, BEP 263 kg/year. Full text redirected to authentication; energy use, heater power and HPP breakdown remain unavailable.
+
+### Updated integration and gate
+
+- Research JSON: 8 feeding trials, 7 nutrient/composition studies, 1 substrate study, 2 processing studies and 1 international economic model.
+- Canonical evidence registry: v1.4.0, 127 source records / 0 recipes.
+- Existing livestock evidence API exposes the new chitin and IPB dryer studies and the resolved Fitriana 14-day mass balance. Regression coverage now asserts these values and preserves the source conflicts.
+- No recipe, chitin penalty, frass price, universal conversion yield, dryer kWh/batch, HPP, CAPEX, feed BOM or runtime parameter was promoted.
