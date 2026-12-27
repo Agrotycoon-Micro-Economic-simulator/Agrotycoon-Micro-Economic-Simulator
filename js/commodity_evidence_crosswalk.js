@@ -889,7 +889,8 @@
         ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek","bodyWeightGainGramPerBirdDay","bodyWeightGainGramPerBirdTrial"],"g_per_bird_per_study_period"],
         ["finalBodyWeight",["finalBodyWeightGram","bodyWeightAt35DaysGramPerBird"],"g_per_bird_at_harvest"],
         ["fcr",["fcr"],"kg_feed_per_kg_gain"],
-        ["iofc",["iofcRpPerBird","iofccIDRPerKgLiveWeight"],"IDR_per_bird_or_kg_live_weight"],
+        ["iofc",["iofcRpPerBird"],"IDR_per_bird"],
+        ["iofcc",["iofccIDRPerKgLiveWeight"],"IDR_per_kg_live_weight"],
         ["finisherFeedCost",["finisherFeedCostIDRPerKg"],"IDR_per_kg_finisher_feed"],
         ["totalFeedCost",["totalFeedCostIDRPerBird"],"IDR_per_bird"],
         ["processingCost",["processingCostIDRPerKg"],"IDR_per_kg_processed_feed"]
