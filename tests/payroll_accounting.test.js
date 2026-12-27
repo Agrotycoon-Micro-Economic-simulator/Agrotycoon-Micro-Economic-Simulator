@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const wageDataset = require("../data/research/indonesia-minimum-wage-benchmarks-2026-2027.json");
 const economySource = fs.readFileSync(path.join(__dirname, "..", "js", "economy.js"), "utf8");
 const staffSource = fs.readFileSync(path.join(__dirname, "..", "js", "staff.js"), "utf8");
 const S = {level:7,gold:1000000,day:1,finance:{debt:0,payablesPayroll:0,loans:[]},employees:[],dayLog:{gross:0,expense:0,cashIn:0,cashOut:0,labor:0,shopping:0,living:0},ledger:[]};
@@ -32,3 +33,49 @@ assert.equal(repayment.accounting.debitAccount,"Utang Gaji");assert.equal(repaym
 assert.equal(repayment.accounting.debit,25000);assert.equal(repayment.accounting.credit,25000);
 assert.equal(S.gold,0);assert.equal(S.dayLog.cashOut,25000);assert.equal(S.finance.payablesPayroll,125000);
 console.log("PASS: paid wages, accrued unpaid wages, and arrears repayment have balanced accounting postings.");
+
+assert.equal(wageDataset.benchmarks.length,12);
+for(const item of wageDataset.benchmarks){
+ const benchmark=window.AgroStaff.minimumWageBenchmark(item.regionId,item.year);
+ assert.equal(benchmark.amountRp,item.amountRp,item.regionId+" "+item.year+" wage dataset parity");
+ assert.equal(benchmark.kind,item.instrumentType);
+ assert.equal(benchmark.runtimeEligible,false);
+}
+const bekasi2027=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"other",
+ serviceMonths:6,monthlyWageRp:6400000
+});
+assert.equal(bekasi2027.status,"below_minimum_benchmark");
+assert.equal(bekasi2027.minimumWageRp,6480058);
+assert.equal(bekasi2027.isBelowMinimum,true);
+const experienced=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"other",
+ serviceMonths:12,monthlyWageRp:7000000
+});
+assert.equal(experienced.status,"wage_structure_scale_required");
+assert.equal(experienced.minimumWageRp,null);
+const bantenNoAgreement=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_tangerang",year:2027,workerType:"employee",businessScale:"micro_small",
+ serviceMonths:4,monthlyWageRp:2800000,bipartiteAgreement:false
+});
+assert.equal(bantenNoAgreement.status,"bipartite_agreement_required");
+assert.equal(bantenNoAgreement.minimumWageRp,null);
+const bantenSmall=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_tangerang",year:2027,workerType:"employee",businessScale:"micro_small",
+ serviceMonths:4,monthlyWageRp:2800000,bipartiteAgreement:true
+});
+assert.equal(bantenSmall.status,"below_special_floor");
+assert.equal(bantenSmall.minimumWageRp,2875194.66);
+const banten2026=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_tangerang",year:2026,workerType:"employee",businessScale:"micro_small",
+ serviceMonths:4,monthlyWageRp:2800000,bipartiteAgreement:true
+});
+assert.equal(banten2026.status,"micro_small_agreement_review_required");
+assert.equal(banten2026.minimumWageRp,null);
+const jakartaMicro=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"jakarta",year:2027,workerType:"employee",businessScale:"micro_small",
+ serviceMonths:4,monthlyWageRp:3000000
+});
+assert.equal(jakartaMicro.status,"micro_small_regime_legal_review_required");
+assert.equal(window.AgroStaff.roles[0].dailyWage,75000,"experimental daily wage must not be overwritten by monthly statutory benchmark");
+console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; experimental daily wage roles remain unchanged.");
