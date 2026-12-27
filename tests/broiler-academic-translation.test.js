@@ -204,7 +204,7 @@ assert.equal(andalas2026.treatments[0].comparisonToControl.iofc.absoluteDelta, 0
 assert.equal(preview.runtimeEligible, false);
 assert.equal(preview.gameParameterApproved, false);
 assert.equal(preview.recipeEligible, false);
-assert.equal(preview.nutrientStudies.length, 4);
+assert.equal(preview.nutrientStudies.length, 6);
 assert.equal(preview.nutrientStudies[0].products[0].ameMJPerKgDM, 18.20);
 assert.equal(preview.nutrientStudies[1].ameMJPerKgDM, 18.2);
 assert.equal(preview.nutrientStudies[1].standardizedIlealDigestibilityPct.methionine, 89);
@@ -214,6 +214,11 @@ assert.equal(preview.nutrientStudies[3].standardizedIlealDigestibilityPct.trypto
 assert.equal(preview.substrateStudies.length, 1);
 assert.equal(preview.substrateStudies[0].reportedSubstratePotentialTonnesPerDay, 16.16);
 assert.match(preview.substrateStudies[0].limitations[0], /no bioconversion yield or mass balance/);
+assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
+assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
+assert.equal(preview.processingStudies.length, 1);
+assert.equal(preview.processingStudies[0].design.batchMassKg, 12);
+assert.equal(preview.processingStudies[0].conditions[8].totalEnergyKWh, 9.328);
 assert.equal(preview.economicStudies.length, 1);
 assert.equal(preview.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM, 618);
 assert.equal(broiler.translationReady, false);
