@@ -35,9 +35,9 @@ assert.equal(repayment.accounting.debit,25000);assert.equal(repayment.accounting
 assert.equal(S.gold,0);assert.equal(S.dayLog.cashOut,25000);assert.equal(S.finance.payablesPayroll,125000);
 console.log("PASS: paid wages, accrued unpaid wages, and arrears repayment have balanced accounting postings.");
 
-assert.equal(wageDataset.benchmarks.length,18);
-assert.equal(wageDataset.sectoralBenchmarks.length,23);
-assert.equal(window.AgroStaff.sectoralWageBenchmarks.length,23);
+assert.equal(wageDataset.benchmarks.length,19);
+assert.equal(wageDataset.sectoralBenchmarks.length,30);
+assert.equal(window.AgroStaff.sectoralWageBenchmarks.length,30);
 for(const item of wageDataset.benchmarks){
  const benchmark=window.AgroStaff.minimumWageBenchmark(item.regionId,item.year);
  assert.equal(benchmark.amountRp,item.amountRp,item.regionId+" "+item.year+" wage dataset parity");
@@ -51,6 +51,35 @@ const bekasi2027=window.AgroStaff.previewMinimumWageCompliance({
 assert.equal(bekasi2027.status,"below_minimum_benchmark");
 assert.equal(bekasi2027.minimumWageRp,6480058);
 assert.equal(bekasi2027.isBelowMinimum,true);
+
+const subangBroiler2027=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_subang",year:2027,workerType:"employee",businessScale:"medium_large",
+ kbliCode:"01461",serviceMonths:6,monthlyWageRp:4100000
+});
+assert.equal(subangBroiler2027.status,"sectoral_primary_attachment_verification_required");
+assert.equal(subangBroiler2027.minimumWageRp,null);
+assert.equal(subangBroiler2027.sectoral.amountRp,4103147);
+assert.equal(subangBroiler2027.directComparisonAllowed,false);
+const subangBreeder2027=window.AgroStaff.sectoralWageBenchmark("kabupaten_subang","01468",2027);
+assert.equal(subangBreeder2027.sectoral.amountRp,4103147);
+const cianjurBreeder2027=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_cianjur",year:2027,workerType:"employee",businessScale:"medium_large",
+ kbliCode:"01468",serviceMonths:6,monthlyWageRp:3800000
+});
+assert.equal(cianjurBreeder2027.benchmark.amountRp,3600000);
+assert.equal(cianjurBreeder2027.status,"sectoral_primary_attachment_verification_required");
+const bekasiFeed2027=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"medium_large",
+ kbliCode:"10801",serviceMonths:6,monthlyWageRp:6600000
+});
+assert.equal(bekasiFeed2027.status,"sectoral_primary_attachment_verification_required");
+assert.equal(bekasiFeed2027.sectoral.amountRp,6515698);
+const kabupatenBekasiFeed2027=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_bekasi",year:2027,workerType:"employee",businessScale:"medium_large",
+ kbliCode:"10801",serviceMonths:6,monthlyWageRp:6500000
+});
+assert.equal(kabupatenBekasiFeed2027.status,"sectoral_below_umk_conflict");
+assert.equal(kabupatenBekasiFeed2027.minimumWageRp,null);
 const experienced=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"other",
  serviceMonths:12,monthlyWageRp:7000000
