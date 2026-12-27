@@ -43,27 +43,424 @@
           "value": 37246800,
           "unit": "IDR/year",
           "status": "reported_combined_potential_not_verified_cash_revenue"
+        },
+        {
+          "metric": "livestock_headcount",
+          "value": 33,
+          "unit": "head",
+          "status": "reported_from_keeper_interview",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "feces_per_head_per_day",
+          "value": 7,
+          "unit": "kg/head/day",
+          "status": "reported_from_keeper_interview",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "feces_total_per_day",
+          "value": 231,
+          "unit": "kg/day",
+          "status": "reported_and_arithmetic_checked",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "dilution_water_mass_per_day",
+          "value": 231,
+          "unit": "kg/day",
+          "status": "reported_1_to_1_feces_water_mixture",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "diluted_slurry_input",
+          "value": 0.462,
+          "unit": "m3/day",
+          "status": "derived_from_231kg_feces_plus_231kg_water",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "hydraulic_retention_time",
+          "value": 30,
+          "unit": "day",
+          "status": "design_assumption",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "digester_design_capacity",
+          "value": 13.86,
+          "unit": "m3",
+          "status": "derived_0.462m3_per_day_times_30_day_HRT",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "site_area",
+          "value": 35,
+          "unit": "m2",
+          "status": "reported_design_site_requirement",
+          "sourceLocator": "p.7"
+        },
+        {
+          "metric": "fixed_dome_diameter",
+          "value": 3,
+          "unit": "m",
+          "status": "reported_rounded_design_dimension",
+          "sourceLocator": "p.8"
+        },
+        {
+          "metric": "fixed_dome_height",
+          "value": 2,
+          "unit": "m",
+          "status": "reported_design_dimension",
+          "sourceLocator": "p.8"
+        },
+        {
+          "metric": "covered_lagoon_length",
+          "value": 3,
+          "unit": "m",
+          "status": "reported_design_dimension",
+          "sourceLocator": "p.8"
+        },
+        {
+          "metric": "covered_lagoon_width",
+          "value": 2.5,
+          "unit": "m",
+          "status": "reported_design_dimension",
+          "sourceLocator": "p.8"
+        },
+        {
+          "metric": "covered_lagoon_height",
+          "value": 1.85,
+          "unit": "m",
+          "status": "reported_design_dimension",
+          "sourceLocator": "p.8"
+        },
+        {
+          "metric": "biogas_yield_factor",
+          "value": 0.04,
+          "unit": "m3/kg_fresh_cattle_feces",
+          "status": "design_factor_cited_from_reference_not_site_measurement",
+          "sourceLocator": "p.9"
+        },
+        {
+          "metric": "lpg_equivalence_factor",
+          "value": 0.46,
+          "unit": "kg_LPG/m3_biogas",
+          "status": "conversion_factor_cited_from_reference_not_site_measurement",
+          "sourceLocator": "p.9"
+        },
+        {
+          "metric": "lpg_equivalent_mass",
+          "value": 4.25,
+          "unit": "kg/day",
+          "status": "reported_rounded_design_equivalence",
+          "sourceLocator": "p.9"
+        },
+        {
+          "metric": "lpg_equivalent_cylinders",
+          "value": 1.42,
+          "unit": "3kg_cylinder/day",
+          "status": "reported_rounded_design_equivalence",
+          "sourceLocator": "p.9"
+        },
+        {
+          "metric": "slurry_output_volume",
+          "value": 462.23,
+          "unit": "liter/day",
+          "status": "reported_calculated_slurry_output",
+          "sourceLocator": "p.9"
+        },
+        {
+          "metric": "slurry_value_fraction",
+          "value": 0.4,
+          "unit": "fraction_of_feces_input",
+          "status": "reported_design_calculation",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "slurry_value_mass",
+          "value": 92.4,
+          "unit": "kg/day",
+          "status": "derived_231kg_per_day_times_40_percent",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "slurry_unit_economic_value",
+          "value": 800,
+          "unit": "IDR/kg",
+          "status": "reported_assumed_value_not_realized_sale",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "slurry_daily_economic_value",
+          "value": 73920,
+          "unit": "IDR/day",
+          "status": "derived_92.4kg_times_IDR800",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "lpg_cylinder_reference_price",
+          "value": 20000,
+          "unit": "IDR/3kg_cylinder",
+          "status": "reported_reference_price",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "lpg_daily_value_as_printed",
+          "value": 28000,
+          "unit": "IDR/day",
+          "status": "reported_intermediate_calculation_with_arithmetic_conflict",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "lpg_annual_value_abstract",
+          "value": 10266000,
+          "unit": "IDR/year",
+          "status": "reported_abstract",
+          "sourceLocator": "p.1"
+        },
+        {
+          "metric": "slurry_annual_value_abstract",
+          "value": 26980000,
+          "unit": "IDR/year",
+          "status": "reported_abstract",
+          "sourceLocator": "p.1"
+        },
+        {
+          "metric": "combined_annual_potential_abstract",
+          "value": 37246800,
+          "unit": "IDR/year",
+          "status": "reported_abstract",
+          "sourceLocator": "p.1"
+        },
+        {
+          "metric": "lpg_annual_value_detailed",
+          "value": 10366000,
+          "unit": "IDR/year",
+          "status": "reported_detailed_calculation",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "slurry_annual_value_detailed",
+          "value": 26980800,
+          "unit": "IDR/year",
+          "status": "reported_detailed_calculation",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "combined_annual_potential_detailed",
+          "value": 37346800,
+          "unit": "IDR/year",
+          "status": "reported_detailed_calculation",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_initial_RAB",
+          "value": 59779092,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_additional_capital",
+          "value": 1818000,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_initial_capital_total",
+          "value": 61597092,
+          "unit": "IDR",
+          "status": "reported_cost_table_and_arithmetic",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_annual_maintenance_rate",
+          "value": 0.01,
+          "unit": "fraction_of_initial_RAB",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_maintenance_cost",
+          "value": 597790.92,
+          "unit": "IDR/year",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_first_year_OPEX",
+          "value": 5831400,
+          "unit": "IDR/year",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_first_year_total_cost",
+          "value": 68026283,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_initial_RAB",
+          "value": 61541997,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_additional_capital",
+          "value": 1818000,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_initial_capital_total",
+          "value": 63359997,
+          "unit": "IDR",
+          "status": "reported_cost_table_and_arithmetic",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_annual_maintenance_rate",
+          "value": 0.01,
+          "unit": "fraction_of_initial_RAB",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_maintenance_cost",
+          "value": 615420,
+          "unit": "IDR/year",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_first_year_OPEX",
+          "value": 5831400,
+          "unit": "IDR/year",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "covered_lagoon_first_year_total_cost",
+          "value": 69806817,
+          "unit": "IDR",
+          "status": "reported_cost_table",
+          "sourceLocator": "p.11"
+        },
+        {
+          "metric": "fixed_dome_BCR",
+          "value": 4.53,
+          "unit": "ratio",
+          "status": "reported_financial_analysis",
+          "sourceLocator": "p.12"
+        },
+        {
+          "metric": "covered_lagoon_BCR",
+          "value": 4.52,
+          "unit": "ratio",
+          "status": "reported_financial_analysis",
+          "sourceLocator": "p.12"
+        },
+        {
+          "metric": "fixed_dome_BEP",
+          "value": 2,
+          "unit": "operating_year",
+          "status": "reported_financial_analysis",
+          "sourceLocator": "p.12"
+        },
+        {
+          "metric": "covered_lagoon_BEP",
+          "value": 2,
+          "unit": "operating_year",
+          "status": "reported_financial_analysis",
+          "sourceLocator": "p.12"
         }
       ],
       "missing": [
-        "livestock_headcount",
-        "manure_mass_per_day",
+        "urine_mass_per_day",
+        "washwater_volume_per_day",
+        "bedding_and_feed_residual_mass",
         "TS_VS",
-        "digester_CAPEX_detail",
-        "OPEX_detail",
-        "bio_slurry_quality",
-        "realized_sales"
+        "methane_fraction_and_measured_site_yield",
+        "gas_composition_and_quality",
+        "digester_and_SDB_RAB_component_breakdown_beyond_reported_cost_table",
+        "bio_slurry_quality_and_nutrient_analysis",
+        "realized_energy_substitution",
+        "realized_bio_slurry_sales",
+        "waste_collection_labor_and_transport_cost",
+        "actual_maintenance_and_downtime_series"
       ],
       "runtimeEligible": false,
       "derivedChecks": {
-        "reportedEnergySavingIDRPerYear": 10266000,
-        "reportedBioSlurryEconomicValueIDRPerYear": 26980000,
-        "componentSumIDRPerYear": 37246000,
-        "reportedCombinedPotentialIDRPerYear": 37246800,
-        "reportedCombinedMinusComponentSumIDRPerYear": 800,
-        "status": "reported_combined_potential_mismatch_review_required",
-        "note": "Preserve the source-reported combined figure; arithmetic sum of the two separately reported components is Rp37,246,000, Rp800 lower. Do not silently correct or treat the combined figure as realized cash revenue."
-      }
+        "physicalDesign": {
+          "fecesMassCheckKgPerDay": 231,
+          "dilutedSlurryInputM3PerDay": 0.462,
+          "digesterCapacityCheckM3": 13.860000000000001,
+          "biogasOutputCheckM3PerDay": 9.24,
+          "lpgEquivalentCheckKgPerDay": 4.2504,
+          "lpgCylinderCheckPerDay": 1.4166666666666667,
+          "slurryValueMassCheckKgPerDay": 92.4,
+          "slurryDailyValueCheckIDR": 73920,
+          "sourceReportedSlurryOutputLiterPerDay": 462.23
+        },
+        "annualBenefitReconciliation": {
+          "abstractComponentSumIDRPerYear": 37246000,
+          "abstractCombinedReportedIDRPerYear": 37246800,
+          "abstractCombinedMinusPrintedComponentSumIDRPerYear": 800,
+          "abstractCombinedEqualsLPGPlusDetailedSlurry": 37246800,
+          "detailedLPGDailyValueFromRoundedCylinderCountIDR": 28400,
+          "detailedLPGAnnualFromRoundedCylinderCountIDR": 10366000,
+          "printedLPGDailyValueIDR": 28000,
+          "printedLPGDailyValueTimes365IDR": 10220000,
+          "detailedLPGAnnualReportedIDR": 10366000,
+          "detailedSlurryAnnualFromDailyValueIDR": 26980800,
+          "detailedCombinedAnnualFromReportedComponentsIDR": 37346800,
+          "detailedCombinedAnnualReportedIDR": 37346800,
+          "detailedCombinedMinusAbstractCombinedIDR": 100000,
+          "status": "source_contains_multiple_annual_value_conflicts_preserve_all_locators"
+        },
+        "firstYearCostReconciliation": {
+          "fixedDomeInitialCapitalCheckIDR": 61597092,
+          "fixedDomeFirstYearTotalCheckIDR": 68026282.92,
+          "fixedDomeFirstYearTotalReportedIDR": 68026283,
+          "coveredLagoonInitialCapitalCheckIDR": 63359997,
+          "coveredLagoonFirstYearTotalCheckIDR": 69806817,
+          "coveredLagoonFirstYearTotalReportedIDR": 69806817,
+          "status": "cost_table_totals_reconcile_after_rounding"
+        },
+        "caseSpecificNormalizationPreview": {
+          "annualFecesInputKg": 84315,
+          "fixedDomeInitialCapitalPerReportedHeadIDR": 1866578.5454545454,
+          "coveredLagoonInitialCapitalPerReportedHeadIDR": 1919999.9090909092,
+          "fixedDomeFirstYearTotalCostPerReportedHeadIDR": 2061402.5151515151,
+          "coveredLagoonFirstYearTotalCostPerReportedHeadIDR": 2115358.090909091,
+          "fixedDomeFirstYearCostPerAnnualFecesInputKgIDR": 806.8111605289688,
+          "coveredLagoonFirstYearCostPerAnnualFecesInputKgIDR": 827.9288027041451,
+          "biogasOutputPerReportedHeadM3PerDay": 0.28,
+          "slurryOutputPerReportedHeadLiterPerDay": 14.006969696969698,
+          "note": "Case-specific arithmetic allocation only; first-year total includes capital, maintenance and OPEX. Not recurring OPEX, not HPP, not a universal per-head benchmark, and not runtime."
+        }
+      },
+      "journal": "Journal of Civil Engineering and Sustainable Infrastructure (CENTER)",
+      "publishedAt": "2026-03-31",
+      "doi": "10.21831/center.v3i1.2857",
+      "sourceUrl": "https://journal.uny.ac.id/publications/center/article/download/2857/762/9953",
+      "qualityNotes": [
+        "33 cattle and 7 kg feces/head/day are reported from keeper interview; the derived 231 kg/day is case-specific and is not a universal manure coefficient.",
+        "The 0.04 m3/kg biogas yield and 0.46 kg LPG/m3 conversion are cited reference factors, not measurements of this farm's actual digester output.",
+        "The article's abstract and detailed p.11 economic values conflict: abstract LPG value Rp10,266,000/year vs detailed Rp10,366,000/year; abstract slurry value Rp26,980,000/year vs detailed Rp26,980,800/year; abstract combined value Rp37,246,800/year vs detailed Rp37,346,800/year.",
+        "The p.11 intermediate LPG daily value is printed as Rp28,000/day, but 1.42 cylinders/day × Rp20,000/cylinder = Rp28,400/day; the reported annual Rp10,366,000 matches Rp28,400 × 365, not Rp28,000 × 365.",
+        "The abstract's reported combined value equals Rp10,266,000 + Rp26,980,800, not the abstract's separately printed slurry value Rp26,980,000.",
+        "Bio-slurry and LPG benefits are modeled economic value/avoided cost, not verified cash sales or realized household savings.",
+        "First-year cost table includes initial capital, maintenance and OPEX; do not treat the total as recurring annual OPEX or as an approved HPP.",
+        "BCR and BEP are study-specific projections and depend on the paper's assumptions; do not generalize to all cattle farms."
+      ],
+      "status": "research_only"
     },
     {
       "recordId": "KRAJAN-KARAWANG-COWDUNG-BIOGAS",

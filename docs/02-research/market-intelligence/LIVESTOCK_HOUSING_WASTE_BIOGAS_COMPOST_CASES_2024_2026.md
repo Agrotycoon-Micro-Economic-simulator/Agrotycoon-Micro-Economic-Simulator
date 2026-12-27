@@ -5,24 +5,52 @@ Status: research-only; belum menjadi CAPEX/OPEX atau parameter game.
 
 ## Studi terverifikasi yang dapat dipakai sebagai kasus, bukan konstanta
 
-### 1. Perencanaan sistem limbah terpadu Ledok Makmur Banjeng, Sleman
+### 1. Sistem limbah terpadu Ledok Makmur Banjeng, Sleman — full text extracted
 
-Sumber: publikasi Center UNY, *Perencanaan Sistem Pengelolaan Limbah Terpadu Berbasis Biogas dan Kompos pada Peternakan Sapi Komunal: Studi Kasus ... Ledok Makmur Banjeng, Maguwoharjo, Depok, Sleman*.
+Sumber: Bagas Dwi Pradana, Satoto Endar Nayono, Suwartanti & Qonaah Rizqi Fajriani (2026), *Perencanaan Sistem Pengelolaan Limbah Terpadu Berbasis Biogas dan Kompos pada Peternakan Sapi Komunal*, Journal of Civil Engineering and Sustainable Infrastructure (CENTER), 3(1), DOI 10.21831/center.v3i1.2857. [Artikel penuh, halaman 7](https://journal.uny.ac.id/publications/center/article/download/2857/762/9953#page=7).
 
-Hasil rancangan yang dilaporkan:
-- Kapasitas rancangan biogas: sekitar 9,24 m³/hari.
-- Ekuivalensi energi: sekitar 1,42 tabung LPG 3 kg/hari.
-- Potensi penghematan biaya energi rumah tangga: Rp10.266.000/tahun.
-- Nilai tambah ekonomi bio-slurry sebagai pupuk organik: Rp26.980.000/tahun.
-- Potensi ekonomi tambahan gabungan yang dilaporkan: Rp37.246.800/tahun.
-- **Pemeriksaan aritmetika:** Rp10.266.000 + Rp26.980.000 = Rp37.246.000, sehingga angka gabungan yang dilaporkan lebih tinggi Rp800/tahun. Kedua angka sumber tetap dipertahankan; discrepancy berstatus review, bukan dikoreksi diam-diam.
+**Input fisik dan rancangan proses**
+- Populasi yang diwawancarai: 33 ekor sapi; feses padat dilaporkan 7 kg/ekor/hari; total 231 kg/hari (hal. 7).
+- Air pencampur menggunakan rasio 1:1, yaitu 231 kg air/hari; volume campuran yang dihitung 0,462 m³/hari.
+- Hydraulic retention time (HRT) desain 30 hari; kapasitas digester 13,86 m³.
+- Lahan untuk digester dan sludge drying bed (SDB): 35 m².
+- Fixed dome: diameter 3 m dan tinggi 2 m. Covered lagoon: 3 m × 2,5 m × 1,85 m. [Dimensi desain, halaman 8](https://journal.uny.ac.id/publications/center/article/download/2857/762/9953#page=8).
+- Faktor hasil biogas yang dikutip paper: 0,04 m³/kg feses segar, menghasilkan proyeksi 9,24 m³/hari. Faktor ekuivalensi yang dikutip: 0,46 kg LPG/m³, setara sekitar 4,25 kg LPG/hari atau 1,42 tabung 3 kg/hari. Faktor ini adalah asumsi teknis yang dikutip, bukan pengukuran gas aktual di peternakan.
+- Slurry yang dihitung: 462,23 liter/hari. Paper menggunakan 40% dari feses sebagai massa slurry bernilai ekonomi, yaitu 92,4 kg/hari, dengan nilai asumsi Rp800/kg. Nilai harian hasil hitung: Rp73.920. [Perhitungan biogas dan SDB, halaman 9](https://journal.uny.ac.id/publications/center/article/download/2857/762/9953#page=9).
 
-Batas penggunaan:
-- Ini merupakan hasil perencanaan/studi kasus, bukan bukti realisasi pendapatan komersial.
-- Populasi ternak, basis massa kotoran, kadar bahan kering, methane yield, ukuran digester, biaya investasi rinci, biaya operasi, kualitas bio-slurry dan asumsi harga jual harus diekstrak dari naskah penuh sebelum normalisasi.
-- Nilai gabungan tidak boleh otomatis dijumlahkan sebagai pendapatan kas: penghematan energi adalah avoided cost, sedangkan bio-slurry dapat menjadi pendapatan hanya jika benar-benar dijual atau menjadi penghematan input pupuk.
-- Tidak boleh diskalakan ke semua peternakan atau spesies.
+**Biaya tahun pertama per desain**
 
+| Komponen | Fixed dome | Covered lagoon |
+|---|---:|---:|
+| RAB modal awal | Rp59.779.092 | Rp61.541.997 |
+| Biaya tambahan | Rp1.818.000 | Rp1.818.000 |
+| Modal awal total | Rp61.597.092 | Rp63.359.997 |
+| Perawatan (1%) | Rp597.790,92 | Rp615.420 |
+| OPEX tahun pertama | Rp5.831.400 | Rp5.831.400 |
+| Total biaya tahun pertama | Rp68.026.283 | Rp69.806.817 |
+
+Angka berasal dari Tabel 4 halaman 11. Total kedua kolom cocok dengan penjumlahan modal awal, perawatan dan OPEX setelah pembulatan rupiah. Total tahun pertama bukan biaya OPEX berulang; ia mencakup modal awal. [Tabel 4 dan perhitungan manfaat, halaman 11](https://journal.uny.ac.id/publications/center/article/download/2857/762/9953#page=11).
+
+**Rekonsiliasi manfaat ekonomi dan konflik angka sumber**
+- Abstrak melaporkan penghematan energi Rp10.266.000/tahun, nilai bio-slurry Rp26.980.000/tahun, dan potensi gabungan Rp37.246.800/tahun.
+- Perhitungan rinci halaman 11 melaporkan nilai LPG Rp10.366.000/tahun, bio-slurry Rp26.980.800/tahun, dan total Rp37.346.800/tahun.
+- Nilai harian LPG pada halaman 11 ditulis Rp28.000, tetapi 1,42 tabung × Rp20.000/tabung = Rp28.400/hari. Nilai tahunan Rp10.366.000 tepat sama dengan Rp28.400 × 365, bukan Rp28.000 × 365.
+- Nilai slurry Rp73.920/hari × 365 = Rp26.980.800/tahun. Nilai abstrak Rp26.980.000 merupakan angka yang berbeda.
+- Total rinci Rp37.346.800 sama dengan Rp10.366.000 + Rp26.980.800. Total abstrak Rp37.246.800 sama dengan Rp10.266.000 + Rp26.980.800, bukan dengan slurry abstrak Rp26.980.000.
+- Karena itu seluruh angka abstrak dan rincian disimpan dengan locator masing-masing; tidak ada angka sumber yang diganti atau dipilih diam-diam.
+
+**Hasil kelayakan**
+- Paper melaporkan BEP tahun ke-2 untuk kedua desain; BCR fixed dome 4,53 dan covered lagoon 4,52. Ini adalah hasil proyeksi kasus dan tidak boleh dipakai sebagai tingkat pengembalian standar untuk peternakan lain. [Analisis BEP/BCR, halaman 12](https://journal.uny.ac.id/publications/center/article/download/2857/762/9953#page=12).
+
+**Normalisasi kasus (hasil hitung, bukan parameter game)**
+- Input feses tahunan pada 365 hari: 84.315 kg.
+- Modal awal per 33 ekor: fixed dome sekitar Rp1.866.579/ekor; covered lagoon sekitar Rp1.920.000/ekor.
+- Total biaya tahun pertama per 33 ekor: fixed dome sekitar Rp2.061.403/ekor; covered lagoon sekitar Rp2.115.358/ekor.
+- Alokasi total biaya tahun pertama per kg input feses tahunan: fixed dome sekitar Rp806,81/kg; covered lagoon sekitar Rp827,93/kg.
+- Angka tersebut hanya alokasi aritmetika kasus. Karena pembilang mencakup CAPEX, perawatan dan OPEX tahun pertama, hasilnya bukan biaya operasi berulang, bukan HPP bio-slurry/biogas, dan bukan tarif universal.
+
+**Data yang masih hilang**
+- Volume urine, air pencuci, bedding dan sisa pakan; TS/VS dan kandungan metana terukur; mutu biogas dan bio-slurry; biaya pengumpulan/angkut dan tenaga kerja rinci; realisasi substitusi LPG dan penjualan bio-slurry; downtime serta riwayat perawatan aktual.
 ### 2. Biogas kotoran sapi, Kampung Krajan, Karawang
 
 Sumber: Sobana & Sundaya, *Pemanfaatan Kotoran Ternak Sapi menjadi Biogas di Kampung Krajan Karawang*, DOI 10.29313/jrieb.v4i1.3697.
@@ -86,3 +114,6 @@ Batas penggunaan:
 - Politala: total luas lantai dan total investasi menghasilkan rata-rata biaya bangunan yang cocok dengan angka terbitan setelah pembulatan ke rupiah terdekat.
 - Pinrang: OPEX tahun pertama tetap diberi batas scope karena mencakup komponen terkait pakan ternak; jangan menganggap seluruh OPEX sebagai biaya pengolahan limbah.
 - Keempat kasus tetap research-only. Tidak ada CAPEX standar, biaya per ekor, biaya per kg manure, yield biogas, harga bio-slurry atau parameter runtime yang dibentuk.
+
+
+Sumber full text UNY ditemukan dan diekstrak setelah pencatatan awal. Data fisik dan tabel biaya sekarang memiliki locator halaman 7–12; semua parameter tetap research-only.
