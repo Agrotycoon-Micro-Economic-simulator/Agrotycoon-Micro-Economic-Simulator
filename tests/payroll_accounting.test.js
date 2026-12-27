@@ -58,7 +58,7 @@ const subangBroiler2027=window.AgroStaff.previewMinimumWageCompliance({
 });
 assert.equal(subangBroiler2027.status,"sectoral_primary_attachment_verification_required");
 assert.equal(subangBroiler2027.minimumWageRp,null);
-assert.equal(subangBroiler2027.sectoral.amountRp,4103147);
+assert.equal(subangBroiler2027.sectoral.sectoral.amountRp,4103147);
 assert.equal(subangBroiler2027.directComparisonAllowed,false);
 const subangBreeder2027=window.AgroStaff.sectoralWageBenchmark("kabupaten_subang","01468",2027);
 assert.equal(subangBreeder2027.sectoral.amountRp,4103147);
@@ -73,7 +73,7 @@ const bekasiFeed2027=window.AgroStaff.previewMinimumWageCompliance({
  kbliCode:"10801",serviceMonths:6,monthlyWageRp:6600000
 });
 assert.equal(bekasiFeed2027.status,"sectoral_primary_attachment_verification_required");
-assert.equal(bekasiFeed2027.sectoral.amountRp,6515698);
+assert.equal(bekasiFeed2027.sectoral.sectoral.amountRp,6515698);
 const kabupatenBekasiFeed2027=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kabupaten_bekasi",year:2027,workerType:"employee",businessScale:"medium_large",
  kbliCode:"10801",serviceMonths:6,monthlyWageRp:6500000
