@@ -95,8 +95,8 @@ Exact-SHA Actions run **52088300010** passed on code/test SHA `fac388bd62debf079
 
 ### Updated integration and gate
 
-- Research JSON: 8 feeding trials, 7 nutrient/composition studies, 1 substrate study, 2 processing studies and 1 international economic model.
-- Canonical evidence registry: v1.4.0, 127 source records / 0 recipes.
+- Research JSON: 8 feeding trials, 7 nutrient/composition studies, 2 substrate studies, 2 processing studies and 1 international economic model.
+- Canonical evidence registry: v1.4.0, 128 source records / 0 recipes.
 - Existing livestock evidence API exposes the new chitin and IPB dryer studies and the resolved Fitriana 14-day mass balance. Regression coverage now asserts these values and preserves the source conflicts.
 - No recipe, chitin penalty, frass price, universal conversion yield, dryer kWh/batch, HPP, CAPEX, feed BOM or runtime parameter was promoted.
 
