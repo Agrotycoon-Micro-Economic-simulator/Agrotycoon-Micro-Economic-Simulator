@@ -67,6 +67,7 @@ assert.ok(pinrang.missing.includes("fertilizer_bag_mass"));
 
 const livestockCosts = require("../js/livestock_cost_structure.js");
 const politalaPreview = livestockCosts.getFacilityWasteEconomicPreview("politalaLayerCloseHouse");
+assert.equal(politalaPreview.sourceUrl, "https://jrk.politala.ac.id/index.php/JRK/article/download/2/2/246");
 assert.equal(politalaPreview.buildingInvestmentRp, 5804164080);
 assert.equal(Math.round(politalaPreview.calculatedBuildingCostRpPerM2), 4429307);
 assert.equal(politalaPreview.effectiveBirdCapacity, null);
