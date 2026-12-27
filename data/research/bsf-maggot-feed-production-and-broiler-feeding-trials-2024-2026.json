@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "BSF-MAGGOT-FEED-PRODUCTION-AND-BROILER-FEEDING-TRIALS-2024-2026",
-  "accessDate": "2026-12-26",
+  "accessDate": "2026-12-27",
   "businessCases": [
     {
       "caseId": "UPI-POULTRY-FEED-BSF-2026",
@@ -533,26 +533,437 @@
           "handling": "do_not_use_as universal nutrient specification"
         }
       ]
+    },
+    {
+      "studyId": "UB-BROILER-MDBSFM-2025",
+      "title": "Microwave-dried black soldier fly larvae enhance growth, intestinal health, and humoral immunity in broiler chickens: A functional feed approach",
+      "authors": [
+        "Osfar Sjofjan",
+        "Ari Ardiantoro",
+        "Inaayah Novitri Cahyawati",
+        "Amalia Iffah Jihana",
+        "Muhammad Halim Natsir",
+        "Yuli Frita Nuningtyas",
+        "Danung Nur Adli"
+      ],
+      "journal": "Veterinary World",
+      "volume": "18(7)",
+      "pages": "1840–1849",
+      "publishedAt": "2025-07-08",
+      "doi": "10.14202/vetworld.2025.1840-1849",
+      "pmid": 40926851,
+      "pmc": "PMC12415133",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12415133/",
+      "location": "Sumber Sekar Poultry Research Station, Dau, Malang, East Java, Indonesia",
+      "design": {
+        "birds": 160,
+        "treatments": 5,
+        "replicatesPerTreatment": 4,
+        "birdsPerReplicate": 8,
+        "strain": "MB-Lohmann",
+        "durationDays": 35,
+        "studyPeriod": "2023-06-05 to 2023-07-10",
+        "productForm": "microwave-dried BSF larvae meal",
+        "processing": "800 W microwave drying for 14 minutes after 24-hour gut evacuation",
+        "intervention": "added on top of basal ration at 0%, 0.25%, 0.50%, 0.75%, and 1.00%; not a replacement share",
+        "measurementPeriod": "per bird per day for BWG and feed intake; FCR reported by treatment"
+      },
+      "treatments": [
+        {
+          "id": "T0",
+          "maggotMealAdditionPercent": 0,
+          "bodyWeightGainGPerBirdPerDay": 7.06,
+          "finalBodyWeightGPerBird": 2025,
+          "feedIntakeGPerBirdPerDay": 11.32,
+          "fcr": 1.6,
+          "mortalityPercent": 0.5
+        },
+        {
+          "id": "T1",
+          "maggotMealAdditionPercent": 0.25,
+          "bodyWeightGainGPerBirdPerDay": 7.25,
+          "finalBodyWeightGPerBird": 2076,
+          "feedIntakeGPerBirdPerDay": 11.38,
+          "fcr": 1.57,
+          "mortalityPercent": 0.25
+        },
+        {
+          "id": "T2",
+          "maggotMealAdditionPercent": 0.5,
+          "bodyWeightGainGPerBirdPerDay": 7.37,
+          "finalBodyWeightGPerBird": 2112.75,
+          "feedIntakeGPerBirdPerDay": 11.44,
+          "fcr": 1.55,
+          "mortalityPercent": 0
+        },
+        {
+          "id": "T3",
+          "maggotMealAdditionPercent": 0.75,
+          "bodyWeightGainGPerBirdPerDay": 7.54,
+          "finalBodyWeightGPerBird": 2158.75,
+          "feedIntakeGPerBirdPerDay": 11.46,
+          "fcr": 1.51,
+          "mortalityPercent": 0
+        },
+        {
+          "id": "T4",
+          "maggotMealAdditionPercent": 1,
+          "bodyWeightGainGPerBirdPerDay": 7.61,
+          "finalBodyWeightGPerBird": 2180,
+          "feedIntakeGPerBirdPerDay": 11.49,
+          "fcr": 1.5,
+          "mortalityPercent": 0
+        }
+      ],
+      "statisticalFinding": "BWG and final body weight differ among treatments (P=0.0004); FCR differs (P=0.001); feed intake does not (P=0.254). The paper reports a downward FCR trend with supplementation. Mortality table lists P=0.54 but labels it S; retain as an internal source inconsistency, not as a significant result.",
+      "nutrientProfileSource": "No proximate composition of the actual larvae meal is reported in the accessible trial tables. Table 1 reports nutrient composition of rearing media/substrates, not larvae meal. Fatty-acid profiles are reported separately.",
+      "qualityFlags": [
+        {
+          "flag": "substrate_nutrients_not_larvae_nutrients",
+          "detail": "Table 1 values are fruit/food/tofu rearing media composition; they are not proximate analysis of the harvested BSF larvae meal.",
+          "handling": "do_not_use_table_1_as_maggot_meal_nutrient_specification"
+        },
+        {
+          "flag": "addition_not_substitution",
+          "detail": "MDBSFM is added on top of basal feed at 0.25–1.00%; this is not a 0.25–1.00% replacement of soybean meal or fish meal.",
+          "handling": "preserve_additive_basis_and_do_not_merge_with_substitution_trials"
+        },
+        {
+          "flag": "mortality_significance_label_conflict",
+          "detail": "Table 5 reports mortality P=0.54 while the note column marks S; the numeric p-value does not support significance at 0.05.",
+          "handling": "preserve_p_value_and_flag_note_conflict"
+        },
+        {
+          "flag": "small_pen_replication",
+          "detail": "Each treatment has four replicates; n=4 in Table 5 refers to replicate units, not 4 birds.",
+          "handling": "preserve_pen_as_experimental_unit_and_do_not_inflate_sample_size"
+        }
+      ]
+    },
+    {
+      "studyId": "LITHUANIA-BROILER-BSF-2026",
+      "title": "Effects of black soldier fly (Hermetia illucens) larvae meal on growth performance, serum biochemical parameters, and intestinal characteristics in broiler chickens",
+      "authors": [
+        "Monika Nutautaitė",
+        "Vilma Vilienė",
+        "Paulius Matusevičius",
+        "Artūras Šiukščius",
+        "Saulius Bliznikas",
+        "Giedrius Šarauskas",
+        "Asta Racevičiūtė-Stupelienė"
+      ],
+      "journal": "Frontiers in Animal Science",
+      "volume": "6",
+      "publishedAt": "2026-12-17",
+      "doi": "10.3389/fanim.2026.2015084",
+      "url": "https://www.frontiersin.org/journals/animal-science/articles/10.3389/fanim.2026.2015084/full",
+      "location": "Institute of Animal Sciences, Lithuania",
+      "design": {
+        "birds": 360,
+        "treatments": 3,
+        "replicatesPerTreatment": 8,
+        "birdsPerReplicate": 15,
+        "strain": "male Ross 308",
+        "durationDays": 42,
+        "studyPeriod": "2026-04 to 2026-05",
+        "productForm": "defatted BSF larvae meal powder",
+        "larvalHarvestAgeWeeks": [
+          2,
+          3
+        ],
+        "intervention": "3% or 5% meal partially replaces soybean meal in grower and finisher diets; starter phase is common control diet",
+        "measurementPeriod": "daily feed intake and daily gain; FCR by phase and whole trial"
+      },
+      "treatments": [
+        {
+          "id": "CG",
+          "maggotMealInclusionPercent": 0,
+          "finalBodyWeightGPerBirdDay42": 3137.56,
+          "averageDailyGainGPerBirdPerDay": 73.84,
+          "averageDailyFeedIntakeGPerBirdPerDay": 122.16,
+          "fcrWholeTrial": 1.69,
+          "mortalityPercentWholeTrial": 3.24,
+          "statisticalGroups": {
+            "averageDailyGain": "a",
+            "averageDailyFeedIntake": "a",
+            "fcr": "a"
+          }
+        },
+        {
+          "id": "HI3",
+          "maggotMealInclusionPercent": 3,
+          "finalBodyWeightGPerBirdDay42": 2917.12,
+          "averageDailyGainGPerBirdPerDay": 68.8,
+          "averageDailyFeedIntakeGPerBirdPerDay": 116.35,
+          "fcrWholeTrial": 1.78,
+          "mortalityPercentWholeTrial": 8.04,
+          "statisticalGroups": {
+            "averageDailyGain": "b",
+            "averageDailyFeedIntake": "b",
+            "fcr": "b"
+          }
+        },
+        {
+          "id": "HI5",
+          "maggotMealInclusionPercent": 5,
+          "finalBodyWeightGPerBirdDay42": 2909.99,
+          "averageDailyGainGPerBirdPerDay": 68.44,
+          "averageDailyFeedIntakeGPerBirdPerDay": 117.26,
+          "fcrWholeTrial": 1.74,
+          "mortalityPercentWholeTrial": 5.63,
+          "statisticalGroups": {
+            "averageDailyGain": "b",
+            "averageDailyFeedIntake": "b",
+            "fcr": "ab"
+          }
+        }
+      ],
+      "phasePerformance": [
+        {
+          "periodDays": "1-7",
+          "fcr": {
+            "CG": 1.28,
+            "HI3": 1.26,
+            "HI5": 1.3
+          },
+          "pValue": null
+        },
+        {
+          "periodDays": "8-14",
+          "fcr": {
+            "CG": 1.69,
+            "HI3": 1.58,
+            "HI5": 1.6
+          },
+          "pValue": null
+        },
+        {
+          "periodDays": "15-21",
+          "fcr": {
+            "CG": 1.57,
+            "HI3": 1.56,
+            "HI5": 1.51
+          },
+          "pValue": 0.005
+        },
+        {
+          "periodDays": "22-28",
+          "fcr": {
+            "CG": 1.64,
+            "HI3": 1.6,
+            "HI5": 1.61
+          },
+          "pValue": null
+        },
+        {
+          "periodDays": "29-35",
+          "fcr": {
+            "CG": 1.68,
+            "HI3": 1.93,
+            "HI5": 1.96
+          },
+          "pValue": "<0.001"
+        },
+        {
+          "periodDays": "36-42",
+          "fcr": {
+            "CG": 1.81,
+            "HI3": 1.94,
+            "HI5": 1.9
+          },
+          "pValue": null
+        },
+        {
+          "periodDays": "1-42",
+          "fcr": {
+            "CG": 1.69,
+            "HI3": 1.78,
+            "HI5": 1.74
+          },
+          "pValue": 0.002
+        }
+      ],
+      "statisticalFinding": "Over days 1–42, FCR differs (P=0.002): CG 1.69 group a, HI3 1.78 group b, HI5 1.74 group ab. Whole-trial ADG and ADFI also differ (P<0.001 and P=0.024). HI5 shares a significance letter with control for FCR; HI3 does not. Do not claim HI5 significantly differs from control.",
+      "nutrientProfileSource": {
+        "basis": "dry_matter",
+        "method": "laboratory analysis of the study's defatted larvae meal",
+        "crudeProteinPercent": 39.05,
+        "crudeFatPercent": 10.24,
+        "crudeAshPercent": 14.95,
+        "crudeFiberPercent": 13.77,
+        "nitrogenFreeExtractPercent": 21.99,
+        "phosphorusPercent": 0.682,
+        "neutralDetergentFiberPercent": 37.48,
+        "acidDetergentFiberPercent": 16.19,
+        "acidDetergentLigninPercent": 2.2
+      },
+      "qualityFlags": [
+        {
+          "flag": "defatted_meal_specific",
+          "detail": "Nutrient profile is a lab analysis of defatted powder from larvae harvested at approximately 2–3 weeks; not a universal full-fat/fresh larvae specification.",
+          "handling": "keep_product_form_and_batch_specific_basis"
+        },
+        {
+          "flag": "phase_dependent_response",
+          "detail": "FCR response varies by age phase; full-trial result masks different directions in days 15–21 and 29–35.",
+          "handling": "preserve_phase_rows_and_whole_trial_separately"
+        },
+        {
+          "flag": "no_cost_data",
+          "detail": "The paper does not provide a feed-price or production-cost comparison suitable for Indonesian HPP translation.",
+          "handling": "do_not_derive_economic_advantage_or_feed_cost_saving"
+        }
+      ]
     }
   ],
   "synthesis": {
     "businessCaseComparability": "The three production cases differ in product form (maggot larvae vs poultry feed pellet vs generic livestock/aquaculture pellet), scale, labor assumptions, raw-material mix and cost period. Do not average HPP or transfer prices between them.",
-    "trialResults": "Maggot meal inclusion results differ by study design and formulation: Udayana 2024 (3/6/9% inclusion) reports improved FCR means, Udayana 2025 (1/2/3% supplementation) reports non-significant adverse FCR means, and Andalas 2026 (0–15% fishmeal substitution) reports no significant performance effect. There is no universal inclusion percentage.",
+    "trialResults": "Five broiler feeding trials now provide distinct evidence: Udayana 2024, Udayana 2025, Andalas 2026, Universitas Brawijaya microwave-dried additive 2025, and Lithuania defatted-meal replacement 2026. Intervention bases differ (supplementation, additive-on-top, fish-meal substitution, soybean-meal replacement), as do age, product form, period and denominator. Results are heterogeneous; no universal inclusion level or FCR is established.",
     "candidateInclusionExperimentsPercent": [
       0,
+      0.25,
+      0.5,
+      0.75,
       1,
       2,
       3,
       3.75,
+      5,
       6,
       7.5,
       9,
       11.25,
       15
     ],
-    "interpretation": "Use treatment levels only as experimental scenario candidates. Actual formulation requires batch-specific dry matter, crude protein, amino acids, metabolizable energy, fat, fiber/chitin, calcium/phosphorus, digestibility, processing form and cost data.",
-    "recipeStatus": "No complete nutrient-balanced broiler BOM or ingredient ratios are available from the three feed-business cases; no recipe may be generated from inclusion percentages alone."
+    "interpretation": "Use treatment levels only as study-specific experimental candidates. Actual formulation requires batch-specific dry matter, crude protein, amino acids, metabolizable energy, fat, fiber/chitin, calcium/phosphorus, digestibility, processing form, inclusion basis and cost data. The 2025 UB Table 1 media composition is substrate composition, not harvested larvae composition.",
+    "recipeStatus": "No complete nutrient-balanced broiler BOM or ingredient ratios are available from the business cases. Nutrient and AME studies provide product-specific laboratory/assay anchors but do not provide a local costed ration. No recipe may be generated from inclusion percentages alone."
   },
   "runtimeParametersPromoted": false,
-  "recipesCreated": 0
+  "recipesCreated": 0,
+  "nutrientStudies": [
+    {
+      "studyId": "CHOBANOVA-BSF-AME-2024",
+      "title": "Metabolizable Energy Value of Fat and Meals Obtained from Black Soldier Fly Larvae (Hermetia illucens) for Broiler Chickens",
+      "authors": [
+        "Sashka Chobanova",
+        "Nikolay Karkelanov",
+        "Stephen Charles Mansbridge",
+        "Isobel Margaret Whiting",
+        "Marko Tukša",
+        "Stephen Paul Rose",
+        "Vasil Radoslavov Pirgozliev"
+      ],
+      "journal": "Poultry",
+      "volume": "3(3)",
+      "pages": "298–306",
+      "publishedAt": "2024-08-26",
+      "doi": "10.3390/poultry3030022",
+      "url": "https://www.mdpi.com/2674-1164/3/3/22",
+      "studyType": "broiler apparent metabolizable energy bioassay",
+      "experimentalAgeDays": [
+        17,
+        21
+      ],
+      "testProducts": [
+        {
+          "id": "BSM",
+          "productForm": "defatted BSF meal",
+          "crudeProteinGPerKg": 459,
+          "crudeFatGPerKg": 171,
+          "dryMatterGPerKg": 963,
+          "neutralDetergentFiberGPerKg": 210,
+          "acidDetergentFiberGPerKg": 95,
+          "grossEnergyMJPerKg": 22.04,
+          "ameMJPerKgDM": 18.2,
+          "amenMJPerKgDM": 17.4
+        },
+        {
+          "id": "BSL",
+          "productForm": "full-fat dried BSF larvae meal",
+          "crudeProteinGPerKg": 399,
+          "crudeFatGPerKg": 240,
+          "dryMatterGPerKg": 940,
+          "neutralDetergentFiberGPerKg": 333,
+          "acidDetergentFiberGPerKg": 93,
+          "grossEnergyMJPerKg": 22.78,
+          "ameMJPerKgDM": 17.6,
+          "amenMJPerKgDM": 16.5
+        },
+        {
+          "id": "LF",
+          "productForm": "BSF larvae fat",
+          "crudeProteinGPerKg": 0,
+          "crudeFatGPerKg": 923,
+          "dryMatterGPerKg": 997,
+          "neutralDetergentFiberGPerKg": 0,
+          "acidDetergentFiberGPerKg": 0,
+          "grossEnergyMJPerKg": 38.16,
+          "ameMJPerKgDM": 36.5,
+          "amenMJPerKgDM": 35.6
+        }
+      ],
+      "qualityFlags": [
+        {
+          "flag": "specific_product_and_assay",
+          "detail": "AME/AMEn values are bioassay estimates for the tested products and age window, not a universal nutrient matrix.",
+          "handling": "use_as_product_specific_feed_evidence_only"
+        },
+        {
+          "flag": "fiber_chitin_proxy",
+          "detail": "Authors note fiber can act as a rough estimate of chitin; chitin itself was not measured in this experiment.",
+          "handling": "do_not_infer_chitin_content_from_NDF_or_ADF"
+        }
+      ]
+    }
+  ],
+  "economicStudies": [
+    {
+      "studyId": "LEIPERTZ-BSF-BROILER-ECONOMICS-2024",
+      "title": "Economic impact of inclusion of black soldier fly products in broiler diets: A comparison between conventional and higher animal welfare production systems in the Netherlands",
+      "authors": [
+        "Mark Leipertz",
+        "Henk Hogeveen",
+        "Helmut Saatkamp"
+      ],
+      "journal": "Poultry Science",
+      "volume": "103(12)",
+      "articleNumber": "104411",
+      "publishedAt": "2024-12",
+      "doi": "10.1016/j.psj.2024.104411",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11513454/",
+      "location": "Netherlands",
+      "studyType": "model-based supply-chain economic simulation, not a farm price survey",
+      "scenarios": {
+        "processedInsectInclusionPercent": 10,
+        "conventionalBreastMeatPriceEURPerTonne": {
+          "baseline": 3947,
+          "withInsect": 6069,
+          "changePercent": 53.7
+        },
+        "betterLifeOneStarBreastMeatPriceEURPerTonne": {
+          "baseline": 6493,
+          "withInsect": 9662,
+          "changePercent": 48.8
+        },
+        "aliveGrownLarvaeCostIncreasePercent": 42.2,
+        "breakEvenPriceEURPerTonneDryMatter": {
+          "defattedMeal": 618,
+          "aliveGrownLarvae": 801
+        },
+        "requiredRawSubstrateMixPriceEURPerTonneDryMatter": -109
+      },
+      "qualityFlags": [
+        {
+          "flag": "european_model_not_indonesian_market_observation",
+          "detail": "Prices and break-even levels are model outputs for Dutch supply chains and cannot be converted directly into Indonesian costs or prices.",
+          "handling": "use_for_cost-driver_and_sensitivity_structure_only"
+        },
+        {
+          "flag": "scenario_specific",
+          "detail": "Results depend on welfare system, insect product form, processing and substrate assumptions.",
+          "handling": "retain_scenario_labels_and_assumptions"
+        }
+      ]
+    }
+  ]
 }
