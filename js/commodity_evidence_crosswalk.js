@@ -866,6 +866,7 @@
           directLabor:row.costBreakdown.directLaborRp/row.outputKgPerBatch
         });
         return Object.freeze({...row,
+          grossSpreadRpPerKg:row.marketPriceRpPerKg-row.hppRpPerKg,
           costComponentsPerKg,
           costComponentSumPerKg:Object.values(costComponentsPerKg).reduce((sum,value)=>sum+value,0),
           marketPurchaseValueRpPerKg:row.marketPriceRpPerKg,
