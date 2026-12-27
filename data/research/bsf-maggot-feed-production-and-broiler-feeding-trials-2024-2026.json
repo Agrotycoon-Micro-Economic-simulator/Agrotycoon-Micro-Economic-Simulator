@@ -1311,6 +1311,237 @@
           "handling": "do_not_infer_chitin_content_from_NDF_or_ADF"
         }
       ]
+    },
+    {
+      "studyId": "MAHMOUD-RAVINDRAN-BSF-PREPUPAE-AME-SID-2025",
+      "title": "The apparent metabolisable energy and ileal amino digestibility of black soldier fly (Hermetia illucens) pre-pupae meal for broiler chickens",
+      "authors": [
+        "A E Mahmoud",
+        "V Ravindran"
+      ],
+      "journal": "British Poultry Science",
+      "volume": "66(5)",
+      "pages": "695-702",
+      "publishedAt": "2025-10",
+      "epubDate": "2025-03-07",
+      "doi": "10.1080/00071668.2025.2467938",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40052791/",
+      "studyType": "broiler AME and standardized ileal amino-acid digestibility bioassay",
+      "experimentalAgeDays": [
+        23,
+        30,
+        34
+      ],
+      "testProducts": [
+        {
+          "id": "BSFP",
+          "productForm": "black soldier fly pre-pupae meal",
+          "ameMJPerKgDM": 18.2,
+          "amenMJPerKgDM": 16.7,
+          "standardizedIlealDigestibilityPct": {
+            "lysine": 83,
+            "methionine": 89,
+            "threonine": 82,
+            "valine": 82,
+            "tryptophan": 85,
+            "arginine": 87,
+            "meanAllAminoAcids": 82
+          }
+        }
+      ],
+      "design": {
+        "ameAssay": "250 g/kg BSFP meal in test diet, 7 days from day 23 post-hatch",
+        "digestibilityAssay": "direct method; ileal digesta collected at day 34"
+      },
+      "qualityFlags": [
+        {
+          "flag": "pre_pupae_not_generic_larvae",
+          "detail": "Pre-pupae meal is a distinct life-stage/product class; do not merge its nutrient coefficients with larval meal without stage and processing matching.",
+          "handling": "retain_product_stage_identity"
+        },
+        {
+          "flag": "study_specific_digestibility",
+          "detail": "SID coefficients and AME/AMEn are specific to the tested pre-pupae product and assay ages.",
+          "handling": "research_only_no_universal_feed_matrix"
+        }
+      ]
+    },
+    {
+      "studyId": "ALAFIF-ETAL-FULLFAT-BSFL-AME-SID-2025",
+      "title": "Assessment of apparent metabolizable energy, and ileal amino acid digestibility of full-fat black soldier fly larvae (Hermetia illucens) in broiler chickens",
+      "authors": [
+        "Mohammad S Alafif",
+        "Louwrens C Hoffman",
+        "Daniel Cozzolino",
+        "M Reza Abdollahi",
+        "Eugeni Roura",
+        "Ai Duc Nguyen",
+        "Elham A Soumeh"
+      ],
+      "journal": "Poultry Science",
+      "volume": "104(10)",
+      "articleNumber": "105506",
+      "publishedAt": "2025-10",
+      "epubDate": "2025-06-30",
+      "doi": "10.1016/j.psj.2025.105506",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40633322/",
+      "studyType": "broiler AME/AMEn and ileal amino-acid digestibility bioassay",
+      "experimentalAgeDays": [
+        14,
+        21,
+        24
+      ],
+      "testProducts": [
+        {
+          "id": "BSFL-A",
+          "productForm": "full-fat BSF larvae from waste stream A",
+          "ameMJPerKgDM": 23.14,
+          "amenMJPerKgDM": 22.95,
+          "overallAIDAminoAcidsPctRange": [
+            86.75,
+            89.17
+          ],
+          "overallSIDAminoAcidsPctRange": [
+            86.77,
+            89.17
+          ],
+          "sidPctRange": {
+            "lysine": [
+              89.14,
+              90.15
+            ],
+            "methionine": [
+              88.66,
+              90.02
+            ],
+            "threonine": [
+              81.48,
+              84.76
+            ],
+            "valine": [
+              87.38,
+              90.01
+            ]
+          }
+        },
+        {
+          "id": "BSFL-H",
+          "productForm": "full-fat BSF larvae from waste stream H",
+          "ameMJPerKgDM": 24.54,
+          "amenMJPerKgDM": 24.34,
+          "overallAIDAminoAcidsPctRange": [
+            86.75,
+            89.17
+          ],
+          "overallSIDAminoAcidsPctRange": [
+            86.77,
+            89.17
+          ]
+        },
+        {
+          "id": "BSFL-L",
+          "productForm": "full-fat BSF larvae from waste stream L",
+          "ameMJPerKgDM": 22.53,
+          "amenMJPerKgDM": 22.35,
+          "overallAIDAminoAcidsPctRange": [
+            86.75,
+            89.17
+          ],
+          "overallSIDAminoAcidsPctRange": [
+            86.77,
+            89.17
+          ]
+        }
+      ],
+      "design": {
+        "ameAssay": "300 g/kg BSFL substitution; 7 days in 14-day-old male broilers",
+        "digestibilityAssay": "semi-purified diets; direct method; 3 days; ileal digesta at day 24",
+        "substrateStreams": [
+          "A",
+          "H",
+          "L"
+        ]
+      },
+      "qualityFlags": [
+        {
+          "flag": "substrate_stream_specific_energy",
+          "detail": "AME/AMEn differed numerically among three waste streams; preserve each stream as a separate product record.",
+          "handling": "do_not_average_stream_values"
+        },
+        {
+          "flag": "digestibility_not_significantly_different",
+          "detail": "No significant difference in AA digestibility among BSFL products from the three waste streams.",
+          "handling": "retain_reported_range_without_claiming_stream_effect"
+        }
+      ]
+    },
+    {
+      "studyId": "KAEWTAPEE-THONGTHUNG-BSFL-SID-2026",
+      "title": "Standardized Ileal Digestibility of Protein and Amino Acids in Black Soldier Fly Larvae and Duckweed in Broiler Chickens",
+      "authors": [
+        "Chanwit Kaewtapee",
+        "Hathaipat Thongthung",
+        "Krittaya Petchpoung",
+        "Masaaki Morikawa",
+        "Sirinapa Chungopast"
+      ],
+      "journal": "Animals",
+      "volume": "16(3)",
+      "articleNumber": "461",
+      "publishedAt": "2026-02-01",
+      "doi": "10.3390/ani16030461",
+      "url": "https://www.mdpi.com/2076-2615/16/3/461",
+      "studyType": "broiler standardized ileal digestibility assay",
+      "experimentalAgeDays": [
+        28,
+        35
+      ],
+      "design": {
+        "birds": 90,
+        "experimentalUnit": "cage",
+        "cagesPerTreatment": 6,
+        "birdsPerCage": 3,
+        "productProcessing": "BSFL frozen at -20 C then microwave dried 500 W for 10-12 min",
+        "ilealCollectionDay": 35
+      },
+      "testProducts": [
+        {
+          "id": "BSFL-KU",
+          "productForm": "microwave-dried BSF larvae",
+          "crudeProteinGPerKgDM": 391,
+          "etherExtractGPerKgDM": 95,
+          "ashGPerKgDM": 112,
+          "neutralDetergentFiberGPerKgDM": 165,
+          "acidDetergentFiberGPerKgDM": 90,
+          "standardizedIlealDigestibilityPct": {
+            "crudeProtein": 89,
+            "essentialAminoAcidsRange": [
+              90,
+              96
+            ],
+            "histidine": 90,
+            "threonine": 96,
+            "tryptophan": null
+          }
+        }
+      ],
+      "qualityFlags": [
+        {
+          "flag": "single_batch_product_specific",
+          "detail": "Composition and SID relate to the tested Kasetsart BSFL batch, microwave process and broiler age at ileal collection.",
+          "handling": "retain_batch_and_process_context"
+        },
+        {
+          "flag": "tryptophan_not_measured",
+          "detail": "Tryptophan was not determined in the amino-acid analysis.",
+          "handling": "preserve_null"
+        },
+        {
+          "flag": "age_effect",
+          "detail": "Authors note 35-day collection age and endogenous-loss correction can influence SID values.",
+          "handling": "do_not_transfer_unadjusted_to_all_broiler_ages"
+        }
+      ]
     }
   ],
   "economicStudies": [
@@ -1359,6 +1590,62 @@
           "flag": "scenario_specific",
           "detail": "Results depend on welfare system, insect product form, processing and substrate assumptions.",
           "handling": "retain_scenario_labels_and_assumptions"
+        }
+      ]
+    }
+  ],
+  "substrateStudies": [
+    {
+      "studyId": "FITRIANA-SUBSTRATE-MAPPING-SURABAYA-SIDOARJO-2025",
+      "title": "Mapping the Potential of Organic Waste as a Bioconversion Substrate for Black Soldier Fly Larvae (BSFL) in Surabaya City and Sidoarjo Regency",
+      "authors": [
+        "Aulia Rodlia Fitriana",
+        "Arseto Yekti Bagastyo",
+        "IDAA Warmadewanthi",
+        "Dang Vu Bich Hanh",
+        "Riang Ursada"
+      ],
+      "journal": "Jurnal Presipitasi: Media Komunikasi dan Pengembangan Teknik Lingkungan",
+      "volume": "22(3)",
+      "pages": "865-880",
+      "publishedAt": "2025-11-30",
+      "doi": "10.14710/presipitasi.v22i3.865-880",
+      "url": "https://ejournal.undip.ac.id/index.php/presipitasi/article/view/73060",
+      "location": "Surabaya City and Sidoarjo Regency, East Java, Indonesia",
+      "studyType": "regional organic-waste substrate availability mapping with field interviews, observation and four-day waste composition sampling",
+      "reportedValues": {
+        "substratePotentialTonnesPerDay": 16.16,
+        "freshLarvaeOutputTonnes": 44.61,
+        "frassOutputTonnes": 53.85,
+        "rejectedBreadKgPerDayRange": [
+          2.6,
+          2.7
+        ],
+        "profitIDRRange": [
+          58100000,
+          969600000
+        ]
+      },
+      "wasteCompositionPct": {
+        "darkGreenVegetables": 26.5,
+        "otherVegetables": 64.1,
+        "yearRoundFruits": 53.9
+      },
+      "qualityFlags": [
+        {
+          "flag": "output_period_denominator_unresolved",
+          "detail": "Abstract reports 16.16 tonnes/day substrate potential and 44.61 tonnes fresh larvae plus 53.85 tonnes frass, but does not clearly align the output period and denominator to the daily substrate figure.",
+          "handling": "do_not_calculate_bioconversion_yield_or_mass_balance"
+        },
+        {
+          "flag": "profit_period_and_scenario_unresolved",
+          "detail": "Profit range Rp58.1-969.6 million is not sufficiently specified in the accessible abstract for annual/monthly or per-site normalization.",
+          "handling": "retain_as_unscaled_reported_range_only"
+        },
+        {
+          "flag": "waste_composition_sampling_window",
+          "detail": "Waste composition was sampled over four days; do not treat proportions as year-round municipal composition.",
+          "handling": "retain_short_sampling_period"
         }
       ]
     }
