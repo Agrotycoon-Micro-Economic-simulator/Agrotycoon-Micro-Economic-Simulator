@@ -25,7 +25,8 @@
     "2026-12-25: added KEMENTAN-RENSTRA-PKH-COST-2024, official 2024 livestock cost-composition shares derived from BPS SEP 2024 Table 3. Shares are mapped only to comparable categories; they are not nominal HPP. Domba narrative/table conflict and goat 100.11% component-sum discrepancy are preserved. All claims remain research_only or blocked; no recipe or runtime parameter is promoted.",
     "All eight source columns from Kementan Renstra Table 3 are preserved. Kerbau and babi remain source-only profiles because they are not owner/runtime catalogue items; they are not aliased to other commodities.",
     "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned.",
-    "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion."
+    "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion.",
+    "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted."
   ],
   "sourceRecords": [
     {
@@ -6114,6 +6115,86 @@
           "claimType": "disclaimer",
           "statement": "The study did not evaluate microbial lethality, water activity, nutrient retention, protein digestibility, lipid oxidation or commercial food/feed suitability; its values apply to the tested 12 kg dryer batch and operating conditions.",
           "locator": "Insects 17(10) (2026), abstract and limitations.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSFL-CHITIN-LIFE-STAGE-FUTUREFOODS-2024",
+      "sourceType": "academic_publication",
+      "title": "Compositional, volatile, and structural features of Hermetia illucens (black soldier fly) flours: The effect of population and life stages",
+      "creatorPublisher": "Future Foods 9 (June 2024), Article 100320",
+      "sourceLocator": "https://doi.org/10.1016/j.fufo.2024.100320",
+      "publishedAt": "2024-06",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "cross_species_reference",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-FUTUREFOODS-BSF-CHITIN-TABLE-C01",
+          "claimType": "ingredient",
+          "statement": "Direct gravimetric chitin assay of freeze-dried BSF flour reported Table 1 dry-basis values: Greek late-instar larvae 8.40±0.20%, Portuguese late-instar larvae 9.74±0.66%, and Portuguese pupae 13.05±0.68%.",
+          "locator": "Future Foods 9 (2024), Article 100320, Methods section 2.3.2 and Table 1.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-FUTUREFOODS-BSF-CHITIN-CONFLICT-C01",
+          "claimType": "conflict",
+          "statement": "Results narrative reports 8.89%, 10.17% and 13.80% dry basis, differing from Table 1 values; retain both transcriptions pending source-image/author reconciliation.",
+          "locator": "Future Foods 9 (2024), Results section 3.1 narrative compared with Table 1.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "ACADEMIC-FUTUREFOODS-BSF-CHITIN-SCOPE-C01",
+          "claimType": "disclaimer",
+          "statement": "Samples were reared on a wheat-bran/cornmeal artificial diet and the study measured composition, not broiler digestibility or feeding performance.",
+          "locator": "Future Foods 9 (2024), Methods sections 2.2–2.3 and abstract.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026",
+      "sourceType": "academic_publication",
+      "title": "Uji Performansi Mesin Pengering Tipe Rotary Dryer untuk Pengeringan Maggot Black Soldier Fly",
+      "creatorPublisher": "Muhamad Dava Al Ghifari; supervisor Agus Sutejo; IPB University undergraduate thesis (2026)",
+      "sourceLocator": "https://repository.ipb.ac.id/handle/123456789/179665",
+      "publishedAt": "2026",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-IPB-ROTARY-DRYER-CAPACITY-C01",
+          "claimType": "production_capacity",
+          "statement": "Repository abstract reports an indirect-heated batch rotary dryer with actual operating capacity 4 kg/batch versus theoretical 22.81 kg/batch; a 200 W motor torque limitation and material friction were cited.",
+          "locator": "IPB University repository abstract, thesis metadata and abstract lines.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-IPB-ROTARY-DRYER-ENDPOINT-HPP-C01",
+          "claimType": "cost_structure",
+          "statement": "Best reported condition was 10 rpm for 60 minutes, final moisture 9.08%, HPP Rp26,316/kg and BEP 263 kg/year.",
+          "locator": "IPB University repository abstract; full-text link currently redirects to authentication.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-IPB-ROTARY-DRYER-ENERGY-GAP-C01",
+          "claimType": "disclaimer",
+          "statement": "Abstract does not disclose heater energy, batch inlet moisture, cycle energy or HPP component breakdown; kWh/batch and comparable energy cost remain unknown.",
+          "locator": "IPB University repository abstract; full-text unavailable through public endpoint.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
