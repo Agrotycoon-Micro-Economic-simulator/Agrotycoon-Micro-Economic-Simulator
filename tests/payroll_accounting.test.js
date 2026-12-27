@@ -83,5 +83,12 @@ const jakartaMicro=window.AgroStaff.previewMinimumWageCompliance({
  serviceMonths:4,monthlyWageRp:3000000
 });
 assert.equal(jakartaMicro.status,"micro_small_regime_legal_review_required");
+const jabarLarge=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"medium_large",
+ serviceMonths:4,monthlyWageRp:7000000
+});
+assert.equal(jabarLarge.status,"sectoral_wage_mapping_required");
+assert.equal(jabarLarge.minimumWageRp,null);
+assert.equal(jabarLarge.referenceAmountRp,6480058);
 assert.equal(window.AgroStaff.roles[0].dailyWage,75000,"experimental daily wage must not be overwritten by monthly statutory benchmark");
 console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; experimental daily wage roles remain unchanged.");
