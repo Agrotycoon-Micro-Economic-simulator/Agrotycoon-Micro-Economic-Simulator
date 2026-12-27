@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 const economics = require("../js/unit_economics.js");
 const tariffDataset = require("../data/research/indonesia-business-electricity-tariff-benchmark-2026.json");
+const dryerListings = require("../data/research/indonesia-industrial-dryer-market-listings-2026.json");
 
 const gameEvidence = { kind: "game_parameter", sourceUrl: "js/data.js", period: "current game config", geography: "game scenario" };
 const scenario = {
@@ -338,4 +339,17 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   assert.equal(benchmark.classes.find(item => item.tariffClass === "B3_ABOVE_200KVA").calculationStatus, "not_implemented_requires_load_profile_and_K");
   assert.equal(economics.businessElectricityTariffs.B1_1300VA.rate, 966);
   assert.equal(economics.businessElectricityTariffs.B2_6600VA_200KVA.rate, 1444.70);
+}
+
+
+{
+  assert.equal(dryerListings.observations.length, 7);
+  const changdong = dryerListings.observations.find(item => item.observationId === "DRYER-CHANGDONG-CDI-MRD06-INDONETWORK-2026-02");
+  assert.equal(changdong.listedPriceIDR, 98000000);
+  assert.equal(changdong.capacityKgPerBatch, null);
+  assert.equal(changdong.powerKwhPerBatch, null);
+  assert.equal(changdong.operationalEligibility, "research_only");
+  const hinoka = dryerListings.observations.find(item => item.observationId === "DRYER-HINOKA-HJMM100MDR-INDOTRADING-2025-12");
+  assert.equal(hinoka.vatStatus, "excluded");
+  assert.equal(hinoka.dimensionsMm.length, 6000);
 }
