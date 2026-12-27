@@ -31,7 +31,8 @@
     "2026-12-27 added official PLN business tariff schedule for Q4 2026, cross-checked against PLN's no-adjustment announcement. B-1 450/900 VA block and load charges, B-1 1300/2200–5500 VA, B-2 6600 VA–200 kVA and B-3 WBP/LWBP formula captured. Tariff is period-bound; local PPJ/admin charges excluded. This source does not supply machine kWh consumption, HPP, or a game parameter.",
     "2026-12-27 added seven Indonesian dryer asking-price observations from Indonetwork, Indotrading and PT Raja Ampat Indotim. Prices are unverified listings with mixed VAT treatment and mostly unknown capacity/energy; they are not formal quotes, landed CAPEX, BSF suitability or runtime defaults. Registry now 130 source records / 0 recipes.",
     "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes.",
-    "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes."
+    "2026-12-27 added 15 public seller/listing observations for biodigesters, bioelectric installations, compost shredders/choppers, hammer mill and organic-waste press. Seller claims (KPS 25 kg/day organic waste; BD 3,000–9,000 L daily gas output; Type 150 ~800 kg/h) are unverified and stay research-only; VAT/installation/civil works and product scope differ. Registry now 131 source records / 0 recipes.",
+    "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes."
   ],
   "sourceRecords": [
     {
@@ -6602,6 +6603,148 @@
           "claimType": "disclaimer",
           "statement": "Seller listings have mixed scopes and unverified capacities; they do not establish BSF frass suitability, digestate quality, biogas yield per kg, compost yield, kWh consumption, warranty or delivered CAPEX.",
           "locator": "Cross-review of 15 public market observations; unknown technical fields remain null.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "INDONESIA-MINIMUM-WAGE-BENCHMARKS-2026-2027",
+      "sourceType": "official_statistics",
+      "title": "Official UMP/UMK monthly minimum wage benchmarks for Jabodetabek, 2026–2027",
+      "creatorPublisher": "JDIH DKI Jakarta, JDIH Jawa Barat, JDIH Banten",
+      "sourceLocator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf; https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf; https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf; https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "WAGE-2026-JAKARTA-C01",
+          "claimType": "cost",
+          "statement": "DKI Jakarta UMP 2026 is set at Rp5,729,876 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KOTA-BEKASI-C01",
+          "claimType": "cost",
+          "statement": "Kota Bekasi UMK 2026 is set at Rp5,999,443 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KAB-BEKASI-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Bekasi UMK 2026 is set at Rp5,938,885 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KOTA-TANGERANG-C01",
+          "claimType": "cost",
+          "statement": "Kota Tangerang UMK 2026 is set at Rp5,399,405.69 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-KAB-TANGERANG-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Tangerang UMK 2026 is set at Rp5,210,377 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2026-TANGSEL-C01",
+          "claimType": "cost",
+          "statement": "Kota Tangerang Selatan UMK 2026 is set at Rp5,247,870 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-JAKARTA-C01",
+          "claimType": "cost",
+          "statement": "DKI Jakarta UMP 2027 is set at Rp6,136,941 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KOTA-BEKASI-C01",
+          "claimType": "cost",
+          "statement": "Kota Bekasi UMK 2027 is set at Rp6,480,058 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KAB-BEKASI-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Bekasi UMK 2027 is set at Rp6,427,656 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KOTA-TANGERANG-C01",
+          "claimType": "cost",
+          "statement": "Kota Tangerang UMK 2027 is set at Rp5,750,389.31 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-KAB-TANGERANG-C01",
+          "claimType": "cost",
+          "statement": "Kabupaten Tangerang UMK 2027 is set at Rp5,580,783 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-2027-TANGSEL-C01",
+          "claimType": "cost",
+          "statement": "Kota Tangerang Selatan UMK 2027 is set at Rp5,556,970 per month and is effective from 1 January of the corresponding year; this is a monthly statutory wage benchmark, not total employer payroll cost.",
+          "locator": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-SERVICE-LESS-ONE-YEAR-C01",
+          "claimType": "methodology",
+          "statement": "The cited 2026/2027 UMP/UMK decisions apply to workers with service under one year; workers with service one year or more are paid under the employer's wage structure and scale.",
+          "locator": "Regional gubernatorial decisions for DKI Jakarta, West Java and Banten, 2026–2027.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-BANTEN-MICRO-SMALL-2026-C01",
+          "claimType": "scope_limitation",
+          "statement": "Banten 2026 UMK decision excepts micro and small enterprises by agreement between employer and worker; the 2026 decree text does not state a 50% UMK formula.",
+          "locator": "Kepgub Banten No. 703/2025, Diktum Keempat.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-BANTEN-MICRO-SMALL-2027-C01",
+          "claimType": "scope_limitation",
+          "statement": "Banten 2027 UMK decision excepts micro and small enterprises from UMK; wages are set by agreement and must be at least 50% of the applicable UMK.",
+          "locator": "Kepgub Banten No. 714/2026, Diktum Ketujuh–Kesembilan.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "WAGE-EXCLUSIONS-SECTORAL-C01",
+          "claimType": "disclaimer",
+          "statement": "The benchmarks exclude THR, BPJS employer contributions, overtime, allowances and other payroll overhead; sectoral minimum wages require separate KBLI and regional mapping.",
+          "locator": "Scope of UMP/UMK decrees and separate UMSK/UMSP instruments.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
