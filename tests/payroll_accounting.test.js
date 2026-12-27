@@ -77,13 +77,13 @@ assert.equal(banten2026.status,"below_special_floor");
 assert.equal(banten2026.minimumWageRp,2699702.85);
 const jabar2026Micro=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kota_bekasi",year:2026,workerType:"employee",businessScale:"micro_small",
- serviceMonths:4,monthlyWageRp:3000000
+ serviceMonths:4,monthlyWageRp:3000000,bipartiteAgreement:true
 });
 assert.equal(jabar2026Micro.status,"at_or_above_special_floor");
 assert.equal(jabar2026Micro.minimumWageRp,2999721.5);
 const jakartaMicro=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"jakarta",year:2027,workerType:"employee",businessScale:"micro_small",
- serviceMonths:4,monthlyWageRp:3000000
+ serviceMonths:4,monthlyWageRp:3000000,bipartiteAgreement:true
 });
 assert.equal(jakartaMicro.status,"below_special_floor");
 assert.equal(jakartaMicro.minimumWageRp,3068470.5);
