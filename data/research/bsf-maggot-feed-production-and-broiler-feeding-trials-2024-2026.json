@@ -1542,6 +1542,136 @@
           "handling": "do_not_transfer_unadjusted_to_all_broiler_ages"
         }
       ]
+    },
+    {
+      "studyId": "KAEWTAPEE-ETAL-BSFL-SUBSTRATE-AA-2025",
+      "title": "Evaluation of amino acid digestibility of black soldier fly larvae reared on different substrates in caecectomised laying hens",
+      "authors": [
+        "Chanwit Kaewtapee",
+        "Thanakorn Wichaiwong",
+        "Wolfgang Siegert",
+        "Hathaipat Thongthung",
+        "Rainer Mosenthin"
+      ],
+      "journal": "Italian Journal of Animal Science",
+      "volume": "24(1)",
+      "pages": "1189-1198",
+      "publishedAt": "2025-05-20",
+      "doi": "10.1080/1828051X.2025.2505205",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/1828051X.2025.2505205",
+      "studyType": "cecectomised laying-hen amino-acid digestibility assay; cross-species reference for broiler feed ingredient quality",
+      "experimentalSpecies": "laying hens",
+      "experimentalDesign": {
+        "birds": 10,
+        "design": "duplicate 5x5 Latin square",
+        "periodDays": 8,
+        "collectionDaysPerPeriod": [
+          5,
+          8
+        ]
+      },
+      "testProducts": [
+        {
+          "id": "BSFL-CHICKEN-FEED",
+          "substrate": "chicken feed",
+          "crudeProteinGPerKgDM": null,
+          "crudeFatGPerKgDM": 357,
+          "estimatedChitinGPerKgDM": 48,
+          "harvestDay": 17
+        },
+        {
+          "id": "BSFL-TOFU-RESIDUE",
+          "substrate": "tofu residue",
+          "crudeProteinGPerKgDM": null,
+          "crudeFatGPerKgDM": null,
+          "estimatedChitinGPerKgDM": 46,
+          "harvestDay": 17
+        },
+        {
+          "id": "BSFL-CASSAVA-PULP",
+          "substrate": "cassava pulp",
+          "crudeProteinGPerKgDM": 428,
+          "crudeFatGPerKgDM": null,
+          "estimatedChitinGPerKgDM": 42,
+          "harvestDay": 20
+        },
+        {
+          "id": "BSFL-PINEAPPLE-PEEL",
+          "substrate": "pineapple peel",
+          "crudeProteinGPerKgDM": 536,
+          "crudeFatGPerKgDM": 76,
+          "estimatedChitinGPerKgDM": 59,
+          "harvestDay": 23
+        }
+      ],
+      "reportedDigestibilityDifference": {
+        "chickenFeedVsPineapplePeelAverageAminoAcidPercentagePoints": 8.2,
+        "significance": "all amino acids except histidine differed significantly (P<0.05)"
+      },
+      "qualityFlags": [
+        {
+          "flag": "cross_species_reference",
+          "detail": "Digestibility was measured in caecectomised laying hens, not broilers.",
+          "handling": "do_not_use_as_direct_broiler_SID_parameter"
+        },
+        {
+          "flag": "estimated_chitin",
+          "detail": "Chitin values are estimated and may include exoskeleton-bound nitrogen; substrate and assay specific.",
+          "handling": "retain_as_estimate_not_direct_chitin_assay"
+        },
+        {
+          "flag": "missing_exact_AA_values",
+          "detail": "Accessible abstract gives a mean digestibility difference but not all individual treatment coefficients.",
+          "handling": "preserve_missing_values_as_null"
+        }
+      ]
+    },
+    {
+      "studyId": "BONOMINI-PRANDI-CALIGIANI-BSFL-CHITIN-IN-VITRO-2024",
+      "title": "Black soldier fly (Hermetia illucens L.) whole and fractionated larvae: In vitro protein digestibility and effect of lipid and chitin removal",
+      "authors": [
+        "Maria Giulia Bonomini",
+        "Barbara Prandi",
+        "Augusta Caligiani"
+      ],
+      "journal": "Food Research International",
+      "volume": "196",
+      "articleNumber": "115102",
+      "publishedAt": "2024-11",
+      "doi": "10.1016/j.foodres.2024.115102",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39614512/",
+      "studyType": "INFOGEST in-vitro simulated gastrointestinal digestion and BSF fractionation study",
+      "experimentalSpecies": "in vitro digestion model; not an in-vivo broiler assay",
+      "products": [
+        {
+          "id": "PROTEIN-ISOLATE",
+          "productForm": "BSF protein isolate",
+          "proteinSolubilizationPct": 84,
+          "degreeOfHydrolysisPct": 61.1,
+          "peptidesDetected": 64,
+          "proteinsDetected": 16
+        },
+        {
+          "id": "CHITIN-RICH-FRACTION",
+          "productForm": "chitin-rich fraction",
+          "proteinSolubilizationPct": 38.4,
+          "degreeOfHydrolysisPct": 41.2,
+          "peptidesDetected": 37,
+          "proteinsDetected": 6
+        }
+      ],
+      "qualityFlags": [
+        {
+          "flag": "in_vitro_not_broiler_digestibility",
+          "detail": "The INFOGEST protocol is an in-vitro simulated gastrointestinal method and does not produce a broiler SID coefficient.",
+          "handling": "do_not_use_as_in_vivo_broiler_digestibility"
+        },
+        {
+          "flag": "fractionation_changes_product",
+          "detail": "Protein isolate and chitin-rich pellet are fractionated products, not equivalent to whole larvae or meal.",
+          "handling": "retain_fraction_identity"
+        }
+      ]
     }
   ],
   "economicStudies": [
@@ -1646,6 +1776,118 @@
           "flag": "waste_composition_sampling_window",
           "detail": "Waste composition was sampled over four days; do not treat proportions as year-round municipal composition.",
           "handling": "retain_short_sampling_period"
+        }
+      ]
+    }
+  ],
+  "processingStudies": [
+    {
+      "studyId": "MUNGCHU-ETAL-BSFL-ROTATING-TRAY-DRYING-ENERGY-2026",
+      "title": "Drying Kinetics, Apparent Moisture Diffusivity, and Energy Performance of Black Soldier Fly Larvae in a Rotating-Tray Hot-Air Dryer",
+      "authors": [
+        "Aphichon Mungchu",
+        "Sarawut Saenkham",
+        "Anuwat Saenpong",
+        "Chinnapat Turakarn",
+        "Sopa Cansee"
+      ],
+      "journal": "Insects",
+      "volume": "17(10)",
+      "articleNumber": "984",
+      "publishedAt": "2026-09-23",
+      "doi": "10.3390/insects17100984",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13705072/",
+      "studyType": "rotating-tray hot-air drying engineering experiment",
+      "location": "Kalasin and Maha Sarakham, Thailand",
+      "design": {
+        "factorialDesign": "3x3 full factorial",
+        "replicatesPerCondition": 3,
+        "batchMassKg": 12,
+        "trays": 6,
+        "kgPerTray": 2,
+        "heaterRatedPowerKW": 3,
+        "blowerRatedPowerKW": 0.25,
+        "airVelocityMPerSecond": 3,
+        "initialMoistureWetBasisPct": 64.83,
+        "initialMoistureSDPct": 2,
+        "finalMoistureTargetWetBasisPct": 10,
+        "pretreatment": "boiling-water blanch 100 C for 10-15 seconds"
+      },
+      "conditions": [
+        {
+          "temperatureC": 50,
+          "rotationRpm": 0,
+          "dryingHours": 31,
+          "totalEnergyKWh": 17.05
+        },
+        {
+          "temperatureC": 50,
+          "rotationRpm": 5,
+          "dryingHours": 27.5,
+          "totalEnergyKWh": 15.675
+        },
+        {
+          "temperatureC": 50,
+          "rotationRpm": 10,
+          "dryingHours": 26.5,
+          "totalEnergyKWh": 15.503
+        },
+        {
+          "temperatureC": 60,
+          "rotationRpm": 0,
+          "dryingHours": 16,
+          "totalEnergyKWh": 14.4
+        },
+        {
+          "temperatureC": 60,
+          "rotationRpm": 5,
+          "dryingHours": 11,
+          "totalEnergyKWh": 10.12
+        },
+        {
+          "temperatureC": 60,
+          "rotationRpm": 10,
+          "dryingHours": 10,
+          "totalEnergyKWh": 9.35,
+          "efficiencyPct": 49.07,
+          "specificEnergyMJPerKgWaterRemoved": 4.61
+        },
+        {
+          "temperatureC": 70,
+          "rotationRpm": 0,
+          "dryingHours": 8,
+          "totalEnergyKWh": 11.2
+        },
+        {
+          "temperatureC": 70,
+          "rotationRpm": 5,
+          "dryingHours": 7,
+          "totalEnergyKWh": 9.94
+        },
+        {
+          "temperatureC": 70,
+          "rotationRpm": 10,
+          "dryingHours": 6.5,
+          "totalEnergyKWh": 9.328,
+          "efficiencyPct": 49.11,
+          "specificEnergyMJPerKgWaterRemoved": 4.6
+        }
+      ],
+      "qualityFlags": [
+        {
+          "flag": "engineering_not_food_safety_validation",
+          "detail": "Microbial lethality, water activity, nutrient retention, digestibility, lipid oxidation and commercial suitability were not evaluated.",
+          "handling": "do_not_treat_drying_endpoint_as_safety_or_quality_approval"
+        },
+        {
+          "flag": "equipment_and_batch_specific",
+          "detail": "Energy values apply to the tested 12 kg batch dryer, tray loading, 3 m/s airflow and blanching pretreatment.",
+          "handling": "do_not_transfer_as_universal_kWh_per_kg"
+        },
+        {
+          "flag": "temperature_quality_tradeoff_unmeasured",
+          "detail": "Higher temperatures shortened drying but nutritional retention was not measured.",
+          "handling": "retain_as_energy_performance_only"
         }
       ]
     }
