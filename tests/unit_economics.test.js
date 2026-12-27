@@ -361,7 +361,7 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   const kps = wasteEquipmentListings.observations.find(item => item.observationId === "KPS-1000L-BIODIGESTER-PACKAGE-KENCANA-2026");
   assert.equal(kps.listedPriceIDR, 21539950);
   assert.equal(kps.organicWasteCapacityKgPerDay, 25);
-  assert.equal(kps.claimedBiogasOutputM3PerDay, null);
+  assert.equal(kps.claimedBiogasOutputM3, null);
   assert.equal(kps.grinder.capacityClaimKgPerDay, 75);
   const bd3000 = wasteEquipmentListings.observations.find(item => item.observationId === "BD-3000L-KENCANA-2026");
   assert.equal(bd3000.listedPriceIDR, 11939950);
