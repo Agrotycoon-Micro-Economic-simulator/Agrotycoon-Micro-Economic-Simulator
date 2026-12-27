@@ -148,7 +148,7 @@
   ["kabupaten_subang","01468","Pembibitan ayam ras",4103147,"secondary_copy_pending_primary_attachment"],
   ["kabupaten_sukabumi","01468","Pembibitan ayam ras",4240038,"secondary_copy_pending_primary_attachment"],
   ["kabupaten_cianjur","01468","Pembibitan ayam ras",3783000,"secondary_copy_pending_primary_attachment"]
- ].map(([regionId,kbliCode,sectorName,amountRp,resolutionStatus])=>Object.freeze({year:2027,regionId,kbliCode,sectorName,amountRp,resolutionStatus,sourceId:"JABAR-UMSK-2027-SECONDARY-COPY",sourceUrl:"https://ppid.jabarprov.go.id/pages/berita/1033",runtimeEligible:false})))));
+ ].map(([regionId,kbliCode,sectorName,amountRp,resolutionStatus])=>Object.freeze({year:2027,regionId,kbliCode,sectorName,amountRp,resolutionStatus,sourceId:"JABAR-UMSK-2027-SECONDARY-COPY",sourceUrl:"https://ppid.jabarprov.go.id/pages/berita/1033",runtimeEligible:false}))));
  function sectoralWageBenchmark(regionId,kbliCode,year){
   const matches=SECTORAL_WAGE_BENCHMARKS.filter(item=>item.year===Number(year)&&item.regionId===String(regionId||"")&&item.kbliCode===String(kbliCode||""));
   if(!matches.length)return null;
