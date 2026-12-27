@@ -27,7 +27,8 @@
     "PUSDATIN-BPS-LIVESTOCK-CENSUS-2024 is an official Kementan Pusdatin summary of the BPS 2024 enterprise census (data collected in 2025). It is company-scope evidence, not household-farm evidence. Cost-share profiles are available only for source categories sapi and kambing; species company counts do not represent unique firms because one company may operate multiple species. The unlabelled Rp1.13 million annual liveweight-gain value remains unassigned.",
     "2026-12-25: added full BPS Dairy Cattle Establishment Statistics 2025 extraction from publication 05100.26016 (Volume 26), including establishment activity/status, workforce, herd/productivity groups, milk output/use, revenue, cost structure and reported profit/loss. Active/inactive and legal-form table scopes remain distinct; milk utilization closes to national production, but regional utilization rows and reported profit arithmetic retain explicit reconciliation exceptions. Research-only; no milk price, HPP, recipe, yield or runtime promotion.",
     "2026-12-27 full-text BSF expansion: Fitriana et al. 2025 Tables 6/8/9/10 now resolve the Surabaya-Sidoarjo substrate basis to 226.216 tonnes per 14-day cycle and expose wet/dry larvae and frass outputs; Table 9 frass unit price conflict (Rp3,000 prose/revenue-implied vs Rp32,000 printed cell) remains blocked. Added direct gravimetric chitin assay with table-vs-narrative conflict (Future Foods 2024) and IPB 2026 rotary dryer abstract (4 kg actual vs 22.81 kg theoretical; energy breakdown unavailable). All remain research_only/blocked; no recipe, HPP, CAPEX, price, drying-energy or runtime parameter promoted.",
-    "2026-12-27 added Asiry et al. 2026 Saudi laboratory trial: five laying-hen-feed/VFW mixtures, six replicates × 200 larvae, 1.5 kg substrate/replicate, 16-day test; full Table 4 FCR/substrate reduction, Table 5 stage-by-substrate chitin, Table 8 frass total NPK and Table 9 feed-only economic efficiency captured. Higher VFW increased substrate reduction but worsened FCR; 100% VFW raised fibre and impaired feed conversion. Saudi currency and feed-only economic scope remain research-only; no Indonesia prices, HPP, farm profit, recipe or runtime coefficients promoted."
+    "2026-12-27 added Asiry et al. 2026 Saudi laboratory trial: five laying-hen-feed/VFW mixtures, six replicates × 200 larvae, 1.5 kg substrate/replicate, 16-day test; full Table 4 FCR/substrate reduction, Table 5 stage-by-substrate chitin, Table 8 frass total NPK and Table 9 feed-only economic efficiency captured. Higher VFW increased substrate reduction but worsened FCR; 100% VFW raised fibre and impaired feed conversion. Saudi currency and feed-only economic scope remain research-only; no Indonesia prices, HPP, farm profit, recipe or runtime coefficients promoted.",
+    "2026-12-27 added official PLN business tariff schedule for Q4 2026, cross-checked against PLN's no-adjustment announcement. B-1 450/900 VA block and load charges, B-1 1300/2200–5500 VA, B-2 6600 VA–200 kVA and B-3 WBP/LWBP formula captured. Tariff is period-bound; local PPJ/admin charges excluded. This source does not supply machine kWh consumption, HPP, or a game parameter."
   ],
   "sourceRecords": [
     {
@@ -6259,6 +6260,85 @@
           "claimType": "disclaimer",
           "statement": "The study is a Saudi laboratory trial using laying-hen feed and vegetable/fruit market waste; its substrate prices, biological coefficients and economic outcomes are not Indonesian commercial parameters.",
           "locator": "Bulletin of Entomological Research 116(3) (2026), Methods, Table 1 and Table 9.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "PLN-BUSINESS-ELECTRICITY-TARIFF-Q4-2026",
+      "sourceType": "official_statistics",
+      "title": "Tarif tenaga listrik PLN untuk keperluan bisnis — Triwulan IV 2026",
+      "creatorPublisher": "Kementerian Energi dan Sumber Daya Mineral; PT PLN (Persero)",
+      "sourceLocator": "https://jdih.esdm.go.id/dokumen/download?id=Permen+ESDM+Nomor+7+Tahun+2024.pdf; Q4 2026 tariff confirmation https://www.pln.co.id/tarif-listrik-triwulan-iv-2026-tetap",
+      "publishedAt": "2026-10-14",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "official_statistic",
+      "verificationStatus": "corroborated",
+      "commodityIds": [],
+      "applicabilityScope": "subsector_macro",
+      "claims": [
+        {
+          "claimId": "PLN-B1-450VA-REGULAR-C01",
+          "claimType": "cost",
+          "statement": "For B-1/TR 450 VA, regular billing lists a load charge of Rp23,500/kVA/month and energy blocks of Rp254/kWh for the first 30 kWh and Rp420/kWh above 30 kWh; prepaid energy tariff is Rp535/kWh.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, Table Tarif Bisnis, B-1/TR 450 VA.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-B1-900VA-REGULAR-C01",
+          "claimType": "cost",
+          "statement": "For B-1/TR 900 VA, regular billing lists a load charge of Rp26,500/kVA/month and energy blocks of Rp420/kWh up to 108 kWh and Rp465/kWh above 108 kWh; prepaid energy tariff is Rp630/kWh.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, Table Tarif Bisnis, B-1/TR 900 VA.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-B1-1300VA-C01",
+          "claimType": "cost",
+          "statement": "For B-1/TR 1,300 VA, regular and prepaid energy tariffs are Rp966/kWh; regular minimum billing uses 40 operating hours × connected kVA × energy tariff.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, Table Tarif Bisnis and minimum-billing note.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-B1-2200-5500VA-C01",
+          "claimType": "cost",
+          "statement": "For B-1/TR 2,200–5,500 VA, regular and prepaid energy tariffs are Rp1,100/kWh; regular minimum billing uses 40 operating hours × connected kVA × energy tariff.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, Table Tarif Bisnis and minimum-billing note.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-B2-6600VA-200KVA-C01",
+          "claimType": "cost",
+          "statement": "For B-2/TR 6,600 VA–200 kVA, regular and prepaid energy tariffs are Rp1,444.70/kWh; regular minimum billing uses 40 operating hours × connected kVA × energy tariff.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, Table Tarif Bisnis and minimum-billing note.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-B3-WBP-LWBP-C01",
+          "claimType": "methodology",
+          "statement": "For B-3/TM/TT above 200 kVA, the tariff differentiates WBP and LWBP: LWBP Rp1,035.78/kWh, WBP K × Rp1,035.78 with K between 1.4 and 2, and reactive-energy excess Rp1,114.74/kVArh; the applicable minimum-billing formula is load-profile dependent.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III, B-3/TM/TT and notes.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-Q4-2026-TARIFF-UNCHANGED-C01",
+          "claimType": "scope_limitation",
+          "statement": "PLN confirmed no tariff adjustment for Q4 2026 (October–December 2026); the rates are period-bound and must be refreshed for later quarters.",
+          "locator": "PLN press release, Tarif Triwulan IV 2026 Tetap, 14 October 2026.",
+          "status": "corroborated",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "PLN-TARIFF-EXCLUSIONS-C01",
+          "claimType": "disclaimer",
+          "statement": "The published base tariff does not by itself include location-specific PPJ, administration fees, connection charges or all possible reactive-energy adjustments; the tariff class must be read from the actual PLN subscription.",
+          "locator": "Permen ESDM No. 7/2024, Lampiran III; invoice-specific charges require local evidence.",
           "status": "observed",
           "operationalEligibility": "blocked"
         }
