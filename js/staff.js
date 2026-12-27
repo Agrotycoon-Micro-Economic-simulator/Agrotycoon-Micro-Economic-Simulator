@@ -54,14 +54,9 @@
    return {ok:true,status:wage<minimumWageRp?"below_sectoral_minimum":"at_or_above_sectoral_minimum",benchmark,sectoral,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"2026 Jabar UMSK reference for exact KBLI and locality; verify legal enterprise scale and current decision before payroll use."};
   }
   if(input.businessScale==="micro_small"){
-   if(benchmark.province==="Banten"&&Number(input.year)===2027){
-    if(input.bipartiteAgreement!==true)return {ok:true,status:"bipartite_agreement_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Banten 2027: usaha mikro/kecil dikecualikan dari UMK; upah berdasarkan kesepakatan dan sekurang-kurangnya 50% UMK."};
-    const minimumWageRp=Math.round(benchmark.amountRp*0.5*100)/100;
-    return {ok:true,status:wage<minimumWageRp?"below_special_floor":"at_or_above_special_floor",benchmark,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"Banten 2027 micro/small agreement floor preview; verify legal enterprise eligibility."};
-   }
-   if(benchmark.province==="Banten"&&Number(input.year)===2026)return {ok:true,status:"micro_small_agreement_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Banten 2026 exempts micro/small enterprises by agreement; this decree does not specify a numeric percentage floor."};
-   if(benchmark.province==="Jawa Barat"&&Number(input.year)===2026)return {ok:true,status:"micro_small_exception_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Jawa Barat 2026 UMK decision excepts micro/small enterprises; no numeric percentage floor is stated in that decision."};
-   return {ok:true,status:"micro_small_regime_legal_review_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"Micro/small enterprise wage regime requires separate legal eligibility review; no automatic UMK comparison."};
+   if(input.bipartiteAgreement!==true)return {ok:true,status:"bipartite_agreement_required",benchmark,minimumWageRp:null,isBelowMinimum:null,directComparisonAllowed:false,runtimeEligible:false,note:"UU No. 27 Tahun 2026 Pasal 144: qualifying micro/small enterprises use a wage agreement with a floor of 50% of the applicable UMP/UMK; verify legal business-scale eligibility."};
+   const minimumWageRp=Math.round(benchmark.amountRp*0.5*100)/100;
+   return {ok:true,status:wage<minimumWageRp?"below_special_floor":"at_or_above_special_floor",benchmark,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"National 50% UMP/UMK micro/small agreement floor preview under UU No. 27 Tahun 2026 Pasal 144."};
   }
   const minimumWageRp=benchmark.amountRp;
   return {ok:true,status:wage<minimumWageRp?"below_minimum_benchmark":"at_or_above_minimum_benchmark",benchmark,minimumWageRp,offeredMonthlyWageRp:wage,isBelowMinimum:wage<minimumWageRp,directComparisonAllowed:true,runtimeEligible:false,note:"Monthly statutory UMP/UMK comparison only; excludes employer payroll overhead and sectoral minimum wage checks."};
