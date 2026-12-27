@@ -275,3 +275,55 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   assert.equal(economics.evidenceStatus({ kind: "owner_design_parameter", sourceLocator: "D-012", period: "2026" }), "assumption");
   assert.equal(economics.evidenceStatus({ kind: "owner_business_record", sourceLocator: "owner://missing-period" }), "incomplete-provenance");
 }
+
+
+{
+  const electricity = structuredClone(scenario);
+  electricity.id = "electricity-tariff-b1-1300va";
+  electricity.electricityMetersMonthly = [{
+    id: "production-dryer-meter",
+    tariffClass: "B1_1300VA",
+    billingMode: "regular",
+    monthlyKWh: 100,
+    scope: "stand"
+  }];
+  const result = economics.calculate(electricity);
+  assert.equal(result.ok, true);
+  assert.equal(result.metrics.electricityCostMonthly, 96600);
+  assert.equal(result.metrics.standElectricityCostMonthly, 96600);
+  assert.equal(result.metrics.otherVariableCostMonthly, 1300000);
+  assert.equal(result.metrics.integratedChainOperatingCashProfitMonthly, 2728400);
+  assert.equal(result.electricityBreakdown[0].evidenceStatus, "source-backed");
+  assert.equal(result.electricityBreakdown[0].runtimeEligible, false);
+}
+
+{
+  const regular450 = economics.calculateElectricityBillPreview({
+    tariffClass: "B1_450VA", billingMode: "regular", monthlyKWh: 40
+  });
+  assert.equal(regular450.fixedLoadChargeRp, 10575);
+  assert.equal(regular450.energyChargeRp, 11820);
+  assert.equal(regular450.amountBeforeLocalAdjustmentsRp, 22395);
+
+  const b2Minimum = economics.calculateElectricityBillPreview({
+    tariffClass: "B2_6600VA_200KVA", billingMode: "regular", monthlyKWh: 0, connectedPowerKva: 6.6
+  });
+  assert.equal(b2Minimum.minimumBillRp, 38140.08);
+  assert.equal(b2Minimum.minimumBillApplied, true);
+  assert.equal(b2Minimum.amountBeforeLocalAdjustmentsRp, 38140.08);
+}
+
+{
+  assert.throws(() => economics.calculateElectricityBillPreview({
+    tariffClass: "B3_ABOVE_200KVA", billingMode: "regular", monthlyKWh: 100, connectedPowerKva: 250
+  }), /load-profile calculation/);
+  const invalid = structuredClone(scenario);
+  invalid.electricityMetersMonthly = [{
+    id: "missing-connected-power", tariffClass: "B2_6600VA_200KVA",
+    billingMode: "regular", monthlyKWh: 100, scope: "stand"
+  }];
+  const result = economics.calculate(invalid);
+  assert.equal(result.ok, false);
+  assert.equal(result.metrics, null);
+  assert.ok(result.errors.some(error => error.includes("connectedPowerKva")));
+}
