@@ -281,7 +281,15 @@
           "feedIntakeGPerBird": 2770.2,
           "finalBodyWeightG": 1622.25,
           "fcr": 1.74,
-          "performanceIndex": 311
+          "performanceIndex": 311,
+          "bodyWeightGainGPerBird": 1593.25,
+          "statisticalGroups": {
+            "finalBodyWeight": "b",
+            "bodyWeightGain": "b",
+            "feedIntake": "d",
+            "fcr": "a",
+            "performanceIndex": "b"
+          }
         },
         {
           "id": "P1",
@@ -289,7 +297,15 @@
           "feedIntakeGPerBird": 2792.2,
           "finalBodyWeightG": 1689.5,
           "fcr": 1.7,
-          "performanceIndex": 331
+          "performanceIndex": 331,
+          "bodyWeightGainGPerBird": 1642.5,
+          "statisticalGroups": {
+            "finalBodyWeight": "b",
+            "bodyWeightGain": "b",
+            "feedIntake": "c",
+            "fcr": "a",
+            "performanceIndex": "b"
+          }
         },
         {
           "id": "P2",
@@ -297,7 +313,15 @@
           "feedIntakeGPerBird": 2804.26,
           "finalBodyWeightG": 1877.5,
           "fcr": 1.532,
-          "performanceIndex": 408
+          "performanceIndex": 408,
+          "bodyWeightGainGPerBird": 1830.25,
+          "statisticalGroups": {
+            "finalBodyWeight": "a",
+            "bodyWeightGain": "a",
+            "feedIntake": "b",
+            "fcr": "b",
+            "performanceIndex": "a"
+          }
         },
         {
           "id": "P3",
@@ -305,10 +329,18 @@
           "feedIntakeGPerBird": 2822.6,
           "finalBodyWeightG": 1915.5,
           "fcr": 1.512,
-          "performanceIndex": 422
+          "performanceIndex": 422,
+          "bodyWeightGainGPerBird": 1868,
+          "statisticalGroups": {
+            "finalBodyWeight": "a",
+            "bodyWeightGain": "a",
+            "feedIntake": "a",
+            "fcr": "bc",
+            "performanceIndex": "a"
+          }
         }
       ],
-      "statisticalFinding": "Paper reports P<0.05 improvement; detailed table superscript groups show P0/P1 share significance letters for some variables, so abstract wording is broader than the table.",
+      "statisticalFinding": "Detailed Table 4 superscript groups are retained per outcome: P0/P1 share groups for final weight, body-weight gain, FCR and performance index; P2/P3 share groups for final weight, gain and performance index; P3 FCR group 'bc' overlaps P2 group 'b' but not P0/P1 group 'a'. The abstract's broad P<0.05 statement is therefore not applied uniformly.",
       "nutrientProfileSource": "Table 1 values are cited from secondary references, not measured as a batch-specific analysis in this trial.",
       "qualityFlags": [
         {
@@ -320,6 +352,11 @@
           "flag": "nutrient_profile_secondary",
           "detail": "Maggot meal protein 55%, energy 3,955 kcal/kg and other nutrients are cited from literature, not a measured sample from the trial.",
           "handling": "do_not_use_as_batch_specification"
+        },
+        {
+          "flag": "treatment_significance_groups_transcribed",
+          "detail": "Table 4 reports separate superscript groups by outcome; P3 FCR is 'bc', overlapping P2 'b'.",
+          "handling": "preserve_source_groups_per_outcome; do_not_apply_single_study_wide_significance_label"
         }
       ]
     },
