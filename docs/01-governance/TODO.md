@@ -732,3 +732,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **2026-12-27 — AT-006 — Wage legal-scope correction:** captured Jawa Barat 2026 UMK micro/small exception (no numeric percentage in Kepgub text) and Jabar 2027 UMSK coverage of 470 sectors in 20 kabupaten/kota for medium/large companies. Exact KBLI/region sectoral rates remain pending full attachment ingestion. Existing staff preview now blocks direct comparison for medium/large employers pending UMSK/UMSP mapping. Banten 2027 50% UMK rule is not generalized to other provinces.
+
+
+- **2026-12-27 — AT-006 / AT-003 — Jabar UMSK 2026 extraction:** replaced generic sectoral-mapping TODO with 23 selected official KBLI records from revised Kepgub 561.7/Kep.675-Kesra/2026: Kota Bekasi animal feed (10801) and processed food (10750), Kabupaten Bekasi food sectors, Kabupaten Bandung Barat chicken wholesale/dairy, Kabupaten Subang broiler farming (01461) and breeder (01468), Kabupaten Sukabumi poultry (01441), plus other food processing. Existing staff preview supports exact KBLI/locality for medium/large employees under one year. Two source conflicts are blocked: duplicate Kab. Bekasi 10510 values and Kab. Bekasi 10801 UMSK below base UMK. Jabar 2027 UMSK 470-sector table remains pending. No automatic wage or payroll update.
