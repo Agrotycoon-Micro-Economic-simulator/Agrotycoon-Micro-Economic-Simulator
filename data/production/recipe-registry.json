@@ -35,7 +35,8 @@
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
     "2026-12-27 added 12 official monthly UMP/UMK observations for Jakarta, Kota/Kabupaten Bekasi, Kota/Kabupaten Tangerang and Tangerang Selatan for 2026 and 2027. 2027 values effective 1 Jan 2027. Captured under-one-year rule, wage-structure-and-scale rule for >=1 year, Banten micro/small agreement exception and Banten 2027 50% minimum. Payroll overhead and sectoral UMSK remain excluded; no automatic wage change to experimental daily staff roles. Registry now 132 source records / 0 recipes.",
     "2026-12-27 expanded wage source record with six additional Jabar UMK values (Bandung Barat, Subang, Sukabumi 2026/2027) and 23 selected Jabar 2026 UMSK KBLI values relevant to poultry farming, animal feed, processed foods, dairy and chicken wholesale. Conflicting Kabupaten Bekasi KBLI 10510 duplicates and KBLI 10801 below UMK are explicitly blocked. UMSK not auto-applied to payroll.",
-    "2026-12-27 legal update: UU No. 27 Tahun 2026 (effective 28 Oct 2026) now governs wage preview rules. Pasal 144 sets a national 50% UMP/UMK agreement floor for qualifying micro/small enterprises; Pasal 142 requires UMSK above UMK; Pasal 115–117 provides overtime rules. Older Banten/Jabar micro-small regional wording is historical where inconsistent."
+    "2026-12-27 legal update: UU No. 27 Tahun 2026 (effective 28 Oct 2026) now governs wage preview rules. Pasal 144 sets a national 50% UMP/UMK agreement floor for qualifying micro/small enterprises; Pasal 142 requires UMSK above UMK; Pasal 115–117 provides overtime rules. Older Banten/Jabar micro-small regional wording is historical where inconsistent.",
+    "Correction: micro/small 50% wage floor is now a national rule under UU No. 27 Tahun 2026 Pasal 144, effective 28 October 2026; Banten 2027 is aligned, not unique. Historical 2026 regional wording is superseded where inconsistent."
   ],
   "sourceRecords": [
     {
@@ -6730,7 +6731,7 @@
         {
           "claimId": "WAGE-BANTEN-MICRO-SMALL-2026-C01",
           "claimType": "scope_limitation",
-          "statement": "Banten 2026 UMK decision excepts micro and small enterprises by agreement between employer and worker; the 2026 decree text does not state a 50% UMK formula.",
+          "statement": "Historical Banten 2026 UMK decision text excepted micro/small enterprises by agreement without a numeric percentage. For payroll after 28 October 2026, UU No. 27 Tahun 2026 Pasal 144 sets the national 50% UMP/UMK agreement floor.",
           "locator": "Kepgub Banten No. 703/2025, Diktum Keempat.",
           "status": "observed",
           "operationalEligibility": "research_only"
@@ -6738,7 +6739,7 @@
         {
           "claimId": "WAGE-BANTEN-MICRO-SMALL-2027-C01",
           "claimType": "scope_limitation",
-          "statement": "Banten 2027 UMK decision excepts micro and small enterprises from UMK; wages are set by agreement and must be at least 50% of the applicable UMK.",
+          "statement": "Banten 2027's 50% UMK micro/small agreement floor aligns with the national 50% minimum required by UU No. 27 Tahun 2026 Pasal 144; it is not a Banten-only rule.",
           "locator": "Kepgub Banten No. 714/2026, Diktum Ketujuh–Kesembilan.",
           "status": "observed",
           "operationalEligibility": "research_only"
@@ -6754,7 +6755,7 @@
         {
           "claimId": "WAGE-JABAR-MICRO-SMALL-2026-C01",
           "claimType": "scope_limitation",
-          "statement": "Jawa Barat 2026 UMK decision excepts micro and small enterprises from the UMK floor; the decision does not specify a numeric percentage floor for that exception.",
+          "statement": "Historical Jawa Barat 2026 UMK decision text excepted micro/small enterprises without a numeric percentage floor; for payroll after 28 October 2026 the national 50% UMP/UMK agreement floor in UU No. 27 Tahun 2026 Pasal 144 applies.",
           "locator": "Kepgub Jawa Barat No. 561.7/Kep.862-Kesra/2025, Diktum Keenam.",
           "status": "observed",
           "operationalEligibility": "research_only"
