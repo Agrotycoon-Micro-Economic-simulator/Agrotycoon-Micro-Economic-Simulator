@@ -5564,6 +5564,170 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7",
+      "sourceType": "academic_publication",
+      "title": "Microwave-dried black soldier fly larvae enhance growth, intestinal health, and humoral immunity in broiler chickens: A functional feed approach",
+      "creatorPublisher": "Sjofjan et al.; Veterinary World 18(7), Universitas Brawijaya",
+      "sourceLocator": "https://doi.org/10.14202/vetworld.2025.1840-1849",
+      "publishedAt": "2025-07-08",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-UB-MDBSFM-BROILER-PERFORMANCE-C01",
+          "claimType": "methodology",
+          "statement": "160 MB-Lohmann broilers, five treatments, four replicate pens per treatment with eight birds per pen, and 35 days; microwave-dried BSF meal was added on top of basal ration at 0%, 0.25%, 0.50%, 0.75% and 1.00%.",
+          "locator": "Veterinary World 18(7) (2025), Methods and Table 5.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-UB-MDBSFM-BROILER-PERFORMANCE-C02",
+          "claimType": "yield",
+          "statement": "Reported FCR means were 1.60, 1.57, 1.55, 1.51 and 1.50 across 0–1% addition; overall FCR difference P=0.001. BWG/final weight P=0.0004; feed intake P=0.254.",
+          "locator": "Veterinary World 18(7) (2025), Table 5.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-UB-MDBSFM-SUBSTRATE-AND-PRODUCT-FORM-C01",
+          "claimType": "disclaimer",
+          "statement": "Table 1 reports proximate composition of larval rearing media, not harvested larvae meal. Table 5 mortality P=0.54 conflicts with the S label; do not treat it as significant.",
+          "locator": "Veterinary World 18(7) (2025), Tables 1 and 5; source inconsistency retained.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084",
+      "sourceType": "academic_publication",
+      "title": "Effects of black soldier fly (Hermetia illucens) larvae meal on growth performance, serum biochemical parameters, and intestinal characteristics in broiler chickens",
+      "creatorPublisher": "Nutautaitė et al.; Frontiers in Animal Science",
+      "sourceLocator": "https://doi.org/10.3389/fanim.2026.2015084",
+      "publishedAt": "2026-12-17",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-LITHUANIA-BSF-PERFORMANCE-C01",
+          "claimType": "methodology",
+          "statement": "360 male Ross 308 broilers were tested for 42 days in three groups, eight replicate pens per group and 15 birds per pen; 3% and 5% defatted BSF meal partially replaced soybean meal in grower/finisher diets.",
+          "locator": "Frontiers in Animal Science (2026), published 17 December 2026; Methods and Tables 1–2.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-LITHUANIA-BSF-PERFORMANCE-C02",
+          "claimType": "yield",
+          "statement": "Whole-trial FCR was 1.69 control, 1.78 at 3% and 1.74 at 5%; P=0.002. The 5% significance group ab overlaps control group a, so a significant difference from control is not established for 5%.",
+          "locator": "Frontiers in Animal Science (2026), Table 2, days 1–42.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-LITHUANIA-BSF-DEFATTED-MEAL-PROFILE-C01",
+          "claimType": "ingredient",
+          "statement": "The tested defatted meal laboratory profile on a dry-matter basis reports crude protein 39.05%, fat 10.24%, ash 14.95%, crude fiber 13.77%, NDF 37.48%, ADF 16.19% and ADL 2.20%.",
+          "locator": "Frontiers in Animal Science (2026), Table 1 and laboratory analysis.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-LITHUANIA-BSF-COST-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "The paper does not provide feed-price or farm-cost data; tested defatted meal composition is not a universal fresh-larvae or full-fat-meal specification.",
+          "locator": "Frontiers in Animal Science (2026), Methods and Results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-AME-CHOBANOVA-2024-POULTRY-3-3",
+      "sourceType": "academic_publication",
+      "title": "Metabolizable Energy Value of Fat and Meals Obtained from Black Soldier Fly Larvae (Hermetia illucens) for Broiler Chickens",
+      "creatorPublisher": "Chobanova et al.; Poultry 3(3)",
+      "sourceLocator": "https://doi.org/10.3390/poultry3030022",
+      "publishedAt": "2024-08-26",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-BSF-AME-DEFATTED-FULLFAT-C01",
+          "claimType": "ingredient",
+          "statement": "Broiler AME bioassay reported defatted BSF meal at 459 g/kg crude protein, 171 g/kg fat and 18.20 MJ/kg DM AME (17.40 AMEn); full-fat meal at 399 g/kg protein, 240 g/kg fat and 17.60 MJ/kg DM AME (16.50 AMEn).",
+          "locator": "Poultry 3(3) (2024), Table 2.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BSF-AME-PRODUCT-FORM-C01",
+          "claimType": "disclaimer",
+          "statement": "AME/AMEn results are product-specific bioassay values. Chitin was not directly measured; fiber is only discussed as a rough proxy.",
+          "locator": "Poultry 3(3) (2024), Methods and Discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12",
+      "sourceType": "academic_publication",
+      "title": "Economic impact of inclusion of black soldier fly products in broiler diets: A comparison between conventional and higher animal welfare production systems in the Netherlands",
+      "creatorPublisher": "Leipertz, Hogeveen & Saatkamp; Poultry Science 103(12)",
+      "sourceLocator": "https://doi.org/10.1016/j.psj.2024.104411",
+      "publishedAt": "2024-12",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-BSF-BROILER-ECONOMIC-MODEL-C01",
+          "claimType": "cost_structure",
+          "statement": "A Dutch supply-chain model estimates that 10% processed insect inclusion increases conventional breast-meat price from €3,947/t to €6,069/t (+53.7%) and Better Life One Star price from €6,493/t to €9,662/t (+48.8%).",
+          "locator": "Poultry Science 103(12) (2024), Article 104411; model results.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BSF-BROILER-ECONOMIC-BREAK-EVEN-C01",
+          "claimType": "business_model",
+          "statement": "Scenario break-even prices are €618/t dry matter for defatted meal and €801/t dry matter for live larvae; the cited scenario requires raw substrate mix at −€109/t DM.",
+          "locator": "Poultry Science 103(12) (2024), economic model and sensitivity analysis.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BSF-BROILER-ECONOMIC-TRANSFER-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "These are Dutch model outputs, not Indonesian observed market prices; use cost-driver and sensitivity structure only and do not convert directly into IDR or game prices.",
+          "locator": "Poultry Science 103(12) (2024), model scope and conclusions.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
