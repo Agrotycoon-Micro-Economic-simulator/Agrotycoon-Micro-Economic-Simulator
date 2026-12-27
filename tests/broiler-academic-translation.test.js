@@ -166,7 +166,7 @@ assert.equal(trialRows[5].treatments[1].comparisonToControl.fcr, null);
 assert.equal(trialRows[5].treatments[1].comparisonToControl.controlTreatmentId, "CONTROL");
 assert.equal(trialRows[6].treatments[3].comparisonToControl.fcr, null);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.controlTreatmentId, "R1");
-assert.equal(trialRows[7].treatments[2].comparisonToControl.fcr.absoluteDelta, -0.03);
+assert.ok(Math.abs(trialRows[7].treatments[2].comparisonToControl.fcr.absoluteDelta - (-0.03)) < 1e-12);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.finisherFeedCost.absoluteDelta, -83);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.totalFeedCost.absoluteDelta, 381);
 assert.equal(trialRows[7].treatments[2].comparisonToControl.iofc.absoluteDelta, 155);
