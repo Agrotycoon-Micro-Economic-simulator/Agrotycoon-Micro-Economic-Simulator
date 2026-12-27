@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "INDONESIA-MINIMUM-WAGE-BENCHMARKS-2026-2027",
+  "accessDate": "2026-12-27",
+  "currency": "IDR",
+  "unit": "monthly minimum wage reference",
+  "benchmarks": [
+    {
+      "year": 2026,
+      "regionId": "jakarta",
+      "province": "DKI Jakarta",
+      "area": "All administrative cities/regencies in DKI Jakarta",
+      "instrumentType": "UMP",
+      "amountRp": 5729876,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub DKI Jakarta No. 1142 Tahun 2025",
+      "sourceUrl": "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026"
+    },
+    {
+      "year": 2026,
+      "regionId": "kota_bekasi",
+      "province": "Jawa Barat",
+      "area": "Kota Bekasi",
+      "instrumentType": "UMK",
+      "amountRp": 5999443,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Jawa Barat No. 561/Kep.862-Kesra/2025",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"
+    },
+    {
+      "year": 2026,
+      "regionId": "kabupaten_bekasi",
+      "province": "Jawa Barat",
+      "area": "Kabupaten Bekasi",
+      "instrumentType": "UMK",
+      "amountRp": 5938885,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Jawa Barat No. 561/Kep.862-Kesra/2025",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"
+    },
+    {
+      "year": 2026,
+      "regionId": "kota_tangerang",
+      "province": "Banten",
+      "area": "Kota Tangerang",
+      "instrumentType": "UMK",
+      "amountRp": 5399405.69,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Banten No. 703 Tahun 2025",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"
+    },
+    {
+      "year": 2026,
+      "regionId": "kabupaten_tangerang",
+      "province": "Banten",
+      "area": "Kabupaten Tangerang",
+      "instrumentType": "UMK",
+      "amountRp": 5210377,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Banten No. 703 Tahun 2025",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"
+    },
+    {
+      "year": 2026,
+      "regionId": "kota_tangerang_selatan",
+      "province": "Banten",
+      "area": "Kota Tangerang Selatan",
+      "instrumentType": "UMK",
+      "amountRp": 5247870,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Banten No. 703 Tahun 2025",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "jakarta",
+      "province": "DKI Jakarta",
+      "area": "All administrative cities/regencies in DKI Jakarta",
+      "instrumentType": "UMP",
+      "amountRp": 6136941,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub DKI Jakarta No. 1270 Tahun 2026",
+      "sourceUrl": "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kota_bekasi",
+      "province": "Jawa Barat",
+      "area": "Kota Bekasi",
+      "instrumentType": "UMK",
+      "amountRp": 6480058,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Jawa Barat No. 561/Kep.740-Kesra/2026",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kabupaten_bekasi",
+      "province": "Jawa Barat",
+      "area": "Kabupaten Bekasi",
+      "instrumentType": "UMK",
+      "amountRp": 6427656,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Jawa Barat No. 561/Kep.740-Kesra/2026",
+      "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kota_tangerang",
+      "province": "Banten",
+      "area": "Kota Tangerang",
+      "instrumentType": "UMK",
+      "amountRp": 5750389.31,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Banten No. 714 Tahun 2026",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kabupaten_tangerang",
+      "province": "Banten",
+      "area": "Kabupaten Tangerang",
+      "instrumentType": "UMK",
+      "amountRp": 5580783,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Banten No. 714 Tahun 2026",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    },
+    {
+      "year": 2027,
+      "regionId": "kota_tangerang_selatan",
+      "province": "Banten",
+      "area": "Kota Tangerang Selatan",
+      "instrumentType": "UMK",
+      "amountRp": 5556970,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Banten No. 714 Tahun 2026",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    }
+  ],
+  "legalRules": [
+    {
+      "ruleId": "GENERAL-UNDER-ONE-YEAR",
+      "yearRange": [
+        2026,
+        2027
+      ],
+      "rule": "UMP/UMK benchmark applies to employees with service under one year under the cited regional decisions; for service one year or more, employer must use its wage structure and scale.",
+      "sourceUrls": [
+        "https://jdih.jakarta.go.id/dokumen/detail/14763/keputusan-gubernur-nomor-1142-tahun-2025tentang-upah-minimum-provinsi-tahun-2026",
+        "https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf",
+        "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
+        "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+      ]
+    },
+    {
+      "ruleId": "BANTEN-MICRO-SMALL-2026",
+      "year": 2026,
+      "province": "Banten",
+      "rule": "Micro and small enterprises are excepted from the UMK floor by agreement between employer and worker; the 2026 Kepgub does not state the 50% formula in its text.",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"
+    },
+    {
+      "ruleId": "BANTEN-MICRO-SMALL-2027",
+      "year": 2027,
+      "province": "Banten",
+      "rule": "Micro and small enterprises are excepted from UMK; wage is determined by agreement and must be at least 50% of the applicable UMK.",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    },
+    {
+      "ruleId": "BANTEN-EXCEPTION-REQUEST-2027",
+      "year": 2027,
+      "province": "Banten",
+      "rule": "A company unable to meet UMK may request an exception; the decision specifies bipartite agreement and external audit requirements.",
+      "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
+    }
+  ],
+  "exclusions": [
+    "UMK/UMP is a statutory monthly wage floor reference, not the total employer labor cost.",
+    "THR, BPJS employer contributions, overtime, allowances, transport, meals, recruitment, training and paid leave are not included.",
+    "Sectoral minimum wages (UMSK/UMSP) are not represented; they require KBLI and region-specific sector matching.",
+    "Daily experimental game wages are not automatically replaced by these legal monthly benchmarks.",
+    "For micro/small enterprise eligibility outside the explicit Banten rules captured here, legal review is required."
+  ]
+}
