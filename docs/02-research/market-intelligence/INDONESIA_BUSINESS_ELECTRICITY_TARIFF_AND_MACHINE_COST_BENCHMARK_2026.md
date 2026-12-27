@@ -56,13 +56,40 @@ The 2027 decisions have already been signed and become effective **1 January 202
 - Jawa Barat: Kepgub No. 561/Kep.862-Kesra/2025 (2026) and No. 561/Kep.740-Kesra/2026 (2027): https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf and https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf.
 - Banten: Kepgub No. 703/2025 (2026) and No. 714/2026 (2027): https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf and https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf.
 
+### Jabar 2026 UMSK: directly relevant poultry and feed sectors
+
+The revised Jabar UMSK 2026 decision (Kepgub No. 561.7/Kep.675-Kesra/2026, adopted 11 November 2026) supersedes the earlier 2025 UMSK decision. The following relevant rows were extracted from the official attachment:
+
+| Locality | KBLI | Activity | Monthly UMSK 2026 |
+|---|---:|---|---:|
+| Kota Bekasi | 10801 | Animal feed ration manufacturing | Rp6,052,861.25 |
+| Kota Bekasi | 10750 | Processed food manufacturing | Rp6,052,861.25 |
+| Kota Bekasi | 10799 | Other food products | Rp6,037,878.92 |
+| Kabupaten Bekasi | 10750 | Processed food manufacturing | Rp5,981,990 |
+| Kabupaten Bekasi | 10710 | Bread and bakery products | Rp5,981,990 |
+| Kabupaten Bandung Barat | 46322 | Wholesale chicken and processed chicken meat | Rp4,002,665.03 |
+| Kabupaten Bandung Barat | 10510 / 10590 | Fresh milk and other dairy processing | Rp4,002,665.03 |
+| Kabupaten Subang | 01461 | Broiler chicken farming | Rp3,907,759 |
+| Kabupaten Subang | 01468 | Broiler breeder / hatchery activity | Rp3,907,759 |
+| Kabupaten Sukabumi | 01441 | Poultry farming | Rp4,023,522.30 |
+
+Additional food-sector entries are stored in the machine-readable dataset, including noodles, infant food, rice/corn flour and tapioca starch.
+
+**Two source conflicts are deliberately blocked:**
+- Kabupaten Bekasi KBLI 10510 appears twice in the attachment with two values (Rp5,981,990 and Rp5,898,611.49). Both rows are preserved; no value is selected.
+- Kabupaten Bekasi KBLI 10801 is listed at Rp5,898,611.49, below the base UMK Rp5,938,885. The row is preserved but blocked pending legal/table reconciliation.
+
+The staff preview now supports exact KBLI lookup for the 23 captured Jabar 2026 sectoral rows. It compares wages only when the selected enterprise scale is `medium_large`, service is under one year, the exact locality and KBLI are supplied, and the source row is unambiguous and not below the base UMK. Duplicate or below-UMK rows return conflict states. For Jabar 2027, the UMSK decision covers 470 sectors across 20 localities but the full KBLI schedule remains pending; the preview therefore continues to require sectoral mapping.
+
+Source: https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf (Kepgub 561.7/Kep.675-Kesra/2026, Annex, tables for Kota Bekasi, Kabupaten Bekasi, Kabupaten Bandung Barat, Kabupaten Subang and Kabupaten Sukabumi).
+
 ### Translation and legal-scope rules
 
 1. The cited UMP/UMK decisions apply to employees with service under one year. For service of one year or more, employers must use a wage structure and scale; do not treat the UMK as the complete wage schedule for experienced employees.
 2. Banten's 2026 decision excepts micro and small enterprises from UMK by agreement between employer and worker; its 2026 decree does not state a numeric 50% floor. Jawa Barat's 2026 UMK decision also excepts micro and small enterprises, but does not state a numeric percentage floor in that decree.
 3. Banten's 2027 decision excepts micro and small enterprises from UMK and states that agreed wages must be at least 50% of the applicable UMK. It also provides an exception-request route with bipartite agreement and external audit requirements for qualifying companies.
 4. Do not generalize Banten's 50% 2027 special rule to DKI or Jawa Barat. Jawa Barat's 2026 UMK decree contains a micro/small exception without a numeric floor; the 2027 regional UMK decree does not supply the detailed micro/small rule in the captured text. Confirm the applicable national and regional rules and legal scale classification.
-5. Jawa Barat issued a 2027 UMSK decision covering 470 sectors in 20 regencies/cities, applying to medium and/or large enterprises; the exact rates are in the decision attachment and require KBLI + district/city matching. The separate 2027 UMSP decision covers 12 construction KBLI codes. Neither sectoral schedule is yet ingested as a full mapping. Before applying one, map the enterprise's actual KBLI, location, business scale and sectoral decision. Official UMSK release: https://ppid.jabarprov.go.id/pages/berita/1033; UMSP decision: https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg00320739.pdf.
+5. Jawa Barat's revised 2026 UMSK decision now has 23 selected KBLI references in the dataset, including broiler farming, poultry breeding, animal-feed manufacturing, processed food and chicken wholesale. Jabar 2027 UMSK covers 470 sectors in 20 regencies/cities; its exact rates still require KBLI + district/city matching. The separate 2027 UMSP decision covers 12 construction KBLI codes. Neither sectoral schedule is yet ingested as a full mapping. Before applying one, map the enterprise's actual KBLI, location, business scale and sectoral decision. Official UMSK release: https://ppid.jabarprov.go.id/pages/berita/1033; UMSP decision: https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg00320739.pdf.
 6. UMP/UMK is monthly wage floor evidence, not total employer payroll cost. THR, BPJS employer contributions, overtime, paid leave, meal/transport allowances, recruitment, training and replacement labor remain separate cost lines.
 7. Do not divide the monthly amount into a daily wage automatically. Actual work schedule, payroll basis, paid leave and statutory rules must be modelled separately.
 
@@ -70,7 +97,7 @@ The 2027 decisions have already been signed and become effective **1 January 202
 
 The existing `js/staff.js` now exposes `minimumWageBenchmark(regionId, year)` and `previewMinimumWageCompliance(...)`. The helper is a source-backed compliance preview for the covered regions only. It distinguishes under-one-year employees, wage-structure-and-scale cases, Banten micro/small agreements and unverified micro/small legal regimes elsewhere.
 
-The current role `dailyWage` values remain experimental game assumptions and are **not overwritten** by monthly UMP/UMK data. The preview does not change hiring, payroll, game cash, employee wage or runtime eligibility. It returns `sectoral_wage_mapping_required` for medium/large enterprises until UMSK/UMSP is matched. Payroll overhead and sectoral tables remain separate pending data.
+The current role `dailyWage` values remain experimental game assumptions and are **not overwritten** by monthly UMP/UMK data. The preview does not change hiring, payroll, game cash, employee wage or runtime eligibility. It compares only exact, unambiguous Jabar 2026 medium/large UMSK rows; duplicate and below-UMK source conflicts are blocked. Jabar 2027 and other unindexed sectors return `sectoral_wage_mapping_required`. Payroll overhead and sectoral tables remain separate pending data.
 
 ## 4. Publicly displayed dryer asking prices — not quotations
 
