@@ -497,10 +497,10 @@
     },
     {
       "recordId": "DUAMPANUA-PINRANG-BIOGAS-INVESTMENT-2024",
-      "source": "Mimbar Agribisnis 10(1), 2024, pp.914-920",
+      "source": "Andi Sitti Halimah (2024), Mimbar Agribisnis 10(1), pp.914–920",
       "title": "Biogas installation economics, Duampanua, Pinrang",
       "url": "https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf",
-      "evidenceClass": "group_owned_case_investment",
+      "evidenceClass": "government_assisted_group_operating_case",
       "values": [
         {
           "metric": "installation_1_CAPEX",
@@ -537,20 +537,353 @@
           "value": 200,
           "unit": "kg/day_for_12_cattle",
           "status": "reported"
+        },
+        {
+          "metric": "installation_1_herd_size",
+          "value": 8,
+          "unit": "head",
+          "status": "reported_case_input",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_manure_input",
+          "value": 170,
+          "unit": "kg/day",
+          "status": "reported_case_input",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_biogas_capacity",
+          "value": 10,
+          "unit": "m3/day",
+          "status": "reported_installation_capacity",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_herd_size",
+          "value": 12,
+          "unit": "head",
+          "status": "reported_case_input",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_manure_input",
+          "value": 225,
+          "unit": "kg/day",
+          "status": "reported_case_input",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_biogas_capacity",
+          "value": 13,
+          "unit": "m3/day",
+          "status": "reported_installation_capacity",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "biogas_yield_factor",
+          "value": 0.04,
+          "unit": "m3/kg_manure",
+          "status": "cited_reference_factor_not_site_measurement",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "LPG_equivalence_factor",
+          "value": 0.46,
+          "unit": "kg_LPG/m3_biogas",
+          "status": "cited_reference_factor",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "LPG_3kg_cylinder_reference_price",
+          "value": 20000,
+          "unit": "IDR/cylinder",
+          "status": "reported_assumption",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "biogas_reference_value",
+          "value": 3066,
+          "unit": "IDR/m3",
+          "status": "reported_derived_price",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_fertilizer_bags_per_month",
+          "value": 120,
+          "unit": "bag/month",
+          "status": "reported_model_output",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_fertilizer_bags_per_month",
+          "value": 160,
+          "unit": "bag/month",
+          "status": "reported_model_output",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "fertilizer_bag_price",
+          "value": 25000,
+          "unit": "IDR/bag",
+          "status": "reported_assumption",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_year1_biogas_revenue",
+          "value": 8278200,
+          "unit": "IDR/year",
+          "status": "reported_9_operating_months_after_3_month_build",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_year1_solid_fertilizer_revenue",
+          "value": 27000000,
+          "unit": "IDR/year",
+          "status": "reported_9_operating_months_after_3_month_build",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_year1_biogas_revenue",
+          "value": 10761660,
+          "unit": "IDR/year",
+          "status": "reported_9_operating_months_after_3_month_build",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_year1_solid_fertilizer_revenue",
+          "value": 36000000,
+          "unit": "IDR/year",
+          "status": "reported_9_operating_months_after_3_month_build",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_year2_biogas_revenue",
+          "value": 11037600,
+          "unit": "IDR/year",
+          "status": "reported_12_operating_months",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_year2_solid_fertilizer_revenue",
+          "value": 36000000,
+          "unit": "IDR/year",
+          "status": "reported_12_operating_months",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_year2_biogas_revenue",
+          "value": 14348880,
+          "unit": "IDR/year",
+          "status": "reported_12_operating_months",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_2_year2_solid_fertilizer_revenue",
+          "value": 48000000,
+          "unit": "IDR/year",
+          "status": "reported_12_operating_months",
+          "sourceLocator": "p.4"
+        },
+        {
+          "metric": "installation_1_year1_paid_labor_cost",
+          "value": 7200000,
+          "unit": "IDR/year",
+          "status": "reported_operating_cost_component",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "installation_2_year1_paid_labor_cost",
+          "value": 7200000,
+          "unit": "IDR/year",
+          "status": "reported_operating_cost_component",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "installation_1_year1_cattle_feed_cost",
+          "value": 8100000,
+          "unit": "IDR/year",
+          "status": "reported_operating_cost_component_not_waste_treatment_cost",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "installation_2_year1_cattle_feed_cost",
+          "value": 10800000,
+          "unit": "IDR/year",
+          "status": "reported_operating_cost_component_not_waste_treatment_cost",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "installation_1_year2_cattle_feed_cost",
+          "value": 4050000,
+          "unit": "IDR/year",
+          "status": "reported_after_partial_self_production_of_grass_and_straw",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "installation_2_year2_cattle_feed_cost",
+          "value": 5400000,
+          "unit": "IDR/year",
+          "status": "reported_after_partial_self_production_of_grass_and_straw",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "paid_workers_per_installation",
+          "value": 2,
+          "unit": "person",
+          "status": "reported",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "daily_incentive_per_worker",
+          "value": 10000,
+          "unit": "IDR/person/day",
+          "status": "reported",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "cattle_feed_purchase_price",
+          "value": 150,
+          "unit": "IDR/kg",
+          "status": "reported",
+          "sourceLocator": "p.5"
+        },
+        {
+          "metric": "fixed_tax_cost",
+          "value": 28000,
+          "unit": "IDR/year",
+          "status": "reported",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "fixed_electricity_cost",
+          "value": 1200000,
+          "unit": "IDR/year",
+          "status": "reported",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "fixed_cost_total",
+          "value": 1228000,
+          "unit": "IDR/year",
+          "status": "reported",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_1_NPV",
+          "value": 105512509.5,
+          "unit": "IDR",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_1_IRR",
+          "value": 39.93,
+          "unit": "percent",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_1_Net_BC_table",
+          "value": 1.13,
+          "unit": "ratio",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_2_NPV",
+          "value": 185127000.1,
+          "unit": "IDR",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_2_IRR",
+          "value": 43.25,
+          "unit": "percent",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_2_Net_BC_table",
+          "value": 1.69,
+          "unit": "ratio",
+          "status": "reported_table_5",
+          "sourceLocator": "p.6"
+        },
+        {
+          "metric": "installation_1_Net_BC_abstract",
+          "value": 1.12,
+          "unit": "ratio",
+          "status": "reported_abstract_conflicts_with_table_5",
+          "sourceLocator": "p.1"
         }
       ],
       "missing": [
-        "manure_input",
-        "digester_volume",
-        "gas_yield",
-        "digestate_yield",
-        "complete_labor_scope",
-        "grant_value"
+        "digester_internal_volume",
+        "actual_site_biogas_yield_measurement",
+        "digestate_mass_and_moisture",
+        "fertilizer_bag_mass",
+        "full_unpaid_group_labor_opportunity_cost",
+        "grant_or_subsidy_amount",
+        "own_feed_production_land_labor_and_input_costs",
+        "actual_monthly_energy_and_fertilizer_sales"
       ],
       "qualityNotes": [
-        "Group installations were government-assisted; OPEX includes livestock-feed-related items and must not be treated as waste-processing OPEX."
+        "Government-assisted installations managed by farmer groups; reported CAPEX is not a market-priced turnkey quotation and grant/subsidy value is not separately disclosed.",
+        "Year-1 OPEX includes cattle feed costs, which are not waste-treatment costs. Keep feed cost in the cattle enterprise ledger, not as digester operating expense.",
+        "Two paid workers receive Rp10,000/person/day; additional rotating group members help without pay. Full labor opportunity cost is not captured.",
+        "After year 1, the group produces some grass and straw itself and reported purchased feed costs halve; land, labor, seed/input, machinery and opportunity costs of own-feed production are not separately costed.",
+        "The cited 0.04 m3/kg manure gas-yield factor implies 6.8 m3/day for installation 1 and 9.0 m3/day for installation 2, while the paper reports installation capacities of 10 and 13 m3/day. Capacity is not confirmed actual gas output; preserve this discrepancy.",
+        "The paper's abstract reports Net B/C 1.12 for installation 1 while Table 5 reports 1.13; preserve both source locators.",
+        "Year-1 revenue is counted from month 4 after a three-month installation period; year 2 uses 12 months. Revenue tables are study estimates, not independently verified cash receipts.",
+        "Fertilizer quantity is reported in bags but bag mass and nutrient quality are missing; do not convert bags to kg or assume compost quality."
       ],
-      "runtimeEligible": false
+      "runtimeEligible": false,
+      "journal": "Mimbar Agribisnis: Jurnal Pemikiran Masyarakat Ilmiah Berwawasan Agribisnis",
+      "doi": "10.25157/ma.v10i1.12671",
+      "publishedAt": "2024-01",
+      "sourceUrl": "https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf",
+      "derivedChecks": {
+        "physicalAndCapacity": {
+          "installation1ManurePerHeadKgDay": 21.25,
+          "installation2ManurePerHeadKgDay": 18.75,
+          "installation1GasPotentialFromCitedFactorM3Day": 6.8,
+          "installation2GasPotentialFromCitedFactorM3Day": 9,
+          "installation1ReportedCapacityM3Day": 10,
+          "installation2ReportedCapacityM3Day": 13,
+          "installation1CapacityMinusFactorPotentialM3Day": 3.2,
+          "installation2CapacityMinusFactorPotentialM3Day": 4,
+          "status": "reported_capacity_and_reference_factor_output_not_reconciled"
+        },
+        "revenueArithmetic": {
+          "installation1Year1BiogasRevenueCheckIDR": 8278200,
+          "installation2Year1BiogasRevenueCheckIDR": 10761660,
+          "installation1Year2BiogasRevenueCheckIDR": 11037600,
+          "installation2Year2BiogasRevenueCheckIDR": 14348880,
+          "installation1Year1FertilizerRevenueCheckIDR": 27000000,
+          "installation2Year1FertilizerRevenueCheckIDR": 36000000,
+          "installation1Year2FertilizerRevenueCheckIDR": 36000000,
+          "installation2Year2FertilizerRevenueCheckIDR": 48000000,
+          "status": "revenue_table_reconciles_using_30_day_month_and_9_or_12_operating_months"
+        },
+        "costArithmetic": {
+          "installation1Year1OPEXCheckIDR": 15300000,
+          "installation2Year1OPEXCheckIDR": 18000000,
+          "installation1Year2OPEXCheckIDR": 11250000,
+          "installation2Year2OPEXCheckIDR": 12600000,
+          "annualFixedCostCheckIDR": 1228000,
+          "installation1CAPEXPerHeadPreviewIDR": 10301250,
+          "installation2CAPEXPerHeadPreviewIDR": 6281250,
+          "status": "source_component_arithmetic_reconciles_but_OPEX_scope_includes_cattle_feed"
+        },
+        "financialCriteria": {
+          "installation1AbstractNetBC": 1.12,
+          "installation1Table5NetBC": 1.13,
+          "status": "source_abstract_table_conflict_preserved"
+        }
+      },
+      "status": "research_only"
     },
     {
       "recordId": "POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",

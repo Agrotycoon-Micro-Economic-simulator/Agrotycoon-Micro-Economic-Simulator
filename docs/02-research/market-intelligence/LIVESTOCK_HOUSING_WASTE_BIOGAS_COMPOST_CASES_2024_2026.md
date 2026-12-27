@@ -117,3 +117,30 @@ Batas penggunaan:
 
 
 Sumber full text UNY ditemukan dan diekstrak setelah pencatatan awal. Data fisik dan tabel biaya sekarang memiliki locator halaman 7–12; semua parameter tetap research-only.
+
+
+### 3. Instalasi biogas kelompok tani Duampanua, Pinrang — full-text extraction
+
+Sumber: Andi Sitti Halimah (2024), *Analisis Finansial Usaha Pemanfaatan Limbah Ternak Sapi Sebagai Bahan Baku Biogas*, Mimbar Agribisnis 10(1), 914–920, DOI 10.25157/ma.v10i1.12671. [Artikel dan PDF penerbit](https://jurnal.unigal.ac.id/mimbaragribisnis/article/view/12671).
+
+**Input dan kapasitas**
+- Instalasi 1: 8 sapi, limbah 170 kg/hari, kapasitas instalasi 10 m³ biogas/hari.
+- Instalasi 2: 12 sapi, limbah 225 kg/hari, kapasitas instalasi 13 m³ biogas/hari.
+- Faktor hasil gas yang dikutip penulis adalah 0,04 m³/kg limbah. Faktor ini menghasilkan 6,8 m³/hari dan 9,0 m³/hari dari input yang dilaporkan, berbeda dari kapasitas instalasi 10 dan 13 m³/hari. Kapasitas bukan bukti output aktual; discrepancy tetap terbuka. [Halaman 4](https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf#page=4).
+
+**Penerimaan model**
+- Biogas dinilai Rp3.066/m³ dengan acuan 1 m³ biogas = 0,46 kg LPG dan harga LPG 3 kg Rp20.000.
+- Pupuk padat: 120 karung/bulan untuk instalasi 1 dan 160 karung/bulan untuk instalasi 2; harga asumsi Rp25.000/karung. Massa per karung tidak dicantumkan.
+- Tahun pertama hanya 9 bulan penerimaan karena pembangunan instalasi memakan 3 bulan. Tahun kedua dihitung 12 bulan. Rincian biogas dan pupuk padat dipertahankan per instalasi; ini penerimaan model studi, bukan bukti kas aktual. [Halaman 4](https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf#page=4).
+
+**Biaya dan batas scope**
+- CAPEX instalasi 1 Rp82.410.000; instalasi 2 Rp75.375.000. Keduanya merupakan instalasi bantuan pemerintah yang dikelola kelompok tani, bukan harga turnkey pasar.
+- OPEX tahun pertama instalasi 1 Rp15.300.000 (insentif tenaga kerja Rp7.200.000 + pakan ternak Rp8.100.000); instalasi 2 Rp18.000.000 (Rp7.200.000 + Rp10.800.000).
+- Pakan yang dibeli: 150 kg/hari untuk 8 sapi dan 200 kg/hari untuk 12 sapi, harga Rp150/kg. Pada tahun kedua, pembelian pakan dilaporkan turun menjadi Rp4.050.000 dan Rp5.400.000 karena kelompok mengusahakan rumput/jerami sendiri. Biaya lahan, tenaga kerja, input dan mesin untuk produksi pakan sendiri belum lengkap.
+- Dua pekerja dibayar Rp10.000/orang/hari; anggota kelompok lain ikut bergiliran tanpa upah. Biaya tetap Rp1.228.000/tahun terdiri dari pajak Rp28.000 dan listrik Rp1.200.000. [Halaman 5–6](https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf#page=5).
+- Pakan ternak adalah biaya usaha pemeliharaan sapi, bukan biaya pengolahan limbah. Jangan masukkan ke OPEX digester tanpa alokasi dan eliminasi konsolidasi yang benar.
+
+**Kelayakan dan konflik sumber**
+- Tabel 5: instalasi 1 NPV Rp105.512.509,5; IRR 39,93%; Net B/C 1,13. Instalasi 2 NPV Rp185.127.000,1; IRR 43,25%; Net B/C 1,69.
+- Abstrak menyebut Net B/C instalasi 1 sebesar 1,12, berbeda dengan Tabel 5 sebesar 1,13. Kedua nilai disimpan. [Halaman 6](https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf#page=6).
+- Alokasi CAPEX per ekor (Rp10.301.250 dan Rp6.281.250) hanya pembagian aritmetika atas investasi bantuan pemerintah, bukan harga kandang/digester universal atau parameter runtime.
