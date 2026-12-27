@@ -263,9 +263,46 @@
       {sourceRecordId:"ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1",caseId:"UINSUSKA_HOUSEHOLD_MAGGOT",productForm:"maggot_fresh_or_dried_basis_unclear",location:"UIN Sultan Syarif Kasim Riau, Pekanbaru",cycleDays:40,outputKgPerBatch:10,totalCostRpPerBatch:64000,hppRpPerKg:6400,marketPriceRpPerKg:8000,marketPurchaseValueRpPerBatch:80000,avoidedPurchaseCostRpPerBatch:16000,laborCostRp:0,laborTreatment:"family_labor_assumed_zero_not_economic_zero",costBreakdown:Object.freeze({maggotEggsRp:25000,variableOverheadRp:35000,fixedOverheadRp:4000,directLaborRp:0,substrateCostingStatus:"collection_transport_sorting_and_moisture_control_not_fully_costed"}),facilityDesign:Object.freeze({tierCount:5,widthCm:70,depthCm:166,heightCm:200,temperatureRangeC:Object.freeze([27,30]),humidityRangePct:Object.freeze([60,70])}),equipment:Object.freeze(["organic_waste_shredder","media_moisture_control","maggot_drying_mechanism","dry_maggot_grinder","pelletizing_machine"]),process:Object.freeze(["egg_incubation","larval_rearing","prepupae_pupae","adult_breeding","harvest_and_processing"]),productBasis:"fresh_or_dried_mass_not_specified",costBoundary:"reported_simple_household_cost_excludes_or_does_not_price_full_labor_and_substrate_logistics",targetUse:"fish_feed"}
     ]),
     feedingTrials:Object.freeze([
-      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4",study:"Udayana 2024",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBird:2770.20,bodyWeightGainGramPerBird:1593.25,finalBodyWeightGram:1622.25,fcr:1.740,statisticalGroups:Object.freeze({finalBodyWeight:"b",bodyWeightGain:"b",feedIntake:"d",fcr:"a",performanceIndex:"b"})},{inclusionPct:3,feedIntakeGramPerBird:2792.20,bodyWeightGainGramPerBird:1642.50,finalBodyWeightGram:1689.50,fcr:1.700,statisticalGroups:Object.freeze({finalBodyWeight:"b",bodyWeightGain:"b",feedIntake:"c",fcr:"a",performanceIndex:"b"})},{inclusionPct:6,feedIntakeGramPerBird:2804.26,bodyWeightGainGramPerBird:1830.25,finalBodyWeightGram:1877.50,fcr:1.532,statisticalGroups:Object.freeze({finalBodyWeight:"a",bodyWeightGain:"a",feedIntake:"b",fcr:"b",performanceIndex:"a"})},{inclusionPct:9,feedIntakeGramPerBird:2822.60,bodyWeightGainGramPerBird:1868.00,finalBodyWeightGram:1915.50,fcr:1.512,statisticalGroups:Object.freeze({finalBodyWeight:"a",bodyWeightGain:"a",feedIntake:"a",fcr:"bc",performanceIndex:"a"})}]),significance:"Table 4 superscript groups are retained by outcome; abstract P<0.05 wording is broader than the table. P0/P1 share groups for final weight, gain, FCR and performance index; P2/P3 share groups for final weight, gain and performance index; P3 FCR group bc overlaps P2 b."},
-      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4",study:"Udayana 2025",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBird:2523.88,bodyWeightGainGramPerBird:1339.50,fcr:1.884},{inclusionPct:1,feedIntakeGramPerBird:2646.54,bodyWeightGainGramPerBird:1285.83,fcr:2.058},{inclusionPct:2,feedIntakeGramPerBird:2747.92,bodyWeightGainGramPerBird:1282.50,fcr:2.143},{inclusionPct:3,feedIntakeGramPerBird:2755.33,bodyWeightGainGramPerBird:1227.13,fcr:2.245}]),significance:"No statistically significant effect on body-weight gain or FCR (P>0.05); means are not proof of harm."},
-      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2",study:"Andalas 2026",treatments:Object.freeze([{inclusionPct:0,feedIntakeGramPerBirdWeek:650.40,weightGainGramPerBirdWeek:311.69,fcr:2.09,iofcRpPerBird:1021},{inclusionPct:3.75,feedIntakeGramPerBirdWeek:680.00,weightGainGramPerBirdWeek:323.69,fcr:2.10,iofcRpPerBird:1041},{inclusionPct:7.5,feedIntakeGramPerBirdWeek:675.81,weightGainGramPerBirdWeek:324.30,fcr:2.09,iofcRpPerBird:672},{inclusionPct:11.25,feedIntakeGramPerBirdWeek:659.71,weightGainGramPerBirdWeek:328.95,fcr:2.02,iofcRpPerBird:1097},{inclusionPct:15,feedIntakeGramPerBirdWeek:695.15,weightGainGramPerBirdWeek:334.06,fcr:2.11,iofcRpPerBird:1067}]),significance:"No significant effect (P>0.05) for feed intake, gain or FCR; abstract grand means are distinct from treatment rows."}
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4",
+        study:"Udayana 2024",sourceUrl:"https://ojs.unud.ac.id/index.php/tropika/article/download/123707/58040",
+        sourceLocator:"Jurnal Peternakan Tropika 12(4), pp.21-37; Table 2, Table 4; study April-May 2023",
+        design:Object.freeze({location:"Tengkudak, Penebel, Tabanan, Bali",species:"broiler chicken",strain:"CP commercial DOC",birds:64,treatments:4,replicatesPerTreatment:4,birdsPerReplicate:4,durationWeeks:4,period:"April-May 2023",productForm:"dried BSF maggot meal",intervention:"supplemented into commercial ration at 0%, 3%, 6%, 9%; commercial feed share 100%, 97%, 94%, 91%",measurementPeriod:"per bird over the four-week trial"}),
+        treatments:Object.freeze([
+          {id:"P0",inclusionPct:0,feedIntakeGramPerBird:2770.20,bodyWeightGainGramPerBird:1593.25,finalBodyWeightGram:1622.25,fcr:1.740,performanceIndex:311,statisticalGroups:Object.freeze({finalBodyWeight:"b",bodyWeightGain:"b",feedIntake:"d",fcr:"a",performanceIndex:"b"})},
+          {id:"P1",inclusionPct:3,feedIntakeGramPerBird:2792.20,bodyWeightGainGramPerBird:1642.50,finalBodyWeightGram:1689.50,fcr:1.700,performanceIndex:331,statisticalGroups:Object.freeze({finalBodyWeight:"b",bodyWeightGain:"b",feedIntake:"c",fcr:"a",performanceIndex:"b"})},
+          {id:"P2",inclusionPct:6,feedIntakeGramPerBird:2804.26,bodyWeightGainGramPerBird:1830.25,finalBodyWeightGram:1877.50,fcr:1.532,performanceIndex:408,statisticalGroups:Object.freeze({finalBodyWeight:"a",bodyWeightGain:"a",feedIntake:"b",fcr:"b",performanceIndex:"a"})},
+          {id:"P3",inclusionPct:9,feedIntakeGramPerBird:2822.60,bodyWeightGainGramPerBird:1868.00,finalBodyWeightGram:1915.50,fcr:1.512,performanceIndex:422,statisticalGroups:Object.freeze({finalBodyWeight:"a",bodyWeightGain:"a",feedIntake:"a",fcr:"bc",performanceIndex:"a"})}
+        ]),
+        significance:"Table 4 superscript groups are retained by outcome; abstract P<0.05 wording is broader than the table. P0/P1 share groups for final weight, gain, FCR and performance index; P2/P3 share groups for final weight, gain and performance index; P3 FCR group bc overlaps P2 b."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4",
+        study:"Udayana 2025",sourceUrl:"https://ejournal3.unud.ac.id/index.php/buletinvet/article/download/794/487",
+        sourceLocator:"Buletin Veteriner Udayana 17(4), pp.1285-1293; Tables 1.2-1.3; trial to age 34 days",
+        design:Object.freeze({location:"Denpasar, Bali",species:"broiler chicken",strain:"CP 707",birds:96,treatments:4,replicatesPerTreatment:6,birdsPerReplicate:4,harvestAgeDays:34,treatmentStartDay:14,treatmentEndDay:34,productForm:"dried BSF maggot flour",intervention:"added at 0%, 1%, 2%, 3% of commercial feed quantity; BR I crumble and BR II SP pellet",measurementPeriod:"per bird from treatment start day 14 to day 34"}),
+        treatments:Object.freeze([
+          {id:"P0",inclusionPct:0,feedIntakeGramPerBird:2523.88,bodyWeightGainGramPerBird:1339.50,fcr:1.884192},
+          {id:"P1",inclusionPct:1,feedIntakeGramPerBird:2646.54,bodyWeightGainGramPerBird:1285.83,fcr:2.058231},
+          {id:"P2",inclusionPct:2,feedIntakeGramPerBird:2747.92,bodyWeightGainGramPerBird:1282.50,fcr:2.142625},
+          {id:"P3",inclusionPct:3,feedIntakeGramPerBird:2755.33,bodyWeightGainGramPerBird:1227.13,fcr:2.245357}
+        ]),
+        significance:"No statistically significant effect on body-weight gain or FCR (P>0.05); mean trends are not proof of harm or benefit."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2",
+        study:"Andalas 2026",sourceUrl:"https://alive.lppm.unand.ac.id/index.php/alive/article/download/70/66/731",
+        sourceLocator:"Andalasian Livestock 3(2), pp.208-215; Table 1; weekly per-bird performance and IOFC",
+        design:Object.freeze({location:"Teaching Farm Unit, Universitas Andalas, Padang, West Sumatra",species:"broiler chicken",strain:"Lohmann CP 707",birds:100,treatments:5,replicatesPerTreatment:4,birdsPerReplicate:5,cages:20,harvestAgeWeeks:7,treatmentStartDay:14,productForm:"BSF maggot meal",intervention:"fish-meal substitution: 0%, 25%, 50%, 75%, 100% of a 15% fish-meal ration share; corresponding BSF meal inclusion 0%, 3.75%, 7.5%, 11.25%, 15%",measurementPeriod:"feed intake and body-weight gain per bird per week; IOFC per bird"}),
+        treatments:Object.freeze([
+          {id:"RA",inclusionPct:0,fishMealSubstitutionPct:0,feedIntakeGramPerBirdWeek:650.40,weightGainGramPerBirdWeek:311.69,fcr:2.09,iofcRpPerBird:1021},
+          {id:"RB",inclusionPct:3.75,fishMealSubstitutionPct:25,feedIntakeGramPerBirdWeek:680.00,weightGainGramPerBirdWeek:323.69,fcr:2.10,iofcRpPerBird:1041},
+          {id:"RC",inclusionPct:7.5,fishMealSubstitutionPct:50,feedIntakeGramPerBirdWeek:675.81,weightGainGramPerBirdWeek:324.30,fcr:2.09,iofcRpPerBird:672},
+          {id:"RD",inclusionPct:11.25,fishMealSubstitutionPct:75,feedIntakeGramPerBirdWeek:659.71,weightGainGramPerBirdWeek:328.95,fcr:2.02,iofcRpPerBird:1097},
+          {id:"RE",inclusionPct:15,fishMealSubstitutionPct:100,feedIntakeGramPerBirdWeek:695.15,weightGainGramPerBirdWeek:334.06,fcr:2.11,iofcRpPerBird:1067}
+        ]),
+        significance:"No significant effect (P>0.05) for feed intake, body-weight gain or FCR. IOFC values are retained as reported; no separate significance test for IOFC is inferred."
+      }
     ]),
     limitations:Object.freeze([
       "These are study-specific observations, not national parameters or a universal farm profile.",
