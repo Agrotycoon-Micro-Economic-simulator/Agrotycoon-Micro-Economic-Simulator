@@ -213,9 +213,9 @@ assert.equal(preview.nutrientStudies[1].standardizedIlealDigestibilityPct.methio
 assert.equal(preview.nutrientStudies[2].products[1].amenMJPerKgDM, 24.34);
 assert.equal(preview.nutrientStudies[2].sidPctRange.threonine[0], 81.48);
 assert.equal(preview.nutrientStudies[3].standardizedIlealDigestibilityPct.tryptophan, null);
-assert.equal(preview.substrateStudies.length, 1);
+assert.equal(preview.substrateStudies.length, 2);
 assert.equal(preview.substrateStudies[0].reportedSubstratePotentialTonnesPerDay, 16.16);
-assert.match(preview.substrateStudies[0].limitations[0], /no bioconversion yield or mass balance/);
+assert.equal(preview.substrateStudies[0].cycleDays, 14);\nassert.equal(preview.substrateStudies[1].performance.feedConversionGFeedPerGGain[4], 9.82);
 assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
 assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
 assert.equal(preview.processingStudies.length, 1);
