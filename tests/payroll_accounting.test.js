@@ -168,7 +168,7 @@ const subang2027Large=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kabupaten_subang",year:2027,workerType:"employee",businessScale:"medium_large",
  serviceMonths:5,monthlyWageRp:5000000,kbliCode:"01461"
 });
-assert.equal(subang2027Large.status,"sectoral_wage_mapping_required");
+assert.equal(subang2027Large.status,"sectoral_primary_attachment_verification_required");
 
 assert.equal(window.AgroStaff.roles[0].dailyWage,75000,"experimental daily wage must not be overwritten by monthly statutory benchmark");
 console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; experimental daily wage roles remain unchanged.");
