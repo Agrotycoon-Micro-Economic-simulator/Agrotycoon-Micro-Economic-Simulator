@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const data = require("../data/research/livestock-housing-waste-biogas-compost-cases-2024-2026.json");
 
 const records = new Map(data.records.map(record => [record.recordId, record]));
+assert.equal(data.curatedAt, "2026-12-27");
 assert.equal(data.status, "research_only");
 assert.equal(data.runtimeEligible, false);
 assert.equal(data.gameParameterApproved, false);
