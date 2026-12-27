@@ -47,7 +47,7 @@ assert.ok(layer.missing.includes("full_equipment_CAPEX"));
 
 const pinrang = records.get("DUAMPANUA-PINRANG-BIOGAS-INVESTMENT-2024");
 assert.ok(pinrang);
-assert.ok(pinrang.qualityNotes.some(note => /OPEX includes livestock-feed-related items/i.test(note)));
+assert.ok(pinrang.qualityNotes.some(note => /Year-1 OPEX includes cattle feed costs/i.test(note)));
 const pinMetric = name => pinrang.values.find(item => item.metric === name).value;
 assert.equal(pinMetric("installation_1_herd_size"), 8);
 assert.equal(pinMetric("installation_1_manure_input"), 170);

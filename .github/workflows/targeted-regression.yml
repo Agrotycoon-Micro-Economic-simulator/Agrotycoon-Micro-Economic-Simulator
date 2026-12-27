@@ -1,5 +1,5 @@
 name: Targeted Regression Tests
-# Includes approval-gated inflation, double-entry government fiscal, focused broiler/BSF, and livestock housing/waste arithmetic regression suites.
+# Includes approval-gated inflation, double-entry government fiscal, focused broiler/BSF, livestock housing/waste arithmetic, and Pinrang full-text evidence regression suites.
 
 on:
   push:
