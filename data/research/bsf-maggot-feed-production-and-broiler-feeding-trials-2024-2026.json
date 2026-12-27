@@ -814,11 +814,407 @@
           "handling": "do_not_derive_economic_advantage_or_feed_cost_saving"
         }
       ]
+    },
+    {
+      "studyId": "DORPER-SLOW-BROILER-BSF-PRODUCTS-2024",
+      "title": "Effects of different black soldier fly larvae products on slow-growing broiler performance and carcass characteristics",
+      "authors": [
+        "Anna Dörper",
+        "Henrieke M. Berman",
+        "Gerrit Gort",
+        "Jan van Harn",
+        "Marcel Dicke",
+        "Teun Veldkamp"
+      ],
+      "journal": "Poultry Science",
+      "volume": "103(4)",
+      "articleNumber": "103481",
+      "publishedAt": "2024-04",
+      "doi": "10.1016/j.psj.2024.103481",
+      "pmid": 38340663,
+      "pmc": "PMC10869907",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10869907/",
+      "location": "Wageningen University & Research, Netherlands",
+      "design": {
+        "birds": 1728,
+        "treatments": 9,
+        "replicatesPerTreatment": 8,
+        "birdsPerReplicate": 24,
+        "strain": "male Hubbard JA757 slow-growing broilers",
+        "durationDays": 49,
+        "productForm": "live larvae; meal+oil; meal-only; oil-only",
+        "feedingPhases": [
+          {
+            "name": "starter",
+            "days": "0-14"
+          },
+          {
+            "name": "grower",
+            "days": "15-27"
+          },
+          {
+            "name": "finisher",
+            "days": "28-51"
+          }
+        ],
+        "intervention": "5% or 10% of expected daily dry-matter feed intake replaced by live larvae or nutritionally matched meal/oil product programs; not an as-fed percentage",
+        "measurementPeriod": "weekly per pen; FCR uses dry-matter intake of pellets plus larvae minus leftovers"
+      },
+      "controlTreatmentId": "CONTROL",
+      "comparisonBasis": "All product treatments are compared with the conventional corn-wheat control. Treatment FCR means are not numerically transcribed because the reported comparison is presented as a figure; qualitative direction only.",
+      "treatments": [
+        {
+          "id": "CONTROL",
+          "inclusionPct": 0,
+          "productForm": "conventional corn-wheat pellet",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "L_LOW",
+          "inclusionPct": 5,
+          "replacementPercentDailyDMFeedIntake": 5,
+          "productForm": "live BSF larvae",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "MO_LOW",
+          "inclusionPct": 5,
+          "replacementPercentDailyDMFeedIntake": 5,
+          "productForm": "BSF larvae meal + oil, 2:1",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "M_LOW",
+          "inclusionPct": 5,
+          "replacementPercentDailyDMFeedIntake": 5,
+          "productForm": "BSF larvae meal only",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "O_LOW",
+          "inclusionPct": 5,
+          "replacementPercentDailyDMFeedIntake": 5,
+          "productForm": "BSF larvae oil only",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "L_HIGH",
+          "inclusionPct": 10,
+          "replacementPercentDailyDMFeedIntake": 10,
+          "productForm": "live BSF larvae",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "MO_HIGH",
+          "inclusionPct": 10,
+          "replacementPercentDailyDMFeedIntake": 10,
+          "productForm": "BSF larvae meal + oil, 2:1",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "M_HIGH",
+          "inclusionPct": 10,
+          "replacementPercentDailyDMFeedIntake": 10,
+          "productForm": "BSF larvae meal only",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        },
+        {
+          "id": "O_HIGH",
+          "inclusionPct": 10,
+          "replacementPercentDailyDMFeedIntake": 10,
+          "productForm": "BSF larvae oil only",
+          "fcr": null,
+          "feedIntakeGramPerBird": null,
+          "bodyWeightGainGramPerBird": null
+        }
+      ],
+      "nutrientProfileSource": {
+        "sampleBasis": "pooled larvae sample during trial",
+        "liveLarvaeMoisturePercent": 67.6,
+        "trueProteinPercentDM": 39.2,
+        "crudeFatPercentDM": 26.9,
+        "crudeProteinReported": false
+      },
+      "derivedMetrics": {
+        "dryMatterFraction": 0.324,
+        "freshLarvaeKgPerKgDryMatter": 3.086419753,
+        "formula": "1 / (1 - 0.676)",
+        "status": "derived_from_trial_sample_only_not_universal"
+      },
+      "statisticalFinding": "Live larvae treatment had the lowest FCR, meal+oil combination next, meal-only/oil-only intermediate, conventional control highest; higher inclusion had lower FCR than lower inclusion. Numeric FCR means are not transcribed from the figure. Mortality was not significantly affected (treatment P=0.749; diet type P=0.850; inclusion P=0.189; interaction P=0.474).",
+      "qualityFlags": [
+        {
+          "flag": "dry_matter_basis",
+          "detail": "Live larvae contained 67.6% moisture; all FI/FCR comparisons are on dry matter basis and must not be compared directly with as-fed FCR datasets.",
+          "handling": "preserve_DM_basis"
+        },
+        {
+          "flag": "fresh_to_dry_conversion_is_study_specific",
+          "detail": "The derived 3.086 kg fresh larvae/kg DM factor is calculated from this study's pooled sample moisture only.",
+          "handling": "do_not_promote_as_universal_conversion"
+        },
+        {
+          "flag": "numeric_FCR_not_transcribed",
+          "detail": "FCR trends are shown in a figure, not a numeric treatment table in accessible source text.",
+          "handling": "keep_exact_treatment_FCR_null"
+        },
+        {
+          "flag": "product_forms_are_not_interchangeable",
+          "detail": "Live larvae, meal+oil, meal-only and oil-only are separate treatment products.",
+          "handling": "retain_separate_product_forms"
+        }
+      ]
+    },
+    {
+      "studyId": "BRAH-LIVE-BSF-BROILER-2025",
+      "title": "Live Black Soldier Fly Larvae Ingestion In Broiler Chickens Growth Performance and Carcass Quality Characteristics",
+      "authors": [
+        "Nouri Brah",
+        "Hassan Ousseini Moussa",
+        "Felix Zounon",
+        "Ousseina Abdoulaye",
+        "Laouali Amadou"
+      ],
+      "journal": "International Journal of Poultry Science",
+      "volume": "24",
+      "pages": "85-90",
+      "publishedAt": "2025-12-18",
+      "doi": "10.3923/ijps.2025.85.90",
+      "url": "https://ijpsjournal.org/index.php/ijps/article/view/114264",
+      "location": "Niger",
+      "design": {
+        "birds": 80,
+        "treatments": 4,
+        "replicatesPerTreatment": 5,
+        "birdsPerReplicate": 4,
+        "experimentalBatches": 20,
+        "strain": "unsexed COBB 500",
+        "startingAgeDays": 21,
+        "durationDays": 28,
+        "productForm": "live BSF larvae",
+        "intervention": "3, 6 or 9 g live larvae per bird per day before commercial feed distribution; dose is grams/bird/day, not ration percentage",
+        "measurementPeriod": "feed intake, live body weight, ADG and FCR; carcass and organ traits"
+      },
+      "controlTreatmentId": "LBSFL0",
+      "comparisonBasis": "Live larvae grams per bird per day; not a percentage replacement and not directly comparable to meal-in-ration trials.",
+      "treatments": [
+        {
+          "id": "LBSFL0",
+          "liveLarvaeGramPerBirdPerDay": 0,
+          "feedIntakeGramPerBirdDay": null,
+          "bodyWeightGainGramPerBirdDay": null,
+          "fcr": null
+        },
+        {
+          "id": "LBSFL3",
+          "liveLarvaeGramPerBirdPerDay": 3,
+          "feedIntakeGramPerBirdDay": null,
+          "bodyWeightGainGramPerBirdDay": null,
+          "fcr": null
+        },
+        {
+          "id": "LBSFL6",
+          "liveLarvaeGramPerBirdPerDay": 6,
+          "feedIntakeGramPerBirdDay": null,
+          "bodyWeightGainGramPerBirdDay": null,
+          "fcr": null
+        },
+        {
+          "id": "LBSFL9",
+          "liveLarvaeGramPerBirdPerDay": 9,
+          "feedIntakeGramPerBirdDay": null,
+          "bodyWeightGainGramPerBirdDay": null,
+          "fcr": null
+        }
+      ],
+      "statisticalFinding": "Feed intake and FCR were not significantly affected (P>0.05); live body weight and ADG increased significantly (P<0.05) with higher live-larvae dose. Only empty gizzard weight among carcass/organ parameters was significantly affected; other carcass and organ yields were not.",
+      "qualityFlags": [
+        {
+          "flag": "numeric_means_not_available_in_accessible_article_page",
+          "detail": "Public article page provides study design and significance statements but not numeric treatment means for FCR, ADG or feed intake.",
+          "handling": "preserve_exact_numeric_outcomes_as_null"
+        },
+        {
+          "flag": "live_larvae_dose_not_percent",
+          "detail": "Treatments are fixed grams of live larvae per bird per day, given before commercial feed.",
+          "handling": "do_not_convert_to_ration_percent_without_feed_DM_intake"
+        }
+      ]
+    },
+    {
+      "studyId": "PERMANA-IPB-BROILER-BSF-ECONOMIC-2024",
+      "title": "Supplementing broiler diets with black soldier fly (Hermetia illucens) as a protein source: Performance, carcass traits, viscera organ, and economic perspectives",
+      "authors": [
+        "Idat G. Permana",
+        "Dwi M. Suci",
+        "Arief S. Yuwono",
+        "Yasmin Firdaus",
+        "Siti R. Mawarni",
+        "Annisa Rosmalia"
+      ],
+      "journal": "Journal of Advanced Veterinary Research",
+      "volume": "14(6)",
+      "pages": "959-963",
+      "publishedAt": "2024-07-01",
+      "url": "https://advetresearch.com/index.php/AVR/article/download/1872/1267",
+      "location": "IPB University, Bogor, Indonesia",
+      "design": {
+        "birds": 200,
+        "treatments": 4,
+        "replicatesPerTreatment": 5,
+        "birdsPerReplicate": 10,
+        "strain": "Cobb broiler",
+        "durationDays": 35,
+        "productForm": "BSF larvae meal",
+        "larvaeHarvestAgeDays": 15,
+        "processing": "cleaned and oven dried at 60°C for 12 hours; starter commercial ration days 1-21, treatment finisher diets days 22-35",
+        "intervention": "7.5% or 15% BSF meal in finisher formula; R1 is the matched 0% BSF mixed-ration control; R0 is a separate all-commercial-finisher benchmark"
+      },
+      "controlTreatmentId": "R1",
+      "comparisonBasis": "R1 is the 0% BSF mixed-ration control (40% commercial finisher, 50% corn, 10% rice bran); R0 is a separate 100% commercial finisher benchmark and must not be used as the matched BSF control.",
+      "treatments": [
+        {
+          "id": "R0",
+          "inclusionPct": 0,
+          "comparisonRole": "commercial_finisher_benchmark",
+          "finisherFormulaPercent": {
+            "commercialFinisher": 100,
+            "corn": 0,
+            "riceBran": 0,
+            "bsfMeal": 0
+          },
+          "bodyWeightAt35DaysGramPerBird": 2194.93,
+          "bodyWeightGainGramPerBirdTrial": 2156.25,
+          "feedIntakeGramPerBirdTrial": 3210.54,
+          "fcr": 1.58,
+          "mortalityPercent": 1,
+          "finisherFeedCostIDRPerKg": 6900,
+          "processingCostIDRPerKg": null,
+          "totalFeedCostIDRPerBird": 22811,
+          "iofccIDRPerKgLiveWeight": 4557
+        },
+        {
+          "id": "R1",
+          "inclusionPct": 0,
+          "comparisonRole": "matched_zero_BSF_mixed_ration_control",
+          "finisherFormulaPercent": {
+            "commercialFinisher": 40,
+            "corn": 50,
+            "riceBran": 10,
+            "bsfMeal": 0
+          },
+          "bodyWeightAt35DaysGramPerBird": 2015,
+          "bodyWeightGainGramPerBirdTrial": 1976.42,
+          "feedIntakeGramPerBirdTrial": 3015.48,
+          "fcr": 1.66,
+          "mortalityPercent": 2,
+          "finisherFeedCostIDRPerKg": 5804,
+          "processingCostIDRPerKg": 800,
+          "totalFeedCostIDRPerBird": 21043,
+          "iofccIDRPerKgLiveWeight": 4324
+        },
+        {
+          "id": "R2",
+          "inclusionPct": 7.5,
+          "comparisonRole": "BSF_treatment",
+          "finisherFormulaPercent": {
+            "commercialFinisher": 32.5,
+            "corn": 50,
+            "riceBran": 10,
+            "bsfMeal": 7.5
+          },
+          "bodyWeightAt35DaysGramPerBird": 2070.5,
+          "bodyWeightGainGramPerBirdTrial": 2031.4,
+          "feedIntakeGramPerBirdTrial": 3095.7,
+          "fcr": 1.63,
+          "mortalityPercent": 1,
+          "finisherFeedCostIDRPerKg": 5721,
+          "processingCostIDRPerKg": 800,
+          "totalFeedCostIDRPerBird": 21424,
+          "iofccIDRPerKgLiveWeight": 4479,
+          "sourceTextFeedCostReductionPercentVsR1": 1.25,
+          "tableCalculatedFinisherFeedCostReductionPercentVsR1": 1.43
+        },
+        {
+          "id": "R3",
+          "inclusionPct": 15,
+          "comparisonRole": "BSF_treatment",
+          "finisherFormulaPercent": {
+            "commercialFinisher": 25,
+            "corn": 50,
+            "riceBran": 10,
+            "bsfMeal": 15
+          },
+          "bodyWeightAt35DaysGramPerBird": 2050.18,
+          "bodyWeightGainGramPerBirdTrial": 2011.32,
+          "feedIntakeGramPerBirdTrial": 2980.76,
+          "fcr": 1.58,
+          "mortalityPercent": 1,
+          "finisherFeedCostIDRPerKg": 5638,
+          "processingCostIDRPerKg": 800,
+          "totalFeedCostIDRPerBird": 20505,
+          "iofccIDRPerKgLiveWeight": 4804,
+          "sourceTextFeedCostReductionPercentVsR1": 2.51,
+          "tableCalculatedFinisherFeedCostReductionPercentVsR1": 2.86
+        }
+      ],
+      "economicAssumptions": {
+        "bsfMealPriceAssumption": "equivalent to soybean meal price",
+        "bsfMealPriceIsObserved": false,
+        "processingCostIDRPerKg": 800,
+        "feedCostUnit": "IDR/kg finisher diet",
+        "totalFeedCostUnit": "IDR/bird for full feeding period",
+        "iofccUnit": "IDR/kg live weight"
+      },
+      "statisticalFinding": "Across days 1-35, FCR means R0/R1/R2/R3 are 1.58/1.66/1.63/1.58 and the study reports no significant FCR difference (P>0.05). In the finisher phase, BW, ADG and feed intake differ (P<0.05); IOFCC differences are not significant. R2 and R3 are not significantly different from R1 for BW/ADG based on the table's shared superscript group.",
+      "qualityFlags": [
+        {
+          "flag": "matched_control_vs_commercial_benchmark",
+          "detail": "R1 is the matched 0% BSF mixed-ration control; R0 is a separate 100% commercial finisher benchmark.",
+          "handling": "use_R1_as_crosswalk_control_and_keep_R0_separate"
+        },
+        {
+          "flag": "BSF_meal_price_is_assumption",
+          "detail": "Authors assumed BSF meal price equal to soybean meal because BSF production costs fluctuate and supply is limited; no observed BSF purchase price is supplied.",
+          "handling": "do_not_treat_as_local_market_price_or_actual_BSF_cost"
+        },
+        {
+          "flag": "feed_cost_text_vs_table_conflict",
+          "detail": "Text states finisher feed cost reductions vs R1 of 1.25% and 2.51%; table values 5,804 vs 5,721 and 5,638 imply 1.43% and 2.86%. Preserve both.",
+          "handling": "retain_source_text_and_table_calculation_separately"
+        },
+        {
+          "flag": "per_bird_total_feed_cost_not_monotonic",
+          "detail": "R2 total feed cost per bird is Rp21,424, above R1 Rp21,043 despite lower finisher price/kg; R3 is Rp20,505. Do not infer per-bird saving from price/kg alone.",
+          "handling": "preserve_total_feed_cost_and_feed_intake_together"
+        },
+        {
+          "flag": "IOFCC_not_net_profit",
+          "detail": "IOFCC is income over feed and chick cost, not full farm net profit; study reports no significant treatment difference.",
+          "handling": "do_not_promote_as_net_profit"
+        }
+      ]
     }
   ],
   "synthesis": {
     "businessCaseComparability": "The three production cases differ in product form (maggot larvae vs poultry feed pellet vs generic livestock/aquaculture pellet), scale, labor assumptions, raw-material mix and cost period. Do not average HPP or transfer prices between them.",
-    "trialResults": "Five broiler feeding trials now provide distinct evidence: Udayana 2024, Udayana 2025, Andalas 2026, Universitas Brawijaya microwave-dried additive 2025, and Lithuania defatted-meal replacement 2026. Intervention bases differ (supplementation, additive-on-top, fish-meal substitution, soybean-meal replacement), as do age, product form, period and denominator. Results are heterogeneous; no universal inclusion level or FCR is established.",
+    "trialResults": "Eight broiler feeding trials now provide distinct evidence: Udayana 2024, Udayana 2025, Andalas 2026, Universitas Brawijaya microwave-dried additive 2025, Lithuania defatted-meal replacement 2026, Dörper slow-growing multi-product live/meal/oil trial 2024, Brah live-larvae dose trial 2025, and Permana-IPB Indonesian BSF meal performance/economics trial 2024. Intervention bases differ (additive, live-larvae grams/bird/day, DM replacement, fish-meal/soybean-meal substitution, and mixed-ration inclusion); product forms and denominators remain separate.",
     "candidateInclusionExperimentsPercent": [
       0,
       0.25,
@@ -832,11 +1228,12 @@
       6,
       7.5,
       9,
+      10,
       11.25,
       15
     ],
-    "interpretation": "Use treatment levels only as study-specific experimental candidates. Actual formulation requires batch-specific dry matter, crude protein, amino acids, metabolizable energy, fat, fiber/chitin, calcium/phosphorus, digestibility, processing form, inclusion basis and cost data. The 2025 UB Table 1 media composition is substrate composition, not harvested larvae composition.",
-    "recipeStatus": "No complete nutrient-balanced broiler BOM or ingredient ratios are available from the business cases. Nutrient and AME studies provide product-specific laboratory/assay anchors but do not provide a local costed ration. No recipe may be generated from inclusion percentages alone."
+    "interpretation": "Do not compare live larvae as-fed mass with dried/defatted meal inclusion percentages. Dörper 2024 measured 67.6% moisture in its pooled live-larvae sample (32.4% DM); the derived 3.086 kg fresh/kg DM factor is study-specific only. The Permana-IPB 2024 feed-cost result assumes BSF meal price equals soybean meal, and contains a source text-vs-table percentage discrepancy. No universal inclusion rate, FCR or Indonesian BSF meal price is established.",
+    "recipeStatus": "No complete locally costed nutrient-balanced broiler BOM is established. Nutrient and AME assays provide product-specific anchors but lack complete batch-specific digestible amino acid and local price data. A ration must not be generated from inclusion percentages alone."
   },
   "runtimeParametersPromoted": false,
   "recipesCreated": 0,
