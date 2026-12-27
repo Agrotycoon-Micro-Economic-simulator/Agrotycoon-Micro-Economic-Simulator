@@ -744,3 +744,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **Payroll scope gate:** PPh 21 withholding/gross-up is explicitly excluded from the BPJS/THR/overtime preview. Requires PTKP, taxpayer status, TER, payroll period and gross/net scheme. Do not silently treat employee withholding as employer contribution.
+
+
+- **2026-12-27 — AT-006 / AT-003 — Targeted Jawa Barat UMSK 2027 extraction:** extracted seven Agrotycoon-relevant KBLI/locality rows from a secondary-hosted copy of Kepgub 561.7/Kep.749-Kesra/2026: Kota Bekasi 10801 and 10750 (Rp6,515,698); Kabupaten Bekasi 10801 (Rp6,311,284, blocked because below UMK Rp6,427,656); Kabupaten Subang 01461 and 01468 (Rp4,103,147); Kabupaten Sukabumi 01468 (Rp4,240,038); Kabupaten Cianjur 01468 (Rp3,783,000). Official PPID confirms decree metadata, 470 sectors/20 localities, effective 1 Jan 2027 and medium/large scope, but primary signed attachment URL is not yet verified. Added Cianjur 2027 UMK Rp3,600,000. Staff preview now year-filters UMSK and blocks all secondary-copy rows pending primary attachment verification; below-UMK Kabupaten Bekasi row returns legal conflict. Registry remains 133 source records / 0 recipes. No payroll/HPP/runtime wage auto-applied.
