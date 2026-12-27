@@ -491,7 +491,7 @@
     politalaLayerCloseHouse:Object.freeze({
       caseId:"POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",
       sourceId:"POLITALA-LAYER-CLOSEHOUSE-CAPEX-2024",
-      sourceUrl:"https://journal.politala.ac.id/index.php/jrk/article/view/2024",
+      sourceUrl:"https://jrk.politala.ac.id/index.php/JRK/article/download/2/2/246",
       sourceLocator:"Jurnal Rekayasa Konstruksi 3(1), 2024; investment and floor-area tables",
       referenceYear:2024,facilityType:"two_storey_layer_closed_house_building",
       buildingInvestmentRp:5804164080,floorAreaM2:1310.4,
