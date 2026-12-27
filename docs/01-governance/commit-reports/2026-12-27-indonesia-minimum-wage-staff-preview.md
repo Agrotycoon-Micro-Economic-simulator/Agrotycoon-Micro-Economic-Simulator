@@ -37,3 +37,11 @@ Dataset `data/research/indonesia-minimum-wage-benchmarks-2026-2027.json` contain
 - Added 12-record dataset parity assertions and compliance preview tests.
 - Canonical registry v1.4.0 now contains 132 source records / 0 recipes.
 - CI result is recorded in STATUS after the exact code/test SHA completes.
+
+
+## Legal-scope correction — Jawa Barat
+
+- Kepgub Jabar 2026 No. 561.7/Kep.862-Kesra/2025 expressly excepts micro/small enterprises from the UMK floor, without stating a numeric percentage in that decree. The staff preview returns a legal-review status for this case.
+- Kepgub Jabar 2027 No. 561.7/Kep.749-Kesra/2026 establishes UMSK for 470 sectors across 20 regencies/cities, applicable to medium/large companies. Exact rates require KBLI + region mapping from the full attachment; it is not yet ingested.
+- Separate Jabar UMSP 2027 No. 561/Kep.739-Kesra/2026 covers 12 construction KBLI codes. It is not a general farm-worker wage schedule.
+- The staff preview now returns `sectoral_wage_mapping_required` for medium/large companies rather than comparing them only against base UMK. Banten's 50% micro/small floor remains specific to Banten 2027.
