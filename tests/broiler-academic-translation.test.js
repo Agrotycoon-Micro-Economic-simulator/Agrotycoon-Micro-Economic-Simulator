@@ -204,7 +204,9 @@ assert.equal(andalas2026.treatments[0].comparisonToControl.iofc.absoluteDelta, 0
 assert.equal(preview.runtimeEligible, false);
 assert.equal(preview.gameParameterApproved, false);
 assert.equal(preview.recipeEligible, false);
-assert.equal(preview.nutrientStudies.length, 6);
+assert.equal(preview.nutrientStudies.length, 7);
+assert.equal(preview.nutrientStudies[6].chitinPctDryBasis.table1.portuguesePupae.mean, 13.05);
+assert.equal(preview.nutrientStudies[6].chitinPctDryBasis.resultsNarrative.portuguesePupae, 13.80);
 assert.equal(preview.nutrientStudies[0].products[0].ameMJPerKgDM, 18.20);
 assert.equal(preview.nutrientStudies[1].ameMJPerKgDM, 18.2);
 assert.equal(preview.nutrientStudies[1].standardizedIlealDigestibilityPct.methionine, 89);
