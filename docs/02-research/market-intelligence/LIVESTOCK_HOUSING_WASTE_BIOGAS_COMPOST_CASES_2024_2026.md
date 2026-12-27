@@ -15,6 +15,7 @@ Hasil rancangan yang dilaporkan:
 - Potensi penghematan biaya energi rumah tangga: Rp10.266.000/tahun.
 - Nilai tambah ekonomi bio-slurry sebagai pupuk organik: Rp26.980.000/tahun.
 - Potensi ekonomi tambahan gabungan yang dilaporkan: Rp37.246.800/tahun.
+- **Pemeriksaan aritmetika:** Rp10.266.000 + Rp26.980.000 = Rp37.246.000, sehingga angka gabungan yang dilaporkan lebih tinggi Rp800/tahun. Kedua angka sumber tetap dipertahankan; discrepancy berstatus review, bukan dikoreksi diam-diam.
 
 Batas penggunaan:
 - Ini merupakan hasil perencanaan/studi kasus, bukan bukti realisasi pendapatan komersial.
@@ -54,6 +55,7 @@ Cuplikan tabel investasi:
 - Luas lantai 1: 538,2 m²; lantai 2: 772,2 m².
 - Rata-rata biaya bangunan yang dilaporkan: Rp4.429.307/m².
 - Rencana umur proyek: 15 tahun.
+- **Pemeriksaan aritmetika:** luas total dua lantai = 1.310,4 m²; Rp5.804.164.080 ÷ 1.310,4 = sekitar Rp4.429.307,14/m², membulat menjadi Rp4.429.307/m² dan cocok dengan angka rata-rata terbitan pada pembulatan rupiah.
 
 Batas penggunaan:
 - Ini merupakan desain fasilitas spesifik dengan pagar panel, silo dan konfigurasi dua lantai; bukan tarif kandang ayam umum.
@@ -76,3 +78,11 @@ Batas penggunaan:
 - Angka belum dinormalisasi ke biaya per ekor, per kg manure, per m³ biogas, per m² kandang atau per siklus karena denominator/komponen lengkap belum tersedia.
 - Perlu naskah penuh dan tabel biaya primer sebelum masuk ke machine-readable economic benchmark.
 - Tidak ada parameter runtime, harga game, CAPEX standar, HPP atau manfaat tetap yang disetujui.
+
+
+## Hasil QA aritmetika — 2026-12-27
+
+- Sleman: komponen penghematan energi dan nilai ekonomi bio-slurry tidak tepat sama dengan angka potensi gabungan yang dilaporkan (selisih Rp800/tahun). Simpan angka publikasi dan hasil hitung sebagai dua field terpisah sampai naskah penuh menjelaskan basisnya.
+- Politala: total luas lantai dan total investasi menghasilkan rata-rata biaya bangunan yang cocok dengan angka terbitan setelah pembulatan ke rupiah terdekat.
+- Pinrang: OPEX tahun pertama tetap diberi batas scope karena mencakup komponen terkait pakan ternak; jangan menganggap seluruh OPEX sebagai biaya pengolahan limbah.
+- Keempat kasus tetap research-only. Tidak ada CAPEX standar, biaya per ekor, biaya per kg manure, yield biogas, harga bio-slurry atau parameter runtime yang dibentuk.
