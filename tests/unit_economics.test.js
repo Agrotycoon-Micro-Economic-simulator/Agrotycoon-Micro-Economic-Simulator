@@ -309,9 +309,9 @@ console.log("PASS: unit economics quantity-contract guard prevents unverified ph
   const b2Minimum = economics.calculateElectricityBillPreview({
     tariffClass: "B2_6600VA_200KVA", billingMode: "regular", monthlyKWh: 0, connectedPowerKva: 6.6
   });
-  assert.equal(b2Minimum.minimumBillRp, 38140.08);
+  assert.equal(b2Minimum.minimumBillRp, 381400.8);
   assert.equal(b2Minimum.minimumBillApplied, true);
-  assert.equal(b2Minimum.amountBeforeLocalAdjustmentsRp, 38140.08);
+  assert.equal(b2Minimum.amountBeforeLocalAdjustmentsRp, 381400.8);
 }
 
 {
