@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "INDONESIA-EMPLOYER-PAYROLL-OVERHEAD-BENCHMARKS-2026",
+  "accessDate": "2026-12-27",
+  "sources": {
+    "bpjsHealth": {
+      "instrument": "Perpres 117/2026",
+      "effectiveDate": "2026-12-01",
+      "url": "https://jdih.setneg.go.id/api/hukumproduk/pdf?f=Salinan+Perpres+Nomor+117+Tahun+2026.pdf&fl=P20672&l=uploads"
+    },
+    "bpjsEmployment": {
+      "publisher": "BPJS Ketenagakerjaan",
+      "url": "https://www.bpjsketenagakerjaan.go.id/landing-pages/pu"
+    },
+    "thr": {
+      "instrument": "SE Menaker M/3/HK.04.00/III/2026",
+      "issuedAt": "2026-03-02",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/2983/surat-edaran-menteri-nomor-m-3-hk-04-00-iii-2026"
+    },
+    "overtime": {
+      "instrument": "UU 27/2026",
+      "promulgatedAt": "2026-10-28",
+      "url": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf"
+    }
+  },
+  "bpjsKesehatan": {
+    "totalRate": 0.05,
+    "employerRate": 0.04,
+    "employeeRate": 0.01,
+    "wageCeilingRpPerMonth": 12000000,
+    "wageFloor": "UMP/UMK for non-micro/small PPU; micro/small lower bound is excepted pending actuarial determination",
+    "microSmallWageFloorRp": null
+  },
+  "bpjsKetenagakerjaan": {
+    "JHT": {
+      "employerRate": 0.037,
+      "employeeRate": 0.02
+    },
+    "JKK": {
+      "employerRateByRiskClass": {
+        "very_low": 0.0024,
+        "low": 0.0054,
+        "medium": 0.0089,
+        "high": 0.0127,
+        "very_high": 0.0174
+      },
+      "riskClassMapping": "Must be verified; do not infer from commodity or KBLI."
+    },
+    "JKM": {
+      "employerRate": 0.003,
+      "employeeRate": 0
+    },
+    "JP": {
+      "employerRate": 0.02,
+      "employeeRate": 0.01,
+      "wageCeilingRpPerMonth": null,
+      "ceilingStatus": "not verified from an official 2026 source; explicit wage base required"
+    },
+    "JKP": {
+      "additionalEmployerRate": 0,
+      "additionalEmployeeRate": 0,
+      "description": "No additional contribution; funded by Central Government and sourced from JKK."
+    }
+  },
+  "thr": {
+    "minimumContinuousServiceMonths": 1,
+    "serviceMonthsAtLeast12": "one month wage",
+    "serviceMonths1To11": "serviceMonths/12 × one month wage",
+    "paymentRule": "Paid in full no later than 7 days before religious holiday",
+    "wageBasis": "One month of wage; daily/piece-rate wage normalization remains separate",
+    "2027Status": "2027 circular not yet published as of 2026-12-27"
+  },
+  "overtime": {
+    "normalWorkingTime": {
+      "sixDayWeek": {
+        "hoursPerDay": 7,
+        "hoursPerWeek": 40
+      },
+      "fiveDayWeek": {
+        "hoursPerDay": 8,
+        "hoursPerWeek": 40
+      }
+    },
+    "authorization": [
+      "employee consent",
+      "written or digital employer order"
+    ],
+    "ordinaryLimits": {
+      "hoursPerDay": 4,
+      "hoursPerWeek": 18
+    },
+    "ordinaryWorkdayMultipliers": {
+      "firstHour": 1.5,
+      "eachFollowingHour": 2
+    },
+    "hourlyWageFormula": "(basic wage + fixed allowances) / 173",
+    "restDayAndPublicHoliday": "Separate multipliers; not implemented in ordinary-workday preview",
+    "sectorExceptions": "Some sectors/jobs may be excepted under implementing rules; no automatic exception."
+  },
+  "implementationGates": [
+    "JKK risk class must be supplied from verified workplace risk classification.",
+    "JP wage base requires explicit input until the current statutory wage ceiling is verified.",
+    "BPJS Health micro/small lower wage base remains null pending actuarial determination under Perpres 117/2026.",
+    "THR daily/piece-rate wage normalization and 2027 circular remain pending.",
+    "Overtime preview covers ordinary workdays only; public holiday/rest-day calculations and sector exceptions remain blocked.",
+    "No statutory payroll component is automatically added to experimental daily wage roles."
+  ]
+}
