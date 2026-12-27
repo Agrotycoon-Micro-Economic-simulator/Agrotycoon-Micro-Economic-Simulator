@@ -883,13 +883,16 @@
       return Object.freeze({...row,grossSpreadRpPerKg:row.marketPriceRpPerKg-row.hppRpPerKg,runtimeEligible:false});
     });
     const feedingTrialComparisons=evidence.feedingTrials.map(study=>{
-      const control=study.treatments[0]||null;
+      const control=study.treatments.find(row=>row.id===study.controlTreatmentId)||study.treatments[0]||null;
       const metrics=[
-        ["feedIntake",["feedIntakeGramPerBird","feedIntakeGramPerBirdWeek","feedIntakeGramPerBirdDay"],"g_per_bird_per_study_period"],
-        ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek","bodyWeightGainGramPerBirdDay"],"g_per_bird_per_study_period"],
-        ["finalBodyWeight",["finalBodyWeightGram"],"g_per_bird_at_harvest"],
+        ["feedIntake",["feedIntakeGramPerBird","feedIntakeGramPerBirdWeek","feedIntakeGramPerBirdDay","feedIntakeGramPerBirdTrial"],"g_per_bird_per_study_period"],
+        ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek","bodyWeightGainGramPerBirdDay","bodyWeightGainGramPerBirdTrial"],"g_per_bird_per_study_period"],
+        ["finalBodyWeight",["finalBodyWeightGram","bodyWeightAt35DaysGramPerBird"],"g_per_bird_at_harvest"],
         ["fcr",["fcr"],"kg_feed_per_kg_gain"],
-        ["iofc",["iofcRpPerBird"],"IDR_per_bird"]
+        ["iofc",["iofcRpPerBird","iofccIDRPerKgLiveWeight"],"IDR_per_bird_or_kg_live_weight"],
+        ["finisherFeedCost",["finisherFeedCostIDRPerKg"],"IDR_per_kg_finisher_feed"],
+        ["totalFeedCost",["totalFeedCostIDRPerBird"],"IDR_per_bird"],
+        ["processingCost",["processingCostIDRPerKg"],"IDR_per_kg_processed_feed"]
       ];
       const comparisonRows=study.treatments.map(treatment=>{
         const comparisonToControl={controlTreatmentId:control?control.id??"control":null};
@@ -913,7 +916,7 @@
         sourceRecordId:study.sourceRecordId,study:study.study,
         sourceUrl:study.sourceUrl,sourceLocator:study.sourceLocator,design:study.design,
         treatments:Object.freeze(comparisonRows),significance:study.significance,
-        comparisonBasis:"each treatment compared only with the zero-inclusion control in the same study",
+        comparisonBasis:study.comparisonBasis||"each treatment compared only with the zero-inclusion control in the same study",
         crossStudyPoolingAllowed:false,runtimeEligible:false,recipeEligible:false,
         gameParameterApproved:false
       });
@@ -938,7 +941,7 @@
         }),
         feedingTrialTreatments:Object.freeze({
           fcr:[1.50,2.245357],
-          sourceStudies:Object.freeze(["UDAYANA-BROILER-BSF-2024","UDAYANA-BROILER-BSF-2025","ANDALAS-BROILER-BSF-2026","UB-BROILER-MDBSFM-2025","LITHUANIA-BROILER-BSF-2026"]),
+          sourceStudies:Object.freeze(["UDAYANA-BROILER-BSF-2024","UDAYANA-BROILER-BSF-2025","ANDALAS-BROILER-BSF-2026","UB-BROILER-MDBSFM-2025","LITHUANIA-BROILER-BSF-2026","DORPER-SLOW-BROILER-BSF-PRODUCTS-2024","BRAH-LIVE-BSF-BROILER-2025","PERMANA-IPB-BROILER-BSF-ECONOMIC-2024"]),
           interpretation:"Treatment-level trial outcomes; not interchangeable with commercial farm performance and not a runtime target."
         }),
         broilerFeedSharePct:Object.freeze({
