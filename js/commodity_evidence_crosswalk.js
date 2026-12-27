@@ -885,37 +885,33 @@
     const feedingTrialComparisons=evidence.feedingTrials.map(study=>{
       const control=study.treatments[0]||null;
       const metrics=[
-        ["feedIntake","feedIntakeGPerBird","feedIntakeGPerBirdPerWeek","g_per_bird_per_study_period"],
-        ["bodyWeightGain","bodyWeightGainGPerBird","bodyWeightGainGPerBirdPerWeek","g_per_bird_per_study_period"],
-        ["finalBodyWeight","finalBodyWeightG","finalBodyWeightG","g_per_bird_at_harvest"],
-        ["fcr","fcr","fcr","kg_feed_per_kg_gain"],
-        ["iofc","iofcIDRPerBird","iofcIDRPerBird","IDR_per_bird"]
+        ["feedIntake",["feedIntakeGramPerBird","feedIntakeGramPerBirdWeek"],"g_per_bird_per_study_period"],
+        ["bodyWeightGain",["bodyWeightGainGramPerBird","weightGainGramPerBirdWeek"],"g_per_bird_per_study_period"],
+        ["finalBodyWeight",["finalBodyWeightGram"],"g_per_bird_at_harvest"],
+        ["fcr",["fcr"],"kg_feed_per_kg_gain"],
+        ["iofc",["iofcRpPerBird"],"IDR_per_bird"]
       ];
       const comparisonRows=study.treatments.map(treatment=>{
-        const comparisonToControl={controlTreatmentId:control?control.id:null};
-        for(const [metricName,wholePeriodKey,weeklyKey,unit] of metrics){
-          const key=Number.isFinite(treatment[wholePeriodKey])?wholePeriodKey:
-            (Number.isFinite(treatment[weeklyKey])?weeklyKey:null);
-          const controlKey=key&&control&&Number.isFinite(control[key])?key:null;
-          if(!key||!controlKey){
+        const comparisonToControl={controlTreatmentId:control?control.id??"control":null};
+        for(const [metricName,keys,unit] of metrics){
+          const key=keys.find(candidate=>Number.isFinite(treatment[candidate])&&control&&Number.isFinite(control[candidate]));
+          if(!key){
             comparisonToControl[metricName]=null;
             continue;
           }
-          const value=treatment[key],baseline=control[controlKey],delta=value-baseline;
+          const value=treatment[key],baseline=control[key],delta=value-baseline;
           comparisonToControl[metricName]=Object.freeze({
             value,controlValue:baseline,absoluteDelta:delta,
             percentDelta:baseline===0?null:delta/baseline*100,
-            unit:key===weeklyKey&&weeklyKey.endsWith("PerWeek")?"g_per_bird_per_week":unit
+            unit:key.endsWith("Week")?"g_per_bird_per_week":unit
           });
         }
         return Object.freeze({...treatment,comparisonToControl:Object.freeze(comparisonToControl),
           runtimeEligible:false,recipeEligible:false,gameParameterApproved:false});
       });
       return Object.freeze({
-        studyId:study.studyId,title:study.title,journal:study.journal,volume:study.volume,
-        pages:study.pages,year:study.year??null,publishedAt:study.publishedAt??null,
-        url:study.url,design:study.design,statisticalFinding:study.statisticalFinding,
-        treatments:Object.freeze(comparisonRows),
+        sourceRecordId:study.sourceRecordId,study:study.study,
+        treatments:Object.freeze(comparisonRows),significance:study.significance,
         comparisonBasis:"each treatment compared only with the zero-inclusion control in the same study",
         crossStudyPoolingAllowed:false,runtimeEligible:false,recipeEligible:false,
         gameParameterApproved:false
