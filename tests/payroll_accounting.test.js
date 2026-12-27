@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const wageDataset = require("../data/research/indonesia-minimum-wage-benchmarks-2026-2027.json");
+const payrollOverheadDataset = require("../data/research/indonesia-employer-payroll-overhead-benchmarks-2026.json");
 const economySource = fs.readFileSync(path.join(__dirname, "..", "js", "economy.js"), "utf8");
 const staffSource = fs.readFileSync(path.join(__dirname, "..", "js", "staff.js"), "utf8");
 const S = {level:7,gold:1000000,day:1,finance:{debt:0,payablesPayroll:0,loans:[]},employees:[],dayLog:{gross:0,expense:0,cashIn:0,cashOut:0,labor:0,shopping:0,living:0},ledger:[]};
@@ -146,3 +147,63 @@ console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; e
 assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-MICRO-SMALL-50-PCT"));
 assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-OVERTIME"));
 assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-SECTORAL-ABOVE-REGIONAL"));
+
+
+assert.equal(payrollOverheadDataset.bpjsKesehatan.employerRate,0.04);
+assert.equal(payrollOverheadDataset.bpjsKesehatan.employeeRate,0.01);
+assert.equal(payrollOverheadDataset.bpjsKesehatan.wageCeilingRpPerMonth,12000000);
+assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JHT.employerRate,0.037);
+assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKK.employerRateByRiskClass.medium,0.0089);
+assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKM.employerRate,0.003);
+assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JP.wageCeilingRpPerMonth,null);
+assert.equal(payrollOverheadDataset.bpjsKetenagakerjaan.JKP.additionalEmployerRate,0);
+
+const payrollCost=window.AgroStaff.previewEmployerPayrollCost({
+ monthlyWageBaseRp:6000000,regionId:"kota_bekasi",year:2027,businessScale:"other",
+ jkkRiskClass:"medium",jpApplicable:true,jpWageBaseRp:6000000
+});
+assert.equal(payrollCost.status,"payroll_overhead_preview_complete");
+assert.equal(payrollCost.bpjsKesehatan.wageBaseRp,6480058);
+assert.equal(payrollCost.bpjsKesehatan.employerRp,259202.32);
+assert.equal(payrollCost.bpjsKetenagakerjaan.JHT.employerRp,222000);
+assert.equal(payrollCost.bpjsKetenagakerjaan.JKK.employerRp,53400);
+assert.equal(payrollCost.bpjsKetenagakerjaan.JKM.employerRp,18000);
+assert.equal(payrollCost.bpjsKetenagakerjaan.JP.employerRp,120000);
+assert.equal(payrollCost.employerTotalMonthlyRp,672602.32);
+assert.equal(payrollCost.employeeDeductionsMonthlyRp,244800.58);
+assert.equal(payrollCost.runtimeEligible,false);
+
+const partialPayroll=window.AgroStaff.previewEmployerPayrollCost({
+ monthlyWageBaseRp:6000000,regionId:"kota_bekasi",year:2027,businessScale:"other",jkkRiskClass:"medium"
+});
+assert.equal(partialPayroll.status,"payroll_overhead_preview_partial");
+assert.equal(partialPayroll.employerTotalMonthlyRp,null);
+assert.ok(partialPayroll.missingInputs.includes("JP applicability"));
+
+const microPayroll=window.AgroStaff.previewEmployerPayrollCost({
+ monthlyWageBaseRp:2800000,regionId:"kota_tangerang",year:2027,businessScale:"micro_small",
+ jkkRiskClass:"low",jpApplicable:false
+});
+assert.equal(microPayroll.bpjsKesehatan.wageBaseRp,2800000);
+assert.equal(microPayroll.bpjsKesehatan.employerRp,112000);
+
+const thr=window.AgroStaff.previewThrEntitlement({monthlyWageBaseRp:6000000,serviceMonths:6});
+assert.equal(thr.thrEntitlementRp,3000000);
+assert.equal(thr.monthlyAccrualRp,500000);
+const noThr=window.AgroStaff.previewThrEntitlement({monthlyWageBaseRp:6000000,serviceMonths:0});
+assert.equal(noThr.thrEntitlementRp,0);
+const overtime=window.AgroStaff.previewOvertimeCost({
+ monthlyWageBaseRp:6000000,overtimeHoursByDay:[2],employeeConsent:true,employerOrder:true
+});
+assert.equal(overtime.status,"ordinary_workday_overtime_preview");
+assert.equal(overtime.hourlyWageRp,34682.08);
+assert.equal(overtime.overtimePayRp,121387.28);
+const noConsent=window.AgroStaff.previewOvertimeCost({
+ monthlyWageBaseRp:6000000,overtimeHoursByDay:[2],employeeConsent:false,employerOrder:true
+});
+assert.equal(noConsent.status,"authorization_required");
+const overLimit=window.AgroStaff.previewOvertimeCost({
+ monthlyWageBaseRp:6000000,overtimeHoursByDay:[5],employeeConsent:true,employerOrder:true
+});
+assert.equal(overLimit.status,"ordinary_overtime_limits_exceeded");
+console.log("PASS: BPJS employer costs, THR entitlement, and UU 27/2026 ordinary overtime previews.");
