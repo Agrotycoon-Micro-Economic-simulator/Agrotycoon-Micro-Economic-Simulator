@@ -24,3 +24,8 @@ Evidence type: supplier web-catalog listings, not formal quotations.
 - All prices remain dated supplier-listing evidence, research-only and runtime-ineligible.
 - No standard CAPEX, depreciation, utilization, line throughput, HPP or game price was promoted.
 - AT-021 progress percentage unchanged.
+
+
+## Verification
+
+Exact-SHA GitHub Actions run `52070806829` on `cbc53bb83c19c2694cc8c1b2c7ca42dbc288e272`: **SUCCESS**, including the new machinery snapshot regression, focused broiler/BSF regression, housing/waste arithmetic regression, other configured Node regressions, syntax checks, browser smoke and E2E.

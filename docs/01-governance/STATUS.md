@@ -1,16 +1,27 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-updated_at: 2026-12-26
-latest_code_test_sha: 8e35e5d76d86f524e4b5c75ece72429eb8cb628f
-latest_research_data_sha: 3e57d7cf79a77a845f87b72bb9529e69c63bf7a7
-latest_ci_run_id: 51946852929
+updated_at: 2026-12-27
+latest_code_test_sha: cbc53bb83c19c2694cc8c1b2c7ca42dbc288e272
+latest_research_data_sha: cbc53bb83c19c2694cc8c1b2c7ca42dbc288e272
+latest_ci_run_id: 52070806829
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-26-kementan-2025-crosswalk-integration.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-27-feed-processing-machinery-market-snapshot.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-26.md
 ---
 
 # Agrotycoon — current status
+
+## Latest verified checkpoint — 27 December 2026
+
+- Active branch: `feat/production-tier-taxonomy`. Latest code/test and research-data checkpoint: `cbc53bb83c19c2694cc8c1b2c7ca42dbc288e272`. Exact-SHA GitHub Actions run `52070806829`: **SUCCESS**, including focused broiler/BSF translation, livestock housing/waste arithmetic, feed-processing machinery market snapshot, all other configured Node regressions, syntax checks, browser smoke and E2E. Subsequent TODO/STATUS changes are documentation-only descendants.
+- New full-text translation: UNY Ledok Makmur biogas case (2026) now includes 33 cattle, 231 kg/day feces, 1:1 dilution, 30-day HRT, 13.86 m³ digester, design biogas 9.24 m³/day, two design-specific first-year cost totals, BEP/BCR and conflicting abstract/detailed benefit values. All source variants and derived arithmetic are preserved; research-only.
+- New full-text translation: Pinrang farmer-group biogas installations (2024) now include 8/12 cattle, 170/225 kg/day manure, reported 10/13 m³/day installation capacities, CAPEX Rp82.41m/Rp75.375m and year-one OPEX Rp15.3m/Rp18m. Cited yield factor predicts 6.8/9.0 m³/day, not reported capacities; capacity is not actual measured output. Feed is separated from digester OPEX; abstract/table Net B/C conflict is preserved.
+- Added Indonesia supplier-listing snapshot for 10 feed-processing machine models (chopper, hammer mill, mixer, pelletizer and dryer). A four-machine dry-pellet core set has listing subtotals Rp40.78m (Malang) / Rp41.67m (Jabodetabek); Andaro pelletizer alternative Rp49.83m. These exclude building, electrical, cooling, packaging, conveyor, freight, installation, commissioning, taxes and spares. They are not full facility CAPEX or runtime values.
+- Focused broiler regression now distinguishes commercial-farm FCR 1.51–1.63 from feeding-trial FCR 1.512–2.245357; no universal FCR or BSF inclusion rate is approved.
+- The broad pre-existing `tests/commodity-evidence-crosswalk.test.js` suite previously produced 26/48 failures in a trial execution; it is not wired into CI pending AT-005/AT-010 reconciliation. The focused broiler regression passes. Do not claim the broad crosswalk suite is clean.
+- AT-044 remains 5%; AT-006 remains 15%; AT-021 remains 65%; AT-003 40%; AT-004 35%. Translation readiness remains 0/60; fully validated Tier 1–4 models remain 0/60. No runtime price, HPP, recipe, yield, CAPEX, depreciation, FCR, feed inclusion, waste route or other game parameter was promoted.
+- AT-042 remains open: BPS 2025 national numeric tables and 38-province monthly series have not yet been extracted from the official PDF. Kementan 2025 series remain supplemental and distinct from BPS.
 
 ## 1. Verified checkpoint — 26 December 2026
 
