@@ -185,8 +185,8 @@
       "ruleId": "JABAR-UMSK-2027-PENDING",
       "year": 2027,
       "province": "Jawa Barat",
-      "rule": "Jawa Barat issued a separate UMSK 2027 decision; sectoral rates must be mapped to KBLI, region and business scale before any applicable wage floor can be calculated. The full sector table is not yet ingested.",
-      "sourceUrl": "https://jdih.jabarprov.go.id/page/info/produk/66667"
+      "rule": "Jawa Barat established 2027 UMSK through Kepgub No. 561.7/Kep.749-Kesra/2026, covering 470 sectors in 20 regencies/cities and applying to medium and/or large enterprises; exact sector rates and KBLI mapping must be taken from the decision attachment before payroll comparison.",
+      "sourceUrl": "https://ppid.jabarprov.go.id/pages/berita/1033"
     }
   ],
   "exclusions": [
