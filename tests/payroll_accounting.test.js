@@ -70,21 +70,22 @@ assert.equal(bantenSmall.status,"below_special_floor");
 assert.equal(bantenSmall.minimumWageRp,2875194.66);
 const banten2026=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kota_tangerang",year:2026,workerType:"employee",businessScale:"micro_small",
- serviceMonths:4,monthlyWageRp:2800000,bipartiteAgreement:true
+ serviceMonths:4,monthlyWageRp:2600000,bipartiteAgreement:true
 });
-assert.equal(banten2026.status,"micro_small_agreement_review_required");
-assert.equal(banten2026.minimumWageRp,null);
+assert.equal(banten2026.status,"below_special_floor");
+assert.equal(banten2026.minimumWageRp,2699702.85);
 const jabar2026Micro=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kota_bekasi",year:2026,workerType:"employee",businessScale:"micro_small",
  serviceMonths:4,monthlyWageRp:3000000
 });
-assert.equal(jabar2026Micro.status,"micro_small_exception_review_required");
-assert.equal(jabar2026Micro.minimumWageRp,null);
+assert.equal(jabar2026Micro.status,"at_or_above_special_floor");
+assert.equal(jabar2026Micro.minimumWageRp,2999721.5);
 const jakartaMicro=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"jakarta",year:2027,workerType:"employee",businessScale:"micro_small",
  serviceMonths:4,monthlyWageRp:3000000
 });
-assert.equal(jakartaMicro.status,"micro_small_regime_legal_review_required");
+assert.equal(jakartaMicro.status,"below_special_floor");
+assert.equal(jakartaMicro.minimumWageRp,3068470.5);
 const jabarLarge=window.AgroStaff.previewMinimumWageCompliance({
  regionId:"kota_bekasi",year:2027,workerType:"employee",businessScale:"medium_large",
  serviceMonths:4,monthlyWageRp:7000000
@@ -141,3 +142,7 @@ assert.equal(subang2027Large.status,"sectoral_wage_mapping_required");
 
 assert.equal(window.AgroStaff.roles[0].dailyWage,75000,"experimental daily wage must not be overwritten by monthly statutory benchmark");
 console.log("PASS: 2026–2027 UMP/UMK benchmark parity and legal-scope gates; experimental daily wage roles remain unchanged.");
+
+assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-MICRO-SMALL-50-PCT"));
+assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-OVERTIME"));
+assert.ok(wageDataset.legalRules.some(rule=>rule.ruleId==="UU27-2026-SECTORAL-ABOVE-REGIONAL"));
