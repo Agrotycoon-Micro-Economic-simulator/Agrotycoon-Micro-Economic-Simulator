@@ -59,10 +59,10 @@ The 2027 decisions have already been signed and become effective **1 January 202
 ### Translation and legal-scope rules
 
 1. The cited UMP/UMK decisions apply to employees with service under one year. For service of one year or more, employers must use a wage structure and scale; do not treat the UMK as the complete wage schedule for experienced employees.
-2. Banten's 2026 decision excepts micro and small enterprises from UMK by agreement between employer and worker; its 2026 decree does not state a numeric 50% floor.
+2. Banten's 2026 decision excepts micro and small enterprises from UMK by agreement between employer and worker; its 2026 decree does not state a numeric 50% floor. Jawa Barat's 2026 UMK decision also excepts micro and small enterprises, but does not state a numeric percentage floor in that decree.
 3. Banten's 2027 decision excepts micro and small enterprises from UMK and states that agreed wages must be at least 50% of the applicable UMK. It also provides an exception-request route with bipartite agreement and external audit requirements for qualifying companies.
-4. Do not generalize Banten's special rule to DKI or Jawa Barat without checking the applicable national and regional rules and confirming the business's legal scale classification.
-5. Sectoral minimum wages (UMSK/UMSP) are not included. Before applying them, map the enterprise's actual KBLI, location, business scale and sectoral decision.
+4. Do not generalize Banten's 50% 2027 special rule to DKI or Jawa Barat. Jawa Barat's 2026 UMK decree contains a micro/small exception without a numeric floor; the 2027 regional UMK decree does not supply the detailed micro/small rule in the captured text. Confirm the applicable national and regional rules and legal scale classification.
+5. Jawa Barat issued a 2027 UMSK decision covering 470 sectors in 20 regencies/cities, applying to medium and/or large enterprises; the exact rates are in the decision attachment and require KBLI + district/city matching. The separate 2027 UMSP decision covers 12 construction KBLI codes. Neither sectoral schedule is yet ingested as a full mapping. Before applying one, map the enterprise's actual KBLI, location, business scale and sectoral decision. Official UMSK release: https://ppid.jabarprov.go.id/pages/berita/1033; UMSP decision: https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg00320739.pdf.
 6. UMP/UMK is monthly wage floor evidence, not total employer payroll cost. THR, BPJS employer contributions, overtime, paid leave, meal/transport allowances, recruitment, training and replacement labor remain separate cost lines.
 7. Do not divide the monthly amount into a daily wage automatically. Actual work schedule, payroll basis, paid leave and statutory rules must be modelled separately.
 
@@ -70,7 +70,7 @@ The 2027 decisions have already been signed and become effective **1 January 202
 
 The existing `js/staff.js` now exposes `minimumWageBenchmark(regionId, year)` and `previewMinimumWageCompliance(...)`. The helper is a source-backed compliance preview for the covered regions only. It distinguishes under-one-year employees, wage-structure-and-scale cases, Banten micro/small agreements and unverified micro/small legal regimes elsewhere.
 
-The current role `dailyWage` values remain experimental game assumptions and are **not overwritten** by monthly UMP/UMK data. The preview does not change hiring, payroll, game cash, employee wage or runtime eligibility. Payroll overhead and UMSK remain separate pending data.
+The current role `dailyWage` values remain experimental game assumptions and are **not overwritten** by monthly UMP/UMK data. The preview does not change hiring, payroll, game cash, employee wage or runtime eligibility. It returns `sectoral_wage_mapping_required` for medium/large enterprises until UMSK/UMSP is matched. Payroll overhead and sectoral tables remain separate pending data.
 
 ## 4. Publicly displayed dryer asking prices — not quotations
 
