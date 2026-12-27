@@ -72,6 +72,7 @@ assert.equal(politalaPreview.buildingInvestmentRp, 5804164080);
 assert.equal(Math.round(politalaPreview.calculatedBuildingCostRpPerM2), 4429307);
 assert.equal(politalaPreview.effectiveBirdCapacity, null);
 assert.equal(politalaPreview.runtimeEligible, false);
+assert.ok(politalaPreview.limits.some(note => /not a national construction rate/.test(note)));
 const slemanPreview = livestockCosts.getFacilityWasteEconomicPreview("slemanIntegratedBiogas");
 assert.equal(slemanPreview.manureInputKgPerDay, 231);
 assert.equal(slemanPreview.digesterDesignCapacityM3, 13.86);
