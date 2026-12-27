@@ -5728,6 +5728,137 @@
           "operationalEligibility": "research_only"
         }
       ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4",
+      "sourceType": "academic_publication",
+      "title": "Effects of different black soldier fly larvae products on slow-growing broiler performance and carcass characteristics",
+      "creatorPublisher": "Dörper et al.; Poultry Science 103(4), Wageningen University & Research",
+      "sourceLocator": "https://doi.org/10.1016/j.psj.2024.103481",
+      "publishedAt": "2024-04",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-DORPER-LIVE-MEAL-OIL-DESIGN-C01",
+          "claimType": "methodology",
+          "statement": "1,728 male Hubbard JA757 slow-growing broilers were tested for seven weeks in nine treatment groups with eight replicate pens; treatments distinguish live larvae, meal+oil, meal-only and oil-only at 5% or 10% daily dry-matter feed intake replacement.",
+          "locator": "Poultry Science 103(4) (2024), Methods and treatment definitions.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-DORPER-LIVE-MEAL-OIL-RESULT-C01",
+          "claimType": "yield",
+          "statement": "Live larvae had the lowest FCR, meal+oil combination next, meal-only/oil-only intermediate and control highest; higher inclusion had lower FCR than lower inclusion. Numeric treatment means are shown graphically and remain untranscribed.",
+          "locator": "Poultry Science 103(4) (2024), FCR results/Figure 4.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-DORPER-BSF-LARVAE-MOISTURE-C01",
+          "claimType": "ingredient",
+          "statement": "Pooled live larvae sample contained 67.6% moisture, 39.2% true protein on DM basis and 26.9% crude fat on DM basis. The resulting 32.4% DM fraction is specific to the sampled larvae batch.",
+          "locator": "Poultry Science 103(4) (2024), Discussion and pooled larvae sample analysis.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-DORPER-FRESH-DRY-TRANSFER-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "Fresh-to-dry conversion calculated from this sample must not be treated as a universal BSF conversion; all feed intake/FCR comparisons use DM basis.",
+          "locator": "Poultry Science 103(4) (2024), Methods and Discussion.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24",
+      "sourceType": "academic_publication",
+      "title": "Live Black Soldier Fly Larvae Ingestion In Broiler Chickens Growth Performance and Carcass Quality Characteristics",
+      "creatorPublisher": "Brah et al.; International Journal of Poultry Science 24 (2025), 85-90",
+      "sourceLocator": "https://doi.org/10.3923/ijps.2025.85.90",
+      "publishedAt": "2025-12-18",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-BRAH-LIVE-BSF-DOSE-C01",
+          "claimType": "methodology",
+          "statement": "80 unsexed COBB 500 broilers aged 21 days were tested for four weeks; 3, 6 or 9 g live BSF larvae per bird per day were provided before commercial feed; four birds per batch and five replicate batches per treatment.",
+          "locator": "International Journal of Poultry Science 24 (2025), Methods.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BRAH-LIVE-BSF-OUTCOMES-C01",
+          "claimType": "yield",
+          "statement": "Feed intake and FCR were not significantly affected (P>0.05); live body weight and ADG increased significantly (P<0.05) as live-larvae dose increased. Only empty gizzard weight among carcass/organ measures was significantly affected.",
+          "locator": "International Journal of Poultry Science 24 (2025), Abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-BRAH-LIVE-BSF-DATA-LIMIT-C01",
+          "claimType": "disclaimer",
+          "statement": "Accessible article page does not provide numeric treatment means for feed intake, ADG or FCR; preserve exact numeric outcomes as null.",
+          "locator": "International Journal of Poultry Science 24 (2025), publicly accessible article page.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6",
+      "sourceType": "academic_publication",
+      "title": "Supplementing broiler diets with black soldier fly (Hermetia illucens) as a protein source: Performance, carcass traits, viscera organ, and economic perspectives",
+      "creatorPublisher": "Permana, Suci, Yuwono, Firdaus, Mawarni & Rosmalia; Journal of Advanced Veterinary Research 14(6)",
+      "sourceLocator": "https://advetresearch.com/index.php/AVR/article/download/1872/1267",
+      "publishedAt": "2024-07-01",
+      "accessedAt": "2026-12-27",
+      "sourceContext": "academic_study",
+      "verificationStatus": "corroborated",
+      "commodityIds": [
+        "ayam_pedaging"
+      ],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "ACADEMIC-PERMANA-BSF-FORMULA-PERFORMANCE-C01",
+          "claimType": "methodology",
+          "statement": "200 Cobb broilers were reared 35 days; 200 birds, four treatments, five replicates of ten. Starter feed was common to day 21; finisher diets used 0%, 7.5% or 15% BSF meal. R1 is a matched 0% BSF mixed-ration control; R0 is a separate all-commercial-finisher benchmark.",
+          "locator": "Journal of Advanced Veterinary Research 14(6) (2024), Methods and Table 1.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-PERMANA-BSF-FEED-COST-C01",
+          "claimType": "cost",
+          "statement": "Table 5 reports finisher feed cost Rp5,804/kg for R1, Rp5,721/kg for R2 and Rp5,638/kg for R3; total feed cost per bird is Rp21,043, Rp21,424 and Rp20,505 respectively. IOFCC is Rp4,324, Rp4,479 and Rp4,804/kg live weight.",
+          "locator": "Journal of Advanced Veterinary Research 14(6) (2024), Table 5.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "ACADEMIC-PERMANA-BSF-PRICE-ASSUMPTION-C01",
+          "claimType": "disclaimer",
+          "statement": "The authors assume BSF meal price equals soybean meal price; no observed BSF meal purchase price is provided. Text cost-reduction percentages (1.25%, 2.51%) differ from table arithmetic (1.43%, 2.86%). IOFCC is not net profit and reported treatment differences are not significant.",
+          "locator": "Journal of Advanced Veterinary Research 14(6) (2024), economic section and Table 5.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
     }
   ]
 }
