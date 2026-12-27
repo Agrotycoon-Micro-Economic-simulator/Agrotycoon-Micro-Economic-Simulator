@@ -14,14 +14,56 @@
       "evidenceClass": "case_study_design_estimate",
       "species": "cattle",
       "values": [
-        {"metric":"biogas_design_output","value":9.24,"unit":"m3/day","status":"reported"},
-        {"metric":"lpg_equivalent","value":1.42,"unit":"3kg_cylinder/day","status":"reported"},
-        {"metric":"household_energy_saving","value":10266000,"unit":"IDR/year","status":"reported_avoided_cost"},
-        {"metric":"bio_slurry_economic_value","value":26980000,"unit":"IDR/year","status":"reported_value_added"},
-        {"metric":"combined_economic_potential","value":37246800,"unit":"IDR/year","status":"reported_combined_potential_not_verified_cash_revenue"}
+        {
+          "metric": "biogas_design_output",
+          "value": 9.24,
+          "unit": "m3/day",
+          "status": "reported"
+        },
+        {
+          "metric": "lpg_equivalent",
+          "value": 1.42,
+          "unit": "3kg_cylinder/day",
+          "status": "reported"
+        },
+        {
+          "metric": "household_energy_saving",
+          "value": 10266000,
+          "unit": "IDR/year",
+          "status": "reported_avoided_cost"
+        },
+        {
+          "metric": "bio_slurry_economic_value",
+          "value": 26980000,
+          "unit": "IDR/year",
+          "status": "reported_value_added"
+        },
+        {
+          "metric": "combined_economic_potential",
+          "value": 37246800,
+          "unit": "IDR/year",
+          "status": "reported_combined_potential_not_verified_cash_revenue"
+        }
       ],
-      "missing": ["livestock_headcount","manure_mass_per_day","TS_VS","digester_CAPEX_detail","OPEX_detail","bio_slurry_quality","realized_sales"],
-      "runtimeEligible": false
+      "missing": [
+        "livestock_headcount",
+        "manure_mass_per_day",
+        "TS_VS",
+        "digester_CAPEX_detail",
+        "OPEX_detail",
+        "bio_slurry_quality",
+        "realized_sales"
+      ],
+      "runtimeEligible": false,
+      "derivedChecks": {
+        "reportedEnergySavingIDRPerYear": 10266000,
+        "reportedBioSlurryEconomicValueIDRPerYear": 26980000,
+        "componentSumIDRPerYear": 37246000,
+        "reportedCombinedPotentialIDRPerYear": 37246800,
+        "reportedCombinedMinusComponentSumIDRPerYear": 800,
+        "status": "reported_combined_potential_mismatch_review_required",
+        "note": "Preserve the source-reported combined figure; arithmetic sum of the two separately reported components is Rp37,246,000, Rp800 lower. Do not silently correct or treat the combined figure as realized cash revenue."
+      }
     },
     {
       "recordId": "KRAJAN-KARAWANG-COWDUNG-BIOGAS",
@@ -31,11 +73,29 @@
       "url": "https://journals.unisba.ac.id/index.php/JRIEB/article/view/3697",
       "evidenceClass": "implementation_case_abstract",
       "values": [
-        {"metric":"installation_cost","value":32470000,"unit":"IDR","status":"reported"},
-        {"metric":"participants","value":15,"unit":"people","status":"reported"}
+        {
+          "metric": "installation_cost",
+          "value": 32470000,
+          "unit": "IDR",
+          "status": "reported"
+        },
+        {
+          "metric": "participants",
+          "value": 15,
+          "unit": "people",
+          "status": "reported"
+        }
       ],
-      "missing": ["digester_capacity","manure_input","gas_volume","OPEX","energy_substitution"],
-      "qualityNotes": ["Abstract temperature-pressure relationship has unclear unit interpretation; verify full text before conversion."],
+      "missing": [
+        "digester_capacity",
+        "manure_input",
+        "gas_volume",
+        "OPEX",
+        "energy_substitution"
+      ],
+      "qualityNotes": [
+        "Abstract temperature-pressure relationship has unclear unit interpretation; verify full text before conversion."
+      ],
       "runtimeEligible": false
     },
     {
@@ -45,15 +105,54 @@
       "url": "https://jurnal.unigal.ac.id/mimbaragribisnis/article/download/12671/pdf",
       "evidenceClass": "group_owned_case_investment",
       "values": [
-        {"metric":"installation_1_CAPEX","value":82410000,"unit":"IDR","status":"reported"},
-        {"metric":"installation_2_CAPEX","value":75375000,"unit":"IDR","status":"reported"},
-        {"metric":"installation_1_year1_OPEX","value":15300000,"unit":"IDR/year","status":"reported"},
-        {"metric":"installation_2_year1_OPEX","value":18000000,"unit":"IDR/year","status":"reported"},
-        {"metric":"installation_1_cattle_feed_input","value":150,"unit":"kg/day_for_8_cattle","status":"reported"},
-        {"metric":"installation_2_cattle_feed_input","value":200,"unit":"kg/day_for_12_cattle","status":"reported"}
+        {
+          "metric": "installation_1_CAPEX",
+          "value": 82410000,
+          "unit": "IDR",
+          "status": "reported"
+        },
+        {
+          "metric": "installation_2_CAPEX",
+          "value": 75375000,
+          "unit": "IDR",
+          "status": "reported"
+        },
+        {
+          "metric": "installation_1_year1_OPEX",
+          "value": 15300000,
+          "unit": "IDR/year",
+          "status": "reported"
+        },
+        {
+          "metric": "installation_2_year1_OPEX",
+          "value": 18000000,
+          "unit": "IDR/year",
+          "status": "reported"
+        },
+        {
+          "metric": "installation_1_cattle_feed_input",
+          "value": 150,
+          "unit": "kg/day_for_8_cattle",
+          "status": "reported"
+        },
+        {
+          "metric": "installation_2_cattle_feed_input",
+          "value": 200,
+          "unit": "kg/day_for_12_cattle",
+          "status": "reported"
+        }
       ],
-      "missing": ["manure_input","digester_volume","gas_yield","digestate_yield","complete_labor_scope","grant_value"],
-      "qualityNotes": ["Group installations were government-assisted; OPEX includes livestock-feed-related items and must not be treated as waste-processing OPEX."],
+      "missing": [
+        "manure_input",
+        "digester_volume",
+        "gas_yield",
+        "digestate_yield",
+        "complete_labor_scope",
+        "grant_value"
+      ],
+      "qualityNotes": [
+        "Group installations were government-assisted; OPEX includes livestock-feed-related items and must not be treated as waste-processing OPEX."
+      ],
       "runtimeEligible": false
     },
     {
@@ -63,14 +162,53 @@
       "url": "https://jrk.politala.ac.id/index.php/JRK/article/download/2/2/246",
       "evidenceClass": "facility_design_estimate",
       "values": [
-        {"metric":"building_investment","value":5804164080,"unit":"IDR","status":"reported"},
-        {"metric":"floor_1_area","value":538.2,"unit":"m2","status":"reported"},
-        {"metric":"floor_2_area","value":772.2,"unit":"m2","status":"reported"},
-        {"metric":"reported_average_building_cost","value":4429307,"unit":"IDR/m2","status":"reported"},
-        {"metric":"planned_project_life","value":15,"unit":"years","status":"reported"}
+        {
+          "metric": "building_investment",
+          "value": 5804164080,
+          "unit": "IDR",
+          "status": "reported"
+        },
+        {
+          "metric": "floor_1_area",
+          "value": 538.2,
+          "unit": "m2",
+          "status": "reported"
+        },
+        {
+          "metric": "floor_2_area",
+          "value": 772.2,
+          "unit": "m2",
+          "status": "reported"
+        },
+        {
+          "metric": "reported_average_building_cost",
+          "value": 4429307,
+          "unit": "IDR/m2",
+          "status": "reported"
+        },
+        {
+          "metric": "planned_project_life",
+          "value": 15,
+          "unit": "years",
+          "status": "reported"
+        }
       ],
-      "missing": ["effective_bird_capacity","full_equipment_CAPEX","actual_build_cost","maintenance_series"],
-      "runtimeEligible": false
+      "missing": [
+        "effective_bird_capacity",
+        "full_equipment_CAPEX",
+        "actual_build_cost",
+        "maintenance_series"
+      ],
+      "runtimeEligible": false,
+      "derivedChecks": {
+        "totalFloorAreaM2": 1310.4,
+        "calculatedInvestmentPerM2IDR": 4429307.142857143,
+        "roundedInvestmentPerM2IDR": 4429307,
+        "reportedAverageBuildingCostPerM2IDR": 4429307,
+        "reportedMinusRoundedCalculatedPerM2IDR": 0,
+        "status": "reported_average_reconciles_after_nearest_rupiah_rounding",
+        "note": "Area is the sum of the two reported floor areas. This is a design-case arithmetic check only, not a transferable housing rate or per-bird CAPEX."
+      }
     }
   ]
 }
