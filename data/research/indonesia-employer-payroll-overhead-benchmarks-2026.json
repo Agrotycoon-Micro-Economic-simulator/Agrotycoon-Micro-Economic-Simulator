@@ -103,6 +103,7 @@
     "BPJS Health micro/small lower wage base remains null pending actuarial determination under Perpres 117/2026.",
     "THR daily/piece-rate wage normalization and 2027 circular remain pending.",
     "Overtime preview covers ordinary workdays only; public holiday/rest-day calculations and sector exceptions remain blocked.",
-    "No statutory payroll component is automatically added to experimental daily wage roles."
+    "No statutory payroll component is automatically added to experimental daily wage roles.",
+    "PPh 21 withholding and gross-up are not included; they require PTKP, tax status, TER, payroll period and gross/net scheme inputs."
   ]
 }
