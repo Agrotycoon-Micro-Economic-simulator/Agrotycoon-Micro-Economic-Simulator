@@ -77,6 +77,8 @@ jobs:
         run: node tests/broiler-academic-translation.test.js
       - name: Run livestock housing and waste case arithmetic regression
         run: node tests/livestock-housing-waste-case-studies.test.js
+      - name: Run feed-processing machinery market snapshot regression
+        run: node tests/feed-processing-machinery-market-snapshot.test.js
       - name: Run all standalone Node regression tests
         run: |
           set -e

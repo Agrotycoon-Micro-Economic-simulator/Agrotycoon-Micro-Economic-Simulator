@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "FEED_PROCESSING_MACHINERY_MARKET_SNAPSHOT_2026_12_27",
+  "curatedAt": "2026-12-27",
+  "market": "Indonesia",
+  "currency": "IDR",
+  "evidenceClass": "supplier_listing_market_snapshot",
+  "status": "research_only",
+  "runtimeEligible": false,
+  "gameParameterApproved": false,
+  "priceScope": "Supplier web-catalog listing prices captured on 2026-12-27. These are not quotations; delivery, installation, taxes, training, warranty, electrical works, civil works and commissioning are not uniformly specified.",
+  "records": [
+    {
+      "recordId": "MAKSINDO-AGR-CH65-2026",
+      "stage": "forage_chopping",
+      "product": "Agrowindo AGR-CH65 mini grass chopper",
+      "priceOptions": [
+        {
+          "amount": 2290000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/mesin-pencacah-rumput",
+          "locator": "product listing lines 211-215"
+        }
+      ],
+      "capacity": null,
+      "power": null,
+      "notes": [
+        "Capacity and motor power not present in listing snapshot; do not infer. Optional roughage/forage preparation, not a required dry-grain pellet line component."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-CH200B-2026",
+      "stage": "forage_chopping",
+      "product": "Agrowindo AGR-CH200B grass chopper",
+      "priceOptions": [
+        {
+          "amount": 4990000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/mesin-pencacah-rumput",
+          "locator": "product listing lines 265-269"
+        }
+      ],
+      "capacity": null,
+      "power": null,
+      "notes": [
+        "Capacity and motor power not present in listing snapshot; do not infer."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-HMR120-2026",
+      "stage": "dry_ingredient_milling",
+      "product": "Agrowindo AGR-HMR120 hammer mill",
+      "priceOptions": [
+        {
+          "amount": 7990000,
+          "location": "Malang",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-penepung-jagung-dan-biji-bijian-hammer-mill-600-kg-per-jam-agrowindo-agr-hmr120"
+        },
+        {
+          "amount": 8290000,
+          "location": "Jabodetabek",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-penepung-jagung-dan-biji-bijian-hammer-mill-600-kg-per-jam-agrowindo-agr-hmr120"
+        }
+      ],
+      "capacity": {
+        "min": 400,
+        "max": 600,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 3500,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "Five screen sizes 1, 2, 3, 4 and 6 mm; double inlet and cyclone separator. Regional prices preserved separately."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-HMR95-2026",
+      "stage": "dry_ingredient_milling",
+      "product": "Agrowindo AGR-HMR95 hammer mill",
+      "priceOptions": [
+        {
+          "amount": 8490000,
+          "location": "Malang",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-penepung-biji-bijian-dan-bahan-kering-hammer-mill-1-ton-jam-agr-hmr95"
+        },
+        {
+          "amount": 8790000,
+          "location": "Jabodetabek",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-penepung-biji-bijian-dan-bahan-kering-hammer-mill-1-ton-jam-agr-hmr95"
+        }
+      ],
+      "capacity": {
+        "value": 1000,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 4000,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "24 hammers, 3 knives and 5 screen sizes. Larger listed capacity than the mixer/dryer options below; not a balanced-line throughput claim."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-MH50-2026",
+      "stage": "ingredient_mixing",
+      "product": "Agrowindo AGR-MH50 horizontal feed mixer",
+      "priceOptions": [
+        {
+          "amount": 9900000,
+          "location": "Indonesia listing",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-mixer-pakan-ternak-horizontal-serbaguna-bahan-kering-dan-semi-basah-agrowindo-agr-mh50"
+        }
+      ],
+      "capacity": {
+        "value": 50,
+        "unit": "kg/batch"
+      },
+      "power": {
+        "value": 3000,
+        "unit": "W",
+        "voltage": "220V",
+        "rpm": 1400
+      },
+      "notes": [
+        "Horizontal stainless paddle mixer; listed for dry and semi-wet ingredients. Batch cycle time not published in this snapshot."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-MPT350-2026",
+      "stage": "ingredient_mixing",
+      "product": "Agrowindo AGR-MPT350 ribbon mixer",
+      "priceOptions": [
+        {
+          "amount": 16990000,
+          "location": "Malang",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-mixer-pakan-ternak-model-horizontal-mixer-ribbon-mixer"
+        },
+        {
+          "amount": 17890000,
+          "location": "Jakarta",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-mixer-pakan-ternak-model-horizontal-mixer-ribbon-mixer"
+        }
+      ],
+      "capacity": {
+        "value": 350,
+        "unit": "kg/batch"
+      },
+      "power": {
+        "value": 1492,
+        "unit": "W",
+        "motor": "2 HP; diesel 8 PK option"
+      },
+      "notes": [
+        "Alternative larger batch mixer. Batch cycle time not published."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-LET150B-2026",
+      "stage": "pelletizing",
+      "product": "Agrowindo AGR-LET150B electric two-roller pelletizer",
+      "priceOptions": [
+        {
+          "amount": 6100000,
+          "location": "listed page price",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-cetak-pelet-pakan-ternak-agrowindo-type-agr-let150b"
+        },
+        {
+          "amount": 5900000,
+          "location": "Malang",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-cetak-pelet-pakan-ternak-agrowindo-type-agr-let150b"
+        },
+        {
+          "amount": 6490000,
+          "location": "Jabodetabek",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-cetak-pelet-pakan-ternak-agrowindo-type-agr-let150b"
+        }
+      ],
+      "capacity": {
+        "value": 150,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 4000,
+        "unit": "W",
+        "voltage": "220V",
+        "frequency": "50Hz"
+      },
+      "notes": [
+        "Two rollers; standard die 3 mm; 88 kg. Three displayed price points retained rather than averaged."
+      ]
+    },
+    {
+      "recordId": "ANDARO-MPP100-2026",
+      "stage": "pelletizing",
+      "product": "ANDARO MPP-100 pelletizer",
+      "priceOptions": [
+        {
+          "amount": 14950000,
+          "location": "listed page price",
+          "sourceUrl": "https://andaromesin.com/product/mesin-pencetak-pelet-andaro-mpp-100-kapasitas-100-kg-jam/"
+        }
+      ],
+      "capacity": {
+        "min": 100,
+        "max": 150,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 12,
+        "unit": "HP",
+        "fuel": "diesel"
+      },
+      "notes": [
+        "Supplier page describes capacity 100-150 kg/hour and 12 HP diesel. Different supplier/model; do not average with AGR-LET150B."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-CTKP500-2026",
+      "stage": "pelletizing",
+      "product": "Agrowindo AGR-CTKP500 pelletizer",
+      "priceOptions": [
+        {
+          "amount": 26989000,
+          "location": "Jabodetabek",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-pelet-pakan-ikan-dan-pakan-ternak"
+        }
+      ],
+      "capacity": {
+        "min": 300,
+        "max": 500,
+        "unit": "kg/hour"
+      },
+      "power": {
+        "value": 24,
+        "unit": "HP",
+        "fuel": "diesel"
+      },
+      "notes": [
+        "4 mm die; listing states mild-steel construction. Larger-scale alternative; page listing price and region should be reconfirmed before quote."
+      ]
+    },
+    {
+      "recordId": "MAKSINDO-AGR-PDR15-2026",
+      "stage": "pellet_drying",
+      "product": "Agrowindo AGR-PDR15 vertical pellet dryer",
+      "priceOptions": [
+        {
+          "amount": 16990000,
+          "location": "live product page price",
+          "sourceUrl": "https://www.maksindo.com/product/mesin-pengering-pelet-dan-biji-plastik-agr-pdr15"
+        }
+      ],
+      "capacity": {
+        "value": 50,
+        "unit": "kg/batch"
+      },
+      "power": {
+        "value": 3000,
+        "unit": "W",
+        "voltage": "220V"
+      },
+      "notes": [
+        "Vertical screw circulation, hot-air heater and blower; maximum temperature 160°C; product page live price Rp16.990.000. A search-index snippet showed a stale Rp15.990.000; live page price is retained."
+      ]
+    }
+  ],
+  "linePreviews": [
+    {
+      "previewId": "DRY_PELLET_LINE_LISTED_SET_MALANG",
+      "components": [
+        "MAKSINDO-AGR-HMR120-2026",
+        "MAKSINDO-AGR-MH50-2026",
+        "MAKSINDO-AGR-LET150B-2026",
+        "MAKSINDO-AGR-PDR15-2026"
+      ],
+      "selectedPriceByLocation": {
+        "hammerMill": 7990000,
+        "mixer": 9900000,
+        "pelletizer": 5900000,
+        "dryer": 16990000
+      },
+      "machineSubtotalIDR": 40780000,
+      "scope": "listed_machine_subtotal_only",
+      "excludes": [
+        "chopper where required",
+        "cooler",
+        "conveyor/elevator",
+        "bagging and stitching",
+        "scales and moisture testing",
+        "electrical installation and power upgrade",
+        "building and storage",
+        "freight",
+        "installation and commissioning",
+        "taxes if applicable",
+        "spares and working capital"
+      ],
+      "runtimeEligible": false
+    },
+    {
+      "previewId": "DRY_PELLET_LINE_LISTED_SET_JABODETABEK",
+      "components": [
+        "MAKSINDO-AGR-HMR120-2026",
+        "MAKSINDO-AGR-MH50-2026",
+        "MAKSINDO-AGR-LET150B-2026",
+        "MAKSINDO-AGR-PDR15-2026"
+      ],
+      "selectedPriceByLocation": {
+        "hammerMill": 8290000,
+        "mixer": 9900000,
+        "pelletizer": 6490000,
+        "dryer": 16990000
+      },
+      "machineSubtotalIDR": 41670000,
+      "scope": "listed_machine_subtotal_only",
+      "excludes": [
+        "chopper where required",
+        "cooler",
+        "conveyor/elevator",
+        "bagging and stitching",
+        "scales and moisture testing",
+        "electrical installation and power upgrade",
+        "building and storage",
+        "freight",
+        "installation and commissioning",
+        "taxes if applicable",
+        "spares and working capital"
+      ],
+      "runtimeEligible": false
+    },
+    {
+      "previewId": "DRY_PELLET_LINE_ANDARO_PELLETIZER_ALTERNATIVE",
+      "components": [
+        "MAKSINDO-AGR-HMR120-2026",
+        "MAKSINDO-AGR-MH50-2026",
+        "ANDARO-MPP100-2026",
+        "MAKSINDO-AGR-PDR15-2026"
+      ],
+      "selectedPriceByLocation": {
+        "hammerMill": 7990000,
+        "mixer": 9900000,
+        "pelletizer": 14950000,
+        "dryer": 16990000
+      },
+      "machineSubtotalIDR": 49830000,
+      "scope": "listed_machine_subtotal_only",
+      "excludes": [
+        "cooler",
+        "conveyor/elevator",
+        "bagging and stitching",
+        "scales and moisture testing",
+        "electrical installation and power upgrade",
+        "building and storage",
+        "freight",
+        "installation and commissioning",
+        "taxes if applicable",
+        "spares and working capital"
+      ],
+      "runtimeEligible": false
+    }
+  ],
+  "processRules": [
+    "Dry-grain pellet line: milling -> mixing -> pelletizing -> drying/cooling -> bagging. This snapshot prices milling, mixing, pelletizing and drying only.",
+    "Forage/silage route: chopping and storage/fermentation equipment are separate from a dry-grain pellet line; a chopper is not automatically required for every pellet recipe.",
+    "BSF/maggot route requires validated washing/heat-treatment/drying/grinding and moisture controls before formulation/pelletizing; the listed generic pellet dryer does not prove BSF process suitability.",
+    "Line throughput cannot be inferred from the highest single-machine kg/hour rating. Batch sizes, cycle times, moisture, changeovers, downtime and the bottleneck stage are missing.",
+    "Do not add chopper, mill, mixer, pelletizer and dryer prices into one universal CAPEX package; players may buy feed externally, self-produce ingredients, or own only selected process stages."
+  ],
+  "missing": [
+    "supplier quotations and tax/freight terms",
+    "installation and commissioning",
+    "electrical power upgrade and generator",
+    "building and storage",
+    "cooler and bagging/stitching",
+    "conveyor/elevator and dust collection",
+    "scales and moisture/quality testing",
+    "spares, die and roller replacement schedule",
+    "warranty and after-sales service scope",
+    "verified duty cycle and batch cycle times",
+    "actual line throughput and utilization",
+    "BSF-specific heat-treatment process validation"
+  ],
+  "qualityNotes": [
+    "Live product pages and regional prices differ; preserve each listing rather than averaging.",
+    "Maksindo AGR-PDR15 search result showed Rp15.990.000 while live product page showed Rp16.990.000; current snapshot uses the live page price.",
+    "The listed line subtotals are not full facility CAPEX and must not be promoted to game CAPEX or depreciable asset cost without freight, tax, installation, electrical, building, auxiliary equipment and useful-life evidence.",
+    "The selected line contains a 50 kg/batch mixer and dryer and a 150 kg/hour pelletizer; actual throughput cannot be calculated without batch cycle and drying time."
+  ]
+}
