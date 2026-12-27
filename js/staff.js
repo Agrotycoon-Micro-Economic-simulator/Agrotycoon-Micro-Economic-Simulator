@@ -88,6 +88,8 @@
   if(healthBase==null){
    if(input.businessScale==="micro_small")healthBase=wage;
    else if(benchmark)healthBase=Math.max(wage,benchmark.amountRp);
+  }else if(input.businessScale!=="micro_small"&&benchmark){
+   healthBase=Math.max(healthBase,benchmark.amountRp);
   }
   const missingInputs=[];
   if(!Number.isFinite(healthBase)||healthBase<0)missingInputs.push("BPJS Kesehatan wage base or region/year benchmark");
