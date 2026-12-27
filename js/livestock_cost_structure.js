@@ -187,7 +187,11 @@
       {sourceRecordId:"ACADEMIC-BROILER-SRAGEN-2025-JIPT-13-2",claimIds:["ACADEMIC-SRAGEN-PERFORMANCE-C01","ACADEMIC-SRAGEN-COST-C01","ACADEMIC-SRAGEN-PARTNERSHIP-C01","ACADEMIC-SRAGEN-NET-INCOME-CONFLICT-C01"],doi:"10.23960/jipt.v13i2.p268-281",locator:"Jurnal Ilmiah Peternakan Terpadu 13(2), 268–281; Table 2; study Jan–Mar 2024",url:"https://jurnal.fp.unila.ac.id/index.php/JIPT/article/download/9976/6197"},
       {sourceRecordId:"ACADEMIC-BROILER-BANJARMASIN-2025-JTERNAK-16-2",claimIds:["ACADEMIC-BANJARMASIN-PERFORMANCE-C01","ACADEMIC-BANJARMASIN-SIGNIFICANCE-C01"],doi:"10.30736/jt.v16i2.286",locator:"Jurnal Ternak 16(2), 253–265; production comparison table; study Oct 2023",url:"https://jurnalpeternakan.unisla.ac.id/index.php/ternak/article/download/286/168"},
       {sourceRecordId:"ACADEMIC-BROILER-MALANG-2026-BIOWEBCONF-218-04010",claimIds:["ACADEMIC-MALANG-PERFORMANCE-C01","ACADEMIC-MALANG-COST-C01","ACADEMIC-MALANG-NORMALIZATION-GATE-C01"],doi:"10.1051/bioconf/202621804010",locator:"BIO Web of Conferences 218, 04010; publication 10 Feb 2026",url:"https://scholar.ub.ac.id/en/publications/comparative-analysis-of-production-performance-and-economic-effic/"},
-      {sourceRecordId:"ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1",claimIds:["ACADEMIC-WESTSUMATRA-CAPITAL-C01","ACADEMIC-WESTSUMATRA-COST-C01","ACADEMIC-WESTSUMATRA-BEP-C01","ACADEMIC-WESTSUMATRA-CAPEX-C01","ACADEMIC-WESTSUMATRA-FINANCE-SCENARIO-C01","ACADEMIC-WESTSUMATRA-TABLE-CONFLICTS-C01"],doi:"10.24014/jupet.v23i1.38871",locator:"Jurnal Peternakan 23(1), 26–35; four-farm 2×2 comparison; Feb 2026",url:"https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720"}
+      {sourceRecordId:"ACADEMIC-BROILER-WESTSUMATRA-2026-JUPET-23-1",claimIds:["ACADEMIC-WESTSUMATRA-CAPITAL-C01","ACADEMIC-WESTSUMATRA-COST-C01","ACADEMIC-WESTSUMATRA-BEP-C01","ACADEMIC-WESTSUMATRA-CAPEX-C01","ACADEMIC-WESTSUMATRA-FINANCE-SCENARIO-C01","ACADEMIC-WESTSUMATRA-TABLE-CONFLICTS-C01"],doi:"10.24014/jupet.v23i1.38871",locator:"Jurnal Peternakan 23(1), 26–35; four-farm 2×2 comparison; Feb 2026",url:"https://ejournal.uin-suska.ac.id/index.php/peternakan/article/download/38871/13720"},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7",claimIds:["ACADEMIC-UB-MDBSFM-BROILER-PERFORMANCE-C01","ACADEMIC-UB-MDBSFM-SUBSTRATE-AND-PRODUCT-FORM-C01"],doi:"10.14202/vetworld.2025.1840-1849",locator:"Veterinary World 18(7), 1840-1849; Tables 1, 2, 3 and 5; trial June-July 2023",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12415133/"},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084",claimIds:["ACADEMIC-LITHUANIA-BSF-PERFORMANCE-C01","ACADEMIC-LITHUANIA-BSF-DEFATTED-MEAL-PROFILE-C01"],doi:"10.3389/fanim.2026.2015084",locator:"Frontiers in Animal Science, published 17 Dec 2026; Tables 1 and 2; 42-day trial",url:"https://www.frontiersin.org/journals/animal-science/articles/10.3389/fanim.2026.2015084/full"},
+      {sourceRecordId:"ACADEMIC-BSF-AME-CHOBANOVA-2024-POULTRY-3-3",claimIds:["ACADEMIC-BSF-AME-DEFATTED-FULLFAT-C01"],doi:"10.3390/poultry3030022",locator:"Poultry 3(3), 298-306; Table 2; broiler AME bioassay",url:"https://www.mdpi.com/2674-1164/3/3/22"},
+      {sourceRecordId:"ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12",claimIds:["ACADEMIC-BSF-BROILER-ECONOMIC-MODEL-C01"],doi:"10.1016/j.psj.2024.104411",locator:"Poultry Science 103(12), Article 104411; model-based Dutch supply-chain economics",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11513454/"}
     ]),
     sragen:Object.freeze([
       {farm:"Chicken Park Farm",populationBirds:4000,feedIntakeKgPerBird:3.10,finalBodyWeightKgPerBird:2.04,fcr:1.55,depletionPct:2.40,fixedCostRpPerBird:2073,variableCostRpPerBird:33262,totalCostRpPerBird:35335,revenueRpPerBird:39107,publishedNetIncomeRpPerBird:3772,netIncomeDifferenceFromAbstractRpPerBird:null,partnershipInputs:["DOC","feed","vaccines_medicines","technical_staff","marketing"],farmerInputs:["housing","labor","operational_support"]},
@@ -302,7 +306,53 @@
           {id:"RE",inclusionPct:15,fishMealSubstitutionPct:100,feedIntakeGramPerBirdWeek:695.15,weightGainGramPerBirdWeek:334.06,fcr:2.11,iofcRpPerBird:1067}
         ]),
         significance:"No significant effect (P>0.05) for feed intake, body-weight gain or FCR. IOFC values are retained as reported; no separate significance test for IOFC is inferred."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7",
+        study:"Universitas Brawijaya microwave-dried BSF 2025",sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12415133/",
+        sourceLocator:"Veterinary World 18(7), 1840-1849; Table 5; 35-day trial, June-July 2023",
+        design:Object.freeze({location:"Sumber Sekar Poultry Research Station, Dau, Malang, East Java",species:"broiler chicken",strain:"MB-Lohmann",birds:160,treatments:5,replicatesPerTreatment:4,birdsPerReplicate:8,durationDays:35,productForm:"microwave-dried BSF larvae meal",processing:"800 W for 14 minutes after 24-hour gut evacuation",intervention:"added on top of basal ration at 0%, 0.25%, 0.50%, 0.75%, 1.00%; not a replacement share",measurementPeriod:"per bird per day for intake and gain; FCR by treatment"}),
+        treatments:Object.freeze([
+          {id:"T0",inclusionPct:0,feedIntakeGramPerBirdDay:11.32,bodyWeightGainGramPerBirdDay:7.06,finalBodyWeightGram:2025,fcr:1.60,mortalityPct:0.50},
+          {id:"T1",inclusionPct:0.25,feedIntakeGramPerBirdDay:11.38,bodyWeightGainGramPerBirdDay:7.25,finalBodyWeightGram:2076,fcr:1.57,mortalityPct:0.25},
+          {id:"T2",inclusionPct:0.50,feedIntakeGramPerBirdDay:11.44,bodyWeightGainGramPerBirdDay:7.37,finalBodyWeightGram:2112.75,fcr:1.55,mortalityPct:0},
+          {id:"T3",inclusionPct:0.75,feedIntakeGramPerBirdDay:11.46,bodyWeightGainGramPerBirdDay:7.54,finalBodyWeightGram:2158.75,fcr:1.51,mortalityPct:0},
+          {id:"T4",inclusionPct:1,feedIntakeGramPerBirdDay:11.49,bodyWeightGainGramPerBirdDay:7.61,finalBodyWeightGram:2180,fcr:1.50,mortalityPct:0}
+        ]),
+        significance:"BWG and final body weight differ among treatments (P=0.0004); FCR differs (P=0.001); feed intake does not (P=0.254). Table 5 mortality P=0.54 conflicts with its S label; numeric p-value retained and significance not claimed."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084",
+        study:"Lithuania defatted BSF meal 2026",sourceUrl:"https://www.frontiersin.org/journals/animal-science/articles/10.3389/fanim.2026.2015084/full",
+        sourceLocator:"Frontiers in Animal Science; Tables 1-2; published 17 Dec 2026; 42-day trial",
+        design:Object.freeze({location:"Institute of Animal Sciences, Lithuania",species:"broiler chicken",strain:"male Ross 308",birds:360,treatments:3,replicatesPerTreatment:8,birdsPerReplicate:15,durationDays:42,productForm:"defatted BSF larvae meal powder",larvalHarvestAgeWeeks:Object.freeze([2,3]),intervention:"3% or 5% BSF meal partially replaces soybean meal in grower and finisher; starter remains common control diet",measurementPeriod:"daily intake and daily gain; FCR by phase and whole trial"}),
+        treatments:Object.freeze([
+          {id:"CG",inclusionPct:0,feedIntakeGramPerBirdDay:122.16,bodyWeightGainGramPerBirdDay:73.84,finalBodyWeightGram:3137.56,fcr:1.69,mortalityPct:3.24,statisticalGroups:Object.freeze({bodyWeightGain:"a",feedIntake:"a",fcr:"a"})},
+          {id:"HI3",inclusionPct:3,feedIntakeGramPerBirdDay:116.35,bodyWeightGainGramPerBirdDay:68.80,finalBodyWeightGram:2917.12,fcr:1.78,mortalityPct:8.04,statisticalGroups:Object.freeze({bodyWeightGain:"b",feedIntake:"b",fcr:"b"})},
+          {id:"HI5",inclusionPct:5,feedIntakeGramPerBirdDay:117.26,bodyWeightGainGramPerBirdDay:68.44,finalBodyWeightGram:2909.99,fcr:1.74,mortalityPct:5.63,statisticalGroups:Object.freeze({bodyWeightGain:"b",feedIntake:"b",fcr:"ab"})}
+        ]),
+        phasePerformance:Object.freeze([
+          {periodDays:"1-7",fcr:Object.freeze({CG:1.28,HI3:1.26,HI5:1.30}),pValue:null},
+          {periodDays:"8-14",fcr:Object.freeze({CG:1.69,HI3:1.58,HI5:1.60}),pValue:null},
+          {periodDays:"15-21",fcr:Object.freeze({CG:1.57,HI3:1.56,HI5:1.51}),pValue:0.005},
+          {periodDays:"22-28",fcr:Object.freeze({CG:1.64,HI3:1.60,HI5:1.61}),pValue:null},
+          {periodDays:"29-35",fcr:Object.freeze({CG:1.68,HI3:1.93,HI5:1.96}),pValue:"<0.001"},
+          {periodDays:"36-42",fcr:Object.freeze({CG:1.81,HI3:1.94,HI5:1.90}),pValue:null},
+          {periodDays:"1-42",fcr:Object.freeze({CG:1.69,HI3:1.78,HI5:1.74}),pValue:0.002}
+        ]),
+        nutrientProfile:Object.freeze({basis:"dry_matter",source:"study-specific laboratory analysis of defatted larvae meal",crudeProteinPct:39.05,crudeFatPct:10.24,crudeAshPct:14.95,crudeFiberPct:13.77,nfePct:21.99,phosphorusPct:0.682,ndfPct:37.48,adfPct:16.19,adlPct:2.20}),
+        significance:"Whole-trial FCR differs (P=0.002): CG 1.69 group a, HI3 1.78 group b, HI5 1.74 group ab. HI5 shares a letter with control; do not claim significant difference between HI5 and CG."
       }
+    ]),
+    nutrientStudies:Object.freeze([
+      {sourceRecordId:"ACADEMIC-BSF-AME-CHOBANOVA-2024-POULTRY-3-3",study:"Chobanova et al. 2024",sourceUrl:"https://www.mdpi.com/2674-1164/3/3/22",sourceLocator:"Poultry 3(3), 298-306; Table 2; broiler AME bioassay",doi:"10.3390/poultry3030022",products:Object.freeze([
+        Object.freeze({id:"BSM",productForm:"defatted BSF meal",crudeProteinGPerKg:459,crudeFatGPerKg:171,dryMatterGPerKg:963,ndfGPerKg:210,adfGPerKg:95,grossEnergyMJPerKg:22.04,ameMJPerKgDM:18.20,amenMJPerKgDM:17.40}),
+        Object.freeze({id:"BSL",productForm:"full-fat dried BSF larvae meal",crudeProteinGPerKg:399,crudeFatGPerKg:240,dryMatterGPerKg:940,ndfGPerKg:333,adfGPerKg:93,grossEnergyMJPerKg:22.78,ameMJPerKgDM:17.60,amenMJPerKgDM:16.50}),
+        Object.freeze({id:"LF",productForm:"BSF larvae fat",crudeProteinGPerKg:0,crudeFatGPerKg:923,dryMatterGPerKg:997,grossEnergyMJPerKg:38.16,ameMJPerKgDM:36.50,amenMJPerKgDM:35.60})
+      ]),limitations:Object.freeze(["Product-specific bioassay values; not a universal feed matrix.","Chitin was not measured; authors discuss fiber as only a rough proxy."])}
+    ]),
+    economicStudies:Object.freeze([
+      {sourceRecordId:"ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12",study:"Leipertz et al. 2024",sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11513454/",doi:"10.1016/j.psj.2024.104411",studyType:"model-based Dutch broiler breast-meat supply-chain economics",scenarios:Object.freeze({processedInsectInclusionPct:10,conventionalPriceBaselineEURPerTonne:3947,conventionalPriceWithInsectEURPerTonne:6069,conventionalIncreasePct:53.7,betterLifePriceBaselineEURPerTonne:6493,betterLifePriceWithInsectEURPerTonne:9662,betterLifeIncreasePct:48.8,aliveLarvaeCostIncreasePct:42.2,defattedMealBreakEvenEURPerTonneDM:618,aliveLarvaeBreakEvenEURPerTonneDM:801,rawSubstrateMixRequiredEURPerTonneDM:-109}),limitations:Object.freeze(["Dutch model outputs are not Indonesian market observations.","Use cost-driver and sensitivity structure only; do not convert to IDR/game prices."])}
     ]),
     limitations:Object.freeze([
       "These are study-specific observations, not national parameters or a universal farm profile.",
