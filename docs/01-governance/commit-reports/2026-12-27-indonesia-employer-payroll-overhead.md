@@ -32,3 +32,11 @@
 ## Registry
 
 Canonical recipe evidence registry v1.4.0: 133 source records / 0 recipes. The payroll source record is `INDONESIA-EMPLOYER-PAYROLL-OVERHEAD-2026`.
+
+
+## Validation
+
+- Exact code/test SHA: `68337e6a1baf7ce76b091d0e4e348b180979d5f3`.
+- GitHub Actions run: [`52114106046`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52114106046) — **SUCCESS**.
+- All standalone Node regression suites, browser smoke and E2E passed.
+- Canonical registry: 133 source records / 0 recipes.
