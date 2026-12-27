@@ -267,6 +267,14 @@ IOFCC rises from Rp4,324/kg live weight at R1 to Rp4,479 (R2, +3.58%) and Rp4,80
 - Brah, N., Moussa, H. O., Zounon, F., Abdoulaye, O., & Amadou, L. (2025). *Live Black Soldier Fly Larvae Ingestion In Broiler Chickens Growth Performance and Carcass Quality Characteristics*. International Journal of Poultry Science, 24, 85–90. https://doi.org/10.3923/ijps.2025.85.90
 - Permana, I. G., Suci, D. M., Yuwono, A. S., Firdaus, Y., Mawarni, S. R., & Rosmalia, A. (2024). *Supplementing broiler diets with black soldier fly (Hermetia illucens) as a protein source: Performance, carcass traits, viscera organ, and economic perspectives*. Journal of Advanced Veterinary Research, 14(6), 959–963.
 
+- Mahmoud, A. E., & Ravindran, V. (2025). *The apparent metabolisable energy and ileal amino digestibility of black soldier fly (Hermetia illucens) pre-pupae meal for broiler chickens*. British Poultry Science, 66(5), 695–702. https://doi.org/10.1080/00071668.2025.2467938
+- Alafif, M. S., et al. (2025). *Assessment of apparent metabolizable energy, and ileal amino acid digestibility of full-fat black soldier fly larvae (Hermetia illucens) in broiler chickens*. Poultry Science, 104(10), 105506. https://doi.org/10.1016/j.psj.2025.105506
+- Kaewtapee, C., et al. (2026). *Standardized Ileal Digestibility of Protein and Amino Acids in Black Soldier Fly Larvae and Duckweed in Broiler Chickens*. Animals, 16(3), 461. https://doi.org/10.3390/ani16030461
+- Fitriana, A. R., et al. (2025). *Mapping the Potential of Organic Waste as a Bioconversion Substrate for Black Soldier Fly Larvae (BSFL) in Surabaya City and Sidoarjo Regency*. Jurnal Presipitasi, 22(3), 865–880. https://doi.org/10.14710/presipitasi.v22i3.865-880
+- Kaewtapee, C., et al. (2025). *Evaluation of amino acid digestibility of black soldier fly larvae reared on different substrates in caecectomised laying hens*. Italian Journal of Animal Science, 24(1), 1189–1198. https://doi.org/10.1080/1828051X.2025.2505205
+- Bonomini, M. G., Prandi, B., & Caligiani, A. (2024). *Black soldier fly (Hermetia illucens L.) whole and fractionated larvae: In vitro protein digestibility and effect of lipid and chitin removal*. Food Research International, 196, 115102. https://doi.org/10.1016/j.foodres.2024.115102
+- Mungchu, A., et al. (2026). *Drying Kinetics, Apparent Moisture Diffusivity, and Energy Performance of Black Soldier Fly Larvae in a Rotating-Tray Hot-Air Dryer*. Insects, 17(10), 984. https://doi.org/10.3390/insects17100984
+
 ## 2.4 Chitin, substrate-dependent nutrient quality and drying-energy evidence
 
 ### Kaewtapee et al. 2025 — substrate-specific BSFL composition
