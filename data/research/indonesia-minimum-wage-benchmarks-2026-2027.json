@@ -223,14 +223,14 @@
       "ruleId": "BANTEN-MICRO-SMALL-2026",
       "year": 2026,
       "province": "Banten",
-      "rule": "Micro and small enterprises are excepted from the UMK floor by agreement between employer and worker; the 2026 Kepgub does not state the 50% formula in its text.",
+      "rule": "Historical Kepgub Banten No. 703/2025 text excepted micro/small enterprises by agreement. Since UU No. 27 Tahun 2026 took effect on 28 October 2026, the national rule in Pasal 144 now sets a minimum agreement floor of 50% of applicable UMP/UMK; apply the newer national rule for payroll after its effective date.",
       "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"
     },
     {
       "ruleId": "BANTEN-MICRO-SMALL-2027",
       "year": 2027,
       "province": "Banten",
-      "rule": "Micro and small enterprises are excepted from UMK; wage is determined by agreement and must be at least 50% of the applicable UMK.",
+      "rule": "Kepgub Banten No. 714/2026's 50% UMK floor aligns with the national rule in UU No. 27 Tahun 2026 Pasal 144; it is not a Banten-only exception.",
       "sourceUrl": "https://jdih.bantenprov.go.id/storage/places/peraturan/2026kg0036714-ump-2027_1795748439.pdf"
     },
     {
@@ -244,7 +244,7 @@
       "ruleId": "JABAR-MICRO-SMALL-2026",
       "year": 2026,
       "province": "Jawa Barat",
-      "rule": "The 2026 Jabar UMK decision excepts micro and small enterprises from the UMK floor; the decision does not state a numeric minimum percentage for this exception.",
+      "rule": "Historical Kepgub Jawa Barat No. 561.7/Kep.862-Kesra/2025 excepted micro/small enterprises without a numeric floor. UU No. 27 Tahun 2026 Pasal 144, effective 28 October 2026, now sets a national agreement floor of at least 50% of applicable UMP/UMK.",
       "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"
     },
     {
@@ -260,6 +260,34 @@
       "province": "Jawa Barat",
       "rule": "Revised UMSK Kabupaten/Kota schedule adopted 11 November 2026, superseding Kepgub 561.7/Kep.876-Kesra/2025. It lists locality-specific KBLI sectoral amounts. The staff preview only exposes an exact KBLI reference for research review; conflicting or below-UMK rows are blocked.",
       "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026KEPGUB32675.pdf"
+    },
+    {
+      "ruleId": "UU27-2026-UNDER-ONE-YEAR",
+      "year": 2026,
+      "effectiveDate": "2026-10-28",
+      "rule": "UU No. 27 Tahun 2026 Pasal 140: UMP/UMK applies to employees with service under one year; minimum wage is the lowest monthly wage, without allowance or basic wage plus fixed allowance. Employees with service one year or more use wage structure and scale under Pasal 146.",
+      "sourceUrl": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf"
+    },
+    {
+      "ruleId": "UU27-2026-MICRO-SMALL-50-PCT",
+      "year": 2026,
+      "effectiveDate": "2026-10-28",
+      "rule": "UU No. 27 Tahun 2026 Pasal 144: minimum wage provisions are excepted for micro and small enterprises; wages are set by agreement and must be at least 50% of the applicable minimum wage. Legal micro/small classification must be verified.",
+      "sourceUrl": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf"
+    },
+    {
+      "ruleId": "UU27-2026-SECTORAL-ABOVE-REGIONAL",
+      "year": 2026,
+      "effectiveDate": "2026-10-28",
+      "rule": "UU No. 27 Tahun 2026 Pasal 142 requires provincial sectoral minimum wages to be higher than UMP and district/city sectoral minimum wages to be higher than UMK. A captured UMSK amount below the applicable UMK must be blocked pending reconciliation.",
+      "sourceUrl": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf"
+    },
+    {
+      "ruleId": "UU27-2026-OVERTIME",
+      "year": 2026,
+      "effectiveDate": "2026-10-28",
+      "rule": "UU No. 27 Tahun 2026 Pasal 115–117: ordinary working time is 7h/day and 40h/week over 6 days or 8h/day and 40h/week over 5 days; overtime requires employee consent and written/digital employer instruction, ordinarily max 4h/day and 18h/week; first overtime hour is 1.5× hourly wage, following hours 2×; hourly wage is basic wage plus fixed allowance divided by 173. Certain sectors/jobs may be excepted from limits under implementing rules.",
+      "sourceUrl": "https://jdih.kemnaker.go.id/asset/data_puu/2026uu027.pdf"
     }
   ],
   "exclusions": [
@@ -269,7 +297,8 @@
     "Daily experimental game wages are not automatically replaced by these legal monthly benchmarks.",
     "For micro/small enterprise eligibility outside the explicit Banten rules captured here, legal review is required.",
     "Jawa Barat UMSK 2027 has a separate sectoral decision and is not included in the 12 base UMP/UMK values; exact KBLI mapping is pending.",
-    "Jawa Barat UMSK 2026 selected KBLI values are included for reference, but not automatically applied as a payroll floor until employer scale, KBLI, locality and any conflicting table rows are verified."
+    "Jawa Barat UMSK 2026 selected KBLI values are included for reference, but not automatically applied as a payroll floor until employer scale, KBLI, locality and any conflicting table rows are verified.",
+    "For payroll after 28 October 2026, apply UU No. 27 Tahun 2026 as the newer national rule: micro/small wage agreement floor is 50% of applicable UMP/UMK; older 2026 regional decision wording is historical where inconsistent."
   ],
   "sectoralSource": {
     "instrument": "Kepgub Jawa Barat No. 561.7/Kep.675-Kesra/2026",
