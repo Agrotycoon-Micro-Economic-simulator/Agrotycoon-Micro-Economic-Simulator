@@ -882,6 +882,45 @@
       }
       return Object.freeze({...row,grossSpreadRpPerKg:row.marketPriceRpPerKg-row.hppRpPerKg,runtimeEligible:false});
     });
+    const feedingTrialComparisons=evidence.feedingTrials.map(study=>{
+      const control=study.treatments[0]||null;
+      const metrics=[
+        ["feedIntake","feedIntakeGPerBird","feedIntakeGPerBirdPerWeek","g_per_bird_per_study_period"],
+        ["bodyWeightGain","bodyWeightGainGPerBird","bodyWeightGainGPerBirdPerWeek","g_per_bird_per_study_period"],
+        ["finalBodyWeight","finalBodyWeightG","finalBodyWeightG","g_per_bird_at_harvest"],
+        ["fcr","fcr","fcr","kg_feed_per_kg_gain"],
+        ["iofc","iofcIDRPerBird","iofcIDRPerBird","IDR_per_bird"]
+      ];
+      const comparisonRows=study.treatments.map(treatment=>{
+        const comparisonToControl={controlTreatmentId:control?control.id:null};
+        for(const [metricName,wholePeriodKey,weeklyKey,unit] of metrics){
+          const key=Number.isFinite(treatment[wholePeriodKey])?wholePeriodKey:
+            (Number.isFinite(treatment[weeklyKey])?weeklyKey:null);
+          const controlKey=key&&control&&Number.isFinite(control[key])?key:null;
+          if(!key||!controlKey){
+            comparisonToControl[metricName]=null;
+            continue;
+          }
+          const value=treatment[key],baseline=control[controlKey],delta=value-baseline;
+          comparisonToControl[metricName]=Object.freeze({
+            value,controlValue:baseline,absoluteDelta:delta,
+            percentDelta:baseline===0?null:delta/baseline*100,
+            unit:key===weeklyKey&&weeklyKey.endsWith("PerWeek")?"g_per_bird_per_week":unit
+          });
+        }
+        return Object.freeze({...treatment,comparisonToControl:Object.freeze(comparisonToControl),
+          runtimeEligible:false,recipeEligible:false,gameParameterApproved:false});
+      });
+      return Object.freeze({
+        studyId:study.studyId,title:study.title,journal:study.journal,volume:study.volume,
+        pages:study.pages,year:study.year??null,publishedAt:study.publishedAt??null,
+        url:study.url,design:study.design,statisticalFinding:study.statisticalFinding,
+        treatments:Object.freeze(comparisonRows),
+        comparisonBasis:"each treatment compared only with the zero-inclusion control in the same study",
+        crossStudyPoolingAllowed:false,runtimeEligible:false,recipeEligible:false,
+        gameParameterApproved:false
+      });
+    });
     return Object.freeze({
       status:"derived_research_translation_preview",
       method:"study-specific denominator-preserving arithmetic; no pooling across incomparable cases",
@@ -891,7 +930,7 @@
       malang:evidence.malang,
       westSumatraPerKg:Object.freeze(westSumatraPerKg),
       bsfBusinessCases:Object.freeze(bsf),
-      feedingTrials:evidence.feedingTrials,
+      feedingTrials:Object.freeze(feedingTrialComparisons),
       observedEnvelope:Object.freeze({
         commercialFarmPerformance:Object.freeze({
           fcr:[1.51,1.63],
