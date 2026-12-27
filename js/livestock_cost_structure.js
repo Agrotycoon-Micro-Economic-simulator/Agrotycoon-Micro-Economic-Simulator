@@ -191,7 +191,10 @@
       {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7",claimIds:["ACADEMIC-UB-MDBSFM-BROILER-PERFORMANCE-C01","ACADEMIC-UB-MDBSFM-SUBSTRATE-AND-PRODUCT-FORM-C01"],doi:"10.14202/vetworld.2025.1840-1849",locator:"Veterinary World 18(7), 1840-1849; Tables 1, 2, 3 and 5; trial June-July 2023",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12415133/"},
       {sourceRecordId:"ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084",claimIds:["ACADEMIC-LITHUANIA-BSF-PERFORMANCE-C01","ACADEMIC-LITHUANIA-BSF-DEFATTED-MEAL-PROFILE-C01"],doi:"10.3389/fanim.2026.2015084",locator:"Frontiers in Animal Science, published 17 Dec 2026; Tables 1 and 2; 42-day trial",url:"https://www.frontiersin.org/journals/animal-science/articles/10.3389/fanim.2026.2015084/full"},
       {sourceRecordId:"ACADEMIC-BSF-AME-CHOBANOVA-2024-POULTRY-3-3",claimIds:["ACADEMIC-BSF-AME-DEFATTED-FULLFAT-C01"],doi:"10.3390/poultry3030022",locator:"Poultry 3(3), 298-306; Table 2; broiler AME bioassay",url:"https://www.mdpi.com/2674-1164/3/3/22"},
-      {sourceRecordId:"ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12",claimIds:["ACADEMIC-BSF-BROILER-ECONOMIC-MODEL-C01"],doi:"10.1016/j.psj.2024.104411",locator:"Poultry Science 103(12), Article 104411; model-based Dutch supply-chain economics",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11513454/"}
+      {sourceRecordId:"ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12",claimIds:["ACADEMIC-BSF-BROILER-ECONOMIC-MODEL-C01"],doi:"10.1016/j.psj.2024.104411",locator:"Poultry Science 103(12), Article 104411; model-based Dutch supply-chain economics",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11513454/"},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4",claimIds:["ACADEMIC-DORPER-LIVE-MEAL-OIL-DESIGN-C01","ACADEMIC-DORPER-BSF-LARVAE-MOISTURE-C01"],doi:"10.1016/j.psj.2024.103481",locator:"Poultry Science 103(4), Article 103481; 1,728 slow-growing broilers; 7-week trial",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10869907/"},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24",claimIds:["ACADEMIC-BRAH-LIVE-BSF-DOSE-C01","ACADEMIC-BRAH-LIVE-BSF-OUTCOMES-C01"],doi:"10.3923/ijps.2025.85.90",locator:"International Journal of Poultry Science 24 (2025), 85-90; 80 COBB 500 broilers",url:"https://ijpsjournal.org/index.php/ijps/article/view/114264"},
+      {sourceRecordId:"ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6",claimIds:["ACADEMIC-PERMANA-BSF-FORMULA-PERFORMANCE-C01","ACADEMIC-PERMANA-BSF-FEED-COST-C01","ACADEMIC-PERMANA-BSF-PRICE-ASSUMPTION-C01"],locator:"Journal of Advanced Veterinary Research 14(6) (2024), 959-963; Tables 1, 3 and 5",url:"https://advetresearch.com/index.php/AVR/article/download/1872/1267"}
     ]),
     sragen:Object.freeze([
       {farm:"Chicken Park Farm",populationBirds:4000,feedIntakeKgPerBird:3.10,finalBodyWeightKgPerBird:2.04,fcr:1.55,depletionPct:2.40,fixedCostRpPerBird:2073,variableCostRpPerBird:33262,totalCostRpPerBird:35335,revenueRpPerBird:39107,publishedNetIncomeRpPerBird:3772,netIncomeDifferenceFromAbstractRpPerBird:null,partnershipInputs:["DOC","feed","vaccines_medicines","technical_staff","marketing"],farmerInputs:["housing","labor","operational_support"]},
@@ -342,6 +345,60 @@
         ]),
         nutrientProfile:Object.freeze({basis:"dry_matter",source:"study-specific laboratory analysis of defatted larvae meal",crudeProteinPct:39.05,crudeFatPct:10.24,crudeAshPct:14.95,crudeFiberPct:13.77,nfePct:21.99,phosphorusPct:0.682,ndfPct:37.48,adfPct:16.19,adlPct:2.20}),
         significance:"Whole-trial FCR differs (P=0.002): CG 1.69 group a, HI3 1.78 group b, HI5 1.74 group ab. HI5 shares a letter with control; do not claim significant difference between HI5 and CG."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4",
+        study:"Dörper et al. 2024 — live larvae vs meal/oil products",sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10869907/",
+        sourceLocator:"Poultry Science 103(4), Article 103481; Methods, FCR results and live-larvae nutrient analysis",
+        design:Object.freeze({location:"Wageningen University & Research, Netherlands",species:"slow-growing broiler",strain:"male Hubbard JA757",birds:1728,treatments:9,replicatesPerTreatment:8,birdsPerReplicate:24,durationDays:49,productForm:"live larvae; meal+oil; meal-only; oil-only",feedingPhases:Object.freeze([{name:"starter",days:"0-14"},{name:"grower",days:"15-27"},{name:"finisher",days:"28-51"}]),intervention:"5% or 10% of expected daily dry-matter feed intake replaced by live larvae or matched meal/oil product programs; not an as-fed percentage",measurementPeriod:"weekly per pen; FCR uses dry-matter feed input less leftovers"}),
+        controlTreatmentId:"CONTROL",
+        comparisonBasis:"All product treatments are compared with conventional corn-wheat control; numeric FCR means are not transcribed because the source presents treatment direction as a figure.",
+        treatments:Object.freeze([
+          {id:"CONTROL",inclusionPct:0,productForm:"conventional corn-wheat pellet",fcr:null},
+          {id:"L_LOW",inclusionPct:5,productForm:"live BSF larvae",fcr:null},
+          {id:"MO_LOW",inclusionPct:5,productForm:"BSF larvae meal + oil 2:1",fcr:null},
+          {id:"M_LOW",inclusionPct:5,productForm:"BSF larvae meal only",fcr:null},
+          {id:"O_LOW",inclusionPct:5,productForm:"BSF larvae oil only",fcr:null},
+          {id:"L_HIGH",inclusionPct:10,productForm:"live BSF larvae",fcr:null},
+          {id:"MO_HIGH",inclusionPct:10,productForm:"BSF larvae meal + oil 2:1",fcr:null},
+          {id:"M_HIGH",inclusionPct:10,productForm:"BSF larvae meal only",fcr:null},
+          {id:"O_HIGH",inclusionPct:10,productForm:"BSF larvae oil only",fcr:null}
+        ]),
+        nutrientProfile:Object.freeze({sampleBasis:"pooled live-larvae sample",liveLarvaeMoisturePct:67.6,trueProteinPctDM:39.2,crudeFatPctDM:26.9,crudeProteinReported:false,derivedDryMatterFraction:0.324,derivedFreshKgPerKgDM:3.086419753}),
+        significance:"Live larvae had the lowest FCR, meal+oil combination next, meal-only/oil-only intermediate, control highest; higher inclusion had lower FCR than lower inclusion. Numeric treatment means remain null. Mortality was not significantly affected (treatment P=0.749; diet type P=0.850; inclusion P=0.189; interaction P=0.474)."
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24",
+        study:"Brah et al. 2025 — live larvae dose trial",sourceUrl:"https://ijpsjournal.org/index.php/ijps/article/view/114264",
+        sourceLocator:"International Journal of Poultry Science 24 (2025), 85-90; abstract and methods",
+        design:Object.freeze({location:"Niger",species:"broiler chicken",strain:"unsexed COBB 500",birds:80,treatments:4,replicatesPerTreatment:5,birdsPerReplicate:4,experimentalBatches:20,startingAgeDays:21,durationDays:28,productForm:"live BSF larvae",intervention:"3, 6 or 9 g live larvae per bird per day before commercial feed; dose is g/bird/day, not ration percentage",measurementPeriod:"feed intake, body weight, ADG and FCR; carcass/organ traits"}),
+        controlTreatmentId:"LBSFL0",
+        comparisonBasis:"Live larvae grams per bird per day; not a percentage replacement and not directly comparable with meal-in-ration trials.",
+        treatments:Object.freeze([
+          {id:"LBSFL0",liveLarvaeGramPerBirdPerDay:0,feedIntakeGramPerBirdDay:null,bodyWeightGainGramPerBirdDay:null,fcr:null},
+          {id:"LBSFL3",liveLarvaeGramPerBirdPerDay:3,feedIntakeGramPerBirdDay:null,bodyWeightGainGramPerBirdDay:null,fcr:null},
+          {id:"LBSFL6",liveLarvaeGramPerBirdPerDay:6,feedIntakeGramPerBirdDay:null,bodyWeightGainGramPerBirdDay:null,fcr:null},
+          {id:"LBSFL9",liveLarvaeGramPerBirdPerDay:9,feedIntakeGramPerBirdDay:null,bodyWeightGainGramPerBirdDay:null,fcr:null}
+        ]),
+        significance:"Feed intake and FCR were not significantly affected (P>0.05); live body weight and ADG increased significantly (P<0.05). Only empty gizzard weight among carcass/organ traits was significantly affected.",
+        qualityFlags:Object.freeze(["Exact numeric means are not exposed in the accessible article page; preserve null values."])
+      },
+      {
+        sourceRecordId:"ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6",
+        study:"Permana et al. 2024 — IPB broiler BSF performance and economics",sourceUrl:"https://advetresearch.com/index.php/AVR/article/download/1872/1267",
+        sourceLocator:"Journal of Advanced Veterinary Research 14(6), 959-963; Tables 1, 3 and 5",
+        design:Object.freeze({location:"IPB University, Bogor, Indonesia",species:"broiler chicken",strain:"Cobb",birds:200,treatments:4,replicatesPerTreatment:5,birdsPerReplicate:10,durationDays:35,productForm:"BSF larvae meal",larvaeHarvestAgeDays:15,processing:"cleaned and oven dried at 60 C for 12 hours; starter commercial feed days 1-21; treatment finisher days 22-35",intervention:"7.5% or 15% BSF meal in finisher formula; R1 is matched 0% BSF mixed-ration control, R0 is separate commercial-finisher benchmark",measurementPeriod:"per bird over 1-35 days; feed costs and IOFCC as reported"}),
+        controlTreatmentId:"R1",
+        comparisonBasis:"R1 is the 0% BSF mixed-ration control (40% commercial finisher, 50% corn, 10% rice bran); R0 is the separate 100% commercial finisher benchmark.",
+        treatments:Object.freeze([
+          {id:"R0",inclusionPct:0,comparisonRole:"commercial_finisher_benchmark",bodyWeightAt35DaysGramPerBird:2194.93,bodyWeightGainGramPerBirdTrial:2156.25,feedIntakeGramPerBirdTrial:3210.54,fcr:1.58,mortalityPct:1,finisherFeedCostIDRPerKg:6900,processingCostIDRPerKg:null,totalFeedCostIDRPerBird:22811,iofccIDRPerKgLiveWeight:4557},
+          {id:"R1",inclusionPct:0,comparisonRole:"matched_zero_BSF_mixed_ration_control",bodyWeightAt35DaysGramPerBird:2015,bodyWeightGainGramPerBirdTrial:1976.42,feedIntakeGramPerBirdTrial:3015.48,fcr:1.66,mortalityPct:2,finisherFeedCostIDRPerKg:5804,processingCostIDRPerKg:800,totalFeedCostIDRPerBird:21043,iofccIDRPerKgLiveWeight:4324},
+          {id:"R2",inclusionPct:7.5,comparisonRole:"BSF_treatment",bodyWeightAt35DaysGramPerBird:2070.5,bodyWeightGainGramPerBirdTrial:2031.4,feedIntakeGramPerBirdTrial:3095.7,fcr:1.63,mortalityPct:1,finisherFeedCostIDRPerKg:5721,processingCostIDRPerKg:800,totalFeedCostIDRPerBird:21424,iofccIDRPerKgLiveWeight:4479,sourceTextFeedCostReductionPctVsR1:1.25,tableCalculatedFinisherFeedCostReductionPctVsR1:1.43},
+          {id:"R3",inclusionPct:15,comparisonRole:"BSF_treatment",bodyWeightAt35DaysGramPerBird:2050.18,bodyWeightGainGramPerBirdTrial:2011.32,feedIntakeGramPerBirdTrial:2980.76,fcr:1.58,mortalityPct:1,finisherFeedCostIDRPerKg:5638,processingCostIDRPerKg:800,totalFeedCostIDRPerBird:20505,iofccIDRPerKgLiveWeight:4804,sourceTextFeedCostReductionPctVsR1:2.51,tableCalculatedFinisherFeedCostReductionPctVsR1:2.86}
+        ]),
+        economicAssumptions:Object.freeze({bsfMealPriceAssumption:"equivalent to soybean meal price",bsfMealPriceIsObserved:false,feedCostUnit:"IDR/kg finisher diet",totalFeedCostUnit:"IDR/bird full feeding period",iofccUnit:"IDR/kg live weight"}),
+        significance:"FCR means 1.58/1.66/1.63/1.58 for R0/R1/R2/R3, no significant FCR difference (P>0.05). BW, ADG and FI differ during finisher (P<0.05); IOFCC difference is not significant.",
+        qualityFlags:Object.freeze(["R1 is matched 0% BSF mixed-ration control; R0 is commercial-finisher benchmark.","BSF meal price is assumed equal to soybean meal, not an observed BSF price.","Text reports finisher cost reductions 1.25%/2.51%, while Table 5 values imply 1.43%/2.86%.","R2 total feed cost per bird Rp21,424 exceeds R1 Rp21,043 despite lower finisher price/kg; IOFCC is not net profit."])
       }
     ]),
     nutrientStudies:Object.freeze([
