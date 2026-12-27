@@ -45,3 +45,12 @@ Dataset `data/research/indonesia-minimum-wage-benchmarks-2026-2027.json` contain
 - Kepgub Jabar 2027 No. 561.7/Kep.749-Kesra/2026 establishes UMSK for 470 sectors across 20 regencies/cities, applicable to medium/large companies. Exact rates require KBLI + region mapping from the full attachment; it is not yet ingested.
 - Separate Jabar UMSP 2027 No. 561/Kep.739-Kesra/2026 covers 12 construction KBLI codes. It is not a general farm-worker wage schedule.
 - The staff preview now returns `sectoral_wage_mapping_required` for medium/large companies rather than comparing them only against base UMK. Banten's 50% micro/small floor remains specific to Banten 2027.
+
+
+## Jabar 2026 UMSK sectoral expansion
+
+- Expanded base UMP/UMK data from 12 to 18 observations by adding Kabupaten Bandung Barat, Subang and Sukabumi for 2026 and 2027.
+- Added 23 selected Jabar UMSK 2026 rows relevant to poultry, animal feed, processed food, dairy and chicken wholesale from revised Kepgub No. 561.7/Kep.675-Kesra/2026.
+- Existing staff model now exposes `sectoralWageBenchmark(regionId, kbliCode, year)` and exact comparison for medium/large employees under one year where a source row is unique and not below base UMK.
+- Kab. Bekasi KBLI 10510 is duplicated with two different amounts; Kab. Bekasi KBLI 10801 is below base UMK. Both are preserved and block comparison.
+- Jabar 2027 UMSK covers 470 sectors across 20 localities, but its full KBLI rate attachment is not yet ingested; no 2027 sectoral amount is inferred.
