@@ -765,3 +765,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **2026-12-28 — AT-003 / livestock producer-price translation:** extended the existing Kementan Pusdatin 2025 monthly producer-price adapter with derived audit statistics for all 5 source rows and 12 monthly periods. Only exact mappings are exposed to broiler livebird and layer-egg catalog rows; sapi and ayam buras remain preserved but unmapped. Native units remain unchanged; no carcass conversion, regional factor, price bounds, HPP, or runtime values. Exact test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db`, Actions run `52256520000` pending at log update.
+
+
+- **CI completion 2026-12-28:** Kementan Pusdatin 2025 producer-price translation test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db` passed exact-SHA run `52256520000`, all 29 steps successful. Source-unit caveat recorded: consolidated Jan 2026 table says `Rp/Kg/BT`; earlier 2025 monthly bulletins say `Rp/Kg/BH`; no unit conversion or semantic equivalence assumed.
