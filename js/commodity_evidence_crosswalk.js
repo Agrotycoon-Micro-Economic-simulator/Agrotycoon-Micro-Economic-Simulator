@@ -935,7 +935,7 @@
       nutrientStudies:evidence.nutrientStudies||Object.freeze([]),
       substrateStudies:evidence.substrateStudies||Object.freeze([]),
       processingStudies:Object.freeze((evidence.processingStudies||[]).map(study=>{
-        if(study.studyId==="MUNGCHU-ETAL-BSFL-ROTATING-TRAY-DRYING-ENERGY-2026"){
+        if(study.sourceRecordId==="ACADEMIC-BSFL-DRYING-ENERGY-MUNGCHU-2026-INSECTS-17-10"){
           const design=study.design;
           const dryMatterKg=design.batchMassKg*(1-design.initialMoistureWetBasisPct/100);
           const finalProductKg=dryMatterKg/(1-design.finalMoistureTargetWetBasisPct/100);
@@ -956,11 +956,11 @@
             comparableCommercialEnergyEligible:false,commercialEnergyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false,
             interpretation:"study-specific engineering energy translation only; retain each temperature/rotation condition separately"});
         }
-        if(study.studyId==="IPB-ROTARY-DRYER-MAGGOT-PERFORMANCE-ALGHIFARI-2026"){
-          const best=study.reportedBestCondition;
+        if(study.sourceRecordId==="ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026"){
+          const best=study.bestReportedCondition;
           return Object.freeze({...study,
-            derivedCapacity:Object.freeze({actualToTheoreticalCapacityPct:best.actualOperationalCapacityKgPerBatch/study.design.nominalTheoreticalCapacityKgPerBatch*100,
-              actualOperationalCapacityKgPerBatch:best.actualOperationalCapacityKgPerBatch,
+            derivedCapacity:Object.freeze({actualToTheoreticalCapacityPct:best.actualCapacityKgPerBatch/study.design.theoreticalCapacityKgPerBatch*100,
+              actualOperationalCapacityKgPerBatch:best.actualCapacityKgPerBatch,
               theoreticalCapacityKgPerBatch:study.design.nominalTheoreticalCapacityKgPerBatch,
               energyPerBatchKWh:null,energyPerKgOutputKWh:null}),
             comparableDryingCostEligible:false,energyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false});
