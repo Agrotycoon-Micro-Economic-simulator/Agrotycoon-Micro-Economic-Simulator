@@ -1104,6 +1104,37 @@ window.REAL_ECONOMIC_DATA={
   runtimeUse:"research_candidate_only_not_validated_actual_output",
   note:"The draft series gives vannamei-specific 2024 output of 831,000 tonnes. Keep separate from validated KKP aggregate all-shrimp output 958,463 tonnes; the two series have different validation status and species scope. Do not promote the draft value as validated actual output."
  },
+ bpsSumenepVannameiAquaculture2024:{
+  geography:"Kabupaten Sumenep, Jawa Timur",
+  referenceYear:2024,
+  unit:"tonne/year",
+  status:"official_bps_local_publication_with_kkp_source_data",
+  source:{
+   publisher:"Badan Pusat Statistik Kabupaten Sumenep",
+   title:"Analisis Isu Terkini: Ekonomi Biru dan Perannya Dalam Perekonomian Kabupaten Sumenep 2025",
+   url:"https://web-api.bps.go.id/download.php?f=yQRH8OydEUmyD+Ut6AS01045Z1Q3azVmQkEzWjdTVmo0ZTIvVHp3TkwrZlBSSksrTW1zN1o0ZnJDREdJTElDd2xhWFdBMFI1UVQwa1RUNE0rNkNaTkE5dkNqM3cwTDU4SEtkTmZWbGFySDNOM3lvdFZhRStTQUhNR0R6NXJTR3pPOTNVNWdmMDdZaUU3VUkxVHJBQkhhUmJya0Ewd0J6QjhxSVVkSFJjYTR3Y3MwMGJIa0luQUs0S042OTh6aUdLelc4dEwwb2luNjVVQVBDQzQzSWwycTVTTmNQenRnTVJMVlZFK1dDcWdrRkI3MHdPSWgzWGVQTHZZZkhUUkNkMWRCMjZHQ1hKbFE5VHl1dWZVdjNCYmJZVktLQm40bmVRQmNCRDZRPT0%3D",
+   sourceLocator:"Table 2.3.1 Produksi Perikanan Budidaya Menurut Jenis Ikan, 2024; printed page 11",
+   underlyingDataSource:"KKP, 2024",
+   qualityStatus:"official_local_publication_secondary_analysis_of_kkp_data"
+  },
+  records:{
+   udang_vaname:{
+    sourceCommodity:"Udang Vaname (Litopenaeus vannamei)",
+    productionTon:6472.57,
+    productionValueMillionRp:407772,
+    weightedAveragePriceRpKg:63000,
+    productForm:"vannamei aquaculture output; local Sumenep aggregate"
+   }
+  },
+  derivedAudit:{
+   impliedValueMillionRp:407771.91,
+   reportedValueMillionRp:407772,
+   differenceMillionRp:0.09,
+   formula:"6,472.57 tonne * 1,000 kg/tonne * Rp63,000/kg / 1,000,000"
+  },
+  runtimeUse:"local_reference_only_not_national_price_or_game_parameter",
+  note:"The publication reports a local species-specific production volume, production value and weighted average price. It is a local output-valuation reference, not a national farmgate series or a verified transaction-price sample. Do not generalize to Indonesia or use as a Tier 1/2 price without market-stage verification."
+ },
  annualFruitProduction2025:{
   geography:"Indonesia",
   referenceYear:2025,
