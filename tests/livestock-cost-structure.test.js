@@ -60,8 +60,8 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.processingStudies[2].timeMotionRows[7].hoursPerKg,0.030);
   assert.equal(academic.processingStudies[2].costMethod.equipmentMaintenancePctOfEquipmentCapex,5);
   assert.equal(academic.processingStudies[3].sourceRecordId,"DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025");
-  assert.deepEqual(academic.processingStudies[3].inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae,[142,178]);
-  assert.deepEqual(academic.processingStudies[3].inventory.cleaningWaterKgPerTonneFreshLarvae,[2.19,2.64]);
+  assert.deepEqual(Array.from(academic.processingStudies[3].inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae),[142,178]);
+  assert.deepEqual(Array.from(academic.processingStudies[3].inventory.cleaningWaterKgPerTonneFreshLarvae),[2.19,2.64]);
   assert.equal(academic.economicStudies.length,1);
   assert.equal(academic.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM,618);
   assert.equal(academic.runtimeEligible,false);
