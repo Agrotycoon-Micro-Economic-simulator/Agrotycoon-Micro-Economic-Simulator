@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-27
-latest_code_test_sha: 1e6e44cf1c655a18d417b514bf8ad80a882cbd7c
+latest_code_test_sha: 736f89b9fd44a544c5492d783483c1a370069bc6
 latest_code_candidate_sha: 736f89b9fd44a544c5492d783483c1a370069bc6
 candidate_ci_run_id: 52249300377
-candidate_ci_status: queued_exact_sha
+candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -14,7 +14,7 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52138703944
+latest_ci_run_id: 52249300377
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-28-alafif-bsf-ame-fulltext-conflict.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
@@ -24,7 +24,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 ## Latest verified checkpoint — 27 December 2026
 
-- Active branch: `feat/production-tier-taxonomy`. Code/test SHA `1e6e44cf1c655a18d417b514bf8ad80a882cbd7c` passed exact-SHA GitHub Actions run [`52138703944`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52138703944): standalone Node regression, browser smoke and E2E all succeeded. A new BSF nutrient source-conflict correction is on candidate SHA `736f89b9fd44a544c5492d783483c1a370069bc6`; exact-SHA CI run `52249300377` is queued, so do not claim that candidate is verified yet.
+- Active branch: `feat/production-tier-taxonomy`. Code/test SHA `736f89b9fd44a544c5492d783483c1a370069bc6` passed exact-SHA GitHub Actions run [`52249300377`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52249300377): standalone Node regression, browser smoke and E2E all succeeded.
 - BSF research inventory: **8 feeding trials, 7 nutrient/composition studies, 2 substrate studies, 2 processing studies and 1 international model-based economic study**. Canonical production recipe registry v1.4.0: **133 source records / 0 recipes**.
 - Separate Indonesia datasets cover Q4 2026 PLN business electricity tariffs; 7 dryer asking-price observations; 15 biodigester/compost/waste-processing listings; **19** monthly UMP/UMK observations for 2026–2027; **23** selected Jabar 2026 UMSK rows; **7** selected Jabar 2027 UMSK rows; and BPJS/THR/overtime payroll rules.
 - UU No. 27 Tahun 2026 (effective 28 Oct 2026) is reflected in the staff wage preview: qualifying micro/small enterprises nationwide require a wage agreement with a floor of at least 50% UMP/UMK; service of 1 year or more uses wage structure and scale; UMSK must exceed UMK.
@@ -40,5 +40,5 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 - Existing `js/livestock_cost_structure.js` now exposes read-only case-specific facility/waste economic previews for the Politala layer close-house building, Sleman integrated cattle biogas/compost design, and Pinrang group biogas installations. Preview values preserve source denominators, conflicting annual benefits, unmeasured gas yield and CAPEX/OPEX scope limits. No runtime eligibility, default CAPEX, depreciation, waste yield or game parameter is granted.
 - The broader `tests/commodity-evidence-crosswalk.test.js` remains outside configured CI pending AT-005/AT-010 reconciliation; do not claim it is clean.
 - Next: obtain the primary UMSK 2027 attachment and resolve Kabupaten Bekasi KBLI 10801; obtain written equipment RFQs and technical sheets; acceptance-test machines using actual BSF substrate/frass; verify JP ceiling, JKK risk class and BPJS Health micro/small base; add PPh 21 and 2027 THR only after official inputs; continue translation of remaining commodities. Unknown values remain null.
-- Latest code/test candidate `736f89b9fd44a544c5492d783483c1a370069bc6` preserves an Alafif et al. 2025 BSFL AME/AMEn conflict between PubMed/ScienceDirect abstract and PMC full text in both research JSON and the existing livestock evidence registry. Exact-SHA CI run `52249300377` is queued; do not promote either set to nutrient calibration.
+- Latest code/test candidate `736f89b9fd44a544c5492d783483c1a370069bc6` preserves an Alafif et al. 2025 BSFL AME/AMEn conflict between PubMed/ScienceDirect abstract and PMC full text in both research JSON and the existing livestock evidence registry. Exact-SHA CI run `52249300377` passed; do not promote either set to nutrient calibration.
 
