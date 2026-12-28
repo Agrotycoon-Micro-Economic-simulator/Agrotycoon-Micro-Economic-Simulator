@@ -1124,7 +1124,7 @@
           const steps=study.timeMotionRows||[];
           return Object.freeze({...study,
             translatedTimeMotion:Object.freeze(steps.map(step=>Object.freeze({
-              process:step.process,laborHoursPerKgOutput:step.hours,
+              process:step.process,laborHoursPerKgOutput:step.hoursPerKg,
               denominator:step.denominator,
               laborCostRpPerKgOutput:null,
               electricityKWhPerKgOutput:null,waterUsePerKgOutput:null,
