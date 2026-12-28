@@ -3,9 +3,9 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
 latest_code_test_sha: 659f7deee6c7abd33980c779f8e6684e6aa39ee1
-latest_code_candidate_sha: 659f7deee6c7abd33980c779f8e6684e6aa39ee1
-candidate_ci_run_id: 52255108502
-candidate_ci_status: success_exact_sha
+latest_code_candidate_sha: 9beae7b999985a42a5d766b2c8236d65f77a14db
+candidate_ci_run_id: 52256520000
+candidate_ci_status: pending
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -53,3 +53,12 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 - BSF dryer processing translation is now verified on exact SHA `659f7deee6c7abd33980c779f8e6684e6aa39ee1`; Actions run `52255108502` succeeded, including focused academic regression, all standalone Node suites, browser smoke and E2E. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-dryer-processing-translation.md`.
+
+
+## 2026-12-28 — Kementan Pusdatin 2025 producer-price translation
+
+- Extended the existing `buildKementanPusdatinLivestockPricePreview` adapter to produce explicit audit statistics from the 12 monthly national producer-price observations: observed-month count, locally computed arithmetic mean, min/max month and value, month-on-month changes, December-vs-November and December-vs-baseline changes.
+- Source units and product stages remain literal. Live animal `Rp/Kg/BT` is not converted to carcass/kg; layer eggs `Rp/Kg` and native-chicken eggs `Rp/Butir` remain separate. Sapi and ayam buras source records remain unmapped because the catalog/product form mapping is not exact.
+- Mapped series remain only broiler live animal to `ayam_pedaging` and layer egg producer price to `ayam_petelur`. No regional factor, price floor/ceiling, game price, HPP, or runtime value is derived.
+- Source: Kementan Pusdatin, Statistik Terkini Ekonomi Pertanian Januari 2026, Tabel 49, printed p.58/PDF p.72; attribution to SIMONternak Ditjen PKH. Do not relabel this series as BPS.
+- Code SHA `be32b201b8a48a8d274bc33156eed5ac6460286e`; test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db`. Exact-SHA Actions run `52256520000` pending at update; previous fully verified code/test SHA remains `659f7deee6c7abd33980c779f8e6684e6aa39ee1`, run `52255108502` SUCCESS.
