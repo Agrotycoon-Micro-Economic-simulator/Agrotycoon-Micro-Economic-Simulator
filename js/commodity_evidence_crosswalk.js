@@ -1147,18 +1147,19 @@
         if(study.sourceRecordId==="DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025"){
           const inventory=study.inventory;
           const millEnergy=inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae;
-          const nameplateKWhPerKg=inventory.millNominalPowerKW/inventory.millNominalCapacityKgPerHour;
+          const conditionalKWhPerKg=inventory.millReportedEnergyKWh/inventory.millRatedCapacityKgPerHour;
           const reportedKWhPerKg=millEnergy.map(value=>Number((value/1000).toFixed(8)));
-          const reportedVsNameplate=reportedKWhPerKg.map(value=>Number((value/nameplateKWhPerKg).toFixed(8)));
+          const reportedVsConditional=reportedKWhPerKg.map(value=>Number((value/conditionalKWhPerKg).toFixed(8)));
           return Object.freeze({...study,
             derivedInventory:Object.freeze({
               functionalUnit:study.functionalUnit,
               organicResidueMillingKWhPerTonneFreshLarvae:Object.freeze(millEnergy.slice()),
               organicResidueMillingKWhPerKgFreshLarvae:Object.freeze(reportedKWhPerKg),
-              millNameplatePowerKW:inventory.millNominalPowerKW,
-              millNameplateCapacityKgPerHour:inventory.millNominalCapacityKgPerHour,
-              nameplateImpliedKWhPerKgAtRatedThroughput:Number(nameplateKWhPerKg.toFixed(8)),
-              reportedEnergyToNameplateRatio:Object.freeze(reportedVsNameplate),
+              millReportedElectricityKWh:inventory.millReportedEnergyKWh,
+              millEnergyLabelTimeBasis:inventory.millEnergyLabelTimeBasis,
+              millRatedCapacityKgPerHour:inventory.millRatedCapacityKgPerHour,
+              conditionalKWhPerKgIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
+              reportedEnergyToConditionalRateRatio:Object.freeze(reportedVsConditional),
               cleaningWaterKgPerTonneFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.slice()),
               cleaningWaterKgPerKgFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.map(value=>Number((value/1000).toFixed(8)))),
               millUsefulLifeYears:inventory.millAndSieveEquipmentLifetimesYears.mill,
@@ -1167,11 +1168,13 @@
               blanchingWaterUseLitersPerKgLarvae:null
             }),
             energyConflict:Object.freeze({
-              status:"reported_inventory_vs_nameplate_throughput_conflict",
+              status:"time_basis_ambiguous_and_inventory_vs_conditional_rate_conflict",
               reportedInventoryKWhPerKg:Object.freeze(reportedKWhPerKg),
-              nameplateImpliedKWhPerKg:Number(nameplateKWhPerKg.toFixed(8)),
-              reportedToNameplateRatio:Object.freeze(reportedVsNameplate),
-              handling:"retain both source observations; do not choose or calibrate either until mass-flow and equipment duty cycle are reconciled"
+              reportedMillElectricityKWh:inventory.millReportedEnergyKWh,
+              reportedMillEnergyTimeBasis:inventory.millEnergyLabelTimeBasis,
+              conditionalKWhPerKgIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
+              reportedToConditionalRateRatio:Object.freeze(reportedVsConditional),
+              handling:"source labels mill as 2.2 kWh (100 kg/h) without an explicit time basis; 0.022 kWh/kg is conditional only if 2.2 kWh means one operating-hour consumption; preserve source values and block reconciliation"
             }),
             processScope:Object.freeze({
               milling:"organic residue pre-processing before larval feeding; not post-harvest dried-larvae meal grinding",
