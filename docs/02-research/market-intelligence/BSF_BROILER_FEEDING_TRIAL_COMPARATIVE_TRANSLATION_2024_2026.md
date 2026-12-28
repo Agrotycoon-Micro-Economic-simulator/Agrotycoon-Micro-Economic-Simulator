@@ -343,3 +343,18 @@ Specific energy consumption was 4.61 and 4.60 MJ/kg water removed, respectively.
 - Canonical evidence registry: 125 source records / 0 recipes.
 
 No chitin penalty coefficient, cross-species digestibility parameter, universal dryer energy rate, nutrient-balanced BOM, HPP, CAPEX or runtime parameter is promoted.
+
+
+## 2.6 Source-internal AME/AMEn conflict — Alafif et al. 2025
+
+A full-text check identified a material discrepancy not visible in the PubMed/ScienceDirect abstract transcription.
+
+| Waste stream | Abstract AME | Abstract AMEn | Full-text AME | Full-text AMEn |
+|---|---:|---:|---:|---:|
+| A | 23.14 | 22.95 | 22.17 | 21.88 |
+| H | 24.54 | 24.34 | 23.45 | 23.45 |
+| L | 22.53 | 22.35 | 21.75 | 21.22 |
+
+All values are MJ/kg dry matter. Sources: [PubMed abstract](https://pubmed.ncbi.nlm.nih.gov/40633322/), [publisher abstract](https://www.sciencedirect.com/science/article/pii/S0032579125007497), and [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC12275109/), section “Apparent metabolizable energy”.
+
+Full-text-minus-abstract differences are: stream A AME −0.97 / AMEn −1.07; H −1.09 / −0.89; L −0.78 / −1.13 MJ/kg DM. Both source locations are now retained separately in the research JSON and the existing AgroLivestockCostStructure nutrient evidence registry. No values are averaged, silently overwritten, or selected for feed calibration. This study's AME/AMEn calibration remains blocked pending publisher/author clarification. Reported amino-acid SID ranges remain separate; the energy discrepancy does not justify changing them.
