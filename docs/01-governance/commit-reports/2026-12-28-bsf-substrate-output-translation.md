@@ -16,11 +16,11 @@ Extend the existing broiler/BSF academic crosswalk with denominator-preserving t
 ## Commits
 - Crosswalk implementation: `24e2db8c2d92e043559c715efc80299589e71864`.
 - Focused tests: `936d63ebf6d4611ad5a2128412b2f3c836c51cb4`.
-- Floating-point output normalization: `d5ad290aa44f5d97666e708d276f6ccb8f100133` (current code/test candidate).
+- Floating-point output normalization: `d5ad290aa44f5d97666e708d276f6ccb8f100133` (failed CI candidate); normalization correction: `ac2c75686a72e2fba88c9ac2d75d8f0834576149` (current candidate).
 
 ## Verification status
-- The exact-SHA workflow lookup for `d5ad290aa44f5d97666e708d276f6ccb8f100133` returned no workflow run at report time. Do not claim CI or execution success yet.
-- Regression assertions are committed but remain pending exact-SHA CI.
+- - Exact-SHA GitHub Actions run `52268158338` on `d5ad290aa44f5d97666e708d276f6ccb8f100133` failed at the focused test's strict equality check: JavaScript summed rounded wet output as `98.46000000000001` instead of `98.46`. Syntax checks and all prior workflow steps passed; downstream steps were skipped.
+- Corrected derived mass sums and arithmetic remainder by rounding to eight decimal places in candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`. Its exact-SHA CI has not yet returned. Do not claim success until it does.
 - No task percentage changed. BSF recipe registry remains 133 source records / 0 validated recipes.
 
 ## Explicit non-changes
