@@ -28,3 +28,8 @@ Runtime regression on the 60-item catalogue measured:
 
 ## Verification
 Focused progress regression passed in workflow run 52265902856 on test SHA 01411d2eaf1fc1cc30ea7196b82281a825e333df. Full workflow status must be checked before declaring the complete run successful.
+
+
+## Addendum — BPS Sumenep vannamei profile closure
+
+A local BPS Kabupaten Sumenep publication (Table 2.3.1; underlying data attributed to KKP 2024) was transcribed for *Litopenaeus vannamei*: 6,472.57 tonne production, Rp407,772 million production value, and Rp63,000/kg weighted average. The implied value is Rp407,771.91 million, consistent after rounding. Added as a local output-valuation reference, not a national or verified transaction-price observation. This closes the single unmapped basic research profile: research profiles 60/60, source-key links 60/60, research gaps 0. Research-to-model preview count remains 43/60; game-price band previews 25/60 and all are approval-pending; complete Tier 1–4 validation remains 0/60. Detailed source note: `docs/02-research/official-statistics/BPS_SUMENEP_VANNAMEI_AQUACULTURE_2024.md`.
