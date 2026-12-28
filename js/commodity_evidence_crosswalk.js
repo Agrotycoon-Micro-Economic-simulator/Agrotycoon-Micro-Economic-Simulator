@@ -1148,18 +1148,16 @@
           const inventory=study.inventory;
           const millEnergy=inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae;
           const conditionalKWhPerKg=inventory.millReportedEnergyKWh/inventory.millRatedCapacityKgPerHour;
-          const reportedKWhPerKg=millEnergy.map(value=>Number((value/1000).toFixed(8)));
-          const reportedVsConditional=reportedKWhPerKg.map(value=>Number((value/conditionalKWhPerKg).toFixed(8)));
+          const reportedKWhPerKgFreshLarvae=millEnergy.map(value=>Number((value/1000).toFixed(8)));
           return Object.freeze({...study,
             derivedInventory:Object.freeze({
               functionalUnit:study.functionalUnit,
               organicResidueMillingKWhPerTonneFreshLarvae:Object.freeze(millEnergy.slice()),
-              organicResidueMillingKWhPerKgFreshLarvae:Object.freeze(reportedKWhPerKg),
+              organicResidueMillingKWhPerKgFreshLarvae:Object.freeze(reportedKWhPerKgFreshLarvae),
               millReportedElectricityKWh:inventory.millReportedEnergyKWh,
               millEnergyLabelTimeBasis:inventory.millEnergyLabelTimeBasis,
               millRatedCapacityKgPerHour:inventory.millRatedCapacityKgPerHour,
-              conditionalKWhPerKgIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
-              reportedEnergyToConditionalRateRatio:Object.freeze(reportedVsConditional),
+              conditionalKWhPerKgResidueInputIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
               cleaningWaterKgPerTonneFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.slice()),
               cleaningWaterKgPerKgFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.map(value=>Number((value/1000).toFixed(8)))),
               millUsefulLifeYears:inventory.millAndSieveEquipmentLifetimesYears.mill,
@@ -1168,13 +1166,15 @@
               blanchingWaterUseLitersPerKgLarvae:null
             }),
             energyConflict:Object.freeze({
-              status:"time_basis_ambiguous_and_inventory_vs_conditional_rate_conflict",
-              reportedInventoryKWhPerKg:Object.freeze(reportedKWhPerKg),
+              status:"time_basis_and_functional_unit_mismatch",
+              reportedInventoryKWhPerKgFreshLarvae:Object.freeze(reportedKWhPerKgFreshLarvae),
+              reportedInventoryDenominator:"kg_fresh_larvae_output",
+              equipmentCapacityDenominator:"kg_organic_residue_input_per_hour",
               reportedMillElectricityKWh:inventory.millReportedEnergyKWh,
               reportedMillEnergyTimeBasis:inventory.millEnergyLabelTimeBasis,
-              conditionalKWhPerKgIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
-              reportedToConditionalRateRatio:Object.freeze(reportedVsConditional),
-              handling:"source labels mill as 2.2 kWh (100 kg/h) without an explicit time basis; 0.022 kWh/kg is conditional only if 2.2 kWh means one operating-hour consumption; preserve source values and block reconciliation"
+              conditionalKWhPerKgResidueInputIf2_2KWhIsPerOperatingHour:Number(conditionalKWhPerKg.toFixed(8)),
+              directIntensityComparisonEligible:false,
+              handling:"source labels mill as 2.2 kWh (100 kg/h) without an explicit time basis; 0.022 kWh/kg residue input is conditional only if 2.2 kWh means one operating-hour consumption. LCA inventory is per kg fresh-larvae output, while mill capacity is per kg organic-residue input; do not divide one by the other or infer an energy-efficiency ratio"
             }),
             processScope:Object.freeze({
               milling:"organic residue pre-processing before larval feeding; not post-harvest dried-larvae meal grinding",
