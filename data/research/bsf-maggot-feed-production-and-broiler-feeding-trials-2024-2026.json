@@ -2659,7 +2659,8 @@
         "Milling in this study is pre-rearing organic-residue preparation, not post-harvest larvae meal grinding.",
         "Pilot system is in Italy; its process inventory is not a direct Indonesian utility or market-cost benchmark.",
         "Pelletizing electricity, blanching-water volume, and local equipment electricity use are not reported.",
-        "The source table labels the mill as 2.2 kWh (100 kg/h) but does not state the time basis for 2.2 kWh; any per-hour or kWh/kg comparison is conditional and must not be represented as a verified nameplate kW rating."
+        "The source table labels the mill as 2.2 kWh (100 kg/h) but does not state the time basis for 2.2 kWh; any per-hour or kWh/kg comparison is conditional and must not be represented as a verified nameplate kW rating.",
+        "The LCA inventory denominator is fresh-larvae output, while the mill's 100 kg/h capacity refers to organic-residue input; the two denominators are not directly comparable without the residue-to-larvae mass flow."
       ]
     }
   ]
