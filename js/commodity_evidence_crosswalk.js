@@ -961,7 +961,7 @@
           return Object.freeze({...study,
             derivedCapacity:Object.freeze({actualToTheoreticalCapacityPct:best.actualCapacityKgPerBatch/study.design.theoreticalCapacityKgPerBatch*100,
               actualOperationalCapacityKgPerBatch:best.actualCapacityKgPerBatch,
-              theoreticalCapacityKgPerBatch:study.design.nominalTheoreticalCapacityKgPerBatch,
+              theoreticalCapacityKgPerBatch:study.design.theoreticalCapacityKgPerBatch,
               energyPerBatchKWh:null,energyPerKgOutputKWh:null}),
             comparableDryingCostEligible:false,energyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false});
         }
