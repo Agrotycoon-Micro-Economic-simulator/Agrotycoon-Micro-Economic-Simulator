@@ -762,3 +762,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **CI reconciliation 2026-12-28:** final BSF dryer translation SHA `659f7deee6c7abd33980c779f8e6684e6aa39ee1` passed exact-SHA Actions run `52255108502` (all 29 steps, including focused BSF regression, standalone suites, browser smoke and E2E). Earlier failed intermediate runs remain recorded; no task percentage changed.
+
+
+- **2026-12-28 — AT-003 / livestock producer-price translation:** extended the existing Kementan Pusdatin 2025 monthly producer-price adapter with derived audit statistics for all 5 source rows and 12 monthly periods. Only exact mappings are exposed to broiler livebird and layer-egg catalog rows; sapi and ayam buras remain preserved but unmapped. Native units remain unchanged; no carcass conversion, regional factor, price bounds, HPP, or runtime values. Exact test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db`, Actions run `52256520000` pending at log update.
