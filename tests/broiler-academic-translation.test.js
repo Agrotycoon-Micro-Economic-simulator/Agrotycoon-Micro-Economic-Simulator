@@ -115,6 +115,20 @@ assert.equal(household.facilityDesign.tierCount, 5);
 assert.equal(household.facilityDesign.temperatureRangeC[0], 27);
 assert.equal(household.runtimeEligible, false);
 
+const mungchu = Array.from(preview.processingStudies).find(row => row.studyId === "MUNGCHU-ETAL-BSFL-ROTATING-TRAY-DRYING-ENERGY-2026");
+assert.ok(Math.abs(mungchu.derivedMassBalance.dryMatterKg - 4.2204) < 1e-10);
+assert.ok(Math.abs(mungchu.derivedMassBalance.estimatedFinalProductKg - 4.689333333333333) < 1e-10);
+assert.ok(Math.abs(mungchu.derivedMassBalance.estimatedWaterRemovedKg - 7.310666666666667) < 1e-10);
+assert.equal(mungchu.derivedEnergyConditions.length, 9);
+assert.ok(Math.abs(mungchu.derivedEnergyConditions.find(row => row.temperatureC === 60 && row.rotationRpm === 10).kWhPerKgInitialWetInput - (9.35 / 12)) < 1e-12);
+assert.ok(Math.abs(mungchu.derivedEnergyConditions.find(row => row.temperatureC === 60 && row.rotationRpm === 10).kWhPerKgWaterRemoved - (9.35 / 7.310666666666667)) < 1e-12);
+assert.equal(mungchu.comparableCommercialEnergyEligible, false);
+assert.equal(mungchu.runtimeEligible, false);
+const ipbDryer = Array.from(preview.processingStudies).find(row => row.studyId === "IPB-ROTARY-DRYER-MAGGOT-PERFORMANCE-ALGHIFARI-2026");
+assert.ok(Math.abs(ipbDryer.derivedCapacity.actualToTheoreticalCapacityPct - (4 / 22.81 * 100)) < 1e-12);
+assert.equal(ipbDryer.derivedCapacity.energyPerBatchKWh, null);
+assert.equal(ipbDryer.runtimeEligible, false);
+
 const bsfResearch = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json"), "utf8"));
 const source2024 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2024");
 const source2025 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2025");
