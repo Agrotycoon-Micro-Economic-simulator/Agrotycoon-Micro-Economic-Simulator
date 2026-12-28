@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 659f7deee6c7abd33980c779f8e6684e6aa39ee1
+latest_code_test_sha: 9beae7b999985a42a5d766b2c8236d65f77a14db
 latest_code_candidate_sha: 9beae7b999985a42a5d766b2c8236d65f77a14db
 candidate_ci_run_id: 52256520000
-candidate_ci_status: pending
+candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -14,9 +14,9 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52255108502
+latest_ci_run_id: 52256520000
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-alafif-bsf-ame-fulltext-conflict.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-28-kementan-pusdatin-producer-price-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
@@ -62,3 +62,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 - Mapped series remain only broiler live animal to `ayam_pedaging` and layer egg producer price to `ayam_petelur`. No regional factor, price floor/ceiling, game price, HPP, or runtime value is derived.
 - Source: Kementan Pusdatin, Statistik Terkini Ekonomi Pertanian Januari 2026, Tabel 49, printed p.58/PDF p.72; attribution to SIMONternak Ditjen PKH. Do not relabel this series as BPS.
 - Code SHA `be32b201b8a48a8d274bc33156eed5ac6460286e`; test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db`. Exact-SHA Actions run `52256520000` pending at update; previous fully verified code/test SHA remains `659f7deee6c7abd33980c779f8e6684e6aa39ee1`, run `52255108502` SUCCESS.
+
+
+- Kementan Pusdatin 2025 monthly livestock producer-price translation code/test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db` passed exact-SHA Actions run `52256520000` (29/29 steps). Report: `docs/01-governance/commit-reports/2026-12-28-kementan-pusdatin-producer-price-translation.md`.
+- Unit-label caution: the January 2026 compilation labels live-animal series `Rp/Kg/BT`; earlier 2025 monthly bulletins use `Rp/Kg/BH`. The adapter preserves the compilation's literal unit and performs no normalization; semantic equivalence requires source clarification.
