@@ -16,7 +16,8 @@
    kota_tangerang_selatan:Object.freeze({amountRp:5247870,kind:"UMK",province:"Banten",area:"Kota Tangerang Selatan",sourceId:"WAGE-2026-TANGSEL",sourceUrl:"https://jdih.bantenprov.go.id/storage/places/peraturan/2025kg0036703_1766624208.pdf"}),
    kabupaten_bandung_barat:Object.freeze({amountRp:3984711,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Bandung Barat",sourceId:"WAGE-2026-KABUPATEN-BANDUNG-BARAT",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"}),
    kabupaten_subang:Object.freeze({amountRp:3737482,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Subang",sourceId:"WAGE-2026-KABUPATEN-SUBANG",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"}),
-   kabupaten_sukabumi:Object.freeze({amountRp:3831926,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Sukabumi",sourceId:"WAGE-2026-KABUPATEN-SUKABUMI",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"})
+   kabupaten_sukabumi:Object.freeze({amountRp:3831926,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Sukabumi",sourceId:"WAGE-2026-KABUPATEN-SUKABUMI",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2025kg00320862.pdf"}),
+   kabupaten_jember:Object.freeze({amountRp:3012197,kind:"UMK",province:"Jawa Timur",area:"Kabupaten Jember",sourceId:"WAGE-2026-KABUPATEN-JEMBER",sourceUrl:"https://lamongankab.go.id/beranda/documents/disnaker/UMK_JATIM_2026_bc9d907c6ebccd3ff835087242cbb0e6.pdf"})
   }),
   2027: Object.freeze({
    jakarta:Object.freeze({amountRp:6136941,kind:"UMP",province:"DKI Jakarta",area:"DKI Jakarta",sourceId:"WAGE-2027-JAKARTA",sourceUrl:"https://jdih.jakarta.go.id/dokumenPeraturanDirectory/0031/2026KEPGUB00311270.pdf"}),
@@ -28,7 +29,8 @@
    kabupaten_bandung_barat:Object.freeze({amountRp:4321021,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Bandung Barat",sourceId:"WAGE-2027-KABUPATEN-BANDUNG-BARAT",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
    kabupaten_subang:Object.freeze({amountRp:4005385,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Subang",sourceId:"WAGE-2027-KABUPATEN-SUBANG",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
    kabupaten_sukabumi:Object.freeze({amountRp:4116542,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Sukabumi",sourceId:"WAGE-2027-KABUPATEN-SUKABUMI",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
-   kabupaten_cianjur:Object.freeze({amountRp:3600000,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Cianjur",sourceId:"WAGE-2027-KABUPATEN-CIANJUR",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"})
+   kabupaten_cianjur:Object.freeze({amountRp:3600000,kind:"UMK",province:"Jawa Barat",area:"Kabupaten Cianjur",sourceId:"WAGE-2027-KABUPATEN-CIANJUR",sourceUrl:"https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf"}),
+   kabupaten_jember:Object.freeze({amountRp:3277270.34,kind:"UMK",province:"Jawa Timur",area:"Kabupaten Jember",sourceId:"WAGE-2027-KABUPATEN-JEMBER",sourceUrl:"https://disnaker.gresikkab.go.id/disnaker2023/wp-content/uploads/2026/11/Kepgub-Jatim-tentang-UMK-2027.pdf"})
   })
  });
  function minimumWageBenchmark(regionId,year){
