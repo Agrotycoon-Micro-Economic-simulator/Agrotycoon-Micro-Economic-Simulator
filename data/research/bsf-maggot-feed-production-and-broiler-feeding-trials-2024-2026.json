@@ -2628,8 +2628,6 @@
           142,
           178
         ],
-        "millNominalPowerKW": 2.2,
-        "millNominalCapacityKgPerHour": 100,
         "millAndSieveEquipmentLifetimesYears": {
           "mill": 10,
           "multidimensionalSieve": 15
@@ -2645,7 +2643,10 @@
         "sieveKWhPerTonneFreshLarvae": [
           24,
           29
-        ]
+        ],
+        "millReportedEnergyKWh": 2.2,
+        "millRatedCapacityKgPerHour": 100,
+        "millEnergyLabelTimeBasis": "not_explicitly_stated_in_source_table"
       },
       "processScope": {
         "milling": "organic residue is milled and mixed before feeding larvae; not post-harvest dried-larvae meal grinding",
@@ -2654,11 +2655,11 @@
       },
       "limitations": [
         "The table is an LCA inventory per tonne of fresh larvae, not a factory electricity invoice or a direct per-tonne substrate throughput measurement.",
-        "Reported organic-residue milling electricity of 142–178 kWh/t fresh larvae conflicts with the nominal 2.2 kW and 100 kg/h mill rating; preserve both observations and block capacity-derived reconciliation.",
         "Cleaning water is reported as kg per tonne fresh larvae; do not reinterpret as total process, blanching or substrate water.",
         "Milling in this study is pre-rearing organic-residue preparation, not post-harvest larvae meal grinding.",
         "Pilot system is in Italy; its process inventory is not a direct Indonesian utility or market-cost benchmark.",
-        "Pelletizing electricity, blanching-water volume, and local equipment electricity use are not reported."
+        "Pelletizing electricity, blanching-water volume, and local equipment electricity use are not reported.",
+        "The source table labels the mill as 2.2 kWh (100 kg/h) but does not state the time basis for 2.2 kWh; any per-hour or kWh/kg comparison is conditional and must not be represented as a verified nameplate kW rating."
       ]
     }
   ]
