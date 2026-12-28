@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: e3fa7cdf8beba0427398365b0e5ccd6c37832b4a
-latest_code_candidate_sha: e3fa7cdf8beba0427398365b0e5ccd6c37832b4a
-candidate_ci_run_id: 52266543164
-candidate_ci_status: success_exact_sha
+latest_code_test_sha: d5ad290aa44f5d97666e708d276f6ccb8f100133
+latest_code_candidate_sha: d5ad290aa44f5d97666e708d276f6ccb8f100133
+candidate_ci_run_id: pending_not_returned
+candidate_ci_status: pending_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -23,6 +23,9 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 # Agrotycoon — current status
 
 ## Latest verified checkpoint — 28 December 2026
+
+- New code/test candidate `d5ad290aa44f5d97666e708d276f6ccb8f100133` adds BSF substrate mass-balance translation for the Fitriana Surabaya–Sidoarjo case and treatment-level separation of substrate reduction vs larval feed conversion for Asiry et al. 2026. Focused assertions are committed; exact-SHA CI has not yet returned. The last verified code/test checkpoint remains `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a`, run `52266543164`.
+- Fitriana 14-day case translation: 226.216 t wet substrate; 98.46 t measured wet larvae+frass; 36.75 t dry outputs. The 127.756 t arithmetic remainder is explicitly unallocated and is not labelled residue or process loss. Asiry treatment rows keep substrate reduction and feed conversion as distinct metrics. No recipes, HPP, CAPEX, price, fertilizer credit or runtime/game parameters promoted. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-substrate-output-translation.md`.
 
 - Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a` passed exact-SHA GitHub Actions run [`52266543164`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52266543164): all 30 workflow steps succeeded, including commodity translation-progress accounting and BPS vannamei evidence regressions, standalone Node suites, browser smoke and E2E. Later documentation-only commits follow this tested SHA.
 - Commodity translation progress is now reported in separate stages: 60/60 research profiles; 60/60 source-key links; 43/60 research-to-model preview artifacts; 25/60 game-price band previews (all approval-pending); 0 remaining basic research-profile gaps. Complete Tier 1–4 validation remains 0/60. This is a computed, regression-tested distinction; see `docs/01-governance/commit-reports/2026-12-28-commodity-translation-progress-accounting.md`.
