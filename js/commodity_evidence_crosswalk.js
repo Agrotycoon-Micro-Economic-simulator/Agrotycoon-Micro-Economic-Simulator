@@ -945,14 +945,15 @@
             kWhPerKgInitialWetInput:condition.totalEnergyKWh/design.batchMassKg,
             kWhPerKgFinalDryProduct:condition.totalEnergyKWh/finalProductKg,
             kWhPerKgWaterRemoved:condition.totalEnergyKWh/waterRemovedKg,
-            denominatorBasis:"12_kg_initial_wet_larvae_batch; dry_matter_conserved_assumption"
+            denominatorBasis:"12_kg_initial_wet_larvae_batch; dry_matter_conserved_assumption",
+            calibrationEligible:false,commercialTransferEligible:false
           }));
           return Object.freeze({...study,
             derivedMassBalance:Object.freeze({dryMatterKg,estimatedFinalProductKg:finalProductKg,estimatedWaterRemovedKg:waterRemovedKg,
               assumption:"dry matter conserved; no solids loss or sampling loss; derived from 12 kg at 64.83% initial and 10% final wet-basis moisture",
               massBalanceEligibleForRuntime:false}),
             derivedEnergyConditions:Object.freeze(conditions),
-            comparableCommercialEnergyEligible:false,runtimeEligible:false,gameParameterApproved:false,
+            comparableCommercialEnergyEligible:false,commercialEnergyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false,
             interpretation:"study-specific engineering energy translation only; retain each temperature/rotation condition separately"});
         }
         if(study.studyId==="IPB-ROTARY-DRYER-MAGGOT-PERFORMANCE-ALGHIFARI-2026"){
@@ -962,7 +963,7 @@
               actualOperationalCapacityKgPerBatch:best.actualOperationalCapacityKgPerBatch,
               theoreticalCapacityKgPerBatch:study.design.nominalTheoreticalCapacityKgPerBatch,
               energyPerBatchKWh:null,energyPerKgOutputKWh:null}),
-            comparableDryingCostEligible:false,runtimeEligible:false,gameParameterApproved:false});
+            comparableDryingCostEligible:false,energyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false});
         }
         return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
       })),
