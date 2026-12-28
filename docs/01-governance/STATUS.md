@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80
-latest_code_candidate_sha: 30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80
-candidate_ci_run_id: 52260446118
+latest_code_test_sha: 01411d2eaf1fc1cc30ea7196b82281a825e333df
+latest_code_candidate_sha: 01411d2eaf1fc1cc30ea7196b82281a825e333df
+candidate_ci_run_id: 52265902856
 candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: 1f1aaeb2262283ffc7cb7472225215ec26a1d775
@@ -14,9 +14,9 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52260446118
+latest_ci_run_id: 52265902856
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-kementan-january-2026-producer-price-supplement.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-28-commodity-translation-progress-accounting.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
@@ -25,6 +25,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ## Latest verified checkpoint — 28 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`. Code/test SHA `736f89b9fd44a544c5492d783483c1a370069bc6` passed exact-SHA GitHub Actions run [`52249300377`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52249300377): standalone Node regression, browser smoke and E2E all succeeded.
+- Commodity translation progress audit corrected the misleading single zero: 60 catalogue rows; 59/60 research profiles; 59/60 source-key-linked after stale-key cleanup; 43/60 research-to-model preview artifacts; 25/60 game-price band previews (all approval-pending); 1 research gap (`udang_vaname`). Complete Tier 1–4 validation remains 0/60. This distinction is now computed and regression-tested; see `docs/01-governance/commit-reports/2026-12-28-commodity-translation-progress-accounting.md`.
 - Kementan Pusdatin producer-price evidence now includes a separate January 2026 latest observation for five series from the February 2026 bulletin. Live-animal unit label remains different from the 2025 compilation (Rp/kg/BH vs Rp/Kg/BT); both are preserved without semantic normalization. No runtime/game parameter promotion. Report: `docs/01-governance/commit-reports/2026-12-28-kementan-january-2026-producer-price-supplement.md`.
 - BSF research inventory: **8 feeding trials, 7 nutrient/composition studies, 2 substrate studies, 2 processing studies and 1 international model-based economic study**. Canonical production recipe registry v1.4.0: **133 source records / 0 recipes**.
 - Separate Indonesia datasets cover Q4 2026 PLN business electricity tariffs; 7 dryer asking-price observations; 15 biodigester/compost/waste-processing listings; **19** monthly UMP/UMK observations for 2026–2027; **23** selected Jabar 2026 UMSK rows; **7** selected Jabar 2027 UMSK rows; and BPJS/THR/overtime payroll rules.
