@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,133);
+ assert.equal(result.sourceCount,135);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -684,19 +684,29 @@ test('West Sumatra broiler financial study preserves CAPEX, per-cycle costs and 
 
 
 test('BSF maggot production economics and broiler feeding trials remain separate research-only evidence',()=>{
- const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2','ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7','ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084','ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4','ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24','ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6'];
- for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.equal(source.applicabilityScope,'direct_observation');}
+ const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2','ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7','ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084','ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4','ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24','ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6','GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023','DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025'];
+ for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.ok(['direct_observation','related_input'].includes(source.applicabilityScope));}
+  const grauSource=registry.sourceRecords.find(x=>x.sourceRecordId==='GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023');
+  assert.ok(grauSource.claims.some(x=>x.claimId==='BSF-GRAU-TIMEMOTION-C01'&&x.operationalEligibility==='research_only'));
+  assert.ok(grauSource.claims.some(x=>x.claimId==='BSF-GRAU-UTILITY-GAP-C01'&&x.operationalEligibility==='blocked'));
+  const ducaSource=registry.sourceRecords.find(x=>x.sourceRecordId==='DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025');
+  assert.ok(ducaSource.claims.some(x=>x.claimId==='BSF-DUCA-MILL-NAMEPLATE-C01'&&x.status==='conflict'));
+  assert.ok(ducaSource.claims.some(x=>x.claimId==='BSF-DUCA-PELLETIZING-GAP-C01'&&x.operationalEligibility==='blocked'));
  const nutrientSource=registry.sourceRecords.find(x=>x.sourceRecordId==='ACADEMIC-BSF-AME-CHOBANOVA-2024-POULTRY-3-3');
  const economicSource=registry.sourceRecords.find(x=>x.sourceRecordId==='ACADEMIC-BSF-BROILER-ECONOMICS-LEIPERTZ-2024-PS-103-12');
  assert.ok(nutrientSource);assert.equal(nutrientSource.sourceType,'academic_publication');assert.equal(nutrientSource.sourceContext,'academic_study');assert.equal(nutrientSource.applicabilityScope,'related_input');
  assert.ok(economicSource);assert.equal(economicSource.sourceType,'academic_publication');assert.equal(economicSource.sourceContext,'academic_study');assert.equal(economicSource.applicabilityScope,'related_input');
  const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json'),'utf8'));
- assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,8);assert.equal(data.nutrientStudies.length,7);assert.equal(data.substrateStudies.length,2);assert.equal(data.processingStudies.length,2);assert.equal(data.economicStudies.length,1);
+ assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,8);assert.equal(data.nutrientStudies.length,7);assert.equal(data.substrateStudies.length,2);assert.equal(data.processingStudies.length,4);assert.equal(data.economicStudies.length,1);
  assert.equal(data.nutrientStudies[4].testProducts[3].estimatedChitinGPerKgDM,59);assert.equal(data.nutrientStudies[5].products[1].proteinSolubilizationPct,38.4);
  assert.equal(data.nutrientStudies[6].chitinResults.table1PctDryBasis.portuguesePupae.mean,13.05);
  assert.equal(data.nutrientStudies[6].chitinResults.narrativePctDryBasis.portuguesePupae,13.80);assert.equal(data.processingStudies[0].conditions[8].totalEnergyKWh,9.328);
  assert.equal(data.processingStudies[1].reportedBestCondition.actualOperationalCapacityKgPerBatch,4);
  assert.equal(data.processingStudies[1].reportedBestCondition.reportedHppIDRPerKg,26316);
+  assert.equal(data.processingStudies[2].studyId,'GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023');
+  assert.equal(data.processingStudies[2].timeMotionRows[7].hours,0.030);
+  assert.equal(data.processingStudies[3].studyId,'DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025');
+  assert.deepEqual(data.processingStudies[3].inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae,[142,178]);
  assert.equal(data.substrateStudies[0].cycleBasis.cycleDays,14);
  assert.equal(data.substrateStudies[1].performance.feedConversionGFeedPerGGain[4],9.82);
  assert.equal(data.substrateStudies[1].chitinPctDryBasis.stageBySubstrate[6].mean,7.92);
