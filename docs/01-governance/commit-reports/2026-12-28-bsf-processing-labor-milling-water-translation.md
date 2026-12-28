@@ -41,7 +41,7 @@ No source reviewed in this change reports a compatible feed pelletizer electrici
 ## Translation and derived checks
 - Duca organic-residue milling: 142/1000 = 0.142 and 178/1000 = 0.178 kWh/kg fresh larvae (LCA functional-unit normalization only).
 - Conditional machine-side reference only: if 2.2 kWh denotes one operating-hour consumption at 100 kg/hour, 2.2/100 = 0.022 kWh/kg organic-residue input. The paper does not explicitly state that time basis. The separate 0.142–0.178 kWh/kg figure is per fresh-larvae output; no cross-denominator ratio is calculated.
-- Ratios: 0.142/0.022 = 6.454545; 0.178/0.022 = 8.090909. Preserve as a source conflict; no capacity-based reconciliation.
+- Do not compute an energy-intensity ratio between these values: the LCA inventory is per kg fresh-larvae output, while the machine throughput is per kg organic-residue input, and the 2.2 kWh time basis is unstated.
 - Duca cleaning water remains 2.19–2.64 kg per tonne fresh larvae. No conversion to total process water or blanching water.
 - Grau time-motion values remain attached to their own denominators. No labor cost is calculated because applicable contract wage, employment category, local wage mapping and payroll burden per process step are not present in that study.
 - No current Indonesian energy tariff is applied to the Italian LCA inventory.
@@ -54,7 +54,7 @@ No source reviewed in this change reports a compatible feed pelletizer electrici
 - Regression tests updated in `tests/broiler-academic-translation.test.js`, `tests/livestock-cost-structure.test.js`, `tests/production-recipe-registry-runtime.test.js`, and `tests/production-recipe-registry-schema.test.js`.
 
 ## Verification and gates
-- Exact-SHA GitHub Actions run `52280623545` passed on code/test SHA `94e8bb01e082b674f8f175aa656e386de4e4464d`, including all standalone Node suites, browser smoke and E2E.
+- Exact-SHA GitHub Actions run `52281217724` passed on code/test SHA `35b2f74720f3f3f3897d9e728399d4c0d42b45b8`, including all standalone Node suites, browser smoke and E2E.
 - Registry validation: 135 source records / 0 recipes; recipe execution remains blocked.
 - No HPP, CAPEX default, equipment energy runtime coefficient, pelletizing coefficient, blanching-water coefficient, game price or runtime parameter was promoted.
 - BSF processing evidence remains research-only; strict commodity Tier 1–4 validation remains 0/60. TODO percentages are unchanged.
