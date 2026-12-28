@@ -63,3 +63,23 @@ test("crosswalk exposes only exact commodity mappings and leaves other records s
 });
 
 console.log("PASS: Kementan Pusdatin 2025 monthly series preserve provenance, exact source units, safe mappings and non-runtime gates.");
+
+test("February 2026 Kementan bulletin adds a separate January 2026 producer observation and preserves the unit-label conflict", () => {
+  const dataset = data.kementanPusdatinLivestockProducerPrices2025;
+  assert.equal(dataset.latestObservationSource.period, "2026-01");
+  assert.match(dataset.latestObservationSource.unitDiscrepancy, /BT.*BH/);
+  const expected = {
+    sapi: [55809, "Rp/kg/BH"],
+    ayam_broiler: [24278, "Rp/kg/BH"],
+    ayam_buras: [54468, "Rp/kg/BH"],
+    telur_ayam_ras: [26633, "Rp/Kg"],
+    telur_ayam_buras: [2479, "Rp/Butir"]
+  };
+  assert.equal(dataset.latestObservations.length, 5);
+  for (const row of dataset.latestObservations) {
+    assert.equal(row.period, "2026-01");
+    assert.deepEqual([row.value, row.unit], expected[row.key]);
+    assert.equal(row.runtimeEligible, false);
+    assert.equal(row.gameParameterApproved, false);
+  }
+});
