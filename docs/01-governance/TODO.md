@@ -759,3 +759,6 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 - A first focused test exposed a mismatch between the preview mapper's expected study identifiers and the canonical registry's `sourceRecordId`; corrected the mapper and tests to use the existing canonical IDs and field names. Corrected the IPB theoretical-capacity field mapping as well.
 - Exact-SHA CI run 52255033340 succeeded on SHA 175d35c9c6bd260edecdc4162d39b6b9cf4fe33c. Final mapping correction SHA 659f7deee6c7abd33980c779f8e6684e6aa39ee1 is under exact-SHA CI run 52255108502 (pending at this update).
 - No AT progress percentages changed; no runtime/game parameter, recipe, HPP, CAPEX or commercial energy coefficient promoted.
+
+
+- **CI reconciliation 2026-12-28:** final BSF dryer translation SHA `659f7deee6c7abd33980c779f8e6684e6aa39ee1` passed exact-SHA Actions run `52255108502` (all 29 steps, including focused BSF regression, standalone suites, browser smoke and E2E). Earlier failed intermediate runs remain recorded; no task percentage changed.
