@@ -29,4 +29,4 @@ Printed changes vs Dec 2025 / Jan 2025 respectively: sapi -0.01% / +9.28%; broil
 - Existing `REAL_ECONOMIC_DATA` mirror exposes `latestObservationSource` and `latestObservations`.
 - Regression covers all five values, exact unit strings, period, explicit non-runtime gates and BT/BH warning.
 - Initial CI run 52260332626 failed because the mirror omitted two explicit false gate fields; correction added both fields. Do not treat the failed run as verification.
-- Corrected exact-SHA CI is being run on `30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80`; result must be checked before marking verified.
+- Corrected exact-SHA GitHub Actions run `52260446118` passed on `30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80`; all 29 workflow steps succeeded, including the focused Kementan regression, standalone Node suites, browser smoke and E2E. The initial failed run remains recorded as a corrected test defect, not hidden.
