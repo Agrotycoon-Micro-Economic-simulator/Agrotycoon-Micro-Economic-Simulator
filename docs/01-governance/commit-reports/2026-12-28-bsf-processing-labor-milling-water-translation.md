@@ -27,11 +27,11 @@ Duca, Boakye-Yiadom, Foppa Pedretti & Ilari (2025), *Sustainability* 17, 9651, D
 
 Table 2 reports:
 - Organic-residue mill electricity: 142–178 kWh/t fresh larvae, equivalent to 0.142–0.178 kWh/kg fresh larvae on the paper's stated functional-unit denominator.
-- Table 2 labels the mill as 2.2 kWh (100 kg/h), but does not state the time basis for 2.2 kWh. Only if 2.2 kWh means one operating-hour consumption would the conditional reference be 2.2/100 = 0.022 kWh/kg; the reported 0.142–0.178 kWh/kg is then 6.454545–8.090909 times that conditional value. Do not relabel the source's 2.2 kWh as a verified 2.2 kW nameplate rating.
+- Table 2 labels the mill as 2.2 kWh (100 kg/h), but does not state the time basis for 2.2 kWh. Only if 2.2 kWh means one operating-hour consumption would the conditional machine-side intensity be 0.022 kWh/kg organic-residue input. The LCA inventory's 0.142–0.178 kWh/kg denominator is fresh-larvae output, not organic-residue input; these values are not comparable without a residue-to-larvae mass flow. Do not relabel the source's 2.2 kWh as a verified 2.2 kW nameplate rating.
 - Cleaning water: 2.19–2.64 kg/t fresh larvae. Retain as kg/t; it is cleaning water, not blanching, substrate hydration or total process water.
 - Equipment lifetime: mill 10 years and multidimensional sieve 15 years in this pilot LCA inventory.
 
-The study methods state that residues are milled and mixed before feeding larvae. Therefore, this mill is organic-residue pre-processing, not post-harvest dried-larvae meal grinding. The energy inventory versus conditional-rate comparison is preserved as a time-basis ambiguity/conflict; neither figure is selected as a calibration value. The pilot is in Italy and is not an Indonesian utility-cost benchmark. No Indonesian tariff conversion is applied.
+The study methods state that residues are milled and mixed before feeding larvae. Therefore, this mill is organic-residue pre-processing, not post-harvest dried-larvae meal grinding. The inventory and machine-side observations are preserved separately because the 2.2 kWh time basis is unspecified and their mass denominators differ; no energy-intensity ratio is considered valid. Neither figure is selected as a calibration value. The pilot is in Italy and is not an Indonesian utility-cost benchmark. No Indonesian tariff conversion is applied.
 
 ### 3. Blanching and pelletizing gaps
 Mungchu et al. 2026 report boiling-water blanching at approximately 100°C for 10–15 seconds before a 12 kg dryer batch. Water volume is not reported. The Surabaya study also describes boiling-water sanitising without a per-kg water quantity. The two records do not provide a defensible blanching-water coefficient.
@@ -40,7 +40,7 @@ No source reviewed in this change reports a compatible feed pelletizer electrici
 
 ## Translation and derived checks
 - Duca organic-residue milling: 142/1000 = 0.142 and 178/1000 = 0.178 kWh/kg fresh larvae (LCA functional-unit normalization only).
-- Conditional reference only: if 2.2 kWh denotes one operating-hour consumption at 100 kg/hour, 2.2/100 = 0.022 kWh/kg. The paper does not explicitly state that time basis.
+- Conditional machine-side reference only: if 2.2 kWh denotes one operating-hour consumption at 100 kg/hour, 2.2/100 = 0.022 kWh/kg organic-residue input. The paper does not explicitly state that time basis. The separate 0.142–0.178 kWh/kg figure is per fresh-larvae output; no cross-denominator ratio is calculated.
 - Ratios: 0.142/0.022 = 6.454545; 0.178/0.022 = 8.090909. Preserve as a source conflict; no capacity-based reconciliation.
 - Duca cleaning water remains 2.19–2.64 kg per tonne fresh larvae. No conversion to total process water or blanching water.
 - Grau time-motion values remain attached to their own denominators. No labor cost is calculated because applicable contract wage, employment category, local wage mapping and payroll burden per process step are not present in that study.
