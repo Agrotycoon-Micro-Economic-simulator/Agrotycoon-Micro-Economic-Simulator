@@ -1166,6 +1166,22 @@
             electricityWater:dairyCostShares.electricityWater,medicines:dairyCostShares.medicines,
             fuelLubricants:dairyCostShares.fuelLubricants}
         }):null;
+      const gamePricePreviewAvailable=!!(translatedProducerGameBandPreview||translatedGameBandPreview);
+      const researchTranslationArtifactAvailable=!!(
+        (annualProductionEvidence&&annualProductionEvidence.length) ||
+        utpCostScalePreview || utpLivestockCostPerHeadPreview ||
+        broilerAcademicTranslationPreview || utlOilPalmCostTranslationPreview ||
+        livestockCostCompositionPreview || livestockEnterpriseCostCompositionPreview ||
+        dairyEnterpriseCostCompositionPreview || livestockDairyEnterpriseEvidence ||
+        kementanPusdatinLivestockPricePreview
+      );
+      const translationWorkStatus=gamePricePreviewAvailable
+        ?"game_price_translation_preview_available"
+        :researchTranslationArtifactAvailable
+          ?"research_to_model_translation_preview_available"
+          :hasAnyResearch
+            ?"research_mapped_translation_pending"
+            :"research_gap";
       return Object.freeze({
         commodityId:item.id,name:item.name,category:item.category,
         gameAnchorPrice:Number.isFinite(anchor)&&anchor>0?anchor:null,
@@ -1216,6 +1232,9 @@
         agronomyEvidenceStatus:item.agronomyEvidenceStatus||"butuh_riset_lanjutan",
         agronomyProductionEvidence:agronomyEvidence?Object.freeze(Object.assign({},agronomyEvidence)):null,
         translationReady:false,
+        translationWorkStatus,
+        gamePricePreviewAvailable,
+        researchTranslationArtifactAvailable,
         blockingReason:"Independent game anchor approval plus like-for-like verified price observations and unit calibration are required.",
         note:evidence.note
       });
@@ -1255,7 +1274,15 @@
         blockingReason:"No matching runtime commodity ID; do not create or rename runtime IDs without owner-approved inventory/save migration.",
         source:(root.REAL_ECONOMIC_DATA||{}).kementanProducerPrices2024.source.url,
         record:Object.freeze(record)}));
-    return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:0,
+    return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:rows.filter(row=>row.translationReady===true).length,
+      translationWorkSummary:Object.freeze({
+        researchMappedCommodityCount:rows.filter(row=>row.sourceKeyIntegrity&&row.sourceKeys.length>0).length,
+        researchToModelPreviewCommodityCount:rows.filter(row=>row.researchTranslationArtifactAvailable).length,
+        gamePricePreviewCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable).length,
+        ownerApprovalPendingCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable&&row.translationReady!==true).length,
+        researchGapCommodityCount:rows.filter(row=>row.translationWorkStatus==="research_gap").length,
+        fullyValidatedTier1To4CommodityCount:rows.filter(row=>row.tier1To4ValidationStatus==="validated").length
+      }),
       unmappedResearchRecords:Object.freeze(unmappedResearchRecords),
       utpCropBenchmarkRecordCount:Object.keys(utpCropRecords).length,
       annualProductionEvidenceCommodityCount:rows.filter(row=>row.annualProductionEvidence.length>0).length,
