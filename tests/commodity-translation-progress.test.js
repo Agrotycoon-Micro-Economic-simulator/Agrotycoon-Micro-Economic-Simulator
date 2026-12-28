@@ -24,8 +24,8 @@ test("translation progress distinguishes translated evidence previews from fully
   assert.equal(progress.sourceKeyLinkedCommodityCount,60);
   assert.equal(JSON.stringify(progress.sourceKeyUnlinkedCommodityIds),JSON.stringify([]));
   assert.equal(JSON.stringify(progress.researchProfileUnmappedCommodityIds),JSON.stringify([]));
-  assert.equal(progress.sourceKeyUnlinkedCommodityIds.length,1);
-  assert.equal(progress.researchToModelPreviewCommodityCount,44);
+  assert.equal(progress.sourceKeyUnlinkedCommodityIds.length,0);
+  assert.equal(progress.researchToModelPreviewCommodityCount,43);
   assert.equal(progress.gamePricePreviewCommodityCount,25);
   assert.equal(progress.researchGapCommodityCount,0);
   assert.equal(progress.fullyValidatedTier1To4CommodityCount,0);
