@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 834d8d7d79b5ca8d44aa17be391ad85a3bad994e
-latest_code_candidate_sha: 834d8d7d79b5ca8d44aa17be391ad85a3bad994e
-candidate_ci_run_id: 52273351465
+latest_code_test_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
+latest_code_candidate_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
+candidate_ci_run_id: 52273589295
 candidate_ci_status: in_progress
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
@@ -24,7 +24,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 ## Latest verified checkpoint — 28 December 2026
 - BSF substrate translation candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`. The earlier floating-point assertion failure on `d5ad290` was corrected by rounding derived mass sums and remainders to eight decimal places.
-- New BSF dryer electricity-cost candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` adds a Q4 2026 PLN B-2/TR marginal electricity-cost scenario to the existing Mungchu rotating-tray dryer study translation. It calculates per-batch and per-estimated-final-product electricity costs across all nine conditions. Exact-SHA workflow run `52273351465` is in progress; do not claim this latest addition passed until completion.
+- New BSF dryer electricity-cost candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` adds a Q4 2026 PLN B-2/TR marginal electricity-cost scenario to the existing Mungchu rotating-tray dryer study translation. It calculates per-batch and per-estimated-final-product electricity costs across all nine conditions. Exact-SHA workflow run `52273351465` failed only at an existing energy-intensity assertion whose tolerance was tighter than the newly rounded eight-decimal preview. The assertion tolerance is corrected in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`; its workflow run `52273589295` is queued. Do not claim success until it completes.
 - Mungchu 12 kg wet batch at 64.83% initial moisture and 10% final moisture gives 4.2204 kg calculated dry matter, 4.689333 kg estimated final product and 7.310667 kg estimated water removal, assuming dry-matter conservation. Under the conditional B-2/TR regular rate Rp1,444.70/kWh, the 60 C / 10 rpm condition uses 9.35 kWh and translates to Rp13,507.95 per batch or Rp2,880.57 per estimated kg final product. This is marginal energy only; regular minimum billing, PPJ, fees and actual customer-class selection remain separate.
 - IPB 2026 rotary dryer evidence remains separate: actual 4 kg/batch vs theoretical 22.81 kg/batch, 9.08% final moisture, reported HPP Rp26,316/kg and BEP 263 kg/year. Detailed HPP and energy components are unavailable from the accessible abstract; do not reconcile against Mungchu energy scenario.
 - No runtime/game parameter, HPP, recipe, dryer capacity or tariff class is promoted. BSF recipe registry remains 133 source records / 0 validated recipes; TODO percentages unchanged. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-dryer-electricity-cost-translation.md`.
