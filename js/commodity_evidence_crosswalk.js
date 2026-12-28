@@ -644,27 +644,62 @@
     return Object.freeze({status:"historical_producer_consumer_series_translated_to_same_year_regional_factors",source:Object.freeze(Object.assign({},bundle.source||{})),period:Object.freeze(Object.assign({},bundle.period||{})),sourceAttributionConflict:bundle.sourceAttributionConflict||null,producerDefinition:bundle.producerDefinition||null,consumerDefinition:bundle.consumerDefinition||null,series:Object.freeze(series),producerSeriesCount:series.filter(row=>row.marketStage.startsWith("producer")).length,consumerSeriesCount:series.filter(row=>row.marketStage.startsWith("consumer")).length,crossStageMarginCalculated:false,crossStageComparability:"not_calculated_liveweight_vs_meat_yield_and_processing_loss_not_supplied",runtimePriceApplied:false,gamePriceParameterApproved:false,translationReady:false,runtimeEligible:false,sourceObservationMutated:false});
   }
   // Kementan Pusdatin national monthly series; preserve source units and never derive regional factors.
+  // Kementan Pusdatin 2025 national monthly producer prices. Preserve native units;
+  // local summaries are audit statistics, never regional factors or game-price bounds.
   function buildKementanPusdatinLivestockPricePreview(data,commodityId){
     const dataset=data&&data.kementanPusdatinLivestockProducerPrices2025;
-    if(!dataset||!Array.isArray(dataset.records))return null;
+    if(!dataset||!Array.isArray(dataset.records)||!Array.isArray(dataset.periods))return null;
     const mapping={ayam_broiler:"ayam_pedaging",telur_ayam_ras:"ayam_petelur"};
     const selected=dataset.records.filter(record=>commodityId==null||mapping[record.key]===commodityId);
     if(commodityId!=null&&!selected.length)return null;
-    const records=selected.map(record=>Object.freeze({
-      recordKey:record.key,commodityLabel:record.label,mappedCommodityId:mapping[record.key]||null,
-      productForm:record.stage==="producer_live_animal"?"live_animal_form_unspecified":"eggs",
-      sourceUnit:record.unit,marketStage:record.stage,geography:"Indonesia_national",
-      baseline:Object.freeze(Object.assign({},record.baseline)),
-      monthlyObservations:Object.freeze(dataset.periods.map((period,index)=>Object.freeze({period,value:record.values[index],unit:record.unit}))),
-      source:Object.freeze(Object.assign({},dataset.source)),
-      translationUse: mapping[record.key]===commodityId&&commodityId!=null?"national_same_stage_observation_only":"source_only_unmapped_no_inference",
-      runtimeEligible:false,gameParameterApproved:false,regionalFactorCalculated:false,
-      unitConversionApplied:false,sourceObservationMutated:false
-    }));
+    const round=n=>Number(n.toFixed(8));
+    const records=selected.map(record=>{
+      const values=Array.isArray(record.values)?record.values:[];
+      const monthlyObservations=dataset.periods.map((period,index)=>Object.freeze({
+        period,value:Number.isFinite(values[index])?values[index]:null,unit:record.unit
+      }));
+      const observed=monthlyObservations.filter(row=>Number.isFinite(row.value)&&row.value>0);
+      const minimum=observed.length?observed.reduce((a,b)=>b.value<a.value?b:a):null;
+      const maximum=observed.length?observed.reduce((a,b)=>b.value>a.value?b:a):null;
+      const arithmeticMean=observed.length?round(observed.reduce((sum,row)=>sum+row.value,0)/observed.length):null;
+      const monthToMonthChanges=monthlyObservations.map((row,index)=>{
+        const previous=index?monthlyObservations[index-1]:null;
+        return Object.freeze({period:row.period,changePct:previous&&Number.isFinite(previous.value)&&previous.value>0&&Number.isFinite(row.value)
+          ?round((row.value/previous.value-1)*100):null});
+      });
+      const last=monthlyObservations[monthlyObservations.length-1];
+      const previous=monthlyObservations[monthlyObservations.length-2];
+      const baseline=record.baseline||null;
+      return Object.freeze({
+        recordKey:record.key,commodityLabel:record.label,mappedCommodityId:mapping[record.key]||null,
+        mappingStatus:mapping[record.key]?"exact_catalog_species_and_market_stage":"unmapped_source_record_preserved",
+        productForm:record.stage==="producer_live_animal"?"live_animal_form_unspecified":"eggs",
+        sourceUnit:record.unit,marketStage:record.stage,geography:"Indonesia_national",
+        baseline:baseline?Object.freeze(Object.assign({},baseline)):null,
+        monthlyObservations:Object.freeze(monthlyObservations),
+        derivedAudit:Object.freeze({
+          observedMonthCount:observed.length,expectedMonthCount:dataset.periods.length,
+          arithmeticMeanOfObservedMonths:arithmeticMean,meanIsNotPublishedAnnualAverage:true,
+          minimum:minimum?Object.freeze({period:minimum.period,value:minimum.value}):null,
+          maximum:maximum?Object.freeze({period:maximum.period,value:maximum.value}):null,
+          lastMonthVsPreviousMonthPct:last&&previous&&Number.isFinite(last.value)&&Number.isFinite(previous.value)&&previous.value>0
+            ?round((last.value/previous.value-1)*100):null,
+          lastMonthVsBaselinePct:last&&baseline&&Number.isFinite(last.value)&&Number.isFinite(baseline.value)&&baseline.value>0
+            ?round((last.value/baseline.value-1)*100):null,
+          changes:Object.freeze(monthToMonthChanges)
+        }),
+        source:Object.freeze(Object.assign({},dataset.source)),
+        translationUse:mapping[record.key]===commodityId&&commodityId!=null
+          ?"national_same_stage_observation_only":"source_only_unmapped_no_inference",
+        runtimeEligible:false,gameParameterApproved:false,regionalFactorCalculated:false,
+        unitConversionApplied:false,sourceObservationMutated:false
+      });
+    });
     return Object.freeze({status:"research_only_national_monthly_producer_price_preview",
       commodityId:commodityId||null,source:Object.freeze(Object.assign({},dataset.source)),
       periods:Object.freeze(dataset.periods.slice()),records:Object.freeze(records),
       sourceRecordCount:records.length,nationalSeriesOnly:true,regionalFactorsCalculated:false,
+      annualMeanIsOfficial:false,priceBoundsDerived:false,unitConversionsApplied:false,
       runtimePriceApplied:false,gameParameterApproved:false,runtimeEligible:false});
   }
   // Normalize exact BPS UTP per-head livestock observations using the existing denominator helper.
