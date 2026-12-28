@@ -1169,10 +1169,9 @@
       const gamePricePreviewAvailable=!!(translatedProducerGameBandPreview||translatedGameBandPreview);
       const researchTranslationArtifactAvailable=!!(
         (annualProductionEvidence&&annualProductionEvidence.length) ||
-        utpCostScalePreview || utpLivestockCostPerHeadPreview ||
+        utpCropBenchmarkEvidence || utpLivestockCostPerHeadPreview ||
         broilerAcademicTranslationPreview || utlOilPalmCostTranslationPreview ||
-        livestockCostCompositionPreview || livestockEnterpriseCostCompositionPreview ||
-        dairyEnterpriseCostCompositionPreview || livestockDairyEnterpriseEvidence ||
+        livestockCostStructureEvidence || livestockEnterpriseCensusEvidence ||
         kementanPusdatinLivestockPricePreview
       );
       const translationWorkStatus=gamePricePreviewAvailable
