@@ -21,7 +21,24 @@
       "Do not infer BT expansion, liveweight conversion, carcass conversion, regional prices, farm-specific transaction price, or downstream retail price.",
       "Arithmetic means are locally computed unweighted means of twelve displayed monthly values; they are not published official annual averages and must not replace monthly records.",
       "The table's December-on-December growth rates are preserved as printed and differ from December-vs-January calculations."
-    ]
+    ],
+    "latestObservationSupplement": {
+      "publisher": "Pusat Data dan Sistem Informasi Pertanian, Kementerian Pertanian",
+      "publication": "Statistik Terkini Ekonomi Pertanian — Februari 2026",
+      "table": "Tabel 49",
+      "printedPage": 58,
+      "pdfPage": 72,
+      "sourceAttribution": "Ditjen PKH / SIMPONTANAK (as printed)",
+      "downloadDate": "2026-02-18",
+      "url": "https://satudata.pertanian.go.id/assets/docs/publikasi/Statistik_Terkini_EKonomi_Pertanian_Februari_2026_sign.pdf",
+      "referencePeriod": "2026-01",
+      "sourceQuality": "official_kementan_pdf_table_transcribed",
+      "notes": [
+        "Single-month supplement only; does not replace or extend the original 2025 dataset period.",
+        "Live-animal unit is printed Rp/kg/BH in this February 2026 edition, whereas the January 2026 edition's 2025 compilation printed Rp/Kg/BT. Preserve both literal labels; no semantic equivalence or normalization is assumed.",
+        "Values are producer-price observations, not consumer/retail prices, HPP or game parameters."
+      ]
+    }
   },
   "records": [
     {
@@ -113,7 +130,14 @@
         "meanIsNotPublishedAnnualAverage": true
       },
       "runtimeEligible": false,
-      "gameParameterApproved": false
+      "gameParameterApproved": false,
+      "latestObservation": {
+        "period": "2026-01",
+        "value": 55809,
+        "unit": "Rp/kg/BH",
+        "runtimeEligible": false,
+        "gameParameterApproved": false
+      }
     },
     {
       "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-AYAM_BROILER",
@@ -204,7 +228,14 @@
         "meanIsNotPublishedAnnualAverage": true
       },
       "runtimeEligible": false,
-      "gameParameterApproved": false
+      "gameParameterApproved": false,
+      "latestObservation": {
+        "period": "2026-01",
+        "value": 24278,
+        "unit": "Rp/kg/BH",
+        "runtimeEligible": false,
+        "gameParameterApproved": false
+      }
     },
     {
       "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-AYAM_BURAS",
@@ -295,7 +326,14 @@
         "meanIsNotPublishedAnnualAverage": true
       },
       "runtimeEligible": false,
-      "gameParameterApproved": false
+      "gameParameterApproved": false,
+      "latestObservation": {
+        "period": "2026-01",
+        "value": 54468,
+        "unit": "Rp/kg/BH",
+        "runtimeEligible": false,
+        "gameParameterApproved": false
+      }
     },
     {
       "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-TELUR_AYAM_RAS",
@@ -386,7 +424,14 @@
         "meanIsNotPublishedAnnualAverage": true
       },
       "runtimeEligible": false,
-      "gameParameterApproved": false
+      "gameParameterApproved": false,
+      "latestObservation": {
+        "period": "2026-01",
+        "value": 26633,
+        "unit": "Rp/Kg",
+        "runtimeEligible": false,
+        "gameParameterApproved": false
+      }
     },
     {
       "recordId": "KEMENTAN-PUSDATIN-2025-LIVESTOCK-PRODUCER-TELUR_AYAM_BURAS",
@@ -477,7 +522,14 @@
         "meanIsNotPublishedAnnualAverage": true
       },
       "runtimeEligible": false,
-      "gameParameterApproved": false
+      "gameParameterApproved": false,
+      "latestObservation": {
+        "period": "2026-01",
+        "value": 2479,
+        "unit": "Rp/Butir",
+        "runtimeEligible": false,
+        "gameParameterApproved": false
+      }
     }
   ]
 }
