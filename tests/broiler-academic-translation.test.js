@@ -16,6 +16,7 @@ for (const file of [
   "market_chain.js",
   "market_prices.js",
   "market_reference.js",
+  "staff.js",
   "commodity_evidence_crosswalk.js"
 ]) {
   const filename = path.join(__dirname, "..", "js", file);
@@ -69,6 +70,17 @@ assert.equal(upi.annualRunRate.outputMatchesPublishedAnnualOutput, true);
 assert.equal(upi.productionInputIntensity.maggotKgPerKgFeedOutput, 0.5);
 assert.equal(upi.productionInputIntensity.maggotMassBasis, "not_specified_fresh_or_dried");
 assert.equal(upi.productionInputIntensity.recipeEligible, false);
+assert.equal(upi.laborIntensity.reportedWorkers, 4);
+assert.equal(upi.laborIntensity.totalLaborHoursPerDay, 21.6668);
+assert.equal(upi.laborIntensity.laborHoursPerBatch, 10.8334);
+assert.equal(upi.laborIntensity.totalLaborHoursPerYear, 5200.032);
+assert.equal(upi.laborIntensity.laborHoursPerKgFeed, 0.433336);
+assert.equal(upi.laborIntensity.wageBenchmark2027.amountRp, 3277270.34);
+assert.equal(upi.laborIntensity.conditionalMonthlyWageReferences.microSmallAgreementFloorPerWorkerRp, 1638635.17);
+assert.equal(upi.laborIntensity.conditionalMonthlyWageReferences.nonMicroSmallUmkPerWorkerRp, 3277270.34);
+assert.equal(upi.laborIntensity.wageCostRpPerKg, null);
+assert.equal(upi.laborIntensity.wageCostStatus, "blocked_worker_contract_hours_and_business_scale_not_reported");
+assert.equal(upi.laborIntensity.runtimeEligible, false);
 assert.equal(upi.financialModel.annualCashFlow.length, 11);
 assert.equal(upi.financialModel.annualCashFlow[1].revenueRp, 142800000);
 assert.equal(upi.financialModel.annualCashFlow[1].costRp, 139858896);
