@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 9beae7b999985a42a5d766b2c8236d65f77a14db
-latest_code_candidate_sha: 9beae7b999985a42a5d766b2c8236d65f77a14db
-candidate_ci_run_id: 52256520000
+latest_code_test_sha: 30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80
+latest_code_candidate_sha: 30c6ad29e8ddd2e6cdabeb0f733ab8b18e414a80
+candidate_ci_run_id: 52260446118
 candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
@@ -14,9 +14,9 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52256520000
+latest_ci_run_id: 52260446118
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-kementan-pusdatin-producer-price-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-28-kementan-january-2026-producer-price-supplement.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
@@ -25,6 +25,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ## Latest verified checkpoint — 28 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`. Code/test SHA `736f89b9fd44a544c5492d783483c1a370069bc6` passed exact-SHA GitHub Actions run [`52249300377`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52249300377): standalone Node regression, browser smoke and E2E all succeeded.
+- Kementan Pusdatin producer-price evidence now includes a separate January 2026 latest observation for five series from the February 2026 bulletin. Live-animal unit label remains different from the 2025 compilation (Rp/kg/BH vs Rp/Kg/BT); both are preserved without semantic normalization. No runtime/game parameter promotion. Report: `docs/01-governance/commit-reports/2026-12-28-kementan-january-2026-producer-price-supplement.md`.
 - BSF research inventory: **8 feeding trials, 7 nutrient/composition studies, 2 substrate studies, 2 processing studies and 1 international model-based economic study**. Canonical production recipe registry v1.4.0: **133 source records / 0 recipes**.
 - Separate Indonesia datasets cover Q4 2026 PLN business electricity tariffs; 7 dryer asking-price observations; 15 biodigester/compost/waste-processing listings; **19** monthly UMP/UMK observations for 2026–2027; **23** selected Jabar 2026 UMSK rows; **7** selected Jabar 2027 UMSK rows; and BPJS/THR/overtime payroll rules.
 - UU No. 27 Tahun 2026 (effective 28 Oct 2026) is reflected in the staff wage preview: qualifying micro/small enterprises nationwide require a wage agreement with a floor of at least 50% UMP/UMK; service of 1 year or more uses wage structure and scale; UMSK must exceed UMK.
