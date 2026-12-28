@@ -14,7 +14,7 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 133);
+  assert.equal(registry.sourceRecords.length, 135);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
@@ -24,6 +24,8 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'ACADEMIC-BSFL-DRYING-ENERGY-MUNGCHU-2026-INSECTS-17-10'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'ACADEMIC-BSFL-CHITIN-LIFE-STAGE-FUTUREFOODS-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'ACADEMIC-BSFL-SUBSTRATE-FRASS-CHITIN-ASIRY-2026-BER-116-3'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-AGRI-PRODUCER-PRICE-CROPS-2025'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PLN-BUSINESS-ELECTRICITY-TARIFF-Q4-2026'));
