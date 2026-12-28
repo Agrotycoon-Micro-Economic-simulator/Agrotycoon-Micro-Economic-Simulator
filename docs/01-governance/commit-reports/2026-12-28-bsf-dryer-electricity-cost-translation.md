@@ -39,11 +39,11 @@ The 70 C / 10 rpm condition has the lowest measured electricity use in this expe
 ## Commits
 - PLN benchmark in existing real-economic-data registry: `63eeea31973b45b3d7018ad656aa06ee763e1902`.
 - Crosswalk translation: `13c9eda076465c66f716aad2b9d8a6b40d6dbd28`.
-- Focused regression: `834d8d7d79b5ca8d44aa17be391ad85a3bad994e`.
+- Focused regression: `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` (first test candidate); assertion-tolerance correction: `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`.
 
 ## Verification
 - The prior BSF mass-balance correction candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`.
-- The current electricity-cost code/test candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` is associated with workflow run `52273351465`; status was in progress at report creation. Do not claim the new focused test is verified until the run completes successfully.
+- - Exact-SHA run `52273351465` failed in an existing energy-intensity assertion because the preview now rounds ratios to eight decimal places while the assertion retained a 1e-12 tolerance. The calculated values were not shown to be wrong; the assertion tolerance is widened to 1e-8 in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`. Its exact-SHA run `52273589295` is queued. Do not claim the new test is verified until that run completes successfully.
 
 ## Boundaries and open cost gaps
 - No automatic game HPP, price, runtime or tariff selection is promoted.
