@@ -7305,7 +7305,7 @@
         {
           "claimId": "BSF-DUCA-MILL-NAMEPLATE-C01",
           "claimType": "capacity",
-          "statement": "The same table labels the mill as 2.2 kWh with 100 kg/h throughput, but does not state the time basis for 2.2 kWh. Only if 2.2 kWh means one operating-hour consumption would the implied intensity be 0.022 kWh/kg; this conditional rate conflicts with the reported 0.142–0.178 kWh/kg fresh-larvae inventory.",
+          "statement": "The same table labels the mill as 2.2 kWh with 100 kg/h throughput, but does not state the time basis for 2.2 kWh. Only if 2.2 kWh means one operating-hour consumption would the conditional machine-side intensity be 0.022 kWh/kg organic residue input. The LCA inventory's 0.142–0.178 kWh/kg denominator is fresh-larvae output, not organic-residue input; do not compare or ratio these values without residue-to-larvae mass flow.",
           "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
           "status": "conflict",
           "operationalEligibility": "blocked"
