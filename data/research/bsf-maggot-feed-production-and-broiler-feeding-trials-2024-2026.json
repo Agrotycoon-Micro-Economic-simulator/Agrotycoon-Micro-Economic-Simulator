@@ -1472,8 +1472,28 @@
           "flag": "digestibility_not_significantly_different",
           "detail": "No significant difference in AA digestibility among BSFL products from the three waste streams.",
           "handling": "retain_reported_range_without_claiming_stream_effect"
+        },
+        {
+          "flag": "abstract_vs_full_text_ame_value_conflict",
+          "detail": "PubMed/ScienceDirect abstract reports AME 23.14/24.54/22.53 and AMEn 22.95/24.34/22.35 MJ/kg DM for streams A/H/L, while the accessible PMC full-text Apparent metabolizable energy section reports AME 22.17/23.45/21.75 and AMEn 21.88/23.45/21.22. Preserve both source locations; do not select or average a calibration value without author/publisher clarification.",
+          "handling": "retain_abstract_and_full_text_values_separately_block_nutrient_calibration"
         }
-      ]
+      ],
+      "fullTextReportedValues": {
+        "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12275109/",
+        "sourceLocator": "Full text, Apparent metabolizable energy section; streams A/H/L",
+        "ameMJPerKgDM": {
+          "BSFL_A": 22.17,
+          "BSFL_H": 23.45,
+          "BSFL_L": 21.75
+        },
+        "amenMJPerKgDM": {
+          "BSFL_A": 21.88,
+          "BSFL_H": 23.45,
+          "BSFL_L": 21.22
+        },
+        "reconciliationStatus": "conflict_with_abstract_values_preserve_both_no_selection"
+      }
     },
     {
       "studyId": "KAEWTAPEE-THONGTHUNG-BSFL-SID-2026",
