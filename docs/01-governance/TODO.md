@@ -750,3 +750,12 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 
 
 - **2026-12-28 — AT-006 / AT-003 — Alafif et al. 2025 BSFL nutrient source reconciliation:** full-text check of the existing Alafif full-fat BSFL broiler nutrient study found source-internal AME/AMEn conflicts between PubMed/ScienceDirect abstract values and the accessible PMC full-text “Apparent metabolizable energy” section. Preserved both sets for waste streams A/H/L in the BSF research JSON and existing livestock evidence registry; added per-stream deltas, source locators, explicit calibration block, regression assertions and research-note section. No nutrient matrix, feed formulation, HPP or runtime parameter promoted. Exact-SHA candidate 736f89b9fd44a544c5492d783483c1a370069bc6; CI run 52249300377 SUCCESS exact SHA. AT-003/AT-004/AT-006 percentages unchanged.
+
+
+## Log perubahan — 2026-12-28 BSF dryer translation
+
+- Added derived wet-input, dry-output and water-removal energy denominators for the Mungchu et al. 2026 rotating-tray dryer study. All nine operating conditions remain distinct.
+- Added actual/theoretical capacity ratio for the IPB rotary dryer (4 kg vs 22.81 kg per batch); heater energy and kWh/kg remain null.
+- A first focused test exposed a mismatch between the preview mapper's expected study identifiers and the canonical registry's `sourceRecordId`; corrected the mapper and tests to use the existing canonical IDs and field names. Corrected the IPB theoretical-capacity field mapping as well.
+- Exact-SHA CI run 52255033340 succeeded on SHA 175d35c9c6bd260edecdc4162d39b6b9cf4fe33c. Final mapping correction SHA 659f7deee6c7abd33980c779f8e6684e6aa39ee1 is under exact-SHA CI run 52255108502 (pending at this update).
+- No AT progress percentages changed; no runtime/game parameter, recipe, HPP, CAPEX or commercial energy coefficient promoted.
