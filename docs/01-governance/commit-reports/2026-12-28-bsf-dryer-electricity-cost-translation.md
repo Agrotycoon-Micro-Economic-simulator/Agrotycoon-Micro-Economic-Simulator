@@ -43,7 +43,7 @@ The 70 C / 10 rpm condition has the lowest measured electricity use in this expe
 
 ## Verification
 - The prior BSF mass-balance correction candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`.
-- - Exact-SHA run `52273351465` failed in an existing energy-intensity assertion because the preview now rounds ratios to eight decimal places while the assertion retained a 1e-12 tolerance. The calculated values were not shown to be wrong; the assertion tolerance is widened to 1e-8 in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`. Its exact-SHA run `52273589295` is queued. Do not claim the new test is verified until that run completes successfully.
+- - Exact-SHA run `52273351465` failed in an existing energy-intensity assertion because the preview now rounds ratios to eight decimal places while the assertion retained a 1e-12 tolerance. The calculated values were not shown to be wrong; the assertion tolerance is widened to 1e-8 in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`. Exact-SHA GitHub Actions run `52273589295` completed successfully. Focused broiler/BSF academic translation, housing/waste arithmetic, feed-processing machinery snapshot, all standalone Node suites, browser smoke and E2E passed.
 
 ## Boundaries and open cost gaps
 - No automatic game HPP, price, runtime or tariff selection is promoted.
