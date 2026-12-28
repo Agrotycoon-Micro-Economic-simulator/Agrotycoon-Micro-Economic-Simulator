@@ -2,27 +2,28 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
-latest_code_candidate_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
-candidate_ci_run_id: 52273589295
+latest_code_test_sha: 91f8c4c6e2f67360fa3de72716fa39d7f9b747f1
+latest_code_candidate_sha: 91f8c4c6e2f67360fa3de72716fa39d7f9b747f1
+candidate_ci_run_id: 52277179687
 candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
-latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
+latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52273589295
+latest_ci_run_id: 52277179687
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-dryer-electricity-cost-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-labor-intensity-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
 # Agrotycoon — current status
 
 ## Latest verified checkpoint — 28 December 2026
+- UPI Jember BSF poultry-feed case labor intensity is now translated: 4 workers × 5.4167 reported hours/day × 240 days = 5,200.032 labor-hours/year; divided by 12,000 kg output = 0.433336 labor-hours/kg. Jember UMK 2026 (Rp3,012,197/month) and 2027 (Rp3,277,270.34/month) were added to the wage dataset and staffing preview. The 2027 qualifying micro/small agreement floor is Rp1,638,635.17/month, but only conditionally. Actual wage cost remains null because worker contract hours, employment classification, enterprise scale and payroll risk inputs are not disclosed. Exact-SHA CI run `52277179687` passed on `91f8c4c6e2f67360fa3de72716fa39d7f9b747f1`. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-labor-intensity-translation.md`.
 - BSF substrate translation candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`. The earlier floating-point assertion failure on `d5ad290` was corrected by rounding derived mass sums and remainders to eight decimal places.
 - New BSF dryer electricity-cost candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` adds a Q4 2026 PLN B-2/TR marginal electricity-cost scenario to the existing Mungchu rotating-tray dryer study translation. It calculates per-batch and per-estimated-final-product electricity costs across all nine conditions. Exact-SHA workflow run `52273351465` failed at an existing energy-intensity assertion because its tolerance was tighter than the eight-decimal rounded preview. The assertion tolerance was aligned in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`; exact-SHA run `52273589295` completed successfully, including focused BSF regression, standalone suites, browser smoke and E2E.
 - Mungchu 12 kg wet batch at 64.83% initial moisture and 10% final moisture gives 4.2204 kg calculated dry matter, 4.689333 kg estimated final product and 7.310667 kg estimated water removal, assuming dry-matter conservation. Under the conditional B-2/TR regular rate Rp1,444.70/kWh, the 60 C / 10 rpm condition uses 9.35 kWh and translates to Rp13,507.95 per batch or Rp2,880.57 per estimated kg final product. This is marginal energy only; regular minimum billing, PPJ, fees and actual customer-class selection remain separate.
