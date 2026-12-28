@@ -1196,3 +1196,49 @@ test("BPS UTP livestock cost structures normalize exact per-head records without
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="bebek").utpLivestockCostPerHeadPreview,null);
   assert.equal(api.snapshot.rows.find(item=>item.commodityId==="sapi_perah").utpLivestockCostPerHeadPreview.reported.perDenominatorHeadRp.productionCost,5094660);
 });
+
+
+test("Kementan Pusdatin 2025 livestock producer prices expose auditable monthly translations without stage or unit conversion",()=>{
+  const {api,realData}=loadRuntimeCrosswalk();
+  const all=api.buildKementanPusdatinLivestockPricePreview(realData);
+  assert.equal(all.sourceRecordCount,5);
+  assert.equal(all.periods.length,12);
+  assert.equal(all.records.length,5);
+  assert.equal(all.nationalSeriesOnly,true);
+  assert.equal(all.regionalFactorsCalculated,false);
+  assert.equal(all.priceBoundsDerived,false);
+  assert.equal(all.runtimeEligible,false);
+  assert.equal(all.gameParameterApproved,false);
+  const broiler=api.buildKementanPusdatinLivestockPricePreview(realData,"ayam_pedaging");
+  assert.equal(broiler.records.length,1);
+  assert.equal(broiler.records[0].recordKey,"ayam_broiler");
+  assert.equal(broiler.records[0].marketStage,"producer_live_animal");
+  assert.equal(broiler.records[0].sourceUnit,"Rp/Kg/BT");
+  assert.equal(broiler.records[0].productForm,"live_animal_form_unspecified");
+  assert.equal(broiler.records[0].monthlyObservations.length,12);
+  assert.equal(broiler.records[0].derivedAudit.arithmeticMeanOfObservedMonths,22736);
+  assert.deepEqual(
+    {period:broiler.records[0].derivedAudit.minimum.period,value:broiler.records[0].derivedAudit.minimum.value},
+    {period:"2025-04",value:20772}
+  );
+  assert.deepEqual(
+    {period:broiler.records[0].derivedAudit.maximum.period,value:broiler.records[0].derivedAudit.maximum.value},
+    {period:"2025-12",value:25274}
+  );
+  assert.equal(broiler.records[0].derivedAudit.lastMonthVsPreviousMonthPct,6.91);
+  assert.equal(broiler.records[0].derivedAudit.lastMonthVsBaselinePct,12.39);
+  assert.equal(broiler.records[0].unitConversionApplied,false);
+  assert.equal(broiler.records[0].runtimeEligible,false);
+  const eggs=api.buildKementanPusdatinLivestockPricePreview(realData,"ayam_petelur");
+  assert.equal(eggs.records.length,1);
+  assert.equal(eggs.records[0].recordKey,"telur_ayam_ras");
+  assert.equal(eggs.records[0].marketStage,"producer_eggs");
+  assert.equal(eggs.records[0].sourceUnit,"Rp/Kg");
+  assert.equal(eggs.records[0].derivedAudit.arithmeticMeanOfObservedMonths,26267);
+  const row=api.snapshot.rows.find(item=>item.commodityId==="ayam_pedaging");
+  assert.equal(row.kementanPusdatinLivestockPricePreview.records[0].recordKey,"ayam_broiler");
+  assert.equal(row.kementanPusdatinLivestockPricePreview.runtimePriceApplied,false);
+  const unmatched=all.records.filter(item=>item.mappingStatus==="unmapped_source_record_preserved");
+  assert.deepEqual(unmatched.map(item=>item.recordKey).sort(),["ayam_buras","sapi"]);
+  assert.ok(unmatched.every(item=>item.mappedCommodityId===null&&item.translationUse==="source_only_unmapped_no_inference"));
+});
