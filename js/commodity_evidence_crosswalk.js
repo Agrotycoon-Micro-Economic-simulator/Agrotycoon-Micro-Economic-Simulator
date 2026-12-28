@@ -802,7 +802,7 @@
 
   // Translate study-specific broiler/BSF evidence into comparable unit-economics previews.
   // This is a derived research view, not a game parameter, recipe or runtime quote.
-  function buildBroilerAcademicTranslationPreview(evidence,unitEconomics){
+  function buildBroilerAcademicTranslationPreview(evidence,unitEconomics,utilityBenchmark){
     if(!evidence||!unitEconomics||typeof unitEconomics.previewPublishedCostPerDenominatorHead!=="function")return null;
     const sragenPerBird=evidence.sragen.map(farm=>{
       const unit=unitEconomics.previewPublishedCostPerDenominatorHead({
@@ -1040,21 +1040,42 @@
           const dryMatterKg=design.batchMassKg*(1-design.initialMoistureWetBasisPct/100);
           const finalProductKg=dryMatterKg/(1-design.finalMoistureTargetWetBasisPct/100);
           const waterRemovedKg=design.batchMassKg-finalProductKg;
-          const conditions=study.conditions.map(condition=>Object.freeze({
-            ...condition,
-            kWhPerKgInitialWetInput:condition.totalEnergyKWh/design.batchMassKg,
-            kWhPerKgFinalDryProduct:condition.totalEnergyKWh/finalProductKg,
-            kWhPerKgWaterRemoved:condition.totalEnergyKWh/waterRemovedKg,
-            denominatorBasis:"12_kg_initial_wet_larvae_batch; dry_matter_conserved_assumption",
-            calibrationEligible:false,commercialTransferEligible:false
-          }));
+          const tariff=utilityBenchmark&&utilityBenchmark.businessB2TR
+            ?utilityBenchmark.businessB2TR:null;
+          const tariffRate=tariff&&Number.isFinite(tariff.regularRateRpPerKWh)
+            ?tariff.regularRateRpPerKWh:null;
+          const round=value=>Number(value.toFixed(8));
+          const conditions=study.conditions.map(condition=>{
+            const energyCost=tariffRate===null?null:round(condition.totalEnergyKWh*tariffRate);
+            return Object.freeze({
+              ...condition,
+              kWhPerKgInitialWetInput:round(condition.totalEnergyKWh/design.batchMassKg),
+              kWhPerKgFinalDryProduct:round(condition.totalEnergyKWh/finalProductKg),
+              kWhPerKgWaterRemoved:round(condition.totalEnergyKWh/waterRemovedKg),
+              electricityCostRpPer12KgWetBatch:energyCost,
+              electricityCostRpPerKgInitialWetLarvae:energyCost===null?null:round(energyCost/design.batchMassKg),
+              electricityCostRpPerKgEstimatedDryProduct:energyCost===null?null:round(energyCost/finalProductKg),
+              energyCostScenario:tariffRate===null?"tariff_unavailable":"marginal_energy_component_only_b2_tr_q4_2026",
+              denominatorBasis:"12_kg_initial_wet_larvae_batch; dry_matter_conserved_assumption",
+              calibrationEligible:false,commercialTransferEligible:false
+            });
+          });
           return Object.freeze({...study,
             derivedMassBalance:Object.freeze({dryMatterKg,estimatedFinalProductKg:finalProductKg,estimatedWaterRemovedKg:waterRemovedKg,
               assumption:"dry matter conserved; no solids loss or sampling loss; derived from 12 kg at 64.83% initial and 10% final wet-basis moisture",
               massBalanceEligibleForRuntime:false}),
             derivedEnergyConditions:Object.freeze(conditions),
+            electricityCostScenario:Object.freeze({
+              tariffSource:tariff?tariff:null,
+              rateRpPerKWh:tariffRate,
+              effectivePeriod:utilityBenchmark&&utilityBenchmark.source?utilityBenchmark.source.effectivePeriod:null,
+              customerClassAssumption:"B-2/TR regular tariff scenario only; do not infer the player's actual PLN class",
+              billTreatment:"marginal energy component only; regular B-2/TR minimum billing, PPJ, administration, connection and reactive-energy charges are excluded",
+              tariffClassSelectionRequired:true,
+              runtimeEligible:false,gameParameterApproved:false
+            }),
             comparableCommercialEnergyEligible:false,commercialEnergyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false,
-            interpretation:"study-specific engineering energy translation only; retain each temperature/rotation condition separately"});
+            interpretation:"study-specific engineering energy translation; Q4 2026 B-2/TR marginal tariff scenario only; retain each temperature/rotation condition separately"});
         }
         if(study.sourceRecordId==="ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026"){
           const best=study.bestReportedCondition;
@@ -1219,7 +1240,7 @@
         sourceLocator:bpsVannameiDataset.source.sourceLocator
       }):null;
       const broilerAcademicTranslationPreview=broilerAcademicEvidence
-        ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null):null;
+        ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null,root.REAL_ECONOMIC_DATA&&root.REAL_ECONOMIC_DATA.bsfProcessingUtilityBenchmark||null):null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
         ?livestockCostStructureApi.getProfileForCommodity(item.id):null;
       const livestockCostCompositionPreview=livestockCostStructureEvidence&&root.AgroUnitEconomics&&
