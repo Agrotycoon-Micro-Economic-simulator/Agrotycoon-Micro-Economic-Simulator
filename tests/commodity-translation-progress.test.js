@@ -20,11 +20,12 @@ test("translation progress distinguishes translated evidence previews from fully
   assert.equal(result.rows.length,60);
   console.log("COMMODITY_TRANSLATION_PROGRESS",JSON.stringify(progress));
   assert.equal(result.translationReadyCount,0);
-  assert.equal(progress.researchProfileMappedCommodityCount,result.commodityCount);
+  assert.equal(progress.researchProfileMappedCommodityCount,59);
   assert.equal(progress.sourceKeyLinkedCommodityCount,55);
+  assert.deepEqual(progress.sourceKeyUnlinkedCommodityIds,["kelapa","jagung","cabai_merah","ubi_jalar","udang_vaname"]);
   assert.equal(progress.sourceKeyUnlinkedCommodityIds.length,5);
-  assert.ok(progress.researchToModelPreviewCommodityCount>0);
-  assert.ok(progress.gamePricePreviewCommodityCount>0);
+  assert.equal(progress.researchToModelPreviewCommodityCount,43);
+  assert.equal(progress.gamePricePreviewCommodityCount,25);
   assert.equal(progress.fullyValidatedTier1To4CommodityCount,0);
   assert.equal(progress.ownerApprovalPendingCommodityCount,progress.gamePricePreviewCommodityCount);
   assert.equal(result.rows.filter(row=>row.researchTranslationArtifactAvailable).length,progress.researchToModelPreviewCommodityCount);
