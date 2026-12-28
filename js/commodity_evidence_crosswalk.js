@@ -984,8 +984,9 @@
           const wetLarvae=mass.wetLarvaeTonnes, dryLarvae=mass.dryLarvaeTonnes;
           const wetFrass=mass.wetFrassTonnes, dryFrass=mass.dryFrassTonnes;
           const finite=[input,wetLarvae,dryLarvae,wetFrass,dryFrass].every(Number.isFinite);
-          const wetOutputs=finite?wetLarvae+wetFrass:null;
-          const dryOutputs=finite?dryLarvae+dryFrass:null;
+          const round=value=>Number(value.toFixed(8));
+          const wetOutputs=finite?round(wetLarvae+wetFrass):null;
+          const dryOutputs=finite?round(dryLarvae+dryFrass):null;
           return Object.freeze({...study,
             derivedMassBalance:Object.freeze({
               substrateWetInputTonnesPerCycle:finite?input:null,
@@ -1001,7 +1002,7 @@
               totalMeasuredDryOutputsTonnes:dryOutputs,
               measuredWetOutputsPctOfWetSubstrate:finite?wetOutputs/input*100:null,
               dryOutputsPerWetSubstrateInputPct:finite?dryOutputs/input*100:null,
-              unallocatedWetInputMinusMeasuredOutputsTonnes:finite?input-wetOutputs:null,
+              unallocatedWetInputMinusMeasuredOutputsTonnes:finite?round(input-wetOutputs):null,
               unallocatedMassInterpretation:"arithmetic remainder only; not a measured residue, evaporation, gas, respiration, or process-loss quantity",
               basis:"reported 14-day study cycle; wet and dry product outputs retained separately",
               sourceValuesRounded:true,
