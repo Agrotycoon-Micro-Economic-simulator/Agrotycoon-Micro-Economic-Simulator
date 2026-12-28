@@ -20,7 +20,7 @@ Extend the existing broiler/BSF academic crosswalk with denominator-preserving t
 
 ## Verification status
 - - Exact-SHA GitHub Actions run `52268158338` on `d5ad290aa44f5d97666e708d276f6ccb8f100133` failed at the focused test's strict equality check: JavaScript summed rounded wet output as `98.46000000000001` instead of `98.46`. Syntax checks and all prior workflow steps passed; downstream steps were skipped.
-- Corrected derived mass sums and arithmetic remainder by rounding to eight decimal places in candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`. Its exact-SHA CI has not yet returned. Do not claim success until it does.
+- Corrected derived mass sums and arithmetic remainder by rounding to eight decimal places in candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`. Exact-SHA workflow run `52268340609` is in progress. Do not claim success until it completes.
 - No task percentage changed. BSF recipe registry remains 133 source records / 0 validated recipes.
 
 ## Explicit non-changes
