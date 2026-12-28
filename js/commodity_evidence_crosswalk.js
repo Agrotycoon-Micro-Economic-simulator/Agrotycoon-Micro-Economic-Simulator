@@ -977,7 +977,61 @@
       bsfBusinessCases:Object.freeze(bsf),
       feedingTrials:Object.freeze(feedingTrialComparisons),
       nutrientStudies:evidence.nutrientStudies||Object.freeze([]),
-      substrateStudies:evidence.substrateStudies||Object.freeze([]),
+      substrateStudies:Object.freeze((evidence.substrateStudies||[]).map(study=>{
+        if(study.sourceRecordId==="ACADEMIC-BSF-SUBSTRATE-MAPPING-FITRIANA-2025-PRESIPITASI-22-3"){
+          const mass=study.reportedMassBalance||{};
+          const input=study.reportedSubstrateTonnesPerCycle;
+          const wetLarvae=mass.wetLarvaeTonnes, dryLarvae=mass.dryLarvaeTonnes;
+          const wetFrass=mass.wetFrassTonnes, dryFrass=mass.dryFrassTonnes;
+          const finite=[input,wetLarvae,dryLarvae,wetFrass,dryFrass].every(Number.isFinite);
+          const wetOutputs=finite?wetLarvae+wetFrass:null;
+          const dryOutputs=finite?dryLarvae+dryFrass:null;
+          return Object.freeze({...study,
+            derivedMassBalance:Object.freeze({
+              substrateWetInputTonnesPerCycle:finite?input:null,
+              wetLarvaeOutputTonnes:finite?wetLarvae:null,
+              dryLarvaeOutputTonnes:finite?dryLarvae:null,
+              larvaeDryMatterPctOfWetOutput:finite?dryLarvae/wetLarvae*100:null,
+              larvaeMoisturePctWetBasis:finite?(1-dryLarvae/wetLarvae)*100:null,
+              wetFrassOutputTonnes:finite?wetFrass:null,
+              dryFrassOutputTonnes:finite?dryFrass:null,
+              frassDryMatterPctOfWetOutput:finite?dryFrass/wetFrass*100:null,
+              frassMoisturePctWetBasis:finite?(1-dryFrass/wetFrass)*100:null,
+              totalMeasuredWetOutputsTonnes:wetOutputs,
+              totalMeasuredDryOutputsTonnes:dryOutputs,
+              measuredWetOutputsPctOfWetSubstrate:finite?wetOutputs/input*100:null,
+              dryOutputsPerWetSubstrateInputPct:finite?dryOutputs/input*100:null,
+              unallocatedWetInputMinusMeasuredOutputsTonnes:finite?input-wetOutputs:null,
+              unallocatedMassInterpretation:"arithmetic remainder only; not a measured residue, evaporation, gas, respiration, or process-loss quantity",
+              basis:"reported 14-day study cycle; wet and dry product outputs retained separately",
+              sourceValuesRounded:true,
+              calibrationEligible:false,runtimeEligible:false,gameParameterApproved:false
+            }),
+            runtimeEligible:false,gameParameterApproved:false
+          });
+        }
+        if(study.sourceRecordId==="ACADEMIC-BSFL-SUBSTRATE-FRASS-CHITIN-ASIRY-2026-BER-116-3"){
+          const design=study.design||{},performance=study.performance||{};
+          const levels=design.vfwPct||[];
+          const fcr=performance.feedConversionGFeedPerGGain||[];
+          const reduction=performance.substrateReductionPct||[];
+          const survival=performance.survivalPct||[];
+          const rows=levels.map((vfwPct,index)=>Object.freeze({
+            vfwPct,
+            feedConversionGFeedPerGGain:Number.isFinite(fcr[index])?fcr[index]:null,
+            substrateReductionPct:Number.isFinite(reduction[index])?reduction[index]:null,
+            substrateRemainingPct:Number.isFinite(reduction[index])?100-reduction[index]:null,
+            survivalPct:Number.isFinite(survival[index])?survival[index]:null,
+            denominator:"1.5_kg_substrate_per_replicate; 200_larvae; 16_day_trial"
+          }));
+          return Object.freeze({...study,
+            derivedTreatmentRows:Object.freeze(rows),
+            metricSeparation:"substrate reduction measures waste-substrate disappearance; feed conversion measures feed mass per larval biomass gain. They are not interchangeable or a single optimization score.",
+            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+          });
+        }
+        return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
+      })),
       processingStudies:Object.freeze((evidence.processingStudies||[]).map(study=>{
         if(study.sourceRecordId==="ACADEMIC-BSFL-DRYING-ENERGY-MUNGCHU-2026-INSECTS-17-10"){
           const design=study.design;
