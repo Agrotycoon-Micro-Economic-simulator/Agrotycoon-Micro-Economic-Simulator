@@ -35,9 +35,19 @@ assert.equal(repayment.accounting.debit,25000);assert.equal(repayment.accounting
 assert.equal(S.gold,0);assert.equal(S.dayLog.cashOut,25000);assert.equal(S.finance.payablesPayroll,125000);
 console.log("PASS: paid wages, accrued unpaid wages, and arrears repayment have balanced accounting postings.");
 
-assert.equal(wageDataset.benchmarks.length,19);
+assert.equal(wageDataset.benchmarks.length,21);
 assert.equal(wageDataset.sectoralBenchmarks.length,30);
 assert.equal(window.AgroStaff.sectoralWageBenchmarks.length,30);
+const jember2026=window.AgroStaff.minimumWageBenchmark("kabupaten_jember",2026);
+const jember2027=window.AgroStaff.minimumWageBenchmark("kabupaten_jember",2027);
+assert.equal(jember2026.amountRp,3012197);
+assert.equal(jember2027.amountRp,3277270.34);
+const jemberMicroSmall=window.AgroStaff.previewMinimumWageCompliance({
+ regionId:"kabupaten_jember",year:2027,workerType:"employee",businessScale:"micro_small",
+ bipartiteAgreement:true,serviceMonths:6,monthlyWageRp:1638635.17
+});
+assert.equal(jemberMicroSmall.status,"at_or_above_special_floor");
+assert.equal(jemberMicroSmall.minimumWageRp,1638635.17);
 for(const item of wageDataset.benchmarks){
  const benchmark=window.AgroStaff.minimumWageBenchmark(item.regionId,item.year);
  assert.equal(benchmark.amountRp,item.amountRp,item.regionId+" "+item.year+" wage dataset parity");
