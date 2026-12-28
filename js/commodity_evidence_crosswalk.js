@@ -802,7 +802,7 @@
 
   // Translate study-specific broiler/BSF evidence into comparable unit-economics previews.
   // This is a derived research view, not a game parameter, recipe or runtime quote.
-  function buildBroilerAcademicTranslationPreview(evidence,unitEconomics,utilityBenchmark){
+  function buildBroilerAcademicTranslationPreview(evidence,unitEconomics,utilityBenchmark,staffApi){
     if(!evidence||!unitEconomics||typeof unitEconomics.previewPublishedCostPerDenominatorHead!=="function")return null;
     const sragenPerBird=evidence.sragen.map(farm=>{
       const unit=unitEconomics.previewPublishedCostPerDenominatorHead({
@@ -863,7 +863,39 @@
           nutrientSpecificationAvailable:false,
           recipeEligible:false
         });
-        return Object.freeze({...row,grossSpreadRpPerKg,
+        const laborHoursPerDay=row.workers*row.reportedWorkHoursPerDay;
+        const laborHoursPerYear=laborHoursPerDay*row.workingDaysPerYear;
+        const jemberWage2027=staffApi&&typeof staffApi.minimumWageBenchmark==="function"
+          ?staffApi.minimumWageBenchmark("kabupaten_jember",2027):null;
+        const laborIntensity=Object.freeze({
+          sourceBasis:"UPI Jember case; reported workers × reported hours per worker/day × reported operating days",
+          reportedWorkers:row.workers,
+          reportedHoursPerWorkerPerDay:row.reportedWorkHoursPerDay,
+          reportedWorkingDaysPerYear:row.workingDaysPerYear,
+          reportedBatchesPerDay:row.batchesPerDay,
+          totalLaborHoursPerDay:Number(laborHoursPerDay.toFixed(8)),
+          laborHoursPerBatch:Number((laborHoursPerDay/row.batchesPerDay).toFixed(8)),
+          totalLaborHoursPerYear:Number(laborHoursPerYear.toFixed(8)),
+          laborHoursPerKgFeed:Number((laborHoursPerYear/annualOutputKg).toFixed(8)),
+          annualOutputKg,
+          wageBenchmark2027:jemberWage2027,
+          conditionalMonthlyWageReferences:jemberWage2027?Object.freeze({
+            microSmallAgreementFloorPerWorkerRp:Number((jemberWage2027.amountRp*0.5).toFixed(2)),
+            nonMicroSmallUmkPerWorkerRp:jemberWage2027.amountRp,
+            mediumLargeSectoralStatus:"UMSK/sectoral mapping not supplied for Jember; do not auto-select UMK alone"
+          }):null,
+          wageCostRpPerKg:null,
+          wageCostStatus:jemberWage2027?"blocked_worker_contract_hours_and_business_scale_not_reported":"regional_wage_benchmark_missing",
+          blockingReasons:Object.freeze([
+            "study does not identify legal enterprise scale or worker employment classification",
+            "monthly/weekly contract hours and wage-payment basis are not reported sufficiently to convert the study daily hours into a statutory monthly wage",
+            "employer payroll contribution inputs and applicable risk class are not reported",
+            "medium/large enterprise sectoral wage mapping for the locality is not established"
+          ]),
+          runtimeEligible:false,
+          gameParameterApproved:false
+        });
+        return Object.freeze({...row,grossSpreadRpPerKg,laborIntensity,
           markupOnCostPct:(row.sellingPriceRpPerKg/row.hppRpPerKg-1)*100,
           grossMarginOnSalesPct:grossSpreadRpPerKg/row.sellingPriceRpPerKg*100,
           annualRunRate,productionInputIntensity,financialModel:row.financialModel||null,
@@ -1240,7 +1272,7 @@
         sourceLocator:bpsVannameiDataset.source.sourceLocator
       }):null;
       const broilerAcademicTranslationPreview=broilerAcademicEvidence
-        ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null,root.REAL_ECONOMIC_DATA&&root.REAL_ECONOMIC_DATA.bsfProcessingUtilityBenchmark||null):null;
+        ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null,root.REAL_ECONOMIC_DATA&&root.REAL_ECONOMIC_DATA.bsfProcessingUtilityBenchmark||null,root.AgroStaff||null):null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
         ?livestockCostStructureApi.getProfileForCommodity(item.id):null;
       const livestockCostCompositionPreview=livestockCostStructureEvidence&&root.AgroUnitEconomics&&
