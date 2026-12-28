@@ -4,8 +4,8 @@ branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
 latest_code_test_sha: ac2c75686a72e2fba88c9ac2d75d8f0834576149
 latest_code_candidate_sha: ac2c75686a72e2fba88c9ac2d75d8f0834576149
-candidate_ci_run_id: pending_after_52268158338_failure
-candidate_ci_status: pending_exact_sha
+candidate_ci_run_id: 52268340609
+candidate_ci_status: in_progress
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -25,7 +25,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ## Latest verified checkpoint — 28 December 2026
 - CI correction trail: run `52268158338` on `d5ad290aa44f5d97666e708d276f6ccb8f100133` failed at a strict equality assertion caused by floating-point addition of rounded source masses. The crosswalk now rounds derived mass sums to eight decimal places in candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`; verification is pending. Do not treat the failed run as a pass.
 
-- New code/test candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` adds BSF substrate mass-balance translation for the Fitriana Surabaya–Sidoarjo case and treatment-level separation of substrate reduction vs larval feed conversion for Asiry et al. 2026. Focused assertions are committed; exact-SHA CI has not yet returned. The first exact-SHA CI run `52268158338` failed only in the focused broiler/BSF test on a strict floating-point sum (`98.46000000000001` vs `98.46`); all preceding workflow steps, including syntax checks, passed. A normalization fix is now on candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`; its exact-SHA CI has not yet returned. The last fully successful checkpoint remains `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a`, run `52266543164`.
+- New code/test candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` adds BSF substrate mass-balance translation for the Fitriana Surabaya–Sidoarjo case and treatment-level separation of substrate reduction vs larval feed conversion for Asiry et al. 2026. Focused assertions are committed; exact-SHA CI has not yet returned. The first exact-SHA CI run `52268158338` failed only in the focused broiler/BSF test on a strict floating-point sum (`98.46000000000001` vs `98.46`); all preceding workflow steps, including syntax checks, passed. A normalization fix is now on candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`; its exact-SHA workflow run `52268340609` is in progress. The last fully successful checkpoint remains `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a`, run `52266543164`.
 - Fitriana 14-day case translation: 226.216 t wet substrate; 98.46 t measured wet larvae+frass; 36.75 t dry outputs. The 127.756 t arithmetic remainder is explicitly unallocated and is not labelled residue or process loss. Asiry treatment rows keep substrate reduction and feed conversion as distinct metrics. No recipes, HPP, CAPEX, price, fertilizer credit or runtime/game parameters promoted. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-substrate-output-translation.md`.
 
 - Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a` passed exact-SHA GitHub Actions run [`52266543164`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52266543164): all 30 workflow steps succeeded, including commodity translation-progress accounting and BPS vannamei evidence regressions, standalone Node suites, browser smoke and E2E. Later documentation-only commits follow this tested SHA.
