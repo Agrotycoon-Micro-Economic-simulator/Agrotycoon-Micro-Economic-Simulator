@@ -24,3 +24,10 @@ No conversion from live animal to carcass/meat, no per-egg conversion, no region
 
 ## Verification
 Code SHA `be32b201b8a48a8d274bc33156eed5ac6460286e`; test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db`. Exact-SHA workflow run `52256520000` pending at report creation.
+
+
+## Source-unit discrepancy discovered during cross-check
+The January 2026 consolidated Table 49 labels live-animal prices as `Rp/Kg/BT`. Earlier 2025 monthly bulletins label the same series as `Rp/Kg/BH` (e.g. January and March 2025 releases). The code preserves the final compilation's literal `Rp/Kg/BT` and does not infer that BT and BH are semantically equivalent. Unit interpretation/normalization remains blocked pending clarification.
+
+## Final CI
+Exact-SHA GitHub Actions run `52256520000` passed on `9beae7b999985a42a5d766b2c8236d65f77a14db`; all 29 steps succeeded.
