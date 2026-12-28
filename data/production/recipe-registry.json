@@ -7233,6 +7233,100 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023",
+      "sourceType": "academic_publication",
+      "title": "Modelling the financial viability of centralised and decentralised black soldier fly larvae waste processing units in Surabaya, Indonesia",
+      "creatorPublisher": "Grau, Dortmans, Egger, Virard & Zurbrügg; Journal of Insects as Food and Feed",
+      "sourceLocator": "https://www.research-collection.ethz.ch/handle/20.500.11850/602280",
+      "publishedAt": "2023",
+      "accessedAt": "2026-12-28",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "direct_observation",
+      "claims": [
+        {
+          "claimId": "BSF-GRAU-TIMEMOTION-C01",
+          "claimType": "labor_requirement",
+          "statement": "Puspa Agro Surabaya time-motion study reports 0.003 h/kg pre-processed organic waste for sorting/shredding; 0.010 h/kg 17-DOL plus residue for treatment; 0.115 h/kg harvested 17-DOL; 0.025 h/kg residue for composting; 0.025 h/kg sanitised larvae; 0.049 h/kg dried larvae; 0.037 h/kg defatted flakes; and 0.030 h/kg larvae meal for grinding.",
+          "locator": "Journal of Insects as Food and Feed 9(3) (2023), Table 2, pp. 308-309; DOI 10.3920/JIFF2022.0012.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-GRAU-CAPEX-MAINTENANCE-C01",
+          "claimType": "cost_structure",
+          "statement": "The Surabaya model assumes equipment maintenance at 5% of equipment CAPEX, straight-line depreciation without salvage value, equipment useful life up to five years, and installation/integration at 2.5% of equipment costs.",
+          "locator": "Journal of Insects as Food and Feed 9(3) (2023), Capital costs and Operating costs sections; DOI 10.3920/JIFF2022.0012.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-GRAU-UTILITY-GAP-C01",
+          "claimType": "scope_limitation",
+          "statement": "The paper describes boiling-water sanitising and utility costing by equipment use and runtime, but does not report stage-specific litres of sanitising water or electricity kWh per kg for each post-harvest processing step in the time-motion table.",
+          "locator": "Journal of Insects as Food and Feed 9(3) (2023), Sections 2.3 and Operating costs; Table 2.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BSF-GRAU-HISTORICAL-PRICE-GATE-C01",
+          "claimType": "scope_limitation",
+          "statement": "Market rates and prices in the Surabaya business model refer to 2020 and must not be used as current Indonesian market price observations.",
+          "locator": "Journal of Insects as Food and Feed 9(3) (2023), abstract and market-price model scope.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025",
+      "sourceType": "academic_publication",
+      "title": "Environmental Performance of Hermetia illucens Bioconversion in a Medium-Scale Mass Rearing System to Valorize Agri-Food Industrial Residue",
+      "creatorPublisher": "Duca, Boakye-Yiadom, Foppa Pedretti & Ilari; Sustainability",
+      "sourceLocator": "https://doi.org/10.3390/su17219651",
+      "publishedAt": "2025-10-30",
+      "accessedAt": "2026-12-28",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSF-DUCA-MILL-INVENTORY-C01",
+          "claimType": "energy_use",
+          "statement": "The medium-scale Italian BSFL LCA inventory reports organic-residue mill electricity of 142–178 kWh per tonne of fresh larvae produced; this is substrate pre-processing before larval feeding, not post-harvest larvae meal grinding.",
+          "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-DUCA-MILL-NAMEPLATE-C01",
+          "claimType": "equipment_capacity",
+          "statement": "The same inventory identifies a mill with nominal 2.2 kW power and 100 kg/h capacity; this implies 0.022 kWh/kg at rated throughput and conflicts with the reported 0.142–0.178 kWh/kg fresh-larvae inventory intensity.",
+          "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BSF-DUCA-CLEANING-WATER-C01",
+          "claimType": "water_use",
+          "statement": "Cleaning water is reported at 2.19–2.64 kg per tonne fresh larvae produced; it is not a blanching-water, substrate-hydration or total process-water coefficient.",
+          "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-DUCA-PELLETIZING-GAP-C01",
+          "claimType": "scope_limitation",
+          "statement": "The study does not report feed pelletizing electricity or blanching-water volume; its milling stage is organic-residue preparation before rearing.",
+          "locator": "Sustainability 17 (2025), 9651, Sections 2.3–2.4 and Table 2.",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
