@@ -7249,7 +7249,7 @@
       "claims": [
         {
           "claimId": "BSF-GRAU-TIMEMOTION-C01",
-          "claimType": "labor_requirement",
+          "claimType": "labor",
           "statement": "Puspa Agro Surabaya time-motion study reports 0.003 h/kg pre-processed organic waste for sorting/shredding; 0.010 h/kg 17-DOL plus residue for treatment; 0.115 h/kg harvested 17-DOL; 0.025 h/kg residue for composting; 0.025 h/kg sanitised larvae; 0.049 h/kg dried larvae; 0.037 h/kg defatted flakes; and 0.030 h/kg larvae meal for grinding.",
           "locator": "Journal of Insects as Food and Feed 9(3) (2023), Table 2, pp. 308-309; DOI 10.3920/JIFF2022.0012.",
           "status": "observed",
@@ -7296,7 +7296,7 @@
       "claims": [
         {
           "claimId": "BSF-DUCA-MILL-INVENTORY-C01",
-          "claimType": "energy_use",
+          "claimType": "cost",
           "statement": "The medium-scale Italian BSFL LCA inventory reports organic-residue mill electricity of 142–178 kWh per tonne of fresh larvae produced; this is substrate pre-processing before larval feeding, not post-harvest larvae meal grinding.",
           "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
           "status": "observed",
@@ -7304,7 +7304,7 @@
         },
         {
           "claimId": "BSF-DUCA-MILL-NAMEPLATE-C01",
-          "claimType": "equipment_capacity",
+          "claimType": "capacity",
           "statement": "The same inventory identifies a mill with nominal 2.2 kW power and 100 kg/h capacity; this implies 0.022 kWh/kg at rated throughput and conflicts with the reported 0.142–0.178 kWh/kg fresh-larvae inventory intensity.",
           "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
           "status": "conflict",
@@ -7312,7 +7312,7 @@
         },
         {
           "claimId": "BSF-DUCA-CLEANING-WATER-C01",
-          "claimType": "water_use",
+          "claimType": "quantity",
           "statement": "Cleaning water is reported at 2.19–2.64 kg per tonne fresh larvae produced; it is not a blanching-water, substrate-hydration or total process-water coefficient.",
           "locator": "Sustainability 17 (2025), 9651, Table 2; DOI 10.3390/su17219651.",
           "status": "observed",
