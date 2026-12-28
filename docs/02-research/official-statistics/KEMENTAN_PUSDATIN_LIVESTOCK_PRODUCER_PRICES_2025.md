@@ -58,3 +58,21 @@ The five national series are now also exposed through the existing `REAL_ECONOMI
 - All preview records retain `runtimeEligible:false` and `gameParameterApproved:false`.
 
 Regression file: `tests/kementan-pusdatin-livestock-price-2025.test.js`. The targeted workflow now executes this regression and syntax-checks the two existing source files.
+
+## 2026-01 latest-observation supplement — official February 2026 bulletin
+
+A separate January 2026 observation is transcribed from *Statistik Terkini Ekonomi Pertanian — Februari 2026*, Table 49, printed page 58 / PDF page 72. The source attributes the series to Ditjen PKH / SIMPONTANAK and states that January 2026 data were downloaded on 18 February 2026.
+
+| Commodity | January 2026 | Literal source unit | Jan 2026 vs Dec 2025 | Jan 2026 vs Jan 2025 |
+|---|---:|---|---:|---:|
+| Sapi | 55,809 | Rp/kg/BH | -0.01% | +9.28% |
+| Ayam broiler | 24,278 | Rp/kg/BH | -3.94% | +2.70% |
+| Ayam buras | 54,468 | Rp/kg/BH | -0.63% | -11.74% |
+| Telur ayam ras | 26,633 | Rp/Kg | -1.68% | +1.68% |
+| Telur ayam buras | 2,479 | Rp/Butir | 0.00% | +1.93% |
+
+**Unit-label conflict remains explicit:** the 2025 series in the January 2026 compilation printed live-animal units as `Rp/Kg/BT`; this February 2026 bulletin prints `Rp/kg/BH`. Both labels are preserved literally. No claim is made that BT and BH are equivalent, and no weight, carcass, retail, HPP, regional or game-price conversion is performed.
+
+The machine-readable JSON keeps the original 2025 monthly series intact and adds a distinct `latestObservation` for `2026-01` per record. The existing read-only `REAL_ECONOMIC_DATA` mirror exposes the five supplemental observations under `latestObservations`. All remain research-only, runtime-ineligible and game-parameter-unapproved.
+
+Official PDF: https://satudata.pertanian.go.id/assets/docs/publikasi/Statistik_Terkini_EKonomi_Pertanian_Februari_2026_sign.pdf
