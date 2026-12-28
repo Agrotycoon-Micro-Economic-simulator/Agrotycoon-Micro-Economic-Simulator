@@ -102,7 +102,7 @@
     lele:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","aquacultureProducerPrices2024"],types:["national_output","provincial_output","producer_price_2024"],price:"official_bps_2024_aquaculture_producer_price_series",stage:["producer"]},
     nila:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","bpsLivestockFishProducerPriceExtremes2024","aquacultureProducerPrices2024"],types:["national_output","provincial_output","historical_regional_price_extremes","producer_price_2024"],price:"official_bps_2024_aquaculture_producer_price_series",stage:["producer"]},
     gurami:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","bpsLivestockFishProducerPriceExtremes2024","aquacultureProducerPrices2024"],types:["national_output","provincial_output","historical_regional_price_extremes","producer_price_2024"],price:"official_bps_2024_aquaculture_producer_price_series",stage:["producer"]},
-    udang_vaname:{keys:[],types:[],price:"no_comparable_species_specific_price_or_output"},
+    udang_vaname:{keys:["bpsSumenepVannameiAquaculture2024"],types:["local_species_specific_aquaculture_output_and_weighted_valuation"],price:"no_comparable_national_price_series_local_output_valuation_only",stage:["aquaculture_output_valuation"]},
     patin:{keys:["aquacultureNationalProduction2024","aquacultureProvincialProduction2024Bps","aquacultureProducerPrices2024"],types:["national_output","provincial_output","producer_price_2024"],price:"official_bps_2024_aquaculture_producer_price_series",stage:["producer"]},
     madu:{keys:["honeyForestOutput2024","honeyProducerPriceCase2025"],types:["forest_product_output_litre_and_tonne","local_beekeeping_producer_price_case_2025"],price:"local_beekeeping_producer_case_2025",stage:["producer"]},
     jamur_tiram:{keys:["horticultureNationalProduction2025","oysterMushroomProducerPriceCases"],types:["national_production","local_farm_producer_price_cases"],price:"local_oyster_mushroom_farm_price_cases_2023_2025",stage:["producer"]},
@@ -323,6 +323,15 @@
       referenceYear:seasonalPlantation.referenceYear,sourceValue:seasonalRecord.productionTon,sourceUnit:"tonne/year",
       value:seasonalRecord.productionTon,unit:"tonne/year",productForm:seasonalRecord.productForm,
       qualityStatus:seasonalPlantation.source.qualityStatus
+    });
+    const bpsVannamei=data.bpsSumenepVannameiAquaculture2024;
+    const bpsVannameiRecord=bpsVannamei&&bpsVannamei.records&&bpsVannamei.records[commodityId];
+    if(bpsVannameiRecord&&Number.isFinite(bpsVannameiRecord.productionTon))add({
+      sourceKey:"bpsSumenepVannameiAquaculture2024",publisher:bpsVannamei.source.publisher,title:bpsVannamei.source.title,
+      sourceUrl:bpsVannamei.source.url,sourceLocator:bpsVannamei.source.sourceLocator,referenceYear:bpsVannamei.referenceYear,
+      sourceValue:bpsVannameiRecord.productionTon,sourceUnit:"tonne/year",value:bpsVannameiRecord.productionTon,
+      unit:"tonne/year",productForm:bpsVannameiRecord.productForm,geography:bpsVannamei.geography,
+      qualityStatus:bpsVannamei.source.qualityStatus
     });
     const vannamei=data.vannameiAquacultureProductionDraft2024;
     const vannameiRecord=vannamei&&vannamei.records&&vannamei.records[commodityId];
@@ -1141,6 +1150,18 @@
       const broilerAcademicEvidence=item.id==="ayam_pedaging"&&livestockCostStructureApi&&typeof livestockCostStructureApi.getBroilerAcademicEvidence==="function"
         ?livestockCostStructureApi.getBroilerAcademicEvidence():null;
       const kementanPusdatinLivestockPricePreview=buildKementanPusdatinLivestockPricePreview(root.REAL_ECONOMIC_DATA||{},item.id);
+      const bpsVannameiDataset=(root.REAL_ECONOMIC_DATA||{}).bpsSumenepVannameiAquaculture2024;
+      const bpsVannameiRecord=bpsVannameiDataset&&bpsVannameiDataset.records&&bpsVannameiDataset.records[item.id];
+      const vannameiLocalOutputValuationEvidence=bpsVannameiRecord?Object.freeze({
+        sourceKey:"bpsSumenepVannameiAquaculture2024",geography:bpsVannameiDataset.geography,
+        referenceYear:bpsVannameiDataset.referenceYear,productionTon:bpsVannameiRecord.productionTon,
+        productionValueMillionRp:bpsVannameiRecord.productionValueMillionRp,
+        weightedAveragePriceRpKg:bpsVannameiRecord.weightedAveragePriceRpKg,
+        derivedAudit:Object.freeze(Object.assign({},bpsVannameiDataset.derivedAudit)),
+        priceMeaning:"local_output_value_weighted_average_not_verified_transaction_price",
+        runtimeEligible:false,gameParameterApproved:false,source:bpsVannameiDataset.source.url,
+        sourceLocator:bpsVannameiDataset.source.sourceLocator
+      }):null;
       const broilerAcademicTranslationPreview=broilerAcademicEvidence
         ?buildBroilerAcademicTranslationPreview(broilerAcademicEvidence,root.AgroUnitEconomics||null):null;
       const livestockCostStructureEvidence=livestockCostStructureApi&&typeof livestockCostStructureApi.getProfileForCommodity==="function"
@@ -1204,6 +1225,7 @@
         livestockPriceTranslationPreview,
         utpLivestockCostPerHeadPreview,
         kementanPusdatinLivestockPricePreview,
+        vannameiLocalOutputValuationEvidence,
         utpCropBenchmarkEvidence:utpCropBenchmarkEvidence?Object.freeze(Object.assign({},utpCropBenchmarkEvidence,{source:utpCropBenchmarkDataset.sourceUrl,sourceRecordId:utpCropBenchmarkDataset.sourceRecordId||null,sourceClaimId:utpCropBenchmarkEvidence.sourceClaimId||null,publisher:utpCropBenchmarkDataset.publisher,period:utpCropBenchmarkDataset.period,geography:utpCropBenchmarkDataset.geography,unitType:utpCropBenchmarkDataset.unitType,sourceStatus:utpCropBenchmarkDataset.sourceStatus,runtimePriceApplied:false,gamePriceTranslationAllowed:false})):null,
         utpCostScalePreview:utpCropBenchmarkEvidence?buildUtpCostScalePreview(item,utpCropBenchmarkEvidence,utpCropBenchmarkDataset):null,
          utlOilPalmCostTranslationPreview,
