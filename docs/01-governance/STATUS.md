@@ -5,7 +5,7 @@ updated_at: 2026-12-28
 latest_code_test_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
 latest_code_candidate_sha: cd21b64df9d709bb4c466ade5ea02f372e4fd3bc
 candidate_ci_run_id: 52273589295
-candidate_ci_status: in_progress
+candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -14,7 +14,7 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52268340609
+latest_ci_run_id: 52273589295
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-dryer-electricity-cost-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
