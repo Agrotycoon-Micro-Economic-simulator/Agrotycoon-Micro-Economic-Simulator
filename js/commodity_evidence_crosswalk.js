@@ -1278,6 +1278,8 @@
         researchProfileMappedCommodityCount:rows.filter(row=>row.researchEvidenceTypes.length>0).length,
         sourceKeyLinkedCommodityCount:rows.filter(row=>row.sourceKeyIntegrity&&row.sourceKeys.length>0).length,
         sourceKeyUnlinkedCommodityIds:Object.freeze(rows.filter(row=>row.sourceKeys.length===0||!row.sourceKeyIntegrity).map(row=>row.commodityId)),
+        sourceKeyUnlinkedCommodityDetails:Object.freeze(rows.filter(row=>row.sourceKeys.length===0||!row.sourceKeyIntegrity).map(row=>Object.freeze({commodityId:row.commodityId,sourceKeys:row.sourceKeys,missingKeys:row.sourceKeys.filter(key=>!Object.prototype.hasOwnProperty.call(root.REAL_ECONOMIC_DATA||{},key)),researchEvidenceTypes:row.researchEvidenceTypes}))),
+        researchProfileUnmappedCommodityIds:Object.freeze(rows.filter(row=>row.researchEvidenceTypes.length===0).map(row=>row.commodityId)),
         researchToModelPreviewCommodityCount:rows.filter(row=>row.researchTranslationArtifactAvailable).length,
         gamePricePreviewCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable).length,
         ownerApprovalPendingCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable&&row.translationReady!==true).length,
