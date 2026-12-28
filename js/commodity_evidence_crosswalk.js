@@ -1275,7 +1275,9 @@
         record:Object.freeze(record)}));
     return Object.freeze({schemaVersion:2,commodityCount:rows.length,translationReadyCount:rows.filter(row=>row.translationReady===true).length,
       translationWorkSummary:Object.freeze({
-        researchMappedCommodityCount:rows.filter(row=>row.sourceKeyIntegrity&&row.sourceKeys.length>0).length,
+        researchProfileMappedCommodityCount:rows.filter(row=>row.researchEvidenceTypes.length>0).length,
+        sourceKeyLinkedCommodityCount:rows.filter(row=>row.sourceKeyIntegrity&&row.sourceKeys.length>0).length,
+        sourceKeyUnlinkedCommodityIds:Object.freeze(rows.filter(row=>row.sourceKeys.length===0||!row.sourceKeyIntegrity).map(row=>row.commodityId)),
         researchToModelPreviewCommodityCount:rows.filter(row=>row.researchTranslationArtifactAvailable).length,
         gamePricePreviewCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable).length,
         ownerApprovalPendingCommodityCount:rows.filter(row=>row.gamePricePreviewAvailable&&row.translationReady!==true).length,
