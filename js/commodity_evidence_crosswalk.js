@@ -1016,11 +1016,12 @@
           const fcr=performance.feedConversionGFeedPerGGain||[];
           const reduction=performance.substrateReductionPct||[];
           const survival=performance.survivalPct||[];
+          const round=value=>Number(value.toFixed(8));
           const rows=levels.map((vfwPct,index)=>Object.freeze({
             vfwPct,
             feedConversionGFeedPerGGain:Number.isFinite(fcr[index])?fcr[index]:null,
             substrateReductionPct:Number.isFinite(reduction[index])?reduction[index]:null,
-            substrateRemainingPct:Number.isFinite(reduction[index])?100-reduction[index]:null,
+            substrateRemainingPct:Number.isFinite(reduction[index])?round(100-reduction[index]):null,
             survivalPct:Number.isFinite(survival[index])?survival[index]:null,
             denominator:"1.5_kg_substrate_per_replicate; 200_larvae; 16_day_trial"
           }));
