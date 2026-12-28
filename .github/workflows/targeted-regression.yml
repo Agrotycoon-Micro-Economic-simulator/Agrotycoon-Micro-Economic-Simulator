@@ -69,6 +69,8 @@ jobs:
         run: node tests/bps-rural-price-survey-metadata-2025.test.js
       - name: Run Kementan Pusdatin 2025 livestock producer-price translation regression
         run: node --test tests/kementan-pusdatin-livestock-price-2025.test.js
+      - name: Run commodity translation progress and validation accounting regression
+        run: node --test tests/commodity-translation-progress.test.js
       - name: Syntax-check corrected research and crosswalk runtime sources
         run: |
           node --check js/real_economic_data.js
