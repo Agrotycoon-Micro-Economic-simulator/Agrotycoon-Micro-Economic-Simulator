@@ -215,6 +215,32 @@
       "sourceUrl": "https://jdih.jabarprov.go.id/page/eksekusi_download/32/2026kg0320740.pdf",
       "resolutionStatus": "confirmed",
       "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2026,
+      "regionId": "kabupaten_jember",
+      "province": "Jawa Timur",
+      "area": "Kabupaten Jember",
+      "instrumentType": "UMK",
+      "amountRp": 3012197,
+      "effectiveDate": "2026-01-01",
+      "instrument": "Kepgub Jawa Timur No. 100.3.3.1/937/013/2025",
+      "sourceUrl": "https://lamongankab.go.id/beranda/documents/disnaker/UMK_JATIM_2026_bc9d907c6ebccd3ff835087242cbb0e6.pdf",
+      "resolutionStatus": "confirmed",
+      "operationalEligibility": "research_only"
+    },
+    {
+      "year": 2027,
+      "regionId": "kabupaten_jember",
+      "province": "Jawa Timur",
+      "area": "Kabupaten Jember",
+      "instrumentType": "UMK",
+      "amountRp": 3277270.34,
+      "effectiveDate": "2027-01-01",
+      "instrument": "Kepgub Jawa Timur No. 100.3.3.1/778/013/2026",
+      "sourceUrl": "https://disnaker.gresikkab.go.id/disnaker2023/wp-content/uploads/2026/11/Kepgub-Jatim-tentang-UMK-2027.pdf",
+      "resolutionStatus": "confirmed",
+      "operationalEligibility": "research_only"
     }
   ],
   "legalRules": [
