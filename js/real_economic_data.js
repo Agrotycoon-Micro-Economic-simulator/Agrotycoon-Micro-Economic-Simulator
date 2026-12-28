@@ -1,6 +1,12 @@
 /* Official-source economic data registry. Periods and scope are explicit; never treat stale periodic prices as today's prices. */
 window.REAL_ECONOMIC_DATA={
  meta:{schemaVersion:1,curatedAt:"2026-12-25"},
+ bsfProcessingUtilityBenchmark:{
+  source:{publisher:"Kementerian ESDM / PT PLN (Persero)",regulation:"Permen ESDM No. 7 Tahun 2024, Lampiran III",officialTariffConfirmationUrl:"https://www.pln.co.id/tarif-listrik-triwulan-iv-2026-tetap",tariffScheduleUrl:"https://jdih.esdm.go.id/dokumen/download?id=Permen+ESDM+Nomor+7+Tahun+2024.pdf",effectivePeriod:"2026-10-01/2026-12-31",currency:"IDR",geography:"Indonesia national PLN schedule",status:"research_only"},
+  businessB2TR:{tariffClass:"B-2/TR",connectedPowerKvaRange:[6.6,200],regularRateRpPerKWh:1444.7,prepaidRateRpPerKWh:1444.7,regularMinimumBilling:{hours:40,formula:"40 × connected kVA × energy tariff"},minimumBillingApplies:true},
+  allocationRules:{costBasis:"measured_or_study_reported_kWh × selected_customer_class_rate",minimumBilling:"regular B-2/TR minimum billing may exceed marginal energy charge; apply only with actual connected kVA and monthly account profile",excluded:["PPJ/local tax","administration fees","connection fees","reactive energy","demand/load profile adjustments"],tariffPeriodOnly:true},
+  runtimeEligible:false,gameParameterApproved:false
+ },
  sources:{
   bpjt:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Trans Jawa",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-TransJawa.pdf",accessed:"2026-12-07"},
   bpjtJabodetabek:{publisher:"BPJT Kementerian PU",title:"Data Tarif Jalan Tol — Jabodetabek",url:"https://bpjt.pu.go.id/wp-content/uploads/Tarif-Tol-Jabodetabek.pdf",accessed:"2026-12-10"},
