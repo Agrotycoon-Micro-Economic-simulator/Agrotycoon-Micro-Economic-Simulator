@@ -139,6 +139,12 @@ assert.equal(sourcePermana.controlTreatmentId, "R1");
 assert.equal(sourcePermana.treatments[2].finisherFeedCostIDRPerKg, 5721);
 assert.equal(sourcePermana.qualityFlags.find(row => row.flag === "feed_cost_text_vs_table_conflict").handling, "retain_source_text_and_table_calculation_separately");
 assert.equal(bsfResearch.nutrientStudies[0].testProducts[0].amenMJPerKgDM, 17.40);
+const alafifResearch = bsfResearch.nutrientStudies.find(row => row.studyId === "ALAFIF-ETAL-FULLFAT-BSFL-AME-SID-2025");
+assert.equal(alafifResearch.testProducts[0].ameMJPerKgDM, 23.14);
+assert.equal(alafifResearch.fullTextReportedValues.ameMJPerKgDM.BSFL_A, 22.17);
+assert.equal(alafifResearch.fullTextReportedValues.amenMJPerKgDM.BSFL_L, 21.22);
+assert.equal(alafifResearch.fullTextReportedValues.reconciliationStatus, "conflict_with_abstract_values_preserve_both_no_selection");
+assert.equal(alafifResearch.qualityFlags.find(row => row.flag === "abstract_vs_full_text_ame_value_conflict").handling, "retain_abstract_and_full_text_values_separately_block_nutrient_calibration");
 assert.equal(bsfResearch.economicStudies[0].scenarios.breakEvenPriceEURPerTonneDryMatter.defattedMeal, 618);
 
 const trialRows = Array.from(preview.feedingTrials);
