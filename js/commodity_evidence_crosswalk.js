@@ -1107,7 +1107,9 @@
               runtimeEligible:false,gameParameterApproved:false
             }),
             comparableCommercialEnergyEligible:false,commercialEnergyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false,
-            interpretation:"study-specific engineering energy translation; Q4 2026 B-2/TR marginal tariff scenario only; retain each temperature/rotation condition separately"});
+            interpretation:"study-specific engineering energy translation; Q4 2026 B-2/TR marginal tariff scenario only; retain each temperature/rotation condition separately",
+            blanchingWaterUseLitersPer12KgBatch:null,blanchingWaterCostRpPerBatch:null,
+            blanchingWaterStatus:"not_reported_by_source",runtimeEligible:false,gameParameterApproved:false});
         }
         if(study.sourceRecordId==="ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026"){
           const best=study.bestReportedCondition;
@@ -1118,8 +1120,82 @@
               energyPerBatchKWh:null,energyPerKgOutputKWh:null}),
             comparableDryingCostEligible:false,energyCalibrationEligible:false,runtimeEligible:false,gameParameterApproved:false});
         }
+        if(study.sourceRecordId==="GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023"){
+          const steps=study.timeMotionRows||[];
+          return Object.freeze({...study,
+            translatedTimeMotion:Object.freeze(steps.map(step=>Object.freeze({
+              process:step.process,laborHoursPerKgOutput:step.hours,
+              denominator:step.denominator,
+              laborCostRpPerKgOutput:null,
+              electricityKWhPerKgOutput:null,waterUsePerKgOutput:null,
+              sourceSpecific:true
+            }))),
+            costStructureMethod:Object.freeze({
+              equipmentMaintenancePctOfEquipmentCapex:study.costMethod.equipmentMaintenancePctOfEquipmentCapex,
+              depreciationMethod:study.costMethod.depreciationMethod,
+              salvageValueAssumed:study.costMethod.depreciationSalvageValueAssumed,
+              equipmentMaximumUsefulLifeYears:study.costMethod.equipmentMaximumUsefulLifeYears,
+              installationAndIntegrationPctOfEquipmentCost:study.costMethod.installationAndIntegrationPctOfEquipmentCost,
+              utilityCostMethod:study.costMethod.utilityCostMethod,
+              currentRpCostEligible:false
+            }),
+            boilingWaterUsePerKgSanitisedLarvae:null,
+            pelletizingElectricityKWhPerKg:null,
+            runtimeEligible:false,gameParameterApproved:false
+          });
+        }
+        if(study.sourceRecordId==="DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025"){
+          const inventory=study.inventory;
+          const millEnergy=inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae;
+          const nameplateKWhPerKg=inventory.millNominalPowerKW/inventory.millNominalCapacityKgPerHour;
+          const reportedKWhPerKg=millEnergy.map(value=>Number((value/1000).toFixed(8)));
+          const reportedVsNameplate=reportedKWhPerKg.map(value=>Number((value/nameplateKWhPerKg).toFixed(8)));
+          return Object.freeze({...study,
+            derivedInventory:Object.freeze({
+              functionalUnit:study.functionalUnit,
+              organicResidueMillingKWhPerTonneFreshLarvae:Object.freeze(millEnergy.slice()),
+              organicResidueMillingKWhPerKgFreshLarvae:Object.freeze(reportedKWhPerKg),
+              millNameplatePowerKW:inventory.millNominalPowerKW,
+              millNameplateCapacityKgPerHour:inventory.millNominalCapacityKgPerHour,
+              nameplateImpliedKWhPerKgAtRatedThroughput:Number(nameplateKWhPerKg.toFixed(8)),
+              reportedEnergyToNameplateRatio:Object.freeze(reportedVsNameplate),
+              cleaningWaterKgPerTonneFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.slice()),
+              cleaningWaterKgPerKgFreshLarvae:Object.freeze(inventory.cleaningWaterKgPerTonneFreshLarvae.map(value=>Number((value/1000).toFixed(8)))),
+              millUsefulLifeYears:inventory.millAndSieveEquipmentLifetimesYears.mill,
+              sieveUsefulLifeYears:inventory.millAndSieveEquipmentLifetimesYears.multidimensionalSieve,
+              pelletizingElectricityKWhPerKg:null,
+              blanchingWaterUseLitersPerKgLarvae:null
+            }),
+            energyConflict:Object.freeze({
+              status:"reported_inventory_vs_nameplate_throughput_conflict",
+              reportedInventoryKWhPerKg:Object.freeze(reportedKWhPerKg),
+              nameplateImpliedKWhPerKg:Number(nameplateKWhPerKg.toFixed(8)),
+              reportedToNameplateRatio:Object.freeze(reportedVsNameplate),
+              handling:"retain both source observations; do not choose or calibrate either until mass-flow and equipment duty cycle are reconciled"
+            }),
+            processScope:Object.freeze({
+              milling:"organic residue pre-processing before larval feeding; not post-harvest dried-larvae meal grinding",
+              water:"cleaning water only; not blanching or substrate hydration",
+              indonesiaTransferEligible:false
+            }),
+            runtimeEligible:false,gameParameterApproved:false
+          });
+        }
         return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
       })),
+      unmeasuredProcessingInputs:Object.freeze({
+        blanchingWaterLitersPerKgLarvae:null,
+        feedPelletizingElectricityKWhPerKg:null,
+        postHarvestMealGrindingElectricityKWhPerKg:null,
+        processWaterCostRpPerKg:null,
+        status:"butuh_riset_lanjutan",
+        notes:Object.freeze([
+          "Mungchu et al. reports boiling-water blanching at 100 C for 10–15 seconds but not water volume.",
+          "Grau et al. provides post-harvest labor time for grinding meal but no stage-specific electricity or water consumption.",
+          "Duca et al. provides organic-residue pre-processing milling energy, not post-harvest larvae meal grinding or feed pelletizing electricity."
+        ]),
+        runtimeEligible:false,gameParameterApproved:false
+      }),
       economicStudies:evidence.economicStudies||Object.freeze([]),
       observedEnvelope:Object.freeze({
         commercialFarmPerformance:Object.freeze({
