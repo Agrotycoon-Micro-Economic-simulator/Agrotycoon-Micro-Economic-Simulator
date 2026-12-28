@@ -16,11 +16,13 @@ function loadCrosswalk(){
 test("translation progress distinguishes translated evidence previews from fully approved Tier 1-4 models",()=>{
   const result=loadCrosswalk();
   const progress=result.translationWorkSummary;
-  assert.equal(result.commodityCount,55);
-  assert.equal(result.rows.length,55);
+  assert.equal(result.commodityCount,60);
+  assert.equal(result.rows.length,60);
   console.log("COMMODITY_TRANSLATION_PROGRESS",JSON.stringify(progress));
   assert.equal(result.translationReadyCount,0);
-  assert.equal(progress.researchMappedCommodityCount,result.commodityCount);
+  assert.equal(progress.researchProfileMappedCommodityCount,result.commodityCount);
+  assert.equal(progress.sourceKeyLinkedCommodityCount,55);
+  assert.equal(progress.sourceKeyUnlinkedCommodityIds.length,5);
   assert.ok(progress.researchToModelPreviewCommodityCount>0);
   assert.ok(progress.gamePricePreviewCommodityCount>0);
   assert.equal(progress.fullyValidatedTier1To4CommodityCount,0);
