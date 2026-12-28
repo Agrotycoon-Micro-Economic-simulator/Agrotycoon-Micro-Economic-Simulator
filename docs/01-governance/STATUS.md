@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 175d35c9c6bd260edecdc4162d39b6b9cf4fe33c
+latest_code_test_sha: 659f7deee6c7abd33980c779f8e6684e6aa39ee1
 latest_code_candidate_sha: 659f7deee6c7abd33980c779f8e6684e6aa39ee1
 candidate_ci_run_id: 52255108502
-candidate_ci_status: pending
+candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -14,7 +14,7 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52255033340
+latest_ci_run_id: 52255108502
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-28-alafif-bsf-ame-fulltext-conflict.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
@@ -22,7 +22,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 # Agrotycoon — current status
 
-## Latest verified checkpoint — 27 December 2026
+## Latest verified checkpoint — 28 December 2026
 
 - Active branch: `feat/production-tier-taxonomy`. Code/test SHA `736f89b9fd44a544c5492d783483c1a370069bc6` passed exact-SHA GitHub Actions run [`52249300377`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52249300377): standalone Node regression, browser smoke and E2E all succeeded.
 - BSF research inventory: **8 feeding trials, 7 nutrient/composition studies, 2 substrate studies, 2 processing studies and 1 international model-based economic study**. Canonical production recipe registry v1.4.0: **133 source records / 0 recipes**.
@@ -50,3 +50,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 - Added IPB rotary-dryer actual-vs-theoretical capacity ratio; energy remains null because the accessible thesis abstract does not expose kWh/batch.
 - Exact-SHA workflow run 52255033340 succeeded on SHA 175d35c9c6bd260edecdc4162d39b6b9cf4fe33c. Final field-mapping correction is candidate SHA 659f7deee6c7abd33980c779f8e6684e6aa39ee1; exact-SHA CI run 52255108502 is pending at handoff.
 - No HPP, CAPEX, recipe, drying coefficient, commercial benchmark, or runtime/game parameter was promoted. Mass balance uses an explicit dry-matter-conservation assumption. Translation readiness and Tier 1–4 validated counts remain unchanged.
+
+
+- BSF dryer processing translation is now verified on exact SHA `659f7deee6c7abd33980c779f8e6684e6aa39ee1`; Actions run `52255108502` succeeded, including focused academic regression, all standalone Node suites, browser smoke and E2E. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-dryer-processing-translation.md`.
