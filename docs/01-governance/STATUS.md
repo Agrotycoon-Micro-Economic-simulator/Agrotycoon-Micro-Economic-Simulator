@@ -2,9 +2,9 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: ac2c75686a72e2fba88c9ac2d75d8f0834576149
-latest_code_candidate_sha: ac2c75686a72e2fba88c9ac2d75d8f0834576149
-candidate_ci_run_id: 52268340609
+latest_code_test_sha: 834d8d7d79b5ca8d44aa17be391ad85a3bad994e
+latest_code_candidate_sha: 834d8d7d79b5ca8d44aa17be391ad85a3bad994e
+candidate_ci_run_id: 52273351465
 candidate_ci_status: in_progress
 latest_bsf_trial_data_sha: accea27136332b5ee88067b4ac36914f29ef5b71
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
@@ -14,19 +14,20 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: 8f4d697fc76b3bb430daa149648483490639c234
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 35f48430b5422f50be5259570d6edd161e4827ac
-latest_ci_run_id: 52266543164
+latest_ci_run_id: 52268340609
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-commodity-translation-progress-accounting.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-dryer-electricity-cost-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
 # Agrotycoon — current status
 
 ## Latest verified checkpoint — 28 December 2026
-- CI correction trail: run `52268158338` on `d5ad290aa44f5d97666e708d276f6ccb8f100133` failed at a strict equality assertion caused by floating-point addition of rounded source masses. The crosswalk now rounds derived mass sums to eight decimal places in candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`; verification is pending. Do not treat the failed run as a pass.
-
-- New code/test candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` adds BSF substrate mass-balance translation for the Fitriana Surabaya–Sidoarjo case and treatment-level separation of substrate reduction vs larval feed conversion for Asiry et al. 2026. Focused assertions are committed; exact-SHA CI has not yet returned. The first exact-SHA CI run `52268158338` failed only in the focused broiler/BSF test on a strict floating-point sum (`98.46000000000001` vs `98.46`); all preceding workflow steps, including syntax checks, passed. A normalization fix is now on candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149`; its exact-SHA workflow run `52268340609` is in progress. The last fully successful checkpoint remains `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a`, run `52266543164`.
-- Fitriana 14-day case translation: 226.216 t wet substrate; 98.46 t measured wet larvae+frass; 36.75 t dry outputs. The 127.756 t arithmetic remainder is explicitly unallocated and is not labelled residue or process loss. Asiry treatment rows keep substrate reduction and feed conversion as distinct metrics. No recipes, HPP, CAPEX, price, fertilizer credit or runtime/game parameters promoted. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-substrate-output-translation.md`.
+- BSF substrate translation candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`. The earlier floating-point assertion failure on `d5ad290` was corrected by rounding derived mass sums and remainders to eight decimal places.
+- New BSF dryer electricity-cost candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` adds a Q4 2026 PLN B-2/TR marginal electricity-cost scenario to the existing Mungchu rotating-tray dryer study translation. It calculates per-batch and per-estimated-final-product electricity costs across all nine conditions. Exact-SHA workflow run `52273351465` is in progress; do not claim this latest addition passed until completion.
+- Mungchu 12 kg wet batch at 64.83% initial moisture and 10% final moisture gives 4.2204 kg calculated dry matter, 4.689333 kg estimated final product and 7.310667 kg estimated water removal, assuming dry-matter conservation. Under the conditional B-2/TR regular rate Rp1,444.70/kWh, the 60 C / 10 rpm condition uses 9.35 kWh and translates to Rp13,507.95 per batch or Rp2,880.57 per estimated kg final product. This is marginal energy only; regular minimum billing, PPJ, fees and actual customer-class selection remain separate.
+- IPB 2026 rotary dryer evidence remains separate: actual 4 kg/batch vs theoretical 22.81 kg/batch, 9.08% final moisture, reported HPP Rp26,316/kg and BEP 263 kg/year. Detailed HPP and energy components are unavailable from the accessible abstract; do not reconcile against Mungchu energy scenario.
+- No runtime/game parameter, HPP, recipe, dryer capacity or tariff class is promoted. BSF recipe registry remains 133 source records / 0 validated recipes; TODO percentages unchanged. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-dryer-electricity-cost-translation.md`.
 
 - Active branch: `feat/production-tier-taxonomy`. Latest code/test SHA `e3fa7cdf8beba0427398365b0e5ccd6c37832b4a` passed exact-SHA GitHub Actions run [`52266543164`](https://github.com/Agrotycoon-Micro-Economic-simulator/Agrotycoon-Micro-Economic-simulator/actions/runs/52266543164): all 30 workflow steps succeeded, including commodity translation-progress accounting and BPS vannamei evidence regressions, standalone Node suites, browser smoke and E2E. Later documentation-only commits follow this tested SHA.
 - Commodity translation progress is now reported in separate stages: 60/60 research profiles; 60/60 source-key links; 43/60 research-to-model preview artifacts; 25/60 game-price band previews (all approval-pending); 0 remaining basic research-profile gaps. Complete Tier 1–4 validation remains 0/60. This is a computed, regression-tested distinction; see `docs/01-governance/commit-reports/2026-12-28-commodity-translation-progress-accounting.md`.
