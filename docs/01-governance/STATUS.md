@@ -2,18 +2,18 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-28
-latest_code_test_sha: 246dab117e919efcf43b932943a54ae3763c4b98
+latest_code_test_sha: 94e8bb01e082b674f8f175aa656e386de4e4464d
 latest_code_candidate_sha: 246dab117e919efcf43b932943a54ae3763c4b98
-candidate_ci_run_id: 52280017166
+candidate_ci_run_id: 52280623545
 candidate_ci_status: success_exact_sha
-latest_bsf_trial_data_sha: e91c4d405a2a79d4d20397786276724bf932334e
+latest_bsf_trial_data_sha: 19e81895ad665f166d306c623ee9a36a69566449
 latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
-latest_registry_data_sha: 55d5c6d656f64187b489c9582081ca47aa429563
+latest_registry_data_sha: f21e03e15e3dfa8a9ae7fd6bc9191acb3bb44164
 latest_ci_run_id: 52280017166
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-processing-labor-milling-water-translation.md
@@ -23,7 +23,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 # Agrotycoon — current status
 
 ## Latest verified checkpoint — 28 December 2026
-- BSF post-harvest/process translation expanded with Grau et al. 2023 Surabaya time-motion (8 separate labor denominators) and Duca et al. 2025 medium-scale LCA inventory. Duca organic-residue milling reports 142–178 kWh/t fresh larvae (0.142–0.178 kWh/kg) versus 0.022 kWh/kg implied by 2.2 kW/100 kg/h nameplate; discrepancy is retained as a conflict. Cleaning water remains 2.19–2.64 kg/t; this is not blanching or total process water. Blanching-water volume, feed pelletizing electricity and post-harvest meal-grinding electricity remain null. The Surabaya study's 5% CAPEX maintenance and straight-line depreciation are retained as case assumptions, not universal defaults. Registry now has 135 source records / 0 recipes. Exact-SHA CI run `52280017166` passed on `246dab117e919efcf43b932943a54ae3763c4b98`. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-processing-labor-milling-water-translation.md`.
+- BSF post-harvest/process translation expanded with Grau et al. 2023 Surabaya time-motion (8 separate labor denominators) and Duca et al. 2025 medium-scale LCA inventory. Duca organic-residue milling reports 142–178 kWh/t fresh larvae (0.142–0.178 kWh/kg). Table 2 labels the mill 2.2 kWh at 100 kg/h but omits the time basis; 0.022 kWh/kg is conditional only if 2.2 kWh means one operating-hour consumption. Preserve this as a time-basis conflict, not a verified 2.2 kW nameplate. Cleaning water remains 2.19–2.64 kg/t; this is not blanching or total process water. Blanching-water volume, feed pelletizing electricity and post-harvest meal-grinding electricity remain null. The Surabaya study's 5% CAPEX maintenance and straight-line depreciation are retained as case assumptions, not universal defaults. Registry now has 135 source records / 0 recipes. Exact-SHA CI run `52280017166` passed on `246dab117e919efcf43b932943a54ae3763c4b98`. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-processing-labor-milling-water-translation.md`.
 - UPI Jember BSF poultry-feed case labor intensity is now translated: 4 workers × 5.4167 reported hours/day × 240 days = 5,200.032 labor-hours/year; divided by 12,000 kg output = 0.433336 labor-hours/kg. Jember UMK 2026 (Rp3,012,197/month) and 2027 (Rp3,277,270.34/month) were added to the wage dataset and staffing preview. The 2027 qualifying micro/small agreement floor is Rp1,638,635.17/month, but only conditionally. Actual wage cost remains null because worker contract hours, employment classification, enterprise scale and payroll risk inputs are not disclosed. Exact-SHA CI run `52277179687` passed on `91f8c4c6e2f67360fa3de72716fa39d7f9b747f1`. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-labor-intensity-translation.md`.
 - BSF substrate translation candidate `ac2c75686a72e2fba88c9ac2d75d8f0834576149` passed exact-SHA GitHub Actions run `52268340609`. The earlier floating-point assertion failure on `d5ad290` was corrected by rounding derived mass sums and remainders to eight decimal places.
 - New BSF dryer electricity-cost candidate `834d8d7d79b5ca8d44aa17be391ad85a3bad994e` adds a Q4 2026 PLN B-2/TR marginal electricity-cost scenario to the existing Mungchu rotating-tray dryer study translation. It calculates per-batch and per-estimated-final-product electricity costs across all nine conditions. Exact-SHA workflow run `52273351465` failed at an existing energy-intensity assertion because its tolerance was tighter than the eight-decimal rounded preview. The assertion tolerance was aligned in candidate `cd21b64df9d709bb4c466ade5ea02f372e4fd3bc`; exact-SHA run `52273589295` completed successfully, including focused BSF regression, standalone suites, browser smoke and E2E.
