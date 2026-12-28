@@ -934,7 +934,38 @@
       feedingTrials:Object.freeze(feedingTrialComparisons),
       nutrientStudies:evidence.nutrientStudies||Object.freeze([]),
       substrateStudies:evidence.substrateStudies||Object.freeze([]),
-      processingStudies:evidence.processingStudies||Object.freeze([]),
+      processingStudies:Object.freeze((evidence.processingStudies||[]).map(study=>{
+        if(study.studyId==="MUNGCHU-ETAL-BSFL-ROTATING-TRAY-DRYING-ENERGY-2026"){
+          const design=study.design;
+          const dryMatterKg=design.batchMassKg*(1-design.initialMoistureWetBasisPct/100);
+          const finalProductKg=dryMatterKg/(1-design.finalMoistureTargetWetBasisPct/100);
+          const waterRemovedKg=design.batchMassKg-finalProductKg;
+          const conditions=study.conditions.map(condition=>Object.freeze({
+            ...condition,
+            kWhPerKgInitialWetInput:condition.totalEnergyKWh/design.batchMassKg,
+            kWhPerKgFinalDryProduct:condition.totalEnergyKWh/finalProductKg,
+            kWhPerKgWaterRemoved:condition.totalEnergyKWh/waterRemovedKg,
+            denominatorBasis:"12_kg_initial_wet_larvae_batch; dry_matter_conserved_assumption"
+          }));
+          return Object.freeze({...study,
+            derivedMassBalance:Object.freeze({dryMatterKg,estimatedFinalProductKg:finalProductKg,estimatedWaterRemovedKg:waterRemovedKg,
+              assumption:"dry matter conserved; no solids loss or sampling loss; derived from 12 kg at 64.83% initial and 10% final wet-basis moisture",
+              massBalanceEligibleForRuntime:false}),
+            derivedEnergyConditions:Object.freeze(conditions),
+            comparableCommercialEnergyEligible:false,runtimeEligible:false,gameParameterApproved:false,
+            interpretation:"study-specific engineering energy translation only; retain each temperature/rotation condition separately"});
+        }
+        if(study.studyId==="IPB-ROTARY-DRYER-MAGGOT-PERFORMANCE-ALGHIFARI-2026"){
+          const best=study.reportedBestCondition;
+          return Object.freeze({...study,
+            derivedCapacity:Object.freeze({actualToTheoreticalCapacityPct:best.actualOperationalCapacityKgPerBatch/study.design.nominalTheoreticalCapacityKgPerBatch*100,
+              actualOperationalCapacityKgPerBatch:best.actualOperationalCapacityKgPerBatch,
+              theoreticalCapacityKgPerBatch:study.design.nominalTheoreticalCapacityKgPerBatch,
+              energyPerBatchKWh:null,energyPerKgOutputKWh:null}),
+            comparableDryingCostEligible:false,runtimeEligible:false,gameParameterApproved:false});
+        }
+        return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
+      })),
       economicStudies:evidence.economicStudies||Object.freeze([]),
       observedEnvelope:Object.freeze({
         commercialFarmPerformance:Object.freeze({
