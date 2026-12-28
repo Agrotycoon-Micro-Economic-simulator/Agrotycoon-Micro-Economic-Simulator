@@ -2509,6 +2509,157 @@
         "Actual capacity 4 kg/batch is substantially below theoretical 22.81 kg/batch due to 200 W motor torque limitation and material friction; do not use theoretical capacity as actual throughput.",
         "SNI moisture compliance in the abstract does not independently establish microbial lethality, water activity, oxidation stability or feed safety."
       ]
+    },
+    {
+      "studyId": "GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023",
+      "title": "Modelling the financial viability of centralised and decentralised black soldier fly larvae waste processing units in Surabaya, Indonesia",
+      "authors": [
+        "Maximilian Grau",
+        "Bram Dortmans",
+        "Julia Egger",
+        "Grégoire Virard",
+        "Christian Zurbrügg"
+      ],
+      "journal": "Journal of Insects as Food and Feed",
+      "volume": "9(3)",
+      "pages": "303-316",
+      "publishedYear": 2023,
+      "doi": "10.3920/JIFF2022.0012",
+      "url": "https://www.research-collection.ethz.ch/handle/20.500.11850/602280",
+      "studyType": "Indonesia BSFL facility time-motion study, activity-based costing and mass-flow business model",
+      "location": "Puspa Agro, Surabaya, East Java, Indonesia",
+      "timeMotionRows": [
+        {
+          "process": "sorting_and_shredding_organic_waste",
+          "hours": 0.003,
+          "denominator": "kg_preprocessed_waste"
+        },
+        {
+          "process": "waste_treatment_with_5_day_old_larvae",
+          "hours": 0.01,
+          "denominator": "kg_17_day_old_larvae_plus_residue"
+        },
+        {
+          "process": "harvesting_17_day_old_larvae",
+          "hours": 0.115,
+          "denominator": "kg_17_day_old_larvae_harvested"
+        },
+        {
+          "process": "residue_to_compost",
+          "hours": 0.025,
+          "denominator": "kg_residue"
+        },
+        {
+          "process": "sanitising_larvae",
+          "hours": 0.025,
+          "denominator": "kg_sanitised_larvae"
+        },
+        {
+          "process": "microwave_drying_sanitised_larvae",
+          "hours": 0.049,
+          "denominator": "kg_dried_larvae"
+        },
+        {
+          "process": "screw_press_dried_larvae",
+          "hours": 0.037,
+          "denominator": "kg_defatted_flakes"
+        },
+        {
+          "process": "grinding_pressed_larvae_for_meal",
+          "hours": 0.03,
+          "denominator": "kg_larvae_meal"
+        }
+      ],
+      "costMethod": {
+        "equipmentMaintenancePctOfEquipmentCapex": 5,
+        "depreciationMethod": "straight_line",
+        "depreciationSalvageValueAssumed": false,
+        "equipmentMaximumUsefulLifeYears": 5,
+        "utilityCostMethod": "measured_or_specified_utility_use_per_hour × equipment_runtime_per_day × local_unit_tariff",
+        "landAndBuildingCostTreatment": "rented; excluded from capital cost",
+        "installationAndIntegrationPctOfEquipmentCost": 2.5,
+        "priceReferenceYear": 2020,
+        "pricesEligibleForCurrentIndonesianMarketCalibration": false
+      },
+      "limitations": [
+        "Time-motion values are process-step outputs from the Puspa Agro Surabaya setup and must not be pooled across different denominators.",
+        "Study reports labor time, not electrical energy per kg for these process steps; equipment electricity and water quantities require supplementary equipment-level data.",
+        "Sanitising uses boiling water, but the table does not disclose litres or kg of water per kg of larvae.",
+        "Microwave drying and screw pressing are process-specific; do not substitute them for rotary drying or generic processing coefficients.",
+        "Equipment maintenance at 5% of CAPEX and straight-line depreciation are study-model assumptions, not statutory accounting rules or national industry standards.",
+        "The 2020 market prices and costs are historical Surabaya scenario inputs and are not current price benchmarks."
+      ]
+    },
+    {
+      "studyId": "DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025",
+      "title": "Environmental Performance of Hermetia illucens Bioconversion in a Medium-Scale Mass Rearing System to Valorize Agri-Food Industrial Residue",
+      "authors": [
+        "Daniele Duca",
+        "Kofi Armah Boakye-Yiadom",
+        "Ester Foppa Pedretti",
+        "Alessio Ilari"
+      ],
+      "journal": "Sustainability",
+      "volume": "17",
+      "articleNumber": "9651",
+      "publishedAt": "2025-10-30",
+      "doi": "10.3390/su17219651",
+      "url": "https://doi.org/10.3390/su17219651",
+      "studyType": "medium-scale pilot plant LCA inventory",
+      "location": "Università Politecnica delle Marche pilot system, Italy",
+      "functionalUnit": "per 1 tonne fresh BSFL larvae produced",
+      "facility": {
+        "dimensionsM": [
+          13.5,
+          2.5,
+          2.7
+        ],
+        "residueCapacityTonnesPerCycle": 1.58,
+        "cyclesPerYear": 36,
+        "residueTonnesPerYearApprox": 57,
+        "freshLarvaeTonnesPerYearApprox": 7.13
+      },
+      "inventory": {
+        "cleaningWaterKgPerTonneFreshLarvae": [
+          2.19,
+          2.64
+        ],
+        "organicResidueMillEnergyKWhPerTonneFreshLarvae": [
+          142,
+          178
+        ],
+        "millNominalPowerKW": 2.2,
+        "millNominalCapacityKgPerHour": 100,
+        "millAndSieveEquipmentLifetimesYears": {
+          "mill": 10,
+          "multidimensionalSieve": 15
+        },
+        "heatPumpFansKWhPerTonneFreshLarvae": [
+          519,
+          627
+        ],
+        "heatPumpKWhPerTonneFreshLarvae": [
+          5010,
+          4840
+        ],
+        "sieveKWhPerTonneFreshLarvae": [
+          24,
+          29
+        ]
+      },
+      "processScope": {
+        "milling": "organic residue is milled and mixed before feeding larvae; not post-harvest dried-larvae meal grinding",
+        "water": "cleaning water only; not blanching or substrate hydration water",
+        "pelletizingEnergyKWhPerKg": null
+      },
+      "limitations": [
+        "The table is an LCA inventory per tonne of fresh larvae, not a factory electricity invoice or a direct per-tonne substrate throughput measurement.",
+        "Reported organic-residue milling electricity of 142–178 kWh/t fresh larvae conflicts with the nominal 2.2 kW and 100 kg/h mill rating; preserve both observations and block capacity-derived reconciliation.",
+        "Cleaning water is reported as kg per tonne fresh larvae; do not reinterpret as total process, blanching or substrate water.",
+        "Milling in this study is pre-rearing organic-residue preparation, not post-harvest larvae meal grinding.",
+        "Pilot system is in Italy; its process inventory is not a direct Indonesian utility or market-cost benchmark.",
+        "Pelletizing electricity, blanching-water volume, and local equipment electricity use are not reported."
+      ]
     }
   ]
 }
