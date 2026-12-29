@@ -14,8 +14,10 @@ test('production recipe registry is versioned and keeps physical conversion bloc
   assert.equal(registry.status, 'staging_blocked');
   assert.equal(registry.quantityContract, 'unconverted_simulation_market_units');
   assert.deepEqual(registry.recipes, []);
-  assert.equal(registry.sourceRecords.length, 135);
+  assert.equal(registry.sourceRecords.length, 137);
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-FIGURES-2025'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'FRANCIS-SCHMITT-SMETANA-PROTIX-BSFL-LCA-2025'));
+  assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'WETHTHASINGHE-NMBU-BSFL-FEED-EXTRUSION-2021'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'KEMENTAN-RENSTRA-PKH-COST-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'PUSDATIN-BPS-LIVESTOCK-CENSUS-2024'));
   assert.ok(registry.sourceRecords.some(source => source.sourceRecordId === 'BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
