@@ -45,3 +45,7 @@ DOI: 10.3390/pr9111888.
 - Do not use earlier CI runs as proof for this candidate.
 - Dataset content SHA: `da1ea8864b17e3720a72c7857deadde8c7235728`.
 - Registry content SHA: `40ae52821b905813b07aa5caacca93baafa7472a`.
+
+## Final crosswalk clarification
+- Follow-up crosswalk commit `44e3084e9be39f2d5887b02bc7a1c4c1702314fd` clarifies that the 10 L/kg figure is gross immersion input, not net water use, and records the lab steam-blanching and calculated pelletizer-energy references in the unmeasured-input gate.
+- This crosswalk change occurred after test candidate `53a27d15e3b64e7aa74e1ad3a1e91c6619769703`; therefore the final code candidate is `44e3084e9be39f2d5887b02bc7a1c4c1702314fd` and remains untested/unverified by CI. No Actions run or combined checks were returned for the prior test SHA, and no claim of test success is made.
