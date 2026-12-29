@@ -1298,8 +1298,15 @@
         postHarvestMealGrindingElectricityKWhPerKg:null,
         processWaterCostRpPerKg:null,
         status:"butuh_riset_lanjutan",
+        researchReferences:Object.freeze({
+          grossBlanchingImmersionInputLitresPerKgLarvae:10,
+          steamBlanchingLabEnergyKWhPerKgFreshLarvae:0.14,
+          pelletizerPrototypeEstimatedEnergyKWhPerKgWetPellets:0.0664
+        }),
         notes:Object.freeze([
-          "Mungchu et al. reports boiling-water blanching at 100 C for 10–15 seconds but not water volume.",
+          "Entomo AgroIndustrial protocol reports 1:10 larvae-to-water immersion input (10 L/kg gross input); this is not net water consumption because cooling water, reuse, recirculation and wastewater are unreported.",
+          "Wet-mode fractionation reports 0.14 kWh/kg fresh larvae for laboratory steam blanching; commercial-scale transfer is blocked.",
+          "Ramdani et al. 2026 reports 0.0664 kWh/kg wet pellets as a calculated estimate, not metered electricity; formulation is a catfish-feed prototype and the preliminary cost excludes labor, maintenance and depreciation.",
           "Grau et al. provides post-harvest labor time for grinding meal but no stage-specific electricity or water consumption.",
           "Duca et al. provides organic-residue pre-processing milling energy, not post-harvest larvae meal grinding or feed pelletizing electricity."
         ]),
