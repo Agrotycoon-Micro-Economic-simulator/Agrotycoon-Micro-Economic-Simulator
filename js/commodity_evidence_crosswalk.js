@@ -1184,6 +1184,64 @@
             runtimeEligible:false,gameParameterApproved:false
           });
         }
+        if(study.sourceRecordId==="ACADEMIC-BSFL-PROTIX-LCA-FRANCIS-2025-JCLP-521-146240"){
+          const legacy=study.inventory.legacy2019PerKgFreshLarvae;
+          const updated=study.inventory.updated2023PerKgDriedLarvae;
+          return Object.freeze({...study,
+            translatedInventory:Object.freeze({
+              legacy2019PerKgFreshLarvae:Object.freeze({...legacy}),
+              updated2023PerKgDriedLarvae:Object.freeze({...updated}),
+              legacyGrindingKWhPerKgFreshLarvae:legacy.grindingElectricityKWh,
+              legacyPalletizingKWhPerKgFreshLarvae:legacy.palletizingElectricityKWh,
+              legacyPalletizingIsFeedPelletizing:false,
+              legacyCleaningWaterLitresPerKgFreshLarvae:Object.freeze({
+                nurseryBreedingUtilitiesClimate:legacy.nurseryBreedingUtilitiesClimateCleaningWaterLitres,
+                processingSeparation:legacy.processingSeparationCleaningWaterLitres
+              }),
+              legacyGrindingCostRpPerKg:null,
+              updatedStageSpecificGrindingEnergyKWhPerKg:null,
+              feedPelletizingElectricityKWhPerKg:null,
+              blanchingWaterLitresPerKg:null
+            }),
+            comparisonGate:Object.freeze({
+              status:"legacy_2019_and_updated_2023_inventory_not_poolable",
+              legacyDenominator:"kg_fresh_larvae",
+              updatedDenominator:"kg_dried_larvae",
+              reason:"The legacy 2019 table lists stage-specific flows; the 2023 column aggregates processing/separation and uses dried-larvae basis. Palletizing is logistics handling, not feed pelleting.",
+              indonesiaTransferEligible:false
+            }),
+            runtimeEligible:false,gameParameterApproved:false,calibrationEligible:false
+          });
+        }
+        if(study.sourceRecordId==="ACADEMIC-BSFL-EXTRUSION-WETHTHASINGHE-NMBU-2021"){
+          const round=value=>Number(value.toFixed(8));
+          const rows=study.operatingConditions.map(row=>Object.freeze({
+            ...row,
+            specificMechanicalEnergyKWhPerKg:round(row.specificMechanicalEnergyWhPerKg/1000),
+            waterAdditionKgPerKgExtruderThroughput:round(row.waterAdditionKgPerHour/row.throughputKgPerHour),
+            drivePowerThroughputProxyKWhPerKg:round(row.drivePowerKW/row.throughputKgPerHour),
+            drivePowerProxyIsMeteredElectricity:false,
+            electricityCostRpPerKg:null,
+            runtimeEligible:false,gameParameterApproved:false
+          }));
+          return Object.freeze({...study,
+            derivedOperatingConditions:Object.freeze(rows),
+            energyReconciliation:Object.freeze({
+              status:"mechanical_energy_and_drive_power_proxy_not_reconciled",
+              specificMechanicalEnergyRangeWhPerKg:Object.freeze([Math.min(...rows.map(row=>row.specificMechanicalEnergyWhPerKg)),Math.max(...rows.map(row=>row.specificMechanicalEnergyWhPerKg))]),
+              specificMechanicalEnergyRangeKWhPerKg:Object.freeze([round(Math.min(...rows.map(row=>row.specificMechanicalEnergyWhPerKg))/1000),round(Math.max(...rows.map(row=>row.specificMechanicalEnergyWhPerKg))/1000)]),
+              drivePowerThroughputProxyRangeKWhPerKg:Object.freeze([Math.min(...rows.map(row=>row.drivePowerThroughputProxyKWhPerKg)),Math.max(...rows.map(row=>row.drivePowerThroughputProxyKWhPerKg))]),
+              note:"SME is calculated as mechanical energy per kg; drive power divided by throughput is only a separate power/throughput proxy. Neither is confirmed metered electricity consumption."
+            }),
+            waterAddition:Object.freeze({
+              rangeKgPerKgExtruderThroughput:Object.freeze([Math.min(...rows.map(row=>row.waterAdditionKgPerKgExtruderThroughput)),Math.max(...rows.map(row=>row.waterAdditionKgPerKgExtruderThroughput))]),
+              basis:"experimental extruder process water addition / throughput; not blanching, washing or total process water"
+            }),
+            feedPelletizingElectricityKWhPerKg:null,
+            electricityCostRpPerKg:null,
+            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+          });
+        }
         return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
       })),
       unmeasuredProcessingInputs:Object.freeze({
