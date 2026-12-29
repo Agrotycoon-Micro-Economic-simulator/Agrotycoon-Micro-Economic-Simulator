@@ -7327,6 +7327,94 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "FRANCIS-SCHMITT-SMETANA-PROTIX-BSFL-LCA-2025",
+      "sourceType": "academic_publication",
+      "title": "Making better Bugs: Improving black soldier fly production for a more sustainable future",
+      "creatorPublisher": "Francis, Schmitt & Smetana; Journal of Cleaner Production",
+      "sourceLocator": "https://doi.org/10.1016/j.jclepro.2025.146240",
+      "publishedAt": "2025-08-25",
+      "accessedAt": "2026-12-29",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSF-FRANCIS-GRINDING-LEGACY-C01",
+          "claimType": "cost",
+          "statement": "Protix legacy 2019 LCA inventory reports grinding electricity 0.009 kWh per kg fresh larvae; this is a historical industrial LCA flow and not a current Indonesian machine coefficient.",
+          "locator": "Journal of Cleaner Production 521 (2025), 146240, Table 4; legacy 2019 column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-FRANCIS-PALLETIZING-LEGACY-C01",
+          "claimType": "scope_limitation",
+          "statement": "The legacy 2019 inventory reports palletizing 0.024 kWh/kg fresh larvae. Palletizing is pallet handling/logistics, not feed pelleting or extrusion.",
+          "locator": "Journal of Cleaner Production 521 (2025), 146240, Table 4; legacy 2019 column.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BSF-FRANCIS-CLEANING-WATER-C01",
+          "claimType": "quantity",
+          "statement": "The legacy 2019 inventory reports cleaning water in separate stages: 16.14 L/kg fresh larvae for nursery/breeding/utilities/climate and 10.76 L/kg fresh larvae for processing/separation. These are cleaning flows, not blanching water.",
+          "locator": "Journal of Cleaner Production 521 (2025), 146240, Table 4; legacy 2019 column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-FRANCIS-2023-AGGREGATE-C01",
+          "claimType": "scope_limitation",
+          "statement": "Updated 2023 inventory reports aggregate processing electricity 0.26 kWh/kg dried larvae and separation 0.23 kWh/kg dried larvae; it does not isolate post-harvest grinding or feed pelleting. Do not pool with legacy 2019 per-kg-fresh-larvae stage flows.",
+          "locator": "Journal of Cleaner Production 521 (2025), 146240, Table 4; updated 2023 column.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "WETHTHASINGHE-NMBU-BSFL-FEED-EXTRUSION-2021",
+      "sourceType": "academic_publication",
+      "title": "Nutritional, health, and technical properties of black soldier fly (Hermetia illucens) in Atlantic salmon feeds",
+      "creatorPublisher": "Pabodha Weththasinghe; Norwegian University of Life Sciences",
+      "sourceLocator": "https://www.sureaqua.no/Sureaqua/library/112024_NMBU_Weththasinghe_finished.pdf",
+      "publishedAt": "2021",
+      "accessedAt": "2026-12-29",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [
+        "pakan_ikan"
+      ],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSF-WETHTHASINGHE-EXTRUSION-SME-C01",
+          "claimType": "cost",
+          "statement": "Experimental Atlantic salmon feed extrusion with BSFL meal/fractions reports specific mechanical energy 440–771 Wh/kg across six formulations. This is mechanical energy, not metered electricity consumption.",
+          "locator": "NMBU PhD Thesis 2021:79, Paper III, Table 3; Section 2.7 defines SME calculation.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-WETHTHASINGHE-EXTRUSION-WATER-C01",
+          "claimType": "quantity",
+          "statement": "Extruder process water addition is reported at 14–16.5 kg/h with throughput 30–40 kg/h, giving a derived formulation-specific range of approximately 0.3875–0.4667 kg water per kg extruder throughput. This is not blanching or cleaning water.",
+          "locator": "NMBU PhD Thesis 2021:79, Paper III, Table 3.",
+          "status": "derived",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-WETHTHASINGHE-EXTRUSION-POWER-GATE-C01",
+          "claimType": "scope_limitation",
+          "statement": "Reported drive power and calculated specific mechanical energy do not reconcile on a simple drive-power/throughput basis. Keep separate; do not calculate electricity cost without metered electrical input and system boundary.",
+          "locator": "NMBU PhD Thesis 2021:79, Paper III, Table 3 and Section 2.7.",
+          "status": "conflict",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
