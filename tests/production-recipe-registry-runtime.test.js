@@ -13,12 +13,14 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,135);
+ assert.equal(result.sourceCount,137);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
  assert.equal(result.registryStatus,'staging_blocked');
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BPS-LIVESTOCK-ESTABLISHMENTS-2025'));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='FRANCIS-SCHMITT-SMETANA-PROTIX-BSFL-LCA-2025'));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='WETHTHASINGHE-NMBU-BSFL-FEED-EXTRUSION-2021'));
  const utp=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-SEP-2024-UTP-CROP-COST');
  assert.ok(utp);
  assert.ok(utp.claims.some(x=>x.claimId.endsWith('C01')&&x.statement.includes('4.635 kg/ha')));
