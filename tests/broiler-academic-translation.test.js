@@ -153,6 +153,26 @@ assert.ok(Math.abs(ipbDryer.derivedCapacity.actualToTheoreticalCapacityPct - (4 
 assert.equal(ipbDryer.derivedCapacity.energyPerBatchKWh, null);
 assert.equal(ipbDryer.runtimeEligible, false);
 
+const protixProcessing = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "ACADEMIC-BSFL-PROTIX-LCA-FRANCIS-2025-JCLP-521-146240");
+assert.ok(protixProcessing, "industrial Protix LCA processing inventory must be translated");
+assert.equal(protixProcessing.translatedInventory.legacyGrindingKWhPerKgFreshLarvae, 0.009);
+assert.equal(protixProcessing.translatedInventory.legacyPalletizingKWhPerKgFreshLarvae, 0.024);
+assert.equal(protixProcessing.translatedInventory.legacyPalletizingIsFeedPelletizing, false);
+assert.equal(protixProcessing.translatedInventory.legacyCleaningWaterLitresPerKgFreshLarvae.processingSeparation, 10.76);
+assert.equal(protixProcessing.translatedInventory.feedPelletizingElectricityKWhPerKg, null);
+assert.equal(protixProcessing.comparisonGate.status, "legacy_2019_and_updated_2023_inventory_not_poolable");
+assert.equal(protixProcessing.runtimeEligible, false);
+
+const extrusion = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "ACADEMIC-BSFL-EXTRUSION-WETHTHASINGHE-NMBU-2021");
+assert.ok(extrusion, "NMBU experimental BSFL feed extrusion study must be translated");
+assert.equal(extrusion.derivedOperatingConditions.length, 6);
+assert.deepEqual(Array.from(extrusion.derivedOperatingConditions.map(row => row.specificMechanicalEnergyKWhPerKg)), [0.449, 0.51, 0.616, 0.44, 0.771, 0.63]);
+assert.deepEqual(Array.from(extrusion.derivedOperatingConditions.map(row => row.waterAdditionKgPerKgExtruderThroughput)), [0.4, 0.3875, 0.46666667, 0.4125, 0.46666667, 0.46666667]);
+assert.equal(extrusion.energyReconciliation.status, "mechanical_energy_and_drive_power_proxy_not_reconciled");
+assert.equal(extrusion.derivedOperatingConditions.every(row => row.electricityCostRpPerKg === null && row.drivePowerProxyIsMeteredElectricity === false), true);
+assert.equal(extrusion.feedPelletizingElectricityKWhPerKg, null);
+assert.equal(extrusion.runtimeEligible, false);
+
 const bsfResearch = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json"), "utf8"));
 const source2024 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2024");
 const source2025 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2025");
