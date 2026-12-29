@@ -7403,7 +7403,7 @@
           "claimType": "quantity",
           "statement": "Extruder process water addition is reported at 14–16.5 kg/h with throughput 30–40 kg/h, giving a derived formulation-specific range of approximately 0.3875–0.4667 kg water per kg extruder throughput. This is not blanching or cleaning water.",
           "locator": "NMBU PhD Thesis 2021:79, Paper III, Table 3.",
-          "status": "derived",
+          "status": "transcribed",
           "operationalEligibility": "research_only"
         },
         {
