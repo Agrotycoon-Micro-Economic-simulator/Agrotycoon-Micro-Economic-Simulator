@@ -7415,6 +7415,104 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026",
+      "sourceType": "academic_publication",
+      "title": "Development of a Pellet Making Machine to Support Catfish Feed Self Sufficiency",
+      "creatorPublisher": "Academic research publication",
+      "sourceLocator": "https://doi.org/10.59976/jurit.v4i3.473",
+      "accessedAt": "2026-12-29",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSF-PELLETIZER-2026-OUTPUT",
+          "claimType": "quantity",
+          "statement": "Prototype produced 99.2 g/min wet pellets, equivalent to an extrapolated 5.952 kg/h.",
+          "locator": "https://doi.org/10.59976/jurit.v4i3.473",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-PELLETIZER-2026-SEC",
+          "claimType": "cost",
+          "statement": "Specific energy was estimated by calculation at 0.0664 kWh/kg wet pellets; it was not directly measured by an energy meter.",
+          "locator": "https://doi.org/10.59976/jurit.v4i3.473",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSF-PELLETIZER-2026-COST",
+          "claimType": "cost",
+          "statement": "Preliminary raw-material and electricity cost was Rp6,721/kg wet pellets, excluding labor, maintenance and equipment depreciation; not complete HPP.",
+          "locator": "https://doi.org/10.59976/jurit.v4i3.473",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888",
+      "sourceType": "academic_publication",
+      "title": "Novel Insights on the Sustainable Wet Mode Fractionation of Black Soldier Fly Larvae into Lipids, Proteins and Chitin",
+      "creatorPublisher": "Academic research publication",
+      "sourceLocator": "https://doi.org/10.3390/pr9111888",
+      "accessedAt": "2026-12-29",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-WMF-STEAM-BLANCH-ENERGY-2021",
+          "claimType": "cost",
+          "statement": "Laboratory steam blanching energy was 0.07 kWh for a 500 g fresh-larvae batch, equivalent to 0.14 kWh/kg by direct normalization; not commercial SEC.",
+          "locator": "https://doi.org/10.3390/pr9111888",
+          "status": "derived",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-WMF-BOILING-WATER-ENERGY-2021",
+          "claimType": "cost",
+          "statement": "The study separately reports 0.169 kWh to boil 1 kg water; do not add to steam-blanching energy without a common system boundary.",
+          "locator": "https://doi.org/10.3390/pr9111888",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023",
+      "sourceType": "academic_publication",
+      "title": "Evaluation of the interrelated effects of slaughtering, drying, and defatting methods on the composition and properties of black soldier fly larvae fat",
+      "creatorPublisher": "Academic research publication",
+      "sourceLocator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681923/",
+      "accessedAt": "2026-12-29",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-BLANCH-WATER-RATIO-2023",
+          "claimType": "quantity",
+          "statement": "Experimental blanching protocol immersed 8 kg larvae replicate in hot water at 90°C for 40 seconds using a 1:10 mass-to-volume larvae-water ratio, equivalent to 10 L/kg gross input ratio.",
+          "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681923/",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-BLANCH-WATER-NET-CONSUMPTION-GATE-2023",
+          "claimType": "scope_limitation",
+          "statement": "The 1:10 ratio is process immersion input, not net water consumption or wastewater discharge; cooling-water volume, reuse and recirculation are unreported.",
+          "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681923/",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
