@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "BSF-MAGGOT-FEED-PRODUCTION-AND-BROILER-FEEDING-TRIALS-2024-2026",
-  "accessDate": "2026-12-27",
+  "accessDate": "2026-12-29",
   "businessCases": [
     {
       "caseId": "UPI-POULTRY-FEED-BSF-2026",
@@ -2810,6 +2810,116 @@
         "Water addition is extruder process-water input, not blanching, washing, cleaning or total facility water.",
         "Experimental extruder throughput is not a commercial Indonesian machine capacity guarantee.",
         "No Indonesian electricity or water tariff is applied; no runtime or game parameter is promoted."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "studyId": "RAMDANI-ETAL-INDONESIA-MAGGOT-FEED-PELLETIZER-2026",
+      "sourceRecordId": "RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026",
+      "title": "Development of a Pellet Making Machine to Support Catfish Feed Self Sufficiency",
+      "authors": [
+        "Cepi Ramdani",
+        "Bolo Dwiartomo",
+        "Wahyu Adhie Candra",
+        "Arfandi Ardiansyah",
+        "Raden Rizky M. F. S",
+        "Rai Bahari Muslim",
+        "Karimah Muthmainnah"
+      ],
+      "journal": "Jurnal Riset Ilmu Teknik",
+      "volume": "4(3)",
+      "pages": "624-633",
+      "publishedAt": "2026-12-26",
+      "doi": "10.59976/jurit.v4i3.473",
+      "url": "https://jurnaljepip.com/index.php/jurit/article/view/473",
+      "studyType": "Indonesian semi-automatic maggot-based catfish feed pellet machine prototype",
+      "location": "Indonesia; Politeknik Manufaktur Bandung",
+      "formulation": {
+        "freshMaggotPct": 35,
+        "riceBranPct": 55,
+        "tapiocaFlourPct": 10,
+        "product": "wet catfish feed pellets",
+        "pelletDiameterMm": [
+          3,
+          6
+        ]
+      },
+      "measuredPerformance": {
+        "averageWetPelletOutputGramsPerMinute": 99.2,
+        "extrapolatedOutputKgPerHour": 5.952,
+        "reportedSpecificEnergyKWhPerKgWetPellets": 0.0664
+      },
+      "energyMethod": "specific energy estimated by calculation, not directly measured by energy meter",
+      "preliminaryCostRpPerKgWetPellets": 6721,
+      "costScope": "raw materials and electricity only; excludes labor, maintenance and equipment depreciation",
+      "limitations": [
+        "Output kg/h is extrapolated from 99.2 g/min, not an independently measured continuous industrial throughput.",
+        "0.0664 kWh/kg is a calculated estimate, not direct meter measurement.",
+        "Prototype formulation is 35% fresh maggots, 55% rice bran and 10% tapioca; not a universal BSF feed recipe.",
+        "Wet pellet basis; do not compare directly with dried pellet or dry meal basis without moisture and yield conversion.",
+        "Preliminary Rp6,721/kg cost excludes labor, maintenance and depreciation; do not use as complete HPP.",
+        "No motor rated power, actual electrical meter log, service life, maintenance interval or CAPEX verified in abstract."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false,
+      "recipeEligible": false
+    },
+    {
+      "studyId": "BSFL-WET-MODE-FRACTIONATION-STEAM-BLANCHING-2021",
+      "sourceRecordId": "BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888",
+      "title": "Novel Insights on the Sustainable Wet Mode Fractionation of Black Soldier Fly Larvae (Hermetia illucens) into Lipids, Proteins and Chitin",
+      "journal": "Processes",
+      "volume": "9(11)",
+      "articleNumber": "1888",
+      "publishedYear": 2021,
+      "doi": "10.3390/pr9111888",
+      "url": "https://www.mdpi.com/2227-9717/9/11/1888",
+      "studyType": "laboratory batch wet-mode fractionation energy inventory",
+      "location": "laboratory-scale research",
+      "functionalUnit": "500 g fresh larvae batch for steam blanching and downstream fractionation",
+      "energyInventory": {
+        "boilingOneKgWaterKWh": 0.169,
+        "steamBlanching500gFreshLarvaeKWh": 0.07,
+        "juicePress500gBlanchedLarvaeKWh": 0.008,
+        "homogenizationKWh": 0.005,
+        "centrifugationKWh": 0.069,
+        "totalControlTreatmentKWh": 0.321
+      },
+      "derivedSteamBlanchingKWhPerKgFreshLarvae": 0.14,
+      "limitations": [
+        "Steam blanching 0.07 kWh is reported for a 500 g fresh-larvae laboratory batch; 0.14 kWh/kg is a direct normalization of that batch value, not commercial-scale SEC.",
+        "Boiling 1 kg water at 0.169 kWh is a separate water-heating experiment and must not be added to steam-blanching energy without confirming system boundary.",
+        "Laboratory batch and equipment; not a commercial Indonesian process benchmark.",
+        "No blanching water volume or water-to-larvae ratio is reported in this energy table.",
+        "Do not sum the individual unit operations into the 0.321 kWh total without respecting control-treatment system boundary and included operations."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false
+    },
+    {
+      "studyId": "BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023",
+      "sourceRecordId": "BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023",
+      "title": "Evaluation of the interrelated effects of slaughtering, drying, and defatting methods on the composition and properties of black soldier fly larvae fat",
+      "journal": "Journal of Insects as Food and Feed",
+      "publishedYear": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681923/",
+      "studyType": "commercial-facility sample processing protocol",
+      "location": "Entomo AgroIndustrial, Cehegin, Spain",
+      "design": {
+        "larvaeMassKgPerReplicate": 8,
+        "blanchingTemperatureC": 90,
+        "blanchingTimeSeconds": 40,
+        "larvaeToWaterRatioMassToVolume": "1:10",
+        "postBlanchingCooling": "immersed in cold water then drained"
+      },
+      "derivedWaterInputLitresPerKgLarvae": 10,
+      "limitations": [
+        "The 1:10 ratio is an experimental protocol input ratio, not measured net water consumption or discharge.",
+        "Cold-water cooling immersion is reported but its volume is not quantified.",
+        "Water reuse, recirculation, evaporation, drainage and effluent volume are not reported.",
+        "Spain facility process, not an Indonesian tariff or industrial water-use benchmark.",
+        "Do not add this ratio to separate cleaning-water LCA flows without process boundary and reuse data."
       ],
       "runtimeEligible": false,
       "gameParameterApproved": false
