@@ -309,7 +309,7 @@ assert.match(preview.substrateStudies[1].metricSeparation, /not interchangeable/
 assert.equal(preview.substrateStudies[1].recipeEligible, false);
 assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
 assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
-assert.equal(preview.processingStudies.length, 4);
+assert.equal(preview.processingStudies.length, 9);
 assert.equal(preview.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch, 4);
 assert.equal(preview.processingStudies[0].design.batchMassKg, 12);
 assert.equal(preview.processingStudies[0].conditions[8].totalEnergyKWh, 9.328);
@@ -341,6 +341,29 @@ assert.equal(ducaProcessing.energyConflict.status, "time_basis_and_functional_un
 assert.equal(ducaProcessing.processScope.indonesiaTransferEligible, false);
 assert.equal(preview.unmeasuredProcessingInputs.feedPelletizingElectricityKWhPerKg, null);
 assert.equal(preview.unmeasuredProcessingInputs.blanchingWaterLitersPerKgLarvae, null);
+
+const pelletizer2026 = preview.processingStudies.find(row => row.sourceRecordId === "RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026");
+assert.ok(pelletizer2026);
+assert.equal(pelletizer2026.translatedPelletizing.observedOutputKgPerHour, 5.952);
+assert.equal(pelletizer2026.translatedPelletizing.reportedSpecificEnergyEstimateKWhPerKgWetPellets, 0.0664);
+assert.equal(pelletizer2026.translatedPelletizing.energyEvidenceClass, "calculated_estimate_not_metered");
+assert.equal(pelletizer2026.translatedPelletizing.electricityOnlyCostRpPerKg, null);
+assert.equal(pelletizer2026.translatedPelletizing.preliminaryCombinedRawMaterialAndElectricityCostRpPerKgWetPellets, 6721);
+assert.equal(pelletizer2026.transferGate.poultryFeedTransferEligible, false);
+assert.equal(pelletizer2026.runtimeEligible, false);
+
+const wetModeBlanching = preview.processingStudies.find(row => row.sourceRecordId === "BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888");
+assert.equal(wetModeBlanching.translatedBlanching.steamBlanchingKWhPer500gFreshLarvae, 0.07);
+assert.equal(wetModeBlanching.translatedBlanching.steamBlanchingKWhPerKgFreshLarvae, 0.14);
+assert.equal(wetModeBlanching.translatedBlanching.processWaterLitresPerKg, null);
+assert.equal(wetModeBlanching.runtimeEligible, false);
+
+const blanchWater = preview.processingStudies.find(row => row.sourceRecordId === "BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023");
+assert.equal(blanchWater.translatedBlanchingWater.grossImmersionWaterInputRatioLitresPerKgLarvae, 10);
+assert.equal(blanchWater.translatedBlanchingWater.netFreshWaterConsumptionLitresPerKg, null);
+assert.equal(blanchWater.translatedBlanchingWater.coolingWaterLitresPerKg, null);
+assert.equal(blanchWater.translatedBlanchingWater.wastewaterDischargeLitresPerKg, null);
+assert.equal(blanchWater.runtimeEligible, false);
 assert.equal(preview.unmeasuredProcessingInputs.status, "butuh_riset_lanjutan");
 assert.equal(preview.economicStudies.length, 1);
 assert.equal(preview.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM, 618);
