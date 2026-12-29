@@ -708,6 +708,11 @@ test('BSF maggot production economics and broiler feeding trials remain separate
   assert.equal(data.processingStudies[2].studyId,'GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023');
   assert.equal(data.processingStudies[2].timeMotionRows[7].hours,0.030);
   assert.equal(data.processingStudies[3].studyId,'DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025');
+  assert.equal(data.processingStudies[6].studyId,'RAMDANI-ETAL-INDONESIA-MAGGOT-FEED-PELLETIZER-2026');
+  assert.equal(data.processingStudies[6].measuredPerformance.reportedSpecificEnergyKWhPerKgWetPellets,0.0664);
+  assert.equal(data.processingStudies[7].derivedSteamBlanchingKWhPerKgFreshLarvae,0.14);
+  assert.equal(data.processingStudies[8].derivedWaterInputLitresPerKgLarvae,10);
+
   assert.deepEqual(data.processingStudies[3].inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae,[142,178]);
  assert.equal(data.substrateStudies[0].cycleBasis.cycleDays,14);
  assert.equal(data.substrateStudies[1].performance.feedConversionGFeedPerGGain[4],9.82);
