@@ -1242,6 +1242,54 @@
             runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
           });
         }
+        if(study.sourceRecordId==="RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026"){
+          const outputKgPerHour=study.measuredPerformance.averageWetPelletOutputGramsPerMinute*60/1000;
+          return Object.freeze({...study,
+            translatedPelletizing:Object.freeze({
+              observedOutputKgPerHour:study.measuredPerformance.extrapolatedOutputKgPerHour,
+              independentlyRecalculatedOutputKgPerHour:Number(outputKgPerHour.toFixed(8)),
+              reportedSpecificEnergyEstimateKWhPerKgWetPellets:study.measuredPerformance.reportedSpecificEnergyKWhPerKgWetPellets,
+              energyEvidenceClass:"calculated_estimate_not_metered",
+              impliedEnergyKWhPerHourAtReportedOutput:Number((study.measuredPerformance.reportedSpecificEnergyKWhPerKgWetPellets*outputKgPerHour).toFixed(8)),
+              preliminaryCombinedRawMaterialAndElectricityCostRpPerKgWetPellets:study.preliminaryCostRpPerKgWetPellets,
+              electricityOnlyCostRpPerKg:null,
+              laborCostRpPerKg:null,maintenanceCostRpPerKg:null,depreciationRpPerKg:null,
+              productMoisturePct:null,energyMeterVerificationRequired:true
+            }),
+            transferGate:Object.freeze({status:"prototype_reference_only",formulation:study.formulation,productBasis:"wet_pellets",speciesScope:"catfish_feed",poultryFeedTransferEligible:false,indonesiaCommercialCalibrationEligible:false}),
+            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+          });
+        }
+        if(study.sourceRecordId==="BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888"){
+          const energy=study.energyInventory;
+          return Object.freeze({...study,
+            translatedBlanching:Object.freeze({
+              steamBlanchingKWhPer500gFreshLarvae:energy.steamBlanching500gFreshLarvaeKWh,
+              steamBlanchingKWhPerKgFreshLarvae:Number((energy.steamBlanching500gFreshLarvaeKWh/0.5).toFixed(8)),
+              boilingWaterHeatingKWhPerKgWater:energy.boilingOneKgWaterKWh,
+              steamBlanchingCostRpPerKg:null,
+              processWaterLitresPerKg:null,
+              evidenceScale:"laboratory_batch_500g",
+              boilingWaterHeatingSeparateBoundary:true
+            }),
+            runtimeEligible:false,gameParameterApproved:false,calibrationEligible:false
+          });
+        }
+        if(study.sourceRecordId==="BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023"){
+          return Object.freeze({...study,
+            translatedBlanchingWater:Object.freeze({
+              grossImmersionWaterInputRatioLitresPerKgLarvae:study.derivedWaterInputLitresPerKgLarvae,
+              netFreshWaterConsumptionLitresPerKg:null,
+              coolingWaterLitresPerKg:null,
+              wastewaterDischargeLitresPerKg:null,
+              waterReuseRatePct:null,
+              ratioType:"gross_process_immersion_input_not_net_consumption",
+              processTemperatureC:study.design.blanchingTemperatureC,
+              processTimeSeconds:study.design.blanchingTimeSeconds
+            }),
+            runtimeEligible:false,gameParameterApproved:false,calibrationEligible:false
+          });
+        }
         return Object.freeze({...study,runtimeEligible:false,gameParameterApproved:false});
       })),
       unmeasuredProcessingInputs:Object.freeze({
