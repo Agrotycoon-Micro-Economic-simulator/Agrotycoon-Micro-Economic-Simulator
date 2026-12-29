@@ -1,26 +1,28 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-candidate_ci_run_id: 52281217724
-candidate_ci_status: success_exact_sha
+latest_code_candidate_sha: 1da70006c5023f90192f7f6d625b69a05af8400a
+candidate_ci_run_id: null
+candidate_ci_status: not_verified_no_run_returned
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
-latest_research_data_sha: dafc8a4c7fc6a6d5022c574c742c1e9d7f4b6472
+latest_research_data_sha: aa31e9ecd187a2ea16edd3559e4ff99f53ab7e9a
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
-latest_registry_data_sha: 19951c76aa93b82bf8fade86222f141cfa27755d
+latest_registry_data_sha: c6aa8cff215d9357e6fd9fef42a0e2dc3010b701
 latest_ci_run_id: 52281217724
 latest_ci_result: success_exact_sha
-latest_commit_report: docs/01-governance/commit-reports/2026-12-28-bsf-processing-labor-milling-water-translation.md
+latest_commit_report: docs/01-governance/commit-reports/2026-12-29-bsf-industrial-processing-extrusion-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
 # Agrotycoon — current status
+
+- BSF industrial processing evidence expanded with Francis, Schmitt & Smetana (2025) Protix LCA and Weththasinghe (2021) NMBU experimental extrusion. Francis Table 4's 0.024 kWh/kg is **palletizing** (pallet handling), not feed pelletizing; legacy 2019 values are per kg fresh larvae and must not be pooled with updated 2023 per kg dried-larvae aggregates. NMBU extruder reports 440–771 Wh/kg specific mechanical energy and 14–16.5 kg/h process-water addition at 30–40 kg/h throughput; SME is mechanical energy, not metered electricity. Derived extruder water intensity is 0.3875–0.46666667 kg/kg throughput. Blanching water, feed pelletizing electricity, Indonesian post-harvest grinding electricity and utility costs remain null. Registry now 137 source records / 0 recipes. New research data SHA `aa31e9ecd187a2ea16edd3559e4ff99f53ab7e9a`; registry SHA `c6aa8cff215d9357e6fd9fef42a0e2dc3010b701`. Test candidate `1da70006c5023f90192f7f6d625b69a05af8400a` has no returned Actions run or combined checks; CI not verified. Report: `docs/01-governance/commit-reports/2026-12-29-bsf-industrial-processing-extrusion-translation.md`.
 
 ## Latest verified checkpoint — 28 December 2026
 - BSF post-harvest/process translation expanded with Grau et al. 2023 Surabaya time-motion (8 separate labor denominators) and Duca et al. 2025 medium-scale LCA inventory. Duca organic-residue milling reports 142–178 kWh/t fresh larvae (0.142–0.178 kWh/kg). Table 2 labels the mill 2.2 kWh at 100 kg/h but omits the time basis. The 0.022 kWh/kg figure is conditional only if 2.2 kWh means one operating-hour consumption, and refers to organic-residue input. The LCA inventory is per kg fresh-larvae output, so the denominators differ and no ratio is valid. Preserve both observations separately. Cleaning water remains 2.19–2.64 kg/t; this is not blanching or total process water. Blanching-water volume, feed pelletizing electricity and post-harvest meal-grinding electricity remain null. The Surabaya study's 5% CAPEX maintenance and straight-line depreciation are retained as case assumptions, not universal defaults. Registry now has 135 source records / 0 recipes. Exact-SHA CI run `52281217724` passed on `35b2f74720f3f3f3897d9e728399d4c0d42b45b8`. Report: `docs/01-governance/commit-reports/2026-12-28-bsf-processing-labor-milling-water-translation.md`.
