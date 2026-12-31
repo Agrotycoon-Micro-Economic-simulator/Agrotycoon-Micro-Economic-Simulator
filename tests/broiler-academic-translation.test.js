@@ -309,7 +309,7 @@ assert.match(preview.substrateStudies[1].metricSeparation, /not interchangeable/
 assert.equal(preview.substrateStudies[1].recipeEligible, false);
 assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
 assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
-assert.equal(preview.processingStudies.length, 9);
+assert.equal(preview.processingStudies.length, 10);
 assert.equal(preview.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch, 4);
 assert.equal(preview.processingStudies[0].design.batchMassKg, 12);
 assert.equal(preview.processingStudies[0].conditions[8].totalEnergyKWh, 9.328);
@@ -341,6 +341,16 @@ assert.equal(ducaProcessing.energyConflict.status, "time_basis_and_functional_un
 assert.equal(ducaProcessing.processScope.indonesiaTransferEligible, false);
 assert.equal(preview.unmeasuredProcessingInputs.feedPelletizingElectricityKWhPerKg, null);
 assert.equal(preview.unmeasuredProcessingInputs.blanchingWaterLitersPerKgLarvae, null);
+
+const infraredDrying2025 = preview.processingStudies.find(row => row.sourceRecordId === "BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582");
+assert.ok(infraredDrying2025);
+assert.equal(infraredDrying2025.translatedInfraredDrying.convertedSpecificEnergyKWhPerKgWaterEvaporated, 0.43888889);
+assert.equal(infraredDrying2025.translatedInfraredDrying.referenceTemperatureC, 60);
+assert.equal(infraredDrying2025.translatedInfraredDrying.electricityCostScenarioRpPerKgWaterEvaporated, 634.06278);
+assert.equal(infraredDrying2025.translatedInfraredDrying.electricityCostPerKgDriedLarvae, null);
+assert.equal(infraredDrying2025.translatedInfraredDrying.batchEnergyKWh, null);
+assert.equal(infraredDrying2025.translatedInfraredDrying.poultryRecipeTransferEligible, false);
+assert.equal(infraredDrying2025.runtimeEligible, false);
 
 const pelletizer2026 = preview.processingStudies.find(row => row.sourceRecordId === "RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026");
 assert.ok(pelletizer2026);
