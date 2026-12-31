@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,140);
+ assert.equal(result.sourceCount,141);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -24,6 +24,7 @@ test('read-only runtime bridge validates registry and leaves make-internal block
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888'));
  assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023'));
+ assert.ok(registry.sourceRecords.some(x=>x.sourceRecordId==='BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582'));
  const utp=registry.sourceRecords.find(x=>x.sourceRecordId==='BPS-SEP-2024-UTP-CROP-COST');
  assert.ok(utp);
  assert.ok(utp.claims.some(x=>x.claimId.endsWith('C01')&&x.statement.includes('4.635 kg/ha')));
