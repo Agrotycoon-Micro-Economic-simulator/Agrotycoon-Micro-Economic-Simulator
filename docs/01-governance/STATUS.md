@@ -3,17 +3,17 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2026-12-29
 latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: 44e3084e9be39f2d5887b02bc7a1c4c1702314fd
+latest_code_candidate_sha: e4214ab20df675c2e380a646cd16cec06a27f943
 candidate_ci_run_id: null
 candidate_ci_status: not_verified_no_run_returned
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
-latest_research_data_sha: da1ea8864b17e3720a72c7857deadde8c7235728
+latest_research_data_sha: 947bc61dbf0428edfd63b8ed8baf797a5780a65a
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
-latest_registry_data_sha: 40ae52821b905813b07aa5caacca93baafa7472a
+latest_registry_data_sha: 5b4568c149887f3d019b3cf86c41c070a73ed420
 latest_ci_run_id: 52281217724
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-29-bsf-industrial-processing-extrusion-translation.md
@@ -21,6 +21,8 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
 
 # Agrotycoon — current status
+
+- 2026-12-31 BSF infrared drying translation: added Butwong et al. (2025) infrared drying study. Reported best SEC 1.58 MJ/kg water evaporated at 60 C converts to 0.43888889 kWh/kg water removed; at the conditional Q4 2026 B-2/TR marginal rate Rp1,444.70/kWh, translated energy-only scenario is Rp634.06277938/kg water evaporated. This is not cost/kg dried larvae; batch mass, water removal per batch and final product yield are not available in accessible abstract. Intended product use is dried BSFL for cricket feed, not a poultry recipe. Dataset now 10 processing studies; registry 141 source records / 0 recipes. Candidate final code/test SHA `e4214ab20df675c2e380a646cd16cec06a27f943`; GitHub Actions and combined status returned no runs/checks, CI unverified. Research dataset content SHA `947bc61dbf0428edfd63b8ed8baf797a5780a65a`; registry content SHA `5b4568c149887f3d019b3cf86c41c070a73ed420`.
 
 - 2026-12-29 BSF processing translation: added Indonesian maggot-feed pelletizer prototype (35% fresh maggot/55% bran/10% tapioca; 99.2 g/min = 5.952 kg/h extrapolated; 0.0664 kWh/kg wet pellet is calculated estimate, not meter reading; preliminary Rp6,721/kg includes raw material + electricity and excludes labor, maintenance, depreciation), laboratory steam-blanching energy (0.07 kWh/500 g = 0.14 kWh/kg fresh larvae; research scale), and blanching immersion input ratio 1:10 (10 L/kg gross immersion input; net consumption/cooling/wastewater unknown). Research dataset now has 9 processing studies; recipe registry 140 source records / 0 recipes. No runtime, HPP, recipe, or game parameter promoted. Candidate test SHA `53a27d15e3b64e7aa74e1ad3a1e91c6619769703`; Actions and combined status returned no checks, CI unverified. Research dataset content SHA `da1ea8864b17e3720a72c7857deadde8c7235728`; registry content SHA `40ae52821b905813b07aa5caacca93baafa7472a`.
 
