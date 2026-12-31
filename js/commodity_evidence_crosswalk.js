@@ -1111,6 +1111,33 @@
             blanchingWaterUseLitersPer12KgBatch:null,blanchingWaterCostRpPerBatch:null,
             blanchingWaterStatus:"not_reported_by_source",runtimeEligible:false,gameParameterApproved:false});
         }
+        if(study.sourceRecordId==="BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582"){
+          const tariff=utilityBenchmark&&utilityBenchmark.businessB2TR?utilityBenchmark.businessB2TR:null;
+          const tariffRate=tariff&&Number.isFinite(tariff.regularRateRpPerKWh)?tariff.regularRateRpPerKWh:null;
+          const sec=study.derived.specificEnergyKWhPerKgWaterEvaporated;
+          const round=value=>Number(value.toFixed(8));
+          return Object.freeze({...study,
+            translatedInfraredDrying:Object.freeze({
+              reportedSpecificEnergyMJPerKgWaterEvaporated:study.design.bestReportedSpecificEnergyMJPerKgWaterEvaporated,
+              convertedSpecificEnergyKWhPerKgWaterEvaporated:sec,
+              referenceTemperatureC:study.design.bestReportedTemperatureC,
+              electricityCostScenarioRpPerKgWaterEvaporated:tariffRate===null?null:round(sec*tariffRate),
+              electricityTariffRateRpPerKWh:tariffRate,
+              tariffScenario:"B-2/TR regular Q4 2026 marginal tariff; conditional only",
+              electricityCostPerKgFreshLarvae:null,
+              electricityCostPerKgDriedLarvae:null,
+              batchEnergyKWh:null,
+              batchMassKg:null,
+              energyDenominator:"kg_water_evaporated",
+              requiresBatchMassBalanceForProductCost:true,
+              intendedUse:"dried BSFL for cricket feed",
+              poultryRecipeTransferEligible:false,
+              runtimeEligible:false,gameParameterApproved:false,commercialTransferEligible:false
+            }),
+            interpretation:"infrared-dryer engineering benchmark; tariff scenario applies only to marginal energy per kg water evaporated, not per kg product",
+            runtimeEligible:false,gameParameterApproved:false
+          });
+        }
         if(study.sourceRecordId==="ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026"){
           const best=study.bestReportedCondition;
           return Object.freeze({...study,
