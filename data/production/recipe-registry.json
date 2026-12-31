@@ -7513,6 +7513,36 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582",
+      "sourceType": "academic_publication",
+      "title": "Optimizing infrared drying of black soldier fly larvae for sustainable cricket feed production",
+      "creatorPublisher": "Case Studies in Thermal Engineering",
+      "sourceLocator": "https://doi.org/10.1016/j.csite.2024.105582",
+      "accessedAt": "2026-12-31",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-INFRARED-DRYER-SEC-2025",
+          "claimType": "cost",
+          "statement": "Infrared drying reported optimal specific energy consumption of 1.58 MJ/kg water evaporated at 60 C, equivalent to 0.43888889 kWh/kg water evaporated by unit conversion; denominator is water removed, not dried larvae.",
+          "locator": "https://doi.org/10.1016/j.csite.2024.105582",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-INFRARED-DRYER-TRANSFER-GATE-2025",
+          "claimType": "scope_limitation",
+          "statement": "Study intended dried BSFL for cricket feed; transferable as drying-process engineering evidence only, not as feed formulation, poultry recipe, or Indonesia commercial runtime parameter.",
+          "locator": "https://doi.org/10.1016/j.csite.2024.105582",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
