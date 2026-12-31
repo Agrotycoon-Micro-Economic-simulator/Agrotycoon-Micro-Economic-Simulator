@@ -2923,6 +2923,57 @@
       ],
       "runtimeEligible": false,
       "gameParameterApproved": false
+    },
+    {
+      "studyId": "BUTWONG-ETAL-BSFL-INFRARED-DRYING-2025",
+      "sourceRecordId": "BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582",
+      "title": "Optimizing infrared drying of black soldier fly larvae for sustainable cricket feed production",
+      "authors": [
+        "Nuntawat Butwong",
+        "Sarawut Saenkham",
+        "Adisak Pattiya",
+        "Anuwat Saenpong",
+        "Chinnapat Turakarn",
+        "Aphichon Mungchu",
+        "Shenghua Hu",
+        "Sopa Cansee"
+      ],
+      "journal": "Case Studies in Thermal Engineering",
+      "articleNumber": "105582",
+      "publishedYear": 2025,
+      "doi": "10.1016/j.csite.2024.105582",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2214157X24016137",
+      "studyType": "infrared drying engineering experiment",
+      "location": "Thailand",
+      "design": {
+        "temperaturesC": [
+          50,
+          60,
+          70
+        ],
+        "airVelocitiesMPerSecond": [
+          1,
+          1.5,
+          2
+        ],
+        "targetUse": "dried BSFL for cricket feed",
+        "bestReportedSpecificEnergyMJPerKgWaterEvaporated": 1.58,
+        "bestReportedTemperatureC": 60,
+        "reportedFastestDryingTemperatureC": 70,
+        "reportedFastestDryingApproxHours": 5
+      },
+      "derived": {
+        "specificEnergyKWhPerKgWaterEvaporated": 0.43888889
+      },
+      "limitations": [
+        "Specific energy denominator is kg water evaporated, not kg fresh larvae or kg dried product.",
+        "1.58 MJ/kg water evaporated is a reported optimal condition at 60 C; not comparable directly to kWh/kg final product without batch mass balance and moisture endpoints.",
+        "Study's intended use is BSFL drying for cricket feed; transferable only as process-engineering evidence, not a cricket-feed recipe or poultry-feed formulation.",
+        "Full batch electrical consumption, batch mass and Indonesia-specific equipment CAPEX are not available in the accessible abstract.",
+        "Nutrient quality, microbiological safety and commercial product acceptance require separate gates."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false
     }
   ]
 }
