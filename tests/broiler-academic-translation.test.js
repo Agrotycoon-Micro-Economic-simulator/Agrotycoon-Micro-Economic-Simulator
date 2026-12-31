@@ -346,7 +346,7 @@ const infraredDrying2025 = preview.processingStudies.find(row => row.sourceRecor
 assert.ok(infraredDrying2025);
 assert.equal(infraredDrying2025.translatedInfraredDrying.convertedSpecificEnergyKWhPerKgWaterEvaporated, 0.43888889);
 assert.equal(infraredDrying2025.translatedInfraredDrying.referenceTemperatureC, 60);
-assert.equal(infraredDrying2025.translatedInfraredDrying.electricityCostScenarioRpPerKgWaterEvaporated, 634.06278);
+assert.equal(infraredDrying2025.translatedInfraredDrying.electricityCostScenarioRpPerKgWaterEvaporated, 634.06277938);
 assert.equal(infraredDrying2025.translatedInfraredDrying.electricityCostPerKgDriedLarvae, null);
 assert.equal(infraredDrying2025.translatedInfraredDrying.batchEnergyKWh, null);
 assert.equal(infraredDrying2025.translatedInfraredDrying.poultryRecipeTransferEligible, false);
