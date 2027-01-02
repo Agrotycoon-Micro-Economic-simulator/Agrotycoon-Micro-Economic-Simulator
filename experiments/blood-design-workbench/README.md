@@ -59,6 +59,8 @@ The parity comparator now also recomputes the existing BPS SEP 2024 UTP crop-cos
 
 The latest successful comparator report (Actions run `53316865051`, commit `be070032d49e458b103cd6705e7536ee4f012a6a`) recorded 4 UTP cost-scale previews, 4 component previews and 100 component-derived numeric metrics, with numeric parity at tolerance `1e-8`. The full report contained 1,071 derived numeric metrics across eight BSF studies, the 60-row catalog audit, price-band previews and UTP cost previews.
 
+The same comparator now covers the existing BPS UTL oil-palm preview separately, using its original denominator of per 100 trees harvested. It recomputes each published component in rupiah, per-kg component cost, component share, share total and aggregate cost/yield ratio. It does not merge UTL with UTP crop costs or treat the oil-palm record as a hectare-based crop recipe. The exact-SHA Actions run `53317154996` on commit `3fb85308a9d7542a421ee41b0b89188bb9d5d92f` passed and reported 1 UTL preview with 26 numeric metrics. Across the complete parity run: 1,097 derived numeric metrics, 25 price-band previews, four UTP cost-scale previews, four UTP component previews and one UTL oil-palm preview; numeric tolerance was `1e-8`.
+
 These four mapped BPS observations do **not** mean that 60 commodities have completed economic translation. The source's imputed/unestimated costs, product-form and quality gates, and downstream processing/retail costs remain unresolved. Component shares are statistical allocations from the published BPS aggregate, not a complete HPP. Runtime cost remains unapplied; game-cost approval and HPP eligibility remain false.
 
 
