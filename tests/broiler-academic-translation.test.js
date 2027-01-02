@@ -191,6 +191,8 @@ assert.equal(eawag.translatedFractionation.grinderRatedCapacity.pressCakeKgPerHo
 assert.equal(eawag.translatedFractionation.grinderRatedCapacity.nameplateEnergyScenarioKWhPerKgPressCake, 0.03);
 assert.equal(eawag.translatedFractionation.grinderRatedCapacity.actualMeteredEnergyKWhPerKgPressCake, null);
 assert.deepEqual(Array.from(eawag.translatedFractionation.crudeFatFiltration.conditionalNameplateElectricityKWhPerKgCrudeFatRange), [1.5, 4.5]);
+assert.equal(eawag.translatedFractionation.crudeFatFiltration.vacuumPumpRatedPowerKW, 0.3);
+assert.deepEqual(Array.from(eawag.translatedFractionation.crudeFatFiltration.filtrationHoursPerKgCrudeFatRange), [5, 15]);
 assert.equal(eawag.translatedFractionation.crudeFatFiltration.actualMeteredEnergyKWhPerKgCrudeFat, null);
 assert.deepEqual(Array.from(eawag.translatedFractionation.wetPressCakeDrying.hoursRange), [12, 16]);
 assert.equal(eawag.translatedFractionation.wetPressCakeDrying.gasOrElectricityConsumption, null);
