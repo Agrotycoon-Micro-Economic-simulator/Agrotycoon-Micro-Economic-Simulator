@@ -194,6 +194,19 @@ assert.equal(press2025.translatedPressing.normalizedOilYieldPerKgInput, null);
 assert.equal(press2025.translatedPressing.electricityKWhPerKg, null);
 assert.equal(press2025.translatedPressing.denominatorVerificationRequired, true);
 assert.equal(press2025.runtimeEligible, false);
+const industrial2025 = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING");
+assert.ok(industrial2025);
+assert.equal(industrial2025.translatedIndustrialProcessing.dryPathway.screwPressSteadyStateMassFlowKgPerHour, 25);
+assert.equal(industrial2025.translatedIndustrialProcessing.dryPathway.pressElectricityKWhPerKg, null);
+assert.equal(industrial2025.translatedIndustrialProcessing.wetPathway.acidSolutionLitresPerKgLarvae, 0.32);
+assert.equal(industrial2025.runtimeEligible, false);
+const purification2026 = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001");
+assert.ok(purification2026);
+assert.equal(purification2026.translatedOilPurification.bleachingEarthScenarios[0].reportedOilRecoveryPct, 70.6);
+assert.equal(purification2026.translatedOilPurification.bleachingEarthScenarios[0].bleachingEarthKgPerKgCrudeOil, 0.05);
+assert.equal(purification2026.translatedOilPurification.recoveryDenominatorVerified, false);
+assert.equal(purification2026.translatedOilPurification.energyKWhPerKgCrudeOil, null);
+assert.equal(purification2026.runtimeEligible, false);
 
 const bsfResearch = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json"), "utf8"));
 const source2024 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2024");
@@ -331,7 +344,7 @@ assert.match(preview.substrateStudies[1].metricSeparation, /not interchangeable/
 assert.equal(preview.substrateStudies[1].recipeEligible, false);
 assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
 assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
-assert.equal(preview.processingStudies.length, 12);
+assert.equal(preview.processingStudies.length, 14);
 assert.equal(preview.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch, 4);
 assert.equal(preview.processingStudies[0].design.batchMassKg, 12);
 assert.equal(preview.processingStudies[0].conditions[8].totalEnergyKWh, 9.328);
