@@ -12,7 +12,8 @@ It is **not** a second production engine, a runtime replacement, or an authoriza
 ## Benchmark contract
 
 - Blood toolchain is pinned to **0.0.30** for reproducibility.
-- The same deterministic numerical kernel is implemented in Blood and JavaScript.\n- Real-data parity also recomputes each available existing JavaScript commodity price-band preview from its game anchor and observed regional-factor bounds. These remain non-runtime previews pending independent anchor approval.
+- The same deterministic numerical kernel is implemented in Blood and JavaScript.
+- Real-data parity also recomputes each available existing JavaScript commodity price-band preview from its game anchor and observed regional-factor bounds. These remain non-runtime previews pending independent anchor approval.
 - Workload shape per round: 60 commodity IDs × 64 synthetic evidence rows, plus 60 × (4 sourcing × 3 waste-treatment × 4 processing configurations).
 - The workload calculates weighted evidence normalization, a separate game-parameter preview with low/base/high values, and make-or-buy / processing / waste-treatment cost scenarios with a depreciation term.
 - All fixture values are **synthetic test-only numbers**. They are not empirical evidence, game prices, HPP, recipes, CAPEX, or runtime parameters.
@@ -46,6 +47,20 @@ Exact-SHA commit `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions run `532950
 ## Real crosswalk translation parity stage
 
 The dedicated workflow also exports eight actual BSF processing-study records from the existing `AgroCommodityEvidenceCrosswalk.snapshot` at CI time. The Blood comparator reads that generated JSON fixture and independently recomputes selected translated values (mass balance, energy intensity, nameplate ratios, acid-solution intensity, process throughput, oil-recovery differences, milling/water normalization, and blanching/water ratios). Node compares Blood output against the existing JavaScript crosswalk preview at tolerance `1e-8`. The test also asserts that missing measured energy, unknown purification denominator, net water consumption, and runtime/game-approval gates remain blocked. The generated fixture is ephemeral and is not committed or promoted into runtime data.
+
+### Existing BPS UTP cost translation parity — added 2027-01-02
+
+The parity comparator now also recomputes the existing BPS SEP 2024 UTP crop-cost previews for the four commodity mappings that currently have exact source records and existing game-area previews. Blood independently checks:
+- per-hectare production cost and yield scaled by the existing game area;
+- aggregate cost/yield ratio per kg;
+- each published cost component scaled to the game area;
+- each component divided by the same source yield denominator;
+- each component's percentage of the reported per-hectare production cost.
+
+The latest successful comparator report (Actions run `53316865051`, commit `be070032d49e458b103cd6705e7536ee4f012a6a`) recorded 4 UTP cost-scale previews, 4 component previews and 100 component-derived numeric metrics, with numeric parity at tolerance `1e-8`. The full report contained 1,071 derived numeric metrics across eight BSF studies, the 60-row catalog audit, price-band previews and UTP cost previews.
+
+These four mapped BPS observations do **not** mean that 60 commodities have completed economic translation. The source's imputed/unestimated costs, product-form and quality gates, and downstream processing/retail costs remain unresolved. Component shares are statistical allocations from the published BPS aggregate, not a complete HPP. Runtime cost remains unapplied; game-cost approval and HPP eligibility remain false.
+
 
 
 ## 60-commodity crosswalk catalog audit — added 2027-01-02
