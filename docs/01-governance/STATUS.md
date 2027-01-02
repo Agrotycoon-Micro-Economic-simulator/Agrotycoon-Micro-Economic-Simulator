@@ -2,23 +2,25 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2027-01-02
-latest_code_test_sha: cce84d0d2025967c0ef8c056a657a6e8afd5e736
-latest_code_candidate_sha: cce84d0d2025967c0ef8c056a657a6e8afd5e736
-candidate_ci_run_id: 53254527390
+latest_code_test_sha: c71cf76a80a85d14979738049e6c234fbf2f1203
+latest_code_candidate_sha: c71cf76a80a85d14979738049e6c234fbf2f1203
+candidate_ci_run_id: 53268838377
 candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
-latest_research_data_sha: 5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d
+latest_research_data_sha: 917446d7d86e47ed072ca7460cb1c9b121d6a392
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
-latest_registry_data_sha: 8bf876fc7332638421882029e36670058fc2112b
-latest_ci_run_id: 53254527390
+latest_registry_data_sha: 337003b407cd1bf51a4264a7e819ef1ba3c8e05e
+latest_ci_run_id: 53268838377
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2027-01-02-bsf-fractionation-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
+
+2027-01-02 — BSF industrial downstream update: added Sudwischer et al. 2025 technical-scale dry/wet processing (dry press steady-state 25 kg/h; wet technical process 25 kg larvae/batch, 8 L 0.01 M HCl solution, 12 kW reactor heating capacity, 70 s decanter residence) and Pinem et al. 2026 Indonesian crude-oil purification (reported recovery 70.6% at 5% bleaching earth; denominator remains unverified). Dataset now 14 processing studies; registry 145 source records / 0 recipes. Crosswalk preserves missing energy, HPP, mass-balance and product-grade gates. Exact code/test SHA `c71cf76a80a85d14979738049e6c234fbf2f1203` passed Actions run `53268838377` (all 30 steps; standalone Node, browser smoke and E2E). AT-006/AT-021 progress unchanged; no runtime promotion.
 
 # Agrotycoon — current status
 
