@@ -115,6 +115,21 @@ priv fn derive_values(kind: str, values: [f64]) -> Vec<f64> {
             share_sum += share_pct
         }
         out.push(share_sum)
+    } else if kind == "utl_oil_palm_cost" {
+        let share_sum = 0.0
+        for component in values[2..] {
+            let component_rp = ((component * 1000.0) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            let per_kg = (((component * 1000.0 / values[1])) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            let share_pct = (((component / values[0]) * 100.0) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            out.push(component_rp)
+            out.push(per_kg)
+            out.push(share_pct)
+            share_sum += share_pct
+        }
+        let rounded_share_sum = (share_sum * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+        let aggregate_per_kg = (((values[0] * 1000.0 / values[1])) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+        out.push(rounded_share_sum)
+        out.push(aggregate_per_kg)
     } else if kind == "catalog" {
         let has_sources = if values[0] > 0.0 { 1.0 } else { 0.0 }
         let has_price = if values[2] > 0.0 { 1.0 } else { 0.0 }
@@ -191,6 +206,19 @@ test "BPS UTP cost components preserve area, yield and share denominators" {
     assert (result[3] - 100.0).abs() < 0.000001
     assert (result[4] - 250.0).abs() < 0.000001
     assert (result[5] - 25.0).abs() < 0.000001
+}
+
+test "BPS UTL oil palm costs retain per-100-tree and per-kg denominators" {
+    let input: Vec<f64> = [1000.0f64, 10000.0, 100.0, 250.0].to_vec()
+    let result = derive_values("utl_oil_palm_cost", input.view_of())
+    assert result[0] == 100000.0
+    assert result[1] == 10.0
+    assert result[2] == 10.0
+    assert result[3] == 250000.0
+    assert result[4] == 25.0
+    assert result[5] == 25.0
+    assert result[6] == 10.0
+    assert result[7] == 100.0
 }
 
 test "Duca energy and water conversions preserve per-tonne denominator" {
