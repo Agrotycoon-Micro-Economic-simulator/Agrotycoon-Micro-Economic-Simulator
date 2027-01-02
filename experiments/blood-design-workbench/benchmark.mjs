@@ -59,6 +59,20 @@ function median(values) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
+function summarizeSamples(values) {
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  const variance = values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
+  return {
+    min_ms: Number(Math.min(...values).toFixed(3)),
+    median_ms: Number(median(values).toFixed(3)),
+    max_ms: Number(Math.max(...values).toFixed(3)),
+    mean_ms: Number(mean.toFixed(3)),
+    population_sd_ms: Number(Math.sqrt(variance).toFixed(3)),
+    coefficient_of_variation_pct: Number((Math.sqrt(variance) / mean * 100).toFixed(2)),
+    samples_ms: values.map(value => Number(value.toFixed(3)))
+  };
+}
+
 const bloodBinary = process.argv[2];
 if (!bloodBinary) throw new Error("Usage: node benchmark.mjs /path/to/agrotycoon-blood-workbench");
 const bloodTimes = [];
@@ -92,13 +106,15 @@ const tolerance = 1e-9 * Math.max(1, Math.abs(nodeChecksum));
 assert.ok(Math.abs(bloodChecksum - nodeChecksum) <= tolerance,
   `Blood/Node result mismatch: Blood=${bloodChecksum}, Node=${nodeChecksum}, tolerance=${tolerance}`);
 
-const bloodMedianMs = median(bloodTimes);
-const nodeMedianMs = median(nodeTimes);
+const bloodSummary = summarizeSamples(bloodTimes);
+const nodeSummary = summarizeSamples(nodeTimes);
 const report = {
   benchmark: "agrotycoon-design-translation-scenario-kernel",
   fixture: "synthetic_test_only_not_empirical_or_runtime_data",
   compiler: "Blood 0.0.30",
   node: process.version,
+  platform: process.platform,
+  architecture: process.arch,
   rounds: ROUNDS,
   commodities_per_round: COMMODITIES,
   evidence_rows_per_commodity: EVIDENCE_ROWS,
@@ -106,9 +122,10 @@ const report = {
   repeats: REPEATS,
   checksum_parity: true,
   checksum: nodeChecksum,
-  blood_median_ms: Number(bloodMedianMs.toFixed(3)),
-  node_median_ms: Number(nodeMedianMs.toFixed(3)),
-  blood_speedup_vs_node: Number((nodeMedianMs / bloodMedianMs).toFixed(3)),
-  timing_scope: "kernel_only; excludes compiler/build and process startup; Blood includes in-process warm-up"
+  blood: bloodSummary,
+  node: nodeSummary,
+  median_speedup_blood_vs_node: Number((nodeSummary.median_ms / bloodSummary.median_ms).toFixed(3)),
+  timing_scope: "kernel_only; excludes compiler/build and process startup; Blood includes in-process warm-up",
+  interpretation_limit: "sample dispersion is reported; one runner class does not establish cross-device or end-to-end application performance"
 };
 console.log(JSON.stringify(report, null, 2));
