@@ -69,7 +69,7 @@ test "full workbench workload is deterministic" {
     assert run_workload(2, 3) == run_workload(2, 3)
 }
 
-pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     provide { std.sys.Clock.Live, std.sys.SystemEnv } {
         let runtime_seed = match std.sys.Env.arg(0u64) {
             .Some(arg) => arg.len()

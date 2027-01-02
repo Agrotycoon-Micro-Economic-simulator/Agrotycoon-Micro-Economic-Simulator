@@ -968,3 +968,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 - The benchmark harness now supplies seed 3 to every Node warm-up and measured call, matching the Blood process argument-derived seed.
 - Zero-duration samples now fail the benchmark rather than emitting an invalid speedup. Await exact-SHA workflow and inspect all raw samples.
+
+
+## Blood workbench first benchmark result — 2027-01-02
+
+- Exact-SHA commit `42ed5c8fddf4061d4a04f8f023de8161140598eb`, Actions `53294829622`: success for Blood 0.0.30 check, lint, 3 tests, optimized native build and checksum parity.
+- Synthetic-only 7-sample median on one Ubuntu runner: Blood 64.575 ms, Node.js v22.24.0 182.272 ms; preliminary ratio 2.823×. Build and process startup excluded.
+- This is not a result for real research translation, current JS crosswalk, Android, memory/RSS, or whole game. Do not recommend production migration from this result alone.
+- AT-045 is 50%: isolated POC and synthetic benchmark complete. Next: lint cleanup, repeat on other runner/device classes, memory profiling, then actual crosswalk dataset parity.

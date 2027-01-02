@@ -32,3 +32,7 @@ Do not adopt Blood as a production component until:
 4. Blood's pre-alpha compatibility risk is accepted explicitly.
 
 A faster synthetic kernel alone is insufficient. No production code or data is imported from this workbench.
+
+## First synthetic benchmark result — 2027-01-02
+
+Exact-SHA GitHub Actions run `53294829622` on commit `42ed5c8fddf4061d4a04f8f023de8161140598eb` passed Blood check, lint, 3 tests, optimized build, and checksum parity. On the same Ubuntu runner, 7-sample medians were Blood 64.575 ms and Node.js v22.24.0 182.272 ms (2.823× preliminary speedup). Timing excludes compilation/build and process startup. This result is synthetic-kernel-only; it is not a benchmark of the actual crosswalk, real research records, Android devices, memory use, or full application performance. The initial lint advice about unused `std.sys.Env` in the main needs list is removed in the follow-up cleanup.

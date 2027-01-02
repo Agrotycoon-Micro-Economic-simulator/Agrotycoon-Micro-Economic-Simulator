@@ -106,3 +106,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood workbench timing guard: aligned every Node warm-up/measured call to the same runtime-derived seed as Blood and added fail-closed assertions for non-zero timing samples. The next exact-SHA run is required before any performance comparison.
+
+
+2027-01-02 — Blood design workbench synthetic benchmark: exact-SHA commit `42ed5c8fddf4061d4a04f8f023de8161140598eb` passed dedicated Actions run `53294829622` (Blood 0.0.30 check, lint, 3 tests, release build, checksum parity). Seven-sample median on one Ubuntu runner: Blood 64.575 ms; Node v22.24.0 182.272 ms; preliminary speedup 2.823×. Workload is synthetic-only and excludes build/startup; it does not represent the actual crosswalk, real data translation, Android, memory or whole-game performance. AT-045 moves to 50% for isolated POC and synthetic benchmark only. Production engine and latest verified production code/test SHA remain unchanged.
