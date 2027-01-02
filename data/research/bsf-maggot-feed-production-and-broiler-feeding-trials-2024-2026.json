@@ -3038,36 +3038,56 @@
       },
       "equipment": {
         "screwPressModel": "Vevor DL-ZYJ10B",
+        "screwPressPowerW": 2200,
+        "dryScrewPressCapacityKgPerHour": 5,
+        "wetScrewPressCapacityKgPerHour": 3,
+        "grinderModel": "AGR-GRP-180",
+        "grinderCapacityKgPressCakePerHour": 60,
+        "grinderPowerW": 1800,
+        "filterPumpPowerW": 300,
+        "filtrationHoursPerKgCrudeFatRange": [
+          5,
+          15
+        ],
         "pressTemperatureC": 100,
-        "sieveMeshMm": 0.5,
-        "sieveCapacityKgPerHour": 5,
-        "screwPressThroughputKgPerHour": null,
-        "grinderMotorRatedPowerW": 350,
-        "exhaustFanRatedPowerW": 700,
-        "grinderEnergyKWhPerKg": null,
-        "pressEnergyKWhPerKg": null
+        "wetCakeDryingTemperatureC": 65,
+        "wetCakeDryingHoursRange": [
+          12,
+          16
+        ],
+        "wetCakeOvenLoadKgPerTray": 4,
+        "grindingParticleSizeMicrometres": [
+          100,
+          200
+        ]
       },
       "refining": {
         "crudeOilSolidsUpToPct": 40,
-        "pressCakeGrindingMeshMicrometres": [
-          100,
-          200
-        ],
         "oilRefiningMethods": [
           "filtration",
           "decanting"
-        ]
+        ],
+        "filtrationTimeHoursPerKgCrudeFatRange": [
+          5,
+          15
+        ],
+        "vacuumPumpRatedPowerW": 300,
+        "filterPaperPoreSizeMicrometres": 100
       },
       "limitations": [
+        "Screw press rated capacities are 5 kg/h dried larvae and 3 kg/h fresh larvae; they are equipment specifications from the factsheet, not a verified Indonesian plant throughput.",
+        "Rated-power/capacity ratios are scenarios only, not metered specific energy or guaranteed full-load operation.",
+        "Grinder rated capacity is 60 kg press cake/h with 1.8 kW rated power; actual throughput and duty cycle in local operation require measurement.",
+        "Vacuum filtration may take 5–15 h/kg crude fat with a 300 W pump; passive filtration is also possible, so actual electricity depends on operating choice and duty cycle.",
+        "Wet press cake contains around 55–60% moisture; factsheet recommends drying below 65 C for 12–16 h, with 4 kg cake per tray. Gas oven fuel consumption is not reported.",
         "Dry and wet yields have different moisture and denominators; do not pool them.",
         "Wet press liquid contains water, solids and fat; it is not saleable crude/refined oil.",
-        "5 kg/h is sieve capacity, not verified screw-press throughput.",
-        "350 W grinder and 700 W fan ratings do not establish kWh/kg without operating time and throughput.",
         "Up to 40% crude-oil solids is a composition upper bound, not a universal recovery factor."
       ],
       "runtimeEligible": false,
       "gameParameterApproved": false,
-      "recipeEligible": false
+      "recipeEligible": false,
+      "sourceLocator": "Factsheet Table 3, Table 4, Table 5, Table 6, Table 7 and manual; pp.2–4"
     },
     {
       "studyId": "BSFL-TEMP-CONTROLLED-MECHANICAL-PRESSING-2025",
