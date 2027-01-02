@@ -1,4 +1,5 @@
 name: Blood Experimental Design Workbench
+# Real-data parity gate includes price-band previews; runtime authority remains JavaScript.
 
 on:
   push:
