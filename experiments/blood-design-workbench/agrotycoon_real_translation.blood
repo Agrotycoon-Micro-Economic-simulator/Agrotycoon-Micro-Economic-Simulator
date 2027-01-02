@@ -103,6 +103,18 @@ priv fn derive_values(kind: str, values: [f64]) -> Vec<f64> {
         out.push(normalized_cost)
         out.push(normalized_yield)
         out.push(aggregate_cost_per_kg)
+    } else if kind == "utp_cost_components" {
+        let share_sum = 0.0
+        for component in values[3..] {
+            let per_game_area = ((component * values[0]) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            let per_kg = ((component / values[2]) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            let share_pct = (((component / values[1]) * 100.0) * 1000000.0 + 0.5).to_u64().to_f64() / 1000000.0
+            out.push(per_game_area)
+            out.push(per_kg)
+            out.push(share_pct)
+            share_sum += share_pct
+        }
+        out.push(share_sum)
     } else if kind == "catalog" {
         let has_sources = if values[0] > 0.0 { 1.0 } else { 0.0 }
         let has_price = if values[2] > 0.0 { 1.0 } else { 0.0 }
@@ -168,6 +180,17 @@ test "BPS UTP hectare cost normalizes to game area without runtime approval" {
     assert (result[1] - 50000.0).abs() < 0.000001
     assert (result[2] - 2.0).abs() < 0.000001
     assert (result[3] - 25000.0).abs() < 0.000001
+}
+
+test "BPS UTP cost components preserve area, yield and share denominators" {
+    let input: Vec<f64> = [0.0004f64, 15287590.0, 4635.0, 689970.0, 2100150.0].to_vec()
+    let result = derive_values("utp_cost_components", input.view_of())
+    assert (result[0] - 275.988).abs() < 0.000001
+    assert (result[1] - 148.969579).abs() < 0.000001
+    assert (result[2] - 4.513944).abs() < 0.000001
+    assert (result[3] - 840.06).abs() < 0.000001
+    assert (result[4] - 453.104207).abs() < 0.000001
+    assert (result[5] - 13.738617).abs() < 0.000001
 }
 
 test "Duca energy and water conversions preserve per-tonne denominator" {
