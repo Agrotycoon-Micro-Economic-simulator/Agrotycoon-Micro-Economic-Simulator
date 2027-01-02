@@ -285,6 +285,37 @@ for (const row of catalogRows) {
   utpComponentMetricCount += expectedValues.length;
 }
 
+// Recompute the existing BPS UTL oil-palm per-100-tree cost translation.
+const oilPalmRow = catalogRows.find(row => row.commodityId === "kelapa_sawit");
+const oilPalmPreview = oilPalmRow?.utlOilPalmCostTranslationPreview;
+assert.ok(oilPalmPreview, "existing UTL oil-palm translation preview must exist");
+const oilPalmSource = context.REAL_ECONOMIC_DATA.utlOilPalmBenchmark2024;
+const oilPalmComponents = Object.entries(oilPalmSource.costComponentsThousandRp).filter(([, value]) => Number.isFinite(value));
+const oilPalmValues = [
+  oilPalmSource.reported.productionCostThousandRp,
+  oilPalmSource.reported.productivityKgPer100Trees,
+  ...oilPalmComponents.map(([, value]) => value)
+];
+const oilPalmExpected = [];
+for (const [key] of oilPalmComponents) {
+  oilPalmExpected.push(
+    oilPalmPreview.costComponentsRp[key],
+    oilPalmPreview.costComponentsRpPerKg[key],
+    oilPalmPreview.costComponentSharesPct[key]
+  );
+}
+oilPalmExpected.push(
+  oilPalmPreview.costComponentShareSumPct,
+  oilPalmPreview.aggregateCostToYieldRatioRpPerKg
+);
+assert.ok(oilPalmValues.every(Number.isFinite));
+assert.ok(oilPalmExpected.every(Number.isFinite));
+assert.equal(oilPalmPreview.runtimeCostApplied, false);
+assert.equal(oilPalmPreview.gameCostParameterApproved, false);
+assert.equal(oilPalmPreview.hppEligible, false);
+records.push({ id: "UTL-OIL-PALM-COST-2024", kind: "utl_oil_palm_cost", values: oilPalmValues });
+expected.push({ id: "UTL-OIL-PALM-COST-2024", values: oilPalmExpected });
+
 // Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
 assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
 assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
@@ -330,6 +361,8 @@ console.log(JSON.stringify({
   utp_cost_scale_derived_numeric_metric_count: utpCostPreviewCount * 4,
   existing_utp_component_preview_count: utpComponentPreviewCount,
   utp_component_derived_numeric_metric_count: utpComponentMetricCount,
+  existing_utl_oil_palm_cost_preview_count: 1,
+  utl_oil_palm_derived_numeric_metric_count: oilPalmExpected.length,
   tolerance: 1e-8,
   exact_numeric_parity: true,
   null_and_runtime_gates_preserved: true,
