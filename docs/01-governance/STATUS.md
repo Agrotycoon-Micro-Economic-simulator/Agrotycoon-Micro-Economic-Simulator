@@ -94,3 +94,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood POC first CI diagnostic: workflow `53293918865` installed Blood 0.0.30 and `blood check` passed. Lint rejected two unused warm-up locals; no Blood test/build or performance result was produced. Corrected warm-up binding names and Node parser in a follow-up candidate. This does not change the latest verified production code/test SHA.
+
+
+2027-01-02 — Blood POC exact-SHA validation `53294062727` on `eaedaf73acf48b5fe3f533bfd264fc5e236c0612`: compiler install, `blood check`, `blood lint` (0 findings), all 3 Blood tests, optimized build, and Blood/Node checksum parity passed. However, Blood median timing reported 0 ms, making the speedup invalid. Timer changed to stateful `std.time.Timer` and workload raised to 5,000 rounds; no performance conclusion is accepted until the next run returns non-zero timing.

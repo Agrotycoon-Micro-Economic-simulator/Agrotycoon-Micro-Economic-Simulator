@@ -2,7 +2,7 @@ namespace agrotycoon_design_workbench
 
 const COMMODITY_COUNT: u64 = 60
 const EVIDENCE_ROWS: u64 = 64
-const ROUNDS: u64 = 120
+const ROUNDS: u64 = 5000
 
 /// Synthetic, test-only evidence translation kernel.
 /// This is a benchmark workload, not the production economic translator.
@@ -72,9 +72,9 @@ test "full workbench workload is deterministic" {
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let _warmup_a = run_workload(ROUNDS)
     let _warmup_b = run_workload(ROUNDS)
-    let started_ns = std.perf.now_ns()
+    let timer = std.time.Timer.start()
     let checksum = run_workload(ROUNDS)
-    let elapsed_ns = std.perf.now_ns() - started_ns
+    let elapsed_ns = timer.elapsed_ns()
     std.sys.Stdio.write_out("checksum=${checksum} elapsed_ns=${elapsed_ns}\n")?
     0u8
 }

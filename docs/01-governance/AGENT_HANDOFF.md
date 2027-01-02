@@ -943,3 +943,10 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 - Initial POC commit `99b2f74df1e5995dd9c69801be802df5c1ece178`, workflow `53293918865`: compiler install and `blood check` passed; `blood lint` failed on two unused warm-up locals, so tests/build/benchmark were skipped.
 - Follow-up renames intentionally discarded warm-up bindings with underscore prefixes and corrects the Node parser regex. Await exact-SHA CI before claiming benchmark parity or speed.
+
+
+## Blood workbench timing correction — 2027-01-02
+
+- Exact-SHA run `53294062727` passed Blood 0.0.30 check, lint, 3 tests, release build and checksum parity on `eaedaf73acf48b5fe3f533bfd264fc5e236c0612`.
+- The first timing implementation reported Blood median 0 ms; speedup output is invalid and must not be cited. Replaced raw `std.perf.now_ns()` with stateful `std.time.Timer` and raised workload rounds to 5,000.
+- Await the next exact-SHA workflow before any speed comparison. AT-045 remains 25%; no production changes.

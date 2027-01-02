@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 
 const COMMODITIES = 60;
 const EVIDENCE_ROWS = 64;
-const ROUNDS = 120;
+const ROUNDS = 5000;
 const REPEATS = 7;
 
 function evidenceTranslationKernel(commodity, round) {
