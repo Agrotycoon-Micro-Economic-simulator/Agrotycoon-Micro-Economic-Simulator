@@ -173,6 +173,28 @@ assert.equal(extrusion.derivedOperatingConditions.every(row => row.electricityCo
 assert.equal(extrusion.feedPelletizingElectricityKWhPerKg, null);
 assert.equal(extrusion.runtimeEligible, false);
 
+const eawag = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021");
+assert.ok(eawag);
+assert.equal(eawag.translatedFractionation.dryProcessing.pressCakeYieldMeanPct, 68);
+assert.equal(eawag.translatedFractionation.dryProcessing.crudeFatYieldMeanPct, 29);
+assert.equal(eawag.translatedFractionation.dryProcessing.meanOutputClosurePct, 97);
+assert.equal(eawag.translatedFractionation.dryProcessing.unallocatedMeanPct, 3);
+assert.equal(eawag.translatedFractionation.wetProcessing.pressCakeYieldMeanPct, 23);
+assert.equal(eawag.translatedFractionation.wetProcessing.pressLiquidYieldMeanPct, 73);
+assert.equal(eawag.translatedFractionation.wetProcessing.pressLiquidSaleableOil, false);
+assert.equal(eawag.translatedFractionation.screwPressThroughputKgPerHour, null);
+assert.equal(eawag.translatedFractionation.sieveCapacityKgPerHour, 5);
+assert.equal(eawag.translatedFractionation.grinderEnergyKWhPerKg, null);
+assert.equal(eawag.translatedFractionation.refinedOilRecoveryPct, null);
+assert.equal(eawag.runtimeEligible, false);
+const press2025 = Array.from(preview.processingStudies).find(row => row.sourceRecordId === "AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025");
+assert.ok(press2025);
+assert.equal(press2025.translatedPressing.reportedOilYieldPct, 18.83);
+assert.equal(press2025.translatedPressing.normalizedOilYieldPerKgInput, null);
+assert.equal(press2025.translatedPressing.electricityKWhPerKg, null);
+assert.equal(press2025.translatedPressing.denominatorVerificationRequired, true);
+assert.equal(press2025.runtimeEligible, false);
+
 const bsfResearch = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json"), "utf8"));
 const source2024 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2024");
 const source2025 = bsfResearch.feedingTrials.find(row => row.studyId === "UDAYANA-BROILER-BSF-2025");
