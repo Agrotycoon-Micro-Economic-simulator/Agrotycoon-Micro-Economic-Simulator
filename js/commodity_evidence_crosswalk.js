@@ -1183,6 +1183,70 @@
             recipeEligible:false
           });
         }
+        if(study.sourceRecordId==="SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING"){
+          const dry=study.design.dryProcess,wet=study.design.wetTechnicalProcess;
+          return Object.assign({},study,{
+            translatedIndustrialProcessing:Object.freeze({
+              dryPathway:Object.freeze({
+                freshLarvaeBatchKg:dry.freshLarvaeBatchKg,
+                dryingTemperatureC:dry.dryingTemperatureC,
+                dryingDurationHours:dry.dryingDurationMinutes/60,
+                targetResidualMoistureBelowPct:dry.targetResidualMoistureBelowPct,
+                screwPressSteadyStateMassFlowKgPerHour:dry.steadyStateMassFlowKgPerHour,
+                screwPressResidenceTimeSeconds:dry.pressResidenceTimeSeconds,
+                screwPressThroughputScenarioEligible:false,
+                dryerElectricityKWhPerBatch:null,
+                pressElectricityKWhPerKg:null,
+                energyCostRpPerKg:null
+              }),
+              wetPathway:Object.freeze({
+                larvaeBatchKg:wet.larvaeBatchKg,
+                acidSolutionLitresPerBatch:wet.acidSolutionVolumeLitres,
+                acidSolutionLitresPerKgLarvae:Number((wet.acidSolutionVolumeLitres/wet.larvaeBatchKg).toFixed(8)),
+                acidConcentrationM:wet.acidConcentrationM,
+                reactorHeatingCapacityKW:wet.heatingCapacityKW,
+                decanterResidenceTimeSeconds:wet.decanterResidenceTimeSeconds,
+                reactorElectricityKWhPerBatch:null,
+                chemicalCostRpPerKg:null,
+                wetMealYieldPct:null
+              }),
+              commercialCapacityValidated:false,
+              indonesiaCostTransferApproved:false,
+              hygieneValidationRequired:true,
+              runtimeEligible:false,
+              gameParameterApproved:false
+            }),
+            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+          });
+        }
+        if(study.sourceRecordId==="PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001"){
+          const q=study.reportedResults;
+          return Object.assign({},study,{
+            translatedOilPurification:Object.freeze({
+              sequence:Object.freeze(study.design.sequence.slice()),
+              bleachingEarthScenarios:Object.freeze([
+                Object.freeze({bleachingEarthPct:q.crudeOilRecoveryPctByBleachingEarth.fivePct===null?null:5,reportedOilRecoveryPct:q.crudeOilRecoveryPctByBleachingEarth.fivePct,bleachingEarthKgPerKgCrudeOil:0.05}),
+                Object.freeze({bleachingEarthPct:7,reportedOilRecoveryPct:q.crudeOilRecoveryPctByBleachingEarth.sevenPct,bleachingEarthKgPerKgCrudeOil:0.07})
+              ]),
+              reportedQualityChange:Object.freeze({
+                freeFattyAcidBeforePct:q.freeFattyAcidBeforePct,freeFattyAcidAfterPct:q.freeFattyAcidAfterPct,
+                moistureBeforePct:q.moistureBeforePct,moistureAfterPct:q.moistureAfterPct,
+                impuritiesBeforePct:q.impuritiesBeforePct,impuritiesAfterPct:q.impuritiesAfterPct,
+                viscosityBeforeCSt:q.viscosityBeforeCSt,viscosityAfterCSt:q.viscosityAfterCSt
+              }),
+              recoveryDenominatorVerified:false,
+              refinedOilMassBalancePerKgCrudeOil:null,
+              bleachingEarthCostRpPerKgCrudeOil:null,
+              chemicalCostRpPerKgCrudeOil:null,
+              waterUseLitresPerKgCrudeOil:null,
+              energyKWhPerKgCrudeOil:null,
+              wastewaterAndSludgeCostRpPerKgCrudeOil:null,
+              foodFeedGradeEligibility:false,
+              runtimeEligible:false,gameParameterApproved:false
+            }),
+            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false
+          });
+        }
         if(study.sourceRecordId==="AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025"){
           return Object.assign({},study,{
             translatedPressing:Object.freeze({
