@@ -997,3 +997,12 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 ## Blood real-data comparator type correction — 2027-01-02
 
 - First workflow `53295576794` rejected three test vectors because Blood requires the first float literal to establish f64 type. Added explicit `f64` suffixes. Re-run exact-SHA check/lint/tests/build/parity; do not claim parity until complete.
+
+
+## Blood real-data parity result — 2027-01-02
+
+- Exact-SHA `f87d7382dd230f4899a45e6a2f43b3d32857398d`, Actions `53295748503`: success. Blood 0.0.30 check, lint 0 findings, 6/6 tests, synthetic and real-data optimized builds, both parity steps passed.
+- Eight real BSF processing-study records exported dynamically from the existing JavaScript crosswalk; 40 selected derived numeric metrics matched at 1e-8 tolerance.
+- Null/unmeasured energy fields, unverified oil recovery denominator, unknown net water, and false runtime/game/recipe gates were preserved.
+- Synthetic speed sample: Blood 45.435 ms vs Node 132.744 ms = 2.922×; do not interpret as real-data translator speed.
+- AT-045 now 75%. Remaining: wider commodity/tier coverage, equivalent real-data throughput benchmark, RSS/memory, variance, other device/runner classes, portability and maintenance review. Production runtime remains unchanged.

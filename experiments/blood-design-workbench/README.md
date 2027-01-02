@@ -46,3 +46,8 @@ Exact-SHA commit `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions run `532950
 ## Real crosswalk translation parity stage
 
 The dedicated workflow also exports eight actual BSF processing-study records from the existing `AgroCommodityEvidenceCrosswalk.snapshot` at CI time. The Blood comparator reads that generated JSON fixture and independently recomputes selected translated values (mass balance, energy intensity, nameplate ratios, acid-solution intensity, process throughput, oil-recovery differences, milling/water normalization, and blanching/water ratios). Node compares Blood output against the existing JavaScript crosswalk preview at tolerance `1e-8`. The test also asserts that missing measured energy, unknown purification denominator, net water consumption, and runtime/game-approval gates remain blocked. The generated fixture is ephemeral and is not committed or promoted into runtime data.
+
+
+## Real crosswalk parity result — 2027-01-02
+
+Exact-SHA commit `f87d7382dd230f4899a45e6a2f43b3d32857398d`, Actions run `53295748503`, passed: Blood 0.0.30 check, lint (0 findings), 6/6 tests, optimized build of both binaries, real-data crosswalk parity, and synthetic checksum parity. The real-data comparator exported eight BSF processing studies from the existing `AgroCommodityEvidenceCrosswalk.snapshot` and matched **40 derived numeric metrics** against the existing JavaScript crosswalk at tolerance `1e-8`. It also preserved null/unmeasured values, the unverified oil-recovery denominator, and false runtime/game/recipe eligibility gates. Synthetic speed sample on this run: Blood 45.435 ms vs Node v22.24.0 132.744 ms (2.922×); still synthetic-only and not a speed benchmark of the real-data translation path.

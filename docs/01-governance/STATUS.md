@@ -118,3 +118,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood real-data comparator first CI diagnostic: run `53295576794` failed at `blood check` on three test-only vectors whose first float literals were untyped. Added explicit `f64` suffixes. No real-data parity result yet; no runtime changes.
+
+
+2027-01-02 — Blood real-data parity exact-SHA success: commit `f87d7382dd230f4899a45e6a2f43b3d32857398d`, Actions `53295748503`. Blood 0.0.30 check/lint (0 findings)/6 tests/two optimized builds passed. Existing JavaScript crosswalk exported eight actual BSF processing studies; Blood matched 40 derived numeric metrics at 1e-8 tolerance. Null energy, unverified purification denominator, net-water unknowns, and runtime/game/recipe gates remained blocked. Synthetic kernel sample 45.435 ms Blood vs 132.744 ms Node (2.922×); not a real-data translation speed benchmark. AT-045 moves to 75%; no production runtime/data changed.
