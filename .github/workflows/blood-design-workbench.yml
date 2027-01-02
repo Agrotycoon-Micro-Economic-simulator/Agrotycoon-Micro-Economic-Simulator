@@ -1,0 +1,51 @@
+name: Blood Experimental Design Workbench
+
+on:
+  push:
+    branches:
+      - feat/production-tier-taxonomy
+    paths:
+      - "experiments/blood-design-workbench/**"
+      - ".github/workflows/blood-design-workbench.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blood-design-workbench:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout active feature branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js baseline
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Blood compiler prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+          clang --version
+      - name: Install Blood toolchain
+        run: |
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Verify pinned compiler
+        working-directory: experiments/blood-design-workbench
+        run: blood --version
+      - name: Check Blood sources
+        working-directory: experiments/blood-design-workbench
+        run: blood check
+      - name: Lint Blood sources
+        working-directory: experiments/blood-design-workbench
+        run: blood lint
+      - name: Run Blood correctness tests
+        working-directory: experiments/blood-design-workbench
+        run: blood test
+      - name: Build optimized Blood benchmark binary
+        working-directory: experiments/blood-design-workbench
+        run: blood build agrotycoon_design_workbench.main -o /tmp/agrotycoon-blood-workbench --release
+      - name: Compare Blood with equivalent Node.js workload
+        working-directory: experiments/blood-design-workbench
+        run: node benchmark.mjs /tmp/agrotycoon-blood-workbench

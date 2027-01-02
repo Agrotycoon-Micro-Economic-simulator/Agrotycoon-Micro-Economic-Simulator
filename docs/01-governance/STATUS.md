@@ -88,3 +88,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 - Kementan Pusdatin 2025 monthly livestock producer-price translation code/test SHA `9beae7b999985a42a5d766b2c8236d65f77a14db` passed exact-SHA Actions run `52256520000` (29/29 steps). Report: `docs/01-governance/commit-reports/2026-12-28-kementan-pusdatin-producer-price-translation.md`.
 - Unit-label caution: the January 2026 compilation labels live-animal series `Rp/Kg/BT`; earlier 2025 monthly bulletins use `Rp/Kg/BH`. The adapter preserves the compilation's literal unit and performs no normalization; semantic equivalence requires source clarification.
+
+
+2027-01-02 — Blood design workbench initial POC: added isolated `experiments/blood-design-workbench/` with Blood 0.0.30 pin, synthetic test-only evidence translation and 4×3×4 sourcing/waste/process scenario workload, equivalent Node baseline, seven-sample checksum-parity benchmark, and dedicated Actions workflow. No existing runtime engine, data, database, or game parameter changed. Exact-SHA CI/benchmark pending. Latest previously verified code/test SHA remains `63ab31b3f3e1789bf538ebc31d5ec4805cc95368` until the new candidate passes its own workflow.

@@ -926,3 +926,14 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Broiler study ranges are not defaults. Closed-house performance is not universally significant. Maggot inclusion results conflict by trial design; no universal percentage or nutrient-balanced BOM exists.
 - AT-041 remains open: official BPS *Indikator Pertanian 2024* PDF binary not retrieved; request upload for direct verification. AT-042 remains open: BPS 2025 producer-price numeric tables not extracted. AT-043 remains 15% pending broader commodities and social platforms. AT-006 remains 0/60 fully validated Tier 1–4 models.
 - Do not raise task progress from source count alone. No game price, HPP, FCR, depletion, yield, inclusion, CAPEX, depreciation or runtime default may be promoted without source-specific translation and owner gate.
+
+
+## 2027-01-02 — Blood workbench experiment (non-runtime)
+
+- Owner authorized testing Blood while retaining the existing Agrotycoon structure.
+- Isolated POC lives in `experiments/blood-design-workbench/`; it is a developer workbench, not a replacement or parallel production engine.
+- Blood 0.0.30 is pinned. The first workload is synthetic/test-only: weighted evidence normalization and game-bound preview plus 4×3×4 sourcing/waste-treatment/processing cost scenarios across 60 commodity identifiers.
+- Equivalent Node.js baseline requires checksum parity and seven timed samples. Synthetic fixture values are not empirical data or game parameters.
+- Dedicated workflow: `.github/workflows/blood-design-workbench.yml`. Check exact-SHA result before reporting performance. Local Blood compilation was unavailable in the current container; outbound DNS was unavailable. Do not claim compiler/test success before Actions returns.
+- Existing runtime JavaScript, data translation contracts, database, persistence and save format remain unchanged. AT-045 is a new experimental task at 25%; no existing progress changed.
+- Next stage after a successful POC: export representative evidence from the existing crosswalk and compare the Blood kernel with the actual JavaScript translator. Adoption remains blocked pending real-data parity, profiling, portability, toolchain stability, maintenance and owner approval.

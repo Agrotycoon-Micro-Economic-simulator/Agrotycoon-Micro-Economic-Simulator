@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { performance } from "node:perf_hooks";
+
+const COMMODITIES = 60;
+const EVIDENCE_ROWS = 64;
+const ROUNDS = 120;
+const REPEATS = 7;
+
+function evidenceTranslationKernel(commodity, round) {
+  let weightedValue = 0;
+  let totalWeight = 0;
+  for (let i = 0; i < EVIDENCE_ROWS; i++) {
+    const rawValue = ((commodity * 7919 + i * 104729 + round * 17) % 100000) + 1;
+    const weight = ((i * 13 + commodity * 7) % 19) + 1;
+    weightedValue += rawValue * weight;
+    totalWeight += weight;
+  }
+  const normalized = weightedValue / totalWeight;
+  const anchor = 15000 + (commodity % 13) * 250;
+  const gameBase = normalized * (anchor / 50000) * 1.07;
+  const gameLow = gameBase * 0.82;
+  const gameHigh = gameBase * 1.23;
+  return gameLow + gameBase + gameHigh;
+}
+
+function sourcingScenarioKernel(commodity, round) {
+  let totalCost = 0;
+  for (let sourcing = 0; sourcing < 4; sourcing++) {
+    for (let waste = 0; waste < 3; waste++) {
+      for (let process = 0; process < 4; process++) {
+        const rawCost = 7000 + ((commodity * 31 + sourcing * 113 + round * 3) % 5000);
+        const inputCost = 3000 + ((commodity * 17 + process * 71 + round * 5) % 2500);
+        const laborCost = 1200 + ((commodity * 19 + waste * 37 + round) % 900);
+        const energyCost = 400 + ((process * 83 + commodity * 11 + round * 2) % 600);
+        const capex = 150000 + ((process * 12000 + sourcing * 5000 + commodity * 250) % 100000);
+        const depreciation = capex / (5 * 365 * 100);
+        const wasteCost = waste === 0 ? 500 : waste === 1 ? 350 : -100;
+        totalCost += rawCost + inputCost + laborCost + energyCost + depreciation + wasteCost;
+      }
+    }
+  }
+  return totalCost;
+}
+
+function runWorkload(rounds) {
+  let checksum = 0;
+  for (let round = 0; round < rounds; round++) {
+    for (let commodity = 0; commodity < COMMODITIES; commodity++) {
+      checksum += evidenceTranslationKernel(commodity, round);
+      checksum += sourcingScenarioKernel(commodity, round) * 0.001;
+    }
+  }
+  return checksum;
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+const bloodBinary = process.argv[2];
+if (!bloodBinary) throw new Error("Usage: node benchmark.mjs /path/to/agrotycoon-blood-workbench");
+const bloodTimes = [];
+let bloodChecksum;
+for (let i = 0; i < REPEATS; i++) {
+  const run = spawnSync(bloodBinary, [], { encoding: "utf8" });
+  if (run.status !== 0) throw new Error(`Blood executable failed: ${run.stderr || run.stdout}`);
+  const match = /checksum=([^\\s]+)\\s+elapsed_ns=(\\d+)/.exec(run.stdout);
+  if (!match) throw new Error(`Cannot parse Blood benchmark output: ${run.stdout}`);
+  const checksum = Number(match[1]);
+  if (bloodChecksum === undefined) bloodChecksum = checksum;
+  else assert.equal(checksum, bloodChecksum, "Blood checksum must be stable across runs");
+  bloodTimes.push(Number(match[2]) / 1e6);
+}
+
+runWorkload(ROUNDS);
+runWorkload(ROUNDS);
+const nodeTimes = [];
+let nodeChecksum;
+for (let i = 0; i < REPEATS; i++) {
+  const start = performance.now();
+  const checksum = runWorkload(ROUNDS);
+  nodeTimes.push(performance.now() - start);
+  if (nodeChecksum === undefined) nodeChecksum = checksum;
+  else assert.equal(checksum, nodeChecksum, "Node checksum must be stable across runs");
+}
+
+const tolerance = 1e-9 * Math.max(1, Math.abs(nodeChecksum));
+assert.ok(Math.abs(bloodChecksum - nodeChecksum) <= tolerance,
+  `Blood/Node result mismatch: Blood=${bloodChecksum}, Node=${nodeChecksum}, tolerance=${tolerance}`);
+
+const bloodMedianMs = median(bloodTimes);
+const nodeMedianMs = median(nodeTimes);
+const report = {
+  benchmark: "agrotycoon-design-translation-scenario-kernel",
+  fixture: "synthetic_test_only_not_empirical_or_runtime_data",
+  compiler: "Blood 0.0.30",
+  node: process.version,
+  rounds: ROUNDS,
+  commodities_per_round: COMMODITIES,
+  evidence_rows_per_commodity: EVIDENCE_ROWS,
+  sourcing_waste_processing_combinations_per_commodity: 4 * 3 * 4,
+  repeats: REPEATS,
+  checksum_parity: true,
+  checksum: nodeChecksum,
+  blood_median_ms: Number(bloodMedianMs.toFixed(3)),
+  node_median_ms: Number(nodeMedianMs.toFixed(3)),
+  blood_speedup_vs_node: Number((nodeMedianMs / bloodMedianMs).toFixed(3)),
+  timing_scope: "kernel_only; excludes compiler/build and process startup; Blood includes in-process warm-up"
+};
+console.log(JSON.stringify(report, null, 2));

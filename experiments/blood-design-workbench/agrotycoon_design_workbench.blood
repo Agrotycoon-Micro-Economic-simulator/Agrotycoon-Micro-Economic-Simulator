@@ -1,0 +1,80 @@
+namespace agrotycoon_design_workbench
+
+const COMMODITY_COUNT: u64 = 60
+const EVIDENCE_ROWS: u64 = 64
+const ROUNDS: u64 = 120
+
+/// Synthetic, test-only evidence translation kernel.
+/// This is a benchmark workload, not the production economic translator.
+priv fn evidence_translation_kernel(commodity: u64, round: u64) -> f64 {
+    let weighted_value: f64 = 0.0
+    let total_weight: f64 = 0.0
+    for i in 0..EVIDENCE_ROWS {
+        let raw_value = ((commodity * 7919 + i * 104729 + round * 17) % 100000 + 1).to_f64()
+        let weight = (((i * 13 + commodity * 7) % 19) + 1).to_f64()
+        weighted_value += raw_value * weight
+        total_weight += weight
+    }
+    let normalized = weighted_value / total_weight
+    let anchor = 15000.0 + (commodity % 13).to_f64() * 250.0
+    let game_base = normalized * (anchor / 50000.0) * 1.07
+    let game_low = game_base * 0.82
+    let game_high = game_base * 1.23
+    game_low + game_base + game_high
+}
+
+/// Enumerates 4 sourcing x 3 waste-treatment x 4 processing configurations.
+/// Cost coefficients are synthetic benchmark inputs, never empirical game values.
+priv fn sourcing_scenario_kernel(commodity: u64, round: u64) -> f64 {
+    let total_cost: f64 = 0.0
+    for sourcing in 0..4 {
+        for waste in 0..3 {
+            for process in 0..4 {
+                let raw_cost = (7000 + ((commodity * 31 + sourcing * 113 + round * 3) % 5000)).to_f64()
+                let input_cost = (3000 + ((commodity * 17 + process * 71 + round * 5) % 2500)).to_f64()
+                let labor_cost = (1200 + ((commodity * 19 + waste * 37 + round) % 900)).to_f64()
+                let energy_cost = (400 + ((process * 83 + commodity * 11 + round * 2) % 600)).to_f64()
+                let capex = (150000 + ((process * 12000 + sourcing * 5000 + commodity * 250) % 100000)).to_f64()
+                let depreciation = capex / (5.0 * 365.0 * 100.0)
+                let waste_cost = if waste == 0 { 500.0 } else if waste == 1 { 350.0 } else { -100.0 }
+                total_cost += raw_cost + input_cost + labor_cost + energy_cost + depreciation + waste_cost
+            }
+        }
+    }
+    total_cost
+}
+
+/// Deterministic CPU workload for parity and performance comparison.
+pub fn run_workload(rounds: u64) -> f64 {
+    let checksum: f64 = 0.0
+    for round in 0..rounds {
+        for commodity in 0..COMMODITY_COUNT {
+            checksum += evidence_translation_kernel(commodity, round)
+            checksum += sourcing_scenario_kernel(commodity, round) * 0.001
+        }
+    }
+    checksum
+}
+
+test "translation kernel returns a positive bounded preview aggregate" {
+    assert evidence_translation_kernel(7, 3) > 0.0
+}
+
+test "sourcing kernel enumerates all configurations deterministically" {
+    assert sourcing_scenario_kernel(12, 4) > 0.0
+    assert sourcing_scenario_kernel(12, 4) == sourcing_scenario_kernel(12, 4)
+}
+
+test "full workbench workload is deterministic" {
+    assert run_workload(2) == run_workload(2)
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let warmup_a = run_workload(ROUNDS)
+    let warmup_b = run_workload(ROUNDS)
+    let started_ns = std.perf.now_ns()
+    let checksum = run_workload(ROUNDS)
+    let elapsed_ns = std.perf.now_ns() - started_ns
+    std.sys.Stdio.write_out("checksum=${checksum} elapsed_ns=${elapsed_ns}\n")?
+    0u8
+}

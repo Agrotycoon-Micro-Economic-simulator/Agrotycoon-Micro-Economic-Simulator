@@ -1,0 +1,6 @@
+Package {
+    name: "agrotycoon_blood_workbench"
+    src: "."
+    entry: "agrotycoon_design_workbench.main"
+    toolchain: "0.0.30"
+}
