@@ -1,11 +1,11 @@
 ---
 doc: STATUS
 branch: feat/production-tier-taxonomy
-updated_at: 2026-12-29
+updated_at: 2027-01-02
 latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: e4214ab20df675c2e380a646cd16cec06a27f943
+latest_code_candidate_sha: pending_fractionation_code_test_commit
 candidate_ci_run_id: null
-candidate_ci_status: not_verified_no_run_returned
+candidate_ci_status: pending_new_candidate_verification
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
 latest_research_data_sha: 947bc61dbf0428edfd63b8ed8baf797a5780a65a
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
