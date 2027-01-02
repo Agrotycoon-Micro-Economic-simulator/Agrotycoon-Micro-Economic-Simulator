@@ -1166,18 +1166,40 @@
                 mealYieldFromFreshLarvaePct:wet.mealFromFreshLarvaePct.mean,
                 yieldPoolableWithDryProcess:false
               }),
-              screwPressThroughputKgPerHour:null,
-              sieveCapacityKgPerHour:study.equipment.sieveCapacityKgPerHour,
-              grinderRatedPowerKW:0.35,
-              exhaustFanRatedPowerKW:0.7,
-              grinderEnergyKWhPerKg:null,
-              pressEnergyKWhPerKg:null,
+              screwPressRatedCapacity:Object.freeze({
+                dryInputKgPerHour:study.equipment.dryScrewPressCapacityKgPerHour,
+                wetInputKgPerHour:study.equipment.wetScrewPressCapacityKgPerHour,
+                ratedPowerKW:study.equipment.screwPressPowerW/1000,
+                dryNameplateEnergyScenarioKWhPerKgInput:Number((study.equipment.screwPressPowerW/1000/study.equipment.dryScrewPressCapacityKgPerHour).toFixed(8)),
+                wetNameplateEnergyScenarioKWhPerKgInput:Number((study.equipment.screwPressPowerW/1000/study.equipment.wetScrewPressCapacityKgPerHour).toFixed(8)),
+                actualMeteredEnergyKWhPerKgInput:null
+              }),
+              grinderRatedCapacity:Object.freeze({
+                pressCakeKgPerHour:study.equipment.grinderCapacityKgPressCakePerHour,
+                ratedPowerKW:study.equipment.grinderPowerW/1000,
+                nameplateEnergyScenarioKWhPerKgPressCake:Number((study.equipment.grinderPowerW/1000/study.equipment.grinderCapacityKgPressCakePerHour).toFixed(8)),
+                actualMeteredEnergyKWhPerKgPressCake:null,
+                targetMealParticleSizeMicrometres:Object.freeze(study.equipment.grindingParticleSizeMicrometres.slice())
+              }),
+              crudeFatFiltration:Object.freeze({
+                filtrationHoursPerKgCrudeFatRange:Object.freeze(study.refining.filtrationTimeHoursPerKgCrudeFatRange.slice()),
+                vacuumPumpRatedPowerKW:study.refining.vacuumPumpRatedPowerW/1000,
+                conditionalNameplateElectricityKWhPerKgCrudeFatRange:Object.freeze(study.refining.filtrationTimeHoursPerKgCrudeFatRange.map(hours=>Number((hours*study.refining.vacuumPumpRatedPowerW/1000).toFixed(8)))),
+                passiveFiltrationAvailable:true,
+                actualMeteredEnergyKWhPerKgCrudeFat:null
+              }),
+              wetPressCakeDrying:Object.freeze({
+                temperatureC:65,
+                hoursRange:Object.freeze(study.equipment.wetCakeDryingHoursRange.slice()),
+                ovenLoadKgPerTray:study.equipment.wetCakeOvenLoadKgPerTray,
+                gasOrElectricityConsumption:null
+              }),
               crudeOilSolidsUpToPct:study.refining.crudeOilSolidsUpToPct,
               refinedOilRecoveryPct:null,
               runtimeEligible:false,
               gameParameterApproved:false
             }),
-            interpretation:"dry and wet fractionation are separate pathways; wet press liquid is not saleable oil; press throughput and energy remain null",
+            interpretation:"dry and wet fractionation are separate pathways; equipment capacities and nameplate energy scenarios are source-listed but not metered local operating costs; wet press liquid is not saleable oil",
             runtimeEligible:false,
             gameParameterApproved:false,
             recipeEligible:false
