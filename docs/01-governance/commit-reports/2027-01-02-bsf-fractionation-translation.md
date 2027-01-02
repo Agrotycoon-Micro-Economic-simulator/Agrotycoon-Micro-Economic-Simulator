@@ -14,4 +14,5 @@
 - No recipe, runtime parameter, HPP or game parameter promoted. TODO percentages unchanged; Tier 1–4 remains 0/60.
 
 ## Verification
-- Exact code/test SHA and Actions status are recorded in STATUS after commits. If no exact-SHA workflow run/check is returned, candidate remains unverified.
+- Initial code/test candidate `2679b06d47722854890101b5f6362c4a1564541a` triggered Actions run `53253590080` but failed at `commodity-translation-progress.test.js` while parsing the crosswalk (`Unexpected token '{'`). The fractionation branch was rewritten using explicit `Object.assign`, and focused study-count/registry tests were updated.
+- Corrected code/test candidate: `554d9a4d1544c4988c51b6800e18e8559d767260`. GitHub Actions workflow lookup and combined status currently return no run/check for this corrected SHA. CI remains unverified; no success claim is made.
