@@ -331,7 +331,7 @@ assert.match(preview.substrateStudies[1].metricSeparation, /not interchangeable/
 assert.equal(preview.substrateStudies[1].recipeEligible, false);
 assert.equal(preview.nutrientStudies[4].products[3].estimatedChitinGPerKgDM, 59);
 assert.equal(preview.nutrientStudies[5].products[1].proteinSolubilizationPct, 38.4);
-assert.equal(preview.processingStudies.length, 10);
+assert.equal(preview.processingStudies.length, 12);
 assert.equal(preview.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch, 4);
 assert.equal(preview.processingStudies[0].design.batchMassKg, 12);
 assert.equal(preview.processingStudies[0].conditions[8].totalEnergyKWh, 9.328);
