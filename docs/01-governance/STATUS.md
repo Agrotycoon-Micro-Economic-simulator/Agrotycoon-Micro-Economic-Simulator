@@ -103,3 +103,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood benchmark validity correction: workflow `53294410472` passed all compiler/test/build/parity gates but still reported 0 ns for Blood. The deterministic workload could be folded at compile time because all inputs were constants. Added a runtime argument-derived seed in both Blood and Node kernels; next exact-SHA run must produce non-zero timings before any performance conclusion.
+
+
+2027-01-02 — Blood workbench timing guard: aligned every Node warm-up/measured call to the same runtime-derived seed as Blood and added fail-closed assertions for non-zero timing samples. The next exact-SHA run is required before any performance comparison.

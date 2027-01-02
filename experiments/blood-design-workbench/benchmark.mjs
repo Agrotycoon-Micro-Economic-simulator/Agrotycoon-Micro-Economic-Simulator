@@ -75,17 +75,19 @@ for (let i = 0; i < REPEATS; i++) {
 }
 
 runWorkload(ROUNDS, 3);
-runWorkload(ROUNDS);
+runWorkload(ROUNDS, 3);
 const nodeTimes = [];
 let nodeChecksum;
 for (let i = 0; i < REPEATS; i++) {
   const start = performance.now();
-  const checksum = runWorkload(ROUNDS);
+  const checksum = runWorkload(ROUNDS, 3);
   nodeTimes.push(performance.now() - start);
   if (nodeChecksum === undefined) nodeChecksum = checksum;
   else assert.equal(checksum, nodeChecksum, "Node checksum must be stable across runs");
 }
 
+assert.ok(bloodTimes.every(ms => ms > 0), `Blood timer returned a zero-duration sample: ${bloodTimes}`);
+assert.ok(nodeTimes.every(ms => ms > 0), `Node timer returned a zero-duration sample: ${nodeTimes}`);
 const tolerance = 1e-9 * Math.max(1, Math.abs(nodeChecksum));
 assert.ok(Math.abs(bloodChecksum - nodeChecksum) <= tolerance,
   `Blood/Node result mismatch: Blood=${bloodChecksum}, Node=${nodeChecksum}, tolerance=${tolerance}`);

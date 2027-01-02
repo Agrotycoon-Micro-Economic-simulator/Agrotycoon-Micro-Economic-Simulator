@@ -962,3 +962,9 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 - Exact-SHA run `53294410472` passed Blood check/lint/tests/build/checksum parity, but zero elapsed time showed the optimized synthetic kernel could be precomputed from constant inputs.
 - Both kernels now receive the same runtime-derived seed; Blood reads a CLI argument via `std.sys.Env` and `SystemEnv`. Clock.Live remains provided for timing. Require non-zero Blood timing and checksum parity before comparing speed.
+
+
+## Blood workbench timing guard — 2027-01-02
+
+- The benchmark harness now supplies seed 3 to every Node warm-up and measured call, matching the Blood process argument-derived seed.
+- Zero-duration samples now fail the benchmark rather than emitting an invalid speedup. Await exact-SHA workflow and inspect all raw samples.
