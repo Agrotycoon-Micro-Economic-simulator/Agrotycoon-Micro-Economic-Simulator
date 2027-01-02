@@ -7629,6 +7629,92 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING",
+      "sourceType": "academic_publication",
+      "title": "Cutting-Edge Insect Processing: Unlocking the Potential for Bacterial Reduction in Black Soldier Fly (Hermetia illucens) Protein",
+      "creatorPublisher": "Journal of Food Safety",
+      "sourceLocator": "https://doi.org/10.1111/jfs.70012",
+      "publishedAt": "2025-03-03",
+      "accessedAt": "2027-01-02",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-DRY-PRESS-STEADY-STATE-FLOW-2025",
+          "claimType": "quantity",
+          "statement": "Industrial dry-process experimental line reached 25 kg/h steady-state mass flow after 15 min; press residence time approximately 300 seconds; not a guaranteed commercial plant capacity.",
+          "locator": "Sections 2.3.1–2.3.3",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-WET-TECHNICAL-REACTOR-2025",
+          "claimType": "quantity",
+          "statement": "Wet technical process used 25 kg larvae per 50 L batch, 97 L heated reactor, 8 L 0.01 M HCl, 12 kW heating capacity and decanter residence time approximately 70 seconds.",
+          "locator": "Section 2.3.3",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-DRY-WET-HYGIENE-2025",
+          "claimType": "quantity",
+          "statement": "Dry process reduced bacteria by 2.63–3.41 log CFU/g; wet process total reduction was 5.68 log CFU/g; study also observed slow recontamination over 14 days.",
+          "locator": "Abstract and Section 2.6",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-PROCESS-ENERGY-COST-GATE-2025",
+          "claimType": "scope_limitation",
+          "statement": "Electrical consumption, chemical cost, full mass balance and product yields needed for HPP are not fully reported; do not derive energy cost from installed heater kW or process duration alone.",
+          "locator": "Sections 2.3.1–2.3.3",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001",
+      "sourceType": "academic_publication",
+      "title": "Purification of Black Soldier Fly Larvae Oil as a Potential Renewable Energy Feedstock",
+      "creatorPublisher": "BIO Web of Conferences",
+      "sourceLocator": "https://doi.org/10.1051/bioconf/202626204001",
+      "publishedAt": "2026",
+      "accessedAt": "2027-01-02",
+      "sourceContext": "academic_study",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-OIL-PURIFICATION-RECOVERY-2026",
+          "claimType": "quantity",
+          "statement": "Sequential crude-oil purification reports recovery 70.6% at 5% bleaching earth and 69.9% at 7%; exact denominator must be checked in full methods before unit-cost use.",
+          "locator": "Abstract; DOI 10.1051/bioconf/202626204001",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-OIL-PURIFICATION-QUALITY-2026",
+          "claimType": "quantity",
+          "statement": "Purification reduced reported FFA from 5.20% to 0.35%, moisture from 5.85% to 0.08%, impurities from 4.65% to 0.03%, and viscosity from 41.2 to 27.2 cSt.",
+          "locator": "Abstract; DOI 10.1051/bioconf/202626204001",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-OIL-PURIFICATION-INPUT-COST-GATE-2026",
+          "claimType": "scope_limitation",
+          "statement": "Bleaching-earth, chemical, water, energy, sludge and labor input quantities/costs are not fully exposed in the accessible abstract; fuel-feedstock result does not establish food/feed-grade eligibility.",
+          "locator": "Abstract; full method requires extraction",
+          "status": "not_verifiable",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
