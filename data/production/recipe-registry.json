@@ -7543,6 +7543,92 @@
           "operationalEligibility": "blocked"
         }
       ]
+    },
+    {
+      "sourceRecordId": "EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021",
+      "sourceType": "technical_process_guide",
+      "title": "Black Soldier Fly Biowaste Processing — Fractioning of BSFL into protein meal and fat",
+      "creatorPublisher": "Eawag/Sandec",
+      "sourceLocator": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/schwerpunkte/swm/Practical_knowhow_on_BSF/bsf_factsheet_fractioning.pdf",
+      "publishedAt": "2021",
+      "accessedAt": "2027-01-02",
+      "sourceContext": "technical_process_guidance",
+      "verificationStatus": "reviewed_unverified",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-DRY-PRESS-YIELD-2021",
+          "claimType": "quantity",
+          "statement": "Dry fractionation reports press cake 68 ± 7% and crude fat 29 ± 6% of dried input; mean of three replicates.",
+          "locator": "Factsheet Table 3; dry processing pathway.",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-WET-PRESS-YIELD-2021",
+          "claimType": "quantity",
+          "statement": "Wet fractionation reports wet press cake 23 ± 5% and press liquid 73 ± 5% of fresh input; press liquid contains water, solids and fat.",
+          "locator": "Factsheet Table 3; wet processing pathway.",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-PRESS-CAPACITY-GATE-2021",
+          "claimType": "scope_limitation",
+          "statement": "5 kg/h refers to sieve capacity, not verified screw-press throughput; motor ratings do not establish kWh/kg.",
+          "locator": "Equipment list and process instructions.",
+          "status": "observed",
+          "operationalEligibility": "blocked"
+        },
+        {
+          "claimId": "BSFL-OIL-REFINING-GATE-2021",
+          "claimType": "scope_limitation",
+          "statement": "Crude BSFL oil can contain up to 40% solids by mass and must not be treated as refined saleable oil.",
+          "locator": "Oil refining section.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        }
+      ]
+    },
+    {
+      "sourceRecordId": "AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025",
+      "sourceType": "academic_publication",
+      "title": "Temperature-Controlled Mechanical Pressing of Black Soldier Fly Larvae (BSFL): Yields and Qualities of Oil and Protein Meal",
+      "creatorPublisher": "Journal of the American Oil Chemists' Society",
+      "sourceLocator": "https://doi.org/10.1002/aocs.70007",
+      "publishedAt": "2025-07-29",
+      "accessedAt": "2027-01-02",
+      "sourceContext": "academic_study",
+      "verificationStatus": "abstract_reviewed_full_text_pending",
+      "commodityIds": [],
+      "applicabilityScope": "related_input",
+      "claims": [
+        {
+          "claimId": "BSFL-PRESS-OIL-YIELD-2025",
+          "claimType": "quantity",
+          "statement": "Mechanical pressing at 110 C reports 18.83% oil yield; accessible abstract does not disclose denominator.",
+          "locator": "Publisher abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-PRESS-OIL-QUALITY-2025",
+          "claimType": "quality",
+          "statement": "At 110 C, abstract reports peroxide value 12.90 mEq/kg, free fatty acids 1.14%, carotenoids 192.60 mg/kg and meal protein dispersibility index 71.25%.",
+          "locator": "Publisher abstract.",
+          "status": "observed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-PRESS-YIELD-DENOMINATOR-GATE-2025",
+          "claimType": "scope_limitation",
+          "statement": "Oil-yield denominator and full mass balance are unavailable in accessible abstract; no normalized yield or HPP can be derived.",
+          "locator": "Publisher abstract; full-text data availability on request.",
+          "status": "blocked",
+          "operationalEligibility": "blocked"
+        }
+      ]
     }
   ]
 }
