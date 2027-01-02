@@ -220,6 +220,32 @@ for (const row of catalogRows) {
   }
 }
 
+// Recompute existing BPS UTP per-hectare cost/yield normalization in Blood.
+// This is a unit-scale preview only; it is not final HPP or an approved game cost.
+let utpCostPreviewCount = 0;
+for (const row of catalogRows) {
+  const preview = row.utpCostScalePreview;
+  if (!preview) continue;
+  const values = [
+    preview.gameAreaM2,
+    preview.sourceProductionCostPerHaRp,
+    preview.sourceYieldKgPerHa
+  ];
+  const expectedValues = [
+    preview.areaScaleFactor,
+    preview.normalizedProductionCostPerGameAreaRp,
+    preview.normalizedYieldKgPerGameArea,
+    preview.aggregateCostToYieldRatioRpPerKg
+  ];
+  if (!values.every(Number.isFinite) || !expectedValues.every(Number.isFinite)) continue;
+  assert.equal(preview.runtimeCostApplied, false, `${row.commodityId}: UTP cost preview must not change runtime cost`);
+  assert.equal(preview.gameCostParameterApproved, false);
+  assert.equal(preview.hppEligible, false);
+  records.push({ id: `UTP-COST-SCALE-${row.commodityId}`, kind: "utp_cost_scale", values });
+  expected.push({ id: `UTP-COST-SCALE-${row.commodityId}`, values: expectedValues });
+  utpCostPreviewCount++;
+}
+
 // Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
 assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
 assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
@@ -260,6 +286,8 @@ console.log(JSON.stringify({
   total_record_count: actual.length,
   total_derived_numeric_metric_count: metricCount,
   existing_js_price_band_preview_count: pricePreviewCount,\n  price_band_derived_numeric_metric_count: pricePreviewCount * 3,
+  existing_utp_cost_scale_preview_count: utpCostPreviewCount,
+  utp_cost_scale_derived_numeric_metric_count: utpCostPreviewCount * 4,
   tolerance: 1e-8,
   exact_numeric_parity: true,
   null_and_runtime_gates_preserved: true,
