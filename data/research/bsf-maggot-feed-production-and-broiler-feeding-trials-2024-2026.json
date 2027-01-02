@@ -2974,6 +2974,142 @@
       ],
       "runtimeEligible": false,
       "gameParameterApproved": false
+    },
+    {
+      "studyId": "EAWAG-SANDEC-BSFL-DRY-WET-FRACTIONATION-2021",
+      "sourceRecordId": "EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021",
+      "title": "Black Soldier Fly Biowaste Processing — A Step-by-Step Guide, 2nd Edition",
+      "authors": [
+        "Eawag/Sandec"
+      ],
+      "publisher": "Eawag, Swiss Federal Institute of Aquatic Science and Technology",
+      "publishedYear": 2021,
+      "url": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/schwerpunkte/swm/Practical_knowhow_on_BSF/bsf_factsheet_fractioning.pdf",
+      "studyType": "BSFL dry-versus-wet screw-press fractionation process guide",
+      "location": "Eawag/Sandec; underlying trials on larvae reared on fruit waste",
+      "design": {
+        "replicatesPerPathway": 3,
+        "inputForms": {
+          "dry": "microwave-dried larvae; moisture 3 ± 1%",
+          "wet": "fresh larvae; moisture 75 ± 3%"
+        }
+      },
+      "reportedYields": {
+        "dry": {
+          "pressCakeFromDriedInputPct": {
+            "mean": 68,
+            "sd": 7
+          },
+          "crudeFatFromDriedInputPct": {
+            "mean": 29,
+            "sd": 6
+          },
+          "pressCakeMoisturePct": {
+            "mean": 3,
+            "sd": 1
+          },
+          "mealFromFreshLarvaePct": {
+            "mean": 17,
+            "sd": 3
+          },
+          "fatFromFreshLarvaePct": {
+            "mean": 3,
+            "sd": 1
+          }
+        },
+        "wet": {
+          "pressCakeFromFreshInputPct": {
+            "mean": 23,
+            "sd": 5
+          },
+          "pressLiquidFromFreshInputPct": {
+            "mean": 73,
+            "sd": 5
+          },
+          "pressCakeMoisturePct": {
+            "mean": 59,
+            "sd": 2
+          },
+          "mealFromFreshLarvaePct": {
+            "mean": 10,
+            "sd": 2
+          }
+        }
+      },
+      "equipment": {
+        "screwPressModel": "Vevor DL-ZYJ10B",
+        "pressTemperatureC": 100,
+        "sieveMeshMm": 0.5,
+        "sieveCapacityKgPerHour": 5,
+        "screwPressThroughputKgPerHour": null,
+        "grinderMotorRatedPowerW": 350,
+        "exhaustFanRatedPowerW": 700,
+        "grinderEnergyKWhPerKg": null,
+        "pressEnergyKWhPerKg": null
+      },
+      "refining": {
+        "crudeOilSolidsUpToPct": 40,
+        "pressCakeGrindingMeshMicrometres": [
+          100,
+          200
+        ],
+        "oilRefiningMethods": [
+          "filtration",
+          "decanting"
+        ]
+      },
+      "limitations": [
+        "Dry and wet yields have different moisture and denominators; do not pool them.",
+        "Wet press liquid contains water, solids and fat; it is not saleable crude/refined oil.",
+        "5 kg/h is sieve capacity, not verified screw-press throughput.",
+        "350 W grinder and 700 W fan ratings do not establish kWh/kg without operating time and throughput.",
+        "Up to 40% crude-oil solids is a composition upper bound, not a universal recovery factor."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false,
+      "recipeEligible": false
+    },
+    {
+      "studyId": "BSFL-TEMP-CONTROLLED-MECHANICAL-PRESSING-2025",
+      "sourceRecordId": "AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025",
+      "title": "Temperature-Controlled Mechanical Pressing of Black Soldier Fly Larvae (BSFL): Yields and Qualities of Oil and Protein Meal",
+      "journal": "Journal of the American Oil Chemists' Society",
+      "volume": "102",
+      "issue": "10",
+      "pages": "1501-1512",
+      "publishedAt": "2025-07-29",
+      "doi": "10.1002/aocs.70007",
+      "url": "https://aocs.onlinelibrary.wiley.com/doi/10.1002/aocs.70007",
+      "studyType": "temperature-controlled mechanical pressing and product-quality experiment",
+      "design": {
+        "pressingTemperaturesC": [
+          70,
+          90,
+          110,
+          130
+        ]
+      },
+      "reportedFindings": {
+        "oilYieldPct": 18.83,
+        "oilYieldDenominator": "not specified in accessible abstract; do not normalize",
+        "bestReportedOilTemperatureC": 110,
+        "peroxideValueMeqPerKg": 12.9,
+        "freeFattyAcidPct": 1.14,
+        "carotenoidsMgPerKg": 192.6,
+        "saponificationValueMgKOHPerG": 219.1,
+        "iodineValueGI2Per100G": 53.48,
+        "mealProteinDispersibilityIndexPct": 71.25,
+        "mealYieldPct": null
+      },
+      "limitations": [
+        "Accessible abstract reports 18.83% oil yield but not its denominator; do not normalize.",
+        "No press throughput, energy, water, labor, CAPEX or full mass balance is exposed in the accessible abstract.",
+        "110 C is a study-specific optimum, not a universal operating setpoint.",
+        "Full-text author/method/denominator extraction requires follow-up; butuh riset lanjutan."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false,
+      "recipeEligible": false
     }
   ]
 }
