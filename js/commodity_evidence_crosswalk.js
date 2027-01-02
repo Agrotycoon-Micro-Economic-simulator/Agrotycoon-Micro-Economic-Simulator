@@ -1139,32 +1139,75 @@
           });
         }
         if(study.sourceRecordId==="EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021"){
-          const dry=study.reportedYields.dry,wet=study.reportedYields.wet;
-          return Object.freeze({...study,translatedFractionation:Object.freeze({
-            dryProcessing:Object.freeze({pressCakeYieldMeanPct:dry.pressCakeFromDriedInputPct.mean,pressCakeYieldSdPct:dry.pressCakeFromDriedInputPct.sd,
-              crudeFatYieldMeanPct:dry.crudeFatFromDriedInputPct.mean,crudeFatYieldSdPct:dry.crudeFatFromDriedInputPct.sd,
-              meanOutputClosurePct:dry.pressCakeFromDriedInputPct.mean+dry.crudeFatFromDriedInputPct.mean,
-              unallocatedMeanPct:100-dry.pressCakeFromDriedInputPct.mean-dry.crudeFatFromDriedInputPct.mean,
-              inputDenominator:"dried_larvae_input",mealYieldFromFreshLarvaePct:dry.mealFromFreshLarvaePct.mean,fatYieldFromFreshLarvaePct:dry.fatFromFreshLarvaePct.mean,yieldPoolableWithWetProcess:false}),
-            wetProcessing:Object.freeze({pressCakeYieldMeanPct:wet.pressCakeFromFreshInputPct.mean,pressCakeYieldSdPct:wet.pressCakeFromFreshInputPct.sd,
-              pressLiquidYieldMeanPct:wet.pressLiquidFromFreshInputPct.mean,pressLiquidYieldSdPct:wet.pressLiquidFromFreshInputPct.sd,
-              pressLiquidSaleableOil:false,inputDenominator:"fresh_larvae_input",mealYieldFromFreshLarvaePct:wet.mealFromFreshLarvaePct.mean,yieldPoolableWithDryProcess:false}),
-            screwPressThroughputKgPerHour:null,sieveCapacityKgPerHour:study.equipment.sieveCapacityKgPerHour,
-            grinderRatedPowerKW:0.35,exhaustFanRatedPowerKW:0.7,grinderEnergyKWhPerKg:null,pressEnergyKWhPerKg:null,
-            crudeOilSolidsUpToPct:study.refining.crudeOilSolidsUpToPct,refinedOilRecoveryPct:null,runtimeEligible:false,gameParameterApproved:false}),
+          const dry=study.reportedYields.dry;
+          const wet=study.reportedYields.wet;
+          const dryMean= dry.pressCakeFromDriedInputPct.mean + dry.crudeFatFromDriedInputPct.mean;
+          return Object.assign({},study,{
+            translatedFractionation:Object.freeze({
+              dryProcessing:Object.freeze({
+                pressCakeYieldMeanPct:dry.pressCakeFromDriedInputPct.mean,
+                pressCakeYieldSdPct:dry.pressCakeFromDriedInputPct.sd,
+                crudeFatYieldMeanPct:dry.crudeFatFromDriedInputPct.mean,
+                crudeFatYieldSdPct:dry.crudeFatFromDriedInputPct.sd,
+                meanOutputClosurePct:dryMean,
+                unallocatedMeanPct:100-dryMean,
+                inputDenominator:"dried_larvae_input",
+                mealYieldFromFreshLarvaePct:dry.mealFromFreshLarvaePct.mean,
+                fatYieldFromFreshLarvaePct:dry.fatFromFreshLarvaePct.mean,
+                yieldPoolableWithWetProcess:false
+              }),
+              wetProcessing:Object.freeze({
+                pressCakeYieldMeanPct:wet.pressCakeFromFreshInputPct.mean,
+                pressCakeYieldSdPct:wet.pressCakeFromFreshInputPct.sd,
+                pressLiquidYieldMeanPct:wet.pressLiquidFromFreshInputPct.mean,
+                pressLiquidYieldSdPct:wet.pressLiquidFromFreshInputPct.sd,
+                pressLiquidSaleableOil:false,
+                inputDenominator:"fresh_larvae_input",
+                mealYieldFromFreshLarvaePct:wet.mealFromFreshLarvaePct.mean,
+                yieldPoolableWithDryProcess:false
+              }),
+              screwPressThroughputKgPerHour:null,
+              sieveCapacityKgPerHour:study.equipment.sieveCapacityKgPerHour,
+              grinderRatedPowerKW:0.35,
+              exhaustFanRatedPowerKW:0.7,
+              grinderEnergyKWhPerKg:null,
+              pressEnergyKWhPerKg:null,
+              crudeOilSolidsUpToPct:study.refining.crudeOilSolidsUpToPct,
+              refinedOilRecoveryPct:null,
+              runtimeEligible:false,
+              gameParameterApproved:false
+            }),
             interpretation:"dry and wet fractionation are separate pathways; wet press liquid is not saleable oil; press throughput and energy remain null",
-            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false});
+            runtimeEligible:false,
+            gameParameterApproved:false,
+            recipeEligible:false
+          });
         }
         if(study.sourceRecordId==="AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025"){
-          return Object.freeze({...study,translatedPressing:Object.freeze({
-            testedTemperaturesC:Object.freeze(study.design.pressingTemperaturesC.slice()),reportedOilYieldPct:study.reportedFindings.oilYieldPct,
-            oilYieldDenominator:study.reportedFindings.oilYieldDenominator,normalizedOilYieldPerKgInput:null,mealYieldPct:null,
-            pressThroughputKgPerHour:null,electricityKWhPerKg:null,energyCostRpPerKg:null,
-            qualityAt110C:Object.freeze({peroxideValueMeqPerKg:study.reportedFindings.peroxideValueMeqPerKg,
-              freeFattyAcidPct:study.reportedFindings.freeFattyAcidPct,carotenoidsMgPerKg:study.reportedFindings.carotenoidsMgPerKg,
-              mealProteinDispersibilityIndexPct:study.reportedFindings.mealProteinDispersibilityIndexPct}),
-            denominatorVerificationRequired:true,runtimeEligible:false,gameParameterApproved:false}),
-            runtimeEligible:false,gameParameterApproved:false,recipeEligible:false});
+          return Object.assign({},study,{
+            translatedPressing:Object.freeze({
+              testedTemperaturesC:Object.freeze(study.design.pressingTemperaturesC.slice()),
+              reportedOilYieldPct:study.reportedFindings.oilYieldPct,
+              oilYieldDenominator:study.reportedFindings.oilYieldDenominator,
+              normalizedOilYieldPerKgInput:null,
+              mealYieldPct:null,
+              pressThroughputKgPerHour:null,
+              electricityKWhPerKg:null,
+              energyCostRpPerKg:null,
+              qualityAt110C:Object.freeze({
+                peroxideValueMeqPerKg:study.reportedFindings.peroxideValueMeqPerKg,
+                freeFattyAcidPct:study.reportedFindings.freeFattyAcidPct,
+                carotenoidsMgPerKg:study.reportedFindings.carotenoidsMgPerKg,
+                mealProteinDispersibilityIndexPct:study.reportedFindings.mealProteinDispersibilityIndexPct
+              }),
+              denominatorVerificationRequired:true,
+              runtimeEligible:false,
+              gameParameterApproved:false
+            }),
+            runtimeEligible:false,
+            gameParameterApproved:false,
+            recipeEligible:false
+          });
         }
         if(study.sourceRecordId==="ACADEMIC-IPB-BSFL-ROTARY-DRYER-ALGHIFARI-2026"){
           const best=study.bestReportedCondition;
