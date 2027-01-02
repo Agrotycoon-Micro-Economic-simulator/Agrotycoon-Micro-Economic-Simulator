@@ -697,7 +697,7 @@ test('BSF maggot production economics and broiler feeding trials remain separate
   assert.ok(grauSource.claims.some(x=>x.claimId==='BSF-GRAU-UTILITY-GAP-C01'&&x.operationalEligibility==='blocked'));
   const eawagSource=registry.sourceRecords.find(x=>x.sourceRecordId==='EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021');
   assert.ok(eawagSource);assert.equal(eawagSource.sourceType,'other');assert.ok(eawagSource.claims.some(x=>x.claimId==='BSFL-DRY-PRESS-YIELD-2021'&&x.operationalEligibility==='research_only'));
-  assert.ok(eawagSource.claims.some(x=>x.claimId==='BSFL-PRESS-CAPACITY-GATE-2021'&&x.operationalEligibility==='blocked'));
+  assert.ok(eawagSource.claims.some(x=>x.claimId==='BSFL-NAMEPLATE-ENERGY-AND-LOCAL-COST-GATE-2021'&&x.operationalEligibility==='blocked'));
   const aocsSource=registry.sourceRecords.find(x=>x.sourceRecordId==='AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025');
   assert.ok(aocsSource);assert.ok(aocsSource.claims.some(x=>x.claimId==='BSFL-PRESS-YIELD-DENOMINATOR-GATE-2025'&&x.operationalEligibility==='blocked'));
   const ducaSource=registry.sourceRecords.find(x=>x.sourceRecordId==='DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025');
