@@ -183,14 +183,14 @@ test "BPS UTP hectare cost normalizes to game area without runtime approval" {
 }
 
 test "BPS UTP cost components preserve area, yield and share denominators" {
-    let input: Vec<f64> = [0.0004f64, 15287590.0, 4635.0, 689970.0, 2100150.0].to_vec()
+    let input: Vec<f64> = [0.0004f64, 1000000.0, 1000.0, 500000.0, 250000.0].to_vec()
     let result = derive_values("utp_cost_components", input.view_of())
-    assert (result[0] - 275.988).abs() < 0.000001
-    assert (result[1] - 148.860841).abs() < 0.000001
-    assert (result[2] - 4.513269).abs() < 0.000001
-    assert (result[3] - 840.06).abs() < 0.000001
-    assert (result[4] - 453.106796).abs() < 0.000001
-    assert (result[5] - 13.737613).abs() < 0.000001
+    assert (result[0] - 200.0).abs() < 0.000001
+    assert (result[1] - 500.0).abs() < 0.000001
+    assert (result[2] - 50.0).abs() < 0.000001
+    assert (result[3] - 100.0).abs() < 0.000001
+    assert (result[4] - 250.0).abs() < 0.000001
+    assert (result[5] - 25.0).abs() < 0.000001
 }
 
 test "Duca energy and water conversions preserve per-tonne denominator" {
