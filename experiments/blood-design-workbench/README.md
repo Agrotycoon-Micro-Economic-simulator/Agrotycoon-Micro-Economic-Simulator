@@ -12,12 +12,12 @@ It is **not** a second production engine, a runtime replacement, or an authoriza
 ## Benchmark contract
 
 - Blood toolchain is pinned to **0.0.30** for reproducibility.
-- The same deterministic numerical kernel is implemented in Blood and JavaScript.
+- The same deterministic numerical kernel is implemented in Blood and JavaScript.\n- Real-data parity also recomputes each available existing JavaScript commodity price-band preview from its game anchor and observed regional-factor bounds. These remain non-runtime previews pending independent anchor approval.
 - Workload shape per round: 60 commodity IDs × 64 synthetic evidence rows, plus 60 × (4 sourcing × 3 waste-treatment × 4 processing configurations).
 - The workload calculates weighted evidence normalization, a separate game-parameter preview with low/base/high values, and make-or-buy / processing / waste-treatment cost scenarios with a depreciation term.
 - All fixture values are **synthetic test-only numbers**. They are not empirical evidence, game prices, HPP, recipes, CAPEX, or runtime parameters.
 - Seven timed samples are collected after warm-up. Checksum parity is mandatory before comparing median execution time.
-- Reported speed excludes compiler/build and process startup. It does not claim end-to-end translation throughput.
+- Reported speed excludes compiler/build and process startup. It does not claim end-to-end translation throughput. The price-band parity check validates arithmetic against outputs already produced by the existing JavaScript crosswalk; it does not independently validate the underlying empirical observations or approve game anchors.
 
 ## CI
 
