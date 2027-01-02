@@ -109,3 +109,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood design workbench synthetic benchmark: exact-SHA commit `42ed5c8fddf4061d4a04f8f023de8161140598eb` passed dedicated Actions run `53294829622` (Blood 0.0.30 check, lint, 3 tests, release build, checksum parity). Seven-sample median on one Ubuntu runner: Blood 64.575 ms; Node v22.24.0 182.272 ms; preliminary speedup 2.823×. Workload is synthetic-only and excludes build/startup; it does not represent the actual crosswalk, real data translation, Android, memory or whole-game performance. AT-045 moves to 50% for isolated POC and synthetic benchmark only. Production engine and latest verified production code/test SHA remain unchanged.
+
+
+2027-01-02 — Blood POC repeat benchmark: exact-SHA `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions `53295071277`, success. Blood 0.0.30 check, lint (0 findings), 3/3 tests, optimized build and checksum parity passed. Seven-sample medians: Blood 64.544 ms; Node v22.24.0 181.857 ms; 2.818×. First valid run measured 2.823×, giving preliminary 2.818–2.823× repeat range on the same Ubuntu runner class. Synthetic-only; excludes build/startup and does not measure real translation, Android, memory or full application. AT-045 remains 50%; no production engine/data change.

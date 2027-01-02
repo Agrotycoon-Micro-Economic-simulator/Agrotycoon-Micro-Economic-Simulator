@@ -36,3 +36,8 @@ A faster synthetic kernel alone is insufficient. No production code or data is i
 ## First synthetic benchmark result — 2027-01-02
 
 Exact-SHA GitHub Actions run `53294829622` on commit `42ed5c8fddf4061d4a04f8f023de8161140598eb` passed Blood check, lint, 3 tests, optimized build, and checksum parity. On the same Ubuntu runner, 7-sample medians were Blood 64.575 ms and Node.js v22.24.0 182.272 ms (2.823× preliminary speedup). Timing excludes compilation/build and process startup. This result is synthetic-kernel-only; it is not a benchmark of the actual crosswalk, real research records, Android devices, memory use, or full application performance. The initial lint advice about unused `std.sys.Env` in the main needs list is removed in the follow-up cleanup.
+
+
+## Repeat benchmark and clean lint verification — 2027-01-02
+
+Exact-SHA commit `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions run `53295071277`, passed with Blood 0.0.30 check, **0 lint findings**, 3/3 tests, optimized build and checksum parity. Seven-sample medians: Blood 64.544 ms; Node.js v22.24.0 181.857 ms; ratio 2.818×. Combined with the first successful run (2.823×), this gives a preliminary 2.818–2.823× range on the same Ubuntu runner class. This remains synthetic-kernel-only and excludes build/startup; no actual crosswalk, research-data, Android, memory or full-game conclusion is supported.

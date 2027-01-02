@@ -976,3 +976,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Synthetic-only 7-sample median on one Ubuntu runner: Blood 64.575 ms, Node.js v22.24.0 182.272 ms; preliminary ratio 2.823×. Build and process startup excluded.
 - This is not a result for real research translation, current JS crosswalk, Android, memory/RSS, or whole game. Do not recommend production migration from this result alone.
 - AT-045 is 50%: isolated POC and synthetic benchmark complete. Next: lint cleanup, repeat on other runner/device classes, memory profiling, then actual crosswalk dataset parity.
+
+
+## Blood workbench repeat benchmark — 2027-01-02
+
+- Exact-SHA `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions `53295071277`: success; Blood 0.0.30 check, 0 lint findings, 3/3 tests, optimized native build, checksum parity.
+- Seven-sample medians: Blood 64.544 ms, Node v22.24.0 181.857 ms, ratio 2.818×. First valid run was 2.823×; preliminary repeat range 2.818–2.823× on the same Ubuntu runner class.
+- Synthetic-only benchmark; build/startup excluded. No evidence yet for actual JS crosswalk, research data, Android/mobile, memory/RSS, or whole-game speed.
+- AT-045 remains 50%. Next: real exported crosswalk fixture, exact output/status parity, memory profiling, and a second runner/device class. Do not migrate production engine yet.
