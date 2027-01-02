@@ -217,7 +217,7 @@ test "BPS UTL oil palm costs retain per-100-tree and per-kg denominators" {
     assert result[3] == 250000.0
     assert result[4] == 25.0
     assert result[5] == 25.0
-    assert result[6] == 10.0
+    assert result[6] == 35.0
     assert result[7] == 100.0
 }
 
