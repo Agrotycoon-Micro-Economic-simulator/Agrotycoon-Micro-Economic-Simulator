@@ -956,3 +956,9 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 
 - Follow-up run `53294206103` rejected Timer use because `std.sys.Clock` was not provided.
 - Benchmark main now explicitly provides `std.sys.Clock.Live` around warm-up and timed workload. 5,000-round fixture remains synthetic/test-only. Await exact-SHA check/lint/test/build and valid timing before any performance claim.
+
+
+## Blood workbench runtime-input correction — 2027-01-02
+
+- Exact-SHA run `53294410472` passed Blood check/lint/tests/build/checksum parity, but zero elapsed time showed the optimized synthetic kernel could be precomputed from constant inputs.
+- Both kernels now receive the same runtime-derived seed; Blood reads a CLI argument via `std.sys.Env` and `SystemEnv`. Clock.Live remains provided for timing. Require non-zero Blood timing and checksum parity before comparing speed.

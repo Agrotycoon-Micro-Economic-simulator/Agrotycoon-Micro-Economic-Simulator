@@ -7,11 +7,11 @@ const EVIDENCE_ROWS = 64;
 const ROUNDS = 5000;
 const REPEATS = 7;
 
-function evidenceTranslationKernel(commodity, round) {
+function evidenceTranslationKernel(commodity, round, seed) {
   let weightedValue = 0;
   let totalWeight = 0;
   for (let i = 0; i < EVIDENCE_ROWS; i++) {
-    const rawValue = ((commodity * 7919 + i * 104729 + round * 17) % 100000) + 1;
+    const rawValue = ((commodity * 7919 + i * 104729 + round * 17 + seed * 23) % 100000) + 1;
     const weight = ((i * 13 + commodity * 7) % 19) + 1;
     weightedValue += rawValue * weight;
     totalWeight += weight;
@@ -24,15 +24,15 @@ function evidenceTranslationKernel(commodity, round) {
   return gameLow + gameBase + gameHigh;
 }
 
-function sourcingScenarioKernel(commodity, round) {
+function sourcingScenarioKernel(commodity, round, seed) {
   let totalCost = 0;
   for (let sourcing = 0; sourcing < 4; sourcing++) {
     for (let waste = 0; waste < 3; waste++) {
       for (let process = 0; process < 4; process++) {
-        const rawCost = 7000 + ((commodity * 31 + sourcing * 113 + round * 3) % 5000);
-        const inputCost = 3000 + ((commodity * 17 + process * 71 + round * 5) % 2500);
-        const laborCost = 1200 + ((commodity * 19 + waste * 37 + round) % 900);
-        const energyCost = 400 + ((process * 83 + commodity * 11 + round * 2) % 600);
+        const rawCost = 7000 + ((commodity * 31 + sourcing * 113 + round * 3 + seed * 7) % 5000);
+        const inputCost = 3000 + ((commodity * 17 + process * 71 + round * 5 + seed * 11) % 2500);
+        const laborCost = 1200 + ((commodity * 19 + waste * 37 + round + seed * 5) % 900);
+        const energyCost = 400 + ((process * 83 + commodity * 11 + round * 2 + seed * 3) % 600);
         const capex = 150000 + ((process * 12000 + sourcing * 5000 + commodity * 250) % 100000);
         const depreciation = capex / (5 * 365 * 100);
         const wasteCost = waste === 0 ? 500 : waste === 1 ? 350 : -100;
@@ -43,12 +43,12 @@ function sourcingScenarioKernel(commodity, round) {
   return totalCost;
 }
 
-function runWorkload(rounds) {
+function runWorkload(rounds, seed) {
   let checksum = 0;
   for (let round = 0; round < rounds; round++) {
     for (let commodity = 0; commodity < COMMODITIES; commodity++) {
-      checksum += evidenceTranslationKernel(commodity, round);
-      checksum += sourcingScenarioKernel(commodity, round) * 0.001;
+      checksum += evidenceTranslationKernel(commodity, round, seed);
+      checksum += sourcingScenarioKernel(commodity, round, seed) * 0.001;
     }
   }
   return checksum;
@@ -64,7 +64,7 @@ if (!bloodBinary) throw new Error("Usage: node benchmark.mjs /path/to/agrotycoon
 const bloodTimes = [];
 let bloodChecksum;
 for (let i = 0; i < REPEATS; i++) {
-  const run = spawnSync(bloodBinary, [], { encoding: "utf8" });
+  const run = spawnSync(bloodBinary, ["123"], { encoding: "utf8" });
   if (run.status !== 0) throw new Error(`Blood executable failed: ${run.stderr || run.stdout}`);
   const match = /checksum=([^\s]+)\s+elapsed_ns=(\d+)/.exec(run.stdout);
   if (!match) throw new Error(`Cannot parse Blood benchmark output: ${run.stdout}`);
@@ -74,7 +74,7 @@ for (let i = 0; i < REPEATS; i++) {
   bloodTimes.push(Number(match[2]) / 1e6);
 }
 
-runWorkload(ROUNDS);
+runWorkload(ROUNDS, 3);
 runWorkload(ROUNDS);
 const nodeTimes = [];
 let nodeChecksum;

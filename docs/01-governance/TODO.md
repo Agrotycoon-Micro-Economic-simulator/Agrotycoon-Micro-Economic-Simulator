@@ -807,3 +807,5 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 - 2027-01-02 — AT-045 benchmark timing correction: exact-SHA workflow `53294062727` passed Blood 0.0.30 check/lint/3 tests/release build and checksum parity, but Blood timing returned 0 ms; calculated speedup is invalid. Replaced timer with stateful `std.time.Timer` and increased rounds to 5,000. Await next exact-SHA benchmark; no progress percentage change.
 
 - 2027-01-02 — AT-045 clock-service correction: follow-up run `53294206103` rejected `std.time.Timer.start()` because `std.sys.Clock` was not provided. Wired `std.sys.Clock.Live` around benchmark execution. Await next exact-SHA run; no task progress change.
+
+- 2027-01-02 — AT-045 benchmark validity correction: exact-SHA run `53294410472` passed check/lint/3 tests/build/checksum parity, but optimized Blood reported 0 ns. The synthetic workload was compile-time constant and could be precomputed. Added a runtime argument-derived seed to both implementations to prevent constant folding; require non-zero timing on the next run. No progress increase.

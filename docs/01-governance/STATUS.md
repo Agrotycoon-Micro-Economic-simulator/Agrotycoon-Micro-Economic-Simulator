@@ -100,3 +100,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood timer follow-up diagnostic: workflow `53294206103` failed at `blood check` because the new stateful timer requires `std.sys.Clock`. Added explicit `std.sys.Clock.Live` service wiring in benchmark main. No production runtime/data changed; await next exact-SHA verification.
+
+
+2027-01-02 — Blood benchmark validity correction: workflow `53294410472` passed all compiler/test/build/parity gates but still reported 0 ns for Blood. The deterministic workload could be folded at compile time because all inputs were constants. Added a runtime argument-derived seed in both Blood and Node kernels; next exact-SHA run must produce non-zero timings before any performance conclusion.
