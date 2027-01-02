@@ -18,3 +18,9 @@
 - Candidate `554d9a4d1544c4988c51b6800e18e8559d767260` also failed at the same progress-test loader parse step. Added filename-specific parse diagnostics to `tests/commodity-translation-progress.test.js`.
 - Diagnostic output identified a pre-existing malformed `processingStudies` array in `js/livestock_cost_structure.js`: the array closed after the Duca row, leaving Protix and NMBU rows outside it. Restored the correct array boundary and confirmed `new Function` syntax compilation succeeds for that file.
 - Latest candidate `d700f806c717238a971f9ce19eadff85b3bd69d9`; GitHub Actions run `53253966958` is in progress. CI has not passed yet.
+
+
+## Integration and verification follow-up
+- Repaired the pre-existing malformed processing-study array in `js/livestock_cost_structure.js` and restored the full set of 12 studies into the existing broiler academic evidence API, so the crosswalk can translate every study rather than only those in the truncated embedded list.
+- Registry remains 143 source records / 0 recipes. Normalized claim statuses and source classification to the existing registry validator taxonomy; updated count and evidence tests.
+- Latest code/test candidate `875dbee48420d425ab21c0fb5020fb5dcddb5725`; Actions run `53254392539` is in progress. No CI success claim yet.
