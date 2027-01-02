@@ -2,10 +2,10 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2027-01-02
-latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: 875dbee48420d425ab21c0fb5020fb5dcddb5725
-candidate_ci_run_id: 53254392539
-candidate_ci_status: in_progress
+latest_code_test_sha: cce84d0d2025967c0ef8c056a657a6e8afd5e736
+latest_code_candidate_sha: cce84d0d2025967c0ef8c056a657a6e8afd5e736
+candidate_ci_run_id: 53254527390
+candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
 latest_research_data_sha: 5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
@@ -14,7 +14,7 @@ latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
 latest_registry_data_sha: 8545ec72ddfcf9a2e137924d1e416cbaf7038517
-latest_ci_run_id: 52281217724
+latest_ci_run_id: 53254527390
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2026-12-29-bsf-industrial-processing-extrusion-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
