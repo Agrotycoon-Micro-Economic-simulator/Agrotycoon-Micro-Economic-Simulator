@@ -7549,7 +7549,7 @@
       "sourceType": "other",
       "title": "Black Soldier Fly Biowaste Processing — Fractioning of BSFL into protein meal and fat",
       "creatorPublisher": "Eawag/Sandec",
-      "sourceLocator": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/schwerpunkte/swm/Practical_knowhow_on_BSF/bsf_factsheet_fractioning.pdf",
+      "sourceLocator": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/schwerpunkte/swm/Practical_knowhow_on_BSF/bsf_factsheet_fractioning.pdf; Tables 3–8 and process manuals",
       "publishedAt": "2021",
       "accessedAt": "2027-01-02",
       "sourceContext": "technical_process_guidance",
@@ -7574,20 +7574,52 @@
           "operationalEligibility": "research_only"
         },
         {
-          "claimId": "BSFL-PRESS-CAPACITY-GATE-2021",
-          "claimType": "scope_limitation",
-          "statement": "5 kg/h refers to sieve capacity, not verified screw-press throughput; motor ratings do not establish kWh/kg.",
-          "locator": "Equipment list and process instructions.",
-          "status": "observed",
-          "operationalEligibility": "blocked"
-        },
-        {
           "claimId": "BSFL-OIL-REFINING-GATE-2021",
           "claimType": "scope_limitation",
           "statement": "Crude BSFL oil can contain up to 40% solids by mass and must not be treated as refined saleable oil.",
           "locator": "Oil refining section.",
           "status": "observed",
           "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-SCREW-PRESS-CAPACITY-POWER-2021",
+          "claimType": "quantity",
+          "statement": "Eawag/Sandec equipment table lists Vevor DL-ZYJ10B screw press at 5 kg dried BSFL/h and 3 kg fresh BSFL/h, rated power 2,200 W. These are listed equipment specifications, not measured Indonesian plant throughput or metered kWh/kg.",
+          "locator": "Factsheet Table 4, lines 163–171",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-PRESS-CAKE-GRINDER-CAPACITY-2021",
+          "claimType": "quantity",
+          "statement": "AGR-GRP-180 grinder is listed at 60 kg press cake/h and 1,800 W; target meal particle size is 100–200 micrometres.",
+          "locator": "Factsheet Table 6, lines 209–223",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-CRUDE-FAT-FILTRATION-POWER-TIME-2021",
+          "claimType": "quantity",
+          "statement": "Crude fat filtration may take 5–15 hours per kg crude BSFL fat; vacuum pump rated 300 W, while passive filtration is also an option.",
+          "locator": "Factsheet Table 7 and filtration procedure, lines 239–269",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-WET-PRESS-CAKE-DRYING-2021",
+          "claimType": "quantity",
+          "statement": "Wet press cake contains around 55–60% moisture; factsheet recommends drying below 65 C for 12–16 hours, 4 kg press cake per oven tray.",
+          "locator": "Wet press cake drying procedure, lines 189–208",
+          "status": "transcribed",
+          "operationalEligibility": "research_only"
+        },
+        {
+          "claimId": "BSFL-NAMEPLATE-ENERGY-AND-LOCAL-COST-GATE-2021",
+          "claimType": "scope_limitation",
+          "statement": "Rated power divided by listed capacity is only a nameplate scenario; actual kWh/kg requires measured duty cycle, actual throughput, load factor and Indonesian electricity/fuel data. Gas oven consumption is not reported.",
+          "locator": "Tables 4–7 and process manuals",
+          "status": "observed",
+          "operationalEligibility": "blocked"
         }
       ]
     },
