@@ -196,6 +196,30 @@ for (const row of catalogRows) {
   catalogMetricCount += translated.length;
 }
 
+// Recompute existing JS price-band previews in Blood. These are previews only:
+ // the legacy game anchor remains independently gated and runtime prices stay unchanged.
+let pricePreviewCount = 0;
+for (const row of catalogRows) {
+  for (const [label, preview] of [
+    ["producer", row.translatedProducerGameBandPreview],
+    ["market", row.translatedGameBandPreview]
+  ]) {
+    if (!preview) continue;
+    const values = [
+      preview.gameAnchorPrice,
+      preview.regionalFactorRange?.min,
+      preview.regionalFactorRange?.max
+    ];
+    const expectedValues = [preview.gameFloor, preview.initialGamePrice, preview.gameCeiling];
+    if (!values.every(Number.isFinite) || !expectedValues.every(Number.isFinite)) continue;
+    assert.equal(preview.runtimePriceApplied, false, `${row.commodityId}/${label}: preview must not change runtime price`);
+    assert.equal(preview.gameAnchorStatus, "legacy_game_anchor_requires_independent_review");
+    records.push({ id: `PRICE-BAND-${label}-${row.commodityId}`, kind: "price_preview", values });
+    expected.push({ id: `PRICE-BAND-${label}-${row.commodityId}`, values: expectedValues });
+    pricePreviewCount++;
+  }
+}
+
 // Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
 assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
 assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
@@ -234,7 +258,7 @@ console.log(JSON.stringify({
   commodity_catalog_count: catalogRows.length,
   commodity_catalog_derived_metric_count: catalogMetricCount,
   total_record_count: actual.length,
-  total_derived_numeric_metric_count: metricCount,
+  total_derived_numeric_metric_count: metricCount,\n  existing_js_price_band_preview_count: pricePreviewCount,\n  price_band_derived_numeric_metric_count: pricePreviewCount * 3,
   tolerance: 1e-8,
   exact_numeric_parity: true,
   null_and_runtime_gates_preserved: true,
