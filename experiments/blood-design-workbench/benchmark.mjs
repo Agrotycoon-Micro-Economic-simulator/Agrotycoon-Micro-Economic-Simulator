@@ -66,7 +66,7 @@ let bloodChecksum;
 for (let i = 0; i < REPEATS; i++) {
   const run = spawnSync(bloodBinary, [], { encoding: "utf8" });
   if (run.status !== 0) throw new Error(`Blood executable failed: ${run.stderr || run.stdout}`);
-  const match = /checksum=([^\\s]+)\\s+elapsed_ns=(\\d+)/.exec(run.stdout);
+  const match = /checksum=([^\s]+)\s+elapsed_ns=(\d+)/.exec(run.stdout);
   if (!match) throw new Error(`Cannot parse Blood benchmark output: ${run.stdout}`);
   const checksum = Number(match[1]);
   if (bloodChecksum === undefined) bloodChecksum = checksum;

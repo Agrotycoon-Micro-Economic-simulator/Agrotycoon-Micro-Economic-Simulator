@@ -70,8 +70,8 @@ test "full workbench workload is deterministic" {
 }
 
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let warmup_a = run_workload(ROUNDS)
-    let warmup_b = run_workload(ROUNDS)
+    let _warmup_a = run_workload(ROUNDS)
+    let _warmup_b = run_workload(ROUNDS)
     let started_ns = std.perf.now_ns()
     let checksum = run_workload(ROUNDS)
     let elapsed_ns = std.perf.now_ns() - started_ns

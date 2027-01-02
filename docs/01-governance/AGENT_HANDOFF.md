@@ -937,3 +937,9 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Dedicated workflow: `.github/workflows/blood-design-workbench.yml`. Check exact-SHA result before reporting performance. Local Blood compilation was unavailable in the current container; outbound DNS was unavailable. Do not claim compiler/test success before Actions returns.
 - Existing runtime JavaScript, data translation contracts, database, persistence and save format remain unchanged. AT-045 is a new experimental task at 25%; no existing progress changed.
 - Next stage after a successful POC: export representative evidence from the existing crosswalk and compare the Blood kernel with the actual JavaScript translator. Adoption remains blocked pending real-data parity, profiling, portability, toolchain stability, maintenance and owner approval.
+
+
+## Blood workbench CI diagnostic — 2027-01-02
+
+- Initial POC commit `99b2f74df1e5995dd9c69801be802df5c1ece178`, workflow `53293918865`: compiler install and `blood check` passed; `blood lint` failed on two unused warm-up locals, so tests/build/benchmark were skipped.
+- Follow-up renames intentionally discarded warm-up bindings with underscore prefixes and corrects the Node parser regex. Await exact-SHA CI before claiming benchmark parity or speed.

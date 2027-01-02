@@ -91,3 +91,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood design workbench initial POC: added isolated `experiments/blood-design-workbench/` with Blood 0.0.30 pin, synthetic test-only evidence translation and 4×3×4 sourcing/waste/process scenario workload, equivalent Node baseline, seven-sample checksum-parity benchmark, and dedicated Actions workflow. No existing runtime engine, data, database, or game parameter changed. Exact-SHA CI/benchmark pending. Latest previously verified code/test SHA remains `63ab31b3f3e1789bf538ebc31d5ec4805cc95368` until the new candidate passes its own workflow.
+
+
+2027-01-02 — Blood POC first CI diagnostic: workflow `53293918865` installed Blood 0.0.30 and `blood check` passed. Lint rejected two unused warm-up locals; no Blood test/build or performance result was produced. Corrected warm-up binding names and Node parser in a follow-up candidate. This does not change the latest verified production code/test SHA.
