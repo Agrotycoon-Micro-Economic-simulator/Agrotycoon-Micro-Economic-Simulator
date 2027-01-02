@@ -3,8 +3,8 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2027-01-02
 latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: 9f8e64e3ea713fdee0b527f535482857234bd5c1
-candidate_ci_run_id: 53253822511
+latest_code_candidate_sha: d700f806c717238a971f9ce19eadff85b3bd69d9
+candidate_ci_run_id: 53253966958
 candidate_ci_status: in_progress
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
 latest_research_data_sha: 5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d
