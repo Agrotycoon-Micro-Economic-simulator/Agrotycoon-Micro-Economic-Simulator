@@ -50,7 +50,7 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.substrateStudies[0].reportedMassBalance.wetLarvaeTonnes,44.61);
   assert.equal(academic.substrateStudies[0].reportedMassBalance.dryFrassTonnes,20.72);
   assert.equal(academic.substrateStudies[0].economicConflict.frassPriceTablePrintedRpPerKg,32000);
-  assert.equal(academic.processingStudies.length,4);
+  assert.equal(academic.processingStudies.length,12);
   assert.equal(academic.nutrientStudies[6].chitinPctDryBasis.table1.portuguesePupae.mean,13.05);
   assert.equal(academic.nutrientStudies[6].chitinPctDryBasis.resultsNarrative.portuguesePupae,13.80);
   assert.equal(academic.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch,4);
@@ -62,6 +62,15 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.processingStudies[3].sourceRecordId,"DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025");
   assert.deepEqual(Array.from(academic.processingStudies[3].inventory.organicResidueMillEnergyKWhPerTonneFreshLarvae),[142,178]);
   assert.deepEqual(Array.from(academic.processingStudies[3].inventory.cleaningWaterKgPerTonneFreshLarvae),[2.19,2.64]);
+  assert.equal(academic.processingStudies[4].sourceRecordId,"ACADEMIC-BSFL-PROTIX-LCA-FRANCIS-2025-JCLP-521-146240");
+  assert.equal(academic.processingStudies[5].sourceRecordId,"ACADEMIC-BSFL-EXTRUSION-WETHTHASINGHE-NMBU-2021");
+  assert.equal(academic.processingStudies[6].sourceRecordId,"RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026");
+  assert.equal(academic.processingStudies[7].sourceRecordId,"BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888");
+  assert.equal(academic.processingStudies[8].sourceRecordId,"BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023");
+  assert.equal(academic.processingStudies[9].sourceRecordId,"BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582");
+  assert.equal(academic.processingStudies[10].sourceRecordId,"EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021");
+  assert.equal(academic.processingStudies[11].sourceRecordId,"AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025");
+
   assert.equal(academic.economicStudies.length,1);
   assert.equal(academic.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM,618);
   assert.equal(academic.runtimeEligible,false);
