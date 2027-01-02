@@ -3,8 +3,8 @@ doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2027-01-02
 latest_code_test_sha: 35b2f74720f3f3f3897d9e728399d4c0d42b45b8
-latest_code_candidate_sha: d700f806c717238a971f9ce19eadff85b3bd69d9
-candidate_ci_run_id: 53253966958
+latest_code_candidate_sha: 875dbee48420d425ab21c0fb5020fb5dcddb5725
+candidate_ci_run_id: 53254392539
 candidate_ci_status: in_progress
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
 latest_research_data_sha: 5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d
@@ -22,7 +22,7 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 # Agrotycoon — current status
 
-- 2027-01-02 BSF fractionation translation: Eawag/Sandec dry pathway reports press cake 68 ± 7% and crude fat 29 ± 6% from dried larvae; wet pathway reports cake 23 ± 5% and press liquid 73 ± 5% from fresh larvae. Pathways remain separate; wet press liquid is not saleable oil. 5 kg/h is sieve capacity, not press throughput; grinder/fan power ratings do not yield kWh/kg. 2025 temperature-controlled pressing reports 18.83% oil yield at 110 C but abstract denominator is unavailable, so no normalization. Dataset now 12 processing studies; registry 143 source records / 0 recipes. Initial candidate run `53253590080` failed at the commodity-progress suite due to a crosswalk syntax error; the crosswalk was corrected and focused study-count/registry tests were updated. Latest code/test candidate SHA `554d9a4d1544c4988c51b6800e18e8559d767260`; no workflow run or combined status has yet been returned for this corrected SHA, so CI remains unverified. Research content SHA `5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d`; registry content SHA `8545ec72ddfcf9a2e137924d1e416cbaf7038517`. No recipe, HPP, CAPEX default or runtime/game parameter promoted.
+- 2027-01-02 BSF fractionation translation: Eawag/Sandec dry pathway reports press cake 68 ± 7% and crude fat 29 ± 6% from dried larvae; wet pathway reports cake 23 ± 5% and press liquid 73 ± 5% from fresh larvae. Pathways remain separate; wet press liquid is not saleable oil. 5 kg/h is sieve capacity, not press throughput; grinder/fan power ratings do not yield kWh/kg. 2025 temperature-controlled pressing reports 18.83% oil yield at 110 C but abstract denominator is unavailable, so no normalization. Dataset now 12 processing studies; existing broiler academic API now exposes all 12 for crosswalk translation; registry 143 source records / 0 recipes. Initial candidate run `53253590080` failed at the commodity-progress suite due to a crosswalk syntax error; the crosswalk was corrected and focused study-count/registry tests were updated. Latest code/test candidate SHA `554d9a4d1544c4988c51b6800e18e8559d767260`; no workflow run or combined status has yet been returned for this corrected SHA, so CI remains unverified. Research content SHA `5543bc4f6cd43fa50dc8be1163fd0dfb4abf808d`; registry content SHA `8545ec72ddfcf9a2e137924d1e416cbaf7038517`. No recipe, HPP, CAPEX default or runtime/game parameter promoted.
 
 - 2026-12-31 BSF infrared drying translation: added Butwong et al. (2025) infrared drying study. Reported best SEC 1.58 MJ/kg water evaporated at 60 C converts to 0.43888889 kWh/kg water removed; at the conditional Q4 2026 B-2/TR marginal rate Rp1,444.70/kWh, translated energy-only scenario is Rp634.06277938/kg water evaporated. This is not cost/kg dried larvae; batch mass, water removal per batch and final product yield are not available in accessible abstract. Intended product use is dried BSFL for cricket feed, not a poultry recipe. Dataset now 10 processing studies; registry 141 source records / 0 recipes. Candidate final code/test SHA `e4214ab20df675c2e380a646cd16cec06a27f943`; GitHub Actions and combined status returned no runs/checks, CI unverified. Research dataset content SHA `947bc61dbf0428edfd63b8ed8baf797a5780a65a`; registry content SHA `5b4568c149887f3d019b3cf86c41c070a73ed420`.
 
