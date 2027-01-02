@@ -16,4 +16,5 @@
 ## Verification
 - Initial code/test candidate `2679b06d47722854890101b5f6362c4a1564541a` triggered Actions run `53253590080` but failed at `commodity-translation-progress.test.js` while parsing the crosswalk (`Unexpected token '{'`). The fractionation branch was rewritten using explicit `Object.assign`, and focused study-count/registry tests were updated.
 - Candidate `554d9a4d1544c4988c51b6800e18e8559d767260` also failed at the same progress-test loader parse step. Added filename-specific parse diagnostics to `tests/commodity-translation-progress.test.js`.
-- Latest code/test candidate `9f8e64e3ea713fdee0b527f535482857234bd5c1`; GitHub Actions run `53253822511` is in progress. CI has not passed; the failing source file is pending diagnostic output.
+- Diagnostic output identified a pre-existing malformed `processingStudies` array in `js/livestock_cost_structure.js`: the array closed after the Duca row, leaving Protix and NMBU rows outside it. Restored the correct array boundary and confirmed `new Function` syntax compilation succeeds for that file.
+- Latest candidate `d700f806c717238a971f9ce19eadff85b3bd69d9`; GitHub Actions run `53253966958` is in progress. CI has not passed yet.
