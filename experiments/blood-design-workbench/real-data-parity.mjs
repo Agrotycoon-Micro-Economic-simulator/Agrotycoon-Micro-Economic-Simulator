@@ -246,6 +246,45 @@ for (const row of catalogRows) {
   utpCostPreviewCount++;
 }
 
+// Recompute every published BPS UTP cost component using the source record,
+// preserving the source's distinct per-hectare, per-kg and cost-share denominators.
+const utpSourceRecords = context.REAL_ECONOMIC_DATA.utpCropBenchmarks2024.records;
+let utpComponentPreviewCount = 0;
+let utpComponentMetricCount = 0;
+for (const row of catalogRows) {
+  const preview = row.utpCostScalePreview;
+  if (!preview) continue;
+  const sourceClaimId = preview.source?.sourceClaimId;
+  const sourceRecord = Object.values(utpSourceRecords).find(record => record.sourceClaimId === sourceClaimId);
+  assert.ok(sourceRecord, `${row.commodityId}: exact BPS source claim must resolve`);
+  const componentEntries = Object.entries(sourceRecord.costComponentsRp || {}).filter(([, value]) => Number.isFinite(value));
+  if (!componentEntries.length) continue;
+  const values = [
+    preview.areaScaleFactor,
+    preview.sourceProductionCostPerHaRp,
+    preview.sourceYieldKgPerHa,
+    ...componentEntries.map(([, value]) => value)
+  ];
+  const expectedValues = [];
+  for (const [key] of componentEntries) {
+    expectedValues.push(
+      preview.costComponentsPerGameAreaRp[key],
+      preview.costComponentsRpPerKg[key],
+      preview.costComponentSharesPct[key]
+    );
+  }
+  expectedValues.push(preview.costComponentShareSumPct);
+  assert.ok(values.every(Number.isFinite), `${row.commodityId}: component inputs must be finite`);
+  assert.ok(expectedValues.every(Number.isFinite), `${row.commodityId}: component outputs must be finite`);
+  assert.equal(preview.runtimeCostApplied, false);
+  assert.equal(preview.gameCostParameterApproved, false);
+  assert.equal(preview.hppEligible, false);
+  records.push({ id: `UTP-COMPONENTS-${row.commodityId}`, kind: "utp_cost_components", values });
+  expected.push({ id: `UTP-COMPONENTS-${row.commodityId}`, values: expectedValues });
+  utpComponentPreviewCount++;
+  utpComponentMetricCount += expectedValues.length;
+}
+
 // Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
 assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
 assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
@@ -289,6 +328,8 @@ console.log(JSON.stringify({
   price_band_derived_numeric_metric_count: pricePreviewCount * 3,
   existing_utp_cost_scale_preview_count: utpCostPreviewCount,
   utp_cost_scale_derived_numeric_metric_count: utpCostPreviewCount * 4,
+  existing_utp_component_preview_count: utpComponentPreviewCount,
+  utp_component_derived_numeric_metric_count: utpComponentMetricCount,
   tolerance: 1e-8,
   exact_numeric_parity: true,
   null_and_runtime_gates_preserved: true,
