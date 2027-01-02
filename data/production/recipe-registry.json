@@ -7471,7 +7471,7 @@
           "claimType": "cost",
           "statement": "Laboratory steam blanching energy was 0.07 kWh for a 500 g fresh-larvae batch, equivalent to 0.14 kWh/kg by direct normalization; not commercial SEC.",
           "locator": "https://doi.org/10.3390/pr9111888",
-          "status": "derived",
+          "status": "transcribed",
           "operationalEligibility": "research_only"
         },
         {
@@ -7546,7 +7546,7 @@
     },
     {
       "sourceRecordId": "EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021",
-      "sourceType": "technical_process_guide",
+      "sourceType": "other",
       "title": "Black Soldier Fly Biowaste Processing — Fractioning of BSFL into protein meal and fat",
       "creatorPublisher": "Eawag/Sandec",
       "sourceLocator": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/schwerpunkte/swm/Practical_knowhow_on_BSF/bsf_factsheet_fractioning.pdf",
@@ -7600,7 +7600,7 @@
       "publishedAt": "2025-07-29",
       "accessedAt": "2027-01-02",
       "sourceContext": "academic_study",
-      "verificationStatus": "abstract_reviewed_full_text_pending",
+      "verificationStatus": "reviewed_unverified",
       "commodityIds": [],
       "applicabilityScope": "related_input",
       "claims": [
@@ -7614,7 +7614,7 @@
         },
         {
           "claimId": "BSFL-PRESS-OIL-QUALITY-2025",
-          "claimType": "quality",
+          "claimType": "quantity",
           "statement": "At 110 C, abstract reports peroxide value 12.90 mEq/kg, free fatty acids 1.14%, carotenoids 192.60 mg/kg and meal protein dispersibility index 71.25%.",
           "locator": "Publisher abstract.",
           "status": "observed",
@@ -7625,7 +7625,7 @@
           "claimType": "scope_limitation",
           "statement": "Oil-yield denominator and full mass balance are unavailable in accessible abstract; no normalized yield or HPP can be derived.",
           "locator": "Publisher abstract; full-text data availability on request.",
-          "status": "blocked",
+          "status": "not_verifiable",
           "operationalEligibility": "blocked"
         }
       ]
