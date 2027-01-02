@@ -160,6 +160,42 @@ add("ENTOMO-IMMERSION-WATER-2023", "entomo_water", [
   entomo.translatedBlanchingWater.grossImmersionWaterInputRatioLitresPerKgLarvae
 ], entomo);
 
+// Audit all 60 catalog rows using the existing crosswalk snapshot. These are
+// source-coverage and approval-gate metrics, not invented commodity prices or HPP.
+const catalogRows = context.AgroCommodityEvidenceCrosswalk.snapshot.rows;
+assert.equal(catalogRows.length, 60, "the active game catalog must contain exactly 60 commodities");
+assert.equal(new Set(catalogRows.map(row => row.commodityId)).size, 60, "commodity IDs must be unique");
+let catalogMetricCount = 0;
+for (const row of catalogRows) {
+  const inputs = [
+    row.sourceKeys.length,
+    row.researchEvidenceTypes.length,
+    row.regionalPriceFactorCount,
+    row.annualProductionEvidence.length,
+    row.gamePricePreviewAvailable ? 1 : 0,
+    row.researchTranslationArtifactAvailable ? 1 : 0,
+    row.translationReady ? 1 : 0,
+    row.sourceKeyIntegrity ? 1 : 0
+  ];
+  const hasSources = inputs[0] > 0 ? 1 : 0;
+  const hasPrice = inputs[2] > 0 ? 1 : 0;
+  const hasAnnual = inputs[3] > 0 ? 1 : 0;
+  const evidenceCoverageComponents = hasSources + hasPrice + hasAnnual + inputs[4] + inputs[5];
+  const sourceToResearchRatio = inputs[0] / Math.max(inputs[1], 1);
+  const gateOpen = inputs[6] === 1 && inputs[7] === 1 && inputs[4] === 1 ? 1 : 0;
+  const translated = [
+    ...inputs,
+    hasSources, hasPrice, hasAnnual,
+    sourceToResearchRatio,
+    evidenceCoverageComponents,
+    gateOpen
+  ];
+  assert.ok(translated.every(Number.isFinite), `${row.commodityId}: catalog audit values must be finite`);
+  records.push({ id: `CATALOG-${row.commodityId}`, kind: "catalog", values: inputs });
+  expected.push({ id: `CATALOG-${row.commodityId}`, values: translated });
+  catalogMetricCount += translated.length;
+}
+
 // Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
 assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
 assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
@@ -193,8 +229,12 @@ console.log(JSON.stringify({
   benchmark: "blood-real-crosswalk-translation-parity",
   compiler: "Blood 0.0.30",
   source: "existing AgroCommodityEvidenceCrosswalk.snapshot.rows[ayam_pedaging].broilerAcademicTranslationPreview.processingStudies",
-  study_count: actual.length,
+  study_count: 8,
   derived_numeric_metric_count: metricCount,
+  commodity_catalog_count: catalogRows.length,
+  commodity_catalog_derived_metric_count: catalogMetricCount,
+  total_record_count: actual.length,
+  total_derived_numeric_metric_count: metricCount + catalogMetricCount,
   tolerance: 1e-8,
   exact_numeric_parity: true,
   null_and_runtime_gates_preserved: true,
