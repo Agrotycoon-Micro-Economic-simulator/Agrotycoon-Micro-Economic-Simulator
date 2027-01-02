@@ -1,0 +1,135 @@
+namespace agrotycoon_real_translation
+
+@derive(std.Json)
+pub struct EvidenceRecord {
+    pub id: str,
+    pub kind: str,
+    pub values: Vec<f64>,
+}
+
+@derive(std.Json)
+pub struct EvidenceFixture {
+    pub records: Vec<EvidenceRecord>,
+}
+
+@derive(std.Json)
+pub struct TranslationResult {
+    pub id: str,
+    pub values: Vec<f64>,
+    pub runtime_eligible: bool,
+    pub game_parameter_approved: bool,
+    pub recipe_eligible: bool,
+}
+
+priv fn derive_values(kind: str, values: [f64]) -> Vec<f64> {
+    let out: Vec<f64> = Vec.new<f64>()
+    if kind == "mungchu" {
+        let dry_matter = values[0] * (1.0 - values[1] / 100.0)
+        let final_product = dry_matter / (1.0 - values[2] / 100.0)
+        let water_removed = values[0] - final_product
+        let energy_cost = values[3] * values[4]
+        out.push(dry_matter)
+        out.push(final_product)
+        out.push(water_removed)
+        out.push(values[3] / values[0])
+        out.push(values[3] / final_product)
+        out.push(values[3] / water_removed)
+        out.push(energy_cost)
+        out.push(energy_cost / values[0])
+        out.push(energy_cost / final_product)
+    } else if kind == "eawag" {
+        let screw_kw = values[0] / 1000.0
+        let grinder_kw = values[3] / 1000.0
+        let vacuum_kw = values[5] / 1000.0
+        let closure = values[8] + values[9]
+        out.push(screw_kw / values[1])
+        out.push(screw_kw / values[2])
+        out.push(grinder_kw / values[4])
+        out.push(vacuum_kw * values[6])
+        out.push(vacuum_kw * values[7])
+        out.push(closure)
+        out.push(100.0 - closure)
+        out.push(values[10])
+        out.push(values[11])
+        out.push(values[12])
+        out.push(values[13])
+        out.push(values[14])
+    } else if kind == "sudwischer" {
+        out.push(values[1] / values[0])
+        out.push(values[2] / 60.0)
+        out.push(values[3])
+        out.push(values[4])
+        out.push(values[5])
+    } else if kind == "pinem" {
+        out.push(values[0])
+        out.push(values[1])
+        out.push(values[1] - values[0])
+    } else if kind == "ramdani" {
+        let output_kg_per_hour = values[0] * 60.0 / 1000.0
+        out.push(output_kg_per_hour)
+        out.push(values[1])
+        out.push(values[1] * output_kg_per_hour)
+    } else if kind == "duca" {
+        out.push(values[0] / 1000.0)
+        out.push(values[1] / 1000.0)
+        out.push(values[2] / 1000.0)
+        out.push(values[3] / 1000.0)
+        out.push(values[4] / values[5])
+    } else if kind == "wet_blanching" {
+        out.push(values[0] / 0.5)
+        out.push(values[1])
+    } else if kind == "entomo_water" {
+        out.push(values[0])
+    }
+    out
+}
+
+priv fn translate_fixture(fixture: EvidenceFixture) -> Vec<TranslationResult> {
+    let results: Vec<TranslationResult> = Vec.new<TranslationResult>()
+    for record in fixture.records {
+        results.push(TranslationResult {
+            id: record.id.clone(),
+            values: derive_values(record.kind, record.values.view_of()),
+            runtime_eligible: false,
+            game_parameter_approved: false,
+            recipe_eligible: false,
+        })
+    }
+    results
+}
+
+test "Mungchu moisture and electricity translation" {
+    let input: Vec<f64> = [12.0, 64.83, 10.0, 9.328, 1444.70].to_vec()
+    let result = derive_values("mungchu", input.view_of())
+    assert (result[0] - 4.2204).abs() < 0.0000001
+    assert (result[1] - 4.689333333333333).abs() < 0.0000001
+}
+
+test "Eawag separate dry and wet equipment denominators" {
+    let input: Vec<f64> = [2200.0, 5.0, 3.0, 1800.0, 60.0, 300.0, 5.0, 15.0, 68.0, 29.0, 17.0, 3.0, 23.0, 73.0, 10.0].to_vec()
+    let result = derive_values("eawag", input.view_of())
+    assert (result[0] - 0.44).abs() < 0.0000001
+    assert (result[1] - 0.7333333333333333).abs() < 0.0000001
+    assert (result[4] - 4.5).abs() < 0.0000001
+    assert result[6] == 3.0
+}
+
+test "Duca energy and water conversions preserve per-tonne denominator" {
+    let input: Vec<f64> = [142.0, 178.0, 2.19, 2.64, 2.2, 100.0].to_vec()
+    let result = derive_values("duca", input.view_of())
+    assert (result[0] - 0.142).abs() < 0.0000001
+    assert (result[1] - 0.178).abs() < 0.0000001
+    assert (result[4] - 0.022).abs() < 0.0000001
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    provide { std.sys.SystemFs } {
+        let raw = std.sys.Fs.read_text("evidence-fixture.json")?
+        let fixture = std.json.decode<EvidenceFixture>(raw)?
+        let results = translate_fixture(fixture)
+        let output = std.json.encode<Vec<TranslationResult>>(results)
+        std.sys.Stdio.write_out(output)?
+        std.sys.Stdio.write_out("\n")?
+        0u8
+    }
+}

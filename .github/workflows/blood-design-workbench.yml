@@ -46,6 +46,12 @@ jobs:
       - name: Build optimized Blood benchmark binary
         working-directory: experiments/blood-design-workbench
         run: blood build agrotycoon_design_workbench.main -o /tmp/agrotycoon-blood-workbench --release
-      - name: Compare Blood with equivalent Node.js workload
+      - name: Build Blood real-data translation comparator
+        working-directory: experiments/blood-design-workbench
+        run: blood build agrotycoon_real_translation.main -o /tmp/agrotycoon-blood-real-translator --release
+      - name: Compare Blood against existing crosswalk translations
+        working-directory: experiments/blood-design-workbench
+        run: node real-data-parity.mjs /tmp/agrotycoon-blood-real-translator
+      - name: Compare Blood with equivalent synthetic Node.js workload
         working-directory: experiments/blood-design-workbench
         run: node benchmark.mjs /tmp/agrotycoon-blood-workbench

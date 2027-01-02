@@ -1,0 +1,202 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { spawnSync } from "node:child_process";
+
+const binary = process.argv[2];
+if (!binary) throw new Error("Usage: node real-data-parity.mjs /path/to/agrotycoon-blood-real-translator");
+
+const root = path.resolve(process.cwd(), "../..");
+const context = vm.createContext({});
+context.window = context;
+for (const file of [
+  "data.js", "commodities.js", "market_engine.js", "real_economic_data.js",
+  "unit_economics.js", "livestock_cost_structure.js", "economic_price_translation.js",
+  "market_chain.js", "market_prices.js", "market_reference.js", "staff.js",
+  "commodity_evidence_crosswalk.js"
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, "js", file), "utf8"), context, { filename: file });
+}
+const broiler = context.AgroCommodityEvidenceCrosswalk.snapshot.rows.find(row => row.commodityId === "ayam_pedaging");
+assert.ok(broiler?.broilerAcademicTranslationPreview, "existing crosswalk broiler preview must exist");
+const studies = broiler.broilerAcademicTranslationPreview.processingStudies;
+const find = id => {
+  const row = studies.find(study => study.sourceRecordId === id);
+  assert.ok(row, `missing translated study ${id}`);
+  return row;
+};
+const records = [];
+const expected = [];
+const add = (id, kind, values, expectedValues, study) => {
+  assert.ok(values.every(Number.isFinite), `${id}: fixture inputs must be finite`);
+  assert.ok(expectedValues.every(Number.isFinite), `${id}: translated outputs must be finite`);
+  assert.equal(study.runtimeEligible, false, `${id}: runtime must remain blocked`);
+  assert.equal(study.gameParameterApproved, false, `${id}: game parameter approval must remain blocked`);
+  records.push({ id, kind, values });
+  expected.push({ id, values: expectedValues });
+};
+
+const mungchu = find("ACADEMIC-BSFL-DRYING-ENERGY-MUNGCHU-2026-INSECTS-17-10");
+const mungchuCondition = mungchu.derivedEnergyConditions[8];
+add("MUNGCHU-2026", "mungchu", [
+  mungchu.design.batchMassKg,
+  mungchu.design.initialMoistureWetBasisPct,
+  mungchu.design.finalMoistureTargetWetBasisPct,
+  mungchuCondition.totalEnergyKWh,
+  mungchu.electricityCostScenario.rateRpPerKWh
+], [
+  mungchu.derivedMassBalance.dryMatterKg,
+  mungchu.derivedMassBalance.estimatedFinalProductKg,
+  mungchu.derivedMassBalance.estimatedWaterRemovedKg,
+  mungchuCondition.kWhPerKgInitialWetInput,
+  mungchuCondition.kWhPerKgFinalDryProduct,
+  mungchuCondition.kWhPerKgWaterRemoved,
+  mungchuCondition.electricityCostRpPer12KgWetBatch,
+  mungchuCondition.electricityCostRpPerKgInitialWetLarvae,
+  mungchuCondition.electricityCostRpPerKgEstimatedDryProduct
+], mungchu);
+
+const eawag = find("EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021");
+const eawagDry = eawag.reportedYields.dry;
+const eawagWet = eawag.reportedYields.wet;
+const eawagFractionation = eawag.translatedFractionation;
+add("EAWAG-FRACTIONATION-2021", "eawag", [
+  eawag.equipment.screwPressPowerW,
+  eawag.equipment.dryScrewPressCapacityKgPerHour,
+  eawag.equipment.wetScrewPressCapacityKgPerHour,
+  eawag.equipment.grinderPowerW,
+  eawag.equipment.grinderCapacityKgPressCakePerHour,
+  eawag.refining.vacuumPumpRatedPowerW,
+  eawag.refining.filtrationTimeHoursPerKgCrudeFatRange[0],
+  eawag.refining.filtrationTimeHoursPerKgCrudeFatRange[1],
+  eawagDry.pressCakeFromDriedInputPct.mean,
+  eawagDry.crudeFatFromDriedInputPct.mean,
+  eawagDry.mealFromFreshLarvaePct.mean,
+  eawagDry.fatFromFreshLarvaePct.mean,
+  eawagWet.pressCakeFromFreshInputPct.mean,
+  eawagWet.pressLiquidFromFreshInputPct.mean,
+  eawagWet.mealFromFreshLarvaePct.mean
+], [
+  eawagFractionation.screwPressRatedCapacity.dryNameplateEnergyScenarioKWhPerKgInput,
+  eawagFractionation.screwPressRatedCapacity.wetNameplateEnergyScenarioKWhPerKgInput,
+  eawagFractionation.grinderRatedCapacity.nameplateEnergyScenarioKWhPerKgPressCake,
+  ...eawagFractionation.crudeFatFiltration.conditionalNameplateElectricityKWhPerKgCrudeFatRange,
+  eawagFractionation.dryProcessing.meanOutputClosurePct,
+  eawagFractionation.dryProcessing.unallocatedMeanPct,
+  eawagFractionation.dryProcessing.mealYieldFromFreshLarvaePct,
+  eawagFractionation.dryProcessing.fatYieldFromFreshLarvaePct,
+  eawagFractionation.wetProcessing.pressCakeYieldMeanPct,
+  eawagFractionation.wetProcessing.pressLiquidYieldMeanPct,
+  eawagFractionation.wetProcessing.mealYieldFromFreshLarvaePct
+], eawag);
+
+const sudwischer = find("SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING");
+const dryPath = sudwischer.design.dryProcess;
+const wetPath = sudwischer.design.wetTechnicalProcess;
+add("SUDWISCHER-INDUSTRIAL-2025", "sudwischer", [
+  wetPath.larvaeBatchKg, wetPath.acidSolutionVolumeLitres,
+  dryPath.dryingDurationMinutes, dryPath.steadyStateMassFlowKgPerHour,
+  wetPath.heatingCapacityKW, wetPath.decanterResidenceTimeSeconds
+], [
+  sudwischer.translatedIndustrialProcessing.wetPathway.acidSolutionLitresPerKgLarvae,
+  sudwischer.translatedIndustrialProcessing.dryPathway.dryingDurationHours,
+  sudwischer.translatedIndustrialProcessing.dryPathway.screwPressSteadyStateMassFlowKgPerHour,
+  sudwischer.translatedIndustrialProcessing.wetPathway.reactorHeatingCapacityKW,
+  sudwischer.translatedIndustrialProcessing.wetPathway.decanterResidenceTimeSeconds
+], sudwischer);
+
+const pinem = find("PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001");
+const pinemReported = pinem.reportedResults.crudeOilRecoveryPctByBleachingEarth;
+const pinemRows = pinem.translatedOilPurification.bleachingEarthScenarios;
+add("PINEM-OIL-PURIFICATION-2026", "pinem", [
+  pinemReported.fivePct, pinemReported.sevenPct
+], [
+  pinemRows[0].reportedOilRecoveryPct,
+  pinemRows[1].reportedOilRecoveryPct,
+  pinemRows[1].reportedOilRecoveryPct - pinemRows[0].reportedOilRecoveryPct
+], pinem);
+
+const ramdani = find("RAMDANI-ETAL-JURIT-MAGGOT-FEED-PELLETIZER-2026");
+add("RAMDANI-PELLETIZER-2026", "ramdani", [
+  ramdani.measuredPerformance.averageWetPelletOutputGramsPerMinute,
+  ramdani.measuredPerformance.reportedSpecificEnergyKWhPerKgWetPellets
+], [
+  ramdani.translatedPelletizing.independentlyRecalculatedOutputKgPerHour,
+  ramdani.translatedPelletizing.reportedSpecificEnergyEstimateKWhPerKgWetPellets,
+  ramdani.translatedPelletizing.impliedEnergyKWhPerHourAtReportedOutput
+], ramdani);
+
+const duca = find("DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025");
+const ducaInventory = duca.inventory;
+add("DUCA-LCA-2025", "duca", [
+  ducaInventory.organicResidueMillEnergyKWhPerTonneFreshLarvae[0],
+  ducaInventory.organicResidueMillEnergyKWhPerTonneFreshLarvae[1],
+  ducaInventory.cleaningWaterKgPerTonneFreshLarvae[0],
+  ducaInventory.cleaningWaterKgPerTonneFreshLarvae[1],
+  ducaInventory.millReportedEnergyKWh,
+  ducaInventory.millRatedCapacityKgPerHour
+], [
+  duca.derivedInventory.organicResidueMillingKWhPerKgFreshLarvae[0],
+  duca.derivedInventory.organicResidueMillingKWhPerKgFreshLarvae[1],
+  duca.derivedInventory.cleaningWaterKgPerKgFreshLarvae[0],
+  duca.derivedInventory.cleaningWaterKgPerKgFreshLarvae[1],
+  duca.energyConflict.conditionalKWhPerKgResidueInputIf2_2KWhIsPerOperatingHour
+], duca);
+
+const wetMode = find("BSFL-WET-MODE-FRACTIONATION-ENERGY-2021-PROCESSES-9-11-1888");
+add("WET-MODE-BLANCHING-2021", "wet_blanching", [
+  wetMode.energyInventory.steamBlanching500gFreshLarvaeKWh,
+  wetMode.energyInventory.boilingOneKgWaterKWh
+], [
+  wetMode.translatedBlanching.steamBlanchingKWhPerKgFreshLarvae,
+  wetMode.translatedBlanching.boilingWaterHeatingKWhPerKgWater
+], wetMode);
+
+const entomo = find("BSFL-BLANCHING-WATER-RATIO-ENTOMO-AGROINDUSTRIAL-2023");
+add("ENTOMO-IMMERSION-WATER-2023", "entomo_water", [
+  entomo.derivedWaterInputLitresPerKgLarvae
+], [
+  entomo.translatedBlanchingWater.grossImmersionWaterInputRatioLitresPerKgLarvae
+], entomo);
+
+// Fail closed if the existing crosswalk's missing-data and non-runtime guards drift.
+assert.equal(eawagFractionation.screwPressRatedCapacity.actualMeteredEnergyKWhPerKgInput, null);
+assert.equal(eawagFractionation.wetProcessing.pressLiquidSaleableOil, false);
+assert.equal(pinem.translatedOilPurification.recoveryDenominatorVerified, false);
+assert.equal(pinem.translatedOilPurification.refinedOilMassBalancePerKgCrudeOil, null);
+assert.equal(sudwischer.translatedIndustrialProcessing.wetPathway.reactorElectricityKWhPerBatch, null);
+assert.equal(ramdani.translatedPelletizing.electricityOnlyCostRpPerKg, null);
+assert.equal(duca.derivedInventory.pelletizingElectricityKWhPerKg, null);
+assert.equal(wetMode.translatedBlanching.processWaterLitresPerKg, null);
+assert.equal(entomo.translatedBlanchingWater.netFreshWaterConsumptionLitresPerKg, null);
+
+fs.writeFileSync("evidence-fixture.json", JSON.stringify({ records }, null, 2));
+const run = spawnSync(binary, [], { encoding: "utf8" });
+if (run.status !== 0) throw new Error(`Blood real-data translator failed: ${run.stderr || run.stdout}`);
+const actual = JSON.parse(run.stdout.trim());
+assert.equal(actual.length, expected.length, "Blood must return one result per real study");
+let metricCount = 0;
+for (let i = 0; i < expected.length; i++) {
+  assert.equal(actual[i].id, expected[i].id);
+  assert.equal(actual[i].values.length, expected[i].values.length);
+  for (let j = 0; j < expected[i].values.length; j++) {
+    const delta = Math.abs(actual[i].values[j] - expected[i].values[j]);
+    assert.ok(delta <= 1e-8, `${expected[i].id} metric ${j}: Blood=${actual[i].values[j]} JS=${expected[i].values[j]} delta=${delta}`);
+    metricCount++;
+  }
+  assert.equal(actual[i].runtime_eligible, false);
+  assert.equal(actual[i].game_parameter_approved, false);
+  assert.equal(actual[i].recipe_eligible, false);
+}
+console.log(JSON.stringify({
+  benchmark: "blood-real-crosswalk-translation-parity",
+  compiler: "Blood 0.0.30",
+  source: "existing AgroCommodityEvidenceCrosswalk.snapshot.rows[ayam_pedaging].broilerAcademicTranslationPreview.processingStudies",
+  study_count: actual.length,
+  derived_numeric_metric_count: metricCount,
+  tolerance: 1e-8,
+  exact_numeric_parity: true,
+  null_and_runtime_gates_preserved: true,
+  source_ids: actual.map(row => row.id)
+}, null, 2));

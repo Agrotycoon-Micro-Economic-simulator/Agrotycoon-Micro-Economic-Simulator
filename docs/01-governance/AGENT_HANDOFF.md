@@ -984,3 +984,11 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Seven-sample medians: Blood 64.544 ms, Node v22.24.0 181.857 ms, ratio 2.818×. First valid run was 2.823×; preliminary repeat range 2.818–2.823× on the same Ubuntu runner class.
 - Synthetic-only benchmark; build/startup excluded. No evidence yet for actual JS crosswalk, research data, Android/mobile, memory/RSS, or whole-game speed.
 - AT-045 remains 50%. Next: real exported crosswalk fixture, exact output/status parity, memory profiling, and a second runner/device class. Do not migrate production engine yet.
+
+
+## Blood real-data translation parity stage — 2027-01-02
+
+- Added `agrotycoon_real_translation.blood` and `real-data-parity.mjs` to the isolated workbench.
+- CI loads the real existing JS modules and exports eight BSF processing-study preview records into an ephemeral JSON fixture. Blood recomputes selected numeric translations; Node compares to the existing crosswalk outputs at 1e-8 tolerance.
+- Gate assertions preserve null energy/mass-balance/denominator/net-water fields and keep runtime/game/recipe approval false. Fixture is not committed and not promoted.
+- Workflow exact-SHA pending. AT-045 stays 50% until this stage passes.

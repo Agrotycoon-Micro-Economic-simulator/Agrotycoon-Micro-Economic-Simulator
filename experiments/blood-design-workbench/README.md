@@ -41,3 +41,8 @@ Exact-SHA GitHub Actions run `53294829622` on commit `42ed5c8fddf4061d4a04f8f023
 ## Repeat benchmark and clean lint verification — 2027-01-02
 
 Exact-SHA commit `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions run `53295071277`, passed with Blood 0.0.30 check, **0 lint findings**, 3/3 tests, optimized build and checksum parity. Seven-sample medians: Blood 64.544 ms; Node.js v22.24.0 181.857 ms; ratio 2.818×. Combined with the first successful run (2.823×), this gives a preliminary 2.818–2.823× range on the same Ubuntu runner class. This remains synthetic-kernel-only and excludes build/startup; no actual crosswalk, research-data, Android, memory or full-game conclusion is supported.
+
+
+## Real crosswalk translation parity stage
+
+The dedicated workflow also exports eight actual BSF processing-study records from the existing `AgroCommodityEvidenceCrosswalk.snapshot` at CI time. The Blood comparator reads that generated JSON fixture and independently recomputes selected translated values (mass balance, energy intensity, nameplate ratios, acid-solution intensity, process throughput, oil-recovery differences, milling/water normalization, and blanching/water ratios). Node compares Blood output against the existing JavaScript crosswalk preview at tolerance `1e-8`. The test also asserts that missing measured energy, unknown purification denominator, net water consumption, and runtime/game-approval gates remain blocked. The generated fixture is ephemeral and is not committed or promoted into runtime data.

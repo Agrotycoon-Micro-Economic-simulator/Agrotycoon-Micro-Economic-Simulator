@@ -112,3 +112,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood POC repeat benchmark: exact-SHA `5246f129f1a5afcd5054b97ffd3df2e1851440ee`, Actions `53295071277`, success. Blood 0.0.30 check, lint (0 findings), 3/3 tests, optimized build and checksum parity passed. Seven-sample medians: Blood 64.544 ms; Node v22.24.0 181.857 ms; 2.818×. First valid run measured 2.823×, giving preliminary 2.818–2.823× repeat range on the same Ubuntu runner class. Synthetic-only; excludes build/startup and does not measure real translation, Android, memory or full application. AT-045 remains 50%; no production engine/data change.
+
+
+2027-01-02 — Blood real-data translation stage added: isolated Blood JSON comparator now consumes an ephemeral fixture exported from the actual existing broiler/BSF crosswalk (eight studies) and compares selected derived metrics against JavaScript preview values at 1e-8 tolerance. It asserts unmeasured energy, unknown purification denominator, net water and runtime/game-approval gates remain blocked. Exact-SHA workflow pending; no production runtime/data changes.
