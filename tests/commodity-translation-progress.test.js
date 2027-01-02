@@ -8,7 +8,7 @@ function loadCrosswalk(){
   const context=vm.createContext({});
   context.window=context;
   for(const file of ["data.js","commodities.js","market_engine.js","real_economic_data.js","livestock_cost_structure.js","economic_price_translation.js","market_chain.js","market_prices.js","market_reference.js","commodity_evidence_crosswalk.js"]){
-    vm.runInContext(fs.readFileSync(path.join(__dirname,"..","js",file),"utf8"),context,{filename:file});
+    try { vm.runInContext(fs.readFileSync(path.join(__dirname,"..","js",file),"utf8"),context,{filename:file}); } catch(error) { throw new Error("Failed to parse/load "+file+": "+error.stack); }
   }
   return context.AgroCommodityEvidenceCrosswalk.snapshot;
 }
