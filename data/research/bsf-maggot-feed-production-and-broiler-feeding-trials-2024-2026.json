@@ -3110,6 +3110,137 @@
       "runtimeEligible": false,
       "gameParameterApproved": false,
       "recipeEligible": false
+    },
+    {
+      "studyId": "SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING",
+      "sourceRecordId": "SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING",
+      "title": "Cutting-Edge Insect Processing: Unlocking the Potential for Bacterial Reduction in Black Soldier Fly (Hermetia illucens) Protein",
+      "authors": [
+        "Patrick Sudwischer",
+        "Verena Böschen",
+        "Werner Sitzmann",
+        "Michael Hellwig"
+      ],
+      "journal": "Journal of Food Safety",
+      "volume": "45",
+      "issue": "2",
+      "articleNumber": "e70012",
+      "publishedYear": 2025,
+      "publishedAt": "2025-03-03",
+      "doi": "10.1111/jfs.70012",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jfs.70012",
+      "studyType": "technical-scale dry/wet BSFL processing and microbiological hygiene comparison",
+      "location": "Germany",
+      "design": {
+        "technicalScaleThroughputKgPerHourRange": [
+          30,
+          50
+        ],
+        "dryProcess": {
+          "freshLarvaeBatchKg": 12,
+          "dryingTemperatureC": 90,
+          "dryingDurationMinutes": 240,
+          "targetResidualMoistureBelowPct": 6,
+          "preconditioningTemperatureC": 45,
+          "preconditioningSeconds": 120,
+          "pressHousingPreheatAboveC": 60,
+          "steadyStateMassFlowKgPerHour": 25,
+          "pressResidenceTimeSeconds": 300,
+          "pressPerforatedDiscMm": 4
+        },
+        "wetTechnicalProcess": {
+          "larvaeBatchKg": 25,
+          "reactorVolumeLitres": 97,
+          "acidSolutionVolumeLitres": 8,
+          "acidConcentrationM": 0.01,
+          "heatingCapacityKW": 12,
+          "processDurationMinutes": 60,
+          "temperatureStartC": 60,
+          "temperatureEndC": 100,
+          "temperatureRampMinutes": 15,
+          "decanterRelativeCentrifugalForce": 3800,
+          "decanterResidenceTimeSeconds": 70,
+          "separationTemperatureC": 60,
+          "postSeparationDryingTemperatureC": 80,
+          "postSeparationDryingMinutes": 180,
+          "targetResidualMoistureBelowPct": 14
+        }
+      },
+      "reportedHygiene": {
+        "dryProcessBacterialReductionLogCFUPerGRange": [
+          2.63,
+          3.41
+        ],
+        "wetProcessTotalBacterialReductionLogCFUPerG": 5.68,
+        "storageStudyDays": 14,
+        "storageTemperatureC": 15
+      },
+      "limitations": [
+        "Technical-scale context 30–50 kg/h; dry screw press steady-state mass flow 25 kg/h is not a guaranteed commercial capacity.",
+        "12 kg refers to fresh-mass dryer batch; electricity kWh/batch is not reported.",
+        "Wet process has no complete energy, chemical cost, product yield or mass balance for HPP.",
+        "Microbial reduction is not a substitute for Indonesian feed regulatory validation or product-release testing."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false,
+      "recipeEligible": false
+    },
+    {
+      "studyId": "PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001",
+      "sourceRecordId": "PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001",
+      "title": "Purification of Black Soldier Fly Larvae Oil as a Potential Renewable Energy Feedstock",
+      "authors": [
+        "Alwi Khairunsyah Pinem",
+        "Didik Prasetyoko",
+        "Nabilla Damayanti",
+        "Ni Made Meliana Wulandari"
+      ],
+      "journal": "BIO Web of Conferences",
+      "volume": "262",
+      "articleNumber": "04001",
+      "publishedYear": 2026,
+      "doi": "10.1051/bioconf/202626204001",
+      "url": "https://doi.org/10.1051/bioconf/202626204001",
+      "studyType": "Indonesian crude BSFL oil purification and physicochemical quality study",
+      "location": "Institut Teknologi Sepuluh Nopember, Indonesia",
+      "design": {
+        "sequence": [
+          "degumming",
+          "neutralization",
+          "bleaching",
+          "dehydration"
+        ],
+        "bleachingEarthConcentrationsPct": [
+          3,
+          5,
+          7
+        ]
+      },
+      "reportedResults": {
+        "crudeOilRecoveryPctByBleachingEarth": {
+          "fivePct": 70.6,
+          "sevenPct": 69.9
+        },
+        "freeFattyAcidBeforePct": 5.2,
+        "freeFattyAcidAfterPct": 0.35,
+        "acidValueBeforeMgKOHPerG": 14.56,
+        "acidValueAfterMgKOHPerG": 0.98,
+        "moistureBeforePct": 5.85,
+        "moistureAfterPct": 0.08,
+        "impuritiesBeforePct": 4.65,
+        "impuritiesAfterPct": 0.03,
+        "viscosityBeforeCSt": 41.2,
+        "viscosityAfterCSt": 27.2
+      },
+      "limitations": [
+        "Reported oil recovery is a purification recovery result, not a screw-press extraction yield; confirm exact denominator before unit-cost use.",
+        "Bleaching earth, chemicals, water, energy, sludge and labor cost quantities are unavailable in accessible abstract.",
+        "Renewable-fuel feedstock application does not establish food/feed-grade or edible-oil market eligibility.",
+        "Full method and detailed mass balance need further extraction; butuh riset lanjutan."
+      ],
+      "runtimeEligible": false,
+      "gameParameterApproved": false,
+      "recipeEligible": false
     }
   ]
 }
