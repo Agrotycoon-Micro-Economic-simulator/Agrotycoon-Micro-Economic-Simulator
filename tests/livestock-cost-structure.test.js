@@ -50,7 +50,7 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.substrateStudies[0].reportedMassBalance.wetLarvaeTonnes,44.61);
   assert.equal(academic.substrateStudies[0].reportedMassBalance.dryFrassTonnes,20.72);
   assert.equal(academic.substrateStudies[0].economicConflict.frassPriceTablePrintedRpPerKg,32000);
-  assert.equal(academic.processingStudies.length,12);
+  assert.equal(academic.processingStudies.length,14);
   assert.equal(academic.nutrientStudies[6].chitinPctDryBasis.table1.portuguesePupae.mean,13.05);
   assert.equal(academic.nutrientStudies[6].chitinPctDryBasis.resultsNarrative.portuguesePupae,13.80);
   assert.equal(academic.processingStudies[1].bestReportedCondition.actualCapacityKgPerBatch,4);
@@ -70,6 +70,8 @@ test("official 2024 livestock cost profiles are mapped only to compatible catalo
   assert.equal(academic.processingStudies[9].sourceRecordId,"BUTWONG-ETAL-CASE-STUDIES-THERMAL-ENGINEERING-2025-105582");
   assert.equal(academic.processingStudies[10].sourceRecordId,"EAWAG-SANDEC-BSFL-FRACTIONATION-GUIDE-2021");
   assert.equal(academic.processingStudies[11].sourceRecordId,"AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025");
+  assert.equal(academic.processingStudies[12].sourceRecordId,"SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING");
+  assert.equal(academic.processingStudies[13].sourceRecordId,"PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001");
 
   assert.equal(academic.economicStudies.length,1);
   assert.equal(academic.economicStudies[0].scenarios.defattedMealBreakEvenEURPerTonneDM,618);
