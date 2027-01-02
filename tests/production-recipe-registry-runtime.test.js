@@ -13,7 +13,7 @@ const testOnlyApprovalResolver={
 test('read-only runtime bridge validates registry and leaves make-internal blocked',()=>{
  const result=api.validateRegistry(registry);
  assert.equal(result.ok,true,result.errors.join('; '));
- assert.equal(result.sourceCount,143);
+ assert.equal(result.sourceCount,145);
  assert.equal(result.recipeCount,0);
  assert.equal(result.executionBlocked,true);
  assert.deepEqual(result.runtimeEligibleRecipeIds,[]);
@@ -690,7 +690,7 @@ test('West Sumatra broiler financial study preserves CAPEX, per-cycle costs and 
 
 
 test('BSF maggot production economics and broiler feeding trials remain separate research-only evidence',()=>{
- const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2','ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7','ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084','ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4','ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24','ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6','GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023','DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025','AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025'];
+ const ids=['ACADEMIC-BSF-POULTRY-FEED-BUSINESS-UPI-2026-EDUFORTECH-11-1','ACADEMIC-BSF-PELLET-BUSINESS-ANNUR-2025-CANNARIUM-23-2','ACADEMIC-BSF-MAGGOT-CULTIVATION-UINSUSKA-2026-KAUNIA-22-1','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2024-JPT-12-4','ACADEMIC-BROILER-BSF-TRIAL-UDAYANA-2025-BVU-17-4','ACADEMIC-BROILER-BSF-TRIAL-ANDALAS-2026-ALIVE-3-2','ACADEMIC-BROILER-BSF-TRIAL-UB-2025-VETWORLD-18-7','ACADEMIC-BROILER-BSF-TRIAL-LITHUANIA-2026-FRONTIERS-2015084','ACADEMIC-BROILER-BSF-PRODUCT-FORMS-DORPER-2024-PS-103-4','ACADEMIC-BROILER-BSF-LIVE-LARVAE-BRAH-2025-IJPS-24','ACADEMIC-BROILER-BSF-ECON-PERMANA-2024-JAVR-14-6','GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023','DUCA-ETAL-BSFL-MEDIUM-SCALE-LCA-2025','AOCS-BSFL-TEMPERATURE-CONTROLLED-PRESSING-2025','SUDWISCHER-ETAL-JFS-2025-BSFL-PROCESSING','PINEM-ETAL-BSFL-OIL-PURIFICATION-2026-BIOCONF-04001'];
  for(const id of ids){const source=registry.sourceRecords.find(x=>x.sourceRecordId===id);assert.ok(source);assert.equal(source.sourceType,'academic_publication');assert.equal(source.sourceContext,'academic_study');assert.ok(['direct_observation','related_input'].includes(source.applicabilityScope));}
   const grauSource=registry.sourceRecords.find(x=>x.sourceRecordId==='GRAU-ETAL-BSFL-SURABAYA-TIME-MOTION-2023');
   assert.ok(grauSource.claims.some(x=>x.claimId==='BSF-GRAU-TIMEMOTION-C01'&&x.operationalEligibility==='research_only'));
@@ -708,7 +708,7 @@ test('BSF maggot production economics and broiler feeding trials remain separate
  assert.ok(nutrientSource);assert.equal(nutrientSource.sourceType,'academic_publication');assert.equal(nutrientSource.sourceContext,'academic_study');assert.equal(nutrientSource.applicabilityScope,'related_input');
  assert.ok(economicSource);assert.equal(economicSource.sourceType,'academic_publication');assert.equal(economicSource.sourceContext,'academic_study');assert.equal(economicSource.applicabilityScope,'related_input');
  const data=JSON.parse(fs.readFileSync(path.join(root,'data/research/bsf-maggot-feed-production-and-broiler-feeding-trials-2024-2026.json'),'utf8'));
- assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,8);assert.equal(data.nutrientStudies.length,7);assert.equal(data.substrateStudies.length,2);assert.equal(data.processingStudies.length,12);assert.equal(data.economicStudies.length,1);
+ assert.equal(data.businessCases.length,3);assert.equal(data.feedingTrials.length,8);assert.equal(data.nutrientStudies.length,7);assert.equal(data.substrateStudies.length,2);assert.equal(data.processingStudies.length,14);assert.equal(data.economicStudies.length,1);
  assert.equal(data.nutrientStudies[4].testProducts[3].estimatedChitinGPerKgDM,59);assert.equal(data.nutrientStudies[5].products[1].proteinSolubilizationPct,38.4);
  assert.equal(data.nutrientStudies[6].chitinResults.table1PctDryBasis.portuguesePupae.mean,13.05);
  assert.equal(data.nutrientStudies[6].chitinResults.narrativePctDryBasis.portuguesePupae,13.80);assert.equal(data.processingStudies[0].conditions[8].totalEnergyKWh,9.328);
