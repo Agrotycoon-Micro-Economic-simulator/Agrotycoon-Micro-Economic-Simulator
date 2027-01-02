@@ -80,6 +80,20 @@ priv fn derive_values(kind: str, values: [f64]) -> Vec<f64> {
         out.push(values[1])
     } else if kind == "entomo_water" {
         out.push(values[0])
+    } else if kind == "price_preview" {
+        let anchor = values[0]
+        let low = values[1]
+        let high = values[2]
+        let floor_price = (anchor * low + 0.5).to_u64().to_f64()
+        if floor_price < 1.0 { floor_price = 1.0 }
+        let ceiling_price = (anchor * high + 0.5).to_u64().to_f64()
+        if ceiling_price < floor_price { ceiling_price = floor_price }
+        let initial_price = anchor
+        if initial_price < floor_price { initial_price = floor_price }
+        if initial_price > ceiling_price { initial_price = ceiling_price }
+        out.push(floor_price)
+        out.push(initial_price)
+        out.push(ceiling_price)
     } else if kind == "catalog" {
         let has_sources = if values[0] > 0.0 { 1.0 } else { 0.0 }
         let has_price = if values[2] > 0.0 { 1.0 } else { 0.0 }
@@ -128,6 +142,14 @@ test "Eawag separate dry and wet equipment denominators" {
     assert (result[1] - 0.7333333333333333).abs() < 0.0000001
     assert (result[4] - 4.5).abs() < 0.0000001
     assert result[6] == 3.0
+}
+
+test "price preview reproduces rounded game band without runtime approval" {
+    let input: Vec<f64> = [10000.0f64, 0.72, 1.42].to_vec()
+    let result = derive_values("price_preview", input.view_of())
+    assert result[0] == 7200.0
+    assert result[1] == 10000.0
+    assert result[2] == 14200.0
 }
 
 test "Duca energy and water conversions preserve per-tonne denominator" {
