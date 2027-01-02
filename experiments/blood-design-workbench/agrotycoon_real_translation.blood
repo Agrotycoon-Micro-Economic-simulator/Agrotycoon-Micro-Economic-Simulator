@@ -99,14 +99,14 @@ priv fn translate_fixture(fixture: EvidenceFixture) -> Vec<TranslationResult> {
 }
 
 test "Mungchu moisture and electricity translation" {
-    let input: Vec<f64> = [12.0, 64.83, 10.0, 9.328, 1444.70].to_vec()
+    let input: Vec<f64> = [12.0f64, 64.83, 10.0, 9.328, 1444.70].to_vec()
     let result = derive_values("mungchu", input.view_of())
     assert (result[0] - 4.2204).abs() < 0.0000001
     assert (result[1] - 4.689333333333333).abs() < 0.0000001
 }
 
 test "Eawag separate dry and wet equipment denominators" {
-    let input: Vec<f64> = [2200.0, 5.0, 3.0, 1800.0, 60.0, 300.0, 5.0, 15.0, 68.0, 29.0, 17.0, 3.0, 23.0, 73.0, 10.0].to_vec()
+    let input: Vec<f64> = [2200.0f64, 5.0, 3.0, 1800.0, 60.0, 300.0, 5.0, 15.0, 68.0, 29.0, 17.0, 3.0, 23.0, 73.0, 10.0].to_vec()
     let result = derive_values("eawag", input.view_of())
     assert (result[0] - 0.44).abs() < 0.0000001
     assert (result[1] - 0.7333333333333333).abs() < 0.0000001
@@ -115,7 +115,7 @@ test "Eawag separate dry and wet equipment denominators" {
 }
 
 test "Duca energy and water conversions preserve per-tonne denominator" {
-    let input: Vec<f64> = [142.0, 178.0, 2.19, 2.64, 2.2, 100.0].to_vec()
+    let input: Vec<f64> = [142.0f64, 178.0, 2.19, 2.64, 2.2, 100.0].to_vec()
     let result = derive_values("duca", input.view_of())
     assert (result[0] - 0.142).abs() < 0.0000001
     assert (result[1] - 0.178).abs() < 0.0000001

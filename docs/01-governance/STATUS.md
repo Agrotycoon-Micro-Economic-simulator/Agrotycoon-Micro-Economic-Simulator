@@ -115,3 +115,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood real-data translation stage added: isolated Blood JSON comparator now consumes an ephemeral fixture exported from the actual existing broiler/BSF crosswalk (eight studies) and compares selected derived metrics against JavaScript preview values at 1e-8 tolerance. It asserts unmeasured energy, unknown purification denominator, net water and runtime/game-approval gates remain blocked. Exact-SHA workflow pending; no production runtime/data changes.
+
+
+2027-01-02 — Blood real-data comparator first CI diagnostic: run `53295576794` failed at `blood check` on three test-only vectors whose first float literals were untyped. Added explicit `f64` suffixes. No real-data parity result yet; no runtime changes.

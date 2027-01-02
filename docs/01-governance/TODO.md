@@ -817,3 +817,5 @@ AT-044 adalah pekerjaan riset dan translasi data tahap berikutnya, bukan izin me
 - 2027-01-02 — AT-045 repeat synthetic benchmark and clean lint: exact-SHA run `53295071277` on `5246f129f1a5afcd5054b97ffd3df2e1851440ee` passed Blood 0.0.30 check, 0 lint findings, 3 tests, release build and checksum parity. Seven-sample median Blood 64.544 ms vs Node 181.857 ms = 2.818×; prior valid run 2.823×. Preliminary repeat range 2.818–2.823× on same Ubuntu runner class. Synthetic only. AT-045 remains 50%; actual crosswalk parity and device/memory tests remain open.
 
 - 2027-01-02 — AT-045 real-data parity stage added: workflow now exports eight actual BSF processing studies from the existing crosswalk and compares Blood-computed metrics against the current JavaScript preview; null and runtime gates are checked. Exact-SHA CI pending; progress remains 50% until validation passes.
+
+- 2027-01-02 — AT-045 real-data parity compile correction: first workflow `53295576794` failed at Blood check because three test vectors had untyped first float literals. Added explicit `f64` suffixes. Real-data parity still pending; progress remains 50%.

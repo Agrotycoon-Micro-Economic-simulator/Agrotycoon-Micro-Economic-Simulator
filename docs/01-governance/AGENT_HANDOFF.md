@@ -992,3 +992,8 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - CI loads the real existing JS modules and exports eight BSF processing-study preview records into an ephemeral JSON fixture. Blood recomputes selected numeric translations; Node compares to the existing crosswalk outputs at 1e-8 tolerance.
 - Gate assertions preserve null energy/mass-balance/denominator/net-water fields and keep runtime/game/recipe approval false. Fixture is not committed and not promoted.
 - Workflow exact-SHA pending. AT-045 stays 50% until this stage passes.
+
+
+## Blood real-data comparator type correction — 2027-01-02
+
+- First workflow `53295576794` rejected three test vectors because Blood requires the first float literal to establish f64 type. Added explicit `f64` suffixes. Re-run exact-SHA check/lint/tests/build/parity; do not claim parity until complete.
