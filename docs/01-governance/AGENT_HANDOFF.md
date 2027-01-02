@@ -950,3 +950,9 @@ SIRUSA metadata #79168 is the 2025 collection activity for reference year 2024, 
 - Exact-SHA run `53294062727` passed Blood 0.0.30 check, lint, 3 tests, release build and checksum parity on `eaedaf73acf48b5fe3f533bfd264fc5e236c0612`.
 - The first timing implementation reported Blood median 0 ms; speedup output is invalid and must not be cited. Replaced raw `std.perf.now_ns()` with stateful `std.time.Timer` and raised workload rounds to 5,000.
 - Await the next exact-SHA workflow before any speed comparison. AT-045 remains 25%; no production changes.
+
+
+## Blood workbench Clock service correction — 2027-01-02
+
+- Follow-up run `53294206103` rejected Timer use because `std.sys.Clock` was not provided.
+- Benchmark main now explicitly provides `std.sys.Clock.Live` around warm-up and timed workload. 5,000-round fixture remains synthetic/test-only. Await exact-SHA check/lint/test/build and valid timing before any performance claim.

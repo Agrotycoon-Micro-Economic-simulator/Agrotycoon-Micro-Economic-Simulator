@@ -70,11 +70,13 @@ test "full workbench workload is deterministic" {
 }
 
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let _warmup_a = run_workload(ROUNDS)
-    let _warmup_b = run_workload(ROUNDS)
-    let timer = std.time.Timer.start()
-    let checksum = run_workload(ROUNDS)
-    let elapsed_ns = timer.elapsed_ns()
-    std.sys.Stdio.write_out("checksum=${checksum} elapsed_ns=${elapsed_ns}\n")?
-    0u8
+    provide { std.sys.Clock.Live } {
+        let _warmup_a = run_workload(ROUNDS)
+        let _warmup_b = run_workload(ROUNDS)
+        let timer = std.time.Timer.start()
+        let checksum = run_workload(ROUNDS)
+        let elapsed_ns = timer.elapsed_ns()
+        std.sys.Stdio.write_out("checksum=${checksum} elapsed_ns=${elapsed_ns}\n")?
+        0u8
+    }
 }

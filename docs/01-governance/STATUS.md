@@ -97,3 +97,6 @@ archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 
 
 2027-01-02 — Blood POC exact-SHA validation `53294062727` on `eaedaf73acf48b5fe3f533bfd264fc5e236c0612`: compiler install, `blood check`, `blood lint` (0 findings), all 3 Blood tests, optimized build, and Blood/Node checksum parity passed. However, Blood median timing reported 0 ms, making the speedup invalid. Timer changed to stateful `std.time.Timer` and workload raised to 5,000 rounds; no performance conclusion is accepted until the next run returns non-zero timing.
+
+
+2027-01-02 — Blood timer follow-up diagnostic: workflow `53294206103` failed at `blood check` because the new stateful timer requires `std.sys.Clock`. Added explicit `std.sys.Clock.Live` service wiring in benchmark main. No production runtime/data changed; await next exact-SHA verification.
