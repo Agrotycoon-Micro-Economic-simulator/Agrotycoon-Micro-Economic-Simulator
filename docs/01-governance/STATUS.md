@@ -2,23 +2,25 @@
 doc: STATUS
 branch: feat/production-tier-taxonomy
 updated_at: 2027-01-02
-latest_code_test_sha: c71cf76a80a85d14979738049e6c234fbf2f1203
-latest_code_candidate_sha: c71cf76a80a85d14979738049e6c234fbf2f1203
-candidate_ci_run_id: 53268838377
+latest_code_test_sha: 63ab31b3f3e1789bf538ebc31d5ec4805cc95368
+latest_code_candidate_sha: 63ab31b3f3e1789bf538ebc31d5ec4805cc95368
+candidate_ci_run_id: 53269235689
 candidate_ci_status: success_exact_sha
 latest_bsf_trial_data_sha: 2c74dc5f57fec305534838bf43eb95facb07f8b2
-latest_research_data_sha: 917446d7d86e47ed072ca7460cb1c9b121d6a392
+latest_research_data_sha: 98b0847ed1bdda1a114ace9038b39ef01651c1c8
 latest_tariff_data_sha: 3e704816d0d490aba86ece6cae00f86fa7ce95e6
 latest_dryer_market_data_sha: 13916707af3b0a5780603058fab6b603c10858e1
 latest_waste_treatment_market_data_sha: 39e965a337e695149e60de89a01763e10c777633
 latest_wage_data_sha: af5b36b2bf7a5c794f7e360be16cf611b237de6e
 latest_payroll_overhead_data_sha: bd16fe755dc4dbc3a0b4014eecfe53e25e7a1acd
-latest_registry_data_sha: 337003b407cd1bf51a4264a7e819ef1ba3c8e05e
-latest_ci_run_id: 53268838377
+latest_registry_data_sha: ddb99ea28add60e9c3fef6c93b4f7c13590a9b36
+latest_ci_run_id: 53269235689
 latest_ci_result: success_exact_sha
 latest_commit_report: docs/01-governance/commit-reports/2027-01-02-bsf-fractionation-translation.md
 archive: docs/01-governance/archive/STATUS_HISTORY_2026-12-27.md
 ---
+
+2027-01-02 — Eawag equipment correction: full factsheet confirms Vevor screw press rated 5 kg/h dried larvae or 3 kg/h fresh larvae at 2.2 kW; AGR-GRP-180 grinder 60 kg press cake/h at 1.8 kW; vacuum filter pump 300 W with 5–15 h/kg crude-fat filtration. Conditional nameplate energy ratios are 0.44 kWh/kg dry input, 0.73333333 kWh/kg fresh input, 0.03 kWh/kg press cake and 1.5–4.5 kWh/kg crude fat under continuous full-rated pump operation; none is metered energy. Previous attribution of 5 kg/h to the sieve and 350/700 W grinder/fan to Eawag was incorrect and has been corrected in API, dataset, crosswalk and registry. Wet cake drying: below 65 C, 12–16 h, 4 kg/tray; gas use remains unknown. Exact code/test SHA `63ab31b3f3e1789bf538ebc31d5ec4805cc95368` passed Actions `53269235689`.
 
 2027-01-02 — BSF industrial downstream update: added Sudwischer et al. 2025 technical-scale dry/wet processing (dry press steady-state 25 kg/h; wet technical process 25 kg larvae/batch, 8 L 0.01 M HCl solution, 12 kW reactor heating capacity, 70 s decanter residence) and Pinem et al. 2026 Indonesian crude-oil purification (reported recovery 70.6% at 5% bleaching earth; denominator remains unverified). Dataset now 14 processing studies; registry 145 source records / 0 recipes. Crosswalk preserves missing energy, HPP, mass-balance and product-grade gates. Exact code/test SHA `c71cf76a80a85d14979738049e6c234fbf2f1203` passed Actions run `53268838377` (all 30 steps; standalone Node, browser smoke and E2E). AT-006/AT-021 progress unchanged; no runtime promotion.
 
