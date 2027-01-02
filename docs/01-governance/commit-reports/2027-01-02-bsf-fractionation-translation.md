@@ -24,3 +24,11 @@
 - Repaired the pre-existing malformed processing-study array in `js/livestock_cost_structure.js` and restored the full set of 12 studies into the existing broiler academic evidence API, so the crosswalk can translate every study rather than only those in the truncated embedded list.
 - Registry remains 143 source records / 0 recipes. Normalized claim statuses and source classification to the existing registry validator taxonomy; updated count and evidence tests.
 - Latest code/test candidate `875dbee48420d425ab21c0fb5020fb5dcddb5725`; Actions run `53254392539` is in progress. No CI success claim yet.
+
+
+## Industrial downstream and oil purification update (2027-01-02)
+- Added Sudwischer et al. 2025 technical-scale dry/wet processing evidence. Dry process records a 25 kg/h steady-state screw-press mass flow and 300 s residence time. Wet technical process records 25 kg larvae per batch, 8 L 0.01 M acid solution, 12 kW reactor heating capacity and 70 s decanter residence. Installed kW is not converted to kWh without measured duty cycle; no energy cost/HPP or full yield balance is inferred.
+- Added Pinem et al. 2026 Indonesian BSFL oil purification study. Reported recovery: 70.6% at 5% bleaching earth and 69.9% at 7%; quality indicators (FFA, moisture, impurities, viscosity) are preserved. Recovery denominator and full material/utility/chemical balance remain unverified; no food/feed grade is inferred from renewable-fuel use.
+- Crosswalk exposes process-specific fields and null guards. Dataset now 14 processing studies; registry 145 source records / 0 recipes.
+- Exact code/test SHA `c71cf76a80a85d14979738049e6c234fbf2f1203` passed GitHub Actions run `53268838377`, all 30 steps successful, including standalone Node regression and browser/E2E tests.
+- No runtime, recipe, HPP, or game-price promotion. AT-006 15%, AT-021 65%, Tier 1–4 validation 0/60.
